@@ -1,0 +1,26 @@
+{
+  "status": "PASS_SCOPED_NATIVE_RUNTIME_INSTALL_IMPORT",
+  "source": {
+    "repository": "eleancorleone-png/DistillFlow",
+    "commit": "4926260f9b86a28b793ed42fbb4d63b2cda2df51",
+    "path": "research/financial-lab/fr-funding-native-integration-candidate/requirements.lock",
+    "sha256": "a6e74e29538e0954ddefcd303b3db33201c686df9751adedc517ea56f6dda3da"
+  },
+  "observed": {
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "glibc": "2.41",
+    "package": "nautilus-trader 2.0.0rc11",
+    "wheel_tag": "cp313-cp313-manylinux_2_34_x86_64",
+    "hash_required": true,
+    "no_build": true,
+    "import": "PASS",
+    "native_replay": "NOT_RUN_AT_THIS_STEP"
+  },
+  "initial_failure": "uv default cache path read-only; no package installed in first attempt",
+  "correction": "use isolated writable UV_CACHE_DIR under candidate temporary folder; venv ordinary user, no global changes",
+  "actual_market_requests": 0,
+  "real_orders": 0,
+  "formal_acceptance": "HOLD",
+  "limitations": "Hash-verified installation against historical lock and actual import; selected compatible wheel tag observed, not independent selected wheel SHA recalculation. Native execution not yet proven; no wheel redistribution, no live exchange, no production."
+}
