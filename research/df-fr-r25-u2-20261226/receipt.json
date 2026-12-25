@@ -1,0 +1,22 @@
+{
+  "status": "HOLD_BROWSER_RUNTIME_NOT_PRESENT",
+  "source_revision": "f3492cfdf2dfca1db8fbc86912ee22b515109577",
+  "actual_candidate_sha256": "40e0f25a9c84be6044d1c777a5f09394ab9c7acc13b46628385723ae7d38f4a0",
+  "projection_sha256": "6c27c3c5f66be91537dbc38e914c7324e0ae13b3af9937de179a60af264dd876",
+  "source_bound_static_check": {
+    "risk_accounts": 156,
+    "funding_controls": 11,
+    "dom_ids": 20,
+    "exact": true
+  },
+  "environment": {
+    "playwright": "1.62.0",
+    "chromium_wrapper_present": true,
+    "chromium_runtime_exists": false,
+    "playwright_cached_executable_exists": false
+  },
+  "browser": "NOT_RUN",
+  "deployment": "NOT_DONE",
+  "formal_m11": "HOLD",
+  "next": "Use a verified official browser in authorized isolated runtime when available; do not bypass sandbox or repeat unavailable local wrapper."
+}
