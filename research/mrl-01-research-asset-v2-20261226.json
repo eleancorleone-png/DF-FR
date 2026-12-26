@@ -1,0 +1,48 @@
+{
+  "asset_id": "RKA-MRL01-VOL-MEDIAN-TRANSFER",
+  "version": 2,
+  "parent": {
+    "commit": "06fe051c7f40ee021e0fbceeff71d6c08d49fbff",
+    "path": "research/mrl-01-research-asset-20261226.json"
+  },
+  "classification": "UNRESOLVED_SCOPED",
+  "new_evidence": {
+    "phase": "MRL-01C temporal transfer",
+    "commit": "a149f84e650bc18ef5fa640d24f5120697b16bde",
+    "source": "Coin Metrics, Inc; https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5",
+    "license": "CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/",
+    "fixed_dates": [
+      "2026-01-01",
+      "2026-04-30"
+    ],
+    "per_asset_n": 120,
+    "cold_review": "PASS_SCOPED",
+    "btc": {
+      "delta": -0.00024558674456376384,
+      "ci": [
+        -0.0008722969282736594,
+        0.00038440425008369385
+      ],
+      "result_sha256": "42eb1fa92ff4f8a1b74e90f98178d06c4de7a8ff45bc9726ee3c6b886090dc88"
+    },
+    "eth": {
+      "delta": -0.0012704234292041298,
+      "ci": [
+        -0.003211661842039253,
+        0.0004629168745313508
+      ],
+      "result_sha256": "9ffc0bd475f291157827cacb1121d0321f18fc1439accb1b1bc205dbee41fff0"
+    }
+  },
+  "conclusion": "Fixed estimator had small positive earlier point estimates and negative later point estimates; all intervals include zero. Do not claim confirmed gain or inferiority, do not combine same-calendar assets or tune exposed holdouts. Store as uncertainty/negative-transfer evidence.",
+  "source_data_reopen": {
+    "status": "PASS_SCOPED_USER_TRIGGERED_CROSS_ROOT_REOPEN",
+    "raw_hashes_matched": true,
+    "automatic_wake": "NOT_OBSERVED_BY_OWNER_CHECK_PAUSED",
+    "new_downloads": 0
+  },
+  "execution_qualification": "NOT_ELIGIBLE",
+  "active_esa": false,
+  "formal_acceptance": "HOLD",
+  "next_work": "Direct integration of actual source-qualified research results into product console; maintain separate formal Binance and execution blockers."
+}
