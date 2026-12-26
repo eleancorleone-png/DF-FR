@@ -1,0 +1,17 @@
+{
+  "candidate_parameter_points": 1000,
+  "development_eligible": 0,
+  "development_events_per_candidate": 4914,
+  "distinct_development_paths": 943,
+  "fee_arms": 2,
+  "future_feature_mutation_controls": 8,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "result": "NO_DEVELOPMENT_CANDIDATE",
+  "scope": "Retrospective price/funding proxy, four long/flat research families, hypothetical price/fee/quantity assumptions, double precision fast screen only, no independent confirmation, actual fills, strategy eligibility or M7 scale claim.",
+  "status": "L1_FROZEN_HISTORICAL_FAST_SCREEN",
+  "test_events": 0,
+  "test_positive_both_fee_stresses": null,
+  "validation_events": 0,
+  "validation_positive_both_fee_stresses": null
+}
