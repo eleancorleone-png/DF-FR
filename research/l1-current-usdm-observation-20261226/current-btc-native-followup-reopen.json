@@ -1,0 +1,26 @@
+{
+  "advanced_completed_hours": 1,
+  "asset_sha256": "7a1e161671fc756b13b66e4e3597a2d870473285d7bb3a69a6a0a1d6a12be77d",
+  "completed_candles": 199,
+  "disposition": "REJECT_NO_QUALIFIED_ESA",
+  "duplicates": 3,
+  "full_visible_quantity_queries": 6,
+  "levels_per_side": 20,
+  "max_relative_native_error": "9.12502002606417043656581030733455708440136996E-18",
+  "native_version": "2.0.0rc11",
+  "new": 0,
+  "overlap_completed_hours": 198,
+  "overlap_row_changes": 0,
+  "partial_visible_quantity_queries": 2,
+  "real_orders": 0,
+  "registered_research_assets": 1,
+  "scope": "Second actual public current observation, observed new completed time bucket; static capped visible-book comparison NOT execution or capacity. Unknown order counts encoded as placeholders. No strategy activation or Stage A formal acceptance.",
+  "source_sha256": [
+    "4597b984f661c1380b4c1ae088eb2c2ac0efb73c7002246da92b60fda21503cb",
+    "e2ff2831ad846aaa88550038a3025b477b0a208ae0b629444c996709748acee6"
+  ],
+  "static_native_decimal_queries": 8,
+  "status": "L1_CURRENT_USDM_RESEARCH_FOLLOWUP",
+  "unclosed_candles_excluded": 1,
+  "virtual_orders": 0
+}
