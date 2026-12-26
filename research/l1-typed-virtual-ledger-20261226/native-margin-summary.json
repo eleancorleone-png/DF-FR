@@ -1,0 +1,38 @@
+{
+  "collateral_arms": 3,
+  "flat_controls": 8,
+  "historical_margin_schedule": "UNKNOWN; documented bracket endpoint USER_DATA, no account access",
+  "intervals": 207360,
+  "limits": "Hypothetical fixed maintenance rate and frozen-path collateral reduction on historical price interval; not realized exchange liquidation, strategy, actual leverage performance or continuous risk.",
+  "native_fraction_checks": 414720,
+  "native_leverage_fixture": [
+    "2000.00000000",
+    "1000.00000000",
+    "400.00000000"
+  ],
+  "native_version": "2.0.0rc11",
+  "proxy_counts": {
+    ".005:0.05:definite_negative_proxy_intervals": 0,
+    ".005:0.05:possible_threshold_proxy_intervals": 0,
+    ".005:0.15:definite_negative_proxy_intervals": 0,
+    ".005:0.15:possible_threshold_proxy_intervals": 0,
+    ".005:1:definite_negative_proxy_intervals": 0,
+    ".005:1:possible_threshold_proxy_intervals": 0,
+    ".02:0.05:definite_negative_proxy_intervals": 0,
+    ".02:0.05:possible_threshold_proxy_intervals": 0,
+    ".02:0.15:definite_negative_proxy_intervals": 0,
+    ".02:0.15:possible_threshold_proxy_intervals": 0,
+    ".02:1:definite_negative_proxy_intervals": 0,
+    ".02:1:possible_threshold_proxy_intervals": 0,
+    ".05:0.05:definite_negative_proxy_intervals": 0,
+    ".05:0.05:possible_threshold_proxy_intervals": 0,
+    ".05:0.15:definite_negative_proxy_intervals": 0,
+    ".05:0.15:possible_threshold_proxy_intervals": 0,
+    ".05:1:definite_negative_proxy_intervals": 0,
+    ".05:1:possible_threshold_proxy_intervals": 0
+  },
+  "rate_arms": 3,
+  "real_orders": 0,
+  "scenarios": 32,
+  "status": "L1_NATIVE_HYPOTHETICAL_MARGIN_ENVELOPE"
+}
