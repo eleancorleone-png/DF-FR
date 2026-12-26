@@ -1,0 +1,37 @@
+{
+  "days": [
+    {
+      "accepted_under_joint_age_seconds": {
+        "180": 1440,
+        "30": 1440,
+        "5": 1440,
+        "60": 1440
+      },
+      "complete_snapshots_in_day": 159688,
+      "day": "2026-12-04",
+      "longest_observed_receipt_gap_seconds": 4.263976263,
+      "receipt_only_false_fresh_5s": 0,
+      "scheduled_minutes": 1440,
+      "unavailable_or_future_source": 0
+    },
+    {
+      "accepted_under_joint_age_seconds": {
+        "180": 1440,
+        "30": 1436,
+        "5": 1436,
+        "60": 1438
+      },
+      "complete_snapshots_in_day": 159287,
+      "day": "2026-12-05",
+      "longest_observed_receipt_gap_seconds": 183.379293605,
+      "receipt_only_false_fresh_5s": 0,
+      "scheduled_minutes": 1440,
+      "unavailable_or_future_source": 0
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Provider-selected clean day and separately declared reconnect gap day; strict prior receive and event time gates, fixed freshness thresholds diagnostic only, no actual fills or strategy. CryptoHFTData CC BY-NC 4.0.",
+  "source_sha256": "27adcb4bf7f61ef955badd1f3b7516c3b600dc4b47a8e1e1aa80179d1dd58cf7",
+  "status": "L1_REAL_GAP_DAY_FRESHNESS_COUNTEREXAMPLE"
+}
