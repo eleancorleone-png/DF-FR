@@ -1,0 +1,16 @@
+{
+  "schema": "DF_FR_RESEARCH_ASSET_L1",
+  "id": "RKA-KRAKEN-VARIANCE-PROXY-20261226",
+  "status": "RESEARCH_ONLY",
+  "venue": "KRAKEN_SPOT",
+  "instrument": "XBTUSD",
+  "decision_period_seconds": 3600,
+  "evidence": [
+    {"ref": "e6da7c17bccc702694e958ee147d4475616d170e", "path": "research/mrl-cross-venue-variance-20261226/variance-transfer-summary.json"},
+    {"ref": "b3322d78dd37da887316b2063e9b221b64f990b3", "path": "research/mrl-cross-venue-variance-20261226/prospective-variance-20261227-receipt.json"}
+  ],
+  "state_definition": "last 24 completed elapsed-hour log open-close square sum / (prior 168 completed hours square sum / 7); no current unclosed candle; threshold descriptive only",
+  "state_thresholds": [0.75, 1.25],
+  "esa_qualified": false,
+  "scope": "L1 observation only, no strategy, position, or order activation"
+}
