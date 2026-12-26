@@ -1,0 +1,6 @@
+{
+  "status": "INITIAL_EOF_CHECK_FAILED_BEFORE_NATIVE_RUN",
+  "reason": "The initial script compared a binary file readline result to a text EOF sentinel. An independent CSV-reader row count found 946860 first-day rows and 1174540 second-day rows, neither with blank rows. The corrected script checks EOF on the CSV iterator, then observes 1,000,000 real source events without duplication or fabricated data.",
+  "original_preserved": true,
+  "real_orders": 0
+}
