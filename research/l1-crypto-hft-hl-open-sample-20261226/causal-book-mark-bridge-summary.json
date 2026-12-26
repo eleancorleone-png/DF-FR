@@ -1,0 +1,22 @@
+{
+  "bridge_sha256": "2a15a3e29ae23820d4bd623d036473337f600461fde86978585630a54dc49fd9",
+  "collector_time_regressions": 0,
+  "forty_level_groups": 159689,
+  "funding_predictions_within_five_percent_of_nonzero_actual": 23,
+  "mark_observations": 2866,
+  "maximum_oracle_age_ms": 29519,
+  "missing_rejected": 0,
+  "official_funding_events": 24,
+  "raw_book_rows": 6387560,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scheduled_minute_decisions": 1440,
+  "scope": "Provider-selected sample; strict past receipt and exchange snapshot gating, collector mark timestamp not exchange publication, oracle proxy before settlement not exact actual settlement oracle; no real fill or trading. CryptoHFTData CC BY-NC 4.0.",
+  "selected_strict_prior_complete_snapshots": 1440,
+  "snapshot_groups": 159689,
+  "stale_or_future_rejected": 0,
+  "status": "L1_CAUSAL_MARK_BOOK_PROXY_BRIDGE",
+  "strict_prior_oracle_funding_pairs": 23,
+  "unknown_order_count_levels": 57600,
+  "unmatched_funding_events": 1
+}
