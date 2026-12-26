@@ -1,0 +1,13 @@
+{
+  "active_virtual_funding_rows": 360,
+  "matched_pre_post_oracle_events": 23,
+  "maximum_post_sample_age_ms": 28657,
+  "maximum_relative_funding_cash_difference": "0.0039040235955280097251838418461906375176866816795871",
+  "missing_post_sample": 0,
+  "post_sample_proxy_changes": 360,
+  "predicted_vs_official_rate_cash_sign_changes": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Retrospective prior versus subsequent observed oracle sample with same actual rate and virtual quantity, not a rigorous interval bound or settlement oracle truth. Subsequent sample never used for decisions. CryptoHFTData CC BY-NC 4.0.",
+  "status": "L1_FUNDING_REFERENCE_SAMPLE_SENSITIVITY"
+}
