@@ -1,0 +1,25 @@
+{
+  "actual_observations": 552,
+  "asset_months": 6,
+  "comparison": {
+    "persistence": {
+      "mae_better_asset_months": 1,
+      "mean_relative_mae_to_static": 1.13305,
+      "rmse_better_asset_months": 0
+    },
+    "rls_099": {
+      "mae_better_asset_months": 3,
+      "mean_relative_mae_to_static": 0.992009,
+      "rmse_better_asset_months": 4
+    },
+    "rls_no_forgetting": {
+      "mae_better_asset_months": 2,
+      "mean_relative_mae_to_static": 0.996893,
+      "rmse_better_asset_months": 3
+    }
+  },
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Retrospective same-venue two-instrument development data, two-event settlement delay enforced for both features and label updates; fixed RLS forgetting factors; not independent future performance or prior prospective forecast revision.",
+  "status": "L1_DELAYED_LABEL_ONLINE_FUNDING_DEVELOPMENT"
+}
