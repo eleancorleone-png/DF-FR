@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-26",
+  "purpose": "Distinguish current public ticker rate from historical row timestamp, not forecast or real trading",
+  "target_utc": "2026-12-26T12:00:00Z",
+  "assets": [
+    "PF_XBTUSD",
+    "PF_ETHUSD"
+  ],
+  "pre_capture": "Within 11:40-11:59:59 UTC; server time must precede boundary",
+  "post_capture": "12:00:30-12:20 UTC; server times after boundary and within hour",
+  "data": "Official public REST ticker and historical funding rates for each instrument, compare exact Decimal fundingRate as represented; report no match or non-distinguishing rates without normalization chosen after results.",
+  "verdict": "If prior and new ticker rates differ, compare historical t=11:00 and t=12:00 rows to before/after. Need both assets, matching explicit symbols and source times, report each; no conclusions historical effective interval or precise first publication time from one boundary.",
+  "no_retry_on_denial": true,
+  "raw_privately_retained": true,
+  "real_orders": 0
+}
