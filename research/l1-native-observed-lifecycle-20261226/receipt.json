@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SCOPED_NATIVE_LIFECYCLE_WITH_REFERENCE_MISMATCH",
+  "source_input_ref": "b1153f1946770c95bf3b637f7b8d6d68afbba433",
+  "shared_capital_prior": "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
+  "runtime": "nautilus-trader 2.0.0rc11",
+  "native_results": {
+    "native-lifecycle-full-summary.json": "d80844b482edb2cddeb78c0f3e7e440b1d6fc362",
+    "native-lifecycle-repeat-summary.json": "ee9fac3f60be30c446318c67570f8489d548991c",
+    "native-lifecycle-oracle-proxy-ledger.py": "0d803b61061a1945af132a33f1b4eb024f05155b",
+    "native-lifecycle-oracle-proxy-summary.json": "846503d569efb927fc26bd597b4889c597be9cae",
+    "native-lifecycle-oracle-proxy-reopen.json": "9fd1f8e559414fc8b736fa60f4f456cba7725662"
+  },
+  "native_full_output_private_sha256": "cf2ce46b6986011205fc548e80a0f5b3feb54985deb03289a3ad2968f33b59ee",
+  "byte_exact_native_repeat": true,
+  "actual_pairs": 96,
+  "mark_funding_matches": 96,
+  "index_funding_matches_at_tolerance": 2,
+  "max_native_mark_residual": 5e-9,
+  "max_index_proxy_discrepancy": 0.00345654425,
+  "external_ledger_replay_new": 0,
+  "source": "CryptoHFTData pinned CC BY-NC 4.0, official Hyperliquid paid funding history exact hash",
+  "external_sources": [
+    "https://nautilustrader.io/docs/latest/concepts/backtesting/accounts-and-margin/",
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding"
+  ],
+  "scope": "Actual native virtual entry and reduce-only exit on two observed snapshots, actual paid funding rate at boundary. Native settles on mark in these tests. Hyperliquid uses oracle; prior observed source index remains a proxy, so use zero-native-funding arm plus external single writer instead of double posting. No real trading, full market replay, endogenous impact, exact exchange fee/settlement history, or qualified strategy.",
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
