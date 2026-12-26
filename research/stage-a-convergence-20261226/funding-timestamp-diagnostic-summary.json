@@ -1,0 +1,39 @@
+{
+  "cash_undefined_ratio_winrate_cases": 16,
+  "closed_cycle_counts": 624,
+  "exact_boundary_identity_cases": 64,
+  "formal_acceptance": "HOLD",
+  "funding_changed_cases": 48,
+  "groups": 16,
+  "groups_with_changes": 0,
+  "hourly_nav_oracle_checks": 129216,
+  "max_abs_return_delta_bps": 0.08994615257512678,
+  "max_abs_sampled_drawdown_delta_bps": 0.19591981873632155,
+  "median_abs_return_delta_bps": 0.005596994111931045,
+  "negative_controls": {
+    "cash_zero_denominator_and_no_closed_trades": true,
+    "negative_rejects": 10
+  },
+  "pair_relation_changes": 0,
+  "paired_within_group_order_relations": 96,
+  "prior_cases": 64,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "return_sign_changed_cases": 0,
+  "scope": "Both historical timestamp hypotheses; unchanged committed proxy trades, not true fill timeline or adaptive sizing. Exact current exchange rate label semantics remain unverified; no L2/L3 or new OOS.",
+  "status": "L1_FIXED_PATH_FUNDING_TIMESTAMP_SENSITIVITY",
+  "variants": 2,
+  "win_rate_changed_cases": 0,
+  "freeze_ref": "c2675bef3ca7b546928451cd07cceb554a6475af",
+  "runner_ref": "baeee978d366af1fa1133bcd42d396e32905a7d5",
+  "actual_repeated_output_exact": true,
+  "actual_output_sha256": "87dea1350ae7ba14e685c426a77e1ae7c7ff43bef3840ea66b6f2a76a3f87e89",
+  "implementation_note": "First attempt cancelled after excessive rational-denominator accumulation in statistics (no output). V2 retains exact Fraction ledger and boundary identity, uses 50-digit Decimal independent comparison for float statistics; no scope or hypotheses changed.",
+  "conclusion": "Time alignment ambiguity has nonzero cashflow and equity effect in 48 fixed paths, but in this one diagnostic the largest terminal-return deviation is 0.09 basis points, without changed sign, within-group order or win-rate. Does not establish the correct timestamp, risk of other periods or true historical executable return.",
+  "official_live_boundary": {
+    "freeze_ref": "992fd21bdadb29f45e0dd847fcbcbe2584e5b78f",
+    "pre_capture_completed": true,
+    "post_capture_pending": true
+  }
+}
