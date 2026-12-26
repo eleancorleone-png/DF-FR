@@ -1,0 +1,49 @@
+{
+  "id": "RKA-DF-FR-EXECUTION-REAL-WINDOW-20261226",
+  "version": 2,
+  "parent": {
+    "commit": "09832cbbc75f4096c7aa00522bcb98b2e2da6ebc",
+    "file": "research/execution-research-asset-v1-20261226.json"
+  },
+  "new_evidence": [
+    {
+      "name": "native mature real Binance full event data callback",
+      "commit": "0b821bf0f4ccb0bd39574eb5b9f0f3d32dafd5eb",
+      "path": "research/nautilus-real-tape-observer-20261226/README.md",
+      "records": 946860,
+      "native_digest_match": true,
+      "engine_only_wall_s": 7.8348992379999345,
+      "peak_rss_kib": 778616,
+      "orders": 0
+    },
+    {
+      "name": "native callback matches independent virtual timing ledger",
+      "commit": "0cc0d0fdf5d16c6c7d63a09cfbe5115c7833d7cf",
+      "path": "research/nautilus-real-tape-observer-20261226/native-probe.md",
+      "matched_probes": 96,
+      "exact_hypothetical_cashflow_rows": 288,
+      "orders": 0
+    }
+  ],
+  "private_data_catalog": {
+    "status": "PASS_SCOPED",
+    "files": 21,
+    "bytes": 84021332,
+    "prior_cross_turn_sources": 19,
+    "catalog_sha256": "685dc58ff745252c5503d82a49e76cd0f1210206962674dd8117e47397ef1877",
+    "raw_rows_public": 0,
+    "scope": "actual user-triggered reopen all 19 prior files, new two same window; no automated wake established"
+  },
+  "scope": "native data and separate bounded virtual ledger arithmetic only; no real fill model or actual execution/strategy qualification",
+  "active_esa": false,
+  "formal_acceptance": {
+    "M7": "NOT_ESTABLISHED_END_TO_END_AND_PARALLEL",
+    "M2": "NOT_ESTABLISHED",
+    "M10": "NOT_ESTABLISHED_REAL_CAPACITY",
+    "stageA": "HOLD",
+    "stageB": "NOT_RUN",
+    "stageC": "NOT_AUTHORIZED",
+    "G2": "HOLD"
+  },
+  "next": "Bridge actual price-level snapshots into existing mature native order-book simulation while explicitly separating venue metadata and hypothetical fills; measure end-to-end precision/cost with meaningful separate tasks only."
+}
