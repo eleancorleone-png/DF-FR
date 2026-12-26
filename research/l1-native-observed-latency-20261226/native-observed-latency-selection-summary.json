@@ -1,0 +1,30 @@
+{
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "both_full": 44,
+      "delay_seconds": 1,
+      "delayed_full_cost_higher": 20,
+      "delayed_full_cost_lower": 20,
+      "equal": 4,
+      "mean_paired_cost_delta_bp": -0.26762324933749576,
+      "other_pairs": 4,
+      "pairs": 48,
+      "unfilled_opportunity_cost": "UNKNOWN"
+    },
+    {
+      "both_full": 35,
+      "delay_seconds": 5,
+      "delayed_full_cost_higher": 11,
+      "delayed_full_cost_lower": 23,
+      "equal": 1,
+      "mean_paired_cost_delta_bp": -4.713904002112361,
+      "other_pairs": 13,
+      "pairs": 48,
+      "unfilled_opportunity_cost": "UNKNOWN"
+    }
+  ],
+  "scope": "Compare only both-full native proxy outcomes; partial and zero fills retained as failures to execute intended quantity. Conditional better prices do not imply delay improves strategy outcomes. No actual execution/counterfactual opportunity cost.",
+  "status": "L1_NATIVE_LATENCY_PAIRED_FILL_SELECTION_DIAGNOSTIC"
+}
