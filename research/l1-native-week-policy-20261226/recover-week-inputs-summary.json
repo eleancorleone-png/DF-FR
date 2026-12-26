@@ -1,0 +1,33 @@
+{
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "sources": [
+    {
+      "bytes": 219876458,
+      "kind": "orderbook",
+      "license": "CC BY-NC 4.0",
+      "sha256": "27adcb4bf7f61ef955badd1f3b7516c3b600dc4b47a8e1e1aa80179d1dd58cf7",
+      "source": "https://huggingface.co/datasets/cryptohftdata/hyperliquid-perps-top10/resolve/7f633ae3359405da4215c6a9099dc8da8671a53b/week/orderbook/BTC.parquet"
+    },
+    {
+      "bytes": 368871,
+      "kind": "mark_price",
+      "license": "CC BY-NC 4.0",
+      "sha256": "7463fbeb1fde550733d25487f4adb9922fab2641fccc761e87f0afd6fc5f9b7a",
+      "source": "https://huggingface.co/datasets/cryptohftdata/hyperliquid-perps-top10/resolve/7f633ae3359405da4215c6a9099dc8da8671a53b/week/mark_price/BTC.parquet"
+    },
+    {
+      "kind": "funding",
+      "request": {
+        "coin": "BTC",
+        "endTime": 1796860799999,
+        "startTime": 1796256000000,
+        "type": "fundingHistory"
+      },
+      "rows": 168,
+      "sha256": "7fc7654d6d00fd176cb64a7bcb86d9d66d05e65eb41bfca535667e5663c02366",
+      "source": "https://api.hyperliquid.xyz/info"
+    }
+  ],
+  "status": "RECOVERED_FIXED_PUBLIC_WEEK_INPUTS"
+}
