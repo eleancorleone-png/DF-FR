@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T08:56:26.543Z",
+  "updated_utc": "2026-12-26T09:02:04.302Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -320,6 +320,12 @@
       "ref": "7df83aceaebb9b8e0b0384a75256c364f15f2926",
       "path": "research/l1-prospective-workspace-recovery-20261226/private-recovery-catalog-verification.json",
       "scope": "19 actual project files matched after restoring private catalog fresh; 12 reconstructible public sources, five rerunnable outputs, two irreplaceable live checkpoints"
+    },
+    {
+      "name": "Actual prospective scored Hyperliquid funding observation",
+      "ref": "fd954e2cd6211791d59b9a5749c8d8b330407c76",
+      "path": "research/l1-prospective-workspace-recovery-20261226/hl-funding-20261226-0900-score.json",
+      "scope": "Private forecast retained before target and verified after host reattach. Both exact nominal BTC/ETH payment times matched; aggregate MAE 2.0615e-6 (absolute rate), two correlated observations only, not price or strategy qualification."
     }
   ],
   "active": [
@@ -340,9 +346,10 @@
     },
     {
       "name": "Hyperliquid new independently frozen target",
-      "status": "WAITING_FOR_TARGET_EVENT_AND_RESTORABLE_CHECKPOINT",
+      "status": "ACTUAL_TARGET_SCORED",
       "target_utc": "2026-12-26T09:00:00Z",
-      "ref": "06d1d579c9c30b036f90d740579756fa0d7ff340"
+      "ref": "06d1d579c9c30b036f90d740579756fa0d7ff340",
+      "result_ref": "fd954e2cd6211791d59b9a5749c8d8b330407c76"
     }
   ],
   "formal": {
