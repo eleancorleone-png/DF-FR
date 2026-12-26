@@ -1,0 +1,13 @@
+{
+  "actual_funding_events": 24,
+  "bridge_sha256": "128ee361c625bc4cf2294548eaa209f7b37a4554ee682e5b95d5a575cebcd9d0",
+  "funding_prior_oracle_missing": 0,
+  "missing_or_stale_book": 4,
+  "missing_or_stale_mark": 1,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scheduled_minutes": 1440,
+  "scope": "Actual reconnect-gap day, strict prior receipt/event 5-second book diagnostic and 120-second mark/oracle sample gate. No exact fills or actual settlement oracle.",
+  "status": "L1_REAL_GAP_DAY_ACCOUNT_INPUT",
+  "valid_book": 1436
+}
