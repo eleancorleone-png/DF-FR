@@ -1,0 +1,15 @@
+{
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "received_utc": "2026-12-26T07:09:19.669605+00:00",
+  "request": {
+    "coin": "BTC",
+    "endTime": 1796428799999,
+    "startTime": 1796342400000,
+    "type": "fundingHistory"
+  },
+  "rows": 24,
+  "sha256": "ea7ee6d8f7d7f56662c722b5cc98b6d5bdb45507a2d94a2c9522a9c3876a598e",
+  "source": "https://api.hyperliquid.xyz/info",
+  "status": "PUBLIC_READ_ONLY_FUNDING_HISTORY"
+}
