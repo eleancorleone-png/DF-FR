@@ -1,0 +1,57 @@
+[
+  {
+    "id": "HL-NATIVE-WEEK-NEGATIVE",
+    "venue": "HYPERLIQUID_PERP",
+    "instrument": "BTC",
+    "kind": "EXPLORATORY_NEGATIVE",
+    "qualified": false,
+    "ref": "5640be45a1cf1c41c84d7ff14b765fd70e1959c4",
+    "path": "research/l1-native-week-policy-20261226/receipt.json",
+    "content_blob_sha": "c627b50e67ee9e5c0a6e311e30833112b7e239f9",
+    "known_at": "2026-12-26T08:30:51.184Z"
+  },
+  {
+    "id": "HL-NATIVE-NETTING",
+    "venue": "HYPERLIQUID_PERP",
+    "instrument": "BTC",
+    "kind": "EXECUTION_DIAGNOSTIC",
+    "qualified": false,
+    "ref": "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
+    "path": "research/l1-native-week-netting-20261226/receipt.json",
+    "content_blob_sha": "8271c4efad419b632733686833a4a0046b4320b2",
+    "known_at": "2026-12-26T08:30:51.489Z"
+  },
+  {
+    "id": "HL-NATIVE-FUNDING-MISMATCH",
+    "venue": "HYPERLIQUID_PERP",
+    "instrument": "BTC",
+    "kind": "REFERENCE_DIAGNOSTIC",
+    "qualified": false,
+    "ref": "2a0b49bed6ec5ba19180fd777d35c440c121bf1c",
+    "path": "research/l1-native-observed-lifecycle-20261226/receipt.json",
+    "content_blob_sha": "865c270f0bc122c3aee01a47b942b92d499c3217",
+    "known_at": "2026-12-26T08:30:51.782Z"
+  },
+  {
+    "id": "HL-ACTUAL-FUNDING-OBSERVATION-SCORED",
+    "venue": "HYPERLIQUID_PERP",
+    "instrument": "BTC",
+    "kind": "SCORED_RESEARCH_ONLY",
+    "qualified": false,
+    "ref": "fd954e2cd6211791d59b9a5749c8d8b330407c76",
+    "path": "research/l1-prospective-workspace-recovery-20261226/hl-funding-20261226-0900-score.json",
+    "content_blob_sha": "931fb13ea9fffb9149913520732c4564c7cc7c09",
+    "known_at": "2026-12-26T09:07:53.250Z"
+  },
+  {
+    "id": "BINANCE-NATIVE-OBSERVATION",
+    "venue": "BINANCE_USDM",
+    "instrument": "BTCUSDT",
+    "kind": "REFERENCE_DIAGNOSTIC",
+    "qualified": false,
+    "ref": "6365ccbafad8770a31f7b3c4e42ea3b78956c734",
+    "path": "research/l1-current-usdm-observation-20261226/current-btc-native-reopen.json",
+    "content_blob_sha": "4f11cd104fdc5c2a959febf921ab02a5bf35dde8",
+    "known_at": "2026-12-26T08:30:52.480Z"
+  }
+]
