@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T10:17:51.987Z",
+  "updated_utc": "2026-12-26T10:23:29.991Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -452,6 +452,18 @@
       "ref": "f2a1f790f64604da8d1eab80d24b93510db237a4",
       "path": "research/l1-pair-relative-value-20261226/joint-feedback-receipt.json",
       "scope": "400 completed hourly candles, two fresh books, 1.61s server-time skew; 1 negative asset match, one context only and one scope refusal; no strategy or orders; 4 immutable records and 0 new on reopen."
+    },
+    {
+      "name": "Actual cross-market structural carry price/funding decomposition",
+      "ref": "7a25402c18b79d9316e2b73272fb5f389fd1e968",
+      "path": "research/l1-cross-market-carry-20261226/receipt.json",
+      "scope": "120 actual proxy cases; 58640 accounting checks, 1000 independent endpoint checks; modest annual positive two assets, 1% hypothetical annual whole-capital hurdle erases both at 4.5bp; true cost/margin/settlement unavailable."
+    },
+    {
+      "name": "Prospective fixed daily structural carry component observation",
+      "ref": "911e049812edb41ac4bf4335f8922f46452b77c4",
+      "path": "research/l1-cross-market-carry-20261226/next-day-freeze-receipt.json",
+      "scope": "364/365 prior-day samples; immutable pretarget forecast SHA, privately saved and exact restored, one-day observation after UTC Dec27 complete."
     }
   ],
   "active": [
@@ -508,6 +520,12 @@
       "name": "Zero-qualification follow-up relative value hypothesis",
       "status": "ACTUAL_RESEARCH_AND_FRESH_JOINT_REFUSAL_COMPLETE_NO_QUALIFICATION",
       "result_ref": "f2a1f790f64604da8d1eab80d24b93510db237a4"
+    },
+    {
+      "name": "Structural carry daily component proxy",
+      "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
+      "target_end_utc": "2026-12-28T00:00:00Z",
+      "ref": "911e049812edb41ac4bf4335f8922f46452b77c4"
     }
   ],
   "formal": {
