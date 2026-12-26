@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "asset": "BTC",
+      "balance_unchanged": true,
+      "engine_s": 0.6283082759999843,
+      "expected_digest": "6a40ff8bd591f3505c3a10592467cbc22f70ecff5069e75eaa16bf7cccbb2ec3",
+      "level_counts": [
+        [
+          20,
+          20
+        ]
+      ],
+      "native_callbacks": 1440,
+      "native_digest": "6a40ff8bd591f3505c3a10592467cbc22f70ecff5069e75eaa16bf7cccbb2ec3",
+      "peak_rss_kib": 164932
+    },
+    {
+      "asset": "ETH",
+      "balance_unchanged": true,
+      "engine_s": 0.840348400000039,
+      "expected_digest": "b568edf9ece571a234075ab455a784d78c5b8451703fbcabd480588602caac1c",
+      "level_counts": [
+        [
+          20,
+          20
+        ]
+      ],
+      "native_callbacks": 1440,
+      "native_digest": "b568edf9ece571a234075ab455a784d78c5b8451703fbcabd480588602caac1c",
+      "peak_rss_kib": 169608
+    }
+  ],
+  "bridge_sha256": "9823ccc1a3eb3172b4205121301eeccdd159078746ad60fbd261aa08dde61e49",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "actual historical aggregate price-level callbacks with research-only encoding fixtures; no execution rules, fills, liquidity, actual account or market qualification",
+  "status": "PASS_SCOPED_NATIVE_REAL_BOOK_OBSERVER"
+}
