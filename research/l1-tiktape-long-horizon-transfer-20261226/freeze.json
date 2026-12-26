@@ -1,0 +1,33 @@
+{
+  "status": "FROZEN_EXPLORATORY_LONG_HORIZON_PRICE_PROXY_TRANSFER",
+  "dataset": "evncrx/hyperliquid-perps-ohlcv-sample",
+  "revision": "02ce82193e5afe0951a3194631010b9f4fd3926f",
+  "license": "CC BY 4.0",
+  "attribution": "Hyperliquid OHLCV sample by TikTape (tiktape.xyz); source market data: Hyperliquid.",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "date_start": "2025-11-01",
+  "date_end_exclusive": "2026-11-01",
+  "fixed_periods": [
+    "2025-11-01 to 2026-05-01",
+    "2026-05-01 to 2026-11-01"
+  ],
+  "policies": [
+    "cash",
+    "hold",
+    "trend",
+    "reversion"
+  ],
+  "protocol": "Daily reset, initial cash 1 virtual unit, long/flat only with 0.5 equity target when entering; hold quantity until exit. Intraday trend/reversion uses only t-2 and t-3 completed hourly closes; no signal before sufficient intraday history, conservative extra hour publication buffer. Final exit on last hour open proxy. Funding at actual nominal hour applied before hypothetical new trade, using prior (t-2) close as proxy not actual oracle; if existing position and reference missing, reject case. Hour open and adverse perturbation are price proxies, no exact fills.",
+  "cost_arms": [
+    "hypothetical current base fee 4.5bp, no additional price stress",
+    "same fee, 4.260203779747465bp adverse price stress per transaction borrowed from earlier observed quote-print diagnostic"
+  ],
+  "source_check": "Fixed 2026-10-15 UTC BTC and ETH cross-check against official 24 hourly candles and 24 hourly funding records each, before interpreting results. All mismatches retained, no silently replaced data.",
+  "outcome": "Every complete asset-day, each arm and policy, mean terminal daily proxy, positive fraction, observed hourly drawdown, turnover, net cost/funding, fixed chronological period comparison; no tuning or qualification; two assets and days correlated, no independent formal final holdout because later December sample was explored.",
+  "qualification": "RESEARCH_ONLY_NO_REAL_ORDERS; no exact historical fee, reference price, liquidity, market impact, data publication timestamp or actual fill claim.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
