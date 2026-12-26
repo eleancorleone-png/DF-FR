@@ -1,0 +1,14 @@
+{
+  "available_book_decisions": 168,
+  "missing_funding_reference": 1,
+  "observed_price_precision": 0,
+  "observed_quantity_precision": 5,
+  "paid_funding_events": 168,
+  "planned_book_decisions": 168,
+  "private_sha256": "9bc95d2e082df40dcfd9f26d31ae32132a78063dc1bf029b06cc8cbf45b80f7d",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Entire supplied week including gap days; 168 fixed half-hour observations, prior received and source event <=5s, reference <=120s; missing explicit and not fabricated. Includes prior explored day, no independent holdout.",
+  "status": "L1_FIXED_WEEK_NATIVE_STRATEGY_INPUTS",
+  "unavailable_book_decisions": 0
+}
