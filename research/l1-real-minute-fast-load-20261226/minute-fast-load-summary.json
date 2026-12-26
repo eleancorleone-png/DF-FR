@@ -1,0 +1,20 @@
+{
+  "actual_minute_price_pairs": 129600,
+  "candidate_event_evaluations": 129870000,
+  "candidate_grid": 1960,
+  "distinct_development_decision_paths": 1885,
+  "effective_candidates": 1000,
+  "end_to_end_seconds": 100.40063327999997,
+  "events_per_candidate": 129870,
+  "feature_seconds": 70.86050515700026,
+  "fee_armed_calculations": 259740000,
+  "fee_arms": 2,
+  "funding_events": 270,
+  "peak_rss_kib": 141620,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Single real development panel; double-precision vectorized price/fee/funding proxy, no complete execution ledger, actual fills, strategy selection, repeated cold/warm or formal M7 qualification. Binance Vision CC BY-NC-SA 4.0.",
+  "source_parse_seconds": 26.9967625649997,
+  "status": "L1_REAL_MINUTE_FAST_LOAD",
+  "vectorized_calc_seconds": 2.4507833220000066
+}
