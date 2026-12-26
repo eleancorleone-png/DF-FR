@@ -1,0 +1,70 @@
+{
+  "context_oracle_mark_absolute_difference_bps": {
+    "BTC": 4.902461444183434,
+    "ETH": 5.4335666570780194
+  },
+  "context_received_utc": "2026-12-26T10:16:08.937584+00:00",
+  "duplicates": 4,
+  "negative_controls": 4,
+  "new": 0,
+  "observation": {
+    "book_received_utc": [
+      "2026-12-26T10:16:03.893102+00:00",
+      "2026-12-26T10:16:05.758425+00:00"
+    ],
+    "book_server_time_skew_ms": 1610,
+    "decision": "NO_ELIGIBLE_STRATEGY",
+    "dispositions": [
+      {
+        "disposition": "MATCHED_NEGATIVE_RESEARCH_ONLY",
+        "id": "PAIR-RELATIVE-VALUE-PROXY"
+      },
+      {
+        "disposition": "OUT_OF_SCOPE",
+        "id": "KRAKEN-DISJOINT-COUNTEREXAMPLE"
+      },
+      {
+        "disposition": "CONTEXT_ONLY_NOT_EXECUTABLE",
+        "id": "PAIR-MECHANISM-DIAGNOSTIC"
+      }
+    ],
+    "joint_input_available": true,
+    "manifest_sha256": "05fa062f7d438be91e44dea9a40672901e19a491aa1139c839f5607067fc7616",
+    "market_state": {
+      "BTC": {
+        "book_age_ms": 412.102,
+        "book_fresh": true,
+        "book_levels": [
+          20,
+          20
+        ],
+        "candles_complete": true,
+        "candles_completed": 200
+      },
+      "ETH": {
+        "book_age_ms": 667.425,
+        "book_fresh": true,
+        "book_levels": [
+          20,
+          20
+        ],
+        "candles_complete": true,
+        "candles_completed": 200
+      }
+    },
+    "real_orders": 0,
+    "sources": {
+      "BTC_book": "9b138fd6a92f9d82f450015a933e1829dd864c524a51300baba8912cb43a1527",
+      "BTC_candles": "65444a387755318f1892f5a5f8ce194b0add7f1c1a7f2220add9d24829de7d9b",
+      "ETH_book": "757bf5e930698f5680ef89213c126a5a07ef840a92964aba32dc16938caac12d",
+      "ETH_candles": "93b8d58f170357a87477dfcd606b4027270c83012394947d564f572419fb3259",
+      "context": "c4345cf3d2ce065473f1c8039c9252e7c55832df8a4f1d60111736155066d1d3"
+    },
+    "virtual_orders": 0
+  },
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Two independently received public book/candle observations, explicit joint skew and freshness diagnostics, current mark/oracle context not synchronized exact funding settlement. Actual new negative research and scope rejection; immutable local record, no live/virtual order call or formal registry qualification.",
+  "status": "L1_ACTUAL_JOINT_CURRENT_RESEARCH_REFUSAL"
+}
