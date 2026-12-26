@@ -1,0 +1,38 @@
+[
+  {
+    "actual_levels": [
+      1735,
+      1641
+    ],
+    "asset": "PF_XBTUSD",
+    "file": "kraken-current-PF_XBTUSD-book-private.json",
+    "positive_rows": true,
+    "received_utc": "2026-12-26T11:12:12.348144+00:00",
+    "server_time": "2026-12-26T11:12:11.916Z",
+    "server_time_age_ms": 432.14399999999995,
+    "sha256": "f527d843a7e25213fd5cdbf48219e24cc5677404533519d73c52129868e75edb",
+    "source_ask_order_ascending": true,
+    "source_bid_order_descending": false,
+    "started_utc": "2026-12-26T11:12:06.917299+00:00",
+    "uncrossed_after_semantic_sort": true,
+    "unique_prices": true
+  },
+  {
+    "actual_levels": [
+      709,
+      411
+    ],
+    "asset": "PF_ETHUSD",
+    "file": "kraken-current-PF_ETHUSD-book-private.json",
+    "positive_rows": true,
+    "received_utc": "2026-12-26T11:12:14.331475+00:00",
+    "server_time": "2026-12-26T11:12:14.188Z",
+    "server_time_age_ms": 143.475,
+    "sha256": "7c8d6d8e13b600bb971ebc56cb51cd07fb794645601842b14661496c3b7624de",
+    "source_ask_order_ascending": true,
+    "source_bid_order_descending": false,
+    "started_utc": "2026-12-26T11:12:12.363279+00:00",
+    "uncrossed_after_semantic_sort": true,
+    "unique_prices": true
+  }
+]
