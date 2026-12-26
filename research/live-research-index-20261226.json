@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T11:31:22.317Z",
+  "updated_utc": "2026-12-26T11:47:37.500Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -566,6 +566,12 @@
       "ref": "f7379d654e71c2cc75b4bf8c9969b00ddd7db3ed",
       "path": "research/stage-a-convergence-20261226/private-owner-console-handset-receipt.json",
       "scope": "Three real handset screenshots, all seven regions legible; real owner identity and 32/32 COMPLETE, 1/32 TERMINATED same state display. No fresh handset control action or formal M11."
+    },
+    {
+      "name": "Exact fixed-path funding time alignment risk sensitivity",
+      "ref": "c2a55ea77604c97ec46a68aa40167e467e7cf0da",
+      "path": "research/stage-a-convergence-20261226/funding-timestamp-diagnostic-summary.json",
+      "scope": "64 fixed actual-data proxy paths, 129216 hourly NAV and baseline checks, 64 exact boundary identities, 48 funding changes, max 0.09bps terminal return delta, no sign or within-group relation changes; 10 negative controls and exact rerun; historical timing still HOLD."
     }
   ],
   "active": [
@@ -634,6 +640,12 @@
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
       "remaining_ref": "3be7cf253f286fb110ca26af5ba703cd65449af2"
+    },
+    {
+      "name": "Official current funding-rate timestamp boundary observation",
+      "status": "PRE_CAPTURED_EXACT_PRIVATE_RESTORE_POST_WAITING",
+      "target_utc": "2026-12-26T12:00:00Z",
+      "freeze_ref": "992fd21bdadb29f45e0dd847fcbcbe2584e5b78f"
     }
   ],
   "formal": {
@@ -645,7 +657,7 @@
     "real_orders": 0,
     "remaining_specific": {
       "historical_fee_rules": "Kraken July9 dated futures fee table supports scoped declared standard scenario; still historical full account-tier/rule schedule unavailable.",
-      "historical_margin_and_liquidation": "Current public margin and official absolute funding supported; new official requery exactly matched 17,512 existing annual records with same four missing hours per asset; dated changelog does not establish interval coverage, causal attribution or historical margin rules.",
+      "historical_margin_and_liquidation": "Current public margin and official absolute funding supported; new official requery exactly matched 17,512 existing annual records with same four missing hours per asset; dated changelog does not establish interval coverage, causal attribution or historical margin rules. Fixed path timestamp ambiguity changed 48 funding sums but not sign or rank in this interval; current prospective boundary observation pending.",
       "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established.",
       "formal_acceptance": "Convergence started; strong actual official source and price/cost/funding integrated proxy evidence, no formal L2/L3 or full stage A.",
       "console": "Actual local and hosted private seven-domain console, verified Owner login, D1 synthetic actual control and persistence, Android physical handset render and matching state display. Research backend authority/binding and full M11 acceptance HOLD; handset control not directly exercised."
