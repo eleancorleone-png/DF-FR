@@ -1,0 +1,137 @@
+{
+  "asset_id": "RKA-MRL01-VOL-MEDIAN-TRANSFER",
+  "version": 3,
+  "parent": {
+    "commit": "617c4d378148026da00c25009a6830f28390b07f",
+    "path": "research/mrl-01-research-asset-v2-20261226.json"
+  },
+  "classification": "UNRESOLVED_SCOPED",
+  "new_evidence": [
+    {
+      "phase": "MRL-01D venue-specific hourly Kraken",
+      "commit": "45b0a0c9d8e5a67896d12917261347ee6c2a66c7",
+      "result": {
+        "baseline_mae": 0.003534161846932094,
+        "bootstrap_ci": [
+          -0.00019831549423260467,
+          0.00010863327546006276
+        ],
+        "candidate_mae": 0.0035985533084746243,
+        "decision": "UNRESOLVED",
+        "id": "MRL-01D-KRAKEN-HOURLY",
+        "improvement": -0.00006439146154253058,
+        "input_sha256": "e36666022c57a80680acee708e83902b8c6cd3a3cc7184d836ddcfa1482ae812",
+        "observations": 480,
+        "orders_real": 0,
+        "raw_rows_returned": 0,
+        "scope": "retrospective spot OHLC price forecast, not strategy or live efficacy"
+      },
+      "cold_review": "point estimate exact, independent RNG bootstrap also crosses zero"
+    },
+    {
+      "phase": "MRL-01E venue-specific hourly Binance",
+      "commit": "d07f183acc48d3eb029f0f72b1119c059b384f5f",
+      "result": {
+        "id": "MRL-01E-BINANCE-HOURLY",
+        "raw_rows_public": 0,
+        "scope": "retrospective forecast only; no real orders, no strategy qualification",
+        "series": [
+          {
+            "asset": "BTC",
+            "baseline_mae": 0.003154089240796357,
+            "ci": [
+              -0.00007614582985373733,
+              0.00011313465472158347
+            ],
+            "decision": "UNRESOLVED",
+            "delta": 0.0000168542069503177,
+            "input_sha256": "685950d060b6a819c8831d4f3064c7517237901d1e9190940031319c1228f9cc",
+            "n": 480,
+            "rolling_mae": 0.0031372350338460396
+          },
+          {
+            "asset": "ETH",
+            "baseline_mae": 0.0034636390478864384,
+            "ci": [
+              -0.000008492373609419422,
+              0.00027414425215451616
+            ],
+            "decision": "UNRESOLVED",
+            "delta": 0.00012016529468661713,
+            "input_sha256": "78558bba89323c271cf621ae3105d0649cf25416f7ebea7425d4928714c20f8e",
+            "n": 480,
+            "rolling_mae": 0.0033434737531998215
+          }
+        ]
+      },
+      "cold_review": "independent exact within floating rounding",
+      "attribution": "Binance Vision; aggregate derived result CC BY-NC-SA 4.0"
+    }
+  ],
+  "conclusion": "All observed frozen/retrospective comparisons retain UNRESOLVED; positive and negative point estimates differ by window/source. No confirmed gain or inferiority, no eligible strategy, do not retune exposed periods. Same-calendar assets not independent evidence.",
+  "additional_research": [
+    {
+      "id": "MINUTE_BASIS_L1",
+      "commit": "d58b1e858573d163f2ceb56a06b9c6e0b44fed9c",
+      "status": "EXPLORATORY_ONLY",
+      "result": {
+        "hours_negative_mean": 24,
+        "hours_nonnegative_mean": 0,
+        "id": "MRL-BASIS-01",
+        "max_bps": "-2.134389",
+        "mean_bps": "-4.871802",
+        "median_bps": "-4.833041",
+        "min_bps": "-7.897706",
+        "n": 1440,
+        "negative_count": 1440,
+        "p05_bps": "-6.537975",
+        "p95_bps": "-3.300182",
+        "positive_count": 0,
+        "raw_rows_returned": 0,
+        "real_orders": 0,
+        "scope": "retrospective close-to-close spot/perp comparison; not executable spread, funding or trade costs",
+        "zero_count": 0
+      },
+      "attribution": "Binance Vision CC BY-NC-SA 4.0"
+    },
+    {
+      "id": "FUNDING_MARK_L1",
+      "commit": "63fc419a7d08f0da573f8b007cd257d559552ea5",
+      "status": "EXPLORATORY_PROXY_ONLY",
+      "result": {
+        "associated": 90,
+        "exact_timestamp": 50,
+        "id": "BINANCE-FUNDING-MARK-ENCLOSING-HOUR-PROXY",
+        "maximum_offset_ms": 5,
+        "not_exact_settlement": true,
+        "offset_ms_distribution": {
+          "0": 50,
+          "1": 19,
+          "2": 10,
+          "3": 7,
+          "4": 3,
+          "5": 1
+        },
+        "positive_offset_count": 40,
+        "proxy_long_per_one_base_unit_quote": "-349.96760975",
+        "proxy_short_per_one_base_unit_quote": "349.96760975",
+        "raw_rows_public": 0,
+        "real_orders": 0,
+        "total_events": 90,
+        "unmatched": 0
+      },
+      "attribution": "Binance Vision CC BY-NC-SA 4.0"
+    }
+  ],
+  "source_data": {
+    "official_binance": "PASS_SCOPED_4_KLINE_FILES_PLUS_2_FUNDING_MARK_ARCHIVES",
+    "okx": "HOLD_403_NO_RAW",
+    "kraken": "PASS_SCOPED_720_HOURLY",
+    "hydromancer": "PASS_SCOPED_DAILY_TWO_PERP_MINUTE_SUBSETS",
+    "raw_data_public": false
+  },
+  "execution_qualification": "NOT_ELIGIBLE",
+  "active_esa": false,
+  "formal_acceptance": "HOLD",
+  "next_work": "Connect official historical price/funding/mark sources to existing virtual research and control console; preserve timestamp offset and not exact settlement; use L1 directly and freeze L2 as needed, no L3 precondition."
+}
