@@ -1,0 +1,76 @@
+{
+  "scope": "Synthetic isolated USD-M-style linear mark settlement, not actual exchange data or financial efficacy. Shadow settlement row retained privately in simulated module, never exposed to strategy; same old fixed native virtual fills.",
+  "source_commit": "0e663067ddaea15066ee9472c10161a0571d6d53",
+  "source_sha256": "f051d2e5dea4eea6a0ce284b8d84276e1eb46276945fb7f2e0e5f12c301d529e",
+  "engine": "2.0.0rc11",
+  "official_rate_doc": "https://developers.binance.info/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data",
+  "official_formula": "https://www.binance.com/en/support/faq/detail/360033525031",
+  "record": {
+    "mark": "1250",
+    "index_observation": "900",
+    "generic_mark_observation": "1100",
+    "rate_magnitude": "0.001",
+    "signed_base_qty": "0.06",
+    "funding_label_ms": 1728000180000,
+    "rate_type": "Regular",
+    "kind": "SYNTHETIC_SETTLED",
+    "settlement_currency": "USDT",
+    "multiplier": 1
+  },
+  "expected_abs_funding": "0.075",
+  "old_index_counterfactual": "0.054",
+  "generic_mark_counterfactual": "0.066",
+  "cases": [
+    {
+      "sign": 1,
+      "rate": "0.001",
+      "mode": "normal"
+    },
+    {
+      "sign": 1,
+      "rate": "-0.001",
+      "mode": "normal"
+    },
+    {
+      "sign": -1,
+      "rate": "0.001",
+      "mode": "normal"
+    },
+    {
+      "sign": -1,
+      "rate": "-0.001",
+      "mode": "normal"
+    },
+    {
+      "sign": 1,
+      "rate": "0.001",
+      "mode": "duplicate"
+    },
+    {
+      "sign": 1,
+      "rate": "0.001",
+      "mode": "missing"
+    },
+    {
+      "sign": 1,
+      "rate": "0.001",
+      "mode": "wrong_boundary"
+    },
+    {
+      "sign": 1,
+      "rate": "0.001",
+      "mode": "predicted_only"
+    },
+    {
+      "sign": 1,
+      "rate": "0.001",
+      "mode": "missing_mark"
+    },
+    {
+      "sign": 1,
+      "rate": "0.001",
+      "mode": "conflict"
+    }
+  ],
+  "acceptance": "All normal four signs and exact duplicate apply one fixed mark settlement; malformed/missing/wrong-boundary/predicted/conflicting rows produce no funding effect and retain wallet excluding funding, independent Fraction ledger exact, no rate exposure to strategy, no real requests, no actual data or orders."
+}
