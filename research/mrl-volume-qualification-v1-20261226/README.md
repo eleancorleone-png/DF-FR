@@ -1,0 +1,7 @@
+# MRL: daily asset volume field qualification
+
+Actual local audit of the previously acquired pinned Coin Metrics BTC and ETH daily CSV files, 2017-01-01 to 2026-04-30. Each has all 3,407 expected dates with one finite positive observation per date; no missing dates, duplicate dates, blanks, zeros, negatives or non-finite values. No new data downloads or requests, no raw observations in this archive.
+
+Attribution: Coin Metrics, [community data](https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5), CC BY-NC 4.0. [Official methodology at fixed documentation revision](https://github.com/coinmetrics/product-docs/blob/8489126ae94aff995d01be44f965327f2640f51e/docs/market-data/market-data-overview/volume/volume_reported.md) identifies a daily USD aggregation of reported spot market transactions involving an asset as base or quote. BTC and ETH aggregates can overlap when paired; summing them as independent market totals is invalid. Reported volume is not liquidity, depth, verified trading capacity, or an exchange-specific execution series. Historical source coverage changes, revisions and point-in-time publication availability have not been established. No real trade or strategy qualification.
+
+Result: PASS for physical field completeness only. Potential use: explicitly retrospective descriptive market-state analysis; future causal predictive claims require separate temporal and data-source qualification. Current MRL-01 holdout results remain unchanged; no retuning. FSR remains deferred. No formal PRD gate changed.
