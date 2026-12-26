@@ -1,0 +1,80 @@
+{
+  "schema": "DF_FR_KRAKEN_UNIFIED_PUBLIC_BOOK_ACTUAL_V1",
+  "date_utc": "2026-12-26",
+  "status": "SCOPED_ACTUAL_PUBLIC_L2_REPLAY_PASS_FORMAL_HOLD",
+  "official_sources": [
+    "https://docs.kraken.com/exchange/guides/futures/websockets",
+    "https://docs.kraken.com/exchange/guides/websockets/book-checksum-v2",
+    "https://docs.kraken.com/exchange/guides/general/historical-data"
+  ],
+  "capture": {
+    "start_utc": "2026-12-26T23:19:42.739424+00:00",
+    "end_utc": "2026-12-26T23:20:23.760034+00:00",
+    "public_messages": 25000,
+    "book_states": 24963,
+    "depth_per_side": 100,
+    "successful_subscriptions": 2,
+    "local_error_before_subscription": "TypeError in local file context; corrected; no subscription was sent in failed attempt",
+    "stop": "Bounded message count 25,000 reached before 75s target",
+    "raw_sha256": "cc3affc41c6fdb956ba3d842af8103ab5368f7028a32836af34bf151206cd960"
+  },
+  "replay": {
+    "counts": {
+      "PF_ETHUSD": {
+        "deletions": 116,
+        "same_timestamp": 491,
+        "server_crc_matches": 8018,
+        "snapshot": 1,
+        "state_matches": 8018,
+        "update": 8017
+      },
+      "PF_XBTUSD": {
+        "deletions": 364,
+        "same_timestamp": 687,
+        "server_crc_matches": 16945,
+        "snapshot": 1,
+        "state_matches": 16945,
+        "update": 16944
+      }
+    },
+    "failures": [],
+    "negative_controls": {
+      "PF_ETHUSD": {
+        "deep_state_diff": true,
+        "depth_100_tail_mutation_invisible": true,
+        "top_ask_mutation_detected": true
+      },
+      "PF_XBTUSD": {
+        "deep_state_diff": true,
+        "depth_100_tail_mutation_invisible": true,
+        "top_ask_mutation_detected": true
+      }
+    },
+    "state_stream_sha256": {
+      "PF_ETHUSD": "99c411ab8e9c15a47122c97b59fee88523364775266afb76ffe74adb123a2b99",
+      "PF_XBTUSD": "131bf27784586c4359b2cf5e318ddb4fdbfea51b285cbf64f45d72c48f8385d2"
+    },
+    "three_runs_byte_identical": true,
+    "summary_sha256": "a5ce233899fa5b9a87244a3261d12eb46eca26c77aa325bdc6f3df627bf26eda",
+    "actual_independent_implementations": "Decimal dictionary level state vs independently updated sorted list state; zlib CRC32 vs binascii CRC32 with decimal tuple formatting. Every observed state exact and every official top-10 CRC matches."
+  },
+  "private_evidence": {
+    "archive_sha256": "a86ea4b8998e46bbe73ffbeba21e8581d13170af09de9b25f83be26228d1f4fd",
+    "archive_bytes": 679282,
+    "materialized_private_archive_exact": true,
+    "raw_rows_public": 0
+  },
+  "inference": [
+    "New unified public derivatives book route genuinely supplied opening depth-100 L2 snapshot and subsequent updates; replay reproducible for this bounded captured window.",
+    "1178 equal-timestamp records demonstrate receipt/message order cannot be replaced by timestamp-only ordering.",
+    "Top-ask corruption detected; independent depth-100 tail mutation is invisible to the official top-ten CRC in both assets. No explicit sequence field observed; top-ten agreement cannot prove deep-book or market-event completeness.",
+    "No claim of a full historical opening book, historical effective rule versions, actual queue, fills, or impact. Capture is below the minimum one-minute decision horizon and is for data-pipeline verification only."
+  ],
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "qualified_strategies": 0,
+    "real_orders": 0
+  }
+}
