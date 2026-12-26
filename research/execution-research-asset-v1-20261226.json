@@ -1,0 +1,65 @@
+{
+  "id": "RKA-DF-FR-EXECUTION-REAL-WINDOW-20261226",
+  "status": "L1_SCOPED_EXECUTION_RESEARCH",
+  "source_reopen": {
+    "status": "ACTUAL_CROSS_USER_TURN_LOCAL_HASH_MATCH",
+    "source_count": 2,
+    "trigger": "user message",
+    "native_auto_resume": "NOT_PROVEN",
+    "pins": [
+      "0737ae1f13ec7f33177e711df06cc43cc64406c2a18929053aa29f248c33ea95",
+      "272e8a94ed31485f561a5f17e2b449def29e9902ed2d1eaa7f04b9d6d14740da"
+    ]
+  },
+  "evidence": [
+    {
+      "name": "Binance spot tape delay",
+      "ref": "5d3506948d18e3c883766eaa746c996e49e7324c",
+      "path": "research/l1-real-tape-delay-proxy-20261226/README.md",
+      "records": 946860,
+      "timing_probes": 96,
+      "virtual_posts": 288,
+      "attribution": "Binance Vision CC BY-NC-SA 4.0",
+      "qualification": "first print cannot establish fill"
+    },
+    {
+      "name": "Binance spot bounded participation stress",
+      "ref": "f0d35a240e6ccaa7288bddf1b37145a1bf745938",
+      "path": "research/l1-participation-stress-20261226/README.md",
+      "scenarios": 48,
+      "zero_cap_controls": 16,
+      "attribution": "Binance Vision CC BY-NC-SA 4.0",
+      "qualification": "hypothetical cap only, not real capacity"
+    },
+    {
+      "name": "Hydromancer actual Hyperliquid price-level snapshot",
+      "ref": "3517b3c12f53bad125fed2bb3fd884fd668978af",
+      "path": "research/hydromancer-price-level-snapshot-20261226/README.md",
+      "BTC": 1440,
+      "ETH": 1440,
+      "minute_offsets": "actual timestamps retained",
+      "attribution": "Hydromancer Reservoir CC BY 4.0",
+      "qualification": "snapshot static walk no actual fills"
+    },
+    {
+      "name": "same-venue historical candle-book proxy",
+      "ref": "339d46a200d814b2ce6ac95dce77e43c2f23de82",
+      "path": "research/l1-real-candle-book-replay-20261226/README.md",
+      "scenarios": 16,
+      "qualification": "execution-cost and position proxy only, total perp P&L NOT_COMPUTED",
+      "attribution": "Hydromancer Reservoir CC BY 4.0"
+    }
+  ],
+  "decision": "Retain as separate execution research assets, not qualified strategy; do not treat trade prints or aggregate participation as market liquidity; do not transfer venue-specific price-level results to Binance; preserve actual timestamp and missing funding/margin constraints.",
+  "active_esa": false,
+  "formal_acceptance": {
+    "M2": "NOT_ESTABLISHED",
+    "M10": "NOT_ESTABLISHED",
+    "stageA": "HOLD",
+    "stageB": "NOT_RUN",
+    "stageC": "NOT_AUTHORIZED",
+    "G2": "HOLD"
+  },
+  "real_orders": 0,
+  "next": "Use actual price-level and tape adapters as separate L1 inputs in an integrated virtual market, then qualify settlement/risk model for same venue only when relevant real data available."
+}
