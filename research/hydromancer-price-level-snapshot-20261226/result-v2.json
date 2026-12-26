@@ -1,0 +1,258 @@
+{
+  "assets": [
+    {
+      "asset": "BTC",
+      "block_time_minus_snapshot_ms": {
+        "max": 0,
+        "min": 0,
+        "negative_count": 0,
+        "positive_count": 0
+      },
+      "crossed_or_locked": 0,
+      "duplicate_minute_buckets": 0,
+      "exact_timestamp_duplicates": 0,
+      "invalid_rows": 0,
+      "missing_minutes": 0,
+      "nonaligned_exact_timestamps": 1418,
+      "outside_utc_day": 0,
+      "quoted_spread_bps": {
+        "median": "0.215017",
+        "p95_order_stat": "0.216715"
+      },
+      "rows": 1440,
+      "snapshot_offset_within_minute_us": {
+        "max": 135000,
+        "min": 0
+      },
+      "static_walk": [
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107534",
+            "p95_order_stat": "0.322730"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107541",
+            "p95_order_stat": "0.502953"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107585",
+            "p95_order_stat": "0.644593"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 10000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107569",
+            "p95_order_stat": "0.710902"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 10000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107727",
+            "p95_order_stat": "1.302925"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 100000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107740",
+            "p95_order_stat": "1.497756"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 100000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.751949",
+            "p95_order_stat": "2.445874"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1434,
+          "static_partial_count": 6,
+          "static_zero_count": 0,
+          "virtual_notional": 1000000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.840945",
+            "p95_order_stat": "2.663435"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1434,
+          "static_partial_count": 6,
+          "static_zero_count": 0,
+          "virtual_notional": 1000000
+        }
+      ],
+      "valid_uncrossed_snapshots": 1440
+    },
+    {
+      "asset": "ETH",
+      "block_time_minus_snapshot_ms": {
+        "max": 0,
+        "min": 0,
+        "negative_count": 0,
+        "positive_count": 0
+      },
+      "crossed_or_locked": 0,
+      "duplicate_minute_buckets": 0,
+      "exact_timestamp_duplicates": 0,
+      "invalid_rows": 0,
+      "missing_minutes": 0,
+      "nonaligned_exact_timestamps": 1418,
+      "outside_utc_day": 0,
+      "quoted_spread_bps": {
+        "median": "0.646016",
+        "p95_order_stat": "0.655759"
+      },
+      "rows": 1440,
+      "snapshot_offset_within_minute_us": {
+        "max": 135000,
+        "min": 0
+      },
+      "static_walk": [
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323070",
+            "p95_order_stat": "0.633824"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323070",
+            "p95_order_stat": "0.648130"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323133",
+            "p95_order_stat": "0.885831"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 10000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323196",
+            "p95_order_stat": "0.955697"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 10000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323447",
+            "p95_order_stat": "1.405851"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 100000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323855",
+            "p95_order_stat": "1.704517"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 100000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "1.334403",
+            "p95_order_stat": "3.237978"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "1.357982",
+            "p95_order_stat": "3.279553"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "sell",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000000
+        }
+      ],
+      "valid_uncrossed_snapshots": 1440
+    }
+  ],
+  "full_parquet_rows": 534240,
+  "orders_real": 0,
+  "raw_rows_public": 0,
+  "scope": "Historical top-20 annotated snapshots, no order submission, execution fills, queue, replenishment, market impact, fees/funding, historical availability or executable capacity. Static book walk on named venue only; not Binance calibration.",
+  "source_sha256": "8262f885e2fb5119b5c6857563167da7ed3899366a377eb41e92166764374173",
+  "status": "L1_STATIC_PRICE_LEVEL_EXPLORATION"
+}
