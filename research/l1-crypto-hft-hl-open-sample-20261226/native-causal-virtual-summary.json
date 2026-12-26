@@ -1,0 +1,20 @@
+{
+  "active_funding_oracle_proxy_differs_from_book_midpoint": 360,
+  "active_virtual_funding_postings": 360,
+  "book_limited": 4,
+  "budget_limited": 160,
+  "duplicates": 0,
+  "ending_open_positions": 18,
+  "events_per_scenario": 46,
+  "exact_fraction_checks": 1472,
+  "flat_scenarios": 8,
+  "missing_initial_reference_flat_controls": 32,
+  "native_capped_static_queries": 338,
+  "new": 1472,
+  "partial_or_budget_limited_decisions": 164,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scope": "Actual public same-market oracle samples and mark valuation, official funding rate, prior observed static depth cap; settlement oracle proxy not exact, fee stresses hypothetical, no real fills, no forced exit or margin/liquidation truth, provider-selected day. CryptoHFTData CC BY-NC 4.0.",
+  "status": "L1_HYPERLIQUID_CAUSAL_ORACLE_PROXY_VIRTUAL_LEDGER"
+}
