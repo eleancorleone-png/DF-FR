@@ -1,0 +1,55 @@
+{
+  "actual_funding_events": 168,
+  "bridge_sha256": "df2198bf3ac3a1e43714855dc7decb2bc55f6ffac92440da887ab44b6efb1c81",
+  "daily": [
+    {
+      "day": "2026-12-03",
+      "missing_book": 0,
+      "missing_mark": 0,
+      "valid_book": 1440
+    },
+    {
+      "day": "2026-12-04",
+      "missing_book": 0,
+      "missing_mark": 0,
+      "valid_book": 1440
+    },
+    {
+      "day": "2026-12-05",
+      "missing_book": 4,
+      "missing_mark": 1,
+      "valid_book": 1436
+    },
+    {
+      "day": "2026-12-06",
+      "missing_book": 2,
+      "missing_mark": 0,
+      "valid_book": 1438
+    },
+    {
+      "day": "2026-12-07",
+      "missing_book": 2,
+      "missing_mark": 0,
+      "valid_book": 1438
+    },
+    {
+      "day": "2026-12-08",
+      "missing_book": 3,
+      "missing_mark": 2,
+      "valid_book": 1437
+    },
+    {
+      "day": "2026-12-09",
+      "missing_book": 2,
+      "missing_mark": 0,
+      "valid_book": 1438
+    }
+  ],
+  "funding_missing_first_event": true,
+  "funding_prior_oracle_missing": 1,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scheduled_minutes": 10080,
+  "scope": "Complete supplied week, not independently selected representative history; strict prior collector and exchange time, missing observations explicit, no exact settlement oracle.",
+  "status": "L1_REAL_WEEK_ACCOUNT_INPUT"
+}
