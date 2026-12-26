@@ -1,0 +1,15 @@
+{
+  "actual_distinct_book_snapshots": 120804,
+  "compressed_bytes": 29632612,
+  "gzip_sha256": "f3be9bcf8225c5a6f509e320f16c69c5b4e17fc9fe64b6ec2b8c7aac8f074c03",
+  "hourly_decisions_exact_subset": 168,
+  "invalid_skipped": 156,
+  "planned_fixed_feed_samples": 120960,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Distinct source snapshots, strict prior receive and source event <=5 seconds, reference <=120 seconds; 5s replay is market-data sampling only, not subminute decision strategy. One provided week with known gaps; no exact exchange feed completeness.",
+  "stale_book": 145,
+  "stale_mark": 38,
+  "status": "L1_REAL_DENSE_OBSERVED_BOOK_FEED",
+  "uncompressed_ndjson_sha256": "e6dac9176a05a245dd49b4857607a45c3a0e9a47ab1c6af954637228f34e07a9"
+}
