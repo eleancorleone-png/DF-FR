@@ -1,0 +1,26 @@
+{
+  "btc": {
+    "marginTableId": 56,
+    "maxLeverage": 40,
+    "name": "BTC",
+    "szDecimals": 5,
+    "tiers": [
+      {
+        "lowerBound": "0.0",
+        "maxLeverage": 40
+      },
+      {
+        "lowerBound": "150000000.0",
+        "maxLeverage": 20
+      }
+    ]
+  },
+  "received_utc": "2026-12-26T07:17:30.958905+00:00",
+  "request": {
+    "type": "meta"
+  },
+  "scope": "Current documented metadata only; historic effective time not established; no user address, account details, or order access.",
+  "source": "https://api.hyperliquid.xyz/info",
+  "source_sha256": "8198558b3eeb84798e59eaece4d70d92b4766f9e9b6030acdc606d61b38a03be",
+  "status": "CURRENT_PUBLIC_MARKET_METADATA_ONLY"
+}
