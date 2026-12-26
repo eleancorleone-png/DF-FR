@@ -1,0 +1,31 @@
+{
+  "book": {
+    "bytes": 1597,
+    "received_utc": "2026-12-26T08:31:21.794873+00:00",
+    "request": {
+      "coin": "BTC",
+      "type": "l2Book"
+    },
+    "sha256": "182ab1ac9e6b028ae861218620515e3327ee209488c6126d4a06699f9177ead1",
+    "started_utc": "2026-12-26T08:31:14.309509+00:00"
+  },
+  "candle": {
+    "bytes": 27929,
+    "received_utc": "2026-12-26T08:31:14.304603+00:00",
+    "request": {
+      "req": {
+        "coin": "BTC",
+        "endTime": 1798271999999,
+        "interval": "1h",
+        "startTime": 1797552000000
+      },
+      "type": "candleSnapshot"
+    },
+    "sha256": "9f8ccf4bd4541ec9e0f7ac6ec600e2efddc8879ea024e9511ab88edbeae03011",
+    "started_utc": "2026-12-26T08:31:03.042083+00:00"
+  },
+  "cutoff_ms": 1798272000000,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "source": "https://api.hyperliquid.xyz/info"
+}
