@@ -1,0 +1,204 @@
+{
+  "assets": [
+    {
+      "base": "BTC",
+      "contractSize": 1,
+      "contractValueTradePrecision": 4,
+      "fundingRateCoefficient": 8,
+      "marginLevels": [
+        {
+          "initialMargin": 0.01,
+          "maintenanceMargin": 0.005,
+          "numNonContractUnits": 0.0
+        },
+        {
+          "initialMargin": 0.02,
+          "maintenanceMargin": 0.01,
+          "numNonContractUnits": 1000000.0
+        },
+        {
+          "initialMargin": 0.04,
+          "maintenanceMargin": 0.02,
+          "numNonContractUnits": 3000000.0
+        },
+        {
+          "initialMargin": 0.05,
+          "maintenanceMargin": 0.025,
+          "numNonContractUnits": 5000000.0
+        },
+        {
+          "initialMargin": 0.1,
+          "maintenanceMargin": 0.05,
+          "numNonContractUnits": 10000000.0
+        },
+        {
+          "initialMargin": 0.2,
+          "maintenanceMargin": 0.1,
+          "numNonContractUnits": 30000000.0
+        },
+        {
+          "initialMargin": 0.3,
+          "maintenanceMargin": 0.15,
+          "numNonContractUnits": 50000000.0
+        },
+        {
+          "initialMargin": 0.5,
+          "maintenanceMargin": 0.25,
+          "numNonContractUnits": 150000000.0
+        }
+      ],
+      "maxRelativeFundingRate": 0.005,
+      "quote": "USD",
+      "retailMarginLevels": [
+        {
+          "initialMargin": 0.01,
+          "maintenanceMargin": 0.005,
+          "numNonContractUnits": 0.0
+        },
+        {
+          "initialMargin": 0.02,
+          "maintenanceMargin": 0.01,
+          "numNonContractUnits": 1000000.0
+        },
+        {
+          "initialMargin": 0.04,
+          "maintenanceMargin": 0.02,
+          "numNonContractUnits": 3000000.0
+        },
+        {
+          "initialMargin": 0.05,
+          "maintenanceMargin": 0.025,
+          "numNonContractUnits": 5000000.0
+        },
+        {
+          "initialMargin": 0.1,
+          "maintenanceMargin": 0.05,
+          "numNonContractUnits": 10000000.0
+        },
+        {
+          "initialMargin": 0.2,
+          "maintenanceMargin": 0.1,
+          "numNonContractUnits": 30000000.0
+        },
+        {
+          "initialMargin": 0.3,
+          "maintenanceMargin": 0.15,
+          "numNonContractUnits": 50000000.0
+        },
+        {
+          "initialMargin": 0.5,
+          "maintenanceMargin": 0.25,
+          "numNonContractUnits": 150000000.0
+        }
+      ],
+      "symbol": "PF_XBTUSD",
+      "tickSize": 1,
+      "tradeable": true,
+      "type": "flexible_futures"
+    },
+    {
+      "base": "ETH",
+      "contractSize": 1,
+      "contractValueTradePrecision": 3,
+      "fundingRateCoefficient": 8,
+      "marginLevels": [
+        {
+          "initialMargin": 0.01,
+          "maintenanceMargin": 0.005,
+          "numNonContractUnits": 0.0
+        },
+        {
+          "initialMargin": 0.02,
+          "maintenanceMargin": 0.01,
+          "numNonContractUnits": 500000.0
+        },
+        {
+          "initialMargin": 0.04,
+          "maintenanceMargin": 0.02,
+          "numNonContractUnits": 2000000.0
+        },
+        {
+          "initialMargin": 0.05,
+          "maintenanceMargin": 0.025,
+          "numNonContractUnits": 5000000.0
+        },
+        {
+          "initialMargin": 0.1,
+          "maintenanceMargin": 0.05,
+          "numNonContractUnits": 10000000.0
+        },
+        {
+          "initialMargin": 0.2,
+          "maintenanceMargin": 0.1,
+          "numNonContractUnits": 30000000.0
+        },
+        {
+          "initialMargin": 0.3,
+          "maintenanceMargin": 0.15,
+          "numNonContractUnits": 50000000.0
+        },
+        {
+          "initialMargin": 0.5,
+          "maintenanceMargin": 0.25,
+          "numNonContractUnits": 150000000.0
+        }
+      ],
+      "maxRelativeFundingRate": 0.005,
+      "quote": "USD",
+      "retailMarginLevels": [
+        {
+          "initialMargin": 0.01,
+          "maintenanceMargin": 0.005,
+          "numNonContractUnits": 0.0
+        },
+        {
+          "initialMargin": 0.02,
+          "maintenanceMargin": 0.01,
+          "numNonContractUnits": 500000.0
+        },
+        {
+          "initialMargin": 0.04,
+          "maintenanceMargin": 0.02,
+          "numNonContractUnits": 2000000.0
+        },
+        {
+          "initialMargin": 0.05,
+          "maintenanceMargin": 0.025,
+          "numNonContractUnits": 5000000.0
+        },
+        {
+          "initialMargin": 0.1,
+          "maintenanceMargin": 0.05,
+          "numNonContractUnits": 10000000.0
+        },
+        {
+          "initialMargin": 0.2,
+          "maintenanceMargin": 0.1,
+          "numNonContractUnits": 30000000.0
+        },
+        {
+          "initialMargin": 0.3,
+          "maintenanceMargin": 0.15,
+          "numNonContractUnits": 50000000.0
+        },
+        {
+          "initialMargin": 0.5,
+          "maintenanceMargin": 0.25,
+          "numNonContractUnits": 150000000.0
+        }
+      ],
+      "symbol": "PF_ETHUSD",
+      "tickSize": 0.1,
+      "tradeable": true,
+      "type": "flexible_futures"
+    }
+  ],
+  "filtered_source_sha256": "038ce8bd44b0dae04b54be5965814f3e294b72833a6a94d1c8e2a9dbe838076b",
+  "raw_rows_public": 0,
+  "raw_source_sha256": "9065bc56300b33da42d037cbddfe22d23d3523dc50d4da91d395dbe5abc1fce2",
+  "real_orders": 0,
+  "scope": "Current public instrument rule objects read actual, not historical effective date; contract multiplier/precision and actual current margin levels, never leverage authorization. No account-specific or historical rules claimed.",
+  "server_time": "2026-12-26T11:02:29.039Z",
+  "source": "https://docs.kraken.com/api-reference/instrument-details/get-instruments",
+  "status": "L1_ACTUAL_CURRENT_PUBLIC_INSTRUMENT_RULE_READBACK"
+}
