@@ -1,0 +1,12 @@
+{
+  "continuous_drawdown_unknown": 32,
+  "independent_ledger_event_checks": 327936,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scenarios_with_missing_equity": 32,
+  "scope": "Independent Fraction accounting on week stored ledger; observed-sample drawdown only; missing mark not filled, no claim of continuous risk or liquidation.",
+  "stale_rejected_events": 448,
+  "status": "L1_WEEK_INDEPENDENT_RISK_READ_MODEL",
+  "unknown_equity_samples": 128
+}
