@@ -1,0 +1,146 @@
+{
+  "calibration_days": 4,
+  "later_days": 3,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "calibration": {
+        "coverage": 0.5,
+        "n": 5750,
+        "within": 2875
+      },
+      "calibration_quantile": 0.5,
+      "later": {
+        "coverage": 0.6617203802457686,
+        "n": 4313,
+        "within": 2854
+      },
+      "later_daily": [
+        {
+          "coverage": 0.5702364394993046,
+          "day": "2026-12-07",
+          "n": 1438,
+          "within": 820
+        },
+        {
+          "coverage": 0.7223382045929019,
+          "day": "2026-12-08",
+          "n": 1437,
+          "within": 1038
+        },
+        {
+          "coverage": 0.6926286509040334,
+          "day": "2026-12-09",
+          "n": 1438,
+          "within": 996
+        }
+      ],
+      "threshold_bp": 0.3708751726887523
+    },
+    {
+      "calibration": {
+        "coverage": 0.9,
+        "n": 5750,
+        "within": 5175
+      },
+      "calibration_quantile": 0.9,
+      "later": {
+        "coverage": 0.9728727104103873,
+        "n": 4313,
+        "within": 4196
+      },
+      "later_daily": [
+        {
+          "coverage": 0.9582753824756607,
+          "day": "2026-12-07",
+          "n": 1438,
+          "within": 1378
+        },
+        {
+          "coverage": 0.9826026443980515,
+          "day": "2026-12-08",
+          "n": 1437,
+          "within": 1412
+        },
+        {
+          "coverage": 0.9777468706536857,
+          "day": "2026-12-09",
+          "n": 1438,
+          "within": 1406
+        }
+      ],
+      "threshold_bp": 3.074823918286554
+    },
+    {
+      "calibration": {
+        "coverage": 0.9500869565217391,
+        "n": 5750,
+        "within": 5463
+      },
+      "calibration_quantile": 0.95,
+      "later": {
+        "coverage": 0.9897982842568978,
+        "n": 4313,
+        "within": 4269
+      },
+      "later_daily": [
+        {
+          "coverage": 0.9853963838664812,
+          "day": "2026-12-07",
+          "n": 1438,
+          "within": 1417
+        },
+        {
+          "coverage": 0.9923451635351427,
+          "day": "2026-12-08",
+          "n": 1437,
+          "within": 1426
+        },
+        {
+          "coverage": 0.9916550764951322,
+          "day": "2026-12-09",
+          "n": 1438,
+          "within": 1426
+        }
+      ],
+      "threshold_bp": 4.260203779747465
+    },
+    {
+      "calibration": {
+        "coverage": 0.9900869565217392,
+        "n": 5750,
+        "within": 5693
+      },
+      "calibration_quantile": 0.99,
+      "later": {
+        "coverage": 0.9993044284720612,
+        "n": 4313,
+        "within": 4310
+      },
+      "later_daily": [
+        {
+          "coverage": 0.9986091794158554,
+          "day": "2026-12-07",
+          "n": 1438,
+          "within": 1436
+        },
+        {
+          "coverage": 1.0,
+          "day": "2026-12-08",
+          "n": 1437,
+          "within": 1437
+        },
+        {
+          "coverage": 0.9993045897079277,
+          "day": "2026-12-09",
+          "n": 1438,
+          "within": 1437
+        }
+      ],
+      "threshold_bp": 8.418201615928702
+    }
+  ],
+  "scope": "First four vs remaining three days; same provided sample already partly explored; empirical quantiles are not proven fill error distributions or guaranteed bounds; no independent validation or probability claim.",
+  "status": "L1_CHRONOLOGICAL_QUOTE_ERROR_ENVELOPE_DIAGNOSTIC"
+}
