@@ -1,0 +1,40 @@
+{
+  "status": "M11_LOCAL_RUNNING_CONTROL_SCOPED_ACTUAL",
+  "plan_ref": "06cd0a0f1a2c5930759b9d14821d86cac121c55d",
+  "prior_controller_ref": "f7db3b19d0f17925ed59c5f8da158976f3792ae4",
+  "v1_refs": {
+    "checkpoint-audit-controller.py": "26c756c20ebb386c37c6d2cb412b458859f7fd38",
+    "test-running-control.py": "bbcfe0d435aa1c46f56883249f5bbd24f2e93fef",
+    "running-control-summary.json": "a6544e62ce594c1653b884c15f0d033ef4c52d1a"
+  },
+  "v2_refs": {
+    "checkpoint-audit-controller-v2.py": "2bf915e91e4510bef28eee6b263e729b3e8ae9a8",
+    "test-control-failure.py": "1b222924901c355254f3dfd98c4d70ddbfdbe5ba",
+    "control-failure-summary.json": "2467fb7ca25e08a300be51c54f88e1cb19bdb3f7",
+    "test-running-control-v2.py": "e40b3c589c1d72a2f35f6a382783c9970272984b",
+    "running-control-v2-summary.json": "8b06926a68b5d218090d57afa396763ef628b38f"
+  },
+  "actual_regression": {
+    "five_processes_started_each_run": true,
+    "synthetic_pause_resume_64": true,
+    "native_panel_pause_resume_100": true,
+    "actual_native_callbacks_audited": 12080400,
+    "virtual_orders_audited": 8087,
+    "virtual_fills_audited": 19618,
+    "duplicates": 0,
+    "actual_running_termination_and_no_residual": true,
+    "concurrent_stale_control_rejected": true
+  },
+  "failure_actual": {
+    "synthetic_worker_exit_code": 71,
+    "committed_chunks": 3,
+    "state": "UNKNOWN",
+    "automatic_resume_rejected": true,
+    "incorrect_source_failed_zero_effects": true,
+    "reopen_exact": true
+  },
+  "scope": "Local real bounded subprocess checkpoint control and independent exact restored panel audit; no new trading result, no actual authenticated private owner route or mobile browser acceptance. Remaining M11 scope includes real identity, UI and live connection monitoring. Formal M11 and Stage A HOLD.",
+  "qualified_strategies": 0,
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
