@@ -1,0 +1,104 @@
+{
+  "status": "STAGE_A_CONVERGENCE_ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
+  "working_scope_ref": "5f04ffa302613c6f1ec66ba28fe25e56eaccb348",
+  "m11": {
+    "running_control_ref": "d9d302739b106cf05bd62880e2cfc080f5e7e664",
+    "actual_http_control_refs": {
+      "local-owner-console.py": "681673551fb91e8dd64f7cd1d1ff7a96a465e149",
+      "test-local-console.py": "c831ea260023ea577d9a01fcc0017ca41d08a65f",
+      "local-console-http-summary.json": "8020004a4232e046f88a08ac114582e537138145"
+    },
+    "actual_synthetic_worker_termination": true,
+    "actual_100_native_panel_restored_audit": true,
+    "owner_identity_and_visual_render": "HOLD_PENDING_PRIVATE_PILOT_APPROVAL"
+  },
+  "new_official_market_route": {
+    "plan_ref": "7017cbca77b3be325026493083657353315888e4",
+    "v1_refs": {
+      "kraken-funding-fee-adapter.py": "81070086bb78d38a79865212220ff67f3394d45e",
+      "kraken-funding-fee-summary.json": "49817035a8e55e8ca93a898cddc458c589af0cb8"
+    },
+    "linear_wallet_refs": {
+      "audit-kraken-linear-wallet.py": "480c51bc475b60d8d3f8a3d885ba43eaa50c2f53",
+      "kraken-linear-wallet-audit.json": "0c653cd8099c2e987e4ad1a68b8ca7704f7b1fda"
+    },
+    "annual_coverage_refs": {
+      "acquire-kraken-annual.py": "d24ca729c86353f9252c76d9465c1b052d5b3e26",
+      "kraken-annual-source-manifest.json": "e59566dbf4e6d57dc6d7921f1167a1a21fdd7ec9",
+      "kraken-annual-coverage.py": "c613bf524c9ad42f7913efa02da755d8442dd6a8",
+      "kraken-annual-coverage-summary.json": "6573003b58e116e870ecd6420745fba1c1d3ab80",
+      "kraken-week-overlap-numeric.json": "534fa21e71dc18e794ac525173a49baeb644b135",
+      "kraken-instrument-current-summary.json": "5813f565457638bd9df2154ed82bedf270106025",
+      "acquire-book-analytics.py": "221b8fe494f15c945fe3fb252df15b1d0ccb46de",
+      "book-analytics-acquisition.json": "3567ff08cbb3619d654b8b6c36e28b598ddcad6f"
+    },
+    "actual_two_asset_chart_rows": 52560,
+    "actual_funding_rows": 17512,
+    "gaps_per_asset": 4,
+    "regime_minima_actual": true,
+    "official_dated_fee_notice": "2026-07-09",
+    "actual_current_instrument_readback": true,
+    "remaining": "Historical effective margin/contract changes and exact future time-of-knowledge, actual account tier, unreported historical fee discounts and exact execution remain unestablished."
+  },
+  "m2": {
+    "public_order_event_refs": {
+      "audit-kraken-public-events-v1-negative.py": "6c86b256da964a737c16c9976737ae496bd42d7f",
+      "audit-kraken-public-events-v2-negative.py": "0f9b1ee171fa612c219451cb486ecbf7b924d494",
+      "audit-kraken-public-events.py": "e292becafe546455f6cd38f04f4a463f529aa1e2",
+      "kraken-m2-source-receipt.json": "07cd78873038946ec95be6901c7719e0d3303943",
+      "kraken-m2-event-audit-summary.json": "c642a201ae52eca63e38484cb64e08e4fc6d5b76"
+    },
+    "actual_order_page_count": 1000,
+    "actual_executions_count": 30,
+    "order_page_truncated": true,
+    "observed_mark_uid_collision": true,
+    "actual_book_analytics_plan_ref": "748636bca9674ed825d0b9f61e4a62329249ce35",
+    "calibration_refs": {
+      "book-analytics-calibration.py": "745400e84d05f142b0e3526c0e4a50a062bd1934",
+      "analytics-calibration-fixed.json": "38437a1dfa1d7c670a5d7688a655440069a5f6a6"
+    },
+    "validation_ref": "5bf90705e27fcfb1e1a16b3ab71668db88336347",
+    "actual_time_buckets": 1344,
+    "independent_fraction_decomposition_checks": 10752,
+    "descriptive_coverage_arms_met": 11,
+    "arms_total": 16,
+    "eth_1m_bid_coverage": 0.747,
+    "eth_1m_ask_coverage": 0.685,
+    "scope": "Historical aggregate VWAP at exact standard order sizes and bid/ask, not true individual fills or full book. Holdout cost envelope failures preserved, cannot claim all conditions."
+  },
+  "m10_m9": {
+    "freeze_ref": "da5a1a919a4d0b25b078568a9551bd4556cd4bbf",
+    "refs": {
+      "kraken-cost-funded-integration.py": "efa74ce7bef00685d61f94c41b5eb0d63f09817f",
+      "integrated-cost-funding-summary.json": "63fb51a4ea3e0a9e1aea7db51aa1ce23ac953a4b",
+      "audit-integrated-cost-paths.py": "fe6c68db9566ea96222ac4dbfe36cdf6a31361c3",
+      "integrated-cost-funding-direct-audit.json": "ab66299e4f7e756b2336c9213f6c932ca16e383d"
+    },
+    "actual_virtual_price_proxy_cases": 64,
+    "actual_virtual_price_proxy_orders": 1248,
+    "actual_ledger_events": 22752,
+    "exact_reopen_duplicates": 22752,
+    "independent_direct_checks": 48448,
+    "absolute_size_controls_exact": true,
+    "qualified_strategies": 0
+  },
+  "private_evidence": {
+    "bundle_sha256": "5c99d868ce728cc39cb4b92ce589ccd5c3d1ffcf522ceb4d8238f5f62d658aa9",
+    "actual_files": 53,
+    "byte_exact_private_fresh_restore": true,
+    "catalog_version": 6,
+    "catalog_sha256": "65d718c10dbf2d0ffa9b9a7eed73a970361c4a84a6d3539953f126c9f5860676",
+    "catalog_fresh_restore_exact": true
+  },
+  "disposition": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "G2": "HOLD",
+    "formal_M0_M11": "NOT_ACCEPTED"
+  },
+  "scope": "Actual convergence of existing product criteria, not new formal gate, not formal acceptance. Important remaining independent scientific isolation, historically applicable full contract and exact execution truth or supported calibrated bounds, validated owner-only remote product route, same-scope formal native performance. User controls access and no spending/real trades.",
+  "qualified_strategies": 0,
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
