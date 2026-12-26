@@ -1,0 +1,32 @@
+{
+  "status": "L1_PROSPECTIVE_DISPLAYED_DEPTH_DIAGNOSTIC",
+  "date": "2026-12-26",
+  "scope": "Two Kraken public linear perpetuals, four actual snapshots each; no real orders, account, or historical fill claim",
+  "sampling": {
+    "snapshots_per_asset": 4,
+    "minimum_per_asset_elapsed_seconds": 60,
+    "target_seconds": 70,
+    "maximum_pair_elapsed_seconds": 100,
+    "source_age_max_ms": 5000,
+    "stop_on_access_denial": true
+  },
+  "cases": {
+    "sizes_USD": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "directions": [
+      "bid",
+      "ask"
+    ],
+    "pairs_per_asset": 3,
+    "total_planned": 48
+  },
+  "comparison": "For each pair freeze quantity from the earlier snapshot mid, rounded down by fixed current lot; preserve the same quantity for later book. Compute exact displayed-level walk for both full and top20, same-size coverage and arrival VWAP (only comparable when completely filled); separate mid movement from own-time depth cost and total arrival cost relative to earlier mid. Reconcile identity using Fraction. Compare against the already frozen earlier historical P95 cost envelope, without changing it. No latency distribution, queue, executable impact or profit inference.",
+  "control": "If source time, symbol, grid, uniqueness, uncrossed positive book, freshness, or observed pair time out of bounds reject affected comparison; no interpolation, no replacement snapshot.",
+  "source": "https://docs.kraken.com/api-reference/market-data/get-orderbook",
+  "prior_cost_calibration_ref": "38437a1",
+  "real_orders": 0
+}
