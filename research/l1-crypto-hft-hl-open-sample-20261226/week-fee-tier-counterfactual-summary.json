@@ -1,0 +1,15 @@
+{
+  "cutoff_and_window_controls": 13,
+  "event_checks": 327936,
+  "flat_controls": 8,
+  "highest_modeled_tier": 2,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scenarios_reaching_above_base": 4,
+  "scope": "Current public base taker tier table, strict > thresholds, prior 14 UTC days volume, empty prehistory, no spot/staking/referral/HIP3/builder fee. Exact fixed-path accounting counterfactual, not a decision rerun, no historical applicability or real capacity proof.",
+  "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+  "static_proxy_orders": 644,
+  "status": "L1_CURRENT_RULE_FIXED_PATH_VOLUME_TIER_COUNTERFACTUAL",
+  "utc_day_tier_transitions": 6
+}
