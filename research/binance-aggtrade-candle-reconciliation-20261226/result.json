@@ -1,0 +1,66 @@
+{
+  "aggregate_id_gap_transitions": 0,
+  "aggregate_ids_nonincreasing": 0,
+  "aggregate_trade_rows": 946860,
+  "field_comparison": {
+    "base_volume": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-8"
+    },
+    "close": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-8"
+    },
+    "high": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-8"
+    },
+    "low": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-8"
+    },
+    "open": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-8"
+    },
+    "quote_volume": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-16"
+    },
+    "taker_buy_base": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-8"
+    },
+    "taker_buy_quote": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0E-16"
+    },
+    "trade_count": {
+      "different_minutes": 0,
+      "exact_minutes": 1440,
+      "max_abs_difference": "0"
+    }
+  },
+  "matched_minutes": 1440,
+  "minute_bars_reconstructed": 1440,
+  "missing_minutes": 0,
+  "official_bars": 1440,
+  "raw_rows_returned": 0,
+  "real_orders": 0,
+  "scope": "aggregate trades not individual maker/taker fills or full depth, exact source sample only; no live availability/execution claim",
+  "source_pins": {
+    "agg": "0737ae1f13ec7f33177e711df06cc43cc64406c2a18929053aa29f248c33ea95",
+    "kline": "272e8a94ed31485f561a5f17e2b449def29e9902ed2d1eaa7f04b9d6d14740da"
+  },
+  "status": "L1_ACTUAL_AGGTRADE_KLINE_RECONCILIATION",
+  "timestamps_regressions": 0,
+  "unexpected_minutes": 0
+}
