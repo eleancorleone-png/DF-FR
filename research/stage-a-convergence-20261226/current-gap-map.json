@@ -1,0 +1,166 @@
+{
+  "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
+  "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
+  "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
+  "previous_map_ref": "175058e249194d5a3480a5b0ae2900f1312aef61",
+  "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+  "dimensions": [
+    {
+      "id": "M0",
+      "status": "SCOPED",
+      "observed": "4h fixed two policies use prior close only in 64 actual proxy cases; prior native minute/5s feed and latency controls retained.",
+      "remaining": "Independent complete generator frequency and L3 check.",
+      "refs": [
+        "deaf0877632eaf6cec97c2adedd2aed26d6220f8",
+        "a6b6f47d47813d94b8d89bc24ed6ae64fd981d2e",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M1",
+      "status": "PARTIAL_MORE_OFFICIAL_SOURCE",
+      "observed": "Official two perpetuals each 8760 trade/mark/spot hours; current instrument specs exact; public order/mark/print events, duplicate mark UID failure found; actual funding gaps 4 each.",
+      "remaining": "Historic publication time, full rule effective intervals, no missing funding imputation.",
+      "refs": [
+        "e44c9aac07caad2422234a3dd20c553b4e9b0170",
+        "f99d7d3c1970acc36dfee168b8d08143a9709d23",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M2",
+      "status": "PARTIAL_ACTUAL_SIZE_COST_CALIBRATION",
+      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page.",
+      "remaining": "Actual fills/queue/impact, aggregate semantics and later failing cost envelope, independently qualified retained calibration. No orderbook restoration from truncated page.",
+      "refs": [
+        "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
+        "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
+        "a6b6f47d47813d94b8d89bc24ed6ae64fd981d2e",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M3",
+      "status": "PARTIAL_DATED_PUBLISHED_STANDARD_RATE",
+      "observed": "Kraken dated July9 new futures rate table, bound virtual isolated small-tier scenario, explicit large-cap uniform hypothetical fee, actual current rules and cost ledger.",
+      "remaining": "Full historical applicable rule/fee schedule continuity, special eligibility/account tiers and precision; no private account read.",
+      "refs": [
+        "fe2edb621b798043eef25ab8f8364551cdbb5f20",
+        "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
+        "b506fd269632174bf8c15305cdb22c3c3e09579b",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M4",
+      "status": "PARTIAL_DIRECT_ABSOLUTE_FUNDING",
+      "observed": "Official per-unit absolute rate supports direct signed time-based virtual cash flow, 6 actual week paths/1068 events + 4200 independent linear wallet checks, current mark/margin readback.",
+      "remaining": "Historical effective rule/margin and exact publication-time binding, 4 missing hours/asset, actual liquidation mechanics; current maintenance and older stress are not historic truth.",
+      "refs": [
+        "2a0b49bed6ec5ba19180fd777d35c440c121bf1c",
+        "c158980483f63c2a3faacc64fb8cd1c344942f45",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M5",
+      "status": "HOLD_FULL_NARROWED_SOURCE_GAP",
+      "observed": "Direct absolute funding, dated fee notice, official year mark/spot/trade and actual historical quote-cost calibration, failure retained.",
+      "remaining": "No fully verified historical execution and rule contract; 5 of 16 later cost envelopes miss scoped diagnostic target; independent formal review/holdout remains.",
+      "refs": [
+        "c158980483f63c2a3faacc64fb8cd1c344942f45",
+        "3aaf8ec9e9e1c63b1dbd3eeceb5378cd6fe8e2d0",
+        "f59aece61785a2fead842b164ddfe5169165fd26",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M6",
+      "status": "PARTIAL_ANNUAL_OFFICIAL_COVERAGE",
+      "observed": "Two official perpetuals 52,560 complete chart hours; 17,512 recorded funding hours; fixed ordinary regime minima all met and positive/negative funding days; later depth proxy class coverage uneven.",
+      "remaining": "4 gaps per asset, full historical depth and source timing, final untouched independent holdout; no claim market-wide representativeness.",
+      "refs": [
+        "865cebe7b69f053cc55e4634df1af073909f5766",
+        "23107161ada9bdc7d75c700c2bc626c63e62c694",
+        "6af84cc931eb44bef98b0f21a21cd692b1a93753",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M7",
+      "status": "SCOPED_NUMERIC_PASS_FORMAL_HOLD",
+      "observed": "Actual prior 100×120804 native runs; no repeat just for speed.",
+      "remaining": "Same verified market/fee/rule contract, matched cold/warm formal runs and evidence.",
+      "refs": [
+        "f6450db1bbe530d4aab4890c4f83ce6c8c7866f6",
+        "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+        "e728fe08f46fc0da0a1494ff5d84303965a8aa3",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M8",
+      "status": "SCOPED_NUMERIC_PASS_FORMAL_HOLD",
+      "observed": "Prior 1/2/4 native exact, four catalog 100 workloads exact; actual local checkpoint recovery and no dup.",
+      "remaining": "Formal same-workload 1/2/4 cold/warm and isolated failures with full verified market scope.",
+      "refs": [
+        "b1e8ec4fe9517a601b01e06639c663f4fcf1d613",
+        "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+        "006cb9f89f049def532d05950dbf90fcb9924768",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M9",
+      "status": "PARTIAL_ACTUAL_INTEGRATED_DATAFLOW",
+      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained.",
+      "remaining": "Actual supported native market-semantic full chain, independent L3 negative controls and formal product qualification.",
+      "refs": [
+        "b8db95a7f91f0a67a649710f5b7e080c2e2a374c",
+        "f99d7d3c1970acc36dfee168b8d08143a9709d23",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M10",
+      "status": "PARTIAL_NEW_REAL_SIZE_COST_EVIDENCE",
+      "observed": "Real official four size buckets, matched fixed absolute path across four caps, relative paths cost differences and actual high-size envelope counterexamples.",
+      "remaining": "Historical exact fees/tier, book/queue and capacity truth, formal independent M10-A/B qualification.",
+      "refs": [
+        "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
+        "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+        "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M11",
+      "status": "LOCAL_RUNNING_HTTP_CONTROL_PARTIAL_REMOTE_HOLD",
+      "observed": "Actual running process pause/resume/terminate, 100 real prior native outputs restored and direct audit, crash unknown state; seven-domain local HTTP form control exercised using synthetic authenticated test identity.",
+      "remaining": "Actual private Owner route and real mobile/desktop render, real authenticated identity and backend binding plus full M11 acceptance. Owner private test approval pending.",
+      "refs": [
+        "07ebc39edf542936ca4d5ceccb09a111219c1e8e",
+        "50e67b89bd0e5b4aa3ae141521003bde03cc92f0",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    },
+    {
+      "id": "M12",
+      "status": "LONG_TERM_NOT_A_MANDATORY_GATE",
+      "observed": "Programmatic prior exploratory results retained; no new algorithm families during convergence.",
+      "remaining": "Defer full M12 evolution research until appropriate.",
+      "refs": [
+        "bedbb2f23266cf3b9d91ceafd4b09727a7293973",
+        "23107161ada9bdc7d75c700c2bc626c63e62c694",
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+      ]
+    }
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "qualified_strategies": 0,
+  "real_orders": 0,
+  "raw_rows_public": 0,
+  "next_independent_work": "Formal data/contract applicability and actual observed execution envelope, private console approval if received, formal isolation and integrated native workflow. Do not insist on positive strategies or repeat completed benchmark without new evidence."
+}
