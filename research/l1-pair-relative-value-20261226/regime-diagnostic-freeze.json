@@ -1,0 +1,9 @@
+{
+  "status": "L1_FIXED_MECHANISM_DIAGNOSTIC",
+  "trigger_refs": [
+    "87259afd1b3fb596b0b3441bb30921ba93baf466",
+    "cddd5f855d0de8874250fbb1af4cd344c394b5dc"
+  ],
+  "question": "Is the apparent reversal/continuation relationship stable across disjoint date cohorts, independently of virtual account compounding and cost?",
+  "protocol": "Use identical prior-only 30-day log ratio standardized value, extreme abs(z)>=2, fixed seven calendar day forward relative log price change, direction sign(z) as continuation. For each segment, select nonoverlapping extreme observations chronologically, at least 7 days apart, only complete outcome inside that segment; no threshold/holding variation. Compute count, mean/median oriented log change, sign fraction, additive sign/median after removing most positive observation. Compare mean oriented 7-day return to same nonoverlap grid unconditional log ratio change (absolute not direction-matched), not a causal baseline. Compare aligned overlap date signal signs and oriented outcome signs across spot vs perp prices; do not count these as independent time samples. Use earlier/later Kraken non-overlap and TikTape earlier/later original segments; all retrospective. No execution, no strategy promotion, no inferential statistics claims with small/correlated samples. Where zero volume or missing prior dates, reject signal."
+}
