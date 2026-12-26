@@ -1,0 +1,15 @@
+{
+  "changed_quantity_paths": 8,
+  "events": 327936,
+  "independent_depth_cost_checks": 644,
+  "paired_cases": 16,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scope": "Recomputed static visible depth and adverse price adjustment with exact Fractions. Observed quote-print empirical P95 is used only as deterministic stress; same week as exploration, no causal fill attribution or guarantee, no actual market execution.",
+  "status": "L1_OBSERVED_ERROR_STRESS_INDEPENDENT_ACCOUNTING_CHECK",
+  "stressed_final_sample_equity_equal": 4,
+  "stressed_final_sample_equity_higher": 0,
+  "stressed_final_sample_equity_lower": 12,
+  "unknown_final_sample_equity": 0
+}
