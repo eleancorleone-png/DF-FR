@@ -1,0 +1,76 @@
+{
+  "first": {
+    "duplicate_requests_no_new_effect": 0,
+    "durable_posts": 720,
+    "new_posts": 720,
+    "raw_rows_public": 0,
+    "real_orders": 0,
+    "reconciliation": "PASS",
+    "scenarios": [
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "4.514030",
+        "not_full_account_nav": true,
+        "sign": -1,
+        "virtual_initial_nominal_scale": 1000
+      },
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "-4.514030",
+        "not_full_account_nav": true,
+        "sign": 1,
+        "virtual_initial_nominal_scale": 1000
+      },
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "45.140301",
+        "not_full_account_nav": true,
+        "sign": -1,
+        "virtual_initial_nominal_scale": 10000
+      },
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "-45.140301",
+        "not_full_account_nav": true,
+        "sign": 1,
+        "virtual_initial_nominal_scale": 10000
+      },
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "451.403014",
+        "not_full_account_nav": true,
+        "sign": -1,
+        "virtual_initial_nominal_scale": 100000
+      },
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "-451.403014",
+        "not_full_account_nav": true,
+        "sign": 1,
+        "virtual_initial_nominal_scale": 100000
+      },
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "4514.030135",
+        "not_full_account_nav": true,
+        "sign": -1,
+        "virtual_initial_nominal_scale": 1000000
+      },
+      {
+        "events": 90,
+        "hypothetical_funding_cashflow_quote": "-4514.030135",
+        "not_full_account_nav": true,
+        "sign": 1,
+        "virtual_initial_nominal_scale": 1000000
+      }
+    ],
+    "scope": "L1 funding-only hypothetical fixed quantities; no fill, trading strategy, margin/liquidation, fees/slippage, or complete risk ledger",
+    "source_sha256": "725c75a01937c9f43fa5afae9d8a1637bb5185f84b445bfa982d3a0f69132072"
+  },
+  "reopen": {
+    "duplicate_requests_no_new_effect": 720,
+    "durable_posts": 720,
+    "new_posts": 0,
+    "scenario_results_exact": true
+  }
+}
