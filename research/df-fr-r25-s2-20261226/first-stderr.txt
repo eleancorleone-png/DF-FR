@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/df-fr-s2/registry.py", line 95, in <module>
+    if __name__=="__main__":print(canon(main(pathlib.Path(sys.argv[1]).resolve())).decode())
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/df-fr-s2/registry.py", line 73, in main
+    s=compile_sources(repo);v=registry(*s)
+                              ^^^^^^^^^^^^
+  File "/tmp/df-fr-s2/registry.py", line 54, in registry
+    for r in old:add(r,"FR015","GENERATION")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/df-fr-s2/registry.py", line 50, in add
+    need(all(p in seen for p in r["parents"]),"PARENT_UNKNOWN")
+  File "/tmp/df-fr-s2/registry.py", line 14, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: PARENT_UNKNOWN
