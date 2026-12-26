@@ -1,0 +1,28 @@
+{
+  "status": "L1_ACTUAL_MECHANISM_COUNTEREVIDENCE",
+  "freeze_ref": "4f3d062ba80572e59db735cdcc10ccb8b6333e17",
+  "refs": {
+    "regime-diagnostic.py": "5aceea80c0e90ef23ad748c55e90c724a7595a93",
+    "regime-diagnostic.json": "84a1f05048c18679513f0485cb9f714bed9d1f38"
+  },
+  "prior_pair_receipt": "87259afd1b3fb596b0b3441bb30921ba93baf466",
+  "kraken_transfer_receipt": "cddd5f855d0de8874250fbb1af4cd344c394b5dc",
+  "actual_nonoverlap_events": {
+    "tiktape_earlier": 5,
+    "tiktape_later": 8,
+    "kraken_earlier": 12,
+    "kraken_overlap": 15,
+    "kraken_later": 3
+  },
+  "kraken_later_mean_oriented_log_change": -0.00548,
+  "shared_date": {
+    "both_valid_days": 305,
+    "both_extreme_complete_outcome_days": 35,
+    "signal_sign_agreement": 35,
+    "oriented_outcome_sign_agreement": 35
+  },
+  "interpretation": "The overlapping venues reproduce the same directional classification on all 35 common extreme days, not independent market evidence. The prior opposite-control effect reverses in later disjoint prices; only three nonoverlapping later events and no superiority claim. Keep distinct research asset as failed/unstable evidence, no forced strategy substitution. Future prospective validation only with meaningful new observations.",
+  "qualified_strategies": 0,
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
