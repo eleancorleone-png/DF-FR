@@ -1,0 +1,103 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_MARKED_EQUITY_PROJECTION",
+  "PRD": "V0.9 unchanged",
+  "source": {
+    "i2b": "91625912f0d1e57dc38cf83ee4f9c7dcb3e44be0",
+    "i2b_result_blob": "11a5209c2ee5ef2242e02a79566eb9bc20a7c3cb",
+    "panel_blob": "37005069fdf965c787a8e2ecea652f786c8607d5",
+    "parts_blob": "03e35c98c1efbf6b816d1fbaec8e7ad507a5c7d1",
+    "i4a": "b999c4975e73edecaf9a43486785dc849bd51b1f",
+    "i4a_projection_sha256": "f860fd9f9828ad129dbcf9426436a0e2480dd7fd541884510b7f0bdc13759bf6",
+    "fr049_metric_sha256": "eb0a3d3aab55830518f7d9a088a771e29dfb96e0672037125fddeecb36debf04"
+  },
+  "actual": {
+    "computed_arms": 3,
+    "decision_minutes": 360,
+    "marked_equity_points": 363,
+    "includes_initial_and_warmup": true,
+    "independent_fraction_reconstruction": "all cash/base/fee/marked-equity points and exhaustive drawdown reference exact",
+    "negative_controls": {
+      "passed": 10,
+      "scope": [
+        "archive tamper",
+        "duplicate case",
+        "duplicate time",
+        "hold",
+        "missing mark",
+        "zero mark",
+        "repinned wrong fee",
+        "wrong currency",
+        "zero initial",
+        "zero denominator"
+      ]
+    },
+    "repeat_same_process_byte_equal": true,
+    "formal_active_esa": 0,
+    "real_orders": 0,
+    "real_market_data": false,
+    "engine_reruns": 0
+  },
+  "arms": [
+    {
+      "name": "positive",
+      "end_equity": "4995.5898",
+      "fee": "4.2002",
+      "max_drawdown_fraction": "22051/25000000",
+      "peak_ms": 1735862400000,
+      "trough_ms": 1735869360000,
+      "net_return_fraction": "-0.00088204"
+    },
+    {
+      "name": "counter",
+      "end_equity": "4995.465295",
+      "fee": "4.699705",
+      "max_drawdown_fraction": "946941/1000000000",
+      "peak_ms": 1735862400000,
+      "trough_ms": 1735869480000,
+      "net_return_fraction": "-0.000906941"
+    },
+    {
+      "name": "cash",
+      "end_equity": "5000",
+      "fee": "0",
+      "max_drawdown_fraction": "0",
+      "net_return_fraction": "0",
+      "actual_no_orders_or_fills": true
+    }
+  ],
+  "root_crosscheck_source": [
+    {
+      "arm": "positive",
+      "end_equity": "4995.5898",
+      "fee": "4.2002",
+      "return_fraction": -0.00088204,
+      "fills": 22,
+      "orders": 45
+    },
+    {
+      "arm": "counter",
+      "end_equity": "4995.465295",
+      "fee": "4.699705",
+      "return_fraction": -0.000906941,
+      "fills": 29,
+      "orders": 73
+    },
+    {
+      "arm": "cash",
+      "end_equity": "5000",
+      "fee": "0",
+      "return_fraction": 0,
+      "fills": 0,
+      "orders": 0
+    }
+  ],
+  "output": {
+    "full_bytes": 41744,
+    "full_sha256": "fb5908d646327cc7f31e844b2c303d44a6c8299e00eb842fc642c03b3dbe5898",
+    "bundle_sha256": "348e9d67d8a279eb49c3947a4b2420c0da4b2d6a023e844e2d60f1b3a9f51f2d",
+    "projection_sha256": "27a16b141d18339d414865adf2fb3cc90e4d1967dbbd59caf0891adb92a401cf",
+    "execution_script_sha256": "194df09ef81ece02d27c927ea21853f3e8c4af559d590674ec800e2570ff0da9"
+  },
+  "projection": "I4A additive three marked_equity_v1 drilldowns; other domains unchanged; deleting additive fields reproduces original projection. No actual browser deployment.",
+  "limits": "Actual prior synthetic 120-minute scenarios; a 5000-unit virtual account per arm, 1-minute close frozen labels; fills after decision, post-fill/post-fee marked equity, not realtime executable value or intraminute drawdown, no final liquidation. HOLD/NOT_RUN distinct from zero. Sharpe UNKNOWN, spot funding N/A, win rate/rank NOT_RUN. M9/M11/M10/A/G2 formal HOLD; no real trade, real strategy claim or paid resources."
+}
