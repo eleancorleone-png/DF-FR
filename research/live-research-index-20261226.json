@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T11:53:32.921Z",
+  "updated_utc": "2026-12-26T11:54:48.942Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -584,6 +584,12 @@
       "ref": "281150d9d24adb98c8f43b31f4c1d24a7aee3bdf",
       "path": "research/stage-a-convergence-20261226/kraken-dated-margin-reconcile-summary.json",
       "scope": "May15 2026 official announcement of IM ceiling change and tranche tier arrangement; 96 actual current API/table field matches, 318 mathematical checks, 82 blind-cliff counterexamples. Historical MM or exact activation not established."
+    },
+    {
+      "name": "Prospective minute-lag actual book and native IOC counterexample",
+      "ref": "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0",
+      "path": "research/stage-a-convergence-20261226/forward-book-latency-native-receipt.json",
+      "scope": "6 observed adjacent pairs, 48/48 fixed-size later native virtual IOC, 284 fills, 192 exact level checks; 23/48 arrival envelope misses within later own-depth envelope, max 6.27bps change. Not distribution or real fills."
     }
   ],
   "active": [
@@ -651,7 +657,7 @@
       "name": "Stage A convergence",
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-      "remaining_ref": "7fffc6704934e9e90f120974dc3baaaf78fa7e5a"
+      "remaining_ref": "af6a525238be6b47ae57daba74e6c5eb9da37012"
     },
     {
       "name": "Official current funding-rate timestamp boundary observation",
@@ -670,7 +676,7 @@
     "remaining_specific": {
       "historical_fee_rules": "Kraken July9 dated futures fee table supports scoped declared standard scenario; still historical full account-tier/rule schedule unavailable.",
       "historical_margin_and_liquidation": "Current public margin and official absolute funding supported; new official requery exactly matched 17,512 existing annual records with same four missing hours per asset; dated changelog does not establish interval coverage, causal attribution or historical margin rules. Fixed path timestamp ambiguity changed 48 funding sums but not sign or rank in this interval; current prospective boundary observation pending. Official dated May15 margin change narrows IM regime boundary; old full tiers, exact activation and historical MM continuity still unknown.",
-      "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established.",
+      "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established. New actual minute-lag six-pair native challenge shows own-mid depth envelope is not arrival-price envelope; separate observed market movement and depth. Historical true fill and impact unestablished.",
       "formal_acceptance": "Convergence started; strong actual official source and price/cost/funding integrated proxy evidence, no formal L2/L3 or full stage A.",
       "console": "Actual local and hosted private seven-domain console, verified Owner login, D1 synthetic actual control and persistence, Android physical handset render and matching state display. Research backend authority/binding and full M11 acceptance HOLD; handset control not directly exercised."
     }
