@@ -1,0 +1,37 @@
+[
+  {
+    "bytes": 116931257,
+    "kind": "week_trade",
+    "license": "cc-by-nc-4.0",
+    "revision": "7f633ae3359405da4215c6a9099dc8da8671a53b",
+    "sha256": "c2f0cdd8f1f1b62b2b6ea671cf6c4565663d99d03475830ca7f87acb40f38b86",
+    "source": "https://huggingface.co/datasets/cryptohftdata/hyperliquid-perps-top10/resolve/7f633ae3359405da4215c6a9099dc8da8671a53b/week/trades/BTC.parquet"
+  },
+  {
+    "kind": "funding",
+    "request": {
+      "coin": "BTC",
+      "endTime": 1796860799999,
+      "startTime": 1796256000000,
+      "type": "fundingHistory"
+    },
+    "rows": 168,
+    "sha256": "7fc7654d6d00fd176cb64a7bcb86d9d66d05e65eb41bfca535667e5663c02366",
+    "source": "https://api.hyperliquid.xyz/info"
+  },
+  {
+    "kind": "candle",
+    "request": {
+      "req": {
+        "coin": "BTC",
+        "endTime": 1796860799999,
+        "interval": "1h",
+        "startTime": 1796256000000
+      },
+      "type": "candleSnapshot"
+    },
+    "rows": 168,
+    "sha256": "028b3f0d2b5b0cd59bfec697fbcddeb307e636c2d0a1958ff610ea227b4f0086",
+    "source": "https://api.hyperliquid.xyz/info"
+  }
+]
