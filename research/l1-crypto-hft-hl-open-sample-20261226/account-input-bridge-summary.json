@@ -1,0 +1,11 @@
+{
+  "bridge_sha256": "615069b94137defb8284e5c16b788bf79c857464a781c460016b7fa4876d4a94",
+  "decisions": 21,
+  "final_valuation": 1,
+  "funding_pairs": 23,
+  "initial_settlement_missing": 1,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Hourly signals, 60s hypothetical arrival using prior received static book and mark; distinct prior oracle proxy for funding, true settlement oracle not known. CryptoHFTData CC BY-NC 4.0.",
+  "status": "L1_CAUSAL_ACCOUNT_INPUT_BRIDGE"
+}
