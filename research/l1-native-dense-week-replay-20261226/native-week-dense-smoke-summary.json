@@ -1,0 +1,46 @@
+{
+  "actual_native_book_callbacks": 40264,
+  "aggregate_policy_results": [
+    {
+      "fills": 0,
+      "mean_observed_terminal_return_proxy": 0.0,
+      "orders": 0,
+      "policy": "cash",
+      "scenarios": 1
+    },
+    {
+      "fills": 2,
+      "mean_observed_terminal_return_proxy": -0.0762478119569261,
+      "orders": 2,
+      "policy": "hold",
+      "scenarios": 1
+    },
+    {
+      "fills": 87,
+      "mean_observed_terminal_return_proxy": -0.06915351765831676,
+      "orders": 82,
+      "policy": "trend",
+      "scenarios": 1
+    },
+    {
+      "fills": 92,
+      "mean_observed_terminal_return_proxy": -0.044637252369973526,
+      "orders": 80,
+      "policy": "reversion",
+      "scenarios": 1
+    }
+  ],
+  "cases_matched": 4,
+  "cases_planned": 4,
+  "checked_funding_and_fills": 853,
+  "elapsed_seconds": 8.529100190000008,
+  "error_count": 0,
+  "exact_sparse_path_matches": 4,
+  "peak_process_rss_kib": 414800,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "remaining_positions": 0,
+  "scope": "Entire supplied week with 10066 observed minute-book updates per job, 14 invalid observations excluded explicitly, 168 fixed hourly decisions unchanged and 168 paid funding events; four frozen long/flat exploratory controls, no qualified strategy/OOS or profit inference. Native virtual fills with no boundary funding updates; external single ledger posts prior-index funding proxy and gates later entry based on lesser native/adjusted equity. No continuous liquidation or exact settlement truth.",
+  "skipped_stale_or_missing_minute_inputs": 14,
+  "status": "L1_NATIVE_DENSE_WEEK_REPLAY_SAME_HOURLY_POLICY"
+}
