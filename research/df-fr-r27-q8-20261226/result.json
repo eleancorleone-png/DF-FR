@@ -1,0 +1,32 @@
+{
+  "distinct_next_funding_timestamps": 1,
+  "distinct_predicted_rates": 42,
+  "event_ahead_of_receive_rows": 0,
+  "event_regressions": 0,
+  "exchange_event_only_future_receive": 3,
+  "exchange_event_only_selection_differs": 3,
+  "formal_m4": "HOLD",
+  "max_receive_age_ns": 1069573067,
+  "minute_cutoffs": 59,
+  "minute_cutoffs_with_prior_observation": 59,
+  "next_funding_not_future_at_receive_rows": 0,
+  "null_counts": {
+    "estimated_settle_price": 0,
+    "event_time": 0,
+    "funding_rate": 0,
+    "index_price": 0,
+    "mark_price": 0,
+    "next_funding_time": 0,
+    "received_time": 0,
+    "symbol": 0
+  },
+  "raw_values_exported": false,
+  "receive_regressions": 0,
+  "row_groups": 1,
+  "rows": 3527,
+  "settled_funding_events_established": 0,
+  "source_bytes": 98300,
+  "source_sha256": "10786dab45241a1cdf185b9edd390d8618d01c72ffb43d99141eed8c26f380bc",
+  "stale_over_5s": 0,
+  "status": "SCOPED_MARK_PRICE_PREDICTED_FUNDING_ONLY"
+}
