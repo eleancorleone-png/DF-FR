@@ -1,0 +1,20 @@
+[
+  {
+    "bytes": 28683,
+    "kind": "kline",
+    "received_utc": "2026-12-26T06:34:26.336357+00:00",
+    "sha256": "5f06b724aadc11afd423b72d6db5c2ec753aecbb8184d2835d4fad6e9892811b",
+    "source": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=200",
+    "started_utc": "2026-12-26T06:34:23.781426+00:00",
+    "status": "RECEIVED_PRIVATE"
+  },
+  {
+    "bytes": 927,
+    "kind": "book",
+    "received_utc": "2026-12-26T06:34:28.086516+00:00",
+    "sha256": "2aab0741409025d9a9a86f98b1d0d7dd7f276443d192f3d01617daed9f88347b",
+    "source": "https://fapi.binance.com/fapi/v1/depth?symbol=BTCUSDT&limit=20",
+    "started_utc": "2026-12-26T06:34:26.336381+00:00",
+    "status": "RECEIVED_PRIVATE"
+  }
+]
