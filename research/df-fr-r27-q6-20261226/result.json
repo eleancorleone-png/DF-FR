@@ -1,0 +1,52 @@
+{
+  "dataset_storage_bytes": 149890169,
+  "date_count": 250,
+  "days_with_observations": {
+    "index_equal": 0,
+    "index_regress": 0,
+    "time_equal": 250,
+    "time_regress": 0
+  },
+  "first_date": "2017-01-02",
+  "last_date": "2017-12-29",
+  "market_session_completeness": "UNKNOWN",
+  "months": {
+    "2017-01": 21,
+    "2017-02": 20,
+    "2017-03": 23,
+    "2017-04": 18,
+    "2017-05": 21,
+    "2017-06": 21,
+    "2017-07": 21,
+    "2017-08": 22,
+    "2017-09": 21,
+    "2017-10": 22,
+    "2017-11": 21,
+    "2017-12": 19
+  },
+  "order_book_replay": "NOT_RUN",
+  "raw_rows_exported": 0,
+  "row_checks": {
+    "index_equal": 0,
+    "index_regress": 0,
+    "rows": 9869579,
+    "time_equal": 406974,
+    "time_regress": 0
+  },
+  "rows_per_day": {
+    "max": 110445,
+    "median": 37260.5,
+    "min": 9546
+  },
+  "source": {
+    "author": "Adam Marsza\u0142ek",
+    "bytes": 152759953,
+    "doi": "10.17632/3g4mhdp899.1",
+    "license": "CC BY 4.0",
+    "name": "WSELOB-2017 PEKAO",
+    "sha256": "3c418a55a492ebe2e39c8513cd7fc7e3e6827dc1a176af09fdcaad9f3485bae6"
+  },
+  "status": "SCOPED_ALL_ROWS_PHYSICAL_PROFILE",
+  "time_unit_semantics": "UNKNOWN",
+  "weekend_dates": 0
+}
