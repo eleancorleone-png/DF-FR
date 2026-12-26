@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T09:13:29.580Z",
+  "updated_utc": "2026-12-26T09:22:59.839Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -356,6 +356,18 @@
       "ref": "b506fd269632174bf8c15305cdb22c3c3e09579b",
       "path": "research/l1-venue-rule-effective-time-20261226/venue-rule-effective-time-summary.json",
       "scope": "336 historical resolutions explicitly unknown, 336 declared current-rule counterfactuals, strict historical mode no native call; actual counterfactual native path matches."
+    },
+    {
+      "name": "Long-horizon separate-source BTC/ETH economics and fixed turnover refinement",
+      "ref": "23107161ada9bdc7d75c700c2bc626c63e62c694",
+      "path": "research/l1-tiktape-long-horizon-transfer-20261226/receipt.json",
+      "scope": "17520 complete hourly BTC/ETH sample rows and rates, official fixed day 48 exact, 5836 price-proxy cases and 2920 fixed4h refinements; all full-period noncash aggregate returns negative, no native fills or historic fee truth"
+    },
+    {
+      "name": "Source anomaly and prior-only historical risk forecast transfer",
+      "ref": "f59aece61785a2fead842b164ddfe5169165fd26",
+      "path": "research/l1-tiktape-long-horizon-transfer-20261226/variance-and-source-validity-receipt.json",
+      "scope": "BTC March31 23 zero-volume hours; 692 valid variance predictions, 8 unavailable, later QLIKE worse both assets, original economic sign robust to conservative exclusion"
     }
   ],
   "active": [
