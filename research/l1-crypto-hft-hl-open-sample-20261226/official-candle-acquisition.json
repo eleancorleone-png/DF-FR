@@ -1,0 +1,18 @@
+{
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "received_utc": "2026-12-26T07:09:58.568523+00:00",
+  "request": {
+    "req": {
+      "coin": "BTC",
+      "endTime": 1796428799999,
+      "interval": "1h",
+      "startTime": 1796342400000
+    },
+    "type": "candleSnapshot"
+  },
+  "rows": 24,
+  "sha256": "b2caa00035c9c9673607057789c274ba62f6a4ff9c31a4a6930de18a8f970878",
+  "source": "https://api.hyperliquid.xyz/info",
+  "status": "PUBLIC_READ_ONLY_CANDLE_HISTORY"
+}
