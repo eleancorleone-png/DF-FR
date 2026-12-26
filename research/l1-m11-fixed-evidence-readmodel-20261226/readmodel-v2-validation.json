@@ -1,0 +1,57 @@
+{
+  "actual_pending_targets": 3,
+  "exact_repeat": true,
+  "negative_controls": [
+    {
+      "case": "actual evidence tamper",
+      "reason": "joint: blob mismatch"
+    },
+    {
+      "case": "joint candle mismatch",
+      "reason": "joint candle count"
+    },
+    {
+      "case": "scope qualification falsely promoted",
+      "reason": "new evidence qualification conflict"
+    },
+    {
+      "case": "wrong transfer binding",
+      "reason": "transfer lineage"
+    },
+    {
+      "case": "fake positive capital hurdle",
+      "reason": "carry limitation conflict"
+    },
+    {
+      "case": "future early score",
+      "reason": "carry freeze lineage"
+    },
+    {
+      "case": "incorrect forecast lineage",
+      "reason": "carry freeze lineage"
+    },
+    {
+      "case": "real orders conflict",
+      "reason": "joint: real order boundary"
+    },
+    {
+      "case": "baseline native rerun mismatch",
+      "reason": "panel count conflict"
+    },
+    {
+      "case": "carry forecast omitted from pending index",
+      "reason": "carry forecast not indexed"
+    },
+    {
+      "case": "missing current joint observation",
+      "reason": "missing or extra evidence"
+    }
+  ],
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Actual fixed local read-only projection extends previous snapshot; not true live console, remote controls or formal M11.",
+  "status": "L1_UPDATED_FIXED_EVIDENCE_READMODEL",
+  "summary_sha256": "25406c1c5e4ae1a8e1670c56f0edb1cb22bc42dc170b534c47d3256653910ec6",
+  "verified_fixed_source_records": 17
+}
