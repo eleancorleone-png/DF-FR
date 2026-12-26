@@ -1,0 +1,36 @@
+{
+  "status": "PASS_SCOPED_ACTUAL_1_2_4_NATIVE_STREAMING_WORKERS",
+  "freeze_ref": "a60f77f0fbfaf0b747c1f585efc5c47f6d3e5579",
+  "refs": {
+    "native-streaming-parallel-panel.py": "387333f237f5ab0de831db2986629be67495ed24",
+    "native-streaming-parallel-panel-output.txt": "fa2ee574bc43ee8c0039b4637a8c16a44a501516",
+    "native-streaming-parallel-panel-time.txt": "a8aa9f5c3cfe281fd2c947e583220b937a6b5a4e",
+    "native-streaming-parallel-progress.json": "c5be45b0d0a180d009140572f4441756da400b36"
+  },
+  "actual_workers": [
+    1,
+    2,
+    4
+  ],
+  "jobs_each": 4,
+  "exact_economic_result_matches_each": [
+    4,
+    4,
+    4
+  ],
+  "actual_book_callbacks_each": 483216,
+  "observed_elapsed_seconds": [
+    157.31474121999963,
+    60.17345137099983,
+    48.71184263499981
+  ],
+  "observed_speedup_4_vs_1": 3.229496826855157,
+  "sampled_total_rss_peak_kib": [
+    519268,
+    1010324,
+    1837380
+  ],
+  "scope": "Separate actual spawn processes using native manual streaming, fixed 4 task panel each >100k genuine source-observed book events. Full path matches 100-job baseline; OS caches and host contention uncontrolled, peak RSS sampled. This is scoped 1/2/4 numeric evidence, not formal 100-task parallel/cold warm or production eligibility.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
