@@ -1,0 +1,63 @@
+{
+  "formal_m4": "HOLD",
+  "profiles": [
+    {
+      "duplicate_timestamps": 0,
+      "first_utc": "2019-09-10T08:00:00+00:00",
+      "funding_sign_counts": {
+        "negative": 185,
+        "positive": 392
+      },
+      "gap_histogram_seconds": {
+        "28800": 575,
+        "197510400": 1
+      },
+      "historical_availability": "UNKNOWN",
+      "last_utc": "2026-06-23T00:00:00+00:00",
+      "nonincreasing_pairs": 0,
+      "null_counts": {
+        "mark_price": 200,
+        "open_interest": 307,
+        "open_interest_value": 307
+      },
+      "official_exchange_authentication": "UNKNOWN",
+      "q11_next_funding_timestamp_present": false,
+      "rows": 577,
+      "source_claim": "APPLIED_RATE_AND_MARK_AT_FUNDING_TIME",
+      "strategy_eligible": false,
+      "symbol": "BTCUSDT",
+      "unique_timestamps": 577
+    },
+    {
+      "duplicate_timestamps": 0,
+      "first_utc": "2019-11-27T08:00:00+00:00",
+      "funding_sign_counts": {
+        "negative": 181,
+        "positive": 396
+      },
+      "gap_histogram_seconds": {
+        "28800": 575,
+        "190771200": 1
+      },
+      "historical_availability": "UNKNOWN",
+      "last_utc": "2026-06-23T00:00:00+00:00",
+      "nonincreasing_pairs": 0,
+      "null_counts": {
+        "mark_price": 200,
+        "open_interest": 307,
+        "open_interest_value": 307
+      },
+      "official_exchange_authentication": "UNKNOWN",
+      "q11_next_funding_timestamp_present": false,
+      "rows": 577,
+      "source_claim": "APPLIED_RATE_AND_MARK_AT_FUNDING_TIME",
+      "strategy_eligible": false,
+      "symbol": "ETHUSDT",
+      "unique_timestamps": 577
+    }
+  ],
+  "raw_values_exported": false,
+  "real_settlement_receipts": 0,
+  "shared_timestamps": 377,
+  "status": "SCOPED_SETTLED_RATE_CANDIDATE_PHYSICAL_PROFILE"
+}
