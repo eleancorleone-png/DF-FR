@@ -1,0 +1,77 @@
+{
+  "actual_cases": 6,
+  "independent_checks": 4200,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rows": [
+    {
+      "capital": "1000",
+      "conservative_adverse_mark_surplus_current_mm_proxy": 0.9924217228590303,
+      "conservative_adverse_mark_surplus_old_mm_stress": 0.9919378357633932,
+      "fee_return": 0.00138138525,
+      "funding_return": -8.19795070911658e-05,
+      "net_return": -0.0026918647570911658,
+      "policy": "fixed_long_flat",
+      "realized_return": -0.0012285,
+      "zero_terminal_position": true
+    },
+    {
+      "capital": "1000",
+      "conservative_adverse_mark_surplus_current_mm_proxy": 0.9967282150559736,
+      "conservative_adverse_mark_surplus_old_mm_stress": 0.9962616722854656,
+      "fee_return": 0.0001003842,
+      "funding_return": -0.00016425382390692522,
+      "net_return": 0.008555361976093075,
+      "policy": "static_long",
+      "realized_return": 0.00882,
+      "zero_terminal_position": true
+    },
+    {
+      "capital": "1000",
+      "conservative_adverse_mark_surplus_current_mm_proxy": 1.0,
+      "conservative_adverse_mark_surplus_old_mm_stress": 1.0,
+      "fee_return": 0.0,
+      "funding_return": 0.0,
+      "net_return": 0.0,
+      "policy": "cash",
+      "realized_return": 0.0,
+      "zero_terminal_position": true
+    },
+    {
+      "capital": "10000",
+      "conservative_adverse_mark_surplus_current_mm_proxy": 0.9921330265869933,
+      "conservative_adverse_mark_surplus_old_mm_stress": 0.9916307056972368,
+      "fee_return": 0.00143400945,
+      "funding_return": -8.510253593273402e-05,
+      "net_return": -0.002794411985932734,
+      "policy": "fixed_long_flat",
+      "realized_return": -0.0012753,
+      "zero_terminal_position": true
+    },
+    {
+      "capital": "10000",
+      "conservative_adverse_mark_surplus_current_mm_proxy": 0.9966035756295345,
+      "conservative_adverse_mark_surplus_old_mm_stress": 0.9961192598011024,
+      "fee_return": 0.00010420836,
+      "funding_return": -0.00017051111243671286,
+      "net_return": 0.008881280527563287,
+      "policy": "static_long",
+      "realized_return": 0.009156,
+      "zero_terminal_position": true
+    },
+    {
+      "capital": "10000",
+      "conservative_adverse_mark_surplus_current_mm_proxy": 1.0,
+      "conservative_adverse_mark_surplus_old_mm_stress": 1.0,
+      "fee_return": 0.0,
+      "funding_return": 0.0,
+      "net_return": 0.0,
+      "policy": "cash",
+      "realized_return": 0.0,
+      "zero_terminal_position": true
+    }
+  ],
+  "scope": "Independent contract wallet uses realized close PnL, entry-based unrealized mark PnL, exact official absolute funding and declared dated fee proxy; matches prior inventory-equivalent equity and ending net. Conservative hourly adverse mark considers smaller pre/post funding wallet; maintenance schedules hypothetical and no historical liquidation or execution claim.",
+  "status": "L1_ACTUAL_INDEPENDENT_LINEAR_DERIVATIVE_WALLET_RECONCILIATION"
+}
