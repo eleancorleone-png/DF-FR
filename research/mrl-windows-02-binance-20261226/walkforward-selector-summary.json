@@ -1,0 +1,121 @@
+{
+  "assets": 2,
+  "candidate_valuations": 180,
+  "candidates": 6,
+  "evaluation_cells": 48,
+  "future_mutation_checks": 24,
+  "limits": "Previously exposed calendar windows, not independent confirmation. Monthly arms reset virtual capital independently; next-open price and fixed costs are proxies. Correlated assets, four evaluation periods; no strategy competence or live trade evidence.",
+  "real_orders": 0,
+  "status": "L1_RETROSPECTIVE_SELECTION_DIAGNOSTIC",
+  "summary": [
+    {
+      "cash_selections": 1,
+      "cost_bps": 5,
+      "negative_periods": 3,
+      "periods": 4,
+      "positive_asset_periods": 1,
+      "positive_periods": 0,
+      "selector": "prior_mean"
+    },
+    {
+      "cash_selections": 3,
+      "cost_bps": 5,
+      "negative_periods": 0,
+      "periods": 4,
+      "positive_asset_periods": 1,
+      "positive_periods": 1,
+      "selector": "prior_worst"
+    },
+    {
+      "cash_selections": 4,
+      "cost_bps": 5,
+      "negative_periods": 0,
+      "periods": 4,
+      "positive_asset_periods": 0,
+      "positive_periods": 0,
+      "selector": "cash"
+    },
+    {
+      "cash_selections": 0,
+      "cost_bps": 5,
+      "negative_periods": 2,
+      "periods": 4,
+      "positive_asset_periods": 4,
+      "positive_periods": 2,
+      "selector": "hold"
+    },
+    {
+      "cash_selections": 2,
+      "cost_bps": 10,
+      "negative_periods": 2,
+      "periods": 4,
+      "positive_asset_periods": 0,
+      "positive_periods": 0,
+      "selector": "prior_mean"
+    },
+    {
+      "cash_selections": 4,
+      "cost_bps": 10,
+      "negative_periods": 0,
+      "periods": 4,
+      "positive_asset_periods": 0,
+      "positive_periods": 0,
+      "selector": "prior_worst"
+    },
+    {
+      "cash_selections": 4,
+      "cost_bps": 10,
+      "negative_periods": 0,
+      "periods": 4,
+      "positive_asset_periods": 0,
+      "positive_periods": 0,
+      "selector": "cash"
+    },
+    {
+      "cash_selections": 0,
+      "cost_bps": 10,
+      "negative_periods": 2,
+      "periods": 4,
+      "positive_asset_periods": 4,
+      "positive_periods": 2,
+      "selector": "hold"
+    },
+    {
+      "cash_selections": 4,
+      "cost_bps": 25,
+      "negative_periods": 0,
+      "periods": 4,
+      "positive_asset_periods": 0,
+      "positive_periods": 0,
+      "selector": "prior_mean"
+    },
+    {
+      "cash_selections": 4,
+      "cost_bps": 25,
+      "negative_periods": 0,
+      "periods": 4,
+      "positive_asset_periods": 0,
+      "positive_periods": 0,
+      "selector": "prior_worst"
+    },
+    {
+      "cash_selections": 4,
+      "cost_bps": 25,
+      "negative_periods": 0,
+      "periods": 4,
+      "positive_asset_periods": 0,
+      "positive_periods": 0,
+      "selector": "cash"
+    },
+    {
+      "cash_selections": 0,
+      "cost_bps": 25,
+      "negative_periods": 2,
+      "periods": 4,
+      "positive_asset_periods": 4,
+      "positive_periods": 2,
+      "selector": "hold"
+    }
+  ],
+  "windows": 5
+}
