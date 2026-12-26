@@ -1,0 +1,24 @@
+{
+  "advanced_completed_hours": 2,
+  "asset_sha256": "f6b22518d694c14489ea2a10400db789485625ecb5f23f2c9d8ac57a742897ab",
+  "changed_overlap_rows": 0,
+  "disposition": "REJECT_NO_QUALIFIED_ESA",
+  "ledger_changes": 0,
+  "negative_controls": 4,
+  "new": 6,
+  "observations": 2,
+  "overlapping_completed_hours": 718,
+  "persisted_events": 6,
+  "previous_and_latest_source_sha256": [
+    "e36666022c57a80680acee708e83902b8c6cd3a3cc7184d836ddcfa1482ae812",
+    "c50b0b20ff3cf9798fe8547b5c7e904a92ea70269dc7a55b2a0c2f75db1551f6"
+  ],
+  "real_orders": 0,
+  "reopen_duplicates": 6,
+  "reopen_new": 0,
+  "repeated_initial": 0,
+  "scope": "Two actually received public hourly vintages; qualitative proxy state only, no active strategy or fill, not continuous shadow or full Stage A.",
+  "status": "L1_ACTUAL_PUBLIC_OBSERVATION_RESEARCH_DISPOSITION",
+  "virtual_fills": 0,
+  "virtual_orders": 0
+}
