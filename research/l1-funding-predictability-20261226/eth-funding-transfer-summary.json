@@ -1,0 +1,33 @@
+{
+  "btc_events": 546,
+  "eth_events": 546,
+  "eth_test_events": 276,
+  "future_mutation_controls": 6,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Fixed BTC-trained model applied to ETH and local fixed ETH baseline, same venue and overlapping dates; cross-asset dependence and development-only selection preclude independent scientific claim. No trading.",
+  "status": "L1_FUNDING_CROSS_INSTRUMENT_DEVELOPMENT_TRANSFER",
+  "summary": {
+    "btc_fixed_transfer_vs_eth_lag_two": {
+      "mae_better_months": 3,
+      "relative_mean_fold_mae": 0.90447,
+      "rmse_better_months": 3
+    },
+    "btc_fixed_transfer_vs_eth_prior_mean": {
+      "mae_better_months": 1,
+      "relative_mean_fold_mae": 0.917896,
+      "rmse_better_months": 2
+    },
+    "eth_fixed_local_vs_eth_lag_two": {
+      "mae_better_months": 2,
+      "relative_mean_fold_mae": 0.906968,
+      "rmse_better_months": 2
+    },
+    "eth_fixed_local_vs_eth_prior_mean": {
+      "mae_better_months": 3,
+      "relative_mean_fold_mae": 0.910874,
+      "rmse_better_months": 3
+    }
+  },
+  "test_months": 3
+}
