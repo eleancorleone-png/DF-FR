@@ -1,0 +1,39 @@
+{
+  "status": "L1_ACTUAL_STRUCTURAL_CARRY_POSITIVE_PROXY_WITH_LIMITS",
+  "freeze_ref": "c9e8153ad474465eaed5f38dd501a45b4039e52d",
+  "refs": {
+    "carry-proxy-study-v1-negative.py": "4414d500f40ec213e035e2ae2a2f37180487ac4d",
+    "carry-proxy-study.py": "e5b98153135f5d78808b770f448fd0bf8de298eb",
+    "carry-proxy-summary.json": "f5b270a3c8c59ed0ccaa60ea19b5d0d8326b6d2d",
+    "audit-carry-direct.py": "0fe84e8207e6f1e0574d8e043e234e46673798df",
+    "carry-direct-audit.json": "64b121866b7d73591301be7a47e749b82c5114f7"
+  },
+  "source_refs": [
+    "87259afd1b3fb596b0b3441bb30921ba93baf466",
+    "cddd5f855d0de8874250fbb1af4cd344c394b5dc"
+  ],
+  "actual_cases": 120,
+  "exact_repeats": 120,
+  "first_pass_economic_checks": 58640,
+  "independent_direct_checks": 1000,
+  "actual_initial_failure": "v1 incremental daily P&L assertion failed because prior daily close not advanced; v2 advances previous spot/perp close after each mark, exact checks and independent endpoint audit pass",
+  "annual_whole_virtual_capital_proxy_at_4_5bp": {
+    "BTC": 0.009986301710787456,
+    "ETH": 0.009646578312270965
+  },
+  "annual_after_hypothetical_1pct_hurdle": {
+    "BTC": -0.000013698289212543415,
+    "ETH": -0.0003534216877290342
+  },
+  "positive_quarters_at_4_5bp": 8,
+  "positive_quarters_at_10bp": 6,
+  "quarter_count": 8,
+  "q4_perp_trade_high_reserve_fraction_10bp": {
+    "BTC": 0.622,
+    "ETH": 0.506
+  },
+  "interpretation": "A distinct structural carry price/funding hypothesis had modest positive full-history proxy in both assets, unlike directional and pair controls, but quarter sign depends on costs. A hypothetical 1% annual capital hurdle erases both 4.5bp full-capital results, while actual opportunity cost, historical fees, conversion, margin/mark, custody and simultaneous execution remain UNKNOWN. No qualification. Preserve as research candidate for a fixed prospective observed-day component test, not enactment.",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "qualified_strategies": 0
+}
