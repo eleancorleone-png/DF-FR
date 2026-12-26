@@ -1,0 +1,41 @@
+{
+  "end": "2026-04-30",
+  "execution_capacity": "NOT_ESTABLISHED",
+  "field": "volume_reported_spot_usd_1d",
+  "inputs": [
+    {
+      "asset": "BTC",
+      "blank": 0,
+      "coverage_pass": true,
+      "distinct_days": 3407,
+      "duplicate_days": 0,
+      "expected_days": 3407,
+      "invalid": 0,
+      "missing_days": 0,
+      "negative": 0,
+      "positive": 3407,
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+      "zero": 0
+    },
+    {
+      "asset": "ETH",
+      "blank": 0,
+      "coverage_pass": true,
+      "distinct_days": 3407,
+      "duplicate_days": 0,
+      "expected_days": 3407,
+      "invalid": 0,
+      "missing_days": 0,
+      "negative": 0,
+      "positive": 3407,
+      "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+      "zero": 0
+    }
+  ],
+  "point_in_time_availability": "UNKNOWN",
+  "qualification": "HISTORICAL_FIELD_COVERAGE_ONLY",
+  "raw_observations_in_output": 0,
+  "source": "Coin Metrics asset-level daily reported spot USD volume",
+  "start": "2017-01-01",
+  "venue_specific": "NOT_ESTABLISHED"
+}
