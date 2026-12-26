@@ -1,0 +1,89 @@
+{
+  "schema": "DF_FR_L1_PROGRESS_INDEX",
+  "updated_utc": "2026-12-26T06:45:00Z",
+  "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
+  "evidence": [
+    {
+      "name": "annual price coverage",
+      "ref": "865cebe7b69f053cc55e4634df1af073909f5766",
+      "path": "research/l1-year-um-coverage-20261226/catalog-summary.json",
+      "scope": "Two continuous 365-day USD-M price series, 17520 hours"
+    },
+    {
+      "name": "annual mark source gap repair",
+      "ref": "f18f6d9dfbe07385d1d524031447f6e22384b19c",
+      "path": "research/l1-year-um-risk-20261226/mark-year-catalog-summary.json",
+      "scope": "8760 mark hours, 24 independently checksum-verified daily rows with separate provenance; 1095 official associated funding events"
+    },
+    {
+      "name": "annual virtual accounting",
+      "ref": "4784308177056539c4841b1b8b90cc112de6c347",
+      "path": "research/l1-year-um-risk-20261226/annual-virtual-account-reopen.json",
+      "scope": "32 independent virtual scenarios, 315360 exact checks and zero replay additions; price/fee proxies"
+    },
+    {
+      "name": "annual adverse mark risk envelope",
+      "ref": "07a8290c607f4ad31f73f5212126c36b13ea38c3",
+      "path": "research/l1-year-um-risk-20261226/annual-risk-envelope-summary.json",
+      "scope": "280320 intervals, 315360 event containment checks; no intrahour path truth"
+    },
+    {
+      "name": "reported depth timing and gap diagnosis",
+      "ref": "3a5b1dc1049333bdaaa699a75c8dfbab77f53840",
+      "path": "research/l1-year-um-depth-20261226/depth-panel-gaps-summary.json",
+      "scope": "Two dates, actual off-grid timestamps and shared missing buckets, not executable fills"
+    },
+    {
+      "name": "development screening and negative results",
+      "ref": "1b4f325027f42860216e52c81bb210ceac91bb21",
+      "path": "research/l1-year-fast-screen-20261226/fast-screen-failure-summary.json",
+      "scope": "1000 parameter points, 943 distinct paths, no robust candidate; validation and test not inspected"
+    },
+    {
+      "name": "same market current public observation",
+      "ref": "6365ccbafad8770a31f7b3c4e42ea3b78956c734",
+      "path": "research/l1-current-usdm-observation-20261226/current-btc-native-reopen.json",
+      "scope": "199 completed hourly candles, 20-level actual public book, 8 native static queries; no qualified strategy"
+    },
+    {
+      "name": "real fast-load scale",
+      "ref": "f6450db1bbe530d4aab4890c4f83ce6c8c7866f6",
+      "path": "research/l1-real-minute-fast-load-20261226/minute-fast-load-comparison.json",
+      "scope": "1000 distinct paths, 129870 events each; exact output equivalence, three measured fresh-process runs"
+    },
+    {
+      "name": "real exact proxy ledger concurrent panel",
+      "ref": "b234611e726e00a8dc02449bc164e808490e2230",
+      "path": "research/l1-real-minute-precision-panel-20261226/precise-minute-parallel-summary.json",
+      "scope": "4 fixed tasks, 1/2/4 exact hash equivalence; 129870 events each"
+    },
+    {
+      "name": "prospective frozen observation",
+      "ref": "b3322d78dd37da887316b2063e9b221b64f990b3",
+      "path": "research/mrl-cross-venue-variance-20261226/prospective-variance-20261227-receipt.json",
+      "scope": "Pre-target commitment awaiting actual outcome"
+    }
+  ],
+  "active": [
+    {
+      "name": "100 precise virtual proxy ledgers",
+      "ref": "60c401b25f27d4e0d6589029dca5852cba630080",
+      "path": "research/l1-real-minute-precision-panel-20261226/precise-hundred-queue.py",
+      "status": "ACTUALLY_STARTED_RESULT_PENDING"
+    },
+    {
+      "name": "matched hysteresis counterexample",
+      "ref": "b16b446539eb9cf07d93774e023917f3bbf80a34",
+      "path": "research/l1-year-fast-screen-20261226/hysteresis-development.py",
+      "status": "FROZEN_NOT_RUN"
+    }
+  ],
+  "formal": {
+    "full_stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "M7_M8": "PARTIAL_SCOPED_EVIDENCE_ONLY",
+    "strategy_eligible": 0,
+    "real_orders": 0
+  }
+}
