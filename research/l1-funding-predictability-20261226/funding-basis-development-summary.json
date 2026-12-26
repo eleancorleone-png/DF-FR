@@ -1,0 +1,13 @@
+{
+  "aligned_hours": 4368,
+  "augmented_mae_better_months": 1,
+  "augmented_rmse_better_months": 0,
+  "month_folds": 3,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "reference": "https://arxiv.org/abs/2310.11771",
+  "relative_mean_fold_mae_to_funding_only": 1.010095,
+  "scope": "Hourly trade-close reference basis, not executable spread; conservative t-2 funding horizon, within original development data, one fixed Ridge benchmark. No outside confirmation, trading or strategy admission.",
+  "status": "L1_FUNDING_BASIS_COVARIATE_DEVELOPMENT",
+  "test_within_development_events": 276
+}
