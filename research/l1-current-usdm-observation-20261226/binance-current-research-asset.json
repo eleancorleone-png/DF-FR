@@ -1,0 +1,16 @@
+{
+  "schema": "DF_FR_RESEARCH_ASSET_L1",
+  "asset_id": "RKA-BTCUSDT-DEVELOPMENT-NEGATIVE-20261226",
+  "venue": "BINANCE_USDM",
+  "instrument": "BTCUSDT",
+  "decision_period_seconds": 3600,
+  "status": "RESEARCH_ONLY",
+  "esa_qualified": false,
+  "eligible_count": 0,
+  "evidence": {
+    "screen": "b56eec69a178e74e3bfdaa57c4286923f4cf5089",
+    "counterfactual": "2b237fb4569c39ab2d65db3334514fc86c051d00",
+    "annual_account": "4784308177056539c4841b1b8b90cc112de6c347"
+  },
+  "scope": "Current public observation and descriptive state, no virtual or real market order activation"
+}
