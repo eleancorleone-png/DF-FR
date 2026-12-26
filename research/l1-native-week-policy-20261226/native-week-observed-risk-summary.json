@@ -1,0 +1,96 @@
+{
+  "continuous_drawdown": "UNKNOWN",
+  "observed_equity_samples_per_scenario": 170,
+  "policy_results": [
+    {
+      "fills": 0,
+      "flat": 4,
+      "mean_fee_to_capital": 0.0,
+      "mean_funding_to_capital": 0.0,
+      "mean_gross_realized_return_proxy": 0.0,
+      "mean_net_return_proxy": 0.0,
+      "mean_observed_sample_drawdown": 0.0,
+      "mean_turnover_to_capital": 0.0,
+      "negative": 0,
+      "orders": 0,
+      "partial_orders": 0,
+      "policy": "cash",
+      "positive": 0,
+      "range_observed_sample_drawdown": [
+        0.0,
+        0.0
+      ],
+      "scenarios": 4,
+      "zero_fill_orders": 0
+    },
+    {
+      "fills": 15,
+      "flat": 0,
+      "mean_fee_to_capital": 0.0004157688704575,
+      "mean_funding_to_capital": -0.0006487329528621486,
+      "mean_gross_realized_return_proxy": -0.07521035078,
+      "mean_net_return_proxy": -0.07627485260331965,
+      "mean_observed_sample_drawdown": 0.14751328549335915,
+      "mean_turnover_to_capital": 0.92393082558,
+      "negative": 4,
+      "orders": 8,
+      "partial_orders": 0,
+      "policy": "hold",
+      "positive": 0,
+      "range_observed_sample_drawdown": [
+        0.14748319533915868,
+        0.1475302817142794
+      ],
+      "scenarios": 4,
+      "zero_fill_orders": 0
+    },
+    {
+      "fills": 1008,
+      "flat": 0,
+      "mean_fee_to_capital": 0.01726631870637,
+      "mean_funding_to_capital": -0.00039429076959029556,
+      "mean_gross_realized_return_proxy": -0.053079932505,
+      "mean_net_return_proxy": -0.07074054198096029,
+      "mean_observed_sample_drawdown": 0.11722791166725215,
+      "mean_turnover_to_capital": 38.36959710932,
+      "negative": 4,
+      "orders": 329,
+      "partial_orders": 1,
+      "policy": "trend",
+      "positive": 0,
+      "range_observed_sample_drawdown": [
+        0.11618124221277089,
+        0.11988128191903069
+      ],
+      "scenarios": 4,
+      "zero_fill_orders": 0
+    },
+    {
+      "fills": 1022,
+      "flat": 0,
+      "mean_fee_to_capital": 0.016497828627105,
+      "mean_funding_to_capital": -0.00034711705014520285,
+      "mean_gross_realized_return_proxy": -0.029367187005,
+      "mean_net_return_proxy": -0.046212132682250204,
+      "mean_observed_sample_drawdown": 0.09411948847048948,
+      "mean_turnover_to_capital": 36.66184141572,
+      "negative": 4,
+      "orders": 316,
+      "partial_orders": 4,
+      "policy": "reversion",
+      "positive": 0,
+      "range_observed_sample_drawdown": [
+        0.09049725191035904,
+        0.09646635532168052
+      ],
+      "scenarios": 4,
+      "zero_fill_orders": 0
+    }
+  ],
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 16,
+  "scope": "Observed sample risk and exact cash decomposition of virtual native fills, actual rates with prior-index settlement proxy, no live fill, account, fees history or continuous risk truth. Four capital groups are repeated same source, not independent evidence; no strategy qualification.",
+  "status": "L1_NATIVE_WEEK_PROGRAM_RISK_AND_ECONOMIC_DECOMPOSITION"
+}
