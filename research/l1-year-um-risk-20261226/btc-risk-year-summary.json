@@ -1,0 +1,21 @@
+{
+  "access_stop": false,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Hourly mark prices and archived funding event rates; no actual settlement mark inferred, no historical margin tiers or trading. Binance Vision CC BY-NC-SA 4.0.",
+  "status": "L1_BTC_RISK_REFERENCE_COVERAGE",
+  "types": {
+    "fundingRate": {
+      "gapped_archives": 0,
+      "hold_archives": 0,
+      "rows": 1095,
+      "verified_archives": 12
+    },
+    "markPriceKlines": {
+      "gapped_archives": 1,
+      "hold_archives": 0,
+      "rows": 8736,
+      "verified_archives": 12
+    }
+  }
+}
