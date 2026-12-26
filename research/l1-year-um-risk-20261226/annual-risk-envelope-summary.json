@@ -1,0 +1,13 @@
+{
+  "conservative_over_one_times_exposure_hours": 0,
+  "event_containment_checks": 315360,
+  "flat_controls": 8,
+  "hour_interval_checks": 280320,
+  "nonpositive_lower_equity_hours": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scope": "Yearly virtual ledger, actual mark extremes and funding associated mark, conservative cash/price combination; no actual intrahour path ordering, continuous risk control, margin schedule or liquidation truth. Binance Vision CC BY-NC-SA 4.0.",
+  "status": "L1_ANNUAL_OHLC_ENVELOPE",
+  "strictly_wider_drawdown_envelopes": 24
+}
