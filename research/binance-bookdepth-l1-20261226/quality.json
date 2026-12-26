@@ -1,0 +1,111 @@
+{
+  "bands": [
+    {
+      "band_pct": "-5.00",
+      "distinct_depth": 2873,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "-4.00",
+      "distinct_depth": 2875,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "-3.00",
+      "distinct_depth": 2874,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "-2.00",
+      "distinct_depth": 2873,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "-1.00",
+      "distinct_depth": 2878,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "-0.20",
+      "distinct_depth": 2855,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "0.20",
+      "distinct_depth": 2861,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "1.00",
+      "distinct_depth": 2876,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "2.00",
+      "distinct_depth": 2874,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "3.00",
+      "distinct_depth": 2872,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "4.00",
+      "distinct_depth": 2874,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    },
+    {
+      "band_pct": "5.00",
+      "distinct_depth": 2877,
+      "distinct_notional": 2880,
+      "distinct_notional_over_depth": 2880,
+      "snapshots": 2880,
+      "zero_depth": 0
+    }
+  ],
+  "bands_per_snapshot": 12,
+  "max_gap_seconds": 46.0,
+  "min_gap_seconds": 13.0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rows": 34560,
+  "scope": "percentage band snapshot data; no price levels, spread, queue or fills; monotonicity tested as cumulative-depth hypothesis, not proof of field semantics",
+  "side_snapshots_nonmonotonic_cumulative_depth_or_notional": 0,
+  "snapshots": 2880,
+  "source_sha256": "ac7b8ee00f10875d15bce0f5ae020283ee7c46c1fa8680b40122ccded129018a",
+  "status": "L1_DATA_DIAGNOSTIC"
+}
