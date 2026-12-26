@@ -1,0 +1,38 @@
+{
+  "status": "L1_M6_COVERAGE_PILOT_FREEZE_NOT_FORMAL_OOS",
+  "parent": "7017cbca77b3be325026493083657353315888e4",
+  "source": "Kraken public official charts and historical funding; source license personal research, raw private. Data query only, no account/trade access.",
+  "period": {
+    "start": "2025-12-26T00:00:00Z",
+    "end_exclusive": "2026-12-26T00:00:00Z",
+    "expected_hourly": 8760,
+    "expected_daily": 365
+  },
+  "symbols": [
+    "PF_XBTUSD",
+    "PF_ETHUSD"
+  ],
+  "streams": [
+    "trade",
+    "mark",
+    "spot",
+    "absolute_and_relative_funding"
+  ],
+  "coverage_rules": {
+    "qualify_daily_if_all_24_expected_trade_hours_valid_and_nonnegative_volume": "positive-volume required for realized-vol and liquidity proxy; gaps/zero volume explicitly reported; no filling",
+    "bull_daily_log_return_gte": 0.01,
+    "bear_daily_log_return_lte": -0.01,
+    "range_abs_log_return_lte": 0.005,
+    "high_daily_realized_vol_gte": 0.03,
+    "low_daily_realized_vol_lte": 0.01,
+    "extreme_abs_hour_open_close_log_return_gte": 0.02,
+    "min_distinct_days_each_ordinary": 5,
+    "min_distinct_jump_days": 2,
+    "min_distinct_positive_and_negative_funding_days": 5,
+    "volume_tier_proxy": "report median completed day traded quote-notional proxy=sum hourly quote price typical (open+close)/2 * reported volume (verify units, otherwise unknown). Ratio BTC/ETH >=1.5 indicates relative volume difference, not actual order-book depth.",
+    "source_boundary": "Do not treat chart trade volume as depth; actual historical quote/depth strata remain HOLD unless separately evidenced. Time-dependent regime labels are coverage description, not prior-only strategy signals. No independent untouched OOS."
+  },
+  "collection": "At most 10 bounded read-only pages per chart stream, query only fixed time range; archive source hashes and gap counts; on denial stop affected stream. Funding response fixed by official endpoint retention range. No additional fees, no API key, no public raw data.",
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
