@@ -1,0 +1,20 @@
+{
+  "archive_funding_rows": 1095,
+  "archive_only": 0,
+  "duplicates": 0,
+  "exact_time_rate_matches": 1095,
+  "mark_hourly_rows": 8736,
+  "matched_with_hourly_proxy": 1092,
+  "new": 8760,
+  "non_aligned_settlements": 576,
+  "official_funding_rows": 1095,
+  "official_mark_differs_hour_open": 261,
+  "official_mark_outside_hour_range": 1,
+  "official_only": 0,
+  "rate_disagree": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Constant hypothetical quantities and exact arithmetic only; fee, market depth, actual position, historical margin/liquidation and strategy evaluation not established. Binance Vision CC BY-NC-SA 4.0 and official fundingRate API.",
+  "status": "L1_YEAR_ASSOCIATED_FUNDING_RECONCILIATION",
+  "virtual_funding_postings": 8760
+}
