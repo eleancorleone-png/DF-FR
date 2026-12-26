@@ -1,0 +1,12 @@
+{
+  "status": "FROZEN_ACTUAL_CATALOG_4_WORKER_FULL_PANEL",
+  "source_feed_ref": "e23403c38fc31c524ac8acd3722f6b69b148a5f9",
+  "catalog_roundtrip_ref": "ce6d5c0ef0515b2cd80ac8420fd958fa24afe202",
+  "catalog_manifest_sha256": "b38b69a78cdfbc7a727945006930c7b4ff670072a803a2d17a7cee122fc8f45b",
+  "prior_panel_ref": "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+  "fixed_100_plan_ref": "b98f0cc212531f5e2f55f3f5471439c834f3a79d",
+  "method": "Four actual spawn isolated workers. Use installed native read-only Parquet catalog streaming, not repeated raw Python object rebuild. First compare same four distinct smoke tasks, then full 100 existing frozen task IDs, exact full outcome content against original private committed results. All tasks actually rerun, no result cache.",
+  "resources": "Aggregate RSS sampled, <8GiB guard; only existing cloud resources, no paid expansion. Different loader vs cached baseline so compare actual end-to-end observed timing without causal overclaim; formal cold/warm and same full 1/2/4 still distinct.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
