@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "146c47c781ac218eb78badc61627a1c5b8fe2226",
+  "previous_map_ref": "3be7cf253f286fb110ca26af5ba703cd65449af2",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -55,12 +55,13 @@
     {
       "id": "M4",
       "status": "PARTIAL_DIRECT_ABSOLUTE_FUNDING",
-      "observed": "Official per-unit absolute rate supports direct signed time-based virtual cash flow, 6 actual week paths/1068 events + 4200 independent linear wallet checks, current mark/margin readback.",
+      "observed": "Official per-unit absolute rate supports direct signed time-based virtual cash flow, 6 actual week paths/1068 events + 4200 independent linear wallet checks, current mark/margin readback. Two timestamp hypotheses on the 64 prior fixed paths: 129216 NAV/baseline checks, 64 exact funding boundary identities, max terminal difference 0.09 bps, no sign/rank change. New real current boundary pre-observation complete; post pending.",
       "remaining": "Historical effective rule/margin and exact publication-time binding, 4 missing hours/asset, actual liquidation mechanics; current maintenance and older stress are not historic truth.",
       "refs": [
         "2a0b49bed6ec5ba19180fd777d35c440c121bf1c",
         "c158980483f63c2a3faacc64fb8cd1c344942f45",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "c2a55ea77604c97ec46a68aa40167e467e7cf0da"
       ]
     },
     {
@@ -114,12 +115,13 @@
     {
       "id": "M9",
       "status": "PARTIAL_ACTUAL_INTEGRATED_DATAFLOW",
-      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained.",
+      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore.",
       "remaining": "Actual supported native market-semantic full chain, independent L3 negative controls and formal product qualification.",
       "refs": [
         "b8db95a7f91f0a67a649710f5b7e080c2e2a374c",
         "f99d7d3c1970acc36dfee168b8d08143a9709d23",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "9c61fb43b9455e12c158a9710479265e1f87e6f4"
       ]
     },
     {
