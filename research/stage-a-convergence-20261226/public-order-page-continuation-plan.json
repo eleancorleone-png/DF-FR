@@ -1,0 +1,15 @@
+{
+  "purpose": "Complete previously truncated ten-second official public order-event slice via documented opaque continuation",
+  "baseline_ref": "c642a201ae52eca63e38484cb64e08e4fc6d5b76",
+  "baseline_orders_sha256": "e369e699a8c01592afb93c08d299b1e6c1599058056291ba0c3ec8fc75877d20",
+  "source": "https://docs.kraken.com/api-reference/market-history/get-public-order-events",
+  "parameters": {
+    "asset": "PF_XBTUSD",
+    "same_ten_second_window": true,
+    "sort": "asc",
+    "max_extra_pages": 9,
+    "count": 1000
+  },
+  "protocol": "Read only original returned continuationToken; send via publicly documented continuation_token param same query window and sort. Never derive or inspect token contents. Reject access failure, repeated token, conflicting duplicate event, out-of-range or decreasing timestamps. Max 9 extra pages then HOLD if continuation remains. Link execution observations only to strictly earlier placed orders; unknown prior state and same-ms order remain unknown. No full initial book or actual execution claim, raw data private.",
+  "real_orders": 0
+}
