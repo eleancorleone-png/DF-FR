@@ -1,0 +1,16 @@
+{
+  "actual_audited_record_count": 22,
+  "actual_book_event_count_from_completed_records": 2657688,
+  "checked_utc": "2026-12-26T09:03:20.627862+00:00",
+  "failed_record_count": 0,
+  "invalid_record_count": 0,
+  "last_final_record_age_s": 3.034,
+  "not_yet_committed": 78,
+  "planned_jobs": 100,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "record_index_sha256": "ef62c247174d410de7a297b9836d54f123a1058f0fae34e1d4083b2325a14048",
+  "scope": "Observed immutable final result files; no declaration of process liveness or prediction of finish time, not independent statistical samples or formal qualification.",
+  "status": "RECENT_PROGRESS_OBSERVED_NOT_PROCESS_LIVENESS_PROOF",
+  "verified_record_hashes": 22
+}
