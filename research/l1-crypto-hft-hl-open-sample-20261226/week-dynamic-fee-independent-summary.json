@@ -1,0 +1,16 @@
+{
+  "checks": 327936,
+  "fee_postings_checked": 644,
+  "paired_account_policy_cases": 16,
+  "pairs_equal_total_fee": 14,
+  "pairs_rolling_total_fee_higher": 0,
+  "pairs_rolling_total_fee_lower": 2,
+  "pairs_with_changed_quantity_or_notional_path": 2,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scope": "Independent Fraction checks on two actually rerun virtual modes. Current base fee versus rolling prior 14 UTC-day volume with initial empty history, no account discounts. Native static observed-depth proxy; historical fee applicability, market reaction and executable results remain unproved.",
+  "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+  "status": "L1_INDEPENDENT_DYNAMIC_TIER_LEDGER_READBACK",
+  "utc_tier_transitions": 3
+}
