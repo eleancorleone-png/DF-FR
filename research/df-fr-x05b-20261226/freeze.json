@@ -1,0 +1,1 @@
+{"version":"2.0.0rc11","scope":"synthetic no-order callback workload; no private real data","sizes_minute_pairs":[10000,50000],"modes":["whole","stream"],"chunk_pairs":500,"repetitions":1,"acceptance":"exact independent event SHA and no orders; report actual fresh-process peak RSS and streaming sample sequence, no statistical or general memory bound claim"}

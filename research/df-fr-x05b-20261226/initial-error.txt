@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/df-fr-x05b/bench.py", line 16, in <module>
+    e.add_venue(venue=v,oms_type=OmsType.NETTING,account_type=AccountType.CASH,book_type=BookType.L2_MBP,starting_balances=[Money(5000,usdt),Money(0,btc)],trade_execution=False,bar_execution=False,liquidity_consumption=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Backtest venue requires an explicit fee_model, including an explicit zero-fee model
