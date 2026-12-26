@@ -1,0 +1,25 @@
+{
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "forecast_sha256": "059fe7d81fdba5957467e81dcd5973df9a0d8625f65d183c6b34902b6d41e05b",
+  "lead_seconds": 2981.10238,
+  "private_checkpoint": {
+    "bytes": 521,
+    "fresh_scratch_byte_exact_restore": true,
+    "permission_mode": "0600",
+    "persistent_library_saved": true,
+    "previous_incident_ref": "87184e4e682c510d4fd67d6a0994bed3ac6c00f8",
+    "shared_directory_mode": "0700"
+  },
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "received_utc": "2026-12-26T08:10:18.897620+00:00",
+  "scope": "Recorded official current funding used as hypothesis for next paid hourly rate, not verified publication target; no account info, trades or price projection",
+  "source": "https://api.hyperliquid.xyz/info",
+  "source_document": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals",
+  "started_utc": "2026-12-26T08:10:13.478641+00:00",
+  "status": "FROZEN_WAITING_FOR_UTC_PAYMENT",
+  "target_utc": "2026-12-26T09:00:00+00:00"
+}
