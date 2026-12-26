@@ -1,0 +1,41 @@
+{
+  "events": 4914,
+  "families": {
+    "lag_return_reversal": {
+      "hold_quantity_positive_both": 0,
+      "lower_high_cost_loss_or_higher_return": 65,
+      "original_positive_both": 0,
+      "points": 250,
+      "reduced_turnover": 250
+    },
+    "lag_return_trend": {
+      "hold_quantity_positive_both": 0,
+      "lower_high_cost_loss_or_higher_return": 32,
+      "original_positive_both": 0,
+      "points": 250,
+      "reduced_turnover": 250
+    },
+    "lag_sma": {
+      "hold_quantity_positive_both": 0,
+      "lower_high_cost_loss_or_higher_return": 31,
+      "original_positive_both": 0,
+      "points": 250,
+      "reduced_turnover": 250
+    },
+    "lag_vol_scaled": {
+      "hold_quantity_positive_both": 0,
+      "lower_high_cost_loss_or_higher_return": 36,
+      "original_positive_both": 0,
+      "points": 250,
+      "reduced_turnover": 250
+    }
+  },
+  "fee_arms": 2,
+  "holdout_inspected": false,
+  "original_arm_exact_match": true,
+  "points": 1000,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Holding original quantity until exit changes exposure path as well as turnover; not a pure fee intervention or independent strategy selection. Same development data; all results retrospective.",
+  "status": "L1_MATCHED_DEVELOPMENT_TURNOVER_COUNTERFACTUAL"
+}
