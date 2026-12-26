@@ -1,0 +1,145 @@
+{
+  "rows": 534240,
+  "assets": [
+    {
+      "asset": "BTC",
+      "block_time_minus_snapshot_ms": {
+        "max": 0,
+        "min": 0,
+        "negative_count": 0,
+        "positive_count": 0
+      },
+      "crossed_or_locked": 0,
+      "duplicates": 0,
+      "invalid_rows": 0,
+      "missing_minutes": 1418,
+      "outside_day": 1418,
+      "quoted_spread_bps": {
+        "median": "0.215017",
+        "p95_order_stat": "0.216715"
+      },
+      "rows": 1440,
+      "valid_uncrossed_snapshots": 1440,
+      "buy_only": [
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107534",
+            "p95_order_stat": "0.322730"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107585",
+            "p95_order_stat": "0.644593"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 10000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.107727",
+            "p95_order_stat": "1.302925"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 100000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.751949",
+            "p95_order_stat": "2.445874"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1434,
+          "static_partial_count": 6,
+          "static_zero_count": 0,
+          "virtual_notional": 1000000
+        }
+      ]
+    },
+    {
+      "asset": "ETH",
+      "block_time_minus_snapshot_ms": {
+        "max": 0,
+        "min": 0,
+        "negative_count": 0,
+        "positive_count": 0
+      },
+      "crossed_or_locked": 0,
+      "duplicates": 0,
+      "invalid_rows": 0,
+      "missing_minutes": 1418,
+      "outside_day": 1418,
+      "quoted_spread_bps": {
+        "median": "0.646016",
+        "p95_order_stat": "0.655759"
+      },
+      "rows": 1440,
+      "valid_uncrossed_snapshots": 1440,
+      "buy_only": [
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323070",
+            "p95_order_stat": "0.633824"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323133",
+            "p95_order_stat": "0.885831"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 10000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "0.323447",
+            "p95_order_stat": "1.405851"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 100000
+        },
+        {
+          "full_static_book_walk_cost_bps": {
+            "median": "1.334403",
+            "p95_order_stat": "3.237978"
+          },
+          "median_static_completion_fraction": "1.000000",
+          "side": "buy",
+          "static_full_count": 1440,
+          "static_partial_count": 0,
+          "static_zero_count": 0,
+          "virtual_notional": 1000000
+        }
+      ]
+    }
+  ]
+}
