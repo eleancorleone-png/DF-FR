@@ -1,0 +1,25 @@
+# FSR01 — Scientific boundaries of market predictability
+Status: mathematical derivation and synthetic diagnostic executed; real-market experiment NOT_RUN. 2026-12-26. No PRD changes, real orders or paid resources.
+## Literature (actual web retrieval, abstracts/excerpts)
+Fama 1991 https://doi.org/10.1111/j.1540-6261.1991.tb04636.x joint hypothesis: predictability alone does not reject efficiency. Lo & MacKinlay 1988 https://www.nber.org/papers/w2168 random walk rejection does not imply stationary mean reversion. Kelly 1956 https://doi.org/10.1002/j.1538-7305.1956.TB03809.X information/log growth in fair-odds setting, not universal finance equality. Gu Kelly Xiu 2020 https://doi.org/10.1093/rfs/hhaa009 nonlinear equity risk premium prediction, not Binance evidence. Liu Tsyvinski 2021 https://doi.org/10.1093/rfs/hhaa113 crypto momentum/attention findings, not current minute-level proof.
+## Independent derivations (standard identities applied to DF-FR, no novelty claim)
+Let X be causally available features, Y future return, B baseline information subset of X. Square-integrable Y: conditional mean minimizes MSE; optimal incremental MSE reduction E[(E[Y|X]-E[Y|B])^2], by orthogonal projection. For discrete Y and true conditional probabilities, optimal incremental expected log-score gain I(Y;X|B) in nats; fitted model gains may be negative. Information can predict volatility without predicting mean: X and E independent fair signs, Y=E(1+0.8X). Conditional means zero, variances 3.24 and .04; magnitude reveals X exactly, I(Y;X)=ln2. No expected gross linear payoff for any bounded X-measurable exposure; positive costs make nonzero trading worse than cash in this zero-drift toy. Binary symmetric diagnostic: X fair sign, Y=X with probability p else -X, magnitude a basis points. Signed hypothetical payoff expected a(2p-1)-c, positive iff p>(1+c/a)/2; c fixed round-trip cost, not actual execution, signed exposure diagnostic not PRD strategy authorization. At a=10,c=3 threshold .65; p=.60 still -1 bp expected. I=ln2+p ln p+(1-p)ln(1-p). Information alone insufficient. No universal bound on profit without payoff/risk/cost assumptions.
+## Executed synthetic diagnostic
+Python NumPy 2.3.5, default_rng(20261226), n=200000. Exact reproducible code:
+```python
+import numpy as np
+rng=np.random.default_rng(20261226)
+n=200000
+x=rng.choice([-1,1],n)
+e=rng.choice([-1,1],n)
+y=x*e
+r=y*(1+.8*x)
+print(np.mean(r[x==1]**2),np.mean(r[x==-1]**2),np.mean(r[x==1]),np.mean(r[x==-1]))
+for p in [.5,.51,.55,.6]:
+    y=x*np.where(rng.random(n)<p,1,-1)
+    hit=np.mean(x==y)
+    print(p,hit,(2*hit-1)*10,(2*hit-1)*10-3)
+```
+Observed conditional second moments 3.24,.04; means .00446998978631366,-.0007789561986937504. p/hit/gross/net bp: .5/.50188/.0376/-2.9624; .51/.509535/.1907/-2.8093; .55/.549475/.9895/-2.0105; .6/.602095/2.0419/-.9581. Single seed, shared X, known oracle p, no model fitting, no independent rerun, no market evidence.
+## Proposed real experiment E01 (NOT_RUN, freeze before data inspection)
+Use legally qualified D1 closed Binance spot bars, two predeclared symbols BTCUSDT/ETHUSDT candidates subject to coverage, 1min source, nonoverlapping 60min target windows, no subminute decisions. Freeze exact dates after rights/coverage metadata check before outcomes; chronological 60/20/20 development/validation/lockbox, purge label overlap at boundaries, no final feedback. Target next 60min log return from first observable price after decision, and squared return; if bar-only use next-bar open as descriptive reference not fill. Features trailing 1/6/24h return, realized variance, volume relative to trailing 24h, computed only from closed bars. Baselines expanding historical mean, zero return, historical variance and unconditional sign probability; compare ridge mean and logistic sign, simple volatility EWMA vs historical variance; fit preprocessing only on training, freeze hyperparameter grid and all attempts. H1 incremental mean MSE gain >0; H2 incremental sign log-score gain >0; H3 volatility MSE gain >0 even if H1/H2 fail; H4 performance varies across frozen volatility strata; H4 exploratory unless sample adequate. Paired loss differences, joint time-block bootstrap across assets (7-day blocks, sensitivity 1/14 days, 2000 replicates, seed frozen), Holm across primary endpoints and symbols, report effect sizes/CIs, effective block count, missingness, negative controls (synthetic null and future-feature rejection). One year not proof of sufficient power; no significance claim if too few blocks or assumptions fail. Risk premium vs inefficiency not identified. Cost sensitivity only, no actual execution or activation; later D2/D3 ledger separate. Result statuses SUPPORTED_SCOPED / NOT_SUPPORTED / INCONCLUSIVE; no forced winner. Preserve all trials and lockbox exposure. Dot may revise design before freeze; no real account access or trades.
