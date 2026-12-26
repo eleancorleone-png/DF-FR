@@ -1,0 +1,29 @@
+# FSR03 — Return attribution and spurious alpha
+2026-12-26. Parents FSR01 1f7700cc79f76cfefb08178e6c6c13beb663098a and FSR02 e7a6b4f061018b56b216a24282d0535074b45191 actually fetched in full. Prior reported experiments not independently rerun.
+## Literature actually searched
+Jensen 1968 https://doi.org/10.1111/j.1540-6261.1968.tb00815.x CAPM conditional interpretation of alpha, changing beta caveat; Fama French 1993 https://doi.org/10.1016/0304-405X(93)90023-5 common factors; Liu Tsyvinski Wu 2022 https://doi.org/10.1111/jofi.13119 crypto market,size,momentum explain studied cross-sectional strategies, not current minute evidence; Harvey Liu Zhu 2016 https://doi.org/10.1093/rfs/hhv059 multiple testing, their t>3 not universal threshold; Bailey et al 2016 https://escholarship.org/content/qt4hn4t174/qt4hn4t174_noSplash_2bb6c5b6dbbb66bcadbc3d0a05e3af6b.pdf backtest selection. Abstracts and available excerpts, not exhaustive review.
+## Derivations
+For excess returns y=beta_m M+beta_f F+e, E[e]=0 and Cov(M,e)=0, Var(M)>0, omitted-factor population intercept is beta_f*(E[F]-Cov(M,F)/Var(M)*E[M]). Independent factors imply beta_f E[F] despite true full-model intercept zero. Dynamic exposure E[beta_t M_t]=E[beta_t]E[M_t]+Cov(beta_t,M_t), covariance not causal proof of skill. Gross minus signed net costs gives net return on common capital denominator; avoid double counting spread/impact already in fills. Factor attribution is model-relative, not causal proof. Counterexample: always-long market with positive drift has positive raw return but zero market-model alpha. Conversely a genuine predictive signal may be absorbed by a factor constructed from the same signal; factor adjustment does not prove absence of useful information. FSR01/02 predictive score and incremental information are separate from residual return. Under K independent standard normal null scores, P(max Z>z)=1-Phi(z)^K; at one-sided .05 threshold, 1-.95^K; dependence changes this, no naive effective K.
+## Actual synthetic run
+Executed in container Python with NumPy 2.3.5, SciPy 1.17.0 (unused for computation), seed 20261226. Reproduction:
+```python
+import numpy as np
+rng=np.random.default_rng(20261226)
+n=1000
+m=rng.normal(2,20,n); f=rng.normal(3,10,n); e=rng.normal(0,5,n)
+y=.7*m+.8*f+e
+for name,z in [('market',m[:,None]),('two',np.column_stack([m,f]))]:
+ b=np.linalg.lstsq(np.column_stack([np.ones(n),z]),y,rcond=None)[0];print(name,b.tolist())
+print('mean',y.mean(),'net',(y-4).mean())
+for k in [1,20,100,500]:
+ a=rng.normal(size=(2000,k)); b=rng.normal(size=(2000,k)); ix=a.argmax(1); rows=np.arange(2000)
+ print(k,a[rows,ix].mean(),b[rows,ix].mean(),(a[rows,ix]>1.6448536269514722).mean(),(b[rows,ix]>1.6448536269514722).mean())
+```
+Observed market [1.6627550400581386,0.724534661902897]; two [-0.04589433940438749,0.7089052933370852,0.7942956868288621]; gross mean 3.83749042455234 bp, net -0.16250957544766048 bp. Fixed 4bp per observation artificial cost. Selection diagnostic K, mean selected development Z, mean independent test Z, development and test rejection proportions:
+1,-0.027801290633307805,0.018497651910688376,.0425,.051
+20,1.8652347793008317,.03454528913706142,.6485,.056
+100,2.500491088037548,-.01592657358577643,.9945,.047
+500,3.0383826580299336,.03519182830065275,1,.0545
+8000 families, independent standard normal scores, not actual strategy returns or fitted t-statistics. Single RNG stream, no independent rerun, no real market evidence. No statistical significance asserted for single regression.
+## Proposed E03 NOT_RUN
+D1 qualified closed spot bars BTC/ETH, 60min nonoverlap reference returns, next observable bar open reference only, not fills. Freeze exact dates, features, candidate long/cash rules <=1x, all trial IDs, chronological development/validation/fresh lockbox (or joint preregistration before any exposure with FSR01/02). Baselines cash, buy-hold, fixed exposure matched using development data, simple lagged trend and volatility-scaled exposure with same constraints. Market proxy equal-weight BTC/ETH with lagged weights, explicitly not broad crypto market; leave-one-out sensitivity, no size factor without point-in-time universe/capitalization, no claim replicating Liu three factors. Use common arithmetic returns and capital denominator. Nested static market and lagged-state interaction regression, rank/conditioning checks; factor fit on development, frozen residual forecast on holdout plus separately labeled holdout regression inference; HAC and joint time-block bootstrap (7-day primary, 1/14 sensitivity), Holm across predeclared primary hypotheses, report confidence intervals and effective blocks. H1 raw positive return can be explained within predeclared equivalence margin by market exposure (not mere failure to reject); H2 state-conditioned baseline reduces residual advantage; H3 selected candidate survives fresh lockbox and multiplicity; H4 net residual survives qualified execution costs (D2/D3 only, D1 sensitivity scenarios not fills). Freeze equivalence margin and minimum economically meaningful effect before outcomes; insufficient precision INCONCLUSIVE. Negative controls zero-alpha factor model, omitted factor, independent null selection; positive control planted residual intercept; future-feature rejection. No forced winner, no real orders, no new dependencies beyond existing numerical tools. RKA fields factor definitions/version, universe, clocks, exposure, gross/net, costs provenance, all trial lineage, uncertainty, residual status and expiry. Proposed attribution diagnostic not mandatory global gate; no PRD changes or fees.
