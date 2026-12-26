@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T06:45:00Z",
+  "updated_utc": "2026-12-26T06:49:00Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -62,20 +62,24 @@
       "ref": "b3322d78dd37da887316b2063e9b221b64f990b3",
       "path": "research/mrl-cross-venue-variance-20261226/prospective-variance-20261227-receipt.json",
       "scope": "Pre-target commitment awaiting actual outcome"
+    },
+    {
+      "name": "100 actual exact proxy ledger tasks",
+      "ref": "6614235d6906a06a65939e6d85338e7c2196a2e3",
+      "path": "research/l1-real-minute-precision-panel-20261226/precise-hundred-queue-summary.json",
+      "scope": "100/100 independent full virtual proxy ledgers, 12,987,000 events, 270.96s, 100 distinct digests; formal conditions not all met"
     }
   ],
   "active": [
-    {
-      "name": "100 precise virtual proxy ledgers",
-      "ref": "60c401b25f27d4e0d6589029dca5852cba630080",
-      "path": "research/l1-real-minute-precision-panel-20261226/precise-hundred-queue.py",
-      "status": "ACTUALLY_STARTED_RESULT_PENDING"
-    },
     {
       "name": "matched hysteresis counterexample",
       "ref": "b16b446539eb9cf07d93774e023917f3bbf80a34",
       "path": "research/l1-year-fast-screen-20261226/hysteresis-development.py",
       "status": "FROZEN_NOT_RUN"
+    },
+    {
+      "name": "controlled local precise-ledger crash recovery",
+      "status": "ACTUALLY_STARTED_RESULT_PENDING"
     }
   ],
   "formal": {
