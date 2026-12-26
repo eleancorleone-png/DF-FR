@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T08:50:02.329Z",
+  "updated_utc": "2026-12-26T08:56:26.543Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -308,6 +308,18 @@
       "ref": "deaf0877632eaf6cec97c2adedd2aed26d6220f8",
       "path": "research/l1-native-dense-week-replay-20261226/receipt.json",
       "scope": "16 jobs each 10066 genuine book snapshots; 161056 total native book callbacks, all full virtual paths exact to sparse, 14 invalid inputs skipped; full 34.60s first run, no formal per-task 100k threshold."
+    },
+    {
+      "name": "Actual per-task >100k native observed-book precision probes",
+      "ref": "fb13751178bcf96a06c54f169e45c1678b710916",
+      "path": "research/l1-native-100k-observed-feed-20261226/receipt.json",
+      "scope": "Two distinct noncash jobs, 120804 real source book events each, 241608 native callbacks, exact sparse economics; sequential 167.185s shell, peak ~3.1 GiB, no formal 100-task throughput claim"
+    },
+    {
+      "name": "Restorable owner-private recovery catalog",
+      "ref": "7df83aceaebb9b8e0b0384a75256c364f15f2926",
+      "path": "research/l1-prospective-workspace-recovery-20261226/private-recovery-catalog-verification.json",
+      "scope": "19 actual project files matched after restoring private catalog fresh; 12 reconstructible public sources, five rerunnable outputs, two irreplaceable live checkpoints"
     }
   ],
   "active": [
