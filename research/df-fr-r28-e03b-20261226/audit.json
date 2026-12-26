@@ -1,0 +1,28 @@
+{
+  "actual_new_native_orders": 14,
+  "arms": [
+    {
+      "matches_frozen_prediction": "retained_consumption_over_empty_readd",
+      "orders": 7,
+      "positive_fills": 5,
+      "readd_second_order_zero": true,
+      "side": 1,
+      "total_qty": "7/25",
+      "wallet_exact": true
+    },
+    {
+      "matches_frozen_prediction": "retained_consumption_over_empty_readd",
+      "orders": 7,
+      "positive_fills": 5,
+      "readd_second_order_zero": true,
+      "side": -1,
+      "total_qty": "7/25",
+      "wallet_exact": true
+    }
+  ],
+  "formal_market_capacity": "HOLD",
+  "independent_exact_ledger_rows": 14,
+  "native_readd_reset_prediction": "FALSIFIED_FOR_EMPTY_SIDE_SNAPSHOT",
+  "status": "PASS_SCOPED_NATIVE_OBSERVATION_WITH_RESET_COUNTEREXAMPLE",
+  "true_delete_delta_semantics": "NOT_RUN"
+}
