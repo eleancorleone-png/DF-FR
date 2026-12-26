@@ -1,0 +1,46 @@
+{
+  "families": {
+    "lag_return_reversal": {
+      "higher_high_cost_return": 101,
+      "points": 250,
+      "reduced_turnover": 173,
+      "stronger_gate_positive_both": 0,
+      "worse_turnover": 22
+    },
+    "lag_return_trend": {
+      "higher_high_cost_return": 131,
+      "points": 250,
+      "reduced_turnover": 198,
+      "stronger_gate_positive_both": 0,
+      "worse_turnover": 0
+    },
+    "lag_sma": {
+      "higher_high_cost_return": 127,
+      "points": 250,
+      "reduced_turnover": 198,
+      "stronger_gate_positive_both": 0,
+      "worse_turnover": 1
+    },
+    "lag_vol_scaled": {
+      "higher_high_cost_return": 133,
+      "points": 250,
+      "reduced_turnover": 200,
+      "stronger_gate_positive_both": 0,
+      "worse_turnover": 0
+    }
+  },
+  "holdout_inspected": false,
+  "original_hold_quantity_arm_exact": true,
+  "points": 1000,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "references": [
+    "https://doi.org/10.1093/rfs/hhv063",
+    "https://doi.org/10.1016/j.jfineco.2011.11.003",
+    "https://doi.org/10.3386/w20592",
+    "https://doi.org/10.21314/JCF.2016.322"
+  ],
+  "scope": "Higher entry criterion than maintenance is a hypothesis inspired by equity-anomaly cost studies; crypto evidence here is retrospective development only. More persistence may also worsen loss/turnover. No independent conclusion or strategy admission.",
+  "status": "L1_MATCHED_DEVELOPMENT_HYSTERESIS_DIAGNOSTIC",
+  "zero_threshold_identity_controls": 200
+}
