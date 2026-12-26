@@ -1,0 +1,44 @@
+{
+  "arms": [
+    {
+      "arrival_book_changed": 0,
+      "delay_s": 0,
+      "effective_extra_ns_max": 0,
+      "effective_extra_ns_mean": 0.0,
+      "full": 2,
+      "matched": 2,
+      "mean_cost_bps_on_full_only": 0.09369700263288577,
+      "partial": 0,
+      "zero": 0
+    },
+    {
+      "arrival_book_changed": 2,
+      "delay_s": 1,
+      "effective_extra_ns_max": 476192692,
+      "effective_extra_ns_mean": 476192692.0,
+      "full": 2,
+      "matched": 2,
+      "mean_cost_bps_on_full_only": 0.09369700263288572,
+      "partial": 0,
+      "zero": 0
+    },
+    {
+      "arrival_book_changed": 2,
+      "delay_s": 5,
+      "effective_extra_ns_max": 333603449,
+      "effective_extra_ns_mean": 333603449.0,
+      "full": 1,
+      "matched": 2,
+      "mean_cost_bps_on_full_only": -10.383651746980615,
+      "partial": 0,
+      "zero": 1
+    }
+  ],
+  "cases_matched": 6,
+  "cases_planned": 6,
+  "errors": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "One fixed decision per hour, artificial insert delays 0/1/5s; actual earlier and later collector depth used at runtime, limit fixed at decision. V1 exact due-time assumption failed; V2 tests independently predicted next received book processing for positive delay, same fixed intent and delay; no actual measured latency, queue truth, or real fills.",
+  "status": "L1_NATIVE_NEXT_BOOK_LATENCY_DIFFERENTIAL"
+}
