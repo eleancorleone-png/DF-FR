@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_STAGE_A_INTEGRATION_RUN",
+  "owner_scope": "Reuse and integrate existing components; no strategy expansion, no new gates; actual program backend and local console integration before any hosted access change.",
+  "fixed_prd": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
+  "input_ref": "ab66299e4f7e756b2336c9213f6c932ca16e383d",
+  "stats_ref": "9c61fb43b9455e12c158a9710479265e1f87e6f4",
+  "native_ref": "1955cc9d7a96ce6110139a66f37d5bee4c3f9b5e",
+  "fixed_window": "2026-09-10 to 2026-09-24 UTC; previously observed, not untouched OOS",
+  "jobs": [
+    "PF_XBTUSD: 4 capitals × 2 sizing rules × 4 fixed policies",
+    "PF_ETHUSD: same 32 cases, separate actual data"
+  ],
+  "reuse_sha256": {
+    "engine": "f0b4e43a5ba23db658308cb85c573decb990864a7017ca4c4374fae83bc13f7f",
+    "independent_stats": "8603d6e9e6736539c127f0d1749d004f8bc9e33a2146e8d951a365b1a0cf6b6e",
+    "controller": "de0629c961ac5dbbe0eab8cd6085a8f5ccd76a1e582aa6635aa2e2d3fdafd9f8",
+    "console_http": "a93ba38acc055c5acf9804690f486533c03fe7a0b0c581248ee9f8b371926fd9",
+    "source_manifest": "4e411e05fda05dc846789034e0b29fa492484d3dae1c81893b0d36818afa4e65",
+    "prior_ledger": "5a335a2dfa117b5f8ff04b0099d99ebfeb0c7219506bc8f0f903d16c06cb0065",
+    "prior_summary": "7fd6e81cd89db9fe87e4158b4370908766851341f7bb82c981268af29d40de74",
+    "cost_envelope": "9e1cab3b2a128573f9cfcf40e6888cbf148051b24e8e7681d44a3d72a84c33f2"
+  },
+  "run": "Use existing computation and independent reconstruction; controller commits each case payload (ledger plus structured statistics) atomically, resume same fixed state. Test actual running pause on one job then resume, both complete; separate termination test only if scoped; verify actual HTTP read model updates, reject wrong synthetic identity, zero extra outputs, reopen exact. No publish raw data, no real trades or qualified strategies.",
+  "limits": "Previously observed proxy paths, not current actual exchange execution, true historical rules or independent holdout. Owner-authenticated hosted connection separately unverified; existing synthetic local auth must not be called formal Owner auth.",
+  "next": "Integrate actual backend and qualify private Owner access in authorized route; independently score existing frozen forwards after target; classify objective unavailable facts rather than endlessly searching."
+}
