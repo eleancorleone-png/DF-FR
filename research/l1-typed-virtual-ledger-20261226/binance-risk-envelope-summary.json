@@ -1,0 +1,11 @@
+{
+  "event_containment_checks": 25920,
+  "flat_controls": 8,
+  "interval_checks": 23040,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scope": "Conservative combination of actual mark OHLC extremes and observed virtual cash states; not realized intrahour drawdown, exchange liquidation eligibility or actual execution. Intrahour path ordering unknown.",
+  "status": "L1_OHLC_RISK_ENVELOPE",
+  "strictly_wider_drawdown_envelope_scenarios": 24,
+  "zero_or_negative_equity_lower_envelope_intervals": 0
+}
