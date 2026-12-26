@@ -1,0 +1,12 @@
+{
+  "id": "MRL-BASIS-01",
+  "scope": "one-day descriptive spot/perpetual close basis, not signal or executable arbitrage",
+  "source": "Binance Vision BTCUSDT spot and USD-M perpetual, 1m 2026-12-20 UTC",
+  "pins": {
+    "spot": "272e8a94ed31485f561a5f17e2b449def29e9902ed2d1eaa7f04b9d6d14740da",
+    "perp": "b4a2a8a12fcbeaf1b2c9789c93a8d91ed76acf103b0c39c258be58e9eee8888e"
+  },
+  "join": "convert native microsecond spot and millisecond perpetual opens to exact epoch seconds; require 1440 one-to-one minute opens and same full close interval; no missing fills",
+  "metric": "basis_bps=10000*(perp_close/spot_close-1); Decimal using 40-digit context; mean, median, p05,p95 via linear interpolation, min/max, sign proportions; hour mean and sign count internally, no raw public row",
+  "limits": "aggregated bars, no synchronized executable quotes, funding, fees, index/mark, settlement time, leverage, strategy return or liquidity claim; historic availability not measured"
+}
