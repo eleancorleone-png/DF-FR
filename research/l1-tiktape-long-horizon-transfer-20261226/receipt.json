@@ -1,0 +1,27 @@
+{
+  "status": "L1_LONG_HORIZON_PROXY_TRANSFER_AND_FIXED_REFINEMENT",
+  "source_metadata_ref": "1995e085cd11a38ead722fe1c54866230de11269",
+  "reconcile_ref": "f6950009834b4549db3c3de4da42268609e5fc6b",
+  "initial_forecast_freeze_ref": "46335d4b268ed40121c1f7019c8bce8704599e41",
+  "initial_result_ref": "8dca814b657d7be538caf313338c196a16f9c094",
+  "refinement_freeze_ref": "59bc75160cc4d3d98cf693ede3189856dcb756d9",
+  "refs": {
+    "long-horizon-4h-refinement.py": "51a70dd8dec20070062e765089fa5c85458accf3",
+    "long-horizon-4h-summary.json": "b592c11e90eb2d90bfd147c727789d063fc53c13"
+  },
+  "actual_public_candle_hours": 17520,
+  "actual_public_paid_funding_hours": 17520,
+  "fixed_official_crosschecked_hours": 48,
+  "official_candle_and_funding_fields_exact_on_checked_day": true,
+  "initial_completed_cases": 5836,
+  "initial_rejected_missing_reference": 4,
+  "initial_exact_account_checks": 280128,
+  "refinement_matched_cases": 2920,
+  "refinement_exact_checks": 140160,
+  "all_full_source_noncash_aggregate_negative": true,
+  "qualified_strategies": 0,
+  "scope": "Current fee and open/reference proxies, no true depth/mark/settlement or historical fee exactness. 4h updates reduced measured turnover substantially versus fixed hourly arms and mean loss in this source; all full-year asset/fee/arm aggregate returns remain negative. Retrospective earlier source transfer, not formal independent OOS.",
+  "attribution": "Hyperliquid OHLCV sample by TikTape (tiktape.xyz); source market data Hyperliquid. CC BY 4.0.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
