@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T07:31:22.451Z",
+  "updated_utc": "2026-12-26T07:33:01.621Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -182,6 +182,12 @@
       "ref": "fada54f23c534b9b00c0f7b1ead042e1615bd065",
       "path": "research/l1-crypto-hft-hl-open-sample-20261226/hl-funding-20261226-0800-receipt.json",
       "scope": "BTC/ETH official current context recorded 1768s before fixed target, private SHA bound; outcome pending"
+    },
+    {
+      "name": "Observed virtual-path current rolling-volume fee counterfactual",
+      "ref": "b12e9aea34591e289800839929da1282cd6ab542",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-fee-tier-counterfactual-summary.json",
+      "scope": "327936 exact checks, 4/32 hypothetical paths rise above base tier, 6 UTC-day transitions, max tier 2; fixed path and no historical applicability proof"
     }
   ],
   "active": [
