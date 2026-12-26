@@ -1,0 +1,73 @@
+{
+  "asset_id": "RKA-MRL01-VOL-MEDIAN-TRANSFER",
+  "version": 1,
+  "type": "RESEARCH_KNOWLEDGE_ASSET",
+  "classification": "UNRESOLVED_SCOPED",
+  "research_question": "Does fixed 20-day trailing median of absolute daily log returns improve held-out MAE relative to expanding historical median?",
+  "method": {
+    "interval": "daily",
+    "min_decision_interval_seconds": 86400,
+    "information_cutoff": "t-2 inclusive, retrospective source vintage",
+    "estimator": "rolling20 vs expanding median, no tuning",
+    "metric": "paired MAE baseline minus rolling",
+    "inference": "circular blocks20,2000 reps,seed20261226",
+    "limits": [
+      "vintage/publication history unknown",
+      "not tradable price; not Binance",
+      "same-time BTC/ETH correlated; never pool as independent",
+      "no evidence of financial gain"
+    ]
+  },
+  "data_license": {
+    "provider": "Coin Metrics, Inc.",
+    "source": "https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5",
+    "license": "CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/",
+    "modifications": "daily abs log return forecasts and aggregate error summaries; raw data not redistributed; as-is/no warranty"
+  },
+  "findings": [
+    {
+      "asset": "BTC",
+      "freeze_commit": "0cb35aa9a86489eef186ce4312e127cd28b64791",
+      "result_commit": "94094ee58018f479084ac12784636d1f29eae501",
+      "dates": "2014–2025",
+      "oos_n": 1461,
+      "baseline_mae": 0.01309848542113414,
+      "rolling_mae": 0.013026329014969276,
+      "delta": 0.00007215640616486507,
+      "ci": [
+        -0.00024153609486605513,
+        0.0004175524721469038
+      ],
+      "cold_review": "PASS_SCOPED",
+      "source_sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+      "result_sha256": "90bc334efe6259700f15f73ca150ff1f75dea275ee952e77c18691ae844f88bd"
+    },
+    {
+      "asset": "ETH",
+      "freeze_commit": "c399c7896c3885db07053a520b95dace274b8914",
+      "result_commit": "012b060be0c11ee2b54208d47142e87eef7ad105",
+      "dates": "2017–2025",
+      "oos_n": 1461,
+      "baseline_mae": 0.018313425385420884,
+      "rolling_mae": 0.017691607604806907,
+      "delta": 0.0006218177806139737,
+      "ci": [
+        -0.000010988773860237523,
+        0.0012964646894425623
+      ],
+      "cold_review": "PASS_SCOPED",
+      "source_sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+      "result_sha256": "17fb4e48c123e81d3dbd9e13fe74ca90585b3e5f08fee07abe3d633914c36810"
+    }
+  ],
+  "next_action_record": {
+    "predecessor": "MRL-01A BTC result unresolved",
+    "successor": "MRL-01B ETH fixed transfer",
+    "actual_status": "EXECUTED_AND_INDEPENDENTLY_CHECKED",
+    "decision": "No strategy activation; avoid tuning on exposed holdout; new distinct hypothesis or genuinely fresh observations only."
+  },
+  "execution_qualification": "NOT_ELIGIBLE",
+  "active_esa": false,
+  "live_trade_authorized": false,
+  "formal_acceptance": "HOLD"
+}
