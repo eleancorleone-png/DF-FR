@@ -1,0 +1,39 @@
+{
+  "baseline_mae": 0.018313425385420884,
+  "blocks": 20,
+  "bootstrap_95_percentile_ci": [
+    -1.0988773860237523e-05,
+    0.0012964646894425623
+  ],
+  "candidate_mae": 0.017691607604806907,
+  "development_price_labels": 1826,
+  "duplicate_dates": 0,
+  "first_forecast_boundary": {
+    "history_returns": 1824,
+    "last_input_label": "2021-12-30",
+    "target_label": "2022-01-01"
+  },
+  "holdout_targets": 1461,
+  "last_information_label": "2025-12-29",
+  "last_target_label": "2025-12-31",
+  "limits": [
+    "Source labels not certified as-of publication records; revision history unknown",
+    "No actual tradable price, execution, cost, capital or PnL",
+    "Non-commercial research, no raw price exports",
+    "Not Binance or formal M6/M9/Stage A/G2"
+  ],
+  "mean_paired_loss_advantage": 0.0006218177806139737,
+  "method": "Absolute log return median forecast; same t-2 cutoff, no tuning. Circular paired block bootstrap; approximate, assumes suitable dependence, not guaranteed.",
+  "missing_dates": 0,
+  "numpy_version": "2.3.5",
+  "qualified_frozen_interval_rows": 3287,
+  "relative_mae_change_candidate_vs_baseline": -0.033954203952964446,
+  "replicates": 2000,
+  "rng_seed": 20261226,
+  "scope": "Fixed retrospective vintage, daily reference prices, one asset, no execution or profit claim.",
+  "source_bytes": 2121732,
+  "source_git_blob": "d8e4f389b37626f432a923805e5cc5fa2ad5490b",
+  "source_rows": 3952,
+  "source_sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+  "status": "UNRESOLVED_SCOPED"
+}
