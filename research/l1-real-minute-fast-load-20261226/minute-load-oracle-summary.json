@@ -1,0 +1,13 @@
+{
+  "events_per_arm": 129870,
+  "fee_arms": 2,
+  "fixed_effective_candidates": 1,
+  "independent_event_checks": 259740,
+  "max_drawdown_abs_error": "6.7182396118387357901278405151102513524608E-16",
+  "max_return_abs_error": "1.598947554E-16",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Exact Decimal/Fraction recomputation of one predetermined effective candidate, both stress fees, same actual minute price and funding proxies; does not validate all points, actual fills or formal M7/M8.",
+  "status": "L1_MINUTE_FAST_EXACT_OVERLAP",
+  "virtual_quantity_changes": 2078
+}
