@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T08:33:10.818Z",
+  "updated_utc": "2026-12-26T08:40:39.388Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -278,6 +278,18 @@
       "ref": "e85fb3e7431f0adbf440e268a9a1cc5591791d4f",
       "path": "research/l1-current-hyperliquid-match-20261226/receipt.json",
       "scope": "200 completed hours, current 20+20 book age 905.873ms, 3 scoped research-only matches, 1 pending, 1 wrong venue; zero qualified, actual refusal, private raw bundle retained and restored byte-exact"
+    },
+    {
+      "name": "ETH same-day cross-asset native policy transfer",
+      "ref": "efa353784f3b82ae5dae91fa40611e68b617e656",
+      "path": "research/l1-native-eth-day-transfer-20261226/receipt.json",
+      "scope": "16 real-book virtual cases, fixed same BTC day rules; ETH trend 4/4 positive on that one correlated day, no qualification"
+    },
+    {
+      "name": "Frozen remaining six ETH days temporal replication",
+      "ref": "6af84cc931eb44bef98b0f21a21cd692b1a93753",
+      "path": "research/l1-native-eth-temporal-replication-20261226/receipt.json",
+      "scope": "96 native virtual paths, six fixed days excluding first positive; trend 3/6 positive days, mean daily proxy -0.5128%; original positive day did not transfer in mean, no qualification; exact repeat."
     }
   ],
   "active": [
