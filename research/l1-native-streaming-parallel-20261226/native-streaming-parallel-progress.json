@@ -1,0 +1,50 @@
+[
+  {
+    "actual_worker_processes": 1,
+    "aggregate_rss_peak_kib_sampled": 519268,
+    "completed_exact": 4,
+    "elapsed_seconds": 157.31474121999963,
+    "errors": 0,
+    "planned": 4,
+    "requested_workers": 1,
+    "source_book_callbacks": 483216,
+    "task_seconds": [
+      36.895491311000114,
+      64.24282140899959,
+      26.100502407999556,
+      29.356862143999933
+    ]
+  },
+  {
+    "actual_worker_processes": 2,
+    "aggregate_rss_peak_kib_sampled": 1010324,
+    "completed_exact": 4,
+    "elapsed_seconds": 60.17345137099983,
+    "errors": 0,
+    "planned": 4,
+    "requested_workers": 2,
+    "source_book_callbacks": 483216,
+    "task_seconds": [
+      29.36333170099988,
+      29.98031440900013,
+      28.75144319500032,
+      29.332785817000513
+    ]
+  },
+  {
+    "actual_worker_processes": 4,
+    "aggregate_rss_peak_kib_sampled": 1837380,
+    "completed_exact": 4,
+    "elapsed_seconds": 48.71184263499981,
+    "errors": 0,
+    "planned": 4,
+    "requested_workers": 4,
+    "source_book_callbacks": 483216,
+    "task_seconds": [
+      44.38170906999949,
+      44.99841237799956,
+      46.50432923799963,
+      47.48913390600046
+    ]
+  }
+]
