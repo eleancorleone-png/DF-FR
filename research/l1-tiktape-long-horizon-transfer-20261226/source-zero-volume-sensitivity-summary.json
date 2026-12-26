@@ -1,0 +1,280 @@
+{
+  "bad_days": [
+    {
+      "coin": "BTC",
+      "day": "2026-03-31",
+      "zero_volume_hours": 23
+    }
+  ],
+  "conservative_excluded_asset_day_count": 2,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": 0.0,
+      "policy": "cash",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": 0.0
+    },
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 364,
+      "original_mean_proxy": -0.0007210568647817643,
+      "policy": "hold",
+      "sensitivity_days": 362,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.000719649899430441
+    },
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0021748729047593772,
+      "policy": "reversion",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.0022040107851077568
+    },
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.002876796268472221,
+      "policy": "trend",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.0028751726815102055
+    },
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": 0.0,
+      "policy": "cash",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": 0.0
+    },
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 364,
+      "original_mean_proxy": -0.001146314086237885,
+      "policy": "hold",
+      "sensitivity_days": 362,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0011449086298250426
+    },
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.004483148995539231,
+      "policy": "reversion",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.004520278745657283
+    },
+    {
+      "coin": "BTC",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0051823827143741745,
+      "policy": "trend",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0051888098310674795
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": 0.0,
+      "policy": "cash",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": 0.0
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 364,
+      "original_mean_proxy": -0.0007652420445470909,
+      "policy": "hold",
+      "sensitivity_days": 364,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.0007652420445470909
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0025166679850452747,
+      "policy": "reversion",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.0025166679850452747
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0026545291132244494,
+      "policy": "trend",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.0026545291132244494
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": 0.0,
+      "policy": "cash",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": 0.0
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 364,
+      "original_mean_proxy": -0.0011904647688658573,
+      "policy": "hold",
+      "sensitivity_days": 364,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0011904647688658573
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0048492346688656495,
+      "policy": "reversion",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0048492346688656495
+    },
+    {
+      "coin": "ETH",
+      "frequency": "hourly",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.004971016111847372,
+      "policy": "trend",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.004971016111847372
+    },
+    {
+      "coin": "BTC",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.000881519378868271,
+      "policy": "reversion",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.0009039275247644299
+    },
+    {
+      "coin": "BTC",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0005665846242979704,
+      "policy": "trend",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.0005580624409507267
+    },
+    {
+      "coin": "BTC",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.001493149026007337,
+      "policy": "reversion",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0015165589874285876
+    },
+    {
+      "coin": "BTC",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0011781678240210818,
+      "policy": "trend",
+      "sensitivity_days": 363,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0011718520500597727
+    },
+    {
+      "coin": "ETH",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.001370251882067288,
+      "policy": "reversion",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.001370251882067288
+    },
+    {
+      "coin": "ETH",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.00017592565636100567,
+      "policy": "trend",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 0,
+      "validity_sensitivity_mean_proxy": -0.00017592565636100567
+    },
+    {
+      "coin": "ETH",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0020001134507375362,
+      "policy": "reversion",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0020001134507375362
+    },
+    {
+      "coin": "ETH",
+      "frequency": "4h",
+      "original_complete_days": 365,
+      "original_mean_proxy": -0.0008053575102272026,
+      "policy": "trend",
+      "sensitivity_days": 365,
+      "sign_changed": false,
+      "stress_arm": 1,
+      "validity_sensitivity_mean_proxy": -0.0008053575102272026
+    }
+  ],
+  "scope": "Later variance check revealed BTC 2026-03-31 zero-variance proxy and 23 zero-volume hours. Cause unknown; no official historical confirmation. Keep original proxy results, separately exclude affected and next day (prior-reference sensitivity). No fill claim or retrospective deletion of data.",
+  "status": "L1_ZERO_VOLUME_SOURCE_VALIDITY_SENSITIVITY"
+}
