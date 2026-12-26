@@ -1,0 +1,15 @@
+{
+  "attribution": "Binance Vision, CC BY-NC-SA 4.0",
+  "excluded_asset_days": 0,
+  "future_mutation_controls": 366,
+  "mean_qlike_month_delta": 0.1261515857,
+  "mean_rmse_month_delta": -1.537e-06,
+  "month_blocks": 6,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "USD-M trade price candle proxy, no mark/funding/book qualification; retrospective time split, some calendar/underlying assets shared with prior spot experiments; no independent prospective claim.",
+  "status": "L1_YEAR_TRANSFER_VARIANCE_PROXY",
+  "test_asset_days": 366,
+  "week_better_qlike_months": 4,
+  "week_better_rmse_months": 4
+}
