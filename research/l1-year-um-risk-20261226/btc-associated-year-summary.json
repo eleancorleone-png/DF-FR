@@ -1,0 +1,29 @@
+{
+  "ranges": [
+    {
+      "access": "HTTP_200",
+      "bytes": 68993,
+      "half": 0,
+      "received_utc": "2026-12-26T06:23:12.455445+00:00",
+      "records": 546,
+      "sha256": "40f5021aeac0a08ee451d610cefbe2a9fad18779d2796800d1adc2bba0cc80f4",
+      "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1764547200000&endTime=1780271999999&limit=1000",
+      "status": "VERIFIED_RESPONSE"
+    },
+    {
+      "access": "HTTP_200",
+      "bytes": 69224,
+      "half": 1,
+      "received_utc": "2026-12-26T06:23:15.209632+00:00",
+      "records": 549,
+      "sha256": "6db00d8e4924f4f2d7026ba56384de35788db2b127aa6d752efcfaa10f52d124",
+      "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1780272000000&endTime=1796083199999&limit=1000",
+      "status": "VERIFIED_RESPONSE"
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "records": 1095,
+  "scope": "Official historical funding rate response with associated mark, no account endpoint or inference on actual positions; archive reconciliation pending.",
+  "status": "L1_ASSOCIATED_MARK_REFERENCE"
+}
