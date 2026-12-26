@@ -1,0 +1,57 @@
+{
+  "status": "GO_SCOPED_SYNTHETIC_MARKED_EQUITY",
+  "source_commit": "91625912f0d1e57dc38cf83ee4f9c7dcb3e44be0",
+  "source_sha256": {
+    "panel": "462b9e40a923725cddf65094c1a6b61dd841dd1574bc908370bcd869d0e9b414",
+    "parts": "8a91884eaa1657bb35b4e6c41842cdc0d1b490bcbcc4c2410c82fbf5b6d948b6",
+    "result": "c205efc6562912ad295e1051df0ca16705ccf07cae7ed21f3f0360aa66339bad",
+    "positive": "4964d8b9e54f5e7c09423c56c8159303266973ff03afb7a8d96e29c0a7e202ee",
+    "counter": "96cd6bc6e3eea334d22ef1a0d978a414ba50488153fc6360f0958c59da9f950b",
+    "cash": "ab4ab7f3bc4a07f9c55a45eaefb5a07dcbc7639532e67d43bd429feab38a524c"
+  },
+  "actual": {
+    "method": "Separate Python Fraction implementation reads immutable actual fills, verifies pre-cash, pre-position, fill ID/side/time, consumes all fills and computes fee, NAV and earliest peak/trough.",
+    "source_hash_checks": "all input and compressed hashes exact",
+    "decision_rows": 360,
+    "marks": 363,
+    "fills_consumed": 51,
+    "all_final_cash_and_base_match": true,
+    "arms": [
+      {
+        "arm": "positive",
+        "end": "4995.5898",
+        "fee": "4.2002",
+        "mdd": "22051/25000000",
+        "peak_ms": 1735862400000,
+        "trough_ms": 1735869360000,
+        "trough_bar_index": 115,
+        "trough_mark": "4995.5898",
+        "cash": "4995.5898",
+        "base": "0"
+      },
+      {
+        "arm": "counter",
+        "end": "4995.465295",
+        "fee": "4.699705",
+        "mdd": "946941/1000000000",
+        "peak_ms": 1735862400000,
+        "trough_ms": 1735869480000,
+        "trough_bar_index": 117,
+        "trough_mark": "4995.265295",
+        "cash": "4895.365295",
+        "base": "0.1"
+      },
+      {
+        "arm": "cash",
+        "end": "5000",
+        "fee": "0",
+        "mdd": "0",
+        "drawdown_interval": null,
+        "cash": "5000",
+        "base": "0"
+      }
+    ],
+    "matches_main_engineering_metrics": true
+  },
+  "not_established": "No engine rerun or native new simulation, no real data, no intra-minute/executable NAV, no formal M9/M11/M10/G2; all mark labels synthetic close t for post-fill, post-fee t+1ms."
+}
