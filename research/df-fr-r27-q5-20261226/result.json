@@ -1,0 +1,97 @@
+{
+  "annual_coverage": "UNKNOWN",
+  "new_downloads": 0,
+  "number_of_sample_hours": 3,
+  "raw_data_exported": false,
+  "raw_total_bytes": 261490159,
+  "samples": [
+    {
+      "advertised_hour": "2026-09-02T12:00:00Z",
+      "bytes": 22211171,
+      "counts": {
+        "event_time_null": 0,
+        "event_time_out_of_hour": 148,
+        "received_regressions": 0,
+        "received_time_null": 0,
+        "received_time_out_of_hour": 0,
+        "rows": 5451975,
+        "snapshot_rows": 0,
+        "update_rows": 5451975
+      },
+      "exchange_event": {
+        "max_rows": 223668,
+        "median_rows": 83979.0,
+        "min_rows": 53996,
+        "minutes_with_updates": 60
+      },
+      "received": {
+        "max_rows": 223654,
+        "median_rows": 83973.5,
+        "min_rows": 54007,
+        "minutes_with_updates": 60
+      },
+      "row_groups": 6,
+      "sha256": "6b7259ac1f0f015b3f372a14c2b7e3d8912aaf8cb10db84bfc33369b03805eed",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "advertised_hour": "2026-12-04T23:00:00Z",
+      "bytes": 122942035,
+      "counts": {
+        "event_time_null": 0,
+        "event_time_out_of_hour": 219,
+        "received_regressions": 0,
+        "received_time_null": 0,
+        "received_time_out_of_hour": 0,
+        "rows": 37144523,
+        "snapshot_rows": 63970,
+        "update_rows": 37080553
+      },
+      "exchange_event": {
+        "max_rows": 1047983,
+        "median_rows": 590839.5,
+        "min_rows": 346125,
+        "minutes_with_updates": 60
+      },
+      "received": {
+        "max_rows": 1048126,
+        "median_rows": 590707.0,
+        "min_rows": 345643,
+        "minutes_with_updates": 60
+      },
+      "row_groups": 36,
+      "sha256": "e795ba56fd4166b5f351fabeaa4f5d357fcb800731c8f2c33d7d81d7e0f59f7d",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "advertised_hour": "2026-12-04T23:00:00Z",
+      "bytes": 116336953,
+      "counts": {
+        "event_time_null": 0,
+        "event_time_out_of_hour": 386,
+        "received_regressions": 0,
+        "received_time_null": 0,
+        "received_time_out_of_hour": 0,
+        "rows": 29261292,
+        "snapshot_rows": 42240,
+        "update_rows": 29219052
+      },
+      "exchange_event": {
+        "max_rows": 909887,
+        "median_rows": 447529.0,
+        "min_rows": 266369,
+        "minutes_with_updates": 60
+      },
+      "received": {
+        "max_rows": 909963,
+        "median_rows": 446847.0,
+        "min_rows": 266731,
+        "minutes_with_updates": 60
+      },
+      "row_groups": 28,
+      "sha256": "70842096f6fadb73b4eba4014b80e1575ae4382a5bb88641ab42521730825d19",
+      "symbol": "ETHUSDT"
+    }
+  ],
+  "status": "SCOPED_OBSERVED_SAMPLE_STORAGE_PROFILE"
+}
