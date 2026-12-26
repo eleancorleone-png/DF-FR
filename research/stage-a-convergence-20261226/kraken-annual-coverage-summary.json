@@ -1,0 +1,88 @@
+{
+  "actual_chart_rows_total": 52560,
+  "actual_funding_rows_total": 17512,
+  "asset_results": [
+    {
+      "all_preregistered_price_regime_minima_met": true,
+      "chart_rows": {
+        "mark": 8760,
+        "spot": 8760,
+        "trade": 8760
+      },
+      "fixed_regime_days": {
+        "bear": 109,
+        "bull": 94,
+        "high_vol": 64,
+        "jump": 50,
+        "low_vol": 41,
+        "range": 94
+      },
+      "funding_days": {
+        "complete": 361,
+        "incomplete": 4,
+        "negative_present": 291,
+        "positive_present": 343
+      },
+      "funding_missing_hours": 4,
+      "funding_rows": 8756,
+      "funding_sign_minima_met": true,
+      "historical_queue_depth": "HOLD_SEPARATE_SOURCE",
+      "missing_trade_days": 0,
+      "notional_volume_tier": "UNKNOWN_VOLUME_UNIT_NOT_EXPLICIT_IN_CHART_CONTRACT",
+      "positive_volume_complete_days": 365,
+      "spot_implied_reference_error_max_bps": 7.68421293609386,
+      "spot_implied_reference_error_median_bps": 0.07473879619981508,
+      "symbol": "PF_XBTUSD",
+      "week_independent_query_exact_field_matches": {
+        "mark": 168,
+        "spot": 168,
+        "trade": 85
+      },
+      "zero_trade_volume_hours": 0
+    },
+    {
+      "all_preregistered_price_regime_minima_met": true,
+      "chart_rows": {
+        "mark": 8760,
+        "spot": 8760,
+        "trade": 8760
+      },
+      "fixed_regime_days": {
+        "bear": 116,
+        "bull": 99,
+        "high_vol": 126,
+        "jump": 105,
+        "low_vol": 26,
+        "range": 80
+      },
+      "funding_days": {
+        "complete": 361,
+        "incomplete": 4,
+        "negative_present": 309,
+        "positive_present": 351
+      },
+      "funding_missing_hours": 4,
+      "funding_rows": 8756,
+      "funding_sign_minima_met": true,
+      "historical_queue_depth": "HOLD_SEPARATE_SOURCE",
+      "missing_trade_days": 0,
+      "notional_volume_tier": "UNKNOWN_VOLUME_UNIT_NOT_EXPLICIT_IN_CHART_CONTRACT",
+      "positive_volume_complete_days": 365,
+      "spot_implied_reference_error_max_bps": 11.169723955503812,
+      "spot_implied_reference_error_median_bps": 0.11085721324056849,
+      "symbol": "PF_ETHUSD",
+      "week_independent_query_exact_field_matches": {},
+      "zero_trade_volume_hours": 0
+    }
+  ],
+  "formal_stage_A": "HOLD",
+  "period_days": 365,
+  "period_hours": 8760,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "same_missing_funding_hours": 4,
+  "scope": "Two actual official linear perpetual quote/trade/mark hour streams; complete chart retrieval and fixed retrospective regime counts. Funding gaps not synthesized; volume units and true historical book depth separate; rule version/publication truth and independent untouched OOS not established. No execution result.",
+  "source_manifest_sha256": "4e411e05fda05dc846789034e0b29fa492484d3dae1c81893b0d36818afa4e65",
+  "status": "L1_ACTUAL_OFFICIAL_TWO_ASSET_YEAR_COVERAGE"
+}
