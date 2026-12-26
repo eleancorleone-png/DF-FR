@@ -1,0 +1,25 @@
+{
+  "all_match": true,
+  "api_associated_mark_accounting_long_one_base_unit_quote": "-349.96603580",
+  "api_rows": 90,
+  "archive_rows": 90,
+  "enclosing_hour_open_proxy_long": "-349.96760975",
+  "exact_rate_matches": 90,
+  "exact_timestamp_matches": 90,
+  "id": "BINANCE-OFFICIAL-FUNDING-ASSOCIATED-MARK",
+  "input_pins": {
+    "api": "725c75a01937c9f43fa5afae9d8a1637bb5185f84b445bfa982d3a0f69132072",
+    "archive": "984610400ab023b5f275c6cb8fcc748270d56738524f70809111349d462fe6d2",
+    "mark": "d70aa5a282b213d105f073af96a99369a88b53c756c5acd790872acd139876d9"
+  },
+  "marks_differ_count": 39,
+  "max_abs_mark_proxy_difference_quote_units": "17.02369565",
+  "proxy_minus_associated_mark_cashflow": "-0.00157394",
+  "rate_types": {
+    "Regular": 90
+  },
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "actual official historical funding-time/rate/associated-mark record; virtual hypothetical fixed base unit only; no actual account posting, fees, margin or strategy efficacy",
+  "short_one_base_unit_quote": "349.96603580"
+}
