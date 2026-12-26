@@ -1,0 +1,238 @@
+{
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "historical next-open price proxy, normalized virtual equity, 1h long/flat rules, invented explicit combined per-side cost stress assumptions not actual fees; no depth, actual fills, funding, independent out-of-sample or strategy promotion",
+  "series": [
+    {
+      "asset": "BTC",
+      "evaluated_bars": 672,
+      "input_sha256": "685950d060b6a819c8831d4f3064c7517237901d1e9190940031319c1228f9cc",
+      "scenarios": [
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0E-8",
+          "hypothetical_orders": 0,
+          "max_marked_drawdown": "0E-8",
+          "position_open_at_end": false,
+          "rule": "cash",
+          "valuation_return": "0E-8"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0.00049975",
+          "hypothetical_orders": 1,
+          "max_marked_drawdown": "0.30885152",
+          "position_open_at_end": true,
+          "rule": "hold",
+          "valuation_return": "-0.22434179"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0.00846928",
+          "hypothetical_orders": 18,
+          "max_marked_drawdown": "0.14402149",
+          "position_open_at_end": false,
+          "rule": "sma_12_48",
+          "valuation_return": "-0.11345396"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0.03269041",
+          "hypothetical_orders": 70,
+          "max_marked_drawdown": "0.18247913",
+          "position_open_at_end": false,
+          "rule": "momentum_24h",
+          "valuation_return": "-0.15568919"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0E-8",
+          "hypothetical_orders": 0,
+          "max_marked_drawdown": "0E-8",
+          "position_open_at_end": false,
+          "rule": "cash",
+          "valuation_return": "0E-8"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0.00099900",
+          "hypothetical_orders": 1,
+          "max_marked_drawdown": "0.30885152",
+          "position_open_at_end": true,
+          "rule": "hold",
+          "valuation_return": "-0.22472924"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0.01686379",
+          "hypothetical_orders": 18,
+          "max_marked_drawdown": "0.15126679",
+          "position_open_at_end": false,
+          "rule": "sma_12_48",
+          "valuation_return": "-0.12139708"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0.06428281",
+          "hypothetical_orders": 70,
+          "max_marked_drawdown": "0.20941274",
+          "position_open_at_end": false,
+          "rule": "momentum_24h",
+          "valuation_return": "-0.18472893"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0E-8",
+          "hypothetical_orders": 0,
+          "max_marked_drawdown": "0E-8",
+          "position_open_at_end": false,
+          "rule": "cash",
+          "valuation_return": "0E-8"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0.00249377",
+          "hypothetical_orders": 1,
+          "max_marked_drawdown": "0.30885152",
+          "position_open_at_end": true,
+          "rule": "hold",
+          "valuation_return": "-0.22588924"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0.04160536",
+          "hypothetical_orders": 18,
+          "max_marked_drawdown": "0.17263812",
+          "position_open_at_end": false,
+          "rule": "sma_12_48",
+          "valuation_return": "-0.14480205"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0.15283875",
+          "hypothetical_orders": 70,
+          "max_marked_drawdown": "0.28500676",
+          "position_open_at_end": false,
+          "rule": "momentum_24h",
+          "valuation_return": "-0.26599171"
+        }
+      ]
+    },
+    {
+      "asset": "ETH",
+      "evaluated_bars": 672,
+      "input_sha256": "78558bba89323c271cf621ae3105d0649cf25416f7ebea7425d4928714c20f8e",
+      "scenarios": [
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0E-8",
+          "hypothetical_orders": 0,
+          "max_marked_drawdown": "0E-8",
+          "position_open_at_end": false,
+          "rule": "cash",
+          "valuation_return": "0E-8"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0.00049975",
+          "hypothetical_orders": 1,
+          "max_marked_drawdown": "0.35922127",
+          "position_open_at_end": true,
+          "rule": "hold",
+          "valuation_return": "-0.26123567"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0.00765819",
+          "hypothetical_orders": 16,
+          "max_marked_drawdown": "0.13285925",
+          "position_open_at_end": false,
+          "rule": "sma_12_48",
+          "valuation_return": "-0.08112708"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 5,
+          "cost_in_initial_equity_units": "0.02456631",
+          "hypothetical_orders": 53,
+          "max_marked_drawdown": "0.21149820",
+          "position_open_at_end": true,
+          "rule": "momentum_24h",
+          "valuation_return": "-0.16998533"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0E-8",
+          "hypothetical_orders": 0,
+          "max_marked_drawdown": "0E-8",
+          "position_open_at_end": false,
+          "rule": "cash",
+          "valuation_return": "0E-8"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0.00099900",
+          "hypothetical_orders": 1,
+          "max_marked_drawdown": "0.35922127",
+          "position_open_at_end": true,
+          "rule": "hold",
+          "valuation_return": "-0.26160468"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0.01525607",
+          "hypothetical_orders": 16,
+          "max_marked_drawdown": "0.13933881",
+          "position_open_at_end": false,
+          "rule": "sma_12_48",
+          "valuation_return": "-0.08844874"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 10,
+          "cost_in_initial_equity_units": "0.04850977",
+          "hypothetical_orders": 53,
+          "max_marked_drawdown": "0.23058207",
+          "position_open_at_end": true,
+          "rule": "momentum_24h",
+          "valuation_return": "-0.19169155"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0E-8",
+          "hypothetical_orders": 0,
+          "max_marked_drawdown": "0E-8",
+          "position_open_at_end": false,
+          "rule": "cash",
+          "valuation_return": "0E-8"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0.00249377",
+          "hypothetical_orders": 1,
+          "max_marked_drawdown": "0.35922127",
+          "position_open_at_end": true,
+          "rule": "hold",
+          "valuation_return": "-0.26270951"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0.03769257",
+          "hypothetical_orders": 16,
+          "max_marked_drawdown": "0.15848972",
+          "position_open_at_end": false,
+          "rule": "sma_12_48",
+          "valuation_return": "-0.11006560"
+        },
+        {
+          "cost_bps_per_side_combined_hypothetical": 25,
+          "cost_in_initial_equity_units": "0.11676122",
+          "hypothetical_orders": 53,
+          "max_marked_drawdown": "0.28510803",
+          "position_open_at_end": true,
+          "rule": "momentum_24h",
+          "valuation_return": "-0.25346231"
+        }
+      ]
+    }
+  ],
+  "status": "L1_EXPLORATORY"
+}
