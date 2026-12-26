@@ -1,0 +1,65 @@
+{
+  "coverage_trace_checks": 704,
+  "duplicate": 0,
+  "limits": "No actual fills, strategy qualification, exact Hyperliquid oracle price or continuous margin/risk validation. Read model only.",
+  "negative_rejections": 7,
+  "new": 28864,
+  "real_orders": 0,
+  "scopes": {
+    "BN_HOURLY": {
+      "coverage_reasons": {
+        "NOT_APPLICABLE": 2880,
+        "NO_DEPTH_PRICE_PROXY": 2010,
+        "NO_EXECUTION": 21030
+      },
+      "event_kinds": {
+        "FUNDING": 2880,
+        "TARGET_OR_VALUATION": 23040
+      },
+      "events": 25920,
+      "execution_reference": "HOUR_OPEN_PROXY",
+      "funding_reference": "OFFICIAL_ASSOCIATED_FUNDING_MARK",
+      "nonfunding_reference": "OFFICIAL_HOURLY_MARK",
+      "scenarios": 32,
+      "venue": "BINANCE_USDM"
+    },
+    "HL_BASE": {
+      "coverage_reasons": {
+        "FULL_PROXY": 520,
+        "NOT_APPLICABLE": 768,
+        "UNCHANGED": 184
+      },
+      "event_kinds": {
+        "FINAL_VALUATION": 32,
+        "FUNDING": 736,
+        "TARGET_OR_VALUATION": 704
+      },
+      "events": 1472,
+      "execution_reference": "STATIC_VISIBLE_BOOK_PROXY",
+      "funding_reference": "PRIOR_BOOK_MID_PROXY",
+      "nonfunding_reference": "BOOK_MID_PROXY",
+      "scenarios": 32,
+      "venue": "HYPERLIQUID"
+    },
+    "HL_BUDGET": {
+      "coverage_reasons": {
+        "BUDGET": 200,
+        "FULL_PROXY": 326,
+        "NOT_APPLICABLE": 768,
+        "UNCHANGED": 178
+      },
+      "event_kinds": {
+        "FINAL_VALUATION": 32,
+        "FUNDING": 736,
+        "TARGET_OR_VALUATION": 704
+      },
+      "events": 1472,
+      "execution_reference": "STATIC_VISIBLE_BOOK_PROXY",
+      "funding_reference": "PRIOR_BOOK_MID_PROXY",
+      "nonfunding_reference": "BOOK_MID_PROXY",
+      "scenarios": 32,
+      "venue": "HYPERLIQUID"
+    }
+  },
+  "status": "L1_TYPED_LEDGER_READ_MODEL"
+}
