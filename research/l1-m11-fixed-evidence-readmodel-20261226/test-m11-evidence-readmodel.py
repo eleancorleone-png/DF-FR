@@ -1,0 +1,32 @@
+import copy, importlib.util, json, hashlib, pathlib
+P=pathlib.Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location("readmodel",P/"m11-evidence-readmodel.py")
+M=importlib.util.module_from_spec(spec);spec.loader.exec_module(M)
+bundle=json.loads((P/"pinned-sources.json").read_bytes())
+a=M.project(bundle);b=M.project(bundle);assert a==b==json.loads((P/"status-readmodel.json").read_bytes())
+cases=[]
+def negative(name,k,field,value,rehash=True):
+    v=copy.deepcopy(bundle);d=json.loads(v[k]["data"]);d[field]=value;v[k]["data"]=json.dumps(d)
+    if rehash:v[k]["sha"]=M.git_blob(v[k]["data"])
+    try:M.project(v)
+    except ValueError as e:cases.append({"case":name,"rejected":True,"reason":str(e)})
+    else:raise AssertionError(name)
+negative("tampered blob","catalog","completed_exact",99,False)
+negative("catalog missing exact job","catalog","completed_exact",99)
+negative("rerun duplicate counts must not disagree","catalog","actual_virtual_fills",1)
+negative("unexpected current execution","current","virtual_orders",1)
+negative("unverified qualification","current","qualified_strategies",1)
+negative("real execution boundary","baseline","real_orders",1)
+negative("formal stage misrepresentation","navigation","stage_C","PASS")
+negative("historical rule fabricated","rules","historical_native_calls",1)
+negative("continuous drawdown invented","risk","continuous_drawdown",0.1)
+negative("market counts mismatch","current","overlap_exact",197)
+negative("incorrect compute ratio","catalog","observed_end_to_end_ratio",3.2)
+v=copy.deepcopy(bundle);v.pop("funding")
+try:M.project(v)
+except ValueError as e:cases.append({"case":"missing source","rejected":True,"reason":str(e)})
+else:raise AssertionError("missing source")
+out={"status":"L1_LOCAL_FIXED_EVIDENCE_READMODEL","actual_fixed_records":len(bundle),"actual_outputs_exact_repeat":a==b,"negative_cases":cases,"negative_checks":len(cases),"result_sha256":hashlib.sha256((P/"status-readmodel.json").read_bytes()).hexdigest(),"real_orders":0,"raw_rows_public":0,"scope":"Actual fixed public source aggregate projection, no runtime control, owner web deployment, mobile renderer, continuous data refresh or formal M11 certification."}
+(P/"readmodel-validation.json").write_text(json.dumps(out,sort_keys=True,indent=2))
+(P/"source-manifest.json").write_text(json.dumps({k:{x:y for x,y in v.items() if x!="data"} for k,v in bundle.items()},sort_keys=True,indent=2))
+print(out["status"],out["actual_fixed_records"],out["negative_checks"],out["result_sha256"])
