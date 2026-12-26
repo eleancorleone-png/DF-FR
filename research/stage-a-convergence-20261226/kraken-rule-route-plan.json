@@ -1,0 +1,50 @@
+{
+  "status": "SCOPED_OFFICIAL_KRAKEN_RULE_ROUTE",
+  "purpose": "Resolve the M3/M4/M5 bottleneck rather than simply repeat Hyperliquid proxy workloads.",
+  "symbol": "PF_XBTUSD",
+  "source_docs": [
+    {
+      "url": "https://docs.kraken.com/api-reference/historical-funding-rates/historical-funding-rates",
+      "meaning": "public symbol-specific absolute and relative funding fields; historical timestamps sorted"
+    },
+    {
+      "url": "https://support.kraken.com/articles/4844359082772-linear-multi-collateral-derivatives-contract-specifications",
+      "asof": "2026-12-17",
+      "meaning": "linear, USD settlement default, hourly continuous absolute funding per unit, symbol specification"
+    },
+    {
+      "url": "https://blog.kraken.com/product/pro/new-kraken-pro-fee-tiers",
+      "effective_date": "2026-07-09",
+      "meaning": "dated public futures fee-tier rates and cross-platform qualification, no actual account"
+    },
+    {
+      "url": "https://support.kraken.com/articles/360022632452-derivatives-margin-schedule-maximum-leverage",
+      "meaning": "current BTC tier and margin, not evidence of historical effective interval; may change without notice"
+    },
+    {
+      "url": "https://support.kraken.com/articles/13049711807636-derivatives-platform-parameters-changelog",
+      "meaning": "dated prior schedule revisions do not prove absence of later revisions"
+    },
+    {
+      "url": "https://docs.kraken.com/api-reference/candles/market-candles",
+      "meaning": "official trade, mark, spot chart data"
+    },
+    {
+      "url": "https://docs.kraken.com/exchange/guides/general/historical-data",
+      "meaning": "public unauthenticated data for research/backtesting; private use, no redistribution"
+    }
+  ],
+  "actual_source_probe": {
+    "funding_event_rows": 8974,
+    "first": "2025-12-17T09:00:00Z",
+    "last": "2026-12-26T10:00:00Z",
+    "nonhour_intervals": 4,
+    "window_hours": 168,
+    "actual_trade_mark_spot_coverage_each": 168,
+    "absolute_relative_implied_reference_median_error_bps_against_spot_open": 0.20809,
+    "max": 4.48777
+  },
+  "test": "Frozen before new ledger execution: 2026-12-19–26 UTC week (already inspected alignment only), fixed 1000 and 10000 USD virtual accounts, 10% of initial equity nominal max at first observed opening proxy rounded down to published lot 0.0001 BTC; fixed deterministic non-alpha long/flat schedule, independent static buy-and-hold and cash, short and fraction-hour used only mechanism evidence. Historical trade hourly open proxy not true fill. Date-keyed published Tier1 0.05% taker fee for explicit isolated virtual account with no other qualifying activity/holdings/programs, no conversion/credits; do not certify actual historical fee tier or exact fee interval beyond notice. Direct absolute rate cash flow for full unchanged hour, signed quantity and duration, actual funding field and independent exact Fraction check; time stamp interpretation only as interval-start documented-current contract plus data alignment, historical availability UNKNOWN. Distinguish current 0.5% MM and older dated 1% MM as hypothetical conservative sensitivity, not historical applicable rule. Actual sampled mark path and adverse hourly range only, no true liquidation execution. No strategy eligibility or real order.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
