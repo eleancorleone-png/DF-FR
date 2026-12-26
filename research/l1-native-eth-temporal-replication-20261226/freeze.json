@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN_EXPLORATORY_TEMPORAL_REPLICATION_DESIGN",
+  "original_day_ref": "efa353784f3b82ae5dae91fa40611e68b617e656",
+  "original_policy_ref": "87384c01a2f443f30565f77747fc26ad0a40d899",
+  "dataset_revision": "7f633ae3359405da4215c6a9099dc8da8671a53b",
+  "replication_days": [
+    "2026-12-03",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "explicitly_excluded_positive_day": "2026-12-04",
+  "target": "Each UTC day resets four capital groups and runs the identical cash, hold, trend, reversal policies, 24 fixed observed half-hour snapshots, actual official rates, same fee hypothesis and prior-index settlement proxy. No changes to signal, capital size, fee or outcome filter. Missing input rejects specified day; retained in denominator.",
+  "primary_result": "Per-day 4 capital correlated outcomes for trend vs cash and all other arms, count all days and report aggregate. No champion or independent qualification even if positive, because source known and selected after same-day result.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
