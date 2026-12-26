@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T11:29:58.947Z",
+  "updated_utc": "2026-12-26T11:31:22.317Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -560,6 +560,12 @@
       "ref": "e6c9594732752e347e74a7a7525755c6dbe0c31f",
       "path": "research/stage-a-convergence-20261226/kraken-funding-gap-recheck-summary.json",
       "scope": "17,512/17,512 matched numeric funding observations after new official retrieval; same four missing hours per asset; no imputation; current margin and public changelog do not establish annual rule history."
+    },
+    {
+      "name": "Owner Android handset actual render",
+      "ref": "f7379d654e71c2cc75b4bf8c9969b00ddd7db3ed",
+      "path": "research/stage-a-convergence-20261226/private-owner-console-handset-receipt.json",
+      "scope": "Three real handset screenshots, all seven regions legible; real owner identity and 32/32 COMPLETE, 1/32 TERMINATED same state display. No fresh handset control action or formal M11."
     }
   ],
   "active": [
@@ -627,7 +633,7 @@
       "name": "Stage A convergence",
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-      "remaining_ref": "146c47c781ac218eb78badc61627a1c5b8fe2226"
+      "remaining_ref": "3be7cf253f286fb110ca26af5ba703cd65449af2"
     }
   ],
   "formal": {
@@ -642,7 +648,7 @@
       "historical_margin_and_liquidation": "Current public margin and official absolute funding supported; new official requery exactly matched 17,512 existing annual records with same four missing hours per asset; dated changelog does not establish interval coverage, causal attribution or historical margin rules.",
       "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established.",
       "formal_acceptance": "Convergence started; strong actual official source and price/cost/funding integrated proxy evidence, no formal L2/L3 or full stage A.",
-      "console": "Actual local seven-domain HTTP + hosted private owner-only site; owner login, D1 durable bounded synthetic start/pause/resume/terminate/reopen verified. Android handset and actual research backend binding remain unverified; full M11 HOLD."
+      "console": "Actual local and hosted private seven-domain console, verified Owner login, D1 synthetic actual control and persistence, Android physical handset render and matching state display. Research backend authority/binding and full M11 acceptance HOLD; handset control not directly exercised."
     }
   }
 }
