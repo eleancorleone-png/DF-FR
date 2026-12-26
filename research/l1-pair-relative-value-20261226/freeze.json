@@ -1,0 +1,37 @@
+{
+  "status": "L1_RETROSPECTIVE_EXPLORATION_PROTOCOL",
+  "source": "TikTape fixed public sample CC BY 4.0, evncrx/hyperliquid-perps-ohlcv-sample@02ce82193e5afe0951a3194631010b9f4fd3926f",
+  "question": "Does adding an explicit two-asset gross-bounded relative-value hedge and hysteresis produce distinct economic behavior from failed single-asset direction controls, without claiming historical true fills or qualification?",
+  "prior_negative_refs": [
+    "23107161ada9bdc7d75c700c2bc626c63e62c694",
+    "f24da0f5c65cc242ea5bf58c89ecf9e31f2d5b05"
+  ],
+  "literature": [
+    {
+      "url": "https://www.nber.org/papers/w7032",
+      "role": "relative-value normalized price matching concept, not evidence of crypto transfer"
+    },
+    {
+      "url": "https://math.nyu.edu/~avellane/AvellanedaLeeStatArb20090616.pdf",
+      "role": "residual mean reversion and cost sensitivity concept, not evidence of crypto transfer"
+    }
+  ],
+  "protocol": {
+    "source_period": "2025-11-01 through 2026-10-31 UTC; earlier source already explored with other policies",
+    "development_segment": "first 180 days, with first 30 calendar days solely trailing warmup",
+    "later_segment": "remaining days, retrospective transfer, not locked independent holdout",
+    "signal": "Daily prior closes only; log ETH/BTC ratio standardized over trailing 30 completed calendar days with 30 valid days (population sd). No order if signal input invalid. Entry abs(z)>=2; opposing spread mean reversion; exit abs(z)<=0.5 or sign crosses or 7 calendar days elapsed. No same-day reversal/reentry. Invalid required data exits at next eligible open, no missing price imputation.",
+    "controls": [
+      "cash",
+      "same relative-value timing opposite direction",
+      "static equal-dollar ETH long/BTC short",
+      "static equal-dollar BTC and ETH long"
+    ],
+    "exposure": "Virtual capital 10000, fixed at entry half gross equity distributed across two equal-dollar legs; no leverage expansion. Fixed units until exit. Separate account per regime/fee arm. Static controls 0.5 initial gross, flat at segment end.",
+    "costs": "Hourly funding actual rates applied signed to previous held quantity with strictly prior hourly close reference proxy before any same-timestamp order; 0/4.5/10 bp per-leg notional entry/exit cost proxy, zero fee diagnostic not plausible execution. Fees do not represent verified historical schedules. Price at available hourly open proxy; hourly marked NAV available-price proxy. Exclude anomaly days from signal input if either asset zero volume or incomplete; actual available prices still used only to value held positions, report anomalies and sensitivity.",
+    "metrics": "Both segments separately: gross/fee/funding/net, observed hourly peak-to-trough, active days, entries, turnover, equity identity, sign consistency. Report cash/controls and no selection even if one positive; no exact funding reference, depth, queue, margins or liquidity proof."
+  },
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "qualified_strategies": 0
+}
