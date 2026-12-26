@@ -1,0 +1,44 @@
+{
+  "actual_future_target_fetched": false,
+  "date": "2026-12-25",
+  "forecast_evaluated": false,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rows": [
+    {
+      "asset": "BTC",
+      "component": {
+        "basis": "-0.000021854923965194762950313084492152557534",
+        "funding": "0.000068341055222818573635846141335285028869",
+        "gross": "0.000046486131257623810685533056843132471335",
+        "net10bp": "-0.00096046525932544523054403513051963893636",
+        "net4_5bp": "-0.00040664199450475725786777262747011466212",
+        "turnover": "1.0069513905830690412295681873627714077"
+      },
+      "funding_events_after_entry": 23,
+      "funding_source_sha256": "5eb2ee3d5e8464d17fc123e7a67bb5d87295d4c1e617bb69aef7f828015f61d6",
+      "max_funding_offset_ms": 83,
+      "perp_completed_hours": 24,
+      "perp_source_sha256": "7956d7bf70d02eec9160c3f10443ec88c3de61a16fd26846864338439ae80b55"
+    },
+    {
+      "asset": "ETH",
+      "component": {
+        "basis": "-0.000065683865159035055959449024514500113745",
+        "funding": "0.000024223092748821695540866578447361591280",
+        "gross": "-0.000041460772410213360418582446067138522465",
+        "net10bp": "-0.0010503345023886498281005187423302072086",
+        "net4_5bp": "-0.00049545395090050977087545377938551943120",
+        "turnover": "1.0088737299784364676819362962630686861"
+      },
+      "funding_events_after_entry": 23,
+      "funding_source_sha256": "ae2f4bba82bc5275f8594841302e342c483fd613fafa27707f15067c278f3c75",
+      "max_funding_offset_ms": 83,
+      "perp_completed_hours": 24,
+      "perp_source_sha256": "d0cc43e2af9da697ab50702f2b6a37626817a4e526bc129d7c919146b43eecd7"
+    }
+  ],
+  "scope": "Prior completed day public official source schema and timestamp alignment, deterministic component calculation, not scoring a prediction or a trading result. Same prior Kraken private captured daily data. Actual future target preserved.",
+  "status": "L1_ACTUAL_PAST_DAY_ADAPTER_CONTROL_ONLY"
+}
