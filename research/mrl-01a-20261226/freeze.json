@@ -1,0 +1,34 @@
+{
+  "id": "MRL-01A-COINMETRICS-BTC-DAILY-VOLATILITY",
+  "scope": "Non-commercial personal descriptive retrospective financial research; daily USD reference price (not Binance, not execution/ROI). No model training, no account/trade.",
+  "source": {
+    "repository": "coinmetrics/data",
+    "commit": "f1a36afb962731c387bb03982758ab0103063da5",
+    "path": "csv/btc.csv",
+    "git_blob_sha": "5e50f336d268e1f3a38e9885b5aaef36de529700",
+    "license": "CC BY-NC 4.0",
+    "license_blob": "f8f2af023ec95cb746dd08ec624c4c147b375af9",
+    "columns": [
+      "time",
+      "PriceUSD"
+    ]
+  },
+  "dates": {
+    "start": "2014-01-01",
+    "development_end": "2021-12-31",
+    "holdout_start": "2022-01-01",
+    "holdout_end": "2025-12-31",
+    "unit": "daily calendar labels as delivered; use one full-day extra information lag; no exact historical knowledge time asserted"
+  },
+  "hypothesis": "Rolling median of the previous 20 eligible daily absolute log returns improves held-out absolute prediction error of daily absolute log return relative to expanding historical median, under fixed retrospective vintage and same as-of history.",
+  "comparison": {
+    "target": "abs(log(P_t/P_{t-1}))",
+    "information_cutoff": "t-2 inclusive; no use of t-1 or t for either forecast",
+    "candidate": "median of latest 20 eligible contiguous daily absolute log returns through t-2",
+    "baseline": "median of all eligible daily abs log returns from fixed start through t-2",
+    "primary": "paired absolute-error difference baseline minus candidate, mean over holdout",
+    "inference": "percentile 95% paired moving block bootstrap (circular block length20, 2000 reps, numpy default_rng seed20261226); report estimate, CI, losses, rows, no other parameter tuning; CI>0 support, CI<0 reverse, else unresolved",
+    "missing": "strict daily continuity and positive finite price in frozen interval; if missing/duplicate stop and report, no imputation",
+    "limits": "retrospective single source single asset, daily label and revisions not known in historical point-in-time form; no economic trading conclusions, no formal M6/M9/A/G2; negative/null valid."
+  }
+}
