@@ -1,0 +1,17 @@
+{
+  "code_sha256": "1303b22ab3f5c6f35431142608d65bb7e4b4ff14900bd67a0612758f00ff3651",
+  "frozen_at_utc": "2026-12-26T09:04:30.384020+00:00",
+  "last_permitted_day_utc": "2026-12-25",
+  "original_missing_ref": "b3322d78dd37da887316b2063e9b221b64f990b3",
+  "original_not_reconstructed": true,
+  "private_forecast_sha256": "a6077d9238a217d1a3bc6f5a402282a2266ce29ea20056a1b21de49cc7a15e3a",
+  "private_restore_byte_exact": true,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "New independently frozen pre-target variance observation after original private loss; identical rule, forecasts private; no observed outcome yet.",
+  "source_days": 29,
+  "source_sha256": "670bec41db0cb586294ca4e166c1681d1fc40089c5bb8a8ec09b8a205b830aee",
+  "status": "FROZEN_BEFORE_TARGET",
+  "target_end_utc": "2026-12-28T00:00:00+00:00",
+  "target_start_utc": "2026-12-27T00:00:00+00:00"
+}
