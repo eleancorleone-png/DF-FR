@@ -1,0 +1,76 @@
+{
+  "access_stopped": false,
+  "archives": [
+    {
+      "bytes": 1852279,
+      "kind": "klines",
+      "missing_minutes": 0,
+      "month": "2026-01",
+      "received_utc": "2026-12-26T06:36:28.419937+00:00",
+      "rows": 44640,
+      "sha256": "58e9c620a6acda209d25766b3cf4262f3104649f5c26f247d933e0da8bb7946f",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-01.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "bytes": 1034512,
+      "kind": "markPriceKlines",
+      "missing_minutes": 0,
+      "month": "2026-01",
+      "received_utc": "2026-12-26T06:36:34.264799+00:00",
+      "rows": 44640,
+      "sha256": "aa48fc9892158909320230708e8d04d8750b1b7b97c936bc926144ad28ec9021",
+      "source": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2026-01.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "bytes": 1743792,
+      "kind": "klines",
+      "missing_minutes": 0,
+      "month": "2026-02",
+      "received_utc": "2026-12-26T06:36:41.028800+00:00",
+      "rows": 40320,
+      "sha256": "805626ad2dc5b704d52c211996d12e9e4b1be234998f3dba4b3d34ff79be0337",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-02.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "bytes": 979761,
+      "kind": "markPriceKlines",
+      "missing_minutes": 0,
+      "month": "2026-02",
+      "received_utc": "2026-12-26T06:36:47.832680+00:00",
+      "rows": 40320,
+      "sha256": "2205f17c1d774577a2aeeb1015787d9f966437eaf27090d477f16ae1bdddc4d1",
+      "source": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2026-02.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "bytes": 1911731,
+      "kind": "klines",
+      "missing_minutes": 0,
+      "month": "2026-03",
+      "received_utc": "2026-12-26T06:37:02.594688+00:00",
+      "rows": 44640,
+      "sha256": "c472a865f230bf1b5b17e124770a83c083144e3e11a115733288fb8f3e3b8baa",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-03.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "bytes": 1085521,
+      "kind": "markPriceKlines",
+      "missing_minutes": 0,
+      "month": "2026-03",
+      "received_utc": "2026-12-26T06:37:14.850411+00:00",
+      "rows": 44640,
+      "sha256": "7731b4b15be1e59eb80422e7eee0067af124c42804c5e575e4cf5ed508d94687",
+      "source": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2026-03.zip",
+      "status": "VERIFIED"
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Three predetermined development months, public historical BTC USD-M trade/mark candles, no minute fills or independent validation. Binance Vision CC BY-NC-SA 4.0.",
+  "source_rows": 259200,
+  "status": "L1_REAL_MINUTE_PANEL_COVERAGE"
+}
