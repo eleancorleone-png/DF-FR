@@ -1,0 +1,22 @@
+{
+  "native": {
+    "asset": "BTC",
+    "full": 11287,
+    "max_relative_error_covered_quantity": "1.53510482195809385373863992993714173249854827E-16",
+    "native_covered_quantity_mismatch": 0,
+    "native_nonfinite": 0,
+    "partial": 233,
+    "partial_native_nonzero": 233,
+    "partial_native_zero": 0,
+    "queries": 11520,
+    "snapshots": 1440,
+    "zero": 0
+  },
+  "prior_native_code_sha256": "1793894c2d020758460dfe5d4cc3ee59440fa5c3368a6db2ef58eb9fee78ae99",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Same-market new public source; static native price queries limited to visible quantity and strict prior receipt, no actual fills or trading; provider selected sample. CryptoHFTData CC BY-NC 4.0.",
+  "source_bridge_sha256": "2a15a3e29ae23820d4bd623d036473337f600461fde86978585630a54dc49fd9",
+  "status": "L1_NATIVE_CAUSAL_BOOK_BRIDGE",
+  "unknown_source_order_count_used_only_as_encoding_placeholder": true
+}
