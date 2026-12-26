@@ -1,0 +1,26 @@
+{
+  "attribution": "Binance Vision, CC BY-NC-SA 4.0, personal non-commercial research",
+  "instruments": {
+    "BTCUSDT": {
+      "actual_hours": 8760,
+      "archives_verified": 12,
+      "expected_hours": 8760,
+      "gapped_archives": 0,
+      "hold_archives": 0,
+      "missing_hours_in_verified": 0
+    },
+    "ETHUSDT": {
+      "actual_hours": 8760,
+      "archives_verified": 12,
+      "expected_hours": 8760,
+      "gapped_archives": 0,
+      "hold_archives": 0,
+      "missing_hours_in_verified": 0
+    }
+  },
+  "planned_archive_pairs": 24,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Hourly USD-M perpetual price candles, not mark/funding/fee/liquidity qualification, missing data never fabricated. No M6 acceptance.",
+  "status": "L1_HISTORICAL_COVERAGE"
+}
