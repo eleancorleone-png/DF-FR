@@ -1,0 +1,41 @@
+{
+  "attribution": "Hyperliquid OHLCV sample by TikTape (tiktape.xyz); source market data Hyperliquid, CC BY 4.0",
+  "coverage": [
+    {
+      "candle_hour_count": 8760,
+      "coin": "BTC",
+      "exact_candle_fields": {
+        "close": 24,
+        "high": 24,
+        "low": 24,
+        "open": 24,
+        "volume": 24
+      },
+      "fixed_official_hours": 24,
+      "funding_hour_count": 8760,
+      "funding_offgrid_max_ms": 261,
+      "max_close_error_bp": 0.0,
+      "official_funding_exact": 24
+    },
+    {
+      "candle_hour_count": 8760,
+      "coin": "ETH",
+      "exact_candle_fields": {
+        "close": 24,
+        "high": 24,
+        "low": 24,
+        "open": 24,
+        "volume": 24
+      },
+      "fixed_official_hours": 24,
+      "funding_hour_count": 8760,
+      "funding_offgrid_max_ms": 261,
+      "max_close_error_bp": 0.0,
+      "official_funding_exact": 24
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Complete sample chronology for BTC/ETH, independent official one fixed day cross-check only; no claim official year-wide exactness, funding settlement oracle, fees, order book, publication availability or executable fills.",
+  "status": "L1_TIKTAPE_SOURCE_COVERAGE_AND_FIXED_OFFICIAL_CHECK"
+}
