@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SCOPED_DENSER_NATIVE_REPLAY_EXACT_POLICY_EQUIVALENCE",
+  "sparse_result_ref": "5640be45a1cf1c41c84d7ff14b765fd70e1959c4",
+  "refs": {
+    "select-native-week-minute-inputs.py": "1be082ab75ffe89cd4c55c504bfc1364d6585eb3",
+    "native-week-minute-inputs-summary.json": "f6f007ae37aa07e8d20aa2bd90e9fb58cc723129",
+    "native-week-dense-replay.py": "034dfde10f45b70c83b94e5583db1257805ebf1d",
+    "native-week-dense-smoke-summary.json": "184b4ad531e6c71e559f6566360982bcf5d89c9d",
+    "native-week-dense-full-summary.json": "6e430e064ceb4dc5bee4d744831cb2e3f108a9c6",
+    "native-week-dense-repeat-summary.json": "373ef64f81fb0da0025150bb92febce32d5e23dd"
+  },
+  "private_sha256": "e587c0a51d117996d05c13ae5fcf8dce0ee7544415c66318259808dc9ac85f05",
+  "byte_exact_repeat": true,
+  "actual_jobs": 16,
+  "actual_book_events_per_job": 10066,
+  "actual_aggregate_book_callbacks": 161056,
+  "skipped_invalid_source_observation_times": 14,
+  "sparse_exact_path_matches": 16,
+  "elapsed_seconds_first": 34.596866884000065,
+  "peak_rss_kib_first": 417400,
+  "scope": "Full actual native minute observed depth replay with hourly decisions unchanged, all 16 account paths exact including funding and fills. Aggregate events not 100k per task, no formal M7/M8, no below-minute strategy or live trading.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
