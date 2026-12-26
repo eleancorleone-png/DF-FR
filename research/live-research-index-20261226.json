@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T09:06:05.500Z",
+  "updated_utc": "2026-12-26T09:09:24.291Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -338,6 +338,12 @@
       "ref": "6e821d9d4ec3a6f3cfba0a66805efdf9ed208294",
       "path": "research/l1-prospective-workspace-recovery-20261226/prospective-variance-new-receipt.json",
       "scope": "Original not reconstructed; new current official OHLC prior-only data with same predeclared 29-day/7-day rules, forecast private and byte-exact restored before target."
+    },
+    {
+      "name": "Actual prospective scored research feedback to current read-only market",
+      "ref": "f99d7d3c1970acc36dfee168b8d08143a9709d23",
+      "path": "research/l1-current-hyperliquid-feedback-20261226/receipt.json",
+      "scope": "Scored pending asset replaced by fixed result before fresh actual observation, 199 exact overlapping completed hours, one new completed hour, 4 research-only matches/no pending current asset, out-of-scope rejected, no candidate/virtual/real orders"
     }
   ],
   "active": [
@@ -388,7 +394,7 @@
       "historical_fee_rules": "Current public example is not an authoritative year-long schedule; historical account tier changes and promotions unresolved",
       "historical_margin_and_liquidation": "Native mark funding semantics actually verified and differ from Hyperliquid oracle reference; separated external prior-index proxy, not exact settlement. Historical applicable fee/margin/liquidation truth unestablished.",
       "historical_execution": "Actual native virtual IOC/lifecycle, shared budget and netting on observed 20-level snapshots; historical queue, market reaction and exact fills still unknown; explicit observed tape benchmark.",
-      "formal_acceptance": "L1 current research-state matching and no-candidate refusal now actual across multiple venues with native historical execution; L2 independent qualification, all M0–M11 complete evidence and L3 independent acceptance not established.",
+      "formal_acceptance": "L1 actual native historical virtual execution, two-asset research, negative temporal replication, actual prospective score and updated current-market state/refusal now demonstrated; L2 independent qualification and all formal M0–M11/L3 acceptance not established.",
       "console": "Local read model and bounded verification controller actual; ordinary sandboxed Chromium rendering failed, remote Owner controls not deployed"
     }
   }
