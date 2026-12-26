@@ -1,0 +1,22 @@
+{
+  "bounds_valid": true,
+  "bytes": 59898,
+  "completed_first_utc": "2026-11-26T04:00:00+00:00",
+  "completed_last_utc": "2026-12-26T03:00:00+00:00",
+  "completed_rows": 720,
+  "formal_execution_qualification": false,
+  "gaps_hours": 0,
+  "historical_publication_time": "NOT_MEASURED",
+  "http_status": 200,
+  "open_rows_discarded": 1,
+  "orders_real": 0,
+  "raw_rows_public": 0,
+  "received_utc": "2026-12-26T04:48:30.411347+00:00",
+  "rows_received": 721,
+  "scope": "one venue-specific historical spot OHLCVT snapshot, retrospective research only",
+  "sha256": "e36666022c57a80680acee708e83902b8c6cd3a3cc7184d836ddcfa1482ae812",
+  "source": "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=60",
+  "status": "PASS_SCOPED",
+  "unique_timestamps": 721,
+  "zero_trade_completed": 0
+}
