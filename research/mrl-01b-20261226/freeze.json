@@ -1,0 +1,43 @@
+{
+  "id": "MRL-01B-COINMETRICS-ETH-TRANSFER",
+  "scope": "Predeclared follow-up cross-asset transfer of unchanged BTC statistical protocol to ETH, not pooled independent evidence, no trade.",
+  "source": {
+    "repository": "coinmetrics/data",
+    "commit": "f1a36afb962731c387bb03982758ab0103063da5",
+    "path": "csv/eth.csv",
+    "git_blob_sha": "d8e4f389b37626f432a923805e5cc5fa2ad5490b",
+    "license": "CC BY-NC 4.0",
+    "license_blob": "f8f2af023ec95cb746dd08ec624c4c147b375af9",
+    "columns": [
+      "time",
+      "PriceUSD"
+    ]
+  },
+  "dates": {
+    "start": "2017-01-01",
+    "development_end": "2021-12-31",
+    "holdout_start": "2022-01-01",
+    "holdout_end": "2025-12-31",
+    "unit": "daily calendar labels as delivered; use one full-day extra information lag; no exact historical knowledge time asserted"
+  },
+  "hypothesis": "Rolling median of the previous 20 eligible daily absolute log returns improves held-out absolute prediction error of daily absolute log return relative to expanding historical median, under fixed retrospective vintage and same as-of history.",
+  "comparison": {
+    "target": "abs(log(P_t/P_{t-1}))",
+    "information_cutoff": "t-2 inclusive; no use of t-1 or t for either forecast",
+    "candidate": "median of latest 20 eligible contiguous daily absolute log returns through t-2",
+    "baseline": "median of all eligible daily abs log returns from fixed start through t-2",
+    "primary": "paired absolute-error difference baseline minus candidate, mean over holdout",
+    "inference": "percentile 95% paired moving block bootstrap (circular block length20, 2000 reps, numpy default_rng seed20261226); report estimate, CI, losses, rows, no other parameter tuning; CI>0 support, CI<0 reverse, else unresolved",
+    "missing": "strict daily continuity and positive finite price in frozen interval; if missing/duplicate stop and report, no imputation",
+    "limits": "retrospective single source single asset, daily label and revisions not known in historical point-in-time form; no economic trading conclusions, no formal M6/M9/A/G2; negative/null valid."
+  },
+  "prior_observed_btc": {
+    "classification": "UNRESOLVED_SCOPED",
+    "mean_advantage": 0.00007215640616486507,
+    "ci": [
+      -0.00024153609486605513,
+      0.0004175524721469038
+    ],
+    "reason": "Check whether the unchanged rule transports across a different asset, without changing parameters after observing BTC. ETH 2017 start is a common completed calendar-year choice, no ETH values inspected. Shared dates/market dynamics mean no claim of independent replication or pooled significance."
+  }
+}
