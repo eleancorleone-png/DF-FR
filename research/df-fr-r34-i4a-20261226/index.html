@@ -1,0 +1,136 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DF-FR 协议验证</title><style>body{font:16px system-ui;max-width:980px;margin:auto;padding:1rem}section{border:1px solid #aaa;padding:1rem;margin:1rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>固定证据与本地合成后台状态</h1><p>非实时运行控制台，仅本地投影；数据/阶段资格未改变。</p><section id="global"><h2>global</h2><pre>{
+  &quot;active_esa&quot;: 0,
+  &quot;g2&quot;: &quot;HOLD&quot;,
+  &quot;historical_scope&quot;: &quot;FIXED_SYNTHETIC_RESEARCH_RECEIPTS_ONLY&quot;,
+  &quot;stage_A&quot;: &quot;HOLD&quot;,
+  &quot;stage_B&quot;: &quot;NOT_RUN&quot;,
+  &quot;stage_C&quot;: &quot;NOT_AUTHORIZED&quot;
+}</pre></section><section id="arena"><h2>arena</h2><pre>{
+  &quot;champion&quot;: &quot;NOT_ESTABLISHED&quot;,
+  &quot;new_fixture_arms&quot;: [
+    {
+      &quot;arm&quot;: &quot;positive&quot;,
+      &quot;metrics&quot;: {
+        &quot;all_cancels&quot;: 34,
+        &quot;end_equity_at_synthetic_mark&quot;: &quot;4995.5898&quot;,
+        &quot;fee_plus_spread_fraction_initial&quot;: &quot;0.00088204&quot;,
+        &quot;fee_quote&quot;: &quot;4.2002&quot;,
+        &quot;fill_count&quot;: 22,
+        &quot;partial_count&quot;: 11,
+        &quot;spread_cost_quote&quot;: &quot;0.21&quot;,
+        &quot;submitted_orders&quot;: 45,
+        &quot;unfilled_base&quot;: &quot;12.871&quot;,
+        &quot;zero_fill_cancels&quot;: 23
+      },
+      &quot;receipt_sha256&quot;: &quot;4964d8b9e54f5e7c09423c56c8159303266973ff03afb7a8d96e29c0a7e202ee&quot;,
+      &quot;status&quot;: &quot;PASS_SCOPED&quot;
+    },
+    {
+      &quot;arm&quot;: &quot;counter&quot;,
+      &quot;metrics&quot;: {
+        &quot;all_cancels&quot;: 62,
+        &quot;end_equity_at_synthetic_mark&quot;: &quot;4995.465295&quot;,
+        &quot;fee_plus_spread_fraction_initial&quot;: &quot;0.000986941&quot;,
+        &quot;fee_quote&quot;: &quot;4.699705&quot;,
+        &quot;fill_count&quot;: 29,
+        &quot;partial_count&quot;: 18,
+        &quot;spread_cost_quote&quot;: &quot;0.235&quot;,
+        &quot;submitted_orders&quot;: 73,
+        &quot;unfilled_base&quot;: &quot;8.89&quot;,
+        &quot;zero_fill_cancels&quot;: 44
+      },
+      &quot;receipt_sha256&quot;: &quot;96cd6bc6e3eea334d22ef1a0d978a414ba50488153fc6360f0958c59da9f950b&quot;,
+      &quot;status&quot;: &quot;PASS_SCOPED&quot;
+    },
+    {
+      &quot;arm&quot;: &quot;cash&quot;,
+      &quot;metrics&quot;: {
+        &quot;all_cancels&quot;: 0,
+        &quot;end_equity_at_synthetic_mark&quot;: &quot;5000&quot;,
+        &quot;fee_plus_spread_fraction_initial&quot;: &quot;0&quot;,
+        &quot;fee_quote&quot;: &quot;0&quot;,
+        &quot;fill_count&quot;: 0,
+        &quot;partial_count&quot;: 0,
+        &quot;spread_cost_quote&quot;: &quot;0&quot;,
+        &quot;submitted_orders&quot;: 0,
+        &quot;unfilled_base&quot;: &quot;0&quot;,
+        &quot;zero_fill_cancels&quot;: 0
+      },
+      &quot;receipt_sha256&quot;: &quot;ab4ab7f3bc4a07f9c55a45eaefb5a07dcbc7639532e67d43bd429feab38a524c&quot;,
+      &quot;status&quot;: &quot;PASS_SCOPED&quot;
+    }
+  ],
+  &quot;prior_fixed_precision&quot;: {
+    &quot;bars&quot;: 100000,
+    &quot;exhausted&quot;: 49899,
+    &quot;fills&quot;: 76,
+    &quot;last_fill_bar&quot;: 2839,
+    &quot;native_rows&quot;: 100000,
+    &quot;native_seconds&quot;: &quot;34.172598843&quot;,
+    &quot;oracle_rows&quot;: 100000,
+    &quot;rss_kib&quot;: 1330360,
+    &quot;submissions&quot;: 49975,
+    &quot;total_seconds&quot;: &quot;38.825658235&quot;,
+    &quot;zero_fill&quot;: 49899
+  },
+  &quot;scope&quot;: &quot;synthetic fixtures; no cross-fixture aggregation&quot;
+}</pre></section><section id="virtual_market"><h2>virtual_market</h2><pre>{
+  &quot;positive_fills&quot;: 51,
+  &quot;real_orders&quot;: 0,
+  &quot;scope&quot;: &quot;I2 synthetic not real activity&quot;,
+  &quot;virtual_submissions&quot;: 118,
+  &quot;zero_fill_cancels&quot;: 67
+}</pre></section><section id="research"><h2>research</h2><pre>{
+  &quot;I3&quot;: {
+    &quot;feedback&quot;: [
+      &quot;A&quot;,
+      &quot;C&quot;
+    ],
+    &quot;no_feedback&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;
+    ]
+  },
+  &quot;fresh_information&quot;: 0,
+  &quot;job&quot;: {
+    &quot;cursor&quot;: 2,
+    &quot;job&quot;: &quot;I4A-TEST-AUDIT&quot;,
+    &quot;revision&quot;: 5,
+    &quot;scope&quot;: &quot;SYNTHETIC_EVIDENCE_AUDIT_ONLY&quot;,
+    &quot;source_sha256&quot;: &quot;4964d8b9e54f5e7c09423c56c8159303266973ff03afb7a8d96e29c0a7e202ee&quot;,
+    &quot;state&quot;: &quot;STOPPED&quot;,
+    &quot;total&quot;: 120
+  }
+}</pre></section><section id="data_resources"><h2>data_resources</h2><pre>{
+  &quot;known_incremental_fee&quot;: &quot;UNKNOWN&quot;,
+  &quot;observed_peak_rss_reduction_fraction&quot;: 0.5517942131903,
+  &quot;observed_wall_time_ratio&quot;: 1.1915571016518436,
+  &quot;prior&quot;: {
+    &quot;d6_controls&quot;: 16,
+    &quot;d6_qualification&quot;: &quot;PARSE_ONLY&quot;,
+    &quot;d6_rows&quot;: 5,
+    &quot;d7_events&quot;: 3,
+    &quot;d7_rejections&quot;: 14,
+    &quot;eligible_events&quot;: 0
+  },
+  &quot;qualifying_real_coverage&quot;: &quot;HOLD&quot;,
+  &quot;replay_groups&quot;: 4589,
+  &quot;replay_rows&quot;: 935663
+}</pre></section><section id="attention"><h2>attention</h2><pre>{
+  &quot;current_active_production_strategies&quot;: &quot;NOT_ESTABLISHED&quot;,
+  &quot;data_qualification&quot;: &quot;HOLD&quot;,
+  &quot;phone&quot;: &quot;NOT_RUN&quot;,
+  &quot;real_trade&quot;: &quot;NOT_AUTHORIZED&quot;,
+  &quot;streaming_tradeoff&quot;: &quot;LOWER_PEAK_SLOWER_OBSERVED&quot;
+}</pre></section><section id="operations"><h2>operations</h2><pre>{
+  &quot;allowed_scope&quot;: &quot;one pinned local synthetic evidence audit, CLI only; owner browser and access controls NOT_RUN&quot;,
+  &quot;local_job_state&quot;: {
+    &quot;cursor&quot;: 2,
+    &quot;job&quot;: &quot;I4A-TEST-AUDIT&quot;,
+    &quot;revision&quot;: 5,
+    &quot;scope&quot;: &quot;SYNTHETIC_EVIDENCE_AUDIT_ONLY&quot;,
+    &quot;source_sha256&quot;: &quot;4964d8b9e54f5e7c09423c56c8159303266973ff03afb7a8d96e29c0a7e202ee&quot;,
+    &quot;state&quot;: &quot;STOPPED&quot;,
+    &quot;total&quot;: 120
+  }
+}</pre></section>
