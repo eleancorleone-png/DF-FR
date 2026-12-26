@@ -1,0 +1,35 @@
+[
+  {
+    "bytes": 368871,
+    "kind": "week_mark",
+    "sha256": "7463fbeb1fde550733d25487f4adb9922fab2641fccc761e87f0afd6fc5f9b7a",
+    "source": "https://huggingface.co/datasets/cryptohftdata/hyperliquid-perps-top10/resolve/7f633ae3359405da4215c6a9099dc8da8671a53b/week/mark_price/BTC.parquet"
+  },
+  {
+    "kind": "funding",
+    "request": {
+      "coin": "BTC",
+      "endTime": 1796515199999,
+      "startTime": 1796428800000,
+      "type": "fundingHistory"
+    },
+    "rows": 24,
+    "sha256": "832b6898bebceecba926a7213e47be945d9d8ba2e7a67b388d55b86a89bbb029",
+    "source": "https://api.hyperliquid.xyz/info"
+  },
+  {
+    "kind": "candle",
+    "request": {
+      "req": {
+        "coin": "BTC",
+        "endTime": 1796515199999,
+        "interval": "1h",
+        "startTime": 1796428800000
+      },
+      "type": "candleSnapshot"
+    },
+    "rows": 24,
+    "sha256": "963117583356117558de94938dc2d8ca40874279395e1b4966191f02321ba6cb",
+    "source": "https://api.hyperliquid.xyz/info"
+  }
+]
