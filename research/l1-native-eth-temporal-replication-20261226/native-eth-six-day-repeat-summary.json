@@ -1,0 +1,361 @@
+{
+  "by_day": [
+    {
+      "day": "2026-12-03",
+      "policies": [
+        {
+          "fills": 0,
+          "flat": 4,
+          "mean_return_proxy": 0.0,
+          "negative": 0,
+          "orders": 0,
+          "policy": "cash",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 12,
+          "flat": 0,
+          "mean_return_proxy": -0.012379902462036952,
+          "negative": 4,
+          "orders": 8,
+          "policy": "hold",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 49,
+          "flat": 0,
+          "mean_return_proxy": -0.006411358689122175,
+          "negative": 4,
+          "orders": 24,
+          "policy": "trend",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 34,
+          "flat": 0,
+          "mean_return_proxy": -0.009713307326412988,
+          "negative": 4,
+          "orders": 16,
+          "policy": "reversion",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        }
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "day": "2026-12-05",
+      "policies": [
+        {
+          "fills": 0,
+          "flat": 4,
+          "mean_return_proxy": 0.0,
+          "negative": 0,
+          "orders": 0,
+          "policy": "cash",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 15,
+          "flat": 0,
+          "mean_return_proxy": -0.036116882011873,
+          "negative": 4,
+          "orders": 8,
+          "policy": "hold",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 118,
+          "flat": 0,
+          "mean_return_proxy": -0.07038505811645629,
+          "negative": 4,
+          "orders": 56,
+          "policy": "trend",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 122,
+          "flat": 0,
+          "mean_return_proxy": 0.03798693611465866,
+          "negative": 0,
+          "orders": 56,
+          "policy": "reversion",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        }
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "day": "2026-12-06",
+      "policies": [
+        {
+          "fills": 0,
+          "flat": 4,
+          "mean_return_proxy": 0.0,
+          "negative": 0,
+          "orders": 0,
+          "policy": "cash",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 12,
+          "flat": 0,
+          "mean_return_proxy": 0.03672575372955301,
+          "negative": 0,
+          "orders": 8,
+          "policy": "hold",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 92,
+          "flat": 0,
+          "mean_return_proxy": 0.012923348069746536,
+          "negative": 0,
+          "orders": 56,
+          "policy": "trend",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 123,
+          "flat": 0,
+          "mean_return_proxy": 0.007239601933672226,
+          "negative": 0,
+          "orders": 56,
+          "policy": "reversion",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        }
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "day": "2026-12-07",
+      "policies": [
+        {
+          "fills": 0,
+          "flat": 4,
+          "mean_return_proxy": 0.0,
+          "negative": 0,
+          "orders": 0,
+          "policy": "cash",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 12,
+          "flat": 0,
+          "mean_return_proxy": 0.009980592920721365,
+          "negative": 0,
+          "orders": 8,
+          "policy": "hold",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 80,
+          "flat": 0,
+          "mean_return_proxy": 0.009238798863161198,
+          "negative": 0,
+          "orders": 40,
+          "policy": "trend",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 60,
+          "flat": 0,
+          "mean_return_proxy": -0.012957040090546917,
+          "negative": 4,
+          "orders": 40,
+          "policy": "reversion",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        }
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "day": "2026-12-08",
+      "policies": [
+        {
+          "fills": 0,
+          "flat": 4,
+          "mean_return_proxy": 0.0,
+          "negative": 0,
+          "orders": 0,
+          "policy": "cash",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 22,
+          "flat": 0,
+          "mean_return_proxy": -0.0020812220206549545,
+          "negative": 4,
+          "orders": 8,
+          "policy": "hold",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 80,
+          "flat": 0,
+          "mean_return_proxy": -0.0031138524654800307,
+          "negative": 4,
+          "orders": 48,
+          "policy": "trend",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 101,
+          "flat": 0,
+          "mean_return_proxy": -0.0050566018712518,
+          "negative": 4,
+          "orders": 56,
+          "policy": "reversion",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        }
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "day": "2026-12-09",
+      "policies": [
+        {
+          "fills": 0,
+          "flat": 4,
+          "mean_return_proxy": 0.0,
+          "negative": 0,
+          "orders": 0,
+          "policy": "cash",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 13,
+          "flat": 0,
+          "mean_return_proxy": 0.02512101474412605,
+          "negative": 0,
+          "orders": 8,
+          "policy": "hold",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 64,
+          "flat": 0,
+          "mean_return_proxy": 0.026980144040391715,
+          "negative": 0,
+          "orders": 40,
+          "policy": "trend",
+          "positive": 4,
+          "remaining_positions": 0,
+          "scenarios": 4
+        },
+        {
+          "fills": 80,
+          "flat": 0,
+          "mean_return_proxy": -0.003722276596327451,
+          "negative": 4,
+          "orders": 40,
+          "policy": "reversion",
+          "positive": 0,
+          "remaining_positions": 0,
+          "scenarios": 4
+        }
+      ],
+      "status": "COMPLETE"
+    }
+  ],
+  "cases_run": 96,
+  "completed_days": 6,
+  "errors": 0,
+  "planned_days": 6,
+  "policy_source_sha256": "bb7e19152fc431bebd89fad910aea89a0e32436b18bff2c260643e56bddf406e",
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Six predetermined remaining days excluding first positive day; identical fixed policy and capital groups reset daily, actual prior observed hourly depth and official hourly rates; same source/week, correlated not formal independent OOS. All incomplete or failed days retained. No deployment or actual market fills.",
+  "source_sha256": "1084af4837ab557cd13a923fec8f9498a89a795c68a3593190dcb0aed4818282",
+  "status": "L1_ETH_SIX_DAY_FIXED_EXPLORATORY_REPLICATION",
+  "summary": [
+    {
+      "account_flat": 24,
+      "account_negative": 0,
+      "account_positive": 0,
+      "complete_days": 6,
+      "flat_days": 6,
+      "mean_daily_return_proxy": 0.0,
+      "negative_mean_days": 0,
+      "policy": "cash",
+      "positive_mean_days": 0
+    },
+    {
+      "account_flat": 0,
+      "account_negative": 12,
+      "account_positive": 12,
+      "complete_days": 6,
+      "flat_days": 0,
+      "mean_daily_return_proxy": 0.003541559149972586,
+      "negative_mean_days": 3,
+      "policy": "hold",
+      "positive_mean_days": 3
+    },
+    {
+      "account_flat": 0,
+      "account_negative": 12,
+      "account_positive": 12,
+      "complete_days": 6,
+      "flat_days": 0,
+      "mean_daily_return_proxy": -0.005127996382959841,
+      "negative_mean_days": 3,
+      "policy": "trend",
+      "positive_mean_days": 3
+    },
+    {
+      "account_flat": 0,
+      "account_negative": 16,
+      "account_positive": 8,
+      "complete_days": 6,
+      "flat_days": 0,
+      "mean_daily_return_proxy": 0.002296218693965289,
+      "negative_mean_days": 4,
+      "policy": "reversion",
+      "positive_mean_days": 2
+    }
+  ]
+}
