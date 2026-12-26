@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T08:11:38.295Z",
+  "updated_utc": "2026-12-26T08:17:51.649Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -242,6 +242,12 @@
       "ref": "06d1d579c9c30b036f90d740579756fa0d7ff340",
       "path": "research/l1-prospective-workspace-recovery-20261226/hl-funding-20261226-0900-receipt.json",
       "scope": "New independent target, verified byte exact restore from private Library; no settlement result yet"
+    },
+    {
+      "name": "Native same-pool two-intent virtual IOC on actual observed books",
+      "ref": "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
+      "path": "research/l1-native-observed-shared-ioc-20261226/receipt.json",
+      "scope": "192 cases, 384 actual native simulated orders, 1024 virtual fills, 8 partial, 6 zero. Two observed gross-budget violations in prior cache-terminal-only implementation fixed by matching cumulative fill callbacks; full repeat exact. No actual exchange fills or persistent lifecycle."
     }
   ],
   "active": [
