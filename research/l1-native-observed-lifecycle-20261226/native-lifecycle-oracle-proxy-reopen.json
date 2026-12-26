@@ -1,0 +1,16 @@
+{
+  "duplicates": 991,
+  "events": 991,
+  "native_entry_fills": 342,
+  "native_exit_fills": 361,
+  "new": 0,
+  "oracle_proxy_postings": 96,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "remaining_positions": 2,
+  "scenarios": 96,
+  "scope": "Exact external ledger from native NO-FUNDING execution fills and one official paid event with prior recorded index proxy. Native mark-funded test arm is not used, avoiding double debit; no fee schedule claim, no feedback into native risk admission during hour, exact settlement price and continuous risk remain UNKNOWN.",
+  "status": "L1_NATIVE_FILL_PLUS_EXTERNAL_SINGLE_ORACLE_PROXY_LEDGER",
+  "unknown_final_equity": 0,
+  "wallet_counterpart_matches": 96
+}
