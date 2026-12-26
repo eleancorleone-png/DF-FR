@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-25",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rows": [
+    {
+      "asset": "XBTUSD",
+      "exact_prior_capture_fields": true,
+      "source_sha256": "e8b9762cabf598a41e86dd0d0337309596f9164fc232a948b3e687af784107f2",
+      "target_row_count": 1
+    },
+    {
+      "asset": "ETHUSD",
+      "exact_prior_capture_fields": true,
+      "source_sha256": "2a67948af815f8e8080d892ac224b1fc8d93703ef9fef54d63da56f79cef78d3",
+      "target_row_count": 1
+    }
+  ],
+  "scope": "Actual read-only since selector, prior completed day, all candle fields match previous retained official snapshot, no future score.",
+  "status": "L1_ACTUAL_KRAKEN_SINCE_SELECTOR_CONTROL"
+}
