@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "47e56852a462a0824039edf323a1c6fb6e595a5f",
+  "previous_map_ref": "7fffc6704934e9e90f120974dc3baaaf78fa7e5a",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -30,14 +30,15 @@
     {
       "id": "M2",
       "status": "PARTIAL_ACTUAL_SIZE_COST_CALIBRATION",
-      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained.",
+      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill.",
       "remaining": "Actual fills/queue/impact, aggregate semantics and later failing cost envelope, independently qualified retained calibration. No orderbook restoration from truncated page.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
         "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
         "a6b6f47d47813d94b8d89bc24ed6ae64fd981d2e",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "d8645618cf89e8a8f8b3e6546cc1fd3a58c499d6"
+        "d8645618cf89e8a8f8b3e6546cc1fd3a58c499d6",
+        "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0"
       ]
     },
     {
@@ -128,13 +129,14 @@
     {
       "id": "M10",
       "status": "PARTIAL_NEW_REAL_SIZE_COST_EVIDENCE",
-      "observed": "Real official four size buckets, matched fixed absolute path across four caps, relative paths cost differences and actual high-size envelope counterexamples.",
+      "observed": "Real official four size buckets, matched fixed absolute path across four caps, relative paths cost differences and actual high-size envelope counterexamples. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill.",
       "remaining": "Historical exact fees/tier, book/queue and capacity truth, formal independent M10-A/B qualification.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
         "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0"
       ]
     },
     {
@@ -168,5 +170,5 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Formal data and rule applicability, independent verification, actual native integrated workflow and historical execution envelope. Private control pilot and handset rendering completed within scoped evidence. No new strategy family mandatory during convergence."
+  "next_independent_work": "Separate arrival-time price drift and observed depth costs in research contracts; no tuning on revealed samples. Await actual funding-time boundary. Historical rule applicability, actual historical execution, independent formal acceptance remain open."
 }
