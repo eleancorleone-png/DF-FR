@@ -1,0 +1,13 @@
+{
+  "agreement_higher_reported_depth_vs_higher_quote_volume": 41,
+  "btc_prior_quote_volume_gt_2x_eth_blocks": 2,
+  "btc_reported_depth_gt_2x_eth_blocks": 48,
+  "log_ratio_correlation": -0.13612657341102286,
+  "paired_snapshot_observations": 5515,
+  "prior_hour_blocks": 48,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Two bounded dates, same timestamp paired reported bands, strict prior completed hourly quote volume. Not actual executable liquidity or formal tier acceptance, hours serially dependent; market-state diagnostic only. Binance Vision CC BY-NC-SA 4.0.",
+  "skipped": 0,
+  "status": "L1_REPORTED_DEPTH_VOLUME_RELATION"
+}
