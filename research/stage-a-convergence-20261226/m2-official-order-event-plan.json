@@ -1,0 +1,14 @@
+{
+  "status": "M2_BOUNDED_PUBLIC_EVENT_SOURCE_PROBE",
+  "source": "Kraken documented public market history order/execution/mark endpoints; PF_XBTUSD only, no account or private route",
+  "docs": [
+    "https://docs.kraken.com/api-reference/market-history/get-public-order-events",
+    "https://docs.kraken.com/api-reference/market-history/get-public-execution-events",
+    "https://docs.kraken.com/api-reference/market-history/get-public-mark-price-events"
+  ],
+  "window_start": "2026-12-19T12:00:00Z",
+  "window_end_exclusive": "2026-12-19T12:00:10Z",
+  "plan": "One bounded chronological page each (max1000; if truncated, record continuation and HOLD full-window claim rather than bulk scan). Verify exact source time and identity, counts and order types, execution linkage to observed or prior/missing orders, marks/observed prints; attempt only explicitly observed lifecycle conservation, no full historical book reconstruction without initial authenticated snapshot, no queue/exact fill claim, no real orders.",
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
