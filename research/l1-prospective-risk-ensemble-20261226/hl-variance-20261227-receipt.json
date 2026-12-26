@@ -1,0 +1,28 @@
+{
+  "forecast_sha256": "4d908e98e54d26da75e0bb04126c211e3e037dd6944e906a7b439cbca314ab97",
+  "frozen_at_utc": "2026-12-26T09:26:44.269462+00:00",
+  "private_retention_fresh_restore_exact": true,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rule_ref": "9eff3eea0c6a69d237656784d8a9b30a6f8d87a6",
+  "scope": "Two correlated actual prospective risk proxy predictions, frozen ahead; no price direction, actual return, market execution or strategy qualification claim.",
+  "sources": [
+    {
+      "coin": "BTC",
+      "completed_hours": 720,
+      "excluded_days": 0,
+      "sha256": "ea79b86f788def65253fde836331e4dfe01e702e5f6cf9072db94cae427376ff",
+      "valid_days": 30
+    },
+    {
+      "coin": "ETH",
+      "completed_hours": 720,
+      "excluded_days": 0,
+      "sha256": "9d2375e29b02a4360e9a82ba2dcacfa7121e7e06928797e9be481331e0d6c7f0",
+      "valid_days": 30
+    }
+  ],
+  "status": "FROZEN_BEFORE_TARGET",
+  "target_end_utc": "2026-12-28T00:00:00+00:00",
+  "target_start_utc": "2026-12-27T00:00:00+00:00"
+}
