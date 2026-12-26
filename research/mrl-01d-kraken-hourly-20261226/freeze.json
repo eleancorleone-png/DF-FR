@@ -1,0 +1,26 @@
+{
+  "id": "MRL-01D-KRAKEN-HOURLY",
+  "dataset_sha256": "e36666022c57a80680acee708e83902b8c6cd3a3cc7184d836ddcfa1482ae812",
+  "market": "Kraken XBT/USD spot",
+  "interval_minutes": 60,
+  "closed_candles": 720,
+  "current_candle_excluded": true,
+  "scope": "retrospective price forecast benchmark; no trading, no execution or alpha claim",
+  "target": "absolute hourly log close-to-close return",
+  "burnin_closes": 240,
+  "first_test_index": 240,
+  "last_test_index": 719,
+  "features": "use abs return values with indices <= t-2 (no feature from target or preceding return); source revision/publication timestamps not measured",
+  "baseline": "expanding median of available preceding absolute returns",
+  "candidate": "median of last 20 available absolute returns (same structural baseline as MRL-01 A/B/C; hours not days)",
+  "metric": "paired MAE improvement = baseline absolute error minus candidate absolute error",
+  "bootstrap": {
+    "method": "circular paired block bootstrap",
+    "block_length_hours": 24,
+    "resamples": 2000,
+    "seed": 20261226,
+    "interval": "2.5% and 97.5% empirical percentile with interpolation"
+  },
+  "decision": "positive entire interval supports improvement on this limited retrospective sample only; negative entire interval supports degradation on this sample only; crosses zero UNRESOLVED; no optimization or further holdout reuse",
+  "boundary": "historical source availability not measured; no live predictive claim; exchange-specific spot bars not representative of Binance, order book or perps; 20 effective approximate blocks, dependency and regime limitations"
+}
