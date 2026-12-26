@@ -1,0 +1,29 @@
+{
+  "future_feature_mutation_controls": 6,
+  "month_folds": 3,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "references": [
+    "https://doi.org/10.2139/ssrn.5576424",
+    "https://arxiv.org/abs/2310.11771"
+  ],
+  "scope": "Conservative t-2 settlement availability proxy, retrospective development only, not actual funding quote, contract execution or independent forecast. Ridge is a simple benchmark not DAR replication.",
+  "source_events": 546,
+  "status": "L1_FUNDING_RATE_DEVELOPMENT_FORECAST",
+  "summary": {
+    "lag_two_persistence": {
+      "mae_better_months": 3,
+      "relative_mean_fold_mae_to_prior": 0.798723,
+      "rmse_better_months": 3,
+      "sign_accuracy_better_months": 3
+    },
+    "ridge": {
+      "mae_better_months": 3,
+      "relative_mean_fold_mae_to_prior": 0.692291,
+      "rmse_better_months": 3,
+      "sign_accuracy_better_months": 3
+    }
+  },
+  "test_within_development_events": 276,
+  "validation_or_strategy_test_accessed": false
+}
