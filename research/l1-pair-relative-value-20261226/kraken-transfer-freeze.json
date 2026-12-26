@@ -1,0 +1,27 @@
+{
+  "status": "L1_FIXED_SPOT_PRICE_PROXY_TRANSFER",
+  "prior_relative_value_ref": "87259afd1b3fb596b0b3441bb30921ba93baf466",
+  "source": "Kraken public unauthenticated spot OHLC daily XBTUSD and ETHUSD; https://docs.kraken.com/exchange/guides/general/historical-data",
+  "question": "Does the same prior-only relative-value timing retain price-only behavior on another venue and nonoverlapping earlier/later dates? Mechanism diagnostic only; spot has no perpetual funding or assumed short accessibility.",
+  "periods": [
+    {
+      "name": "earlier_disjoint",
+      "start": "2025-02-15",
+      "end_exclusive": "2025-11-01"
+    },
+    {
+      "name": "overlap_venue_only",
+      "start": "2025-11-01",
+      "end_exclusive": "2026-11-01"
+    },
+    {
+      "name": "later_disjoint",
+      "start": "2026-11-01",
+      "end_exclusive": "2026-12-26"
+    }
+  ],
+  "rule": "Identical daily past 30 complete valid days log ETH/BTC z-score, enter absolute z>=2, exit <=.5, sign crosses, invalid window or 7 calendar days, no same-day reentry. No positions carried between segments, terminal close. Reversion and opposite timing, cash, static spread, static two long; equal initial dollar each leg, 0.5 gross equity, fixed units during episode. Zero funding and borrow intentionally for price-only isolation; 0/4.5/10bps fictitious symmetric friction not actual Kraken fee, no executable shorting claim. Use only complete days before Dec26 UTC including requisite warmup; no date adjustment if insufficient; mark unknown.",
+  "limits": "The overlapping venue arm is not independent market time; disjoint dates are retrospective and short later window, not prospective or tested historical publication availability. No realized execution, strategy promotion or trading.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
