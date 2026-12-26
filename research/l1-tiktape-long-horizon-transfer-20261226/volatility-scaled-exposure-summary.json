@@ -1,0 +1,182 @@
+{
+  "attribution": "Hyperliquid OHLCV sample by TikTape (tiktape.xyz); CC BY 4.0.",
+  "calibration": [
+    {
+      "calibration_day_count": 158,
+      "coin": "BTC",
+      "fixed_earlier_matched_allocation": 0.47559847,
+      "risk_reference": 0.000622188325428204
+    },
+    {
+      "calibration_day_count": 166,
+      "coin": "ETH",
+      "fixed_earlier_matched_allocation": 0.4694643,
+      "risk_reference": 0.0011628304622100954
+    }
+  ],
+  "cases": 2208,
+  "exact_account_checks": 105984,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "arm": "fixed_half",
+      "coin": "BTC",
+      "daily_loss_days": 100,
+      "daily_net_proxy_std": 0.009450058193927609,
+      "mean_allocation": 0.5,
+      "mean_fee": 0.000449859790436052,
+      "mean_net_proxy": -0.0004088732165155329,
+      "mean_observed_drawdown": 0.008140496566506719,
+      "n": 184,
+      "stress_arm": 0,
+      "worst_day_proxy": -0.03602689377222801
+    },
+    {
+      "arm": "earlier_mean_constant",
+      "coin": "BTC",
+      "daily_loss_days": 100,
+      "daily_net_proxy_std": 0.00898886643688587,
+      "mean_allocation": 0.47559847,
+      "mean_fee": 0.0004279052560918139,
+      "mean_net_proxy": -0.0003889189523975323,
+      "mean_observed_drawdown": 0.007744563220982491,
+      "n": 184,
+      "stress_arm": 0,
+      "worst_day_proxy": -0.034268671113848334
+    },
+    {
+      "arm": "dynamic",
+      "coin": "BTC",
+      "daily_loss_days": 100,
+      "daily_net_proxy_std": 0.009330943512965052,
+      "mean_allocation": 0.49341275347826086,
+      "mean_fee": 0.0004439184601615024,
+      "mean_net_proxy": -0.0004358829382954757,
+      "mean_observed_drawdown": 0.008024660256041385,
+      "n": 184,
+      "stress_arm": 0,
+      "worst_day_proxy": -0.03602689377222801
+    },
+    {
+      "arm": "fixed_half",
+      "coin": "BTC",
+      "daily_loss_days": 105,
+      "daily_net_proxy_std": 0.009442008296115358,
+      "mean_allocation": 0.5,
+      "mean_fee": 0.00044966819612298495,
+      "mean_net_proxy": -0.0008344053562369979,
+      "mean_observed_drawdown": 0.008219959545972958,
+      "n": 184,
+      "stress_arm": 1,
+      "worst_day_proxy": -0.036422108308912356
+    },
+    {
+      "arm": "earlier_mean_constant",
+      "coin": "BTC",
+      "daily_loss_days": 105,
+      "daily_net_proxy_std": 0.008981209398719542,
+      "mean_allocation": 0.47559847,
+      "mean_fee": 0.0004277230121675032,
+      "mean_net_proxy": -0.0007936838215722423,
+      "mean_observed_drawdown": 0.00782008938499244,
+      "n": 184,
+      "stress_arm": 1,
+      "worst_day_proxy": -0.03464459797178601
+    },
+    {
+      "arm": "dynamic",
+      "coin": "BTC",
+      "daily_loss_days": 105,
+      "daily_net_proxy_std": 0.0093243528704873,
+      "mean_allocation": 0.49341275347826086,
+      "mean_fee": 0.0004437294024882267,
+      "mean_net_proxy": -0.0008557812496673433,
+      "mean_observed_drawdown": 0.008103360502922624,
+      "n": 184,
+      "stress_arm": 1,
+      "worst_day_proxy": -0.036422108308912356
+    },
+    {
+      "arm": "fixed_half",
+      "coin": "ETH",
+      "daily_loss_days": 92,
+      "daily_net_proxy_std": 0.013135376499865386,
+      "mean_allocation": 0.5,
+      "mean_fee": 0.00044988517534435223,
+      "mean_net_proxy": -0.00035686532909775344,
+      "mean_observed_drawdown": 0.010878233076819422,
+      "n": 184,
+      "stress_arm": 0,
+      "worst_day_proxy": -0.049426284523083196
+    },
+    {
+      "arm": "earlier_mean_constant",
+      "coin": "ETH",
+      "daily_loss_days": 92,
+      "daily_net_proxy_std": 0.012333180667491507,
+      "mean_allocation": 0.4694643,
+      "mean_fee": 0.00042241005784682717,
+      "mean_net_proxy": -0.000335071063838293,
+      "mean_observed_drawdown": 0.010217150848729008,
+      "n": 184,
+      "stress_arm": 0,
+      "worst_day_proxy": -0.046407752130460174
+    },
+    {
+      "arm": "dynamic",
+      "coin": "ETH",
+      "daily_loss_days": 92,
+      "daily_net_proxy_std": 0.013019499161457983,
+      "mean_allocation": 0.49528378375,
+      "mean_fee": 0.0004456256112910138,
+      "mean_net_proxy": -0.00038959970204862943,
+      "mean_observed_drawdown": 0.010781796745737732,
+      "n": 184,
+      "stress_arm": 0,
+      "worst_day_proxy": -0.049426284523083196
+    },
+    {
+      "arm": "fixed_half",
+      "coin": "ETH",
+      "daily_loss_days": 98,
+      "daily_net_proxy_std": 0.013124185480984398,
+      "mean_allocation": 0.5,
+      "mean_fee": 0.00044969355941151926,
+      "mean_net_proxy": -0.0007824436269563428,
+      "mean_observed_drawdown": 0.010955500071681482,
+      "n": 184,
+      "stress_arm": 1,
+      "worst_day_proxy": -0.04981003333847922
+    },
+    {
+      "arm": "earlier_mean_constant",
+      "coin": "ETH",
+      "daily_loss_days": 98,
+      "daily_net_proxy_std": 0.012322673099801007,
+      "mean_allocation": 0.4694643,
+      "mean_fee": 0.0004222301441672746,
+      "mean_net_proxy": -0.0007346586992370413,
+      "mean_observed_drawdown": 0.010289612331548775,
+      "n": 184,
+      "stress_arm": 1,
+      "worst_day_proxy": -0.046768064868451614
+    },
+    {
+      "arm": "dynamic",
+      "coin": "ETH",
+      "daily_loss_days": 98,
+      "daily_net_proxy_std": 0.013009532604194796,
+      "mean_allocation": 0.49528378375,
+      "mean_fee": 0.0004454358164340966,
+      "mean_net_proxy": -0.0008111332045575887,
+      "mean_observed_drawdown": 0.010858690773061883,
+      "n": 184,
+      "stress_arm": 1,
+      "worst_day_proxy": -0.04981003333847922
+    }
+  ],
+  "scope": "Capped daily allocation using prior forecast and earlier-only calibration, fixed earlier-mean matched exposure baseline. Later slice of previously examined source, no actual fills, no investment recommendation or independent OOS. Lower drawdown not necessarily edge; actual exposure may differ.",
+  "status": "L1_PRIOR_RISK_SCALING_MATCHED_BASELINE"
+}
