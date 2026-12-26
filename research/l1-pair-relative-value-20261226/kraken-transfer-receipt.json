@@ -1,0 +1,38 @@
+{
+  "status": "L1_ACTUAL_RELATIVE_VALUE_TRANSFER_COUNTEREXAMPLE",
+  "freeze_ref": "28a394b0722d14ca325c3b82cab5b52c029011b4",
+  "prior_result_ref": "87259afd1b3fb596b0b3441bb30921ba93baf466",
+  "refs": {
+    "kraken-pair-transfer.py": "e5496224265f44e1825e2455066fa3536fb7f9d7",
+    "kraken-pair-transfer-summary.json": "7d8d8132de06890d494f0a0c4eae8c3c7d90f059"
+  },
+  "source_docs": "https://docs.kraken.com/exchange/guides/general/historical-data",
+  "actual_source_completed_daily_rows": 1440,
+  "source_current_incomplete_rows_excluded": 2,
+  "actual_cases": 45,
+  "exact_repeats": 45,
+  "independent_daily_account_identity_checks": 10185,
+  "at_4_5bp_price_only_proxy": {
+    "earlier_disjoint": {
+      "relative_reversion": -0.06604,
+      "opposite_same_timing": 0.0548,
+      "episodes": 12
+    },
+    "overlap_venue_only": {
+      "relative_reversion": -0.02241,
+      "opposite_same_timing": 0.01011,
+      "episodes": 13
+    },
+    "later_disjoint": {
+      "relative_reversion": 0.00417,
+      "opposite_same_timing": -0.00689,
+      "episodes": 3
+    }
+  },
+  "private_raw_bundle_sha256": "4859debebe05383cc4ab481eadac92ed8027946d92361a71ac31fb9738a2e57b",
+  "private_bundle_saved_and_fresh_restore_exact": true,
+  "interpretation": "The positive opposite control does not transfer to the later disjoint 55-day price-only spot window, with only three episodes. Reversion positive there also loses its additive positive aggregate without the best episode. Both findings are retrospective, not executable returns; no borrow, funding, actual fee or fill truth. The program should record hypothesis instability and decline qualification, not wait a month or force parameters.",
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
