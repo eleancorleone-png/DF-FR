@@ -1,0 +1,29 @@
+{
+  "status": "L1_ACTUAL_SECOND_HOST_RESET_RESTORE",
+  "previous_shared_workspace_present_on_attach": false,
+  "current_workspace_fresh": true,
+  "prior_catalog_digest": "94b3cfdf1b23a18d71649591a65a5cd0df411cb4d59724d10d86d4066f984818",
+  "old_catalog_actual_restored_exact": true,
+  "original_future_targets": [
+    {
+      "name": "Kraken",
+      "freeze_ref": "6e821d9d4ec3a6f3cfba0a66805efdf9ed208294",
+      "digest": "a6077d9238a217d1a3bc6f5a402282a2266ce29ea20056a1b21de49cc7a15e3a",
+      "restored_exact": true
+    },
+    {
+      "name": "Hyperliquid",
+      "freeze_ref": "fecc930c312b1a2001cdbf355ec996482cf6baa2",
+      "digest": "4d908e98e54d26da75e0bb04126c211e3e037dd6944e906a7b439cbca314ab97",
+      "restored_exact": true
+    }
+  ],
+  "new_private_snapshot_ref": "cddd5f855d0de8874250fbb1af4cd344c394b5dc",
+  "private_catalog_version": 3,
+  "items": 25,
+  "private_catalog_digest": "e3b75e7d7f2c63f6e529b64505de7ac2f9abd7b6035134bebbf72f467ddfa464",
+  "new_catalog_fresh_restore_exact": true,
+  "scope": "New attachment lacked prior shared workspace; both still-future forecasts and prior catalog restored from actual pinned private Library versions, not recalculated. No target scoring early. Archive retained new rolling spot source with private restore. Does not prove permanent host storage, automatic native wake or unlimited retention.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
