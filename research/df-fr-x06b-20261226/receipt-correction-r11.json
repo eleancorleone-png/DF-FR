@@ -1,0 +1,30 @@
+{
+  "status": "PASS_EXACT_6_ARM_JSONL_RECOVERY_FROM_SOURCE_PLUS_CORRECTED_TELEMETRY",
+  "original_receipt_commit": "6c2f44820a092d5864310958710daa12db50aeeb",
+  "original_receipt_blob": "10eef04b9bea791f2460dfc1e2cc7340e3664192",
+  "original_receipt_path": "research/df-fr-x06b-20261226/receipt.json",
+  "original_X06A_source_commit": "e6e67c58af319a54f0193ff3eaccb9d21a1f7fb8",
+  "original_X06A_result_blob": "49c2d56549e14ef5f82f9ef58071449590a10ab9",
+  "original_X06A_result_sha256": "cc19351881bbb7e930500342dc0e37fbcc409fb9dfc5940c3823da4ee5a3a154",
+  "correction": {
+    "json_pointer": "/arms/2/8/0/2",
+    "meaning": "arm2 case0 native_s",
+    "previous": 3.9417647960000015,
+    "correct": 3.941764796000001,
+    "basis": "Original measurement seat actually reread and supplied the original tool receipt line, not a new run or guessed value."
+  },
+  "before": {
+    "status": "HOLD_PARTIAL_EXACT",
+    "matching_lines": 5,
+    "arm2_sha256": "b5707866d96ef2dc80af1347206a996aaa2625bf88a240487cf1d4ac45fbb144",
+    "full_bytes": 29779,
+    "full_sha256": "0a133793c868eb7a3d358a1c8cf2262769af858a0efe1bce472f5aa07197b286"
+  },
+  "after": {
+    "matching_lines": 6,
+    "arm2_sha256": "39f15c28bf45114290ea195c449ef3cfaca782cb58932238336f38da4e223c1c",
+    "full_bytes": 29778,
+    "full_sha256": "bfaa8313ea27e9f0e99e42bdf7329bb2e440d641ed65b7b0e823a9a131263b29"
+  },
+  "scope": "Independent actual Python reconstruction and previous independent JS cross-check. Original X06-B receipt kept unchanged; no engine rerun or scientific result changed. No actual new model/host wake or formal M7/M8/G2."
+}
