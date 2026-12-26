@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T07:35:58.541Z",
+  "updated_utc": "2026-12-26T07:37:13.651Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -200,6 +200,12 @@
       "ref": "15ce721874a82979637a0e782172f93b5b45c68f",
       "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-dynamic-fee-native-reopen.json",
       "scope": "327936 duplicates, zero new effects; historical rule applicability unchanged"
+    },
+    {
+      "name": "Actual tape vs causal prior visible quote diagnostic",
+      "ref": "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-observed-trade-quote-calibration-summary.json",
+      "scope": "10063 first-after-minute matches, 17 unavailable, 5227 exact quote, absolute price error empirical P95 3.64bp/max 30.23bp; no order identity, aggregate provider gaps or counterfactual fill guarantee"
     }
   ],
   "active": [
