@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/df-fr-s1/run.py", line 83, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/tmp/df-fr-s1/run.py", line 56, in main
+    need(all(sum(r.values())>=1 for r in pos.values()),"POSITIVE")
+  File "/tmp/df-fr-s1/run.py", line 12, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: POSITIVE
