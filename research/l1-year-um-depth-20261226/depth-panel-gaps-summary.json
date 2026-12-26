@@ -1,0 +1,36 @@
+{
+  "dates": [
+    {
+      "btc_distinct_timestamps": 2635,
+      "btc_observed_buckets": 2635,
+      "btc_off_grid": 2122,
+      "date": "2026-03-15",
+      "eth_distinct_timestamps": 2635,
+      "eth_observed_buckets": 2635,
+      "eth_off_grid": 2122,
+      "expected_per_symbol": 2880,
+      "maximum_offset_ms": 17000,
+      "missing_both": 245,
+      "missing_btc_only": 0,
+      "missing_eth_only": 0
+    },
+    {
+      "btc_distinct_timestamps": 2880,
+      "btc_observed_buckets": 2880,
+      "btc_off_grid": 2880,
+      "date": "2026-09-15",
+      "eth_distinct_timestamps": 2880,
+      "eth_observed_buckets": 2880,
+      "eth_off_grid": 2880,
+      "expected_per_symbol": 2880,
+      "maximum_offset_ms": 6000,
+      "missing_both": 0,
+      "missing_btc_only": 0,
+      "missing_eth_only": 0
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Thirty-second coverage buckets, preserving observed timestamps and off-grid offsets; common missing buckets do not identify market outage vs archive omission. Binance Vision CC BY-NC-SA 4.0.",
+  "status": "L1_REPORTED_DEPTH_TIMESTAMP_GAP_PANEL"
+}
