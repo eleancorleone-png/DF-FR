@@ -1,0 +1,31 @@
+{
+  "status": "L1_INTEGRATED_ACTUAL_SOURCE_PRICE_PROXY_NOT_L3",
+  "source_route_ref": "7017cbca77b3be325026493083657353315888e4",
+  "calibration_ref": "38437a1dfa1d7c670a5d7688a655440069a5f6a6",
+  "validation_counterevidence_ref": "5bf90705e27fcfb1e1a16b3ab71668db88336347",
+  "period": "2026-09-10T00:00Z–2026-09-24T00:00Z exclusive (disclosed analytics window; not scientific OOS)",
+  "assets": [
+    "PF_XBTUSD",
+    "PF_ETHUSD"
+  ],
+  "capital_USD": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "modes": [
+    "relative_50_percent_of_current_virtual_equity_on_entry",
+    "absolute_500_USD_on_entry"
+  ],
+  "policies": [
+    "four_hour_prior_close_trend_long_flat",
+    "four_hour_prior_close_reversion_long_flat",
+    "static_long_flat_at_terminal",
+    "cash"
+  ],
+  "execution": "Decision every four completed-hour boundaries from strictly earlier closes; execution price proxy current trade open plus frozen earlier adverse measured P95 total midpoint-relative cost mapped to ceiling USD size bucket (1000/10000/100000/1000000). For sizes below 1000 use conservative 1000 bound; beyond maximum reject. Long entry and full exit only, current documented tick/lot rounding proxy, fee uniform hypothetical published Tier1 0.05% per notional for all counterfactual accounts so no auto-VIP or actual tier claim, include separate slippage/fee. No leverage or actual fill assertion. Holding q*official absolute rate signed for complete period, separate mark valuation and independently reconstructed linear wallet. Unknown source gap reject entire affected case; no imputation. Last hour open fixed close, no current-hour signal. Actual later cost coverage diagnostic remains separately reported; frozen earlier envelope not retuned. No actual trade, margin/liquidation rule time-bound evidence unknown, no real market capacity certification.",
+  "metrics": "Same market and time for matched policies/size mode, capital/actual proxy order size, fee and funding and execution cost, gross and net sampled risk, actual events, no-fill status UNKNOWN (proxy path only), independent arithmetic/reopen, explicit all results regardless of outcome.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
