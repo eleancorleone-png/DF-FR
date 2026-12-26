@@ -1,0 +1,67 @@
+{
+  "all_exact": true,
+  "api_events": 546,
+  "archive_events": 546,
+  "exact_rate_time_matches": 546,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Public historical ETH USD-M development data, no user account or strategy activation.",
+  "source_files": [
+    {
+      "kind": "api",
+      "rows": 546,
+      "sha256": "862e7b8b649e71e8f3ce39e8ae458f5dc0dee58c3d72a66830c2ac72d0235f27",
+      "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1764547200000&endTime=1780271999999&limit=1000",
+      "status": "VERIFIED"
+    },
+    {
+      "kind": "archive",
+      "month": "2025-12",
+      "rows": 93,
+      "sha256": "ef9e84f53a5fa07702958c8700077c8be0a90ec8b3e25110f5611109c3c0090c",
+      "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-12.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "kind": "archive",
+      "month": "2026-01",
+      "rows": 93,
+      "sha256": "830cf7797ea6ecdc554ac2d9047a141df1a6a544f4ea58e7028227930462b139",
+      "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-01.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "kind": "archive",
+      "month": "2026-02",
+      "rows": 84,
+      "sha256": "e445f00c81a7fa8361d99b3660f24b4f58e5d952fe301d70bbc72c319bc01a77",
+      "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-02.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "kind": "archive",
+      "month": "2026-03",
+      "rows": 93,
+      "sha256": "9f5625846c503a1e94fcdecd2deb37dc8852e341add353fa48c2b9a0cc70df6a",
+      "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-03.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "kind": "archive",
+      "month": "2026-04",
+      "rows": 90,
+      "sha256": "86160f455478a8b262d96d1516f583355e6e0cec7beeb5784e69dda76f599e98",
+      "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-04.zip",
+      "status": "VERIFIED"
+    },
+    {
+      "kind": "archive",
+      "month": "2026-05",
+      "rows": 93,
+      "sha256": "ff926ad3fc48493c26c85af16620b19c695cc1854faa1e7f0ea2ab9fdafc2084",
+      "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-05.zip",
+      "status": "VERIFIED"
+    }
+  ],
+  "status": "L1_ETH_FUNDING_DEVELOPMENT_SOURCE"
+}
