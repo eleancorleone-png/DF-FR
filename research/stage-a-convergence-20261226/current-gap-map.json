@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "38f2384845aad8eeaa995dfe03a30c0b0f73a4f3",
+  "previous_map_ref": "e4e439b1368e313fcabf0d29b0ad3e92dda37ce8",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -30,8 +30,8 @@
     {
       "id": "M2",
       "status": "PARTIAL_ACTUAL_SIZE_COST_CALIBRATION",
-      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill. Continued original ten-second historical public orders slice using documented opaque cursor: 6977 unique order events (5977 additional), terminal token absent; 30 actual executions within covered interval, 20 strict prior maker placement links, 24 unique prior maker state side/limit matches.",
-      "remaining": "Observed listing exhausted within fixed ten-second slice, but not matching-engine completeness. 688 update/cancel prior placements unobserved, same-ms ordering, opening full book and receive times unknown; no true queue/impact/fill. Separately distinguish own-mid depth and arrival drift; independently qualify retained calibration.",
+      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill. Continued original ten-second historical public orders slice using documented opaque cursor: 6977 unique order events (5977 additional), terminal token absent; 30 actual executions within covered interval, 20 strict prior maker placement links, 24 unique prior maker state side/limit matches. Actual new unified derivatives L2 public stream: two depth-100 opening snapshots, 24,963 total book states exact against server top-10 CRC and two independently implemented local states; 1,178 equal timestamp updates, no explicit sequence field. Both top-ten mutation controls detected, both tail mutations missed by CRC.",
+      "remaining": "Observed listing exhausted within fixed ten-second slice, but not matching-engine completeness. 688 update/cancel prior placements unobserved, same-ms ordering, opening full book and receive times unknown; no true queue/impact/fill. Separately distinguish own-mid depth and arrival drift; independently qualify retained calibration. Bounded current captured replay does not establish historical full book, deep completeness, or exchange matching truth.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
         "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
@@ -39,7 +39,8 @@
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
         "d8645618cf89e8a8f8b3e6546cc1fd3a58c499d6",
         "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0",
-        "5cb2f261b4a6f0f49b988159a9bb5f5c3a8959dc"
+        "5cb2f261b4a6f0f49b988159a9bb5f5c3a8959dc",
+        "dd244969142ef23bedeb982c1a8262adaa2635bc"
       ]
     },
     {
@@ -119,13 +120,14 @@
     {
       "id": "M9",
       "status": "PARTIAL_ACTUAL_INTEGRATED_DATAFLOW",
-      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore.",
+      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore. New unified public depth-100 actual opening snapshot/delta stream, independently replayed 24,963 states, three identical runs; no full research execution chain yet.",
       "remaining": "Actual supported native market-semantic full chain, independent L3 negative controls and formal product qualification.",
       "refs": [
         "b8db95a7f91f0a67a649710f5b7e080c2e2a374c",
         "f99d7d3c1970acc36dfee168b8d08143a9709d23",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "9c61fb43b9455e12c158a9710479265e1f87e6f4"
+        "9c61fb43b9455e12c158a9710479265e1f87e6f4",
+        "dd244969142ef23bedeb982c1a8262adaa2635bc"
       ]
     },
     {
@@ -172,5 +174,5 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Historical rule applicability, actual replay with prior full book and valid event sequence, and independent acceptance remain. Current funding boundary completed; prior frozen forward observations continue on their target dates."
+  "next_independent_work": "Current official unified feed now qualified only for observed depth-100 replay and top-10 checks. Historical initial book/rule applicability and full native market chain independent acceptance remain; frozen forward observations await completion."
 }
