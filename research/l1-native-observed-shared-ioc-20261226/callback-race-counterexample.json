@@ -1,0 +1,25 @@
+{
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "repair": "Exact source integer-price format; do not release first order reserved resources at cache-terminal flag alone; wait for observed fill callback quantity to equal cache terminal filled quantity before allocating second. Native IOC virtual only, no real market order.",
+  "status": "REAL_OBSERVED_NATIVE_CALLBACK_ACCOUNTING_COUNTEREXAMPLE",
+  "v1_all_four_denied_for_price_precision": true,
+  "v2_budget_violations": [
+    {
+      "cap_group": "1000000",
+      "filled_callbacks": 12,
+      "gross_budget_overrun": true,
+      "native_orders": 2,
+      "side": 1
+    },
+    {
+      "cap_group": "1000000",
+      "filled_callbacks": 15,
+      "gross_budget_overrun": true,
+      "native_orders": 2,
+      "side": -1
+    }
+  ],
+  "v2_matched": 2,
+  "v3_smoke_matched": 4
+}
