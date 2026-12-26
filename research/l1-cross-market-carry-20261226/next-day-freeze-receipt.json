@@ -1,0 +1,23 @@
+{
+  "status": "FROZEN_BEFORE_TARGET_ACTUAL_PRIVATE_CHECKPOINT",
+  "prior_carry_ref": "7a25402c18b79d9316e2b73272fb5f389fd1e968",
+  "refs": {
+    "carry-day-components.py": "00b249caa92b6e3cb1f9a465548dbbdfe60d3df2",
+    "freeze-carry-next-day.py": "2eb7bb31b3232f5cd04976bf394bc2a44df2407e",
+    "score-carry-next-day.py": "71e072d6a2e457f21785c49f18c953acc1c9b0c9"
+  },
+  "target_start_utc": "2026-12-27T00:00:00Z",
+  "target_end_utc": "2026-12-28T00:00:00Z",
+  "prior_complete_days": {
+    "BTC": 364,
+    "ETH": 365
+  },
+  "forecast_sha256": "7afc5496e94a856d96a99609caea51290086590314b129ff8a7859459dd4bca9",
+  "private_checkpoint_saved_and_fresh_restore_exact": true,
+  "pure_component_fixture_pass": true,
+  "actual_future_target_fetched": false,
+  "scope": "Prospective one-day observed virtual cash-and-carry component diagnostic; immutable prior medians and empirical ranges, actual completed Kraken spot and Hyperliquid perpetual candles and nominal paid funding later. No actual trade, no holding-time qualification, no historic fee, spot-perp settlement or margin truth. Two correlated asset results only.",
+  "qualified_strategies": 0,
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
