@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "3b9355ceee63a73bfef621f7a67cb16fd661b039",
+  "previous_map_ref": "0d1a713335da63ae3c22d328b5090f39ab39884e",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -121,9 +121,9 @@
     },
     {
       "id": "M9",
-      "status": "SCOPED_ACTUAL_PROGRAMMATIC_BACKEND_INTEGRATION_PASS_FORMAL_HOLD",
-      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore. New unified public depth-100 actual opening snapshot/delta stream, independently replayed 24,963 states, three identical runs; no full research execution chain yet. Actual native L2 dataflow applies 26,815 local delta operations with 24,963 full-depth exact states, two exact runs; no strategy orders. Two bounded actual asset jobs execute existing frozen input→64 cases→22,752 new ledger events→64,704 independent accounting/stat checks→atomic structured output→actual backend HTTP. Two actual end-to-end runs identical logical hash, pause at checkpoint and resume, exact reopen, negative control functions reused and tested. Actual owner-authenticated web UI now receives real backend statistics and requests actual case worker controls, exact results after live bridge run.",
-      "remaining": "Supported real market semantics, independent untouched validation and formal full product qualification remain. No reimplementation of this scoped pipeline necessary.",
+      "status": "SCOPED_ACTUAL_PROGRAMMATIC_BACKEND_AND_INTEGRATED_NEGATIVE_PANEL_COLD_REVIEW_PASS_FORMAL_HOLD",
+      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore. New unified public depth-100 actual opening snapshot/delta stream, independently replayed 24,963 states, three identical runs; no full research execution chain yet. Actual native L2 dataflow applies 26,815 local delta operations with 24,963 full-depth exact states, two exact runs; no strategy orders. Two bounded actual asset jobs execute existing frozen input→64 cases→22,752 new ledger events→64,704 independent accounting/stat checks→atomic structured output→actual backend HTTP. Two actual end-to-end runs identical logical hash, pause at checkpoint and resume, exact reopen, negative control functions reused and tested. Actual owner-authenticated web UI now receives real backend statistics and requests actual case worker controls, exact results after live bridge run. Cold independent read-only SQLite recomputation verified two backend DBs, 64 records, 22,752 events, 64,704 reference checks, bidirectional SQL EXCEPT difference zero. Integrated seven same-controller controls: missing funding HOLD_DATA, duplicate/funding/fee mutation REJECTED, prior cash zero undefined metrics preserved, actual native nonmarketable virtual IOC canceled zero fills (no fees; exact balance), reused ten statistical controls, separate actual intentional FAILED job 0 committed. Exact reopen and 0 new business ledger effects for controls.",
+      "remaining": "Full declared real market-semantic L3 integrated product, applicable comprehensive independent validation, full metrics/resource/attempt outputs and matched M7/M8 workload formal verification. Existing scoped integrations should be reused, not rerun.",
       "refs": [
         "b8db95a7f91f0a67a649710f5b7e080c2e2a374c",
         "f99d7d3c1970acc36dfee168b8d08143a9709d23",
@@ -132,7 +132,9 @@
         "dd244969142ef23bedeb982c1a8262adaa2635bc",
         "1955cc9d7a96ce6110139a66f37d5bee4c3f9b5e",
         "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
-        "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa"
+        "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
+        "76d7287585fc6f7ed9d35b1db692b3fde762bacf",
+        "8ab0beedeb6ffdf1ac1e26c75b42ab9525800a5f"
       ]
     },
     {
@@ -150,9 +152,9 @@
     },
     {
       "id": "M11",
-      "status": "SCOPED_ACTUAL_OWNER_AUTHENTICATED_REAL_BACKEND_BRIDGE_PASS_FORMAL_HOLD",
-      "observed": "Actual running process pause/resume/terminate, 100 real prior native outputs restored and direct audit, crash unknown state; seven-domain local HTTP form control exercised using synthetic authenticated test identity. Owner-only hosted sign-in, actual D1 32/32 complete and 1/32 terminated, 33 unique outputs; pause at 2 and resume; reopen exact. Owner-provided Android screenshots show all seven regions, identity verified, legible content, same terminal job states 32/32 and 1/32. Actual local research backend connected to seven-region HTTP read model; two actual jobs, pause/resume real case checkpoints and zero duplicate effects; wrong synthetic session/CSRF/job denied, unowned running projection UNKNOWN, exact reopen. Hosted owner auth from separate prior pilot not connected to this backend. Existing private owner-only console updated, unauthenticated service request 401. Actual local research worker reports synced and displayed via verified Owner identity, two real 32/32 existing records; new run via actual Owner UI PAUSE accepted and actual backend paused at 28, ETH completed, RESUME accepted and BTC completed 32; 64 exact outputs, 13 sync ticks, no residual pending commands. Raw data remains private local/library, hosted only actual aggregate counts.",
-      "remaining": "Formal independent acceptance, actual hosted real-backend termination/edge and new Android handset view; bounded host running prerequisite, general task registration and disconnection/latest-known-state independent verification. No always-on requirement invented; original synthetic terminate proof preserved.",
+      "status": "SCOPED_ACTUAL_OWNER_REAL_BACKEND_COLD_REVIEW_PASS_FORMAL_HOLD",
+      "observed": "Actual running process pause/resume/terminate, 100 real prior native outputs restored and direct audit, crash unknown state; seven-domain local HTTP form control exercised using synthetic authenticated test identity. Owner-only hosted sign-in, actual D1 32/32 complete and 1/32 terminated, 33 unique outputs; pause at 2 and resume; reopen exact. Owner-provided Android screenshots show all seven regions, identity verified, legible content, same terminal job states 32/32 and 1/32. Actual local research backend connected to seven-region HTTP read model; two actual jobs, pause/resume real case checkpoints and zero duplicate effects; wrong synthetic session/CSRF/job denied, unowned running projection UNKNOWN, exact reopen. Hosted owner auth from separate prior pilot not connected to this backend. Existing private owner-only console updated, unauthenticated service request 401. Actual local research worker reports synced and displayed via verified Owner identity, two real 32/32 existing records; new run via actual Owner UI PAUSE accepted and actual backend paused at 28, ETH completed, RESUME accepted and BTC completed 32; 64 exact outputs, 13 sync ticks, no residual pending commands. Raw data remains private local/library, hosted only actual aggregate counts. Independent separate review reproduced SQL totals/zero differences and actual 28→32 backend transition.",
+      "remaining": "Original seven-domain per-field dynamic source/version/time, filter/search/drilldown, current handset view, actual disconnection/reopen and permission tests for declared control scope, full independent M11 review. Prior synthetic termination satisfies original specifically synthetic control example; new real-backend terminate useful but not a new mandatory gate.",
       "refs": [
         "07ebc39edf542936ca4d5ceccb09a111219c1e8e",
         "50e67b89bd0e5b4aa3ae141521003bde03cc92f0",
@@ -160,7 +162,8 @@
         "9b773bf3bb4508eb973a1032455092a5f1391344",
         "f7379d654e71c2cc75b4bf8c9969b00ddd7db3ed",
         "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
-        "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa"
+        "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
+        "76d7287585fc6f7ed9d35b1db692b3fde762bacf"
       ]
     },
     {
@@ -181,11 +184,11 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Bounded actual Owner-to-research backend binding now demonstrated; independent assessment of remaining M11/M9, actual declared market-semantic L3 evidence and independent untouched results are next. Prior 3 frozen forward targets have not completed. Preserve objective unknowns; no new strategy search / duplicated calibration unless necessary.",
+  "next_independent_work": "Complete seven-domain dynamic data binding and handset/declared authority checks, then formal independent end-to-end evidence audit with required market scope. Existing three forward targets run only after 2026-12-28 00:00 UTC; their individual hypothesis scores do not automatically provide strategy OOS. Do not repeat positive paths or isolated controls for count.",
   "convergence_classification": {
     "required_delivery": [
       "Formal M9 actual supported market-semantic chain and independent L3 (scoped program backend already demonstrated)",
-      "Formal M11 independent Owner backend and controls review (bounded actual private pause/resume and read now demonstrated; synthetic hosted terminate retained)",
+      "Formal M11 independent seven-domain dynamic data, user interaction and declared permission/connection review; bounded real backend and previous synthetic terminal control established",
       "Independent frozen sample validation and Stage A end-to-end comprehensive acceptance",
       "M7/M8 matched formal full workload and M10 applicable four-cap capacity / risk verification",
       "A declared at-least-one lawful perpetual with applicable historical rule/cost and real source independent scoped calibration; no assumed full queue/impact"
