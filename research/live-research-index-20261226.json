@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T08:30:20.569Z",
+  "updated_utc": "2026-12-26T08:33:10.818Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -272,6 +272,12 @@
       "ref": "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
       "path": "research/l1-native-week-netting-20261226/receipt.json",
       "scope": "672 identical desired aggregate target checks, separate gross 649 virtual orders vs shared 8, 320 label transfers without invented fills, 1680 exact attribution records/zero additions on reopen; all net cases negative, 2 fill-path position differences at largest cap"
+    },
+    {
+      "name": "Actual current Hyperliquid research asset match and valid no-candidate refusal",
+      "ref": "e85fb3e7431f0adbf440e268a9a1cc5591791d4f",
+      "path": "research/l1-current-hyperliquid-match-20261226/receipt.json",
+      "scope": "200 completed hours, current 20+20 book age 905.873ms, 3 scoped research-only matches, 1 pending, 1 wrong venue; zero qualified, actual refusal, private raw bundle retained and restored byte-exact"
     }
   ],
   "active": [
@@ -306,9 +312,9 @@
     "real_orders": 0,
     "remaining_specific": {
       "historical_fee_rules": "Current public example is not an authoritative year-long schedule; historical account tier changes and promotions unresolved",
-      "historical_margin_and_liquidation": "Current public margin tiers and fees are not historic applicability evidence; actual liquidation and continuous price risk remain unknown",
-      "historical_execution": "Price proxies, aggregate percent-depth, actual public 20-level sampled snapshots and source trade callbacks cover bounded observations; Hyperliquid week has known gaps and no exact queue/fill truth",
-      "formal_acceptance": "L3 independent acceptance not run; current real observations and zero-candidate refusal do not substitute for full A",
+      "historical_margin_and_liquidation": "Native mark funding semantics actually verified and differ from Hyperliquid oracle reference; separated external prior-index proxy, not exact settlement. Historical applicable fee/margin/liquidation truth unestablished.",
+      "historical_execution": "Actual native virtual IOC/lifecycle, shared budget and netting on observed 20-level snapshots; historical queue, market reaction and exact fills still unknown; explicit observed tape benchmark.",
+      "formal_acceptance": "L1 current research-state matching and no-candidate refusal now actual across multiple venues with native historical execution; L2 independent qualification, all M0–M11 complete evidence and L3 independent acceptance not established.",
       "console": "Local read model and bounded verification controller actual; ordinary sandboxed Chromium rendering failed, remote Owner controls not deployed"
     }
   }
