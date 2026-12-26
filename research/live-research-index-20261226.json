@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T09:35:35.767Z",
+  "updated_utc": "2026-12-26T09:44:58.910Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -398,6 +398,24 @@
       "ref": "f24da0f5c65cc242ea5bf58c89ecf9e31f2d5b05",
       "path": "research/l1-tiktape-long-horizon-transfer-20261226/volatility-scaled-exposure-summary.json",
       "scope": "2208 actual proxy cases, earlier-only risk calibration; dynamic later mean returns lower and risk higher than earlier-mean fixed exposure in both assets under both stress arms, no strategy qualification."
+    },
+    {
+      "name": "Native catalog 100-task four-process actual rerun",
+      "ref": "2e387fe26abbe88d93dc0f4ca323307a70d823e8",
+      "path": "research/l1-native-catalog-20261226/native-catalog-100-parallel-actual.json",
+      "scope": "100/100 exact native work paths; 12,080,400 callbacks; 8087 virtual orders,19618 virtual fills; 544.04s wall vs baseline736.372s (observed, different loader/caches); real orders0."
+    },
+    {
+      "name": "Current PRD Stage A evidence navigation",
+      "ref": "175058e249194d5a3480a5b0ae2900f1312aef61",
+      "path": "research/stage-a-evidence-navigation-20261226.json",
+      "scope": "13 existing module dimensions mapped to scoped evidence; no new gate, full Stage A HOLD."
+    },
+    {
+      "name": "Actual wake persistence control",
+      "ref": "da64be4866a8567dfa8fa215a1b57d6647492487",
+      "path": "research/l1-prospective-workspace-recovery-20261226/cross-turn-continuity-actual.json",
+      "scope": "Shared workspace reattach retained current private checkpoints and live task; old scratch reset remains actual negative."
     }
   ],
   "active": [
@@ -445,8 +463,10 @@
     },
     {
       "name": "Four-worker native Parquet catalog 100-task exact rerun",
-      "status": "ACTUAL_EXECUTION_IN_PROGRESS",
-      "freeze_ref": "6a9093be1e9dd5b0d18fc4e7d79b44be5adf616e"
+      "status": "ACTUAL_COMPLETE_100_EXACT",
+      "freeze_ref": "6a9093be1e9dd5b0d18fc4e7d79b44be5adf616e",
+      "result_ref": "2e387fe26abbe88d93dc0f4ca323307a70d823e8",
+      "runner_ref": "a358590dd8da7208af0e2d0228e59d8a37a71983"
     }
   ],
   "formal": {
