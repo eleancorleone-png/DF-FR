@@ -1,0 +1,36 @@
+{
+  "schema": "DF_FR_SCOPED_HANDSET_RENDER_RECEIPT",
+  "date": "2026-12-26",
+  "prior_hosted_control_receipt": "9b773bf3bb4508eb973a1032455092a5f1391344",
+  "source": "Three owner-provided Android handset screenshots reviewed visually; originals retained in owner private conversation, not published.",
+  "observed": {
+    "orientation": "portrait",
+    "image_dimensions_px": [
+      922,
+      2048
+    ],
+    "all_seven_regions_visible_across_screenshots": true,
+    "regions": [
+      "global overview",
+      "strategy arena",
+      "virtual market",
+      "research and experiments",
+      "data and resources",
+      "owner attention",
+      "synthetic backend controls"
+    ],
+    "owner_identity_verified_badge": true,
+    "readable_chinese_text": true,
+    "no_visible_horizontal_overflow": true,
+    "pause_resume": "COMPLETE 32/32",
+    "terminate": "TERMINATED 1/32",
+    "status_matches_hosted_database_readback": true
+  },
+  "limitations": [
+    "Handset screenshot review verifies rendered sections and existing durable task states, not a fresh handset control interaction.",
+    "No formal M11 acceptance, production research backend binding, real trade, or public release."
+  ],
+  "result": "PASS_SCOPED_ANDROID_RENDER_AND_STATE_DISPLAY",
+  "stage_A": "HOLD",
+  "real_orders": 0
+}
