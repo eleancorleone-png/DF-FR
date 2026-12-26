@@ -1,0 +1,49 @@
+{
+  "actual_distinct_processes_started": 5,
+  "actual_existing_native_panel_audit": {
+    "actual_native_aggregate": {
+      "book": 12080400,
+      "fills": 19618,
+      "orders": 8087
+    },
+    "completed_chunks": 100,
+    "direct_digest": "78ff920fbb1fb219245fbae4021be0e7d103fc587a448ea83c6c05e5220a3180",
+    "duplicate_chunks": 0,
+    "job": "actual-panel-pause",
+    "no_output_after_pause": true,
+    "paused_after": 3,
+    "paused_worker_exited": true,
+    "processes": 2,
+    "resume_from_checkpoint_exact": true
+  },
+  "actual_running_termination": {
+    "job": "synthetic-stop",
+    "no_output_after_termination": true,
+    "resume_rejected": true,
+    "stopped_after": 3,
+    "worker_exited": true
+  },
+  "concurrent_pause_one_accepted_one_stale": true,
+  "conflicting_reuse_rejected": true,
+  "duplicate_command_idempotent": true,
+  "owned_processes_remaining": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "reopen_exact": true,
+  "scope": "Actual local bounded worker subprocesses and SQLite atomic checkpoints; deliberate delay for control testing. Native panel is read-only verification of prior outputs, not new simulations. Local synthetic identity binding only, not real authenticated Owner access, private remote backend or mobile rendering. No formal M11 pass.",
+  "stale_resume_rejected": true,
+  "status": "L1_ACTUAL_M11_RUNNING_CHECKPOINT_CONTROL",
+  "synthetic_pause_resume": {
+    "actual_native_aggregate": null,
+    "completed_chunks": 64,
+    "direct_digest": "5b90f6d2faa5746498e3512366e57150fafd31538a0ee0947f50805d145bc28f",
+    "duplicate_chunks": 0,
+    "job": "synthetic-pause",
+    "no_output_after_pause": true,
+    "paused_after": 3,
+    "paused_worker_exited": true,
+    "processes": 2,
+    "resume_from_checkpoint_exact": true
+  },
+  "wrong_identity_project_unknown_no_data_or_change": true
+}
