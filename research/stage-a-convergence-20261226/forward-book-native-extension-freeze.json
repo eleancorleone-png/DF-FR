@@ -1,0 +1,8 @@
+{
+  "status": "L1_NATIVE_FORWARD_EXTENSION",
+  "parent_plan_ref": "ca0c45c466d5f2cb3811cc3f0cc287e379879262",
+  "scope": "Before evaluating observed forward sample, reuse already qualified NautilusTrader rc11 same-market top20 native IOC adapter; no actual order.",
+  "rules": "Quantity fixed from earlier observed midpoint and rounded down by current instrument lot; execute one isolated virtual IOC in later actual observed top20, limit=worst displayed top20 level, with 1.25 nominal virtual cash and standard hypothetical 0.0005 taker fee. If budget or source unavailable reject, no rebasing quantity. Compare exact level walk, partial/complete, virtual wallet/fee cent rounding, position with independent Fraction. Only adjacent valid 60–100s source snapshot pairs. Observed native fill proxy not actual execution, no future correction of quantity, not actual orderbook event stream.",
+  "expected_cases": 48,
+  "real_orders": 0
+}
