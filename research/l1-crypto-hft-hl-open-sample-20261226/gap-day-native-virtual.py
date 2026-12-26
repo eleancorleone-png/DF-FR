@@ -1,0 +1,85 @@
+"""Actual gap-day minute virtual ledger: explicit stale book and unknown mark handling.
+No real orders or real account. Static visible-depth proxy, not actual fill probability."""
+import json,hashlib,sqlite3
+from pathlib import Path
+from decimal import Decimal as D,localcontext,ROUND_DOWN
+from fractions import Fraction as F
+from nautilus_trader.model import InstrumentId,BookType,OrderBook,OrderBookDepth,BookOrder,OrderSide,Price,Quantity,RecordFlag
+P=Path(__file__).resolve().parent
+raw=(P/"gap-day-account-bridge-private.json").read_bytes();assert hashlib.sha256(raw).hexdigest()=="128ee361c625bc4cf2294548eaa209f7b37a4554ee682e5b95d5a575cebcd9d0"
+data=json.loads(raw);M=60*10**9;H=3600*10**9
+events=[(x["decision_ns"],1,x) for x in data["schedule"]]+[(x["time_ns"],0,x) for x in data["funding"]];events.sort(key=lambda p:(p[0],p[1]));assert len(events)==1464
+assert all(x["reference"] is not None for x in data["funding"])
+pp=max(-D(p).normalize().as_tuple().exponent for x in data["schedule"] if x["book_available"] for s in ("bids","asks") for p,q in x["book"][s])
+qp=max(-D(q).normalize().as_tuple().exponent for x in data["schedule"] if x["book_available"] for s in ("bids","asks") for p,q in x["book"][s])
+step=D(1).scaleb(-qp);iid=InstrumentId.from_str("BTC-PERP.HYPERLIQUID")
+def depth(b,seq):
+    def typed(side,which,base):return [BookOrder(which,Price.from_str(f"{D(p):.{pp}f}"),Quantity.from_str(f"{D(q):.{qp}f}"),base+j) for j,(p,q) in enumerate(b[side])]
+    return OrderBookDepth(iid,typed("bids",OrderSide.BUY,1),typed("asks",OrderSide.SELL,21),[1]*20,[1]*20,RecordFlag.F_SNAPSHOT.value|RecordFlag.F_LAST.value,seq+1,b["received_ns"],b["received_ns"])
+def main():
+    db=sqlite3.connect(P/"gap-day-virtual-private.sqlite");db.execute("pragma synchronous=FULL")
+    db.execute("create table if not exists event(scenario text,seq integer,time_ns integer,kind text,status text,mark text,oracle text,qty text,notional text,fee text,funding text,pos text,cash text,equity text,primary key(scenario,seq))")
+    new=dup=checks=queries=partial=stale_book=stale_mark=reject=nav_unknown=active_fund=flat=0
+    details=[]
+    with localcontext() as ctx:
+        ctx.prec=50
+        for cap in (1000,10000,100000,1000000):
+            for policy,frac in (("flat",D(0)),("fixed_small",D(".1")),("fixed_large",D(".9")),("lagged_large",D(".9"))):
+                for cost in (D(".0005"),D(".0025")):
+                    key=f"{cap}:{policy}:{cost}";cash=peak=D(cap);pos=dd=D(0);cf=F(cap);pf=F(0);book=OrderBook(iid,BookType.L2_MBP)
+                    with db:
+                        for seq,(t,kind,x) in enumerate(events):
+                            qty=notional=fee=flow=D(0);mark=None;oracle=None;status="OBSERVATION_ONLY"
+                            if kind==0:
+                                ref=x["reference"];assert ref["received_ns"]<t and t-ref["received_ns"]<=120*10**9
+                                mark=D(ref["mark"]);oracle=D(ref["oracle"]);rate=D(x["rate"]);flow=-pos*oracle*rate;cash+=flow;active_fund+=int(pos!=0);status="FUNDING_ORACLE_PROXY"
+                                assert F(flow)==-F(pos)*F(oracle)*F(rate)
+                            else:
+                                ref=x["mark"];stale_mark+=int(ref is None);stale_book+=int(not x["book_available"])
+                                if ref:mark=D(ref["mark"]);assert ref["received_ns"]<t
+                                prior=x["prior_trade_close"];up=x["lag_state_up"]
+                                desired=bool(prior is not None and frac>0 and (policy!="lagged_large" or up is True))
+                                if not x["book_available"] or mark is None:
+                                    status="REJECT_UNAVAILABLE_BOOK_OR_MARK";reject+=1
+                                elif t%H!=0: # never change position at the hour funding boundary
+                                    # Hold quantity through state persistence. Enter only when flat, exit when state falls.
+                                    target=(D(cap)*frac/D(prior)).quantize(step,rounding=ROUND_DOWN) if desired and pos==0 else pos if desired else D(0)
+                                    delta=target-pos
+                                    if delta:
+                                        b=x["book"];assert b["received_ns"]<t and b["event_ns"]<t
+                                        sign=1 if delta>0 else -1;levels=b["asks" if sign>0 else "bids"];allowed=abs(delta)
+                                        if sign>0:
+                                            equity=cash+pos*mark;worst=max(D(p) for p,q in levels);capfrac=D(".90")
+                                            den=mark+capfrac*(worst-mark+worst*cost);assert den>0
+                                            budget=max(D(0),(capfrac*equity-pos*mark)/den).quantize(step,rounding=ROUND_DOWN)
+                                            allowed=min(allowed,budget)
+                                        covered=min(allowed,sum(D(q) for p,q in levels));partial+=int(covered<abs(delta))
+                                        if covered:
+                                            book.apply_depth(depth(b,seq));avg=D(str(book.get_avg_px_for_quantity(Quantity.from_str(f"{covered:.{qp}f}"),OrderSide.BUY if sign>0 else OrderSide.SELL)))
+                                            remain=covered;exact=D(0)
+                                            for p,q in levels:
+                                                z=min(remain,D(q));exact+=D(p)*z;remain-=z
+                                                if remain==0:break
+                                            assert remain==0 and abs(avg*covered-exact)/exact<=D("1e-9")
+                                            qty=sign*covered;notional=sign*exact;fee=exact*cost;cash-=notional+fee;pos+=qty;queries+=1
+                                            if sign>0:assert pos*mark<=D(".90")*(cash+pos*mark)+D("1e-25")
+                                            status="STATIC_CAPPED_PROXY"
+                            cf+=-F(notional)-F(fee)+F(flow);pf+=F(qty);assert pf==F(pos) and abs(cf-F(cash))<F("1e-30") and pos>=0
+                            if mark is None:
+                                eq=None;nav_unknown+=1
+                            else:
+                                eq=cash+pos*mark;assert abs(cf+pf*F(mark)-F(eq))<F("1e-30");peak=max(peak,eq);dd=max(dd,(peak-eq)/peak)
+                            if status=="REJECT_UNAVAILABLE_BOOK_OR_MARK":assert qty==notional==fee==0
+                            row=(key,seq,t,kind,status,str(mark) if mark is not None else None,str(oracle) if oracle is not None else None,str(qty),str(notional),str(fee),str(flow),str(pos),str(cash),str(eq) if eq is not None else None)
+                            old=db.execute("select * from event where scenario=? and seq=?",row[:2]).fetchone()
+                            if old is None:db.execute("insert into event values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",row);new+=1
+                            elif old==row:dup+=1
+                            else:raise ValueError("EVENT_CONFLICT")
+                            checks+=1
+                    if policy=="flat":assert pos==dd==0 and cash==D(cap);flat+=1
+                    details.append(dict(scenario=key,virtual_cash=str(cash),ending_pos=str(pos),sampled_drawdown=str(dd)))
+    assert len(details)==32 and checks==32*1464
+    assert db.execute("select count(*) from event").fetchone()==(checks,)
+    db.close();(P/"gap-day-virtual-private-scenarios.json").write_text(json.dumps(details,sort_keys=True,indent=2))
+    print(json.dumps(dict(status="L1_GAP_DAY_CAUSAL_NATIVE_VIRTUAL_LEDGER",scenarios=32,events_per_scenario=1464,exact_fraction_checks=checks,native_static_queries=queries,partial_or_budget_capped=partial,stale_book_scenario_minutes=stale_book,stale_mark_scenario_minutes=stale_mark,rejected_unavailable_scenario_minutes=reject,unknown_equity_sample_events=nav_unknown,active_funding_proxy_postings=active_fund,flat_controls=flat,new=new,duplicates=dup,real_orders=0,raw_rows_public=0,scope="Provider gap day, strictly prior received book and mark, real funding rate and prior observed oracle proxy; no price fabricated in missing mark, no position change in stale book/mark, 1-minute-plus decision, hypothetical fee, no actual fills or exact settlement/liquidation."),sort_keys=True,indent=2))
+if __name__=="__main__":main()
