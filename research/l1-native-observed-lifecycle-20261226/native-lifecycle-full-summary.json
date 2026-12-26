@@ -1,0 +1,20 @@
+{
+  "base_close": 96,
+  "error_count": 0,
+  "fill_path_match": 96,
+  "index_match": 2,
+  "mark_match": 96,
+  "max_base_wallet_residual": 2.93414916637399e-17,
+  "max_index_funding_residual": 0.00345654425,
+  "max_mark_funding_residual": 5e-09,
+  "native_runs": 192,
+  "other": 0,
+  "pairs_compared": 96,
+  "pairs_planned": 96,
+  "partial_exit": 2,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Native virtual one-hour entry/exit, paired zero funding data vs actual official rate at settlement, prior observed mark/index proxies, no actual settlement price or exact exchange equivalence. Match tolerance 1e-6 USDC specified for diagnostic; any deviation reported. No claims of actual trading or strategy utility.",
+  "status": "L1_NATIVE_OBSERVED_LIFECYCLE_DIAGNOSTIC",
+  "zero_match": 0
+}
