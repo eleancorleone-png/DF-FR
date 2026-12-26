@@ -1,0 +1,19 @@
+{
+  "committed_ledger_files": 3,
+  "events_per_ledger": 129870,
+  "exact_known_reference_digests": 3,
+  "exit_codes": {
+    "postcommit": 71,
+    "precommit": 72,
+    "unaffected": 0
+  },
+  "postcommit_recovery": "NO_REEXECUTION_ONE_RECEIPT",
+  "precommit_recovery": "ONE_REEXECUTION_AND_ONE_RECEIPT",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "repeat_recovery_no_new_receipts": true,
+  "scope": "Injected local process crash at publication/ack boundaries on previously fixed virtual proxy workload; not full queue implementation, power-loss proof or formal M8.",
+  "status": "L1_ACTUAL_LEDGER_CRASH_RECOVERY",
+  "unaffected_sibling_complete": true,
+  "uncommitted_original_retained": true
+}
