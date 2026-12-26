@@ -1,0 +1,52 @@
+{
+  "groups": [
+    {
+      "beats_hold": 0,
+      "ex_post_group": "hold_positive",
+      "hold_mean_return": "0.08776264",
+      "mean_relative_difference": "-0.13592988",
+      "n": 4,
+      "orders_total": 78,
+      "positive": 0,
+      "rule": "sma_12_48",
+      "rule_mean_return": "-0.04816724"
+    },
+    {
+      "beats_hold": 3,
+      "ex_post_group": "hold_negative",
+      "hold_mean_return": "-0.14519118",
+      "mean_relative_difference": "0.11260841",
+      "n": 4,
+      "orders_total": 70,
+      "positive": 1,
+      "rule": "sma_12_48",
+      "rule_mean_return": "-0.03258277"
+    },
+    {
+      "beats_hold": 0,
+      "ex_post_group": "hold_positive",
+      "hold_mean_return": "0.08776264",
+      "mean_relative_difference": "-0.12008532",
+      "n": 4,
+      "orders_total": 241,
+      "positive": 1,
+      "rule": "momentum_24h",
+      "rule_mean_return": "-0.03232268"
+    },
+    {
+      "beats_hold": 3,
+      "ex_post_group": "hold_negative",
+      "hold_mean_return": "-0.14519118",
+      "mean_relative_difference": "0.05653683",
+      "n": 4,
+      "orders_total": 262,
+      "positive": 0,
+      "rule": "momentum_24h",
+      "rule_mean_return": "-0.08865436"
+    }
+  ],
+  "limits": "groups use realized same-window hypothetical hold return; not ex ante market-state signal and not a strategy selection criterion; 4 calendar months and correlated assets; cost scenario not actual; no formal inference",
+  "orders_real": 0,
+  "raw_rows_public": 0,
+  "status": "L1_EX_POST_DIAGNOSTIC"
+}
