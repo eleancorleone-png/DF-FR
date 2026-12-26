@@ -1,0 +1,28 @@
+{
+  "id": "MRL-01C-OUT-OF-TIME-REOPEN",
+  "scope": "One finite cross-root managed-workspace recovery check and untouched-later-date retrospective stability comparison on already acquired CC BY-NC BTC/ETH data; no new downloads or trading.",
+  "prior_asset": "06fe051c7f40ee021e0fbceeff71d6c08d49fbff",
+  "source_commit": "f1a36afb962731c387bb03982758ab0103063da5",
+  "assets": [
+    {
+      "name": "BTC",
+      "start": "2014-01-01",
+      "file_git_blob": "5e50f336d268e1f3a38e9885b5aaef36de529700",
+      "file_sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    {
+      "name": "ETH",
+      "start": "2017-01-01",
+      "file_git_blob": "d8e4f389b37626f432a923805e5cc5fa2ad5490b",
+      "file_sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc"
+    }
+  ],
+  "development_end": "2025-12-31",
+  "holdout_start": "2026-01-01",
+  "holdout_end": "2026-04-30",
+  "method": "Reuse identical abs daily log return, t-2 cutoff, rolling20 vs expanding median, paired MAE and circular block20 bootstrap2000 seed20261226 per asset; no parameter tuning, no pooled significance.",
+  "hypothesis": "Temporal transfer of the fixed existing estimator on nonoverlapping calendar dates, not independent market or prospective claim.",
+  "acceptance": "Exact source hashes and private file reopen in a later root turn; actual 120 consecutive target days per asset, no imputation; compare losses and report uncertainty honestly. With six approximate blocks, estimates are low-power/exploratory. If exact file unavailable, stop and report cross-turn reopen HOLD, do not redownload/repeat.",
+  "limits": "Retrospective fixed vintage, no true historical publication timestamp, correlated assets, low-power temporal stress check, not Stage A or formal M6/M9/G2.",
+  "single_run": true
+}
