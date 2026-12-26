@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "3be7cf253f286fb110ca26af5ba703cd65449af2",
+  "previous_map_ref": "47e56852a462a0824039edf323a1c6fb6e595a5f",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -55,13 +55,14 @@
     {
       "id": "M4",
       "status": "PARTIAL_DIRECT_ABSOLUTE_FUNDING",
-      "observed": "Official per-unit absolute rate supports direct signed time-based virtual cash flow, 6 actual week paths/1068 events + 4200 independent linear wallet checks, current mark/margin readback. Two timestamp hypotheses on the 64 prior fixed paths: 129216 NAV/baseline checks, 64 exact funding boundary identities, max terminal difference 0.09 bps, no sign/rank change. New real current boundary pre-observation complete; post pending.",
-      "remaining": "Historical effective rule/margin and exact publication-time binding, 4 missing hours/asset, actual liquidation mechanics; current maintenance and older stress are not historic truth.",
+      "observed": "Official per-unit absolute rate supports direct signed time-based virtual cash flow, 6 actual week paths/1068 events + 4200 independent linear wallet checks, current mark/margin readback. Two timestamp hypotheses on the 64 prior fixed paths: 129216 NAV/baseline checks, 64 exact funding boundary identities, max terminal difference 0.09 bps, no sign/rank change. New real current boundary pre-observation complete; post pending. Official 2026-05-15 announcement identifies eligible BTC/ETH IM maximum leverage change and progressive tier arrangement. 96 current API vs public table fields matched, 318 exact mathematical checks with 82 blind-cliff counterexamples; historical MM not established.",
+      "remaining": "Exact activation timestamp and old full tier table, intervening revisions, historical maintenance margin and account/jurisdiction applicability; 4 missing funding hours per asset, publication-label ambiguity and actual liquidation truth. The new dated document narrows but does not remove historical rule HOLD.",
       "refs": [
         "2a0b49bed6ec5ba19180fd777d35c440c121bf1c",
         "c158980483f63c2a3faacc64fb8cd1c344942f45",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "c2a55ea77604c97ec46a68aa40167e467e7cf0da"
+        "c2a55ea77604c97ec46a68aa40167e467e7cf0da",
+        "281150d9d24adb98c8f43b31f4c1d24a7aee3bdf"
       ]
     },
     {
