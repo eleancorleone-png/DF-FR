@@ -1,0 +1,48 @@
+{
+  "round": "DF-FR-R27-Q12",
+  "status": "PASS_SCOPED_DELAYED_CROSS_TURN_REOPEN",
+  "scheduled_for": "2026-12-26T09:31:50+08:00",
+  "clock_observed_after_verification": "2026-12-26T09:28:42+08:00",
+  "timing_note": "Observed clock is earlier than the scheduled-for field; these are distinct fields, not an exact scheduling-latency measurement.",
+  "environment": "same registered managed cloud environment; observed offline before attachment",
+  "source_receipts": [
+    "017beeda86b1003c74a88ea30b8d9b50577e56df",
+    "136ee32813f4c689ffcbe15610a0af3fe8cf4dc5"
+  ],
+  "checks": [
+    {
+      "kind": "mark",
+      "bytes": 115601,
+      "sha256": "06596ac8e40f6c3e6f46e5ad572a8fa2e1c33cd9203b5d5fa0266c4c86265b0e",
+      "hash_match": true,
+      "file_mode": "0600",
+      "parent_mode": "0700"
+    },
+    {
+      "kind": "book",
+      "bytes": 122942035,
+      "sha256": "e795ba56fd4166b5f351fabeaa4f5d357fcb800731c8f2c33d7d81d7e0f59f7d",
+      "hash_match": true,
+      "file_mode": "0600",
+      "parent_mode": "0700"
+    },
+    {
+      "kind": "prefix",
+      "bytes": 28413763,
+      "sha256": "49b0986f87650e3cac8e37a353565cc5094a7c396347a1809294bffd18b1f7e1",
+      "hash_match": true,
+      "file_mode": "0600",
+      "parent_mode": "0700"
+    }
+  ],
+  "runtime": {
+    "package": "nautilus-trader",
+    "metadata_version": "2.0.0rc11",
+    "metadata_read_success": true,
+    "execution_replay": "NOT_RUN"
+  },
+  "redownloads": 0,
+  "raw_uploads": 0,
+  "paid_resources_created": 0,
+  "scope": "one cross-turn offline-to-attached preservation observation, not guarantee of durability across reprovisioning, not cloud object storage, no formal data/strategy/market acceptance"
+}
