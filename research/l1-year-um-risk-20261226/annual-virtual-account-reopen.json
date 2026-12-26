@@ -1,0 +1,17 @@
+{
+  "active_virtual_funding_events": 26112,
+  "capital_arms": 4,
+  "duplicates": 315360,
+  "events_per_scenario": 9855,
+  "fee_stress_arms": 2,
+  "flat_controls": 8,
+  "independent_fraction_checks": 315360,
+  "new": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "sampled_nonpositive_equity_or_over_one_times_exposure": 0,
+  "scenarios": 32,
+  "scope": "Same market annual traded-price opening proxy, hourly mark and official associated funding marks; 10% initial capital hypothetical target/1e-6 arithmetic grid, fee assumptions not historical schedules, no depth/certain fills, liquidation or strategy promotion; sampled equity/exposure is diagnostic only. Binance Vision CC BY-NC-SA 4.0.",
+  "status": "L1_ANNUAL_REAL_REFERENCE_VIRTUAL_LEDGER",
+  "virtual_orders": 25858
+}
