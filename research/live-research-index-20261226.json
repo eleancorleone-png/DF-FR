@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T08:27:51.324Z",
+  "updated_utc": "2026-12-26T08:30:20.569Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -266,6 +266,12 @@
       "ref": "5640be45a1cf1c41c84d7ff14b765fd70e1959c4",
       "path": "research/l1-native-week-policy-20261226/receipt.json",
       "scope": "16 actual week-long virtual paths; 653 native virtual orders/2045 fills, 4733 independent funding/fill checks, complete byte-exact repeat; 12/12 noncash negative, four cash flat; no formal qualification or real orders"
+    },
+    {
+      "name": "Real observed-week native shared netting and one-account attribution",
+      "ref": "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
+      "path": "research/l1-native-week-netting-20261226/receipt.json",
+      "scope": "672 identical desired aggregate target checks, separate gross 649 virtual orders vs shared 8, 320 label transfers without invented fills, 1680 exact attribution records/zero additions on reopen; all net cases negative, 2 fill-path position differences at largest cap"
     }
   ],
   "active": [
