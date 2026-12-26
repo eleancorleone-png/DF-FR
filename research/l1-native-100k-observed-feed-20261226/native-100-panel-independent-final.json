@@ -1,0 +1,144 @@
+{
+  "audited": 100,
+  "continuous_drawdown": "UNKNOWN",
+  "failed_count": 0,
+  "fill_checks": 19618,
+  "funding_checks": 16800,
+  "independent_event_checks": 53218,
+  "missing_count": 0,
+  "planned": 100,
+  "policy_results": [
+    {
+      "capital_anchors": [
+        {
+          "capital": 1000,
+          "fee_to_cap": 0.01727830606,
+          "funding_to_cap": -0.000393351598316754,
+          "observed_drawdown": 0.11618124221277089,
+          "partial_orders": 0,
+          "terminal_return_proxy": -0.06915351765831676,
+          "turnover_to_cap": 38.39623562,
+          "zero_fill_orders": 0
+        },
+        {
+          "capital": 10000,
+          "fee_to_cap": 0.01728570033,
+          "funding_to_cap": -0.0003935052211713221,
+          "observed_drawdown": 0.1162462837470695,
+          "partial_orders": 0,
+          "terminal_return_proxy": -0.06921977955117133,
+          "turnover_to_cap": 38.412667404,
+          "zero_fill_orders": 0
+        },
+        {
+          "capital": 100000,
+          "fee_to_cap": 0.0172795805628,
+          "funding_to_cap": -0.00039337632561531186,
+          "observed_drawdown": 0.11660283879013748,
+          "partial_orders": 0,
+          "terminal_return_proxy": -0.06981089198841531,
+          "turnover_to_cap": 38.3990679185,
+          "zero_fill_orders": 0
+        },
+        {
+          "capital": 1000000,
+          "fee_to_cap": 0.01722168787268,
+          "funding_to_cap": -0.00039692993325779436,
+          "observed_drawdown": 0.11988128191903069,
+          "partial_orders": 1,
+          "terminal_return_proxy": -0.07477797872593779,
+          "turnover_to_cap": 38.27041749478,
+          "zero_fill_orders": 0
+        }
+      ],
+      "cases": 50,
+      "fills": 9362,
+      "flat": 0,
+      "mean_fee_cost": 0.017273665214320666,
+      "mean_funding_flow": -0.00039404857930109037,
+      "mean_net_proxy": -0.07018295098686377,
+      "mean_observed_drawdown": 0.11690056198290652,
+      "mean_turnover": 38.385922696004215,
+      "negative": 50,
+      "net_proxy_range": [
+        -0.07477797872593779,
+        -0.06914198673765955
+      ],
+      "orders": 4113,
+      "partial_orders": 13,
+      "policy": "trend",
+      "positive": 0,
+      "remaining_positions": 0,
+      "zero_fill_orders": 0
+    },
+    {
+      "capital_anchors": [
+        {
+          "capital": 1000,
+          "fee_to_cap": 0.01691810125,
+          "funding_to_cap": -0.0003517511199735259,
+          "observed_drawdown": 0.09468783803966813,
+          "partial_orders": 0,
+          "terminal_return_proxy": -0.044637252369973526,
+          "turnover_to_cap": 37.59578064,
+          "zero_fill_orders": 0
+        },
+        {
+          "capital": 10000,
+          "fee_to_cap": 0.016921403274,
+          "funding_to_cap": -0.0003518210936900295,
+          "observed_drawdown": 0.09482650861025024,
+          "partial_orders": 0,
+          "terminal_return_proxy": -0.04500512336769003,
+          "turnover_to_cap": 37.603118389,
+          "zero_fill_orders": 0
+        },
+        {
+          "capital": 100000,
+          "fee_to_cap": 0.0165489687976,
+          "funding_to_cap": -0.00034800876677835703,
+          "observed_drawdown": 0.09049725191035904,
+          "partial_orders": 1,
+          "terminal_return_proxy": -0.04093713456437836,
+          "turnover_to_cap": 36.7754862186,
+          "zero_fill_orders": 0
+        },
+        {
+          "capital": 1000000,
+          "fee_to_cap": 0.01560284118682,
+          "funding_to_cap": -0.0003368872201388988,
+          "observed_drawdown": 0.09646635532168052,
+          "partial_orders": 3,
+          "terminal_return_proxy": -0.0542690204269589,
+          "turnover_to_cap": 34.67298041528,
+          "zero_fill_orders": 0
+        }
+      ],
+      "cases": 50,
+      "fills": 10256,
+      "flat": 0,
+      "mean_fee_cost": 0.016705107835154272,
+      "mean_funding_flow": -0.0003508802100311845,
+      "mean_net_proxy": -0.04492233639288205,
+      "mean_observed_drawdown": 0.0939259554502631,
+      "mean_turnover": 37.12246185982637,
+      "negative": 50,
+      "net_proxy_range": [
+        -0.05541012900720414,
+        -0.034775660937553285
+      ],
+      "orders": 3974,
+      "partial_orders": 27,
+      "policy": "reversion",
+      "positive": 0,
+      "remaining_positions": 0,
+      "zero_fill_orders": 0
+    }
+  ],
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "record_hash_index": "4d8a350b8311eb616742d67dbec074ee4b42bbace1e57b6b3bf590c572f71ed0",
+  "scope": "Independent Fraction replay of final native fill outputs with fixed observed book, prior-index proxy funding, observed mark NAV. One source week and repeated capital variations, not independent statistical observations or full M7/L3 acceptance.",
+  "status": "L1_INDEPENDENT_NATIVE_100_PANEL_ECONOMIC_AUDIT"
+}
