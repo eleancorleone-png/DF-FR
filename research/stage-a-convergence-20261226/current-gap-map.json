@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "af6a525238be6b47ae57daba74e6c5eb9da37012",
+  "previous_map_ref": "38f2384845aad8eeaa995dfe03a30c0b0f73a4f3",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -57,14 +57,15 @@
     {
       "id": "M4",
       "status": "PARTIAL_DIRECT_ABSOLUTE_FUNDING",
-      "observed": "Official per-unit absolute rate supports direct signed time-based virtual cash flow, 6 actual week paths/1068 events + 4200 independent linear wallet checks, current mark/margin readback. Two timestamp hypotheses on the 64 prior fixed paths: 129216 NAV/baseline checks, 64 exact funding boundary identities, max terminal difference 0.09 bps, no sign/rank change. New real current boundary pre-observation complete; post pending. Official 2026-05-15 announcement identifies eligible BTC/ETH IM maximum leverage change and progressive tier arrangement. 96 current API vs public table fields matched, 318 exact mathematical checks with 82 blind-cliff counterexamples; historical MM not established.",
-      "remaining": "Exact activation timestamp and old full tier table, intervening revisions, historical maintenance margin and account/jurisdiction applicability; 4 missing funding hours per asset, publication-label ambiguity and actual liquidation truth. The new dated document narrows but does not remove historical rule HOLD.",
+      "observed": "Official per-unit absolute rate supports direct signed time-based virtual cash flow, 6 actual week paths/1068 events + 4200 independent linear wallet checks, current mark/margin readback. Two timestamp hypotheses on the 64 prior fixed paths: 129216 NAV/baseline checks, 64 exact funding boundary identities, max terminal difference 0.09 bps, no sign/rank change. New real current boundary pre-observation complete; post pending. Official 2026-05-15 announcement identifies eligible BTC/ETH IM maximum leverage change and progressive tier arrangement. 96 current API vs public table fields matched, 318 exact mathematical checks with 82 blind-cliff counterexamples; historical MM not established. Actual frozen 2026-12-26 12:00 UTC boundary: both BTC/ETH pre current rates matched historical 11:00, post current rates exactly matched new 12:00 and not old; 8 actual responses, exact Decimal, distinct rates. Scoped current start-label support.",
+      "remaining": "Exact first publication instant only bracketed; historical period/version continuity and prior full margin rules/account applicability remain unknown. Four missing hours per asset; actual liquidation truth and full L2/L3 unestablished.",
       "refs": [
         "2a0b49bed6ec5ba19180fd777d35c440c121bf1c",
         "c158980483f63c2a3faacc64fb8cd1c344942f45",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
         "c2a55ea77604c97ec46a68aa40167e467e7cf0da",
-        "281150d9d24adb98c8f43b31f4c1d24a7aee3bdf"
+        "281150d9d24adb98c8f43b31f4c1d24a7aee3bdf",
+        "b45549fd4fea5f780f02869b26ae4429bd2415f1"
       ]
     },
     {
@@ -171,5 +172,5 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Actual funding boundary post-observation pending; historical rule applicability, a prior full book plus actual event-sequence timing, and independent acceptance remain. Avoid repeating completed numeric benchmarks or enlarging strategy family gate."
+  "next_independent_work": "Historical rule applicability, actual replay with prior full book and valid event sequence, and independent acceptance remain. Current funding boundary completed; prior frozen forward observations continue on their target dates."
 }
