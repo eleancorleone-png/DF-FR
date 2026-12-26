@@ -1,0 +1,36 @@
+{
+  "assets": [
+    {
+      "asset": "BTC",
+      "full": 11508,
+      "max_relative_error_covered_quantity": "1.55810966420099559287852105838237778891727526E-16",
+      "native_covered_quantity_mismatch": 0,
+      "native_nonfinite": 0,
+      "partial": 12,
+      "partial_native_nonzero": 12,
+      "partial_native_zero": 0,
+      "queries": 11520,
+      "snapshots": 1440,
+      "zero": 0
+    },
+    {
+      "asset": "ETH",
+      "full": 11520,
+      "max_relative_error_covered_quantity": "1.43880503885430240474723528009460523303688529E-16",
+      "native_covered_quantity_mismatch": 0,
+      "native_nonfinite": 0,
+      "partial": 0,
+      "partial_native_nonzero": 0,
+      "partial_native_zero": 0,
+      "queries": 11520,
+      "snapshots": 1440,
+      "zero": 0
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "snapshot-only native static query capped at visible reported quantity; explicitly retain remainder; all full and partial covered-quantity prices compared, not execution fills",
+  "source_bridge_sha256": "9823ccc1a3eb3172b4205121301eeccdd159078746ad60fbd261aa08dde61e49",
+  "status": "PASS_SCOPED",
+  "wall_seconds": 1.0359504410000682
+}
