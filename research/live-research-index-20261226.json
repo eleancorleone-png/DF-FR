@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T12:08:40.175Z",
+  "updated_utc": "2026-12-26T23:22:00Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -602,6 +602,12 @@
       "ref": "b45549fd4fea5f780f02869b26ae4429bd2415f1",
       "path": "research/stage-a-convergence-20261226/funding-live-boundary-actual-receipt.json",
       "scope": "Two assets, 8 actual pre/post public source responses, exact Decimal agreement with period-start rows; pre-absent/post-present 12:00, rates changed. Current scoped label supports prior row_t convention, historical rule/publication timing still HOLD."
+    },
+    {
+      "name": "Actual unified Kraken public derivatives L2 depth100 replay and checksum blind spot",
+      "ref": "dd244969142ef23bedeb982c1a8262adaa2635bc",
+      "path": "research/stage-a-convergence-20261227/kraken-unified-public-book-actual-receipt.json",
+      "scope": "25000 actual public messages, 24963 actual book states with official top10 CRC and two independent states exact; 1178 same-timestamp observations, depth100 tail mutation undetected in both assets; raw private exact restored. No true history or execution."
     }
   ],
   "active": [
@@ -669,7 +675,7 @@
       "name": "Stage A convergence",
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-      "remaining_ref": "e4e439b1368e313fcabf0d29b0ad3e92dda37ce8"
+      "remaining_ref": "7c6e3e4a12f00a79b6c3936f6615470dc7014ccb"
     },
     {
       "name": "Official current funding-rate timestamp boundary observation",
@@ -689,7 +695,7 @@
     "remaining_specific": {
       "historical_fee_rules": "Kraken July9 dated futures fee table supports scoped declared standard scenario; still historical full account-tier/rule schedule unavailable.",
       "historical_margin_and_liquidation": "Current public margin and official absolute funding supported; new official requery exactly matched 17,512 existing annual records with same four missing hours per asset; dated changelog does not establish interval coverage, causal attribution or historical margin rules. Fixed path timestamp ambiguity changed 48 funding sums but not sign or rank in this interval; current prospective boundary observation pending. Official dated May15 margin change narrows IM regime boundary; old full tiers, exact activation and historical MM continuity still unknown. Actual current noon BTC/ETH boundary supports period-start timestamp interpretation in both, not historical version or exact time of availability.",
-      "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established. New actual minute-lag six-pair native challenge shows own-mid depth envelope is not arrival-price envelope; separate observed market movement and depth. Historical true fill and impact unestablished. Official public cursor completed the original ten-second returned order listing (6977 unique events/30 trades); opening full book, missing prior placements and same-ms order still unresolved.",
+      "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established. New actual minute-lag six-pair native challenge shows own-mid depth envelope is not arrival-price envelope; separate observed market movement and depth. Historical true fill and impact unestablished. Official public cursor completed the original ten-second returned order listing (6977 unique events/30 trades); opening full book, missing prior placements and same-ms order still unresolved. New unified public feed actual depth100 snapshot+delta replay verifies top10 CRC for 24963 states, explicitly fails to detect mutated deep levels, no historical book or sequence completeness.",
       "formal_acceptance": "Convergence started; strong actual official source and price/cost/funding integrated proxy evidence, no formal L2/L3 or full stage A.",
       "console": "Actual local and hosted private seven-domain console, verified Owner login, D1 synthetic actual control and persistence, Android physical handset render and matching state display. Research backend authority/binding and full M11 acceptance HOLD; handset control not directly exercised."
     }
