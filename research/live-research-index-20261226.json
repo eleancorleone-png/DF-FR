@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T08:23:29.141Z",
+  "updated_utc": "2026-12-26T08:24:31.122Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -254,6 +254,12 @@
       "ref": "2a0b49bed6ec5ba19180fd777d35c440c121bf1c",
       "path": "research/l1-native-observed-lifecycle-20261226/receipt.json",
       "scope": "96 paired one-hour native virtual lifecycle cases; 192 native runs, 96/96 mark funding match vs 2/96 index match at 1e-6. Native mark-funded arm excluded from single-writer oracle proxy; 991 exact ledger records, zero additions on reopen."
+    },
+    {
+      "name": "Full native observed-day exploratory policy research",
+      "ref": "bedbb2f23266cf3b9d91ceafd4b09727a7293973",
+      "path": "research/l1-native-day-policy-20261226/receipt.json",
+      "scope": "16 actual virtual account paths, 103 native simulated orders/353 fills, 737 independent funding/fill checks, actual exact repeat; 12/12 noncash negative and 4 cash flat, zero qualification. Oracle proxy funding gates later entry."
     }
   ],
   "active": [
