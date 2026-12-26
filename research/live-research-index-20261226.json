@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T09:28:01.058Z",
+  "updated_utc": "2026-12-26T09:35:35.767Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -380,6 +380,24 @@
       "ref": "fecc930c312b1a2001cdbf355ec996482cf6baa2",
       "path": "research/l1-prospective-risk-ensemble-20261226/hl-variance-20261227-receipt.json",
       "scope": "Two public prior source 720 complete hourly candles each, 30 valid days, frozen three prior-only forecasts and byte-exact private restore; pending future outcome."
+    },
+    {
+      "name": "Native real 1/2/4 isolated streaming workers",
+      "ref": "b1e8ec4fe9517a601b01e06639c663f4fcf1d613",
+      "path": "research/l1-native-streaming-parallel-20261226/parallel-receipt.json",
+      "scope": "Four same noncash task paths per arm >100k each, actual 1/2/4 spawn workers; 157.31/60.17/48.71s, observed 3.23×, 4-worker peak sampled RSS ~1.75GiB; not full100 same-loader or cold/warm."
+    },
+    {
+      "name": "Native catalog exact 120804 twenty-level snapshots",
+      "ref": "ce6d5c0ef0515b2cd80ac8420fd958fa24afe202",
+      "path": "research/l1-native-catalog-20261226/native-catalog-full-summary.json",
+      "scope": "Native rc11 Parquet 120804 full book snapshots +168 funding events exact roundtrip, private 34.22MB catalog; one catalog-streamed native job exact 18.46s shell, no live orders."
+    },
+    {
+      "name": "Risk scaling matched exposure actual price-proxy test",
+      "ref": "f24da0f5c65cc242ea5bf58c89ecf9e31f2d5b05",
+      "path": "research/l1-tiktape-long-horizon-transfer-20261226/volatility-scaled-exposure-summary.json",
+      "scope": "2208 actual proxy cases, earlier-only risk calibration; dynamic later mean returns lower and risk higher than earlier-mean fixed exposure in both assets under both stress arms, no strategy qualification."
     }
   ],
   "active": [
@@ -424,6 +442,11 @@
       "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
       "target_end_utc": "2026-12-28T00:00:00Z",
       "ref": "fecc930c312b1a2001cdbf355ec996482cf6baa2"
+    },
+    {
+      "name": "Four-worker native Parquet catalog 100-task exact rerun",
+      "status": "ACTUAL_EXECUTION_IN_PROGRESS",
+      "freeze_ref": "6a9093be1e9dd5b0d18fc4e7d79b44be5adf616e"
     }
   ],
   "formal": {
