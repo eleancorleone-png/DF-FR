@@ -1,0 +1,13 @@
+{
+  "actual_audit_job_complete": 1,
+  "actual_checked_events": 129870,
+  "duplicate_job_execution": 0,
+  "external_control": false,
+  "pending_job_cancelled": 1,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "reopen_state_exact": true,
+  "scope": "Local controller executes actual existing-ledger SHA/row check, pending cancellation, no arbitrary commands or remote service. Not complete M11 UI authorization, running cancellation, or formal product acceptance.",
+  "status": "L1_LOCAL_ACTUAL_RESEARCH_JOB_CONTROL",
+  "unknown_or_conflict_rejected": 2
+}
