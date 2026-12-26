@@ -1,0 +1,18 @@
+{
+  "status": "PASS_SCOPED_M9_PROGRAM_STATISTICS_EXPORT",
+  "source_diagnostic_ref": "c2a55ea77604c97ec46a68aa40167e467e7cf0da",
+  "program_ref": "ca4bfabc5df0b70dec3b4482c132e114362fe113",
+  "case_variant_rows": 128,
+  "unique_case_variant_rows": 128,
+  "valid_metric_values": 832,
+  "not_applicable_metric_fields": 64,
+  "unknown_fill_and_rule_fields": 256,
+  "complete_fixed_sampled_hours_per_path": 336,
+  "private_output_sha256": "c6b3d75bb2e7595eb2b8650240c943e62da66d68adff60a107258b231cf25164",
+  "actual_reopen_equal": true,
+  "fresh_private_restore_exact": true,
+  "scope": "Actual program-generated per-case return, sampled drawdown, hourly mean, hourly sample SD, unannualized mean/SD, closed cycles and win rate. Missing true-market fill and historical rule are UNKNOWN; cash zero-variation/no closed cycles are NOT_APPLICABLE, not fabricated numbers. Existing known proxy cases and timing variants, not new strategies or formal M9 independent-seat acceptance.",
+  "real_orders": 0,
+  "formal_stage_A": "HOLD",
+  "formal_M9": "HOLD"
+}
