@@ -1,0 +1,14 @@
+{
+  "absolute_size_control_paths_exact": true,
+  "cases": 64,
+  "direct_checks": 48448,
+  "flat_proxy_cases": 16,
+  "negative_proxy_cases": 16,
+  "positive_proxy_cases": 32,
+  "proxy_orders": 1248,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Independent terminal realized PnL, declared fee, embedded frozen cost, absolute funding, lot/tick and path hash reconstruction; no actual fill or formal qualification.",
+  "status": "L1_INDEPENDENT_DIRECT_COST_AND_FUNDING_LEDGER_RECONCILIATION"
+}
