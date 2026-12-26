@@ -1,0 +1,20 @@
+{
+  "schema": "DF_FR_M9_INTEGRATED_NEGATIVE_CONTROL_PLAN",
+  "prior_backend_ref": "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+  "cold_review_ref": "76d7287585fc6f7ed9d35b1db692b3fde762bacf",
+  "purpose": "Wire existing source, native, statistics, accounting and failure controls into actual same persistent task pipeline. Do not repeat positive 64-path panel.",
+  "fixed_controls": [
+    "Missing required actual funding row -> HOLD_DATA and zero emitted ledger events",
+    "Existing ledger duplicate -> independent prepare rejects; no result",
+    "Funding cash mutation -> independent prepare rejects",
+    "Declared fee exact vs mutated fee -> independent arithmetic rejects mutation",
+    "Cash policy -> existing independent stats undefined Sharpe/closed-cycle win rate; actual zero proxy orders",
+    "Native nonmarketable IOC -> actual no virtual fills/zero fee/wallet unchanged, execution boundary only",
+    "Existing statistics negative controls -> reuse unchanged",
+    "Intentional failed task -> FAILED, zero business outputs, exact reopen"
+  ],
+  "native_original_sha256": "d48f83adfbe822271c6de5dd62859a519bec43f126f02fbb57267cb5da69d066",
+  "native_scope": "Reuse original rc11 fresh actual book input; isolated synthetic nonmarketable limit intent; no strategy, no real order.",
+  "expected": "Separate tested rejection/zero/no transaction from business-qualified output, preserve actual failure state, no silent zero substitution; exact repeat/reopen.",
+  "formal": "No formal Stage A acceptance. No new rules or strategy search."
+}
