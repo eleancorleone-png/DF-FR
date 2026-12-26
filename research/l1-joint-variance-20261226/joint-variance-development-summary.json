@@ -1,0 +1,27 @@
+{
+  "comparison": {
+    "week_vs_diag_frobenius": {
+      "better_months": 3,
+      "mean_fold_delta": -5.76851e-07
+    },
+    "week_vs_diag_matrix_loss": {
+      "better_months": 3,
+      "mean_fold_delta": -1.692442251633
+    },
+    "week_vs_prior_frobenius": {
+      "better_months": 2,
+      "mean_fold_delta": -3.88094e-07
+    },
+    "week_vs_prior_matrix_loss": {
+      "better_months": 3,
+      "mean_fold_delta": -0.225225537032
+    }
+  },
+  "future_mutations": 4,
+  "months": 3,
+  "paired_days": 92,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Two-asset daily covariance proxy from actual hourly open-close return products with one-day availability gap, positive-definite regularization fixed; same market/time, correlated observations and development only, not a portfolio or trading recommendation. Binance Vision CC BY-NC-SA 4.0.",
+  "status": "L1_JOINT_COVARIANCE_DEVELOPMENT"
+}
