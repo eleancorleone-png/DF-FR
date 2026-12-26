@@ -1,0 +1,25 @@
+{
+  "status": "HOLD_PRIVATE_CHECKPOINT_UNAVAILABLE",
+  "checked_utc": "2026-12-26T08:09:50.131Z",
+  "evidence": "Original managed cloud computer attached after offline; authorized scratch reopened empty except standard mount entries; bounded search of scratch and shared roots found none of three exact frozen private files. Prior fixed GitHub hashes and aggregate results remain readable. Cannot establish why the files are unavailable or that they are permanently lost.",
+  "affected": [
+    {
+      "name": "Hyperliquid 08:00 UTC estimate",
+      "ref": "fada54f23c534b9b00c0f7b1ead042e1615bd065",
+      "state": "UNSCORABLE_CURRENTLY; target passed; do not reconstruct prediction"
+    },
+    {
+      "name": "Binance 16:00 UTC estimate",
+      "ref": "1c10646116615f15b1913acadcc3346e057508e9",
+      "state": "ORIGINAL_PRIVATE_CHECKPOINT_UNAVAILABLE; no score"
+    },
+    {
+      "name": "Kraken 2026-12-27 variance",
+      "ref": "b3322d78dd37da887316b2063e9b221b64f990b3",
+      "state": "ORIGINAL_PRIVATE_CHECKPOINT_UNAVAILABLE; no score"
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "action": "New independent pre-target commitment requires private retained copy, fixed receipt, and readback. Original observations remain unavailable, not scored."
+}
