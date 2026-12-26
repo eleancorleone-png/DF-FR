@@ -1,0 +1,28 @@
+{
+  "status": "STAGE_A_CONVERGENCE_STARTED_NOT_ACCEPTED",
+  "baseline_prd_blob": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
+  "actual_evidence_index_ref": "b0e829d03200678d19a7b24b11b7718baaac2a81",
+  "owner_direction": "2026-12-26 18:44 UTC+08: continue workflow, consider Stage A convergence based on Dot judgment",
+  "decision": "Converge on existing M0-M11 and nine original bounded-delivery criteria rather than expanding exploratory strategy families. No PRD changes, no artificial positive strategy requirement or lower gates. Stage A full HOLD, B NOT_RUN, C NOT_AUTHORIZED.",
+  "priority": [
+    {
+      "work": "M11 actual running local task control",
+      "why": "Current local controller only cancels pending, readmodel fixed. Complete safe checkpoint pause/resume/terminate with actual process and committed output; then actual audit source and local console view. Private deployed identity/mobile still separate if unavailable."
+    },
+    {
+      "work": "M5/M3/M4 historical rule and input completeness",
+      "why": "Critical path to formal native execution validity: actual historical exact fees, applicable contract reference/mark, margin/liquidation and source time evidence. Research alternative legitimate sources without spending/restricted routes."
+    },
+    {
+      "work": "M6 and independent frozen scientific validation",
+      "why": "Formal coverage strata and untouched independent validation must not reuse disclosed development windows. Existing upcoming prospective targets are real but not broad enough."
+    },
+    {
+      "work": "M7-M10 integrated executable product and L3 audit",
+      "why": "Reuse actual 100/100 native results and prior exact audits; do not re-run identical load unless same scope/runtime comparison closes specific formal gap. Implement M9 orchestration with independent numeric and boundary tests."
+    }
+  ],
+  "boundary": "No paid APIs, account/credentials, real trading, remote publishing or original machine operations. Existing authorized local isolated experiments only. Maintain source scopes and private raw data.",
+  "real_orders": 0,
+  "qualified_strategies": 0
+}
