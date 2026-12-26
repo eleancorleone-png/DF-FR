@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T06:49:00Z",
+  "updated_utc": "2026-12-26T06:55:00Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -68,18 +68,54 @@
       "ref": "6614235d6906a06a65939e6d85338e7c2196a2e3",
       "path": "research/l1-real-minute-precision-panel-20261226/precise-hundred-queue-summary.json",
       "scope": "100/100 independent full virtual proxy ledgers, 12,987,000 events, 270.96s, 100 distinct digests; formal conditions not all met"
+    },
+    {
+      "name": "actual precision ledger recovery",
+      "ref": "006cb9f89f049def532d05950dbf90fcb9924768",
+      "path": "research/l1-real-minute-precision-panel-20261226/precision-ledger-recovery-summary.json",
+      "scope": "Precommit crash rerun once; postcommit ack loss no rerun; sibling complete; 3 exact digests"
+    },
+    {
+      "name": "matched development hysteresis",
+      "ref": "2c04d0a261201de7b90d0f817d2e7002a999662a",
+      "path": "research/l1-year-fast-screen-20261226/hysteresis-development-summary.json",
+      "scope": "1000 matched points, no robust positive candidate; no holdout inspection"
+    },
+    {
+      "name": "funding-rate point forecast development",
+      "ref": "35353eae60845a219a274464b7d2593dc72b11b5",
+      "path": "research/l1-funding-predictability-20261226/funding-predictability-development-summary.json",
+      "scope": "276 within-development observations; all 3 months relative loss improvement, not independent"
+    },
+    {
+      "name": "same-market funding future observation",
+      "ref": "1c10646116615f15b1913acadcc3346e057508e9",
+      "path": "research/l1-funding-predictability-20261226/funding-20261226-1600-receipt.json",
+      "scope": "Frozen before UTC 16:00; outcome pending"
+    },
+    {
+      "name": "annual real source and task console",
+      "ref": "68031829915e332aee44fecea5a25a03adbcf0c4",
+      "path": "research/l1-annual-console-20261226/console-public-annual.html",
+      "scope": "Real source and task counts; private detail not public; no remote runtime"
+    },
+    {
+      "name": "local read-only actual ledger control",
+      "ref": "07ebc39edf542936ca4d5ceccb09a111219c1e8e",
+      "path": "research/l1-local-ledger-audit-control-20261226/ledger-audit-controller-summary.json",
+      "scope": "Actual ledger audit, pending cancel, identity conflicts rejected, exact reopen; not remote UI"
     }
   ],
   "active": [
     {
-      "name": "matched hysteresis counterexample",
-      "ref": "b16b446539eb9cf07d93774e023917f3bbf80a34",
-      "path": "research/l1-year-fast-screen-20261226/hysteresis-development.py",
-      "status": "FROZEN_NOT_RUN"
+      "name": "prospective official funding rate",
+      "status": "WAITING_FOR_TARGET_EVENT",
+      "target_utc": "2026-12-26T16:00:00Z"
     },
     {
-      "name": "controlled local precise-ledger crash recovery",
-      "status": "ACTUALLY_STARTED_RESULT_PENDING"
+      "name": "prospective variance proxy",
+      "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
+      "target_end_utc": "2026-12-28T00:00:00Z"
     }
   ],
   "formal": {
