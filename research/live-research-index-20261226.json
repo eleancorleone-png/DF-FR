@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T07:28:27.202Z",
+  "updated_utc": "2026-12-26T07:31:22.451Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -170,6 +170,18 @@
       "ref": "1369e22ff0043293fa7b85eb828123cddc67a9a7",
       "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-funding-prediction-summary.json",
       "scope": "167 aligned observations each at 1/5/15/30-minute lead; estimated MAE 5.10e-8 at one minute vs lag 2.86e-6; inferred hour target, not live prospective test"
+    },
+    {
+      "name": "Hyperliquid BTC/ETH funding estimate conditional replication",
+      "ref": "1f7d2fc8aff062dafd8b8b001d44fb1115d76c62",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-funding-estimate-panel-summary.json",
+      "scope": "334 asset-hours, same venue/week; 224 paid fixed-rate outcomes exactly matched at 1 minute, 109 of 110 nonfixed estimates beat lag; no price or trading inference"
+    },
+    {
+      "name": "Hyperliquid frozen official current funding observation",
+      "ref": "fada54f23c534b9b00c0f7b1ead042e1615bd065",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/hl-funding-20261226-0800-receipt.json",
+      "scope": "BTC/ETH official current context recorded 1768s before fixed target, private SHA bound; outcome pending"
     }
   ],
   "active": [
@@ -182,6 +194,11 @@
       "name": "prospective variance proxy",
       "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
       "target_end_utc": "2026-12-28T00:00:00Z"
+    },
+    {
+      "name": "Hyperliquid actual payment target",
+      "status": "WAITING_FOR_TARGET_EVENT",
+      "target_utc": "2026-12-26T08:00:00Z"
     }
   ],
   "formal": {
