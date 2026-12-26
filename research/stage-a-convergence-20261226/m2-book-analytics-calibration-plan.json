@@ -1,0 +1,31 @@
+{
+  "status": "L1_SCOPED_M2_M6_M10_ACTUAL_BOOK_ANALYTICS_PREVALIDATION_FREEZE",
+  "pilot": "Official orderbook analytics returned 168 time buckets for BTC and ETH on Dec19–26; all four dollar-size VWAP fields and bid/ask best price present. This pilot informed field semantics, not training or validation sample.",
+  "docs": [
+    "https://docs.kraken.com/api-reference/analytics/market-analytics",
+    "https://support.kraken.com/articles/12975108557588-kraken-pro-analytics"
+  ],
+  "calibration": {
+    "start": "2026-07-10T00:00:00Z",
+    "end_exclusive": "2026-07-24T00:00:00Z"
+  },
+  "validation": {
+    "start": "2026-09-10T00:00:00Z",
+    "end_exclusive": "2026-09-24T00:00:00Z"
+  },
+  "symbols": [
+    "PF_XBTUSD",
+    "PF_ETHUSD"
+  ],
+  "size_usd": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "protocol": "For each asset, side and fixed size, use official time-bucket best bid/ask and corresponding size VWAP field. Positive midpoint, uncrossed bid/ask, nonnull prices. Signed spread to side best plus signed incremental VWAP-best from same midpoint equals total; keep actual favorable negative increments (bucket aggregation), separately use max(0,total) for conservative calibration. Compute fixed nearest-rank P95 from earlier 336 hours; later disjoint 336 not read yet, compare observed adverse cost P95, median and exceedance against earlier P95; min 300 valid records per arm, 90% descriptive coverage target (not formal M5 threshold) and explicitly report gaps. Never tune using validation. Report size monotonic violations and nonnull count, bucket aggregates not actual fills, no same-bucket hindsight signal.",
+  "depth_proxy": "Relative fixed $100k side incremental VWAP cost=max(0,bid cost,ask cost); deep<=1bp, shallow>=2bp, middle otherwise; count independent calendar days with any matching hour, min five days per class per asset as scoped diagnostic, not historical exact book depth or complete M6.",
+  "independence": "Unseen analytics windows before acquisition, same processing program; not independent model seat or locked scientific judge, only retrospective temporal holdout. Pilot prior unit relation observed, no outcome-based strategy selection.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
