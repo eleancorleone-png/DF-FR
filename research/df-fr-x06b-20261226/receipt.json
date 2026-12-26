@@ -1,0 +1,316 @@
+{
+  "status": "PASS_SCOPED_REPEAT_AND_RESOURCE_OBSERVATION",
+  "source": "X06-A e6e67c58af319a54f0193ff3eaccb9d21a1f7fb8",
+  "source_result_blob": "49c2d56549e14ef5f82f9ef58071449590a10ab9",
+  "scope": "6 measured arms, 24 fresh independent rc11 processes, same 4 frozen synthetic cases, 240000 processed rows, not independent new market samples. One unmeasured warmup/smoke beforehand. No real data or orders.",
+  "observed_runtime": {
+    "python": "3.13.5",
+    "engine": "2.0.0rc11",
+    "wheel_tag": "cp313-cp313-manylinux_2_34_x86_64",
+    "record_text_sha256": "619554bee38bae87a0e8f3a6b64a13089e757d0c6ce3142a289622b0ad635250",
+    "original_wheel_bytes": "NOT_FOUND_NOT_VERIFIED"
+  },
+  "source_expected_triples": [
+    [
+      0,
+      "a84410c53b5e2049b5dd5d9621ce50cee01331b5b4c54053e577d3fa62bb7ff8",
+      "2954191bba1c3a58f5fb29f9834fb2e58514e344adacf46b9b3d8a810169ca70",
+      "8caddb311719bed4b5e72749361fecfdfac5fcb7abaa564d1c6fe99f8aa56e58"
+    ],
+    [
+      1,
+      "fd2e9e8b2e1ccc1869f209e65dfb9428bb595798f4790ab6a938c212605f58f0",
+      "8f94ab8dfe382a09569d8a7d935fe23c1f753984acfc015f0f6b4273ea0bda29",
+      "c4cc2bb71d647ba7ad993bcc7024f370e5e4d8652f1e2a0d7d97dbdb86a6535a"
+    ],
+    [
+      2,
+      "4e22e19fad8ed662249cd8c2219ace3ebab5cd185a16f506a67f25f096941f64",
+      "8a6012fb9f32025bd60130e05e3797540f07b77895b831c4c8123b7e4d2f3edd",
+      "ac3141d7a406fa7effdfb2790a537436e1ec5aadffce927be85cdcdbb831ad26"
+    ],
+    [
+      3,
+      "2623ceaa0139ef0957109cdbd65f1fcf7a6bd7fa11252307056588e6f8d7ebd9",
+      "9fab957528aaf9e9d90243a42b03bc342ecb46527db6039a8c6f6b04c5e30b80",
+      "5938582589d5bc4a4fbdd1fd3731850fd6f62d734bc3cf6bf98893c906317437"
+    ]
+  ],
+  "root_exact_triple_check": true,
+  "each_arm_virtual_orders": 18493,
+  "each_arm_virtual_fills": 5777,
+  "real_orders": 0,
+  "mean_wall_s": {
+    "1": 13.492747390000005,
+    "2": 8.943271643000017,
+    "4": 6.193427787499985
+  },
+  "relative_2_worker": 1.5087037416067872,
+  "relative_4_worker": 2.1785589261623466,
+  "arm_schema": [
+    "arm",
+    "workers",
+    "wall_s",
+    "child_cpu_s",
+    "aggregate_worker_rss_sampled_peak_kib",
+    "peak_active_workers",
+    "sample_count",
+    "missing_worker_observations",
+    "case_telemetry"
+  ],
+  "case_telemetry_schema": [
+    "index",
+    "outer_s",
+    "native_s",
+    "peak_rss_kib"
+  ],
+  "arms": [
+    [
+      0,
+      1,
+      14.099579150000011,
+      13.936648,
+      228580,
+      1,
+      278,
+      5,
+      [
+        [
+          0,
+          3.5864705170000093,
+          2.7638883090000093,
+          227756
+        ],
+        [
+          1,
+          3.4198704209999846,
+          2.776326157999989,
+          231648
+        ],
+        [
+          2,
+          3.4265779140000063,
+          2.8249700150000194,
+          226636
+        ],
+        [
+          3,
+          3.666333838999975,
+          3.0428917929999955,
+          233856
+        ]
+      ]
+    ],
+    [
+      1,
+      2,
+      9.724623276000017,
+      18.974423,
+      456416,
+      2,
+      188,
+      5,
+      [
+        [
+          0,
+          4.6636194099999955,
+          4.054258700999981,
+          230100
+        ],
+        [
+          1,
+          4.717890659000005,
+          4.104767791,
+          233620
+        ],
+        [
+          2,
+          4.797813925000014,
+          4.106551628999995,
+          223124
+        ],
+        [
+          3,
+          4.955774273999992,
+          4.187832189999995,
+          233776
+        ]
+      ]
+    ],
+    [
+      2,
+      4,
+      4.882777963999985,
+      18.384428000000003,
+      897244,
+      4,
+      93,
+      4,
+      [
+        [
+          0,
+          4.729669894000011,
+          3.9417647960000015,
+          225292
+        ],
+        [
+          1,
+          4.4188137659999995,
+          3.3648059609999734,
+          233628
+        ],
+        [
+          2,
+          4.470616218999993,
+          3.6586983910000015,
+          223220
+        ],
+        [
+          3,
+          4.876289229000008,
+          4.15152512100002,
+          228100
+        ]
+      ]
+    ],
+    [
+      3,
+      4,
+      7.504077610999985,
+      28.620381999999992,
+      884172,
+      4,
+      135,
+      6,
+      [
+        [
+          0,
+          7.504002372000002,
+          6.376385677000002,
+          227972
+        ],
+        [
+          1,
+          6.9642761519999965,
+          5.9304929829999935,
+          229516
+        ],
+        [
+          2,
+          6.856985423999987,
+          6.008955209999982,
+          223168
+        ],
+        [
+          3,
+          7.440577963999999,
+          6.121485510000014,
+          226388
+        ]
+      ]
+    ],
+    [
+      4,
+      2,
+      8.161920010000017,
+      15.75495300000001,
+      457740,
+      2,
+      152,
+      5,
+      [
+        [
+          0,
+          4.301150682999975,
+          3.1519992130000105,
+          230020
+        ],
+        [
+          1,
+          4.4055383449999965,
+          3.2816003260000173,
+          233708
+        ],
+        [
+          2,
+          3.5040715830000124,
+          2.617301433999984,
+          225448
+        ],
+        [
+          3,
+          3.6989413310000145,
+          2.8031265010000084,
+          233816
+        ]
+      ]
+    ],
+    [
+      5,
+      1,
+      12.88591563,
+      12.720773,
+      231088,
+      1,
+      254,
+      6,
+      [
+        [
+          0,
+          3.1009805479999955,
+          2.4424928630000124,
+          227568
+        ],
+        [
+          1,
+          3.223700320000006,
+          2.5137680739999837,
+          231512
+        ],
+        [
+          2,
+          3.1278614549999872,
+          2.4279933179999773,
+          222908
+        ],
+        [
+          3,
+          3.4331508209999697,
+          2.785679176000002,
+          228492
+        ]
+      ]
+    ]
+  ],
+  "all_24_exit_0_stderr_empty_and_full_nontelemetry_exact": true,
+  "reported_original_jsonl_sha256": "bfaa8313ea27e9f0e99e42bdf7329bb2e440d641ed65b7b0e823a9a131263b29",
+  "reported_original_line_sha256": [
+    "caf2fa8999fd1bd3a1aa795dbfdd818b5b93fda34209ca713b921fb05c0c3bc0",
+    "169099a221e79a3617ee8bc987f9c7d8dced3e8f9ee6787b9c930a0fa37dbe77",
+    "39f15c28bf45114290ea195c449ef3cfaca782cb58932238336f38da4e223c1c",
+    "d81f0cbe8452503706003d851c55c921a67a77a25ef5f44efadbeb432aaecf84",
+    "20e7f1116f93eeca82e25c4ea817264f13cadd58f393d88dfa9034a588d320bf",
+    "2264d1927b0870b281dd06053b3f1cfbd4748c3730b0496c8738e54ed58c6b4a"
+  ],
+  "raw_transfer": "Read-only execution seat provided compact observed telemetry and digest evidence; not an original byte-identical JSONL archive. Root checked source triples and recomputed means. No independent JSONL byte reconstruction has been performed at this step.",
+  "limits": "Approx 50ms simultaneous child RSS summed, shared pages double counted; sampled lower bound for that metric only, not whole cgroup or machine memory. Child CPU from getrusage. No controlled OS cache, two repeats only, no representative real data, formal M7/M8/G2 HOLD.",
+  "execution_script_original_sha256": "de046e35d9ae9732907f029316428ef960bf52c2fd37649b13421a5ec9c9dde4",
+  "source_pins_sha256": {
+    "freeze.json": "bbb07a5edad9f18694031a1c5939417ab70de7dc630cf5f1ae536d8e8e885d7b",
+    "worker.py": "24a48ceb21c964d9b4bff489d679002a38dc1eaaf2c6d3c2d8e3fab95bc3dd38",
+    "native_p2f.py": "e5cc04a1c7655a704a6ae49f5d2948feff9b2ff99bbd71281cc98ebdad51fa8a",
+    "result.json": "cc19351881bbb7e930500342dc0e37fbcc409fb9dfc5940c3823da4ee5a3a154"
+  },
+  "smoke": {
+    "index": 0,
+    "native_s": 2.486058349000018,
+    "peak_rss_kib": 232144,
+    "status": "PASS_SCOPED",
+    "exit_code": 0,
+    "rows": 10000,
+    "oracle_rows": 10000,
+    "real_orders": 0,
+    "output_triple_matches": true,
+    "excluded_from_summary": true
+  }
+}
