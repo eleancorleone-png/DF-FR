@@ -1,0 +1,9 @@
+{
+  "status": "L1_NEW_SAME_MARKET_REAL_BOOK_NATIVE_SCOPE",
+  "prior_native_runtime_ref": "573fbeaa80f027e7ecf744b1a9a22792203b37dc",
+  "official_instrument_ref": "5813f565457638bd9df2154ed82bedf270106025",
+  "source": "Kraken official public PF_XBTUSD/PF_ETHUSD orderbook endpoint; actual fresh snapshot, no account/API credentials/order endpoint.",
+  "protocol": "Fixed independently isolated virtual taker IOC buy/sell order quantity based on quote-mid and dollar-size 1k/10k/100k/1m, floor published lot, source snapshot timestamp+receipt; exact visible depth arithmetic and native rc11 book execution where supported. Use actual sorted positive visible levels, declared 20-level truncation for comparable native path (or full native delta feed if verified), compare independent same-level static depth/partial/no fill. Each account large enough for fully declared virtual notional without leverage; no market influence across cases. No actual trade, no true price queue or fill claim. Compare observed raw snapshot cost with earlier calibrated aggregate envelope only as one additional current observation, no historical truth or formal qualification. Stop on access/runtime refusal, no privilege increase.",
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
