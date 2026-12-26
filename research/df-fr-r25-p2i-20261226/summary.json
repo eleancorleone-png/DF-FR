@@ -1,0 +1,246 @@
+{
+  "M10_B": "HOLD",
+  "actual_strategy_return": "NOT_RUN",
+  "case_parts": [
+    {
+      "file": "cases-1.json",
+      "rows": 16,
+      "sha256": "6eb45849dbeefe363c88d475362d1e9f0966a0bccd30fcc06a4aeab688edf958"
+    },
+    {
+      "file": "cases-2.json",
+      "rows": 16,
+      "sha256": "4e5244e440c577408b760964953526b1cdf4694c8ea08aa8c486b949090b9bda"
+    },
+    {
+      "file": "cases-3.json",
+      "rows": 16,
+      "sha256": "49160d53e645833fdd625778b9ae3a1455d01afd2448ae41ec437b6fb98fae7f"
+    },
+    {
+      "file": "cases-4.json",
+      "rows": 16,
+      "sha256": "6958e816a91334eaaca62b249fdd9e965e5e659c9a64b95ca863924d5f739cd3"
+    }
+  ],
+  "combined_cases": 96,
+  "combined_virtual_equity_tiers": [
+    1000,
+    2000,
+    3000,
+    5000,
+    10000,
+    20000,
+    30000,
+    50000,
+    100000,
+    200000,
+    500000,
+    1000000
+  ],
+  "engine_version": "2.0.0rc11",
+  "fixed_size_invariance_groups": 4,
+  "long_relative_size_summary": {
+    "deep": [
+      {
+        "filled": "0.1",
+        "filled_fraction": "1.000000000000",
+        "requested": "0.1",
+        "source": "historical_anchor",
+        "terminal": "FILLED",
+        "virtual_equity": 1000
+      },
+      {
+        "filled": "0.2",
+        "filled_fraction": "1.000000000000",
+        "requested": "0.2",
+        "source": "new_native_case",
+        "terminal": "FILLED",
+        "virtual_equity": 2000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "1.000000000000",
+        "requested": "0.3",
+        "source": "new_native_case",
+        "terminal": "FILLED",
+        "virtual_equity": 3000
+      },
+      {
+        "filled": "0.5",
+        "filled_fraction": "1.000000000000",
+        "requested": "0.5",
+        "source": "new_native_case",
+        "terminal": "FILLED",
+        "virtual_equity": 5000
+      },
+      {
+        "filled": "1",
+        "filled_fraction": "1.000000000000",
+        "requested": "1",
+        "source": "historical_anchor",
+        "terminal": "FILLED",
+        "virtual_equity": 10000
+      },
+      {
+        "filled": "2",
+        "filled_fraction": "1.000000000000",
+        "requested": "2",
+        "source": "new_native_case",
+        "terminal": "FILLED",
+        "virtual_equity": 20000
+      },
+      {
+        "filled": "3",
+        "filled_fraction": "1.000000000000",
+        "requested": "3",
+        "source": "new_native_case",
+        "terminal": "FILLED",
+        "virtual_equity": 30000
+      },
+      {
+        "filled": "3",
+        "filled_fraction": "0.600000000000",
+        "requested": "5",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 50000
+      },
+      {
+        "filled": "3",
+        "filled_fraction": "0.300000000000",
+        "requested": "10",
+        "source": "historical_anchor",
+        "terminal": "CANCELED",
+        "virtual_equity": 100000
+      },
+      {
+        "filled": "3",
+        "filled_fraction": "0.150000000000",
+        "requested": "20",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 200000
+      },
+      {
+        "filled": "3",
+        "filled_fraction": "0.060000000000",
+        "requested": "50",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 500000
+      },
+      {
+        "filled": "3",
+        "filled_fraction": "0.030000000000",
+        "requested": "100",
+        "source": "historical_anchor",
+        "terminal": "CANCELED",
+        "virtual_equity": 1000000
+      }
+    ],
+    "shallow": [
+      {
+        "filled": "0.1",
+        "filled_fraction": "1.000000000000",
+        "requested": "0.1",
+        "source": "historical_anchor",
+        "terminal": "FILLED",
+        "virtual_equity": 1000
+      },
+      {
+        "filled": "0.2",
+        "filled_fraction": "1.000000000000",
+        "requested": "0.2",
+        "source": "new_native_case",
+        "terminal": "FILLED",
+        "virtual_equity": 2000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "1.000000000000",
+        "requested": "0.3",
+        "source": "new_native_case",
+        "terminal": "FILLED",
+        "virtual_equity": 3000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.600000000000",
+        "requested": "0.5",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 5000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.300000000000",
+        "requested": "1",
+        "source": "historical_anchor",
+        "terminal": "CANCELED",
+        "virtual_equity": 10000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.150000000000",
+        "requested": "2",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 20000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.100000000000",
+        "requested": "3",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 30000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.060000000000",
+        "requested": "5",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 50000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.030000000000",
+        "requested": "10",
+        "source": "historical_anchor",
+        "terminal": "CANCELED",
+        "virtual_equity": 100000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.015000000000",
+        "requested": "20",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 200000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.006000000000",
+        "requested": "50",
+        "source": "new_native_case",
+        "terminal": "CANCELED",
+        "virtual_equity": 500000
+      },
+      {
+        "filled": "0.3",
+        "filled_fraction": "0.003000000000",
+        "requested": "100",
+        "source": "historical_anchor",
+        "terminal": "CANCELED",
+        "virtual_equity": 1000000
+      }
+    ]
+  },
+  "new_engine_invocations": 64,
+  "old_anchor_rechecked": 32,
+  "original_full_result_sha256": "28797f8a5e3a448e4fdda88c47e36a34c6eebaaa2bbd5187b461c42eae6dc495",
+  "real_funds": false,
+  "status": "PASS_SCOPED_SYNTHETIC_SUPPLEMENT"
+}
