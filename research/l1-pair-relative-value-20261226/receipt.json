@@ -1,0 +1,40 @@
+{
+  "status": "L1_ACTUAL_PAIR_PROXY_FEEDBACK_NO_QUALIFICATION",
+  "freeze_ref": "89b1dd4e1d853f53441481ed17fd7391201eafad",
+  "refs": {
+    "pair-proxy-study.py": "d6ab643bcd25420973005f51a29c2e5029117738",
+    "pair-proxy-summary.json": "01f39d9543ebff213b66bc279d7310fa7ed4918d",
+    "audit-pair-episodes.py": "abfdd483deb0e986a5f23b83f81671b5aa69ab83",
+    "pair-episode-audit.json": "b03fd281c5563a16860a9aff8e2b75a3ff015232"
+  },
+  "source": "TikTape fixed sample, CC BY4, prior 48 officially crosschecked hours only",
+  "actual_cases": 30,
+  "exact_repeats": 30,
+  "first_pass_account_checks": 120600,
+  "independent_episode_checks": 240,
+  "invalid_signal_days": 1,
+  "valid_daily_signal_points": 305,
+  "mean_reversion_negative_both_segments_all_costs": true,
+  "opposite_proxy_at_4_5bp": {
+    "earlier_return": 0.01152,
+    "later_return": 0.002243,
+    "episode_counts": [
+      4,
+      7
+    ],
+    "later_break_even_bp": 7.65855,
+    "later_10bp_return": -0.001659,
+    "net_without_best_episode": [
+      -0.006543375115570371,
+      -0.007063298816634085
+    ],
+    "positive_episodes": [
+      2,
+      3
+    ]
+  },
+  "interpretation": "This is a distinct hedged research hypothesis after zero qualification, not parameter tuning to rescue prior failed strategy. Opposite control positive in two retrospective segments at proxy 4.5bp but later negative at 10bp; each segment's additive return negative without its best episode. Insufficient actual evidence and dependent source, no strategy promotion. Test transfer with independently sourced price-only data and subsequent actual observation where feasible.",
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
