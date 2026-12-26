@@ -1,0 +1,9 @@
+{
+  "status": "FROZEN_MATCHED_TURNOVER_REDUCTION_EXPLORATION",
+  "parent_ref": "8dca814b657d7be538caf313338c196a16f9c094",
+  "hypothesis": "Measured fee-to-capital dominated gross return of hourly trend/reversion, test fixed less-frequent state updates without fitting thresholds.",
+  "rule": "Same two assets/dates/daily-reset, 0.5 target, paid funding prior-close proxy, fees and stress; only update decision at UTC hour indices 3,7,11,15,19; preserve prior intent between, forced exit hour23. Compare exactly matched daily outcomes against original hourly rules on same 2,920 candidate cases. No other changes, no search over intervals.",
+  "known_source": "Entire source was already used by original policy comparison, so ALL results exploratory, not holdout or independent efficacy. Report fee, turnover, gross, net, positive days, matched improvement; no candidate qualification.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
