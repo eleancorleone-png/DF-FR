@@ -1,0 +1,60 @@
+{
+  "scope": "M11 owner-only hosted synthetic control pilot; not formal M11 or Stage A acceptance",
+  "status": "PASS_SCOPED_HOSTED_SYNTHETIC_CONTROL",
+  "date": "2026-12-26",
+  "identity": {
+    "verified_real_owner_login": true,
+    "owner_only": true,
+    "external_visitors": 0,
+    "other_allowed_groups": 0
+  },
+  "deployment": {
+    "first_version": "FAILED_BACKEND_D1_NO_TABLE",
+    "second_version": "SUCCEEDED",
+    "ordered_schema_migrations_verified": [
+      "commands",
+      "jobs",
+      "outputs"
+    ]
+  },
+  "observations": {
+    "pause_resume": [
+      "NOT_RUN 0/32",
+      "RUNNING 0/32",
+      "PAUSED 2/32",
+      "RUNNING 2/32",
+      "COMPLETE 32/32"
+    ],
+    "terminate": [
+      "NOT_RUN 0/32",
+      "RUNNING 0/32",
+      "TERMINATED 1/32"
+    ],
+    "reopen_exact": true,
+    "actual_durable_jobs": [
+      {
+        "job": "pause-resume",
+        "state": "COMPLETE",
+        "version": 5,
+        "cursor": 32
+      },
+      {
+        "job": "terminate",
+        "state": "TERMINATED",
+        "version": 3,
+        "cursor": 1
+      }
+    ],
+    "unique_synthetic_outputs": 33,
+    "total_synthetic_outputs": 33,
+    "accepted_commands": 5
+  },
+  "limitations": {
+    "private_source_and_site_url_not_published": true,
+    "handset": "NOT_VERIFIED",
+    "actual_research_command_execution": false,
+    "market_raw_uploaded": false,
+    "real_orders": 0,
+    "formal_acceptance": "HOLD"
+  }
+}
