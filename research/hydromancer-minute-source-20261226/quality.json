@@ -1,0 +1,33 @@
+{
+  "actual_orders": 0,
+  "full_file_rows": 250973,
+  "qualified_subset": [
+    {
+      "asset": "BTC",
+      "distinct_minutes": 1440,
+      "duplicate_minutes": 0,
+      "invalid_ohlcv": 0,
+      "missing_minutes": 0,
+      "ordered": true,
+      "outside_utc_day": 0,
+      "rows": 1440,
+      "zero_volume_minutes": 0
+    },
+    {
+      "asset": "ETH",
+      "distinct_minutes": 1440,
+      "duplicate_minutes": 0,
+      "invalid_ohlcv": 0,
+      "missing_minutes": 0,
+      "ordered": true,
+      "outside_utc_day": 0,
+      "rows": 1440,
+      "zero_volume_minutes": 0
+    }
+  ],
+  "raw_rows_public": 0,
+  "row_groups": 2,
+  "scope": "historical minute perpetual candles; no funding/mark/queue verification",
+  "source_sha256": "b71d1e7b664ea4667b87e95169471aba32fd67aa2376cd13f64a99e0c8861422",
+  "status": "PASS_SCOPED"
+}
