@@ -1,0 +1,15 @@
+{
+  "actual_worker_exit_code": 71,
+  "actual_wrong_source_rejected": true,
+  "automatic_resume_rejected": true,
+  "failed_source_committed_chunks": 0,
+  "owned_workers_remaining": 0,
+  "post_exit_state": "UNKNOWN",
+  "post_reopen_state_exact": true,
+  "prior_committed_chunks": 3,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Deliberate isolated synthetic crash after committed checkpoint and isolated synthetic wrong-source archive. Local supervisor bound to its actual subprocess; UNKNOWN is not completed/failed business state and no blind rerun. Not production owner authentication or remote UI.",
+  "status": "L1_ACTUAL_CONTROL_FAILURE_RECONCILIATION",
+  "wrong_job_handle_rejected": true
+}
