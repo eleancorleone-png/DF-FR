@@ -1,0 +1,18 @@
+# ER02 — Alpha causal identification and conditional net envelope
+2026-12-26. Virtual research only. Read actual excerpts of FSR01–07, ER01 and R04 on main, not exhaustive full review or prior reruns. FSR01/02 information vs payoff; FSR03 factor-relative attribution; FSR04 decay vs costs; FSR05 regimes; FSR06 shared capacity; FSR07 observational equivalence; ER01 conditional fill sets; R04 impact. New focus: joint causal ambiguity and economic sign robustness.
+External retrieval (abstracts/excerpts): Fama French https://doi.org/10.1016/0304-405X(93)90023-5 common factors; Barberis Shleifer Vishny https://doi.org/10.1016/S0304-405X(98)00027-0 belief-driven under/overreaction; Grossman Stiglitz https://terpconnect.umd.edu/~wermers/ftpsite/FAME/grossman_stiglitz_%281980%29.pdf costly information equilibrium; McLean Pontiff https://doi.org/10.1111/jofi.12365 97 equity predictors, 26% out-of-sample and 58% post-publication declines, not crypto parameters; Novy-Marx Velikov https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf turnover and costs constrain net returns.
+Own derivation: U fair sign, X=U observationally. World A Y=bX+e, world B Y=bU+e, independent centered noise. Same joint observed law, different do(X=x) mean b*x vs 0. Manipulating a recorded feature is not a market intervention; example only proves observational nonidentification. Likewise observed gross edge g(t)=g0-d*t on a finite horizon can arise from adoption a=t with edge g0-d*a, or exogenous drift g0-d*t independent of adoption. Even observing a=t cannot distinguish interventions. No causal label from regression or decay alone.
+Conditional economic envelope: for common capital and horizon, gross reference g, competitive deterioration D in [0,d], fixed cost c, incremental execution cost K in [0,k], net N=g-D-c-K. Under rectangular feasible assumptions endpoints L=g-d-c-k, H=g-c. L>0 robust positive; H<=0 nonpositive; otherwise unresolved. If joint feasible set smaller, extrema over coherent joint scenarios; rectangular endpoints may not be attainable. Costs already embedded in fills must not be deducted twice. If g estimated, propagate sampling uncertainty separately, no confidence claim. Example g=10,d=6,c=3,k=4 gives [-3,7] bp. Causal uncertainty does not automatically imply economic failure.
+Actual JS exhaustive run (integer bp grid):
+```js
+let counts=[0,0,0],mismatch=0;
+for(let g=0;g<=20;g++)for(let d=0;d<=20;d++)for(let c=0;c<=10;c++)for(let k=0;k<=5;k++){
+ let lo=g-d-c-k,hi=g-c;let vals=[];
+ for(let a=0;a<=d;a++)for(let b=0;b<=k;b++)vals.push(g-a-c-b);
+ if(Math.min(...vals)!==lo||Math.max(...vals)!==hi)mismatch++;
+ counts[lo>0?0:hi<=0?1:2]++;
+}
+console.log(counts,mismatch);
+```
+Actual output [5995,8316,14795], mismatch 0, total 29106. Grid not empirical distribution; algebra check, not independent implementation or calibration.
+Dot optional reuse: record reference gross return, factor baseline, horizon, cost ledger, coherent execution scenario IDs, decay scenarios and net sign range. Separate source hypotheses from predictive evidence and net economic evidence. Real test proposal: freeze candidate and untouched time windows; compare cash and exposure-matched baselines; report gross/net, turnover, funding, coherent fill scenarios, paired block uncertainty and multiplicity; compare decay across periods and liquidity strata descriptively. For causal claim seek credible exogenous variation, pretrends/placebos and explicit exclusion assumptions; no real intervention or orders. No new PRD gate; L1 research continues. No real-market experiment, independent replication or strategy activation performed.
