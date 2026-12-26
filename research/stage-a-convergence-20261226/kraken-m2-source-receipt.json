@@ -1,0 +1,29 @@
+[
+  {
+    "first": 1797681600000,
+    "kind": "orders",
+    "last": 1797681602265,
+    "rows": 1000,
+    "sha256": "e369e699a8c01592afb93c08d299b1e6c1599058056291ba0c3ec8fc75877d20",
+    "token_present": true,
+    "within_requested_interval": true
+  },
+  {
+    "first": 1797681600657,
+    "kind": "executions",
+    "last": 1797681609372,
+    "rows": 30,
+    "sha256": "a8659ce2874d33d572128c489c4d6087ee2a5317d5e33a992c8d9f6cad54f8d9",
+    "token_present": false,
+    "within_requested_interval": true
+  },
+  {
+    "first": 1797681600000,
+    "kind": "price",
+    "last": 1797681609000,
+    "rows": 10,
+    "sha256": "5d02e4dd4d9050430dcd680f93c45f1aae9d6315aad8ddbf6de83bce251992c4",
+    "token_present": false,
+    "within_requested_interval": true
+  }
+]
