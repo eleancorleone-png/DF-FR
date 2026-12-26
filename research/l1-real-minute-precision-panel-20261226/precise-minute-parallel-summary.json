@@ -1,0 +1,149 @@
+{
+  "actual_effective_tasks": 4,
+  "events_per_task": 129870,
+  "exact_task_ledger_match": true,
+  "peak_worker_rss_kib": 75468,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "distinct_tasks": 4,
+      "events": 519480,
+      "shared_load_plus_wall_seconds": 34.103976713000066,
+      "tasks": [
+        {
+          "compressed_bytes": 2548837,
+          "events": 129870,
+          "ledger_sha256": "0352f288c671e0fb5a9417497931726ae9b5e6b06f0f50642fdaf98709ed8b62",
+          "peak_rss_kib": 75340,
+          "task_id": "candidate-0000-fee-0",
+          "virtual_quantity_changes": 1039,
+          "worker_seconds": 10.471923937000156
+        },
+        {
+          "compressed_bytes": 2447489,
+          "events": 129870,
+          "ledger_sha256": "783e197be075a44b787e23cbd6c1d97f9030df4b626cff93b5ef2e472c555e03",
+          "peak_rss_kib": 75468,
+          "task_id": "candidate-0250-fee-1",
+          "virtual_quantity_changes": 828,
+          "worker_seconds": 5.612590315000034
+        },
+        {
+          "compressed_bytes": 2504391,
+          "events": 129870,
+          "ledger_sha256": "64b0c90eefbd6d62f14db81e8c5b2f4c83784135cddeeccee5c3a4ea61337ca1",
+          "peak_rss_kib": 75468,
+          "task_id": "candidate-0500-fee-0",
+          "virtual_quantity_changes": 954,
+          "worker_seconds": 6.913336203999734
+        },
+        {
+          "compressed_bytes": 2566521,
+          "events": 129870,
+          "ledger_sha256": "38c619f0eee0b8749fd80b2a52d5b790323e30983a984a55149acbfdec5bb5e7",
+          "peak_rss_kib": 75468,
+          "task_id": "candidate-0750-fee-1",
+          "virtual_quantity_changes": 966,
+          "worker_seconds": 7.830089001000033
+        }
+      ],
+      "wall_seconds": 30.973271378999925,
+      "workers": 1
+    },
+    {
+      "distinct_tasks": 4,
+      "events": 519480,
+      "shared_load_plus_wall_seconds": 26.16427603800048,
+      "tasks": [
+        {
+          "compressed_bytes": 2548837,
+          "events": 129870,
+          "ledger_sha256": "0352f288c671e0fb5a9417497931726ae9b5e6b06f0f50642fdaf98709ed8b62",
+          "peak_rss_kib": 75272,
+          "task_id": "candidate-0000-fee-0",
+          "virtual_quantity_changes": 1039,
+          "worker_seconds": 13.267028707000009
+        },
+        {
+          "compressed_bytes": 2447489,
+          "events": 129870,
+          "ledger_sha256": "783e197be075a44b787e23cbd6c1d97f9030df4b626cff93b5ef2e472c555e03",
+          "peak_rss_kib": 75272,
+          "task_id": "candidate-0250-fee-1",
+          "virtual_quantity_changes": 828,
+          "worker_seconds": 13.159028344000035
+        },
+        {
+          "compressed_bytes": 2504391,
+          "events": 129870,
+          "ledger_sha256": "64b0c90eefbd6d62f14db81e8c5b2f4c83784135cddeeccee5c3a4ea61337ca1",
+          "peak_rss_kib": 75400,
+          "task_id": "candidate-0500-fee-0",
+          "virtual_quantity_changes": 954,
+          "worker_seconds": 9.643476115999874
+        },
+        {
+          "compressed_bytes": 2566521,
+          "events": 129870,
+          "ledger_sha256": "38c619f0eee0b8749fd80b2a52d5b790323e30983a984a55149acbfdec5bb5e7",
+          "peak_rss_kib": 75400,
+          "task_id": "candidate-0750-fee-1",
+          "virtual_quantity_changes": 966,
+          "worker_seconds": 9.669863413999792
+        }
+      ],
+      "wall_seconds": 23.03357070400034,
+      "workers": 2
+    },
+    {
+      "distinct_tasks": 4,
+      "events": 519480,
+      "shared_load_plus_wall_seconds": 16.839355788000375,
+      "tasks": [
+        {
+          "compressed_bytes": 2548837,
+          "events": 129870,
+          "ledger_sha256": "0352f288c671e0fb5a9417497931726ae9b5e6b06f0f50642fdaf98709ed8b62",
+          "peak_rss_kib": 75400,
+          "task_id": "candidate-0000-fee-0",
+          "virtual_quantity_changes": 1039,
+          "worker_seconds": 12.675576097999965
+        },
+        {
+          "compressed_bytes": 2447489,
+          "events": 129870,
+          "ledger_sha256": "783e197be075a44b787e23cbd6c1d97f9030df4b626cff93b5ef2e472c555e03",
+          "peak_rss_kib": 75272,
+          "task_id": "candidate-0250-fee-1",
+          "virtual_quantity_changes": 828,
+          "worker_seconds": 13.082782139000301
+        },
+        {
+          "compressed_bytes": 2504391,
+          "events": 129870,
+          "ledger_sha256": "64b0c90eefbd6d62f14db81e8c5b2f4c83784135cddeeccee5c3a4ea61337ca1",
+          "peak_rss_kib": 75272,
+          "task_id": "candidate-0500-fee-0",
+          "virtual_quantity_changes": 954,
+          "worker_seconds": 13.529331433000152
+        },
+        {
+          "compressed_bytes": 2566521,
+          "events": 129870,
+          "ledger_sha256": "38c619f0eee0b8749fd80b2a52d5b790323e30983a984a55149acbfdec5bb5e7",
+          "peak_rss_kib": 75272,
+          "task_id": "candidate-0750-fee-1",
+          "virtual_quantity_changes": 966,
+          "worker_seconds": 13.618113038000047
+        }
+      ],
+      "wall_seconds": 13.708650454000235,
+      "workers": 4
+    }
+  ],
+  "scope": "Four distinct preselected development candidates, independent full virtual proxy ledgers; fork shared read-only inputs, compressed per-task private outputs, no actual fills, formal M7/M8 scale, cancellation/restart or aggregate simultaneous RSS claim. Binance Vision CC BY-NC-SA 4.0.",
+  "source_load_seconds": 3.1307053340001403,
+  "status": "L1_PRECISE_MINUTE_PARALLEL_LEDGER_DIAGNOSTIC",
+  "worker_4_vs_1_speedup": 2.2593961005083334
+}
