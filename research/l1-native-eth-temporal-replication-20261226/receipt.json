@@ -1,0 +1,23 @@
+{
+  "status": "PASS_SCOPED_REPLICATION_NEGATIVE_FOR_INITIAL_TREND_HYPOTHESIS",
+  "frozen_design_ref": "be9dcc22ad08bbad483b79ae51195ae3b0eaf114",
+  "original_positive_day_ref": "efa353784f3b82ae5dae91fa40611e68b617e656",
+  "fixed_input_ref": "db477c0045e66d5fcb5f95da4bc0c2d880a273ca",
+  "refs": {
+    "native-eth-six-day-full-summary.json": "656343ce755d77622112a728a5fba22d62a9739b",
+    "native-eth-six-day-repeat-summary.json": "7ce8bf8f61c9089944b49f2ac74f54c040e0200d"
+  },
+  "private_sha256": "43e956a5445ac82319932f73d1aba7d4c19a248d4207257a2a01433ed67a87f7",
+  "exact_repeat": true,
+  "complete_days": 6,
+  "actual_cases": 96,
+  "trend_positive_days": 3,
+  "trend_negative_days": 3,
+  "trend_mean_return_proxy": -0.005127996382959841,
+  "hold_mean_return_proxy": 0.003541559149972586,
+  "reversion_mean_return_proxy": 0.002296218693965289,
+  "qualified_strategies": 0,
+  "scope": "Fixed 6-day temporal replication excluding initial positive day, same source week and shared market; no tuning, no independent final OOS. Initial one-day trend success did not replicate in mean; no qualification of any arm.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
