@@ -1,0 +1,28 @@
+{
+  "id": "RKA-DF-FR-EXECUTION-REAL-WINDOW-20261226",
+  "version": 3,
+  "parent": {
+    "commit": "b4571e96697cf54e477f2dfef49338ba3348871d",
+    "path": "research/execution-research-asset-v2-20261226.json"
+  },
+  "new": {
+    "source_commit": "8adea3fc2ee7fa963bc2d898560ea0f475b37e6c",
+    "path": "research/nautilus-real-book-observer-20261226/README.md",
+    "vendor": "Hydromancer Reservoir CC BY 4.0",
+    "venue": "Hyperliquid",
+    "native_version": "2.0.0rc11",
+    "snapshot_callbacks": 2880,
+    "all_20_levels_match": true,
+    "static_queries": 23040,
+    "full_coverage": 23028,
+    "partial": 12,
+    "partial_native_average_nonzero": 12,
+    "explicit_capped_quantity_fix_actual_retest": "PASS_SCOPED",
+    "max_relative_error": "1.5581096642009956e-16"
+  },
+  "decision": "Use mature OrderBook static query with explicit maximum visible quantity and remaining amount; never infer full execution from nonzero average. Keep observed source timestamps and separate venues; no true liquidity/queue/arrival-time/fee/funding assertions.",
+  "active_esa": false,
+  "formal_acceptance": "HOLD",
+  "real_orders": 0,
+  "next": "Integrate the capped quantity adapter into the existing event-driven virtual order and account path and test finite positive/partial/no-fill replay. Seek venue-specific historical fees/funding and realistic execution data as needed; do not block other research."
+}
