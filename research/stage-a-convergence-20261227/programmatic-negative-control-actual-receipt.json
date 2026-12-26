@@ -1,0 +1,157 @@
+{
+  "schema": "DF_FR_M9_INTEGRATED_NEGATIVE_ACTUAL_RECEIPT",
+  "plan_ref": "b302811652bba51dd3ec444c33b323a94b380016",
+  "cold_review_ref": "76d7287585fc6f7ed9d35b1db692b3fde762bacf",
+  "runner_refs": {
+    "integrated_negatives.py": "8d69618b0a717c8463c320c40c0801b4d0f445bd",
+    "native_zero_control.py": "3677144bfb2de7a0598d066d3043fb2697983a9f"
+  },
+  "case_outputs": [
+    {
+      "business_ledger_effects": 0,
+      "business_status": "HOLD_DATA",
+      "case": "MISSING_FUNDING",
+      "details": {
+        "funding_cash": "UNKNOWN",
+        "no_silent_zero": true,
+        "return": "UNKNOWN",
+        "source_missing": true
+      },
+      "observed_ledger_rows": 0,
+      "qualification": "HOLD",
+      "real_orders": 0,
+      "test_status": "PASSED_EXPECTED_CONTROL"
+    },
+    {
+      "business_ledger_effects": 0,
+      "business_status": "REJECTED_INPUT",
+      "case": "DUPLICATE_LEDGER",
+      "details": {
+        "duplicate_rejected": true,
+        "no_financial_result": true
+      },
+      "observed_ledger_rows": 0,
+      "qualification": "HOLD",
+      "real_orders": 0,
+      "test_status": "PASSED_EXPECTED_CONTROL"
+    },
+    {
+      "business_ledger_effects": 0,
+      "business_status": "REJECTED_INPUT",
+      "case": "FUNDING_MUTATION",
+      "details": {
+        "funding_cash_mutation_rejected": true,
+        "no_financial_result": true
+      },
+      "observed_ledger_rows": 0,
+      "qualification": "HOLD",
+      "real_orders": 0,
+      "test_status": "PASSED_EXPECTED_CONTROL"
+    },
+    {
+      "business_ledger_effects": 0,
+      "business_status": "REJECTED_INPUT",
+      "case": "FEE_MUTATION",
+      "details": {
+        "existing_exact_fee_formula": true,
+        "historical_fee_truth": "UNKNOWN",
+        "one_cent_mutation_rejected": true
+      },
+      "observed_ledger_rows": 0,
+      "qualification": "HOLD",
+      "real_orders": 0,
+      "test_status": "PASSED_EXPECTED_CONTROL"
+    },
+    {
+      "business_ledger_effects": 0,
+      "business_status": "SCOPED_CASH_VALID_NO_ORDERS",
+      "case": "CASH_UNDEFINED",
+      "details": {
+        "funding": 0,
+        "independent_checks": 1008,
+        "price_proxy_orders": 0,
+        "return": 0,
+        "risk_adjusted_ratio": "NOT_APPLICABLE",
+        "win_rate": "NOT_APPLICABLE"
+      },
+      "observed_ledger_rows": 336,
+      "qualification": "HOLD",
+      "real_orders": 0,
+      "test_status": "PASSED_EXPECTED_CONTROL"
+    },
+    {
+      "business_ledger_effects": 0,
+      "business_status": "SCOPED_VIRTUAL_ORDER_CANCELED_ZERO_FILL",
+      "case": "NATIVE_NONMARKETABLE_IOC",
+      "details": {
+        "actual_virtual_orders": 1,
+        "cost_metric": "NOT_APPLICABLE",
+        "native_status": "CANCELED",
+        "real_orders": 0,
+        "status": "ACTUAL_NATIVE_VIRTUAL_NONMARKETABLE_IOC_ZERO_FILL",
+        "taker_fee_scenario": "no fill, no fee",
+        "virtual_fills": 0,
+        "wallet_position_exact": true
+      },
+      "observed_ledger_rows": 0,
+      "qualification": "HOLD",
+      "real_orders": 0,
+      "test_status": "PASSED_EXPECTED_CONTROL"
+    },
+    {
+      "business_ledger_effects": 0,
+      "business_status": "CONTROL_PANEL_ONLY",
+      "case": "STATISTICS_EXISTING",
+      "details": {
+        "cash_zero_denominator_and_no_closed_trades": true,
+        "negative_rejects": 10
+      },
+      "observed_ledger_rows": 0,
+      "qualification": "HOLD",
+      "real_orders": 0,
+      "test_status": "PASSED_EXPECTED_CONTROL"
+    }
+  ],
+  "exact_reopen": true,
+  "expected_failure_is_not_business_success": true,
+  "job_states": {
+    "expected-failure": {
+      "committed": 0,
+      "status": "FAILED",
+      "template": "expected-failure",
+      "total": 1,
+      "version": 2
+    },
+    "negative-panel": {
+      "committed": 7,
+      "status": "COMPLETE",
+      "template": "negative-panel",
+      "total": 7,
+      "version": 2
+    }
+  },
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Controls integrated through same persistent checkpoint controller. Existing actual historical data and explicit synthetic mutations/virtual nonmarketable intent; not actual market fills or independent untouched OOS.",
+  "status": "ACTUAL_INTEGRATED_NEGATIVE_CONTROL_PANEL",
+  "aggregate": {
+    "committed_controls": 7,
+    "failed_job_committed": 0,
+    "new_business_ledger_effects": 0,
+    "previous_cash_ledger_rows_independently_rechecked": 336,
+    "actual_native_virtual_orders": 1,
+    "native_virtual_fills": 0
+  },
+  "first_run_correction": "Initial summary field business_ledger_effects mistakenly counted 336 previously observed cash ledger rows read by the reference calculation; corrected a separate actual rerun to observed_ledger_rows and new business effects 0. Initial output retained in private evidence, no overwrite.",
+  "private_archive": {
+    "sha256": "7f63a9ac2df3c4039c5ca72d8a9bdf07b8f85c5efdba995aabbf65b960d1e449",
+    "bytes": 10917,
+    "restored_exact": true
+  },
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED"
+  }
+}
