@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T06:55:00Z",
+  "updated_utc": "2026-12-26T07:03:00Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -104,6 +104,42 @@
       "ref": "07ebc39edf542936ca4d5ceccb09a111219c1e8e",
       "path": "research/l1-local-ledger-audit-control-20261226/ledger-audit-controller-summary.json",
       "scope": "Actual ledger audit, pending cancel, identity conflicts rejected, exact reopen; not remote UI"
+    },
+    {
+      "name": "one million actual native tape callbacks",
+      "ref": "e728fe08f46fc0da0a1494ff5d84303965a8aa3",
+      "path": "research/l1-native-million-tape-20261226/native-million-v2-summary.json",
+      "scope": "1,000,000 contiguous aggregate source event IDs with identical native callback digest, no orders; observed peak 685128 KiB"
+    },
+    {
+      "name": "actual local scope matching and availability correction",
+      "ref": "859b4c5bddf3d392630e0b3c2b9223d82a80800d",
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-v2-reopen.json",
+      "scope": "4 research assets, 3 actual market observations, 6 wrong-scope and 2 not-yet-known dispositions; no qualified ESA"
+    },
+    {
+      "name": "ETH funding source and BTC-to-ETH transfer",
+      "ref": "e335591fb2e20a72aa29e2cbe023d893e939b9dc",
+      "path": "research/l1-funding-predictability-20261226/eth-funding-transfer-summary.json",
+      "scope": "546 events each, 276 ETH within-development observations; same venue/time, hypothesis only"
+    },
+    {
+      "name": "reference basis covariate counterexample",
+      "ref": "37e9f788bc7246f615422070c6bd6a85364a9b34",
+      "path": "research/l1-funding-predictability-20261226/funding-basis-development-summary.json",
+      "scope": "4368 same-venue matched hours, incremental model did not improve overall MAE"
+    },
+    {
+      "name": "funding covariate variance counterexample",
+      "ref": "208c0c551c53a1df19c580b5c9684adc9898f6fe",
+      "path": "research/l1-funding-predictability-20261226/funding-volatility-development-summary.json",
+      "scope": "92 historical development days, no reliable incremental forecast improvement"
+    },
+    {
+      "name": "reported depth versus quote volume",
+      "ref": "893282bfe9217f123ae33d14844b8605e11af686",
+      "path": "research/l1-year-um-depth-20261226/relative-depth-volume-summary.json",
+      "scope": "5515 matched snapshots, 48 prior-hour blocks; volume and depth not interchangeable, no executable capacity claim"
     }
   ],
   "active": [
@@ -124,6 +160,13 @@
     "stage_C": "NOT_AUTHORIZED",
     "M7_M8": "PARTIAL_SCOPED_EVIDENCE_ONLY",
     "strategy_eligible": 0,
-    "real_orders": 0
+    "real_orders": 0,
+    "remaining_specific": {
+      "historical_fee_rules": "Current public example is not an authoritative year-long schedule; historical account tier changes and promotions unresolved",
+      "historical_margin_and_liquidation": "Historical applicable brackets and exchange liquidation behavior unresolved; no user-account endpoint authorization",
+      "historical_execution": "Price proxies, aggregate percent-depth, bounded current 20-level snapshots and source trade callbacks do not establish historical fill and queue truth",
+      "formal_acceptance": "L3 independent acceptance not run; current real observations and zero-candidate refusal do not substitute for full A",
+      "console": "Local read model and bounded verification controller actual; ordinary sandboxed Chromium rendering failed, remote Owner controls not deployed"
+    }
   }
 }
