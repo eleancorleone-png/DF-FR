@@ -1,0 +1,27 @@
+{
+  "status": "PASS_SCOPED_NATIVE_OBSERVED_DAY_RESEARCH_ZERO_CHAMPION",
+  "source": "CryptoHFTData CC BY-NC 4.0, pinned provider day 2026-12-04, actual official Hyperliquid funding history",
+  "runtime": "nautilus-trader 2.0.0rc11",
+  "refs": {
+    "select-native-day-strategy-inputs.py": "ff4ca1c101d0d45079277e2575405695e2638324",
+    "native-day-strategy-inputs-summary.json": "2eaf96895f5c522e3cccc353cc73cbdc33b66c50",
+    "native-day-strategy-research.py": "7f88f50b2b3b7cab99bda4df5bd07bb630375d87",
+    "native-day-strategy-smoke-summary.json": "7ee2aa5763b19511fbf6c191679a88dd38094401",
+    "native-day-strategy-full-summary.json": "1e9d5403e60bf8c482c6d0e7451d110d6b41e844",
+    "native-day-strategy-repeat-summary.json": "8b07a95d949cdbb4b4e7f043c156f6c0cccd66e4"
+  },
+  "native_private_sha256": "0982aa974a2383979a52a5ae40f38d629b614d4ed2556110ddccce0525efb40d",
+  "byte_exact_repeat": true,
+  "scenarios": 16,
+  "actual_virtual_orders": 103,
+  "actual_virtual_fills": 353,
+  "checked_funding_and_fills": 737,
+  "policy_cash_flat": 4,
+  "noncash_negative": 12,
+  "noncash_positive": 0,
+  "remaining_positions": 0,
+  "qualified_strategies": 0,
+  "scope": "Actual native virtual position and order lifecycle on observed hourly snapshots. Funding boundary disabled in engine, exact external prior-index proxy posting, native and adjusted wallet compare for future entries. Broadly adverse clean-day sample, not representative; exploratory only, no actual fills, exact settlement, historical fee schedule, strategy qualification or real trading.",
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
