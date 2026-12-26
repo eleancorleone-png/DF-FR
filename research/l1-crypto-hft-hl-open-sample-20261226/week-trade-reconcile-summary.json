@@ -1,0 +1,25 @@
+{
+  "field_exact_matching_hours": {
+    "c": 145,
+    "h": 149,
+    "l": 151,
+    "n": 131,
+    "o": 151,
+    "v": 131
+  },
+  "official_hours": 168,
+  "official_trade_count": 7653213,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "received_before_trade": 0,
+  "received_time_regressions": 0,
+  "scope": "CryptoHFTData CC BY-NC 4.0 full supplied week, including provider-disclosed gaps; independent official candles used for count/volume/OHLC reconciliation; source row ordering and incomplete observations not guaranteed exact fills.",
+  "source_rows": 7646841,
+  "source_sha256": "c2f0cdd8f1f1b62b2b6ea671cf6c4565663d99d03475830ca7f87acb40f38b86",
+  "source_trade_count": 7646841,
+  "status": "L1_THIRD_PARTY_OFFICIAL_WEEK_TRADE_RECONCILIATION",
+  "trade_count_fraction": 0.9991674085119544,
+  "trade_time_regressions": 0,
+  "unique_trade_ids": 7646841,
+  "volume_fraction": 0.9992801081618858
+}
