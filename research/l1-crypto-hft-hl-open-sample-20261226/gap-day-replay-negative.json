@@ -1,0 +1,20 @@
+{
+  "status": "INITIAL_REPLAY_TYPE_CONFLICT_CORRECTED",
+  "first_write_records": 46848,
+  "initial_reopen": "EVENT_CONFLICT",
+  "observed_sqlite_kind_storage": [
+    {
+      "kind": "0",
+      "type": "text",
+      "rows": 768
+    },
+    {
+      "kind": "1",
+      "type": "text",
+      "rows": 46080
+    }
+  ],
+  "cause": "SQLite TEXT affinity returned kind as str, the initial replay row still used int; no stored event was changed. V2 normalizes kind to string at serialization, replay all 46,848 records matched, new=0.",
+  "original_preserved": true,
+  "real_orders": 0
+}
