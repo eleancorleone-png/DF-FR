@@ -1,0 +1,25 @@
+{
+  "status": "PASS_SCOPED_TWO_ACTUAL_NONCASH_100K_NATIVE_PRECISION_PROBES",
+  "refs": {
+    "select-native-week-5s-feed.py": "7209a72d2250eb6674020eb967123d3b74fba058",
+    "native-week-5s-feed-summary.json": "e23403c38fc31c524ac8acd3722f6b69b148a5f9",
+    "native-week-5s-precision-probe.py": "3be035248178caaa3b624b97e9ca989c7ac96541",
+    "native-week-5s-precision-smoke-summary.json": "e606f55770ad5829e42283499bac8b6b7efd2300",
+    "native-week-5s-precision-smoke-time.txt": "6f4870377dd1f7c9dd38af325f43191766770d4b",
+    "native-week-5s-precision-full-summary.json": "0b35d48b3d0d4d054e049a00360b3265baab2bcd",
+    "native-week-5s-precision-full-time.txt": "99b032680b01cfa73aa8769be3c7933509d8896e"
+  },
+  "source_distinct_book_events_per_task": 120804,
+  "tasks": 2,
+  "actual_book_callbacks": 241608,
+  "exact_sparse_full_path_matches": 2,
+  "actual_virtual_orders": 162,
+  "actual_virtual_fills": 203,
+  "independent_funding_and_fill_checks": 539,
+  "external_wall_seconds": 167.185,
+  "internal_elapsed_seconds": 158.94083954200005,
+  "peak_rss_kib": 3257456,
+  "scope": "Two actual noncash virtual jobs each processed >100k genuinely observed book events, no subminute strategy decisions. Full economic outputs exact to sparse baseline. Same host with sequential tasks, no cold/warm repeats of same full panel yet; formal 100-task M7/M8 and historical price/funding/fee accuracy unresolved. No extrapolated capacity.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
