@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T07:37:13.651Z",
+  "updated_utc": "2026-12-26T07:37:39.406Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -206,6 +206,12 @@
       "ref": "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
       "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-observed-trade-quote-calibration-summary.json",
       "scope": "10063 first-after-minute matches, 17 unavailable, 5227 exact quote, absolute price error empirical P95 3.64bp/max 30.23bp; no order identity, aggregate provider gaps or counterfactual fill guarantee"
+    },
+    {
+      "name": "Chronological quote-print observation error envelope transfer",
+      "ref": "3aaf8ec9e9e1c63b1dbd3eeceb5378cd6fe8e2d0",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-observed-quote-error-transfer-summary.json",
+      "scope": "4-day empirical P95 4.26bp, subsequent 3 days coverage 4269/4313 (98.98%); exploratory same source, not independent sample nor fill guarantee"
     }
   ],
   "active": [
