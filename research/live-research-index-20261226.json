@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T23:49:38.436Z",
+  "updated_utc": "2026-12-26T23:54:52.552Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -632,6 +632,18 @@
       "ref": "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
       "path": "research/stage-a-convergence-20261227/owner-real-backend-bridge-receipt.json",
       "scope": "Same owner-private site v3, unauth service request 401. Real local backend projection two 32/32 jobs; authenticated Owner browser pause BTC at28, ETH completes, resume BTC complete; 13 sync observations, 2 accepted commands, 64 exact results, zero pending. No raw market rows remotely; bounded active worker only, formal M11 independent acceptance HOLD."
+    },
+    {
+      "name": "Independent cold review of M9/M11 actual integrated backend",
+      "ref": "76d7287585fc6f7ed9d35b1db692b3fde762bacf",
+      "path": "research/stage-a-convergence-20261227/programmatic-owner-bridge-cold-review.json",
+      "scope": "Separate reviewer read fixed PRD and two actual DBs, 64 each, 22752 events, 64704 checks, zero bidirectional SQL differences and status conflicts; scoped pass, formal HOLD."
+    },
+    {
+      "name": "Actual same-controller integrated negative controls",
+      "ref": "8ab0beedeb6ffdf1ac1e26c75b42ab9525800a5f",
+      "path": "research/stage-a-convergence-20261227/programmatic-negative-control-actual-receipt.json",
+      "scope": "7 actual checkpointed controls, missing funding/duplicate/funding mutation/fee mutation reject, actual native virtual IOC zero fill, cash zero denominator NOT_APPLICABLE, intentional FAILED job zero outputs; zero new business effects, exact reopen."
     }
   ],
   "active": [
@@ -699,7 +711,7 @@
       "name": "Stage A convergence",
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-      "remaining_ref": "0d1a713335da63ae3c22d328b5090f39ab39884e"
+      "remaining_ref": "1cc324c3cdb37fe0fd87572413145db2a6e63af6"
     },
     {
       "name": "Official current funding-rate timestamp boundary observation",
@@ -720,8 +732,8 @@
       "historical_fee_rules": "Kraken July9 dated futures fee table supports scoped declared standard scenario; still historical full account-tier/rule schedule unavailable.",
       "historical_margin_and_liquidation": "Current public margin and official absolute funding supported; new official requery exactly matched 17,512 existing annual records with same four missing hours per asset; dated changelog does not establish interval coverage, causal attribution or historical margin rules. Fixed path timestamp ambiguity changed 48 funding sums but not sign or rank in this interval; current prospective boundary observation pending. Official dated May15 margin change narrows IM regime boundary; old full tiers, exact activation and historical MM continuity still unknown. Actual current noon BTC/ETH boundary supports period-start timestamp interpretation in both, not historical version or exact time of availability.",
       "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established. New actual minute-lag six-pair native challenge shows own-mid depth envelope is not arrival-price envelope; separate observed market movement and depth. Historical true fill and impact unestablished. Official public cursor completed the original ten-second returned order listing (6977 unique events/30 trades); opening full book, missing prior placements and same-ms order still unresolved. New unified public feed actual depth100 snapshot+delta replay verifies top10 CRC for 24963 states, explicitly fails to detect mutated deep levels, no historical book or sequence completeness. Native L2 adapter actual two runs matched all 24963 local full-depth states; historical sample vendor 429 and ceased. Still historical initial full book and actual execution unavailable. PRD does not require counterfactual true exchange fills/queue proof; scope independent conservative proxy calibration and necessary dated rules, cannot reclassify mandatory missing material data.",
-      "formal_acceptance": "Convergence started; strong actual official source and price/cost/funding integrated proxy evidence, no formal L2/L3 or full stage A. Owner directs existing product integration and classification; no extra gates, no lowered standard. New M9 scoped actual integrated backend, independent OOS and formal acceptance remain.",
-      "console": "Actual owner-private hosted identity and actual real research backend have now been connected (bounded). Actual browser pause at 28, resume completion, peer complete; 64 exact results and service ack, unauthorized access 401. Formal independent acceptance, real-backend terminate edge and Android updated view not yet done; active local worker prerequisite and no automatic start."
+      "formal_acceptance": "Convergence started; strong actual official source and price/cost/funding integrated proxy evidence, no formal L2/L3 or full stage A. Owner directs existing product integration and classification; no extra gates, no lowered standard. New M9 scoped actual integrated backend, independent OOS and formal acceptance remain. Actual same-controller negative panel now linked. Independent untouched samples still pending; three scheduled target observations active December 28.",
+      "console": "Actual owner-private hosted identity and actual real research backend have now been connected (bounded). Actual browser pause at 28, resume completion, peer complete; 64 exact results and service ack, unauthorized access 401. Formal independent acceptance, real-backend terminate edge and Android updated view not yet done; active local worker prerequisite and no automatic start. Cold independent reviewer verified actual control; previous synthetic termination proof applies to original specified case. Remaining seven-domain interaction/dynamic sources/declared scope and formal review."
     }
   }
 }
