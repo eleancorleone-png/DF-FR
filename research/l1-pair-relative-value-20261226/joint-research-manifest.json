@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PAIR-RELATIVE-VALUE-PROXY",
+    "venue": "HYPERLIQUID_PERP",
+    "instruments": [
+      "BTC",
+      "ETH"
+    ],
+    "kind": "EXPLORATORY_UNSTABLE",
+    "qualified": false,
+    "ref": "87259afd1b3fb596b0b3441bb30921ba93baf466",
+    "path": "research/l1-pair-relative-value-20261226/receipt.json",
+    "content_blob_sha": "328f7bb67c18a84d3ba11711878bb7b31caa61ab",
+    "known_at": "2026-12-26T10:15:43.361Z"
+  },
+  {
+    "id": "KRAKEN-DISJOINT-COUNTEREXAMPLE",
+    "venue": "KRAKEN_SPOT",
+    "instruments": [
+      "BTC",
+      "ETH"
+    ],
+    "kind": "CROSS_VENUE_COUNTEREVIDENCE",
+    "qualified": false,
+    "ref": "cddd5f855d0de8874250fbb1af4cd344c394b5dc",
+    "path": "research/l1-pair-relative-value-20261226/kraken-transfer-receipt.json",
+    "content_blob_sha": "f8406ece93daec085671e5aaa900029eca033ac7",
+    "known_at": "2026-12-26T10:15:43.693Z"
+  },
+  {
+    "id": "PAIR-MECHANISM-DIAGNOSTIC",
+    "venue": "CROSS_VENUE_RESEARCH",
+    "instruments": [
+      "BTC",
+      "ETH"
+    ],
+    "kind": "RETROSPECTIVE_MECHANISM",
+    "qualified": false,
+    "ref": "a8cbac57fc335aedd8c518a38a494d524e7c8ef2",
+    "path": "research/l1-pair-relative-value-20261226/regime-receipt.json",
+    "content_blob_sha": "fcd01451f963ced1a1a57b3a29d10ce1d694d298",
+    "known_at": "2026-12-26T10:15:43.967Z"
+  }
+]
