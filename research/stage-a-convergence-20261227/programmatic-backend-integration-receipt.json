@@ -1,0 +1,158 @@
+{
+  "schema": "DF_FR_PROGRAMMATIC_BACKEND_INTEGRATION",
+  "status": "ACTUAL_LOCAL_RESEARCH_BACKEND_INTEGRATION_SCOPED_PASS",
+  "plan_ref": "9f5e1b7db7d12d4ce6c2b65191a9897c3e9e034f",
+  "code_refs": {
+    "backend.py": "4664e80c3750605cabbfb5f78c18c6bb15c711eb",
+    "test_backend.py": "e63107510d1d0c6c592633685a2aac8631454808"
+  },
+  "prior_source_refs": [
+    "ab66299e4f7e756b2336c9213f6c932ca16e383d",
+    "9c61fb43b9455e12c158a9710479265e1f87e6f4",
+    "1955cc9d7a96ce6110139a66f37d5bee4c3f9b5e"
+  ],
+  "actual": {
+    "cases": 64,
+    "events": 22752,
+    "engine_checks": 44256,
+    "independent_checks": 64704,
+    "logical_output_sha256": "baecbc7d6a8901e55aeb0b8e381efd2d0ed53c19c99d7ad595445746e35dcaac",
+    "two_runs_same_logical_sha": true,
+    "observed_wall_seconds": [
+      7.529820801999961,
+      9.171513978000007
+    ],
+    "jobs": [
+      {
+        "committed": 32,
+        "events": 11424,
+        "independent_checks": 32352,
+        "proxy_order_count": 672,
+        "status": "COMPLETE",
+        "template": "PF_XBTUSD",
+        "total": 32,
+        "unknown_fill_cases": 32,
+        "version": 6,
+        "zero_champion": true
+      },
+      {
+        "committed": 32,
+        "events": 11328,
+        "independent_checks": 32352,
+        "proxy_order_count": 576,
+        "status": "COMPLETE",
+        "template": "PF_ETHUSD",
+        "total": 32,
+        "unknown_fill_cases": 32,
+        "version": 2,
+        "zero_champion": true
+      }
+    ],
+    "transitions": [
+      [
+        "research-btc",
+        "ENQUEUED",
+        "PENDING",
+        0
+      ],
+      [
+        "research-eth",
+        "ENQUEUED",
+        "PENDING",
+        0
+      ],
+      [
+        "research-btc",
+        "WORKER_STARTED",
+        "RUNNING",
+        0
+      ],
+      [
+        "research-eth",
+        "WORKER_STARTED",
+        "RUNNING",
+        0
+      ],
+      [
+        "research-btc",
+        "PAUSE",
+        "PAUSE_REQUESTED",
+        1
+      ],
+      [
+        "research-btc",
+        "CHECKPOINT_ACK",
+        "PAUSED",
+        1
+      ],
+      [
+        "research-btc",
+        "RESUME",
+        "PENDING",
+        1
+      ],
+      [
+        "research-btc",
+        "WORKER_STARTED",
+        "RUNNING",
+        1
+      ],
+      [
+        "research-eth",
+        "COMPLETE",
+        "COMPLETE",
+        32
+      ],
+      [
+        "research-btc",
+        "COMPLETE",
+        "COMPLETE",
+        32
+      ]
+    ],
+    "paused_at": 1,
+    "pause_stable": true,
+    "resumed_complete": true,
+    "duplicate_and_stale_no_change": true,
+    "negative_controls": {
+      "cash_zero_denominator_and_no_closed_trades": true,
+      "negative_rejects": 10
+    },
+    "unauthorized_cookie_and_csrf_denied": true,
+    "wrong_job_denied": true,
+    "unowned_running_projection_unknown": true,
+    "seven_regions_actual_http": true,
+    "reopen_exact": true,
+    "command_count": 3
+  },
+  "private_evidence": {
+    "private_archive_sha256": "68bfb94663902c289700bf79adf8cde168d19f78ae0fc1555a651d69aee6c419",
+    "private_archive_bytes": 583624,
+    "exact_restoration": true,
+    "raw_rows_public": 0
+  },
+  "delivery_classification": {
+    "must_solve": [
+      "Actual program backend connected to Owner private identity/access and control authority (local runtime now demonstrated, hosted identity remains separate).",
+      "Formal complete end-to-end integrated product verification and actual supported market semantics within PRD; independent untouched sample validation remains pending.",
+      "M7/M8 matched full workload formal evaluation, M10 applicable four-cap and risk coverage evidence."
+    ],
+    "objective_unobserved": [
+      "Historical exchange queue priority, counterfactual true fills and impact, unprovided exact deep-book state, exact per-account fee eligibility and unknown prior effective rule records cannot be reverse-inferred from provided data; mark UNKNOWN/HOLD where mandatory evidence missing."
+    ],
+    "stage_B_precision_candidates": [
+      "Further venue cost/latency/drift calibration, empirical spread and depth envelope coverage, deeper execution approximation and cross-market extension beyond the declared qualified scope; may not defer an existing Stage A minimum or claim formal qualification before evidence."
+    ],
+    "fee_note": "Dated Kraken July9 cross-platform tier selects highest of eligible spot volume, futures volume or AOP; no virtual capital automatic VIP; prior fixed rate is scenario not actual account. No additional fee exploration in this round.",
+    "fee_source": "https://blog.kraken.com/product/pro/new-kraken-pro-fee-tiers"
+  },
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "real_orders": 0,
+    "qualified_strategies": 0,
+    "actual_owner_auth_on_new_backend": "NOT_ESTABLISHED",
+    "independent_untouched_OOS": "NOT_RUN"
+  }
+}
