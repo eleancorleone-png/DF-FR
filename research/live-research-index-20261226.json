@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T09:09:24.291Z",
+  "updated_utc": "2026-12-26T09:13:29.580Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -344,6 +344,18 @@
       "ref": "f99d7d3c1970acc36dfee168b8d08143a9709d23",
       "path": "research/l1-current-hyperliquid-feedback-20261226/receipt.json",
       "scope": "Scored pending asset replaced by fixed result before fresh actual observation, 199 exact overlapping completed hours, one new completed hour, 4 research-only matches/no pending current asset, out-of-scope rejected, no candidate/virtual/real orders"
+    },
+    {
+      "name": "Actual 100 distinct native precision jobs on >100k observed snapshots each",
+      "ref": "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+      "path": "research/l1-native-100k-observed-feed-20261226/100-job-receipt.json",
+      "scope": "100/100 actual distinct paths, 12,080,400 book callbacks, 8087 virtual orders/19618 virtual fills, 53,218 independent post-run checks, 736.372s shell; reopen 0 new and private backup restored. All 100 noncash negative. Single numeric goal achieved, formal L3 M7/M8 still partial."
+    },
+    {
+      "name": "Program-enforced effective-time rule boundary",
+      "ref": "b506fd269632174bf8c15305cdb22c3c3e09579b",
+      "path": "research/l1-venue-rule-effective-time-20261226/venue-rule-effective-time-summary.json",
+      "scope": "336 historical resolutions explicitly unknown, 336 declared current-rule counterfactuals, strict historical mode no native call; actual counterfactual native path matches."
     }
   ],
   "active": [
@@ -377,17 +389,18 @@
     },
     {
       "name": "100 distinct native precision workloads",
-      "status": "ACTUAL_EXECUTION_IN_PROGRESS",
+      "status": "ACTUAL_PANEL_COMPLETE_NO_QUALIFICATION",
       "freeze_ref": "b98f0cc212531f5e2f55f3f5471439c834f3a79d",
       "runner_ref": "927961fdd5cdbee70d6618e42af6bbdfe0c4c4a5",
-      "last_observed_progress_ref": "7c343f79eb8c46b946957d215a948a5aee723e01"
+      "last_observed_progress_ref": "7c343f79eb8c46b946957d215a948a5aee723e01",
+      "result_ref": "8b37e200eadff5d067ec4ffe69b9d384da036d0e"
     }
   ],
   "formal": {
     "full_stage_A": "HOLD",
     "stage_B": "NOT_RUN",
     "stage_C": "NOT_AUTHORIZED",
-    "M7_M8": "PARTIAL_SCOPED_EVIDENCE_ONLY",
+    "M7_M8": "NUMERIC_100_TASK_100K_15MIN_SINGLE_SEQUENTIAL_PASS_SCOPED; FORMAL_HOLD_HISTORICAL_RULES_COLD_WARM_PARALLEL",
     "strategy_eligible": 0,
     "real_orders": 0,
     "remaining_specific": {
