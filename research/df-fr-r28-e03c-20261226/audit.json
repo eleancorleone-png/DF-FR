@@ -1,0 +1,40 @@
+{
+  "actual_market_data": false,
+  "formal_m5": "HOLD",
+  "matches": [
+    {
+      "arm": "skip_middle",
+      "prediction_matches": [
+        "change_recognized_only_on_matching_attempt"
+      ],
+      "side": 1
+    },
+    {
+      "arm": "probe_middle",
+      "prediction_matches": [
+        "every_observed_change_resets",
+        "change_recognized_only_on_matching_attempt"
+      ],
+      "side": 1
+    },
+    {
+      "arm": "skip_middle",
+      "prediction_matches": [
+        "change_recognized_only_on_matching_attempt"
+      ],
+      "side": -1
+    },
+    {
+      "arm": "probe_middle",
+      "prediction_matches": [
+        "every_observed_change_resets",
+        "change_recognized_only_on_matching_attempt"
+      ],
+      "side": -1
+    }
+  ],
+  "native_arms": 4,
+  "native_internal_mechanism": "INFERRED_NOT_INSPECTED",
+  "native_order_rows": 10,
+  "status": "PASS_SCOPED_NATIVE_REPRODUCTION_OF_NO_PROBE_COUNTEREXAMPLE"
+}
