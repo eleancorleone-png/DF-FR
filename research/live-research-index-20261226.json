@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T09:46:53.919Z",
+  "updated_utc": "2026-12-26T10:17:51.987Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -422,6 +422,36 @@
       "ref": "7f2428886a9dc11ff8e8aa0f5c3b750b0ae0489b",
       "path": "research/l1-m11-fixed-evidence-readmodel-20261226/readmodel-validation.json",
       "scope": "Ten fixed source records and Git blob hashes; actual read-only projection repeats exactly, 12 deliberate semantic/identity inconsistencies rejected; no live console/deployment or formal M11."
+    },
+    {
+      "name": "Actual novel relative-value hedge proxy",
+      "ref": "87259afd1b3fb596b0b3441bb30921ba93baf466",
+      "path": "research/l1-pair-relative-value-20261226/receipt.json",
+      "scope": "30/30 exact repeats; 120600 hourly accounting checks, 240 independent interval checks; mean reversion negative, opposite control weak and concentration/cost sensitive."
+    },
+    {
+      "name": "Kraken actual disjoint-time counterexample",
+      "ref": "cddd5f855d0de8874250fbb1af4cd344c394b5dc",
+      "path": "research/l1-pair-relative-value-20261226/kraken-transfer-receipt.json",
+      "scope": "1440 completed official daily asset rows; 45/45 exact repeated proxy cases, 10185 ledger checks; opposite control turned negative later; no short feasibility."
+    },
+    {
+      "name": "Actual relative-value mechanism diagnostic",
+      "ref": "a8cbac57fc335aedd8c518a38a494d524e7c8ef2",
+      "path": "research/l1-pair-relative-value-20261226/regime-receipt.json",
+      "scope": "35/35 common extreme days have same signal and outcome sign; not independent market evidence. Three later disjoint nonoverlap events, mean sign reverses."
+    },
+    {
+      "name": "Actual repeated host-reset recovery",
+      "ref": "344406f3ab8afd78f6a44e3ca2e78fab9054aff0",
+      "path": "research/l1-prospective-workspace-recovery-20261226/repeated-host-reset-recovery-actual.json",
+      "scope": "Previous shared workspace absent; both still-future frozen forecasts exact owner-private restore, catalog v3 exact."
+    },
+    {
+      "name": "Actual new research feedback into joint current market refusal",
+      "ref": "f2a1f790f64604da8d1eab80d24b93510db237a4",
+      "path": "research/l1-pair-relative-value-20261226/joint-feedback-receipt.json",
+      "scope": "400 completed hourly candles, two fresh books, 1.61s server-time skew; 1 negative asset match, one context only and one scope refusal; no strategy or orders; 4 immutable records and 0 new on reopen."
     }
   ],
   "active": [
@@ -473,6 +503,11 @@
       "freeze_ref": "6a9093be1e9dd5b0d18fc4e7d79b44be5adf616e",
       "result_ref": "2e387fe26abbe88d93dc0f4ca323307a70d823e8",
       "runner_ref": "a358590dd8da7208af0e2d0228e59d8a37a71983"
+    },
+    {
+      "name": "Zero-qualification follow-up relative value hypothesis",
+      "status": "ACTUAL_RESEARCH_AND_FRESH_JOINT_REFUSAL_COMPLETE_NO_QUALIFICATION",
+      "result_ref": "f2a1f790f64604da8d1eab80d24b93510db237a4"
     }
   ],
   "formal": {
@@ -486,7 +521,7 @@
       "historical_fee_rules": "Current public example is not an authoritative year-long schedule; historical account tier changes and promotions unresolved",
       "historical_margin_and_liquidation": "Native mark funding semantics actually verified and differ from Hyperliquid oracle reference; separated external prior-index proxy, not exact settlement. Historical applicable fee/margin/liquidation truth unestablished.",
       "historical_execution": "Actual native virtual IOC/lifecycle, shared budget and netting on observed 20-level snapshots; historical queue, market reaction and exact fills still unknown; explicit observed tape benchmark.",
-      "formal_acceptance": "L1 actual native historical virtual execution, two-asset research, negative temporal replication, actual prospective score and updated current-market state/refusal now demonstrated; L2 independent qualification and all formal M0–M11/L3 acceptance not established.",
+      "formal_acceptance": "Actual joint market research feedback after no-qualified refusal now adds L1 relative-value, matched opposite control cost/concentration limits, disjoint-time counterexample and joint two-asset source matching; L2/L3 remain not established.",
       "console": "Actual local ten fixed evidence record projection and bounded verification controller; ordinary sandboxed Chromium rendering failed, remote Owner controls and live refresh not established."
     }
   }
