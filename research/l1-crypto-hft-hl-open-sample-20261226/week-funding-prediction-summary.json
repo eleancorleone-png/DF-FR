@@ -1,0 +1,311 @@
+{
+  "explicit_target_timestamp_present": false,
+  "lead_results": [
+    {
+      "daily": [
+        {
+          "day": "2026-12-03",
+          "estimate_beats_fixed": 10,
+          "estimate_beats_lag": 14,
+          "estimate_mae": 7.594347826086957e-08,
+          "fixed_interest_mae": 6.227182608695652e-06,
+          "lag_payment_mae": 8.165865217391304e-06,
+          "n": 23
+        },
+        {
+          "day": "2026-12-04",
+          "estimate_beats_fixed": 4,
+          "estimate_beats_lag": 6,
+          "estimate_mae": 2.43e-08,
+          "fixed_interest_mae": 5.922708333333333e-07,
+          "lag_payment_mae": 1.1162583333333333e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-05",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-06",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-07",
+          "estimate_beats_fixed": 11,
+          "estimate_beats_lag": 15,
+          "estimate_mae": 1.1568333333333333e-07,
+          "fixed_interest_mae": 3.9559e-06,
+          "lag_payment_mae": 2.6005666666666667e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-08",
+          "estimate_beats_fixed": 9,
+          "estimate_beats_lag": 13,
+          "estimate_mae": 1.9754166666666667e-08,
+          "fixed_interest_mae": 1.9458125e-06,
+          "lag_payment_mae": 2.3440458333333334e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-09",
+          "estimate_beats_fixed": 17,
+          "estimate_beats_lag": 22,
+          "estimate_mae": 1.221125e-07,
+          "fixed_interest_mae": 7.30435e-06,
+          "lag_payment_mae": 6.0225875e-06,
+          "n": 24
+        }
+      ],
+      "estimate_beats_fixed": 51,
+      "estimate_beats_lag": 70,
+      "estimate_mae": 5.096467065868263e-08,
+      "fixed_interest_mae": 2.8406299401197604e-06,
+      "lag_payment_mae": 2.8611850299401198e-06,
+      "lead_minutes": 1,
+      "missing": 0,
+      "n": 167
+    },
+    {
+      "daily": [
+        {
+          "day": "2026-12-03",
+          "estimate_beats_fixed": 10,
+          "estimate_beats_lag": 14,
+          "estimate_mae": 2.9929565217391306e-07,
+          "fixed_interest_mae": 6.227182608695652e-06,
+          "lag_payment_mae": 8.165865217391304e-06,
+          "n": 23
+        },
+        {
+          "day": "2026-12-04",
+          "estimate_beats_fixed": 4,
+          "estimate_beats_lag": 6,
+          "estimate_mae": 1.2455416666666666e-07,
+          "fixed_interest_mae": 5.922708333333333e-07,
+          "lag_payment_mae": 1.1162583333333333e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-05",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-06",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-07",
+          "estimate_beats_fixed": 9,
+          "estimate_beats_lag": 14,
+          "estimate_mae": 2.4860833333333334e-07,
+          "fixed_interest_mae": 3.9559e-06,
+          "lag_payment_mae": 2.6005666666666667e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-08",
+          "estimate_beats_fixed": 7,
+          "estimate_beats_lag": 13,
+          "estimate_mae": 1.9329583333333334e-07,
+          "fixed_interest_mae": 1.9458125e-06,
+          "lag_payment_mae": 2.3440458333333334e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-09",
+          "estimate_beats_fixed": 17,
+          "estimate_beats_lag": 21,
+          "estimate_mae": 4.0655833333333335e-07,
+          "fixed_interest_mae": 7.30435e-06,
+          "lag_payment_mae": 6.0225875e-06,
+          "n": 24
+        }
+      ],
+      "estimate_beats_fixed": 47,
+      "estimate_beats_lag": 68,
+      "estimate_mae": 1.8105508982035928e-07,
+      "fixed_interest_mae": 2.8406299401197604e-06,
+      "lag_payment_mae": 2.8611850299401198e-06,
+      "lead_minutes": 5,
+      "missing": 0,
+      "n": 167
+    },
+    {
+      "daily": [
+        {
+          "day": "2026-12-03",
+          "estimate_beats_fixed": 8,
+          "estimate_beats_lag": 14,
+          "estimate_mae": 1.6033565217391304e-06,
+          "fixed_interest_mae": 6.227182608695652e-06,
+          "lag_payment_mae": 8.165865217391304e-06,
+          "n": 23
+        },
+        {
+          "day": "2026-12-04",
+          "estimate_beats_fixed": 2,
+          "estimate_beats_lag": 5,
+          "estimate_mae": 2.780375e-07,
+          "fixed_interest_mae": 5.922708333333333e-07,
+          "lag_payment_mae": 1.1162583333333333e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-05",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-06",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-07",
+          "estimate_beats_fixed": 9,
+          "estimate_beats_lag": 10,
+          "estimate_mae": 9.461e-07,
+          "fixed_interest_mae": 3.9559e-06,
+          "lag_payment_mae": 2.6005666666666667e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-08",
+          "estimate_beats_fixed": 6,
+          "estimate_beats_lag": 11,
+          "estimate_mae": 5.336625e-07,
+          "fixed_interest_mae": 1.9458125e-06,
+          "lag_payment_mae": 2.3440458333333334e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-09",
+          "estimate_beats_fixed": 15,
+          "estimate_beats_lag": 19,
+          "estimate_mae": 1.1071e-06,
+          "fixed_interest_mae": 7.30435e-06,
+          "lag_payment_mae": 6.0225875e-06,
+          "n": 24
+        }
+      ],
+      "estimate_beats_fixed": 40,
+      "estimate_beats_lag": 59,
+      "estimate_mae": 6.325437125748503e-07,
+      "fixed_interest_mae": 2.8406299401197604e-06,
+      "lag_payment_mae": 2.8611850299401198e-06,
+      "lead_minutes": 15,
+      "missing": 0,
+      "n": 167
+    },
+    {
+      "daily": [
+        {
+          "day": "2026-12-03",
+          "estimate_beats_fixed": 7,
+          "estimate_beats_lag": 12,
+          "estimate_mae": 3.0946304347826085e-06,
+          "fixed_interest_mae": 6.227182608695652e-06,
+          "lag_payment_mae": 8.165865217391304e-06,
+          "n": 23
+        },
+        {
+          "day": "2026-12-04",
+          "estimate_beats_fixed": 1,
+          "estimate_beats_lag": 4,
+          "estimate_mae": 2.763541666666667e-07,
+          "fixed_interest_mae": 5.922708333333333e-07,
+          "lag_payment_mae": 1.1162583333333333e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-05",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-06",
+          "estimate_beats_fixed": 0,
+          "estimate_beats_lag": 0,
+          "estimate_mae": 0.0,
+          "fixed_interest_mae": 0.0,
+          "lag_payment_mae": 0.0,
+          "n": 24
+        },
+        {
+          "day": "2026-12-07",
+          "estimate_beats_fixed": 8,
+          "estimate_beats_lag": 9,
+          "estimate_mae": 2.5105e-06,
+          "fixed_interest_mae": 3.9559e-06,
+          "lag_payment_mae": 2.6005666666666667e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-08",
+          "estimate_beats_fixed": 4,
+          "estimate_beats_lag": 9,
+          "estimate_mae": 1.4576625e-06,
+          "fixed_interest_mae": 1.9458125e-06,
+          "lag_payment_mae": 2.3440458333333334e-06,
+          "n": 24
+        },
+        {
+          "day": "2026-12-09",
+          "estimate_beats_fixed": 13,
+          "estimate_beats_lag": 15,
+          "estimate_mae": 2.1587375e-06,
+          "fixed_interest_mae": 7.30435e-06,
+          "lag_payment_mae": 6.0225875e-06,
+          "n": 24
+        }
+      ],
+      "estimate_beats_fixed": 33,
+      "estimate_beats_lag": 49,
+      "estimate_mae": 1.346434730538922e-06,
+      "fixed_interest_mae": 2.8406299401197604e-06,
+      "lag_payment_mae": 2.8611850299401198e-06,
+      "lead_minutes": 30,
+      "missing": 0,
+      "n": 167
+    }
+  ],
+  "official_payments": 168,
+  "provider_snapshot_rows": 20063,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Single available nonrepresentative historical week; provider describes field as next hourly payment estimate; inferred alignment, collector receipt and event time strictly before nominal boundary; no actual prospective prediction, strategy, trading or account data. Baseline lag payment assumes historical publication availability; not verified. CC BY-NC 4.0.",
+  "status": "L1_HISTORICAL_PROVIDER_FUNDING_ESTIMATE_ALIGNMENT"
+}
