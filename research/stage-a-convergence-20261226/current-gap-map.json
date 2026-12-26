@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "175058e249194d5a3480a5b0ae2900f1312aef61",
+  "previous_map_ref": "9c28a5812d9ffcb63efa2d0715171e37ef0a87d7",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -30,13 +30,14 @@
     {
       "id": "M2",
       "status": "PARTIAL_ACTUAL_SIZE_COST_CALIBRATION",
-      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page.",
+      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained.",
       "remaining": "Actual fills/queue/impact, aggregate semantics and later failing cost envelope, independently qualified retained calibration. No orderbook restoration from truncated page.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
         "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
         "a6b6f47d47813d94b8d89bc24ed6ae64fd981d2e",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "d8645618cf89e8a8f8b3e6546cc1fd3a58c499d6"
       ]
     },
     {
@@ -135,13 +136,14 @@
     },
     {
       "id": "M11",
-      "status": "LOCAL_RUNNING_HTTP_CONTROL_PARTIAL_REMOTE_HOLD",
-      "observed": "Actual running process pause/resume/terminate, 100 real prior native outputs restored and direct audit, crash unknown state; seven-domain local HTTP form control exercised using synthetic authenticated test identity.",
-      "remaining": "Actual private Owner route and real mobile/desktop render, real authenticated identity and backend binding plus full M11 acceptance. Owner private test approval pending.",
+      "status": "SCOPED_HOSTED_OWNER_SYNTHETIC_CONTROL_PASS_FORMAL_HOLD",
+      "observed": "Actual running process pause/resume/terminate, 100 real prior native outputs restored and direct audit, crash unknown state; seven-domain local HTTP form control exercised using synthetic authenticated test identity. Owner-only hosted sign-in, actual D1 32/32 complete and 1/32 terminated, 33 unique outputs; pause at 2 and resume; reopen exact.",
+      "remaining": "Physical Android render and actual research backend authority/binding unverified; full M11 formal acceptance remains HOLD.",
       "refs": [
         "07ebc39edf542936ca4d5ceccb09a111219c1e8e",
         "50e67b89bd0e5b4aa3ae141521003bde03cc92f0",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "9b773bf3bb4508eb973a1032455092a5f1391344"
       ]
     },
     {
@@ -162,5 +164,5 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Formal data/contract applicability and actual observed execution envelope, private console approval if received, formal isolation and integrated native workflow. Do not insist on positive strategies or repeat completed benchmark without new evidence."
+  "next_independent_work": "Formal data and rule applicability, independent verification, actual native integrated workflow and historical execution envelope. Physical handset check is distinct. No new strategy family mandatory during convergence."
 }
