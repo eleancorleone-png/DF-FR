@@ -1,0 +1,33 @@
+{
+  "id": "MRL-01E-BINANCE-HOURLY",
+  "raw_rows_public": 0,
+  "scope": "retrospective forecast only; no real orders, no strategy qualification",
+  "series": [
+    {
+      "asset": "BTC",
+      "baseline_mae": 0.003154089240796357,
+      "ci": [
+        -7.614582985373733e-05,
+        0.00011313465472158347
+      ],
+      "decision": "UNRESOLVED",
+      "delta": 1.68542069503177e-05,
+      "input_sha256": "685950d060b6a819c8831d4f3064c7517237901d1e9190940031319c1228f9cc",
+      "n": 480,
+      "rolling_mae": 0.0031372350338460396
+    },
+    {
+      "asset": "ETH",
+      "baseline_mae": 0.0034636390478864384,
+      "ci": [
+        -8.492373609419422e-06,
+        0.00027414425215451616
+      ],
+      "decision": "UNRESOLVED",
+      "delta": 0.00012016529468661713,
+      "input_sha256": "78558bba89323c271cf621ae3105d0649cf25416f7ebea7425d4928714c20f8e",
+      "n": 480,
+      "rolling_mae": 0.0033434737531998215
+    }
+  ]
+}
