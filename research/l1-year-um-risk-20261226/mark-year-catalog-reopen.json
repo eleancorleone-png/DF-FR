@@ -1,0 +1,18 @@
+{
+  "associated_funding_events": 1095,
+  "duplicates": 8760,
+  "hour_open_differs": 262,
+  "maximum_offset_ms": 26,
+  "merged_mark_hours": 8760,
+  "missing_hours": 0,
+  "new": 0,
+  "original_monthly_rows": 8736,
+  "outside_but_in_prior_range": 1,
+  "outside_current_hour_range": 1,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Monthly and daily verified originals retain separate row provenance; hourly mark discrepancy is not corrected by guessing settlement prices; official associated price remains funding reference. Binance Vision CC BY-NC-SA 4.0.",
+  "separate_daily_rows": 24,
+  "status": "L1_YEAR_MARK_SOURCE_GAP_RECONCILED",
+  "unaligned_events": 576
+}
