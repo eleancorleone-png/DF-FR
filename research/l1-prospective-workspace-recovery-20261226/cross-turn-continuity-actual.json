@@ -1,0 +1,17 @@
+{
+  "status": "ACTUAL_SCOPED_CROSS_TURN_RECOVERY_AND_PROCESS_CONTINUATION",
+  "prior_scope_receipt": "5067ecc13fdbf3a5f738a429aab5bc8cc85ba78",
+  "prior_scope_checked": "R27-Q12 existing actual earlier reattachment proof did not establish durability across reprovisioning",
+  "failure_ref": "87184e4e682c510d4fd67d6a0994bed3ac6c00f8",
+  "failure_observed": "2026-12-26T08:09:02Z, registered cloud environment reattached; former scratch private inputs unavailable",
+  "recovery_manifest_ref": "7df83aceaebb9b8e0b0384a75256c364f15f2926",
+  "new_pre_target_retained_ref": "06d1d579c9c30b036f90d740579756fa0d7ff340",
+  "real_after_target_score_ref": "fd954e2cd6211791d59b9a5749c8d8b330407c76",
+  "completed_score_private_restore_ref": "c3601ab4b5d021e423196d6e25c2af99a3a0c2f0",
+  "native_panel_ref": "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+  "observed_actual_reattach": "2026-12-26T09:01:27Z, owner-private forecast hash matched; executing actual 100-job panel already held 4 immutable completed files and original process remained available",
+  "actual_native_panel_completed": 100,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Actual temporary-scratch failure is not contradicted by earlier bounded retention proof. Owner-private Library checkpoints restored byte-exact. A later genuine clock wake and reattach retained existing shared data and actual worker progress; no proof of continuous host availability or universal durability, no exact wake latency measurement."
+}
