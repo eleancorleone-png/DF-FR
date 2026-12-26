@@ -1,0 +1,18 @@
+{
+  "actual_market_observations": 4,
+  "availability_unknown": 4,
+  "duplicates": 8,
+  "matched_pending_research": 2,
+  "new": 0,
+  "not_yet_known": 2,
+  "out_of_scope": 8,
+  "qualification_mutation_rejected": 1,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "research_assets": 4,
+  "scope": "Retrospective actual observation scope matching; unknown asset availability is explicit, not assumed known at historical observation; not authoritative registry/trusted time, no ESA or execution.",
+  "scope_dispositions": 16,
+  "status": "L1_REAL_RESEARCH_ASSET_SCOPE_MATCH_V3",
+  "virtual_orders": 0
+}
