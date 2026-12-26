@@ -1,0 +1,15 @@
+{
+  "attribution_records": 1680,
+  "duplicates": 1680,
+  "funding_attributions": 672,
+  "native_fill_attributions": 8,
+  "net_account_negative": 4,
+  "ownership_relabels_without_native_orders": 320,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "recorded_new": 0,
+  "scenarios": 4,
+  "scope": "Two research labels share one native virtual account; mark-to-market increments attributed to prior owner, actual fee and funding flows exactly once, ownership relabel not a fill or separate cash. Matching native terminal observed equity, not independent sleeve NAV or actual market profit.",
+  "status": "L1_NETTED_NATIVE_ACCOUNT_ATTRIBUTION_RECONCILED",
+  "terminal_matches": 4
+}
