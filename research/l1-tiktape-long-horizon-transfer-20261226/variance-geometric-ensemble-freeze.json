@@ -1,0 +1,9 @@
+{
+  "status": "FROZEN_THEORY_GUIDED_RISK_PROXY_DIAGNOSTIC",
+  "prior_result_ref": "f59aece61785a2fead842b164ddfe5169165fd26",
+  "hypothesis": "QLIKE(y,h) is convex as a function of log(h): second derivative y exp(-log h)>0. Equal geometric mean of two positive forecasts cannot exceed their mean QLIKE pointwise, but may lose to either. Evaluate no-tuning equal geometric mean of existing expanding and seven-day forecasts on exactly the 692 valid prior-only target observations.",
+  "outcome": "Check pointwise convex inequality (numerical tolerance 1e-12), compare QLIKE/MAE/MSE versus both existing models by asset and fixed period, count when both beaten. No tuned weight, no replacement of already frozen prospective predictions, no OOS claim.",
+  "scope": "Exploratory same examined source; financial risk proxy only, no trading.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
