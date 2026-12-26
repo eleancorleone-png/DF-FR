@@ -1,0 +1,59 @@
+{
+  "agreement": true,
+  "formal_stage_A": "HOLD",
+  "freeze_ref": "992fd21bdadb29f45e0dd847fcbcbe2584e5b78f",
+  "observed_target_utc": "2026-12-26T12:00:00+00:00",
+  "pre_and_post_sources": 8,
+  "private_comparison_sha256": "f237446d72a290130bc238224ca6c0d47b8a0a8a1e8a77c9c96269646036d859",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "asset": "PF_XBTUSD",
+      "checks": {
+        "post_history_11_present": true,
+        "post_history_12_present": true,
+        "post_history_rates_distinct": true,
+        "post_matches_post_11": false,
+        "post_matches_post_12": true,
+        "pre_history_11_matches_post": true,
+        "pre_history_12_present": false,
+        "pre_matches_post_11": true,
+        "pre_matches_post_12": false,
+        "ticker_rate_changed": true
+      },
+      "post_history_server_utc": "2026-12-26T12:07:21.709000+00:00",
+      "post_ticker_server_utc": "2026-12-26T12:07:19.146000+00:00",
+      "pre_history_server_utc": "2026-12-26T11:45:40.237000+00:00",
+      "pre_ticker_server_utc": "2026-12-26T11:45:37.536000+00:00",
+      "verdict": "SUPPORTS_START_LABEL_SCOPED_CURRENT_BOUNDARY"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "checks": {
+        "post_history_11_present": true,
+        "post_history_12_present": true,
+        "post_history_rates_distinct": true,
+        "post_matches_post_11": false,
+        "post_matches_post_12": true,
+        "pre_history_11_matches_post": true,
+        "pre_history_12_present": false,
+        "pre_matches_post_11": true,
+        "pre_matches_post_12": false,
+        "ticker_rate_changed": true
+      },
+      "post_history_server_utc": "2026-12-26T12:07:26.770000+00:00",
+      "post_ticker_server_utc": "2026-12-26T12:07:23.576000+00:00",
+      "pre_history_server_utc": "2026-12-26T11:45:46.904000+00:00",
+      "pre_ticker_server_utc": "2026-12-26T11:45:43.750000+00:00",
+      "verdict": "SUPPORTS_START_LABEL_SCOPED_CURRENT_BOUNDARY"
+    }
+  ],
+  "scope": "Exact Decimal ticker fundingRate versus historical fundingRate at 11:00 and 12:00; no scale normalization. One real boundary, publication times only bracketed by captures, does not establish past version, location/account applicability, exact accrual or actual trade.",
+  "status": "L1_ACTUAL_PROSPECTIVE_FUNDING_TIME_BOUNDARY",
+  "private_bundle_sha256": "6c251e71b128e651566874dab7998d438ecb794daa8717e3ce9ad51e481a3634",
+  "actual_private_restore_exact": true,
+  "actual_summary_repeated_exact": true,
+  "result": "SUPPORTS_START_LABEL_CURRENT_BTC_ETH_ONE_BOUNDARY",
+  "conclusion": "For both exact public markets the ticker current rate before noon matched the 11:00 historical row; after noon current rate matched new 12:00 row, not old. Distinct values and pre-absence/post-presence of 12:00 row support period start labeling at this observed current boundary, consistent with prior row_t virtual funding convention. No normalization or hindsight tuning. It does not establish exact publication instant or historical regime continuity; keep historical rule and independent acceptance HOLD."
+}
