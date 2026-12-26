@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPED_NATIVE_TIMER_REAL_OBSERVED_GAP_FAIL_CLOSED",
+  "refs": {
+    "select-native-gap-timer-inputs.py": "311202734f72f33e689bbacb602849ea190dd15e",
+    "native-gap-timer-inputs-summary.json": "a437914985459cc4c8ed65c5a3048b5e60fcda18",
+    "native-gap-timer-control.py": "cf285f21e98e9e6e02d721190dc63ff87ca1f4f9",
+    "native-gap-timer-summary.json": "ecdfdc3793d14e6cfbe48393d0abfda00228adf2",
+    "native-gap-timer-repeat-summary.json": "06490484a392f150fb7ba0f03913fd3231cbbe8a"
+  },
+  "private_sha256": "2d90d71b578eea38af0e45a135a2d11185a2cadbe541c69abc32207900f6c05d",
+  "byte_exact_repeat": true,
+  "actual_source_book_callbacks": 7,
+  "actual_clock_callbacks": 8,
+  "stale_or_missing_controls": 4,
+  "fresh_controls": 4,
+  "native_virtual_orders": 4,
+  "invalid_orders": 0,
+  "scope": "Real provider gap date diagnostic, actual original receive/exchange times and native clock. Rare cases selected in advance from source diagnosis; no market order truth, no qualification.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
