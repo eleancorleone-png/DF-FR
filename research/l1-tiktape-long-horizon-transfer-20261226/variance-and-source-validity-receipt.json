@@ -1,0 +1,25 @@
+{
+  "status": "L1_ACTUAL_SOURCE_ANOMALY_AND_MIXED_RISK_RULE_TRANSFER",
+  "prior_freeze_ref": "c7c183c11f9f12d9373dbb9591753933df726d0f",
+  "refs": {
+    "variance-rule-transfer-v1-negative.py": "bf59c9fc89818cfd2c3728b1a749f4c1834c780f",
+    "variance-rule-transfer-v2.py": "c45dd00a5eb49ef7fd8dab52bbdd7c64bf78f4da",
+    "variance-rule-transfer-v2-summary.json": "adb0536461657d6b759e276e392dc318015eff79",
+    "source-zero-volume-sensitivity.py": "df02a1f0c37dbaf60dd16d02d5a6d9c8ca2e1237",
+    "source-zero-volume-sensitivity-summary.json": "2023ec2013a0955761011074b85571b6779eb40b"
+  },
+  "source_anomaly": "BTC 2026-03-31 zero open-close variance proxy; 23 zero-volume hours, exact cause not established. First strict variance run failed. Revised eligibility excludes invalid target and missing contiguous prior week; preserves negative.",
+  "valid_forecast_pairs": 692,
+  "warmup": 30,
+  "invalid_or_history_missing": 8,
+  "btc_all_candidate_qlike": 0.5018369779577824,
+  "btc_all_baseline_qlike": 0.5123860884541585,
+  "eth_all_candidate_qlike": 0.5568675070497514,
+  "eth_all_baseline_qlike": 0.516671211165958,
+  "later_qlike_worse_both": true,
+  "proxy_economic_group_sign_changes_after_excluding_anomaly_and_next_day": 0,
+  "attribution": "Hyperliquid OHLCV sample by TikTape (tiktape.xyz); CC BY 4.0; source market data Hyperliquid.",
+  "scope": "Actual earlier historical risk proxy, no independent external publication timestamp or independent OOS. Same source holder economic conclusions unaffected by conservative anomaly sensitivity; no trading or qualification.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
