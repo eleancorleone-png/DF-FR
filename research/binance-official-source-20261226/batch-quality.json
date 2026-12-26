@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "first_day": "2026-11-01",
+      "gaps": 0,
+      "header_present": false,
+      "interval_minutes": 60,
+      "market": "SPOT",
+      "name": "spot-BTC-1h-Nov",
+      "published_checksum_verified": true,
+      "rows": 720,
+      "sha256": "685950d060b6a819c8831d4f3064c7517237901d1e9190940031319c1228f9cc",
+      "status": "PASS_SCOPED",
+      "symbol": "BTCUSDT",
+      "timestamp_unit": "microseconds",
+      "unique": 720,
+      "zero_volume_rows": 0,
+      "zip_bytes": 42384
+    },
+    {
+      "first_day": "2026-11-01",
+      "gaps": 0,
+      "header_present": false,
+      "interval_minutes": 60,
+      "market": "SPOT",
+      "name": "spot-ETH-1h-Nov",
+      "published_checksum_verified": true,
+      "rows": 720,
+      "sha256": "78558bba89323c271cf621ae3105d0649cf25416f7ebea7425d4928714c20f8e",
+      "status": "PASS_SCOPED",
+      "symbol": "ETHUSDT",
+      "timestamp_unit": "microseconds",
+      "unique": 720,
+      "zero_volume_rows": 0,
+      "zip_bytes": 40039
+    },
+    {
+      "first_day": "2026-12-20",
+      "gaps": 0,
+      "header_present": true,
+      "interval_minutes": 1,
+      "market": "USD_M_PERP",
+      "name": "um-BTC-1m-Dec20",
+      "published_checksum_verified": true,
+      "rows": 1440,
+      "sha256": "b4a2a8a12fcbeaf1b2c9789c93a8d91ed76acf103b0c39c258be58e9eee8888e",
+      "status": "PASS_SCOPED",
+      "symbol": "BTCUSDT",
+      "timestamp_unit": "milliseconds",
+      "unique": 1440,
+      "zero_volume_rows": 0,
+      "zip_bytes": 61521
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "status": "PASS_SCOPED"
+}
