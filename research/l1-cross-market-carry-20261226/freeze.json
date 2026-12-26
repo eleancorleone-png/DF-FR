@@ -1,0 +1,28 @@
+{
+  "status": "L1_FIXED_STRUCTURAL_FUNDING_CARRY_PROXY",
+  "question": "Do actual hourly perpetual funding receipts dominate price-basis drift and hypothetical transaction costs in a fixed same-asset quantity hedge, without assuming true arbitrage or liquidation-free accounts?",
+  "sources": {
+    "spot": "Kraken official public daily XBTUSD/ETHUSD fixed private capture, receipt cddd5f855d0de8874250fbb1af4cd344c394b5dc",
+    "perpetual": "TikTape CC BY4 fixed source receipt 87259afd1b3fb596b0b3441bb30921ba93baf466",
+    "public_sources_only": true
+  },
+  "literature": [
+    {
+      "url": "https://www.bis.org/publications/working-paper-1087-crypto-carry",
+      "role": "spot-long/futures-short carry concept and limits to arbitrage; dated futures not identical to perpetuals"
+    },
+    {
+      "url": "https://arxiv.org/abs/2212.06888",
+      "role": "perpetual pricing and costs; no guaranteed term convergence"
+    }
+  ],
+  "periods": [
+    "2025-11-01 to 2026-02-01 exclusive",
+    "2026-02-01 to 2026-05-01 exclusive",
+    "2026-05-01 to 2026-08-01 exclusive",
+    "2026-08-01 to 2026-11-01 exclusive",
+    "2025-11-01 to 2026-11-01 exclusive (overlapping aggregate diagnostic)"
+  ],
+  "protocol": "Each asset/period independent $10000 virtual account. Same base quantity q=0.5*initial/(spot_open+perp_open), long spot-only proxy or long spot/short perp fixed until final daily close. No rebalancing, leverage expansion, or future rate filtering. Cash comparator. Actual hourly funding applied to prior hourly perp close proxy for held short after entry-hour event through final hour, not actual oracle. Entry/close at daily open/final close, asynchronous cross-venue quote and USDC/USD treated equal proxy. Fee scenarios 0/4.5/10/25 bps per leg gross turnover, fixed not historical Kraken or Hyperliquid fees. Separate underlying price changes, basis, funding, fees, net. Report sampled daily marks plus adverse perpetual-only excursion against 0.25 initial assigned virtual reserve, independently account for inability to transfer cross-venue collateral; this diagnostic is not liquidation truth. Zero-volume source anomaly note; do not reinterpret later information as entry state.",
+  "limits": "Retrospective reused market time, no price or funding guarantees, no transfer/borrow/custody/USDC conversion/margin rule truth, no actual account operation, no strategy qualification."
+}
