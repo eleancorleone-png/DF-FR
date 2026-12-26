@@ -1,0 +1,23 @@
+{
+  "status": "FROZEN_EXPLORATORY_VARIANCE_RULE_TRANSFER",
+  "note": "Rule is same as preregistered Kraken new forecast: previous seven complete UTC days excluding immediately prior day versus all available previous complete days, excluding immediately prior day. This new older source is price proxies, not actual executable returns.",
+  "source_ref": "f6950009834b4549db3c3de4da42268609e5fc6b",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "target": "daily sum of squared hourly log(close/open), strictly past observations only, minimum 14 complete earlier days after one day exclusion",
+  "metrics": [
+    "QLIKE",
+    "absolute error",
+    "squared error"
+  ],
+  "periods": [
+    "earlier Nov-Apr",
+    "later May-Oct"
+  ],
+  "scope": "Same long-horizon dataset already used for economic proxy evaluation, not an independent final holdout; fixed rule and metrics no fitting or tuning, no strategy or price forecast efficacy claim.",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "existing_rule_path": "research/l1-prospective-workspace-recovery-20261226/prospective-variance-new-receipt.json"
+}
