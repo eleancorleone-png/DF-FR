@@ -1,0 +1,17 @@
+{
+  "build_seconds": 60.50321848800013,
+  "canonical_readback_sha256": "311b086b2d97a50c9fe98c7c0a6cea51cf09c0c2c2b1eca06b17d82a1377507a",
+  "canonical_source_sha256": "311b086b2d97a50c9fe98c7c0a6cea51cf09c0c2c2b1eca06b17d82a1377507a",
+  "catalog_bytes": 34219188,
+  "chunk_count": 7,
+  "exact_roundtrip_count": 120804,
+  "files": 8,
+  "native_full_20_level_snapshots": 120804,
+  "paid_funding_update_records": 168,
+  "peak_rss_kib": 601860,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Private native Parquet catalog exact roundtrip of genuinely observed depth and funding data, no reconstructed exchange queue or historical fill/fee/settlement proof.",
+  "status": "L1_NATIVE_CATALOG_FULL_OBSERVED_DEPTH_ROUNDTRIP",
+  "total_seconds": 81.6447700180006
+}
