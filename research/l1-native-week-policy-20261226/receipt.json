@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SCOPED_NATIVE_WEEK_POLICY_RESEARCH_ZERO_CHAMPION",
+  "source": "Recovered exact pinned CC BY-NC 4.0 full provided Hyperliquid BTC week, official funding history exact, 168 prior observed half-hour decisions",
+  "runtime": "nautilus-trader 2.0.0rc11",
+  "refs": {
+    "recover-week-inputs.py": "44222f29bd5f44e7ff204351dd13dccfc2489aab",
+    "recover-week-inputs-summary.json": "c0eae9ae53ea061315a7bf6d0e4cd2bbc2fd5771",
+    "select-native-week-strategy-inputs-v1-negative.py": "e7d9d3dd038acf9e60a60767115e0ac2c31d4c48",
+    "select-native-week-strategy-inputs.py": "22a01593b3b93a6ce6ee97da3a97e99b8fbd7629",
+    "native-week-strategy-inputs-summary.json": "b24a0fbf400f783a0d10161ac5e4dc2472bfd229",
+    "native-week-strategy-research.py": "a5a59d32bcfbaeeb47e135928392e4b4043b8410",
+    "native-week-strategy-full-summary.json": "c6288bbe1a52c39463b1ab4753aaf8b88b994ae1",
+    "native-week-strategy-repeat-summary.json": "e5144f09aa958413d497fb254a3753321a0e6ed4",
+    "native-week-observed-risk-readmodel.py": "8713931c3a15b3bc22f1780ae0d32fa91020e1e7",
+    "native-week-observed-risk-summary.json": "da2edf398080ec09bdd1b979afdf77da1a5075cf"
+  },
+  "private_sha256": "a2a9ebf09d1ddb1a99e62b0b2de26f753c7ab6c49c6840ffeb484ef6e0f0d8fd",
+  "byte_exact_repeat": true,
+  "scenarios": 16,
+  "virtual_orders": 653,
+  "virtual_fills": 2045,
+  "independent_funding_and_fill_checks": 4733,
+  "noncash_negative": 12,
+  "cash_flat": 4,
+  "qualified_strategies": 0,
+  "source_gap_handling": "All fixed hourly book samples available; disclosed source gaps remain, one initial missing prior funding reference while flat.",
+  "scope": "Frozen same day policy definitions applied without tuning to full data-provider week which includes previously explored day; actual native simulated fills and external single prior-index oracle-proxy wallet, feedback into subsequent sizing; no independent OOS, exact fee history, exchange settlement, continuous risk or real trading proof.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
