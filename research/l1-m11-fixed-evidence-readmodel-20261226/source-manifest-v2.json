@@ -1,0 +1,87 @@
+{
+  "baseline": {
+    "path": "research/l1-native-100k-observed-feed-20261226/100-job-receipt.json",
+    "ref": "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+    "sha": "78c6946e0661922bcf1e2a7f03b923cc0b1a7a66"
+  },
+  "carry": {
+    "path": "research/l1-cross-market-carry-20261226/receipt.json",
+    "ref": "7a25402c18b79d9316e2b73272fb5f389fd1e968",
+    "sha": "9a3744b6baf263e72fba033dad5162263c15d546"
+  },
+  "carryforecast": {
+    "path": "research/l1-cross-market-carry-20261226/next-day-freeze-receipt.json",
+    "ref": "911e049812edb41ac4bf4335f8922f46452b77c4",
+    "sha": "8f10b6bf3996b883c41440eed1f4f68d5fe7e0eb"
+  },
+  "catalog": {
+    "path": "research/l1-native-catalog-20261226/native-catalog-100-parallel-actual.json",
+    "ref": "2e387fe26abbe88d93dc0f4ca323307a70d823e8",
+    "sha": "cb4dae5e0cee866f8a41d4486d099c3a98d8fe8f"
+  },
+  "current": {
+    "path": "research/l1-current-hyperliquid-feedback-20261226/receipt.json",
+    "ref": "f99d7d3c1970acc36dfee168b8d08143a9709d23",
+    "sha": "6abb9923386938a86e5651faf732adddb8280d80"
+  },
+  "funding": {
+    "path": "research/l1-prospective-workspace-recovery-20261226/hl-funding-20261226-0900-score.json",
+    "ref": "fd954e2cd6211791d59b9a5749c8d8b330407c76",
+    "sha": "931fb13ea9fffb9149913520732c4564c7cc7c09"
+  },
+  "index": {
+    "path": "research/live-research-index-20261226.json",
+    "ref": "cb5e5362f8797d38677236da3829454ceda85630",
+    "sha": "e7bfb24daf8841e90a97a3b09d6f0d5e4bf5014c"
+  },
+  "joint": {
+    "path": "research/l1-pair-relative-value-20261226/joint-feedback-receipt.json",
+    "ref": "f2a1f790f64604da8d1eab80d24b93510db237a4",
+    "sha": "3cc9394d11479cdf59206c6d269c63461224b15a"
+  },
+  "joint_actual": {
+    "path": "research/l1-pair-relative-value-20261226/joint-first-summary.json",
+    "ref": "ff7ac7e7ce74ae5243eb5b7053c67f50e50c9be3",
+    "sha": "ebf0bf51030abb49295d71c858b22285a6704789"
+  },
+  "long": {
+    "path": "research/l1-tiktape-long-horizon-transfer-20261226/receipt.json",
+    "ref": "23107161ada9bdc7d75c700c2bc626c63e62c694",
+    "sha": "06040a492c798d5b29100527c657f15a3513a80a"
+  },
+  "navigation": {
+    "path": "research/stage-a-evidence-navigation-20261226.json",
+    "ref": "175058e249194d5a3480a5b0ae2900f1312aef61",
+    "sha": "164a0a0760f5842822a707bb6adc426df9c1e0aa"
+  },
+  "pair": {
+    "path": "research/l1-pair-relative-value-20261226/receipt.json",
+    "ref": "87259afd1b3fb596b0b3441bb30921ba93baf466",
+    "sha": "328f7bb67c18a84d3ba11711878bb7b31caa61ab"
+  },
+  "regime": {
+    "path": "research/l1-pair-relative-value-20261226/regime-receipt.json",
+    "ref": "a8cbac57fc335aedd8c518a38a494d524e7c8ef2",
+    "sha": "fcd01451f963ced1a1a57b3a29d10ce1d694d298"
+  },
+  "risk": {
+    "path": "research/l1-native-week-policy-20261226/native-week-observed-risk-summary.json",
+    "ref": "da2edf398080ec09bdd1b979afdf77da1a5075cf",
+    "sha": "3bd03ff963a30d279334ab1b262fb7287125a1f4"
+  },
+  "rules": {
+    "path": "research/l1-venue-rule-effective-time-20261226/venue-rule-effective-time-summary.json",
+    "ref": "b506fd269632174bf8c15305cdb22c3c3e09579b",
+    "sha": "2235b7bf65af777ca7aacb44a3e3642bd66f5dd3"
+  },
+  "transfer": {
+    "path": "research/l1-pair-relative-value-20261226/kraken-transfer-receipt.json",
+    "ref": "cddd5f855d0de8874250fbb1af4cd344c394b5dc",
+    "sha": "f8406ece93daec085671e5aaa900029eca033ac7"
+  },
+  "week": {
+    "path": "research/l1-native-week-policy-20261226/receipt.json",
+    "ref": "5640be45a1cf1c41c84d7ff14b765fd70e1959c4",
+    "sha": "c627b50e67ee9e5c0a6e311e30833112b7e239f9"
+  }
+}
