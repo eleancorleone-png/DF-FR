@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_ACTUAL_NATIVE_STREAMING_WORKER_COMPARISON",
+  "streaming_probe": {
+    "native-week-5s-streaming-probe.py": "44a637c887b230d9d7b690e008b2eb82ef034aa6",
+    "native-week-5s-streaming-smoke-summary.json": "8118b31556e949296b23e47321cee2cdf372ffaa",
+    "native-week-5s-streaming-smoke-time.txt": "465a6e836bb8b1c4fedb20bb1972b1955a474262"
+  },
+  "official_reference": "https://nautilustrader.io/docs/latest/concepts/backtesting/apis-and-runs/",
+  "same_source": "120804 sampled genuine observed book snapshots, 168 actual funding events, fixed hourly decisions; validated exact sparse outputs",
+  "fixed_jobs": [
+    {
+      "policy": "trend",
+      "capital": 1000
+    },
+    {
+      "policy": "trend",
+      "capital": 1000000
+    },
+    {
+      "policy": "reversion",
+      "capital": 1000
+    },
+    {
+      "policy": "reversion",
+      "capital": 1000000
+    }
+  ],
+  "worker_counts": [
+    1,
+    2,
+    4
+  ],
+  "isolation": "Separate multiprocessing spawn workers, one native engine per task, manually streamed 20k batches; official documentation recommends spawn process pool. No concurrent engines in same process across threads, no fork of logger.",
+  "verification": "Exact native full result content against independently fixed 100-job panel prior outputs, actual process count, elapsed wall incl worker startup and source verification, aggregate RSS sampling, failures retained. Distinct 4 jobs, repeated across 1/2/4, not 100 paths or formal L3 proof.",
+  "resource": "One actual streaming job peak 500240 KiB, host memory observed 9.7GiB; four workers within measured estimate, monitor real RSS, abort if process error or resource pressure",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
