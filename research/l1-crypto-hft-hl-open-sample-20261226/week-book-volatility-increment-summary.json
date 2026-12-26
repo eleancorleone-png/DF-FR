@@ -1,0 +1,95 @@
+{
+  "later_hours": 66,
+  "missing_hour_pairs": 11,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "daily": [
+        {
+          "day": "2026-12-07",
+          "mae": 3.8319197991701786e-05,
+          "n": 22,
+          "qlike": 0.10364686340871754
+        },
+        {
+          "day": "2026-12-08",
+          "mae": 3.4038688423074055e-05,
+          "n": 22,
+          "qlike": 0.24634564460643976
+        },
+        {
+          "day": "2026-12-09",
+          "mae": 8.127839646975471e-05,
+          "n": 22,
+          "qlike": 0.9038774071216142
+        }
+      ],
+      "model": "lagged_mark_variance",
+      "overall": {
+        "mae": 5.1212094294843516e-05,
+        "n": 66,
+        "qlike": 0.4179566383789239
+      }
+    },
+    {
+      "daily": [
+        {
+          "day": "2026-12-07",
+          "mae": 5.42087472556033e-05,
+          "n": 22,
+          "qlike": 0.1278310491167183
+        },
+        {
+          "day": "2026-12-08",
+          "mae": 5.6894659986159725e-05,
+          "n": 22,
+          "qlike": 0.31302468702719977
+        },
+        {
+          "day": "2026-12-09",
+          "mae": 8.697965208198283e-05,
+          "n": 22,
+          "qlike": 0.46300469803651684
+        }
+      ],
+      "model": "ridge_lag_only",
+      "overall": {
+        "mae": 6.60276864412486e-05,
+        "n": 66,
+        "qlike": 0.3012868113934782
+      }
+    },
+    {
+      "daily": [
+        {
+          "day": "2026-12-07",
+          "mae": 5.0333331234481135e-05,
+          "n": 22,
+          "qlike": 0.11705678470966446
+        },
+        {
+          "day": "2026-12-08",
+          "mae": 5.535646987250156e-05,
+          "n": 22,
+          "qlike": 0.3058815272276696
+        },
+        {
+          "day": "2026-12-09",
+          "mae": 8.63712534222179e-05,
+          "n": 22,
+          "qlike": 0.46442335694300135
+        }
+      ],
+      "model": "ridge_lag_plus_book",
+      "overall": {
+        "mae": 6.402035150973353e-05,
+        "n": 66,
+        "qlike": 0.2957872229601118
+      }
+    }
+  ],
+  "scope": "Fixed 4/3 UTC day split, ridge alpha=10, same source and previously explored week, mark proxy variance not tradable return, no independent holdout or evidence of profit. Feature uses strictly prior received book and mark; missing hours rejected, no model tuning on later partition.",
+  "status": "L1_EXPLORATORY_MARK_VARIANCE_BOOK_COVARIATE_TRANSFER",
+  "training_hours": 89
+}
