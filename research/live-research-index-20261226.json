@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T11:27:20.513Z",
+  "updated_utc": "2026-12-26T11:27:57.500Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -548,6 +548,12 @@
       "ref": "9b773bf3bb4508eb973a1032455092a5f1391344",
       "path": "research/stage-a-convergence-20261226/private-owner-console-pilot-receipt.json",
       "scope": "Actual owner-only identity and durable synthetic job control: pause at 2, resume complete 32, termination at 1, 33 unique outputs; handset pending."
+    },
+    {
+      "name": "Convergence gap map after actual Owner pilot",
+      "ref": "146c47c781ac218eb78badc61627a1c5b8fe2226",
+      "path": "research/stage-a-convergence-20261226/current-gap-map.json",
+      "scope": "M2 fresh native current snapshot and M11 scoped hosted owner synthetic controls; handset and actual research backend remain."
     }
   ],
   "active": [
@@ -615,7 +621,7 @@
       "name": "Stage A convergence",
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-      "remaining_ref": "9c28a5812d9ffcb63efa2d0715171e37ef0a87d7"
+      "remaining_ref": "146c47c781ac218eb78badc61627a1c5b8fe2226"
     }
   ],
   "formal": {
