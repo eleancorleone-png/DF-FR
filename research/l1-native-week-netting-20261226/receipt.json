@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SCOPED_NATIVE_NET_EXECUTION_AND_ATTRIBUTION",
+  "source_input_ref": "b24a0fbf400f783a0d10161ac5e4dc2472bfd229",
+  "native_runtime": "nautilus-trader 2.0.0rc11",
+  "refs": {
+    "native-week-netting-research.py": "9a25697b8f68af16f248a16b9c7e859d198d958c",
+    "native-week-netting-smoke-summary.json": "b29b1f9c0b2e549b121ebeb09ea79d75bfca549b",
+    "native-week-netting-full-summary.json": "1c819b5a7ecffd05073ffc1680c473a2592cfb3c",
+    "native-week-netting-repeat-summary.json": "0b817a9e56a2114f0e8f06736a810a4bda006a2a",
+    "native-week-net-attribution-ledger.py": "b0849daf095bdb40696db85b6db5235ea72b066c",
+    "native-week-net-attribution-summary.json": "f78352e37cb3b4679d516a019b58dfe73eea1dae",
+    "native-week-net-attribution-reopen.json": "ad2fc34484d79cfb3ff5edfe5c3636f1f2d7bc59"
+  },
+  "private_sha256": "dd7675b2c6163c8303cfc3b9b90602eb075a75507b051a410a30fda405c6f475",
+  "exact_repeat": true,
+  "capital_pairs": 4,
+  "native_runs": 12,
+  "identical_desired_target_checks": 672,
+  "separate_gross_virtual_orders": 649,
+  "shared_net_virtual_orders": 8,
+  "net_negative_cases": 4,
+  "net_attribution_records": 1680,
+  "internal_ownership_relabels_without_native_orders": 320,
+  "attribution_duplicate_reopen": 1680,
+  "attribution_new_reopen": 0,
+  "scope": "Same fixed complementary trend/reversion desired targets and capital, gross separate simulation versus net single account. All net cases still negative; actual native paths differ at 2 observed timestamps for largest capital, not identical fill paths or real simultaneous depth. One marked account PnL attribution, no virtual fake fill at label switch, not independent sleeve wallet. Source already explored and no qualified strategy.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
