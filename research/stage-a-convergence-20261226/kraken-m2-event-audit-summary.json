@@ -1,0 +1,36 @@
+{
+  "actual_execution_rows_full_requested_interval": 30,
+  "actual_notional_price_quantity_check_within_cent": 30,
+  "maker_limit_price_equals_execution_count": 30,
+  "mark_reported_vs_latest_public_prior_median_bp": 0.0,
+  "mark_unique_composite_event_count": 10,
+  "mark_unique_uid_count": 1,
+  "max_abs_notional_diff": "0.00480",
+  "observed_prior_placement_updates_or_cancels": 294,
+  "opposite_direction_execution_count": 30,
+  "order_event_types": {
+    "OrderCancelled": 481,
+    "OrderPlaced": 457,
+    "OrderRejected": 8,
+    "OrderUpdated": 54
+  },
+  "order_events_page_rows": 1000,
+  "prefix_maker_prior_placement_links": 0,
+  "prefix_taker_prior_placement_links": 1,
+  "prior_observed_mark_counts": 30,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "same_edit_uid_rows": 54,
+  "scope": "Official order page truncated, unknown prior orders and initial snapshot; strict common prefix only for linkage. Cannot reconstruct complete book, exact impact/latency or simulated fill truth. No raw IDs, prices or orders public.",
+  "source_hashes": {
+    "executions": "a8659ce2874d33d572128c489c4d6087ee2a5317d5e33a992c8d9f6cad54f8d9",
+    "mark": "5d02e4dd4d9050430dcd680f93c45f1aae9d6315aad8ddbf6de83bce251992c4",
+    "orders": "e369e699a8c01592afb93c08d299b1e6c1599058056291ba0c3ec8fc75877d20"
+  },
+  "status": "L1_ACTUAL_PUBLIC_HISTORICAL_ORDER_EXECUTION_LINKAGE",
+  "strict_common_prefix_duration_ms": 2265,
+  "strict_prefix_execution_count": 1,
+  "truncated_order_page": true,
+  "updates_or_cancels_without_observed_prior_placement": 241
+}
