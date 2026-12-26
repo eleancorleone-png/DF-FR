@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T10:26:32.833Z",
+  "updated_utc": "2026-12-26T11:10:30.773Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -482,6 +482,60 @@
       "ref": "8f03c14d8a727c5ae31aff447217c4f1d8f880cd",
       "path": "research/l1-cross-market-carry-20261226/kraken-since-adapter-control.json",
       "scope": "Two completed prior-day spot records exactly equal previously retained official snapshot; future target not read."
+    },
+    {
+      "name": "Stage A convergence actual milestone",
+      "ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+      "path": "research/stage-a-convergence-20261226/convergence-actual-receipt.json",
+      "scope": "Original PRD preserved, material M2/M3/M4/M6/M9/M10/M11 gaps narrowed, Stage A remains HOLD."
+    },
+    {
+      "name": "M11 actual running safe checkpoint controls",
+      "ref": "d9d302739b106cf05bd62880e2cfc080f5e7e664",
+      "path": "research/stage-a-convergence-20261226/m11-running-control-receipt.json",
+      "scope": "Actual local processes pause/resume/terminate, 100 native prior outputs audited exactly; crash unknown/zero blind retry; real owner auth separate."
+    },
+    {
+      "name": "M11 local HTTP seven-domain task interface",
+      "ref": "8020004a4232e046f88a08ac114582e537138145",
+      "path": "research/stage-a-convergence-20261226/local-console-http-summary.json",
+      "scope": "Actual local form HTTP and worker pause/resume/terminate, synthetic identity; normal sandbox renderer unavailable, remote owner route not authorized."
+    },
+    {
+      "name": "Kraken actual absolute funding/dating fee source adapter",
+      "ref": "0c653cd8099c2e987e4ad1a68b8ca7704f7b1fda",
+      "path": "research/stage-a-convergence-20261226/kraken-linear-wallet-audit.json",
+      "scope": "Official absolute funding field, dated July9 standard fee scenario; 6 actual week proxy cases and 4200 independent derivative wallet checks, historical precise applicability HOLD."
+    },
+    {
+      "name": "Actual official two-asset annual coverage",
+      "ref": "6573003b58e116e870ecd6420745fba1c1d3ab80",
+      "path": "research/stage-a-convergence-20261226/kraken-annual-coverage-summary.json",
+      "scope": "52560 complete hourly chart rows and 17512 actual funding events; 4 missing hours per asset; fixed coverage minima all met, depth and historical rule scope separate."
+    },
+    {
+      "name": "Actual public historical market order lifecycle and print probe",
+      "ref": "c642a201ae52eca63e38484cb64e08e4fc6d5b76",
+      "path": "research/stage-a-convergence-20261226/kraken-m2-event-audit-summary.json",
+      "scope": "1000 order events truncated, 30 actual executions and mark matches, 1 execution in strict common prefix, mark UID collision; no full book or fill claim."
+    },
+    {
+      "name": "Actual official size VWAP earlier/later calibration challenge",
+      "ref": "5bf90705e27fcfb1e1a16b3ab71668db88336347",
+      "path": "research/stage-a-convergence-20261226/analytics-validation-summary.json",
+      "scope": "1344 official bucket records, 10752 independent cost checks, 11/16 scoped coverage targets met, ETH 1m tail budget failure."
+    },
+    {
+      "name": "Actual four-capital integrated cost and funding proxy",
+      "ref": "ab66299e4f7e756b2336c9213f6c932ca16e383d",
+      "path": "research/stage-a-convergence-20261226/integrated-cost-funding-direct-audit.json",
+      "scope": "64 actual completed cases, 22752 unique ledger events; zero new on reopen; 48448 independent checks, absolute size paths exact. Not native fill truth."
+    },
+    {
+      "name": "Current Stage A convergence gap map",
+      "ref": "9c28a5812d9ffcb63efa2d0715171e37ef0a87d7",
+      "path": "research/stage-a-convergence-20261226/current-gap-map.json",
+      "scope": "13 existing module dimensions updated; explicit remaining current and formal scope."
     }
   ],
   "active": [
@@ -544,6 +598,12 @@
       "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
       "target_end_utc": "2026-12-28T00:00:00Z",
       "ref": "911e049812edb41ac4bf4335f8922f46452b77c4"
+    },
+    {
+      "name": "Stage A convergence",
+      "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
+      "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+      "remaining_ref": "9c28a5812d9ffcb63efa2d0715171e37ef0a87d7"
     }
   ],
   "formal": {
@@ -554,11 +614,11 @@
     "strategy_eligible": 0,
     "real_orders": 0,
     "remaining_specific": {
-      "historical_fee_rules": "Current public example is not an authoritative year-long schedule; historical account tier changes and promotions unresolved",
-      "historical_margin_and_liquidation": "Native mark funding semantics actually verified and differ from Hyperliquid oracle reference; separated external prior-index proxy, not exact settlement. Historical applicable fee/margin/liquidation truth unestablished.",
-      "historical_execution": "Actual native virtual IOC/lifecycle, shared budget and netting on observed 20-level snapshots; historical queue, market reaction and exact fills still unknown; explicit observed tape benchmark.",
-      "formal_acceptance": "Actual joint market research feedback after no-qualified refusal now adds L1 relative-value, matched opposite control cost/concentration limits, disjoint-time counterexample and joint two-asset source matching; L2/L3 remain not established.",
-      "console": "Actual updated 17-fixed-record read-only projection + 11 controls, current joint refusal and three pending forecasts. Ordinary sandboxed Chromium rendering failed; remote Owner controls not deployed."
+      "historical_fee_rules": "Kraken July9 dated futures fee table supports scoped declared standard scenario; still historical full account-tier/rule schedule unavailable.",
+      "historical_margin_and_liquidation": "Kraken official absolute funding, actual linear wallet/mark reference, current public margin; historical margin and exact publication/timestamp rule binding unestablished; 4 gaps per asset.",
+      "historical_execution": "Actual official historical orderbook size VWAP calibration only; 11/16 scoped holdout cost envelopes met, ETH larger sizes failed, historical complete snapshot/true fill and impact not established.",
+      "formal_acceptance": "Convergence started; strong actual official source and price/cost/funding integrated proxy evidence, no formal L2/L3 or full stage A.",
+      "console": "Actual local seven-domain HTTP form + real bounded worker controls; synthetic identity, actual browser normal sandbox unavailable; pending owner-only private pilot authorization."
     }
   }
 }
