@@ -1,0 +1,16 @@
+{
+  "events_checked": 315360,
+  "fee_stress_ordering_changes": 4,
+  "flat_controls": 8,
+  "metrics_independent_match": true,
+  "noncash_positive_scenarios_by_hypothetical_fee": {
+    "0.0005": 4,
+    "0.0025": 4
+  },
+  "positive_to_nonpositive_or_reverse_across_fee_stress": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scenarios": 32,
+  "scope": "Retrospective hypothetical annual ledger with trade-hour opening-price execution and fee stress, no actual depth/fill or statistical qualification. Counts alone do not measure alpha; caps are not independent assets.",
+  "status": "L1_ANNUAL_LEDGER_CROSSCHECK"
+}
