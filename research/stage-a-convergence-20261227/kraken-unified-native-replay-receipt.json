@@ -1,0 +1,50 @@
+{
+  "schema": "DF_FR_KRAKEN_UNIFIED_NATIVE_L2_ACTUAL",
+  "status": "SCOPED_NATIVE_REPLAY_PASS",
+  "source_ref": "dd244969142ef23bedeb982c1a8262adaa2635bc",
+  "runner_ref": "a2846c5456359dd02bc9ee92a5950fe985ae2d9b",
+  "native_version": "2.0.0rc11",
+  "source_capture_sha256": "cc3affc41c6fdb956ba3d842af8103ab5368f7028a32836af34bf151206cd960",
+  "native_summary_sha256": "5e0a3f210b9e7143c1fd8c17d596e0be106a1cc967f1614a6da0cad86ef756c6",
+  "runner_sha256": "214db887ac2068dbbc0aad037e7039adb01351c2713e10985fd226af8845f5e0",
+  "two_actual_runs_exact": true,
+  "native_delta_total": 26815,
+  "derived_depth_trim_total": 487,
+  "native_state_checks_total": 24963,
+  "counts": {
+    "PF_ETHUSD": {
+      "derived_depth_truncations": 121,
+      "native_clears": 1,
+      "native_deltas": 8575,
+      "native_full_depth_exact": 8018,
+      "snapshot": 1,
+      "update": 8017
+    },
+    "PF_XBTUSD": {
+      "derived_depth_truncations": 366,
+      "native_clears": 1,
+      "native_deltas": 18240,
+      "native_full_depth_exact": 16945,
+      "snapshot": 1,
+      "update": 16944
+    }
+  },
+  "real_orders": 0,
+  "scope": "Native L2_MBP local reconstructed book, not venue sequence, queue or fills; no strategy or order submission. Native update/clear/delete applied to actual stream; depth truncation derived from documented contract; full display equality only against local independent exact Decimal state.",
+  "stream_hash": {
+    "PF_ETHUSD": "5e342961e41515427517d2a2e45fa4835bb803147791e31669d47646016776cd",
+    "PF_XBTUSD": "c9edfb388379959c0022a17bad9daaef36c89bb054cb81e63bb679e16f4b9725"
+  },
+  "virtual_orders": 0,
+  "limits": [
+    "Native timestamps are parsed from actual source event and recorded receive time; local receipt ordinal is not exchange sequence.",
+    "All 100 depths are exact against independently reconstructed local state, not proof of exchange-level deep completeness. No reconstruction of missing historical book, venue fills, queue position, or actual account cost. No strategy submission (window shorter than one minute)."
+  ],
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "qualified_strategies": 0,
+    "raw_rows_public": 0
+  }
+}
