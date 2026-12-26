@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T11:47:37.500Z",
+  "updated_utc": "2026-12-26T11:49:23.714Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -572,6 +572,12 @@
       "ref": "c2a55ea77604c97ec46a68aa40167e467e7cf0da",
       "path": "research/stage-a-convergence-20261226/funding-timestamp-diagnostic-summary.json",
       "scope": "64 fixed actual-data proxy paths, 129216 hourly NAV and baseline checks, 64 exact boundary identities, 48 funding changes, max 0.09bps terminal return delta, no sign or within-group relation changes; 10 negative controls and exact rerun; historical timing still HOLD."
+    },
+    {
+      "name": "Actual machine-generated statistical result with explicit undefined values",
+      "ref": "9c61fb43b9455e12c158a9710479265e1f87e6f4",
+      "path": "research/stage-a-convergence-20261226/funding-timestamp-machine-statistics-receipt.json",
+      "scope": "128 unique case-variant records, 832 scoped numeric values, 64 NOT_APPLICABLE, 256 UNKNOWN truth fields, exact reopen/private readback; M9 formal HOLD."
     }
   ],
   "active": [
@@ -639,7 +645,7 @@
       "name": "Stage A convergence",
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-      "remaining_ref": "3be7cf253f286fb110ca26af5ba703cd65449af2"
+      "remaining_ref": "47e56852a462a0824039edf323a1c6fb6e595a5f"
     },
     {
       "name": "Official current funding-rate timestamp boundary observation",
