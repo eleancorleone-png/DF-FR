@@ -1,0 +1,41 @@
+{
+  "aggregate_policy_results": [
+    {
+      "fills": 0,
+      "mean_observed_terminal_return_proxy": 0.0,
+      "orders": 0,
+      "policy": "cash",
+      "scenarios": 4
+    },
+    {
+      "fills": 18,
+      "mean_observed_terminal_return_proxy": -0.06585205229466709,
+      "orders": 8,
+      "policy": "hold",
+      "scenarios": 4
+    },
+    {
+      "fills": 98,
+      "mean_observed_terminal_return_proxy": 0.0037385012370394063,
+      "orders": 48,
+      "policy": "trend",
+      "scenarios": 4
+    },
+    {
+      "fills": 152,
+      "mean_observed_terminal_return_proxy": -0.07003240137774999,
+      "orders": 56,
+      "policy": "reversion",
+      "scenarios": 4
+    }
+  ],
+  "cases_matched": 16,
+  "cases_planned": 16,
+  "checked_funding_and_fills": 652,
+  "error_count": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "remaining_positions": 0,
+  "scope": "ETH on same provider-selected day as BTC, no parameter changes except observed instrument price/quantity precision; 24 actual prior observed books and official paid rates; four frozen long/flat exploratory controls, no qualified strategy/OOS or profit inference. Native virtual fills with no boundary funding updates; external single ledger posts prior-index funding proxy and gates later entry based on lesser native/adjusted equity. No continuous liquidation or exact settlement truth.",
+  "status": "L1_EXPLORATORY_NATIVE_ETH_DAY_POLICY_COMPARISON"
+}
