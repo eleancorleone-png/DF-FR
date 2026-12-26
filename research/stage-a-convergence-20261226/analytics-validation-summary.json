@@ -1,0 +1,314 @@
+{
+  "actual_source_time_buckets": 1344,
+  "arms": [
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9494047619047619,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 0.48848905421839955,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.03873851869782808,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "1k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.06464792739014982,
+      "validation_p95_bps": 0.5001375378229013
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9672619047619048,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 0.8950698228342379,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.19530026780041057,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "10k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.15728583420663456,
+      "validation_p95_bps": 0.8148632182629368
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9375,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 1.6242517056652819,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.9529950583631539,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "100k",
+      "valid_hours": 336,
+      "validation_median_bps": 1.0118438438164943,
+      "validation_p95_bps": 1.682468593119058
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9226190476190477,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 3.1223936686208584,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 2.2632443042566956,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "1m",
+      "valid_hours": 336,
+      "validation_median_bps": 2.3153345328310206,
+      "validation_p95_bps": 3.3877431960055167
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9583333333333334,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 0.3543050834344168,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.020477018334761534,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "ask",
+      "size": "1k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.06459156375096735,
+      "validation_p95_bps": 0.27417700597257955
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9583333333333334,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 0.8716023563430058,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.20804764802237127,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "ask",
+      "size": "10k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.20368937724892383,
+      "validation_p95_bps": 0.7984028114757415
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9196428571428571,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 1.657967816909229,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 1.0153574914524117,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "ask",
+      "size": "100k",
+      "valid_hours": 336,
+      "validation_median_bps": 1.0775281594579265,
+      "validation_p95_bps": 1.7419438898936686
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "coverage": 0.9315476190476191,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 3.1392513292567075,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 2.297921539844744,
+      "mean_spread_bps": 0.06879255952926766,
+      "negative_incremental_count": 0,
+      "side": "ask",
+      "size": "1m",
+      "valid_hours": 336,
+      "validation_median_bps": 2.353675363425347,
+      "validation_p95_bps": 3.256042031189746
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.9791666666666666,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 1.0637732035530025,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.10005674817974283,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "1k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.20217731414773438,
+      "validation_p95_bps": 0.6493077738680176
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.9017857142857143,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 1.3930292814754965,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.6023726223512068,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "10k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.7680478849049345,
+      "validation_p95_bps": 1.5193716374286832
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.8601190476190477,
+      "descriptive_90pct_target_met": false,
+      "frozen_calibration_p95_bps": 2.5284450063211126,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 1.754556153357345,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "100k",
+      "valid_hours": 336,
+      "validation_median_bps": 1.9353494549948291,
+      "validation_p95_bps": 2.9757771738052257
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.7470238095238095,
+      "descriptive_90pct_target_met": false,
+      "frozen_calibration_p95_bps": 5.197010759264923,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 4.32275737530996,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 0,
+      "side": "bid",
+      "size": "1m",
+      "valid_hours": 336,
+      "validation_median_bps": 4.445220396373469,
+      "validation_p95_bps": 6.25643302589356
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.9345238095238095,
+      "descriptive_90pct_target_met": true,
+      "frozen_calibration_p95_bps": 0.8085589152542373,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.05970101630602989,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 26,
+      "side": "ask",
+      "size": "1k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.2013991281407432,
+      "validation_p95_bps": 0.8661718729152942
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.8928571428571429,
+      "descriptive_90pct_target_met": false,
+      "frozen_calibration_p95_bps": 1.332019074513147,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 0.56145426355667,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 0,
+      "side": "ask",
+      "size": "10k",
+      "valid_hours": 336,
+      "validation_median_bps": 0.7149519461684599,
+      "validation_p95_bps": 1.6425298797768015
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.8154761904761905,
+      "descriptive_90pct_target_met": false,
+      "frozen_calibration_p95_bps": 2.4363727594569733,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 1.7270150613847528,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 0,
+      "side": "ask",
+      "size": "100k",
+      "valid_hours": 336,
+      "validation_median_bps": 1.9347444541489465,
+      "validation_p95_bps": 2.9422178510272787
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "coverage": 0.6845238095238095,
+      "descriptive_90pct_target_met": false,
+      "frozen_calibration_p95_bps": 4.846527217348293,
+      "invalid_hours": 0,
+      "mean_incremental_bps": 4.236408542627279,
+      "mean_spread_bps": 0.22482193179568055,
+      "negative_incremental_count": 0,
+      "side": "ask",
+      "size": "1m",
+      "valid_hours": 336,
+      "validation_median_bps": 4.417968353704904,
+      "validation_p95_bps": 6.029870314597058
+    }
+  ],
+  "arms_total": 16,
+  "depth_state_day_counts": {
+    "PF_ETHUSD": {
+      "calibration": {
+        "deep": 11,
+        "middle": 14,
+        "missing": 0,
+        "shallow": 14
+      },
+      "invalid_best_calibration": 0,
+      "invalid_best_validation": 0,
+      "monotonic_size_violation_hours_calibration": {
+        "ask": 0,
+        "bid": 37
+      },
+      "monotonic_size_violation_hours_validation": {
+        "ask": 0,
+        "bid": 0
+      },
+      "validation": {
+        "deep": 1,
+        "middle": 14,
+        "missing": 0,
+        "shallow": 14
+      }
+    },
+    "PF_XBTUSD": {
+      "calibration": {
+        "deep": 14,
+        "middle": 14,
+        "missing": 0,
+        "shallow": 5
+      },
+      "invalid_best_calibration": 0,
+      "invalid_best_validation": 0,
+      "monotonic_size_violation_hours_calibration": {
+        "ask": 0,
+        "bid": 0
+      },
+      "monotonic_size_violation_hours_validation": {
+        "ask": 0,
+        "bid": 0
+      },
+      "validation": {
+        "deep": 14,
+        "middle": 14,
+        "missing": 0,
+        "shallow": 2
+      }
+    }
+  },
+  "descriptive_coverage_arms_met": 11,
+  "frozen_calibration_sha256": "9e1cab3b2a128573f9cfcf40e6888cbf148051b24e8e7681d44a3d72a84c33f2",
+  "independent_fraction_decomposition_checks": 10752,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Actual official historical orderbook analytics time buckets, likely aggregated VWAP/quotes, price unit relation based on docs and observed values. Not raw historical order book, true fill, queue, market impact or independent formal M5/L3. Earlier calibration only; disjoint later retrospective diagnostic and no tuning on later outcomes.",
+  "source_hashes": {
+    "PF_ETHUSD": {
+      "calibration": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "validation": "4c90fd03ad30143301aa9ec757ba6f62c6c338b90202d0a54b2d8faa12f4d365"
+    },
+    "PF_XBTUSD": {
+      "calibration": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "validation": "c49855e387e917366d3fb03ba08e2a442a81a6a7ddcdc8ea851d4417c9c563ad"
+    }
+  },
+  "status": "L1_ACTUAL_OFFICIAL_BOOK_VWAP_TEMPORAL_HOLDOUT_DIAGNOSTIC"
+}
