@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "7fffc6704934e9e90f120974dc3baaaf78fa7e5a",
+  "previous_map_ref": "af6a525238be6b47ae57daba74e6c5eb9da37012",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -30,15 +30,16 @@
     {
       "id": "M2",
       "status": "PARTIAL_ACTUAL_SIZE_COST_CALIBRATION",
-      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill.",
-      "remaining": "Actual fills/queue/impact, aggregate semantics and later failing cost envelope, independently qualified retained calibration. No orderbook restoration from truncated page.",
+      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill. Continued original ten-second historical public orders slice using documented opaque cursor: 6977 unique order events (5977 additional), terminal token absent; 30 actual executions within covered interval, 20 strict prior maker placement links, 24 unique prior maker state side/limit matches.",
+      "remaining": "Observed listing exhausted within fixed ten-second slice, but not matching-engine completeness. 688 update/cancel prior placements unobserved, same-ms ordering, opening full book and receive times unknown; no true queue/impact/fill. Separately distinguish own-mid depth and arrival drift; independently qualify retained calibration.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
         "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
         "a6b6f47d47813d94b8d89bc24ed6ae64fd981d2e",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
         "d8645618cf89e8a8f8b3e6546cc1fd3a58c499d6",
-        "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0"
+        "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0",
+        "5cb2f261b4a6f0f49b988159a9bb5f5c3a8959dc"
       ]
     },
     {
@@ -170,5 +171,5 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Separate arrival-time price drift and observed depth costs in research contracts; no tuning on revealed samples. Await actual funding-time boundary. Historical rule applicability, actual historical execution, independent formal acceptance remain open."
+  "next_independent_work": "Actual funding boundary post-observation pending; historical rule applicability, a prior full book plus actual event-sequence timing, and independent acceptance remain. Avoid repeating completed numeric benchmarks or enlarging strategy family gate."
 }
