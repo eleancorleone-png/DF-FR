@@ -1,0 +1,23 @@
+{
+  "asset_sha256": "7a1e161671fc756b13b66e4e3597a2d870473285d7bb3a69a6a0a1d6a12be77d",
+  "completed_candles": 199,
+  "disposition": "REJECT_NO_QUALIFIED_ESA",
+  "duplicates": 0,
+  "full_visible_quantity_queries": 6,
+  "levels_per_side": 20,
+  "max_relative_native_error": "8.81204209612646161612151085063693790749749069E-17",
+  "native_version": "2.0.0rc11",
+  "new": 3,
+  "partial_visible_quantity_queries": 2,
+  "real_orders": 0,
+  "registered\u7814\u7a76\u8d44\u4ea7": 1,
+  "scope": "One actual public current observation; static capped visible-book comparison NOT execution or capacity. Unknown order counts encoded as placeholders. No strategy activation or Stage A formal acceptance.",
+  "source_sha256": [
+    "5f06b724aadc11afd423b72d6db5c2ec753aecbb8184d2835d4fad6e9892811b",
+    "2aab0741409025d9a9a86f98b1d0d7dd7f276443d192f3d01617daed9f88347b"
+  ],
+  "static_native_decimal_queries": 8,
+  "status": "L1_CURRENT_USDM_RESEARCH_OBSERVATION",
+  "unclosed_candles_excluded": 1,
+  "virtual_orders": 0
+}
