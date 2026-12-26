@@ -1,0 +1,21 @@
+{
+  "actual_http_status_and_form": true,
+  "actual_owner_identity": "NOT_ESTABLISHED",
+  "actual_pause_checkpoint": 3,
+  "actual_resume_completed": 64,
+  "actual_terminate_checkpoint": 3,
+  "actual_visual_browser_render": "HOLD_NORMAL_SANDBOX_BROWSER_UNAVAILABLE",
+  "actual_worker_processes_remaining": 0,
+  "authenticated_synthetic_session_only": true,
+  "final_render_sha256": "50200e72f2486db7989535ba465356220cfb48fd1a8ce45c2d55d8496c4bdee2",
+  "fixed_status_sha256": "25406c1c5e4ae1a8e1670c56f0edb1cb22bc42dc170b534c47d3256653910ec6",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rendered_sections": 7,
+  "responsive_css_present": true,
+  "scope": "Actual local loopback HTTP server, real bounded synthetic worker processes and server-rendered forms; fixed prior evidence and live local task status separated. No real Owner login, remote hosting, actual phone/desktop visual verification, or formal M11 pass.",
+  "status": "L1_ACTUAL_LOCAL_HTTP_CONSOLE_CONTROL",
+  "terminal_controls_absent": true,
+  "unauthorized_no_data": true,
+  "wrong_csrf_no_change": true
+}
