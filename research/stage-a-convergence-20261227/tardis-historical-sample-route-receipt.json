@@ -1,0 +1,50 @@
+{
+  "schema": "DF_FR_HISTORICAL_SAMPLE_ROUTE_CHECK",
+  "date_utc": "2026-12-26",
+  "status": "HOLD_SAMPLE_RATE_LIMITED_STOPPED",
+  "sources": [
+    "https://docs.tardis.dev/legal/terms-of-service",
+    "https://docs.tardis.dev/api/http-api-reference",
+    "https://docs.tardis.dev/historical-data-details/cryptofacilities"
+  ],
+  "license_read": {
+    "current_terms_sections": [
+      "9.1–9.4",
+      "9.5",
+      "9.6"
+    ],
+    "scope": "Free sample use and retention for internal personal research; hosted AI permitted within terms, no external foundation model training; no raw or fine-granularity dataset redistribution; licensor restrictions apply; service provider confidentiality/no own use required. Public code must be independent of restricted raw data. No commercial subscription, raw sample absent."
+  },
+  "actual_metadata": {
+    "http": 200,
+    "exchange": "cryptofacilities",
+    "book_and_trade_channels_listed": true,
+    "symbols": [
+      {
+        "id": "PF_XBTUSD",
+        "available_since": "2022-03-22T00:00:00Z"
+      },
+      {
+        "id": "PF_ETHUSD",
+        "available_since": "2022-03-22T00:00:00Z"
+      }
+    ],
+    "incident_report_count": 6
+  },
+  "actual_sample": {
+    "date": "2026-12-01",
+    "minutes_requested": 2,
+    "scope": "Two named perpetuals, book and trade only, public unauthenticated documented first-day sample",
+    "status": 429,
+    "started_utc": "2026-12-26T23:23:50.522243+00:00",
+    "ended_utc": "2026-12-26T23:24:07.319997+00:00",
+    "raw_ingested": 0,
+    "retries": 0,
+    "decision": "Stop this route rather than circumvent rate limit. No historical data obtained."
+  },
+  "formal": {
+    "stage_A": "HOLD",
+    "execution_history": "HOLD",
+    "real_orders": 0
+  }
+}
