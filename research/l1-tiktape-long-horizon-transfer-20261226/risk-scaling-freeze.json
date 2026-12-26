@@ -1,0 +1,13 @@
+{
+  "status": "FROZEN_PRIOR_RISK_BASED_EXPOSURE_DIAGNOSTIC",
+  "forecast_source_ref": "9eff3eea0c6a69d237656784d8a9b30a6f8d87a6",
+  "literature": [
+    "Moreira & Muir, Volatility Managed Portfolios, https://www.nber.org/papers/w22208",
+    "https://amoreira2.github.io/alan-moreira.github.io/VolPortfolios_published.pdf"
+  ],
+  "scope": "Adapt only general risk-budget idea, not replication of monthly inverse-variance strategy. Daily reset long exposure, no leverage, same already examined source, later period not formal holdout.",
+  "allocation": "For each asset, compute median of geometric variance forecasts in fixed earlier period ending 2026-05-01; dynamic fractional exposure min(0.5,0.5*sqrt(reference/forecast)). Comparator fixed fraction equal to mean of earlier dynamic allocation; also 0.5 fixed baseline. Fraction values rounded down to 8 decimals. No tuning.",
+  "assessment": "Evaluate all valid later target days with same hold open/exit proxy, paid funding prior close and hypothetical fee/stress; compare mean net, daily standard deviation, observed drawdown, mean exposure and loss days. Exclude invalid prior-reference cases explicitly, no zero fabrication. Same source reused, correlated and not deployment eligibility.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
