@@ -1,0 +1,29 @@
+{
+  "actual_native_path_equal_to_prior": true,
+  "counterfactual_native_calls": 1,
+  "counterfactual_resolutions": 336,
+  "historical_native_calls": 0,
+  "historical_resolution_unknown": 336,
+  "negative_controls": 4,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rule_evidence": {
+    "base_taker_rate": "0.00045",
+    "evidence_asof_date": "2026-12-26",
+    "historical_rule_verified": false,
+    "historically_effective_from": null,
+    "historically_effective_to": null,
+    "observed_reference_proxy": "STRICTLY_PRIOR_SOURCE_INDEX",
+    "settlement_reference": "ORACLE",
+    "source_fee": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+    "source_funding": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding",
+    "source_project_ref": "c688f2c71b377e07c7efc09f0c78aa8193e94153",
+    "symbols": [
+      "BTC",
+      "ETH"
+    ],
+    "venue": "HYPERLIQUID_PERP"
+  },
+  "scope": "No historic effective fee interval was found in current public rule documents. Strict historical mode cannot activate and makes no native call; explicitly declared current-rule hypothetical research runs exact prior native path. This is not a historical fee certification, strategy eligibility or trading.",
+  "status": "L1_ACTUAL_EFFECTIVE_TIME_RULE_BOUNDARY"
+}
