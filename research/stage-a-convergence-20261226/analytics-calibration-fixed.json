@@ -1,0 +1,169 @@
+{
+  "calibration_arms": [
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "0.07797757422353109471389869285880764170447511",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "0.48848905421839957457631037432660516519849252",
+      "side": "bid",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "1k"
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "0.20149975021754618484705581116834692572317868",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "0.89506982283423780949421055567508984994461578",
+      "side": "bid",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "10k"
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "0.80394321496339619122565213352859141820410765",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "1.6242517056652818715621881309907860839696428",
+      "side": "bid",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "100k"
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "2.0249279509981072339249196390052826215628526",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "3.1223936686208583431042917155214585776072929",
+      "side": "bid",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "1m"
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "0.07795933641486657893685056983067885661270115",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "0.35430508343441679350387465135863896593551777",
+      "side": "ask",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "1k"
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "0.25620770861280878286266863693239439476554598",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "0.87160235634300580661844796376544709394810874",
+      "side": "ask",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "10k"
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "0.91608940285414302523934261881134467854223655",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "1.6579678169092288321824338591236480515519547",
+      "side": "ask",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "100k"
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "median_cost_bps": "2.2349290466691696145723434344493547880032000",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "3.1392513292567076724117285478218525230108488",
+      "side": "ask",
+      "source_sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30",
+      "usd_size": "1m"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "0.28079638065856777909516846600427464409527504",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "1.0637732035530024998670283495558746875166215",
+      "side": "bid",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "1k"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "0.6596913016718527295582895080117541047164892",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "1.3930292814754966149388460145432256986041847",
+      "side": "bid",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "10k"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "1.6111513464524660427209071484173691596920853",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "2.5284450063211125158027812895069532237673831",
+      "side": "bid",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "100k"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "3.7338290879821507864878266793054845992723662",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "5.1970107592649225722149628847062748477855931",
+      "side": "bid",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "1m"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "0.27515636443889987802016959067150043330332340",
+      "n": 336,
+      "negative_incremental": 99,
+      "p95_cost_envelope_bps": "0.80855891525423728813559322033898305084745763",
+      "side": "ask",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "1k"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "0.53710124250939870473359194627278316747379805",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "1.3320190745131470282654447611689799397927378",
+      "side": "ask",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "10k"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "1.4008992145063514589424419444023519762546542",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "2.4363727594569732110500933849970730075544281",
+      "side": "ask",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "100k"
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "median_cost_bps": "3.5763536588915249146008412349948414329091338",
+      "n": 336,
+      "negative_incremental": 0,
+      "p95_cost_envelope_bps": "4.8465272173482935464556270012756098195923255",
+      "side": "ask",
+      "source_sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55",
+      "usd_size": "1m"
+    }
+  ],
+  "quantile": "nearest rank ceil(0.95*n); clamp total cost only for conservative envelope, retain observed signed increments",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "status": "FROZEN_EARLIER_CALIBRATION_ONLY",
+  "validation_read_by_program": false
+}
