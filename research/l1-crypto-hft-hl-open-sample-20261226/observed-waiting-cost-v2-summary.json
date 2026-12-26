@@ -1,0 +1,86 @@
+{
+  "days": [
+    {
+      "day": "2026-12-04",
+      "delay_seconds": {
+        "0": {
+          "adverse_mid_wait": 3144,
+          "favorable_mid_wait": 3144,
+          "identity_checks": 11512,
+          "maximum_next_observation_wait_ms": 1272,
+          "partial": 234,
+          "positive_static_price_component": 11512,
+          "probes": 1439,
+          "static_queries": 11512,
+          "unavailable": 0
+        },
+        "1": {
+          "adverse_mid_wait": 4808,
+          "favorable_mid_wait": 4808,
+          "identity_checks": 11512,
+          "maximum_next_observation_wait_ms": 3715,
+          "partial": 250,
+          "positive_static_price_component": 11512,
+          "probes": 1439,
+          "static_queries": 11512,
+          "unavailable": 0
+        },
+        "5": {
+          "adverse_mid_wait": 5544,
+          "favorable_mid_wait": 5544,
+          "identity_checks": 11512,
+          "maximum_next_observation_wait_ms": 1792,
+          "partial": 233,
+          "positive_static_price_component": 11512,
+          "probes": 1439,
+          "static_queries": 11512,
+          "unavailable": 0
+        }
+      },
+      "minute_research_probes": 1439
+    },
+    {
+      "day": "2026-12-05",
+      "delay_seconds": {
+        "0": {
+          "adverse_mid_wait": 3476,
+          "favorable_mid_wait": 3476,
+          "identity_checks": 11480,
+          "maximum_next_observation_wait_ms": 1456,
+          "partial": 612,
+          "positive_static_price_component": 11480,
+          "probes": 1435,
+          "static_queries": 11480,
+          "unavailable": 4
+        },
+        "1": {
+          "adverse_mid_wait": 4728,
+          "favorable_mid_wait": 4728,
+          "identity_checks": 11480,
+          "maximum_next_observation_wait_ms": 915,
+          "partial": 648,
+          "positive_static_price_component": 11480,
+          "probes": 1435,
+          "static_queries": 11480,
+          "unavailable": 4
+        },
+        "5": {
+          "adverse_mid_wait": 5452,
+          "favorable_mid_wait": 5452,
+          "identity_checks": 11480,
+          "maximum_next_observation_wait_ms": 878,
+          "partial": 647,
+          "positive_static_price_component": 11480,
+          "probes": 1435,
+          "static_queries": 11480,
+          "unavailable": 4
+        }
+      },
+      "minute_research_probes": 1439
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Strictly prior reference then next received snapshot after hypothetical arrival, 0/1/5 seconds for execution observation only, full/partial displayed quantity and exact cost identity. Not actual fill probability, queue, or impact; provider-selected sample and known gap day. CryptoHFTData CC BY-NC 4.0.",
+  "status": "L1_ACTUAL_OBSERVATION_WAIT_AND_STATIC_COST_DIAGNOSTIC"
+}
