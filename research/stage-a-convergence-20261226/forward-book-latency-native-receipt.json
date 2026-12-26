@@ -1,0 +1,150 @@
+{
+  "status": "PASS_SCOPED_ACTUAL_FORWARD_BOOK_AND_NATIVE_IOC",
+  "freeze_refs": [
+    "ca0c45c466d5f2cb3811cc3f0cc287e379879262",
+    "107c90da7b045e5177e8350ed734b0d015778c6b"
+  ],
+  "runner_refs": {
+    "forward-book-latency-capture.py": "8ca3d7b8ee1b539912a8a07838adbb3314be1c08",
+    "forward-book-latency-audit.py": "641411b6e2118e1ce8ea723fd4e76bac4a1652f1",
+    "forward-book-native-audit.py": "b10dcf5d5462abfc442a252a8340aa035c9df6ab"
+  },
+  "observed_displayed_depth": {
+    "actual_native_orders": 0,
+    "actual_pairs": 6,
+    "actual_source_snapshots": 8,
+    "counts": {
+      "arrival_exceeds": 24,
+      "arrival_exceeds_while_own_later_inside": 23,
+      "cases": 48,
+      "exact_decompositions": 96,
+      "full_later_complete": 48,
+      "full_prior_complete": 48,
+      "oracle_walk_checks": 192,
+      "own_earlier_exceeds": 3,
+      "own_later_exceeds": 4,
+      "paired_full_comparisons": 48,
+      "top20_completion_state_changed": 0,
+      "top20_later_partial_or_empty": 0,
+      "top20_prior_partial_or_empty": 0
+    },
+    "formal_stage_A": "HOLD",
+    "groups": [
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_ETHUSD",
+        "later_own_envelope_exceeded": 0,
+        "max_abs_arrival_cost_change_bps": 3.8171581257753604,
+        "max_abs_mid_drift_bps": 3.8171581257753604,
+        "median_abs_arrival_cost_change_bps": 1.9078508060669657,
+        "nominal": 1000,
+        "scoped_cases": 6
+      },
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_ETHUSD",
+        "later_own_envelope_exceeded": 0,
+        "max_abs_arrival_cost_change_bps": 4.274424985049189,
+        "max_abs_mid_drift_bps": 3.8171581257753604,
+        "median_abs_arrival_cost_change_bps": 2.191223205238258,
+        "nominal": 10000,
+        "scoped_cases": 6
+      },
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_ETHUSD",
+        "later_own_envelope_exceeded": 1,
+        "max_abs_arrival_cost_change_bps": 4.146399689178924,
+        "max_abs_mid_drift_bps": 3.8171581257753604,
+        "median_abs_arrival_cost_change_bps": 2.124355897540367,
+        "nominal": 100000,
+        "scoped_cases": 6
+      },
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_ETHUSD",
+        "later_own_envelope_exceeded": 0,
+        "max_abs_arrival_cost_change_bps": 4.286849141251679,
+        "max_abs_mid_drift_bps": 3.8171581257753604,
+        "median_abs_arrival_cost_change_bps": 1.9665703308759648,
+        "nominal": 1000000,
+        "scoped_cases": 6
+      },
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_XBTUSD",
+        "later_own_envelope_exceeded": 0,
+        "max_abs_arrival_cost_change_bps": 6.094897554930264,
+        "max_abs_mid_drift_bps": 6.094897554930264,
+        "median_abs_arrival_cost_change_bps": 2.8434767596551267,
+        "nominal": 1000,
+        "scoped_cases": 6
+      },
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_XBTUSD",
+        "later_own_envelope_exceeded": 1,
+        "max_abs_arrival_cost_change_bps": 6.094897554930264,
+        "max_abs_mid_drift_bps": 6.094897554930264,
+        "median_abs_arrival_cost_change_bps": 2.895028151284944,
+        "nominal": 10000,
+        "scoped_cases": 6
+      },
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_XBTUSD",
+        "later_own_envelope_exceeded": 1,
+        "max_abs_arrival_cost_change_bps": 6.272590399081928,
+        "max_abs_mid_drift_bps": 6.094897554930264,
+        "median_abs_arrival_cost_change_bps": 3.1902961220438146,
+        "nominal": 100000,
+        "scoped_cases": 6
+      },
+      {
+        "arrival_envelope_exceeded": 3,
+        "asset": "PF_XBTUSD",
+        "later_own_envelope_exceeded": 1,
+        "max_abs_arrival_cost_change_bps": 5.943962367838553,
+        "max_abs_mid_drift_bps": 6.094897554930264,
+        "median_abs_arrival_cost_change_bps": 2.933946974725446,
+        "nominal": 1000000,
+        "scoped_cases": 6
+      }
+    ],
+    "max_abs_arrival_cost_change_bps": 6.272590399081928,
+    "max_pair_seconds": 71.178,
+    "min_pair_seconds": 69.217,
+    "planned_pairs": 6,
+    "private_result_sha256": "c544f3077a75348c1b1f953e7d67db025509c28d3c9c78e8ae81175a35b97440",
+    "qualified_strategies": 0,
+    "raw_rows_public": 0,
+    "real_orders": 0,
+    "scope": "Adjacent same-market snapshots separated by at least one minute; order quantity fixed at prior mid, no actual venue fill, no independent latency distribution or market impact. Prior calibration not re-fit; pair cases correlated. Complete displayed depth only for VWAP, UNKNOWN on partial.",
+    "status": "L1_PROSPECTIVE_DISPLAYED_DEPTH_DIAGNOSTIC"
+  },
+  "native_virtual_execution": {
+    "budget_rejects": 0,
+    "errors": [],
+    "formal_stage_A": "HOLD",
+    "native_actual_cases_later_fixed_qty_verified": 48,
+    "native_empty_cases": 0,
+    "native_matched_cases": 48,
+    "native_partial_cases": 0,
+    "native_virtual_fill_events": 284,
+    "pair_time_rejects": 0,
+    "planned_cases": 48,
+    "private_result_sha256": "ab4a4f719d379c8aec52fb054b1619f50770f3078c0b42543d58c4bdb32d0b84",
+    "private_results_retained": true,
+    "qualified_strategies": 0,
+    "real_orders": 0,
+    "scope": "Each isolated native virtual IOC consumes later observed 20 levels using quantity fixed from earlier actual book; actual market arrival uncertainty and queue not established. Standard hypothetical fee and native cent precision only.",
+    "status": "L1_SCOPED_NATIVE_FORWARD_ACTUAL_BOOK_IOC",
+    "true_venue_fill": "UNKNOWN"
+  },
+  "actual_both_rerun_exact": true,
+  "private_bundle_sha256": "415496d2108750e160004aec87adfced25654a4f9e94e69c1369b31f7e5bf477",
+  "fresh_private_bundle_restored_exact": true,
+  "conclusion": "For these six actual adjacent snapshot pairs, the prior own-time depth cost envelope is not a total arrival-price cost envelope. 23/48 delayed arrival comparisons exceeded the earlier envelope even when the later own-mid depth cost remained inside; the largest absolute earlier-to-later arrival-cost change was 6.27 bps. 48/48 native virtual IOC matched frozen prior quantity and later top20 direct walks, 284 virtual fills; no actual order. Do not generalize correlated sample to a prevalence/latency distribution. Model price drift separately from depth cost; existing historical envelope cannot be applied to a trade-open reference as though it calibrated arrival drift.",
+  "formal_stage_A": "HOLD",
+  "real_orders": 0
+}
