@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "bytes": 47376,
+      "kind": "mark_price",
+      "received_utc": "2026-12-26T07:08:58.560634+00:00",
+      "sha256": "cf4b3b103c9a09cf260b8a4375e42d453d365f3a7624126cf733fefd4647a496",
+      "source": "https://huggingface.co/datasets/cryptohftdata/hyperliquid-perps-top10/resolve/7f633ae3359405da4215c6a9099dc8da8671a53b/day/mark_price/BTC.parquet",
+      "status": "RECEIVED_PRIVATE_PARQUET"
+    },
+    {
+      "bytes": 34208987,
+      "kind": "orderbook",
+      "received_utc": "2026-12-26T07:09:13.190488+00:00",
+      "sha256": "7ee0b005ae7e66832d1822513e61928af537e00e2d8e6c216854c23a9b99db22",
+      "source": "https://huggingface.co/datasets/cryptohftdata/hyperliquid-perps-top10/resolve/7f633ae3359405da4215c6a9099dc8da8671a53b/day/orderbook/BTC.parquet",
+      "status": "RECEIVED_PRIVATE_PARQUET"
+    },
+    {
+      "bytes": 22059557,
+      "kind": "trades",
+      "received_utc": "2026-12-26T07:09:26.725693+00:00",
+      "sha256": "f8c88f5d61f029b9530642d10e00c1aa00a24f96760d250c581484c0e765152d",
+      "source": "https://huggingface.co/datasets/cryptohftdata/hyperliquid-perps-top10/resolve/7f633ae3359405da4215c6a9099dc8da8671a53b/day/trades/BTC.parquet",
+      "status": "RECEIVED_PRIVATE_PARQUET"
+    }
+  ],
+  "license": "cc-by-nc-4.0",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "revision": "7f633ae3359405da4215c6a9099dc8da8671a53b",
+  "scope": "One named market and one day; provider-selected clean day not independent representative sample; no fee or actual execution claim.",
+  "status": "L1_BOUNDED_OPEN_SAMPLE_ACQUISITION"
+}
