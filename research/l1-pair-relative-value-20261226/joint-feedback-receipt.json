@@ -1,0 +1,38 @@
+{
+  "status": "L1_ACTUAL_ZERO_QUALIFICATION_RESEARCH_TO_TWO_ASSET_MARKET_FEEDBACK",
+  "trigger_prior_no_eligible_ref": "f99d7d3c1970acc36dfee168b8d08143a9709d23",
+  "new_relative_value_research_ref": "87259afd1b3fb596b0b3441bb30921ba93baf466",
+  "transfer_counterexample_ref": "cddd5f855d0de8874250fbb1af4cd344c394b5dc",
+  "mechanism_ref": "a8cbac57fc335aedd8c518a38a494d524e7c8ef2",
+  "pre_observation_assets_ref": "b63cf2fd17605e1d14843dcbf6479ddb22b626d1",
+  "refs": {
+    "acquire-joint-observation.py": "434a34b4011d750a0774b69b1441dbbae3dda228",
+    "joint-observation-match.py": "70c9ab550d498ebf3a00ee57b534b4edd53d53ee",
+    "joint-first-summary.json": "ff7ac7e7ce74ae5243eb5b7053c67f50e50c9be3",
+    "joint-reopen-summary.json": "22a7459073bcc01c3e3ed269ea1d4ecddc516945"
+  },
+  "actual_completed_hourly_candles": 400,
+  "actual_fresh_books": 2,
+  "levels_per_side_each": 20,
+  "book_server_time_skew_ms": 1610,
+  "current_oracle_mark_abs_difference_bps": {
+    "BTC": 4.902461444183434,
+    "ETH": 5.4335666570780194
+  },
+  "actual_joint_input_available": true,
+  "matched_negative_research": 1,
+  "out_of_scope": 1,
+  "context_only_not_executable": 1,
+  "actual_no_eligible_refusal": true,
+  "first_run_new": 4,
+  "reopen_new": 0,
+  "reopen_duplicates": 4,
+  "negative_controls": 4,
+  "private_market_snapshot_bundle_sha256": "531b4cab96899be29713ec8e155c434460817c1d597cdbc5f01413af9a5f3ace",
+  "actual_private_saved_and_fresh_restore_exact": true,
+  "scope": "Actual no-eligible prior decision led to new distinct hedged L1 research, cost/concentration challenge, independent-source disjoint-time counterexample, fixed evidence binding and fresh actual joint market refusal. No assumption persistent spot/perp tradability, exact oracle funding settlement, qualified strategies, live registry or real financial orders. Current book/context times not synchronized fill truth.",
+  "real_orders": 0,
+  "virtual_orders_at_current_observation": 0,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0
+}
