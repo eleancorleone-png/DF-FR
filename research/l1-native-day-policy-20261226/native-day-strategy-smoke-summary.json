@@ -1,0 +1,41 @@
+{
+  "aggregate_policy_results": [
+    {
+      "fills": 0,
+      "mean_observed_terminal_return_proxy": 0.0,
+      "orders": 0,
+      "policy": "cash",
+      "scenarios": 1
+    },
+    {
+      "fills": 2,
+      "mean_observed_terminal_return_proxy": -0.08056190762048282,
+      "orders": 2,
+      "policy": "hold",
+      "scenarios": 1
+    },
+    {
+      "fills": 13,
+      "mean_observed_terminal_return_proxy": -0.05649789285832516,
+      "orders": 12,
+      "policy": "trend",
+      "scenarios": 1
+    },
+    {
+      "fills": 12,
+      "mean_observed_terminal_return_proxy": -0.0227050060002714,
+      "orders": 12,
+      "policy": "reversion",
+      "scenarios": 1
+    }
+  ],
+  "cases_matched": 4,
+  "cases_planned": 4,
+  "checked_funding_and_fills": 123,
+  "error_count": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "remaining_positions": 0,
+  "scope": "Single provider-selected day; 24 actual prior observed books and official paid rates; four frozen long/flat exploratory controls, no qualified strategy/OOS or profit inference. Native virtual fills with no boundary funding updates; external single ledger posts prior-index funding proxy and gates later entry based on lesser native/adjusted equity. No continuous liquidation or exact settlement truth.",
+  "status": "L1_EXPLORATORY_NATIVE_DAY_POLICY_COMPARISON"
+}
