@@ -1,0 +1,28 @@
+{
+  "cases_compared": 1,
+  "cases_planned": 1,
+  "error_count": 0,
+  "native_runs": 3,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "results": [
+    {
+      "actual_path_positions_differ": 0,
+      "capital": "1000",
+      "gross_fee_to_cap": 0.01176418283,
+      "gross_fills": 175,
+      "gross_orders": 162,
+      "gross_terminal_return_proxy": -0.043208393465620505,
+      "gross_turnover_to_cap": 26.14262856,
+      "net_fee_to_cap": 0.00016630091,
+      "net_fills": 2,
+      "net_orders": 2,
+      "net_terminal_return_proxy": -0.031158261545620507,
+      "net_turnover_to_cap": 0.36955757,
+      "remaining_positions": 0,
+      "target_identity_checks": 168
+    }
+  ],
+  "scope": "Fixed complementary trend/reversion research intents with identical total target and total capital; separate half-capital pools versus one shared net position; same candidate desired quantity at every hour, actual native fill paths may differ. Separate gross book runs are counterfactual, not simultaneous liquidity. No internal attribution/transfer, historical fee truth, strategy qualification or real trades.",
+  "status": "L1_NATIVE_NET_EXECUTION_COMPARISON"
+}
