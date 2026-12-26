@@ -1,0 +1,24 @@
+{
+  "comparison": {
+    "lag_week": {
+      "qlike_better_months": 0,
+      "qlike_mean_fold_delta": 0.0648572885,
+      "rmse_better_months": 0,
+      "rmse_mean_fold_delta": 5.54814e-05
+    },
+    "variance_only": {
+      "qlike_better_months": 1,
+      "qlike_mean_fold_delta": 0.0144699278,
+      "rmse_better_months": 0,
+      "rmse_mean_fold_delta": 2.21676e-05
+    }
+  },
+  "days": 92,
+  "future_mutation_controls": 3,
+  "months": 3,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "reference": "https://www.sciencedirect.com/science/article/pii/S0927539826000939",
+  "scope": "Previously exposed development interval only, BTC daily sum of squared hourly open-close moves, funding features exclude immediately previous day, one fixed GammaRegressor configuration. Not a HAR replication, actual risk control, or independent forecast.",
+  "status": "L1_FUNDING_COVARIATE_VARIANCE_DEVELOPMENT"
+}
