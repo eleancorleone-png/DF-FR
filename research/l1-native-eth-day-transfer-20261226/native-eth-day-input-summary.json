@@ -1,0 +1,14 @@
+{
+  "available_book_decisions": 24,
+  "missing_funding_reference": 1,
+  "observed_price_precision": 1,
+  "observed_quantity_precision": 4,
+  "paid_funding_events": 24,
+  "planned_book_decisions": 24,
+  "private_sha256": "8ee13bdb255f69e34ab45bac756e60781ece048626970f6e515fe5fd0292ff0f",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Provider-selected ETH day; 24 fixed half-hour observations, prior received and source event <=5s, reference <=120s; missing explicit and not fabricated. Same venue and date as BTC research, cross asset transfer but not independent temporal holdout.",
+  "status": "L1_FIXED_ETH_DAY_NATIVE_STRATEGY_INPUTS",
+  "unavailable_book_decisions": 0
+}
