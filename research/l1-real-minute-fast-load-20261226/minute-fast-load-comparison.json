@@ -1,0 +1,42 @@
+{
+  "arrow": "25.0.1",
+  "arrow_fresh_process_seconds": [
+    14.13301587900014,
+    10.865041598000062,
+    11.992897305000042
+  ],
+  "arrow_median_candidate_events_per_second": 10828909.536801836,
+  "arrow_median_seconds": 11.992897305000042,
+  "arrow_worst_seconds": 14.13301587900014,
+  "available_affinity_cpus": 9,
+  "baseline_seconds": 100.40063327999997,
+  "cache_control": "Fresh Python processes, OS cache uncontrolled; no privileged cache clearing",
+  "calc_seconds": [
+    2.08094115699987,
+    2.5725620029998026,
+    2.1125226559997827
+  ],
+  "candidate_event_evaluations": 129870000,
+  "effective_candidates": 1000,
+  "events_per_candidate": 129870,
+  "exact_result_match": true,
+  "feature_reuse_seconds": 20.087372353999854,
+  "feature_seconds": [
+    8.736168938999981,
+    6.297581808000359,
+    7.933447283000078
+  ],
+  "numpy": "2.3.5",
+  "peak_rss_kib": 146452,
+  "private_result_sha256": "ac335cea231f0fcc39cd2e8f9ddb4e9092e6fa233ee161892b3d177d5371d6b0",
+  "python": "3.12.16",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Actual matched workload, distinct signal paths verified, no full M7/M8 qualification or formal market execution. Baseline vs optimization timing includes host variability, no causal speedup claim.",
+  "source_parse_seconds": [
+    3.2655892860002496,
+    1.962376829999812,
+    1.9070749540001088
+  ],
+  "status": "L1_MATCHED_REAL_MINUTE_PERFORMANCE"
+}
