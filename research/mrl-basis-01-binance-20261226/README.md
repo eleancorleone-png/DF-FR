@@ -1,0 +1,5 @@
+# MRL-BASIS-01: real Binance spot vs USD-M BTC 1m closing-price basis
+
+Attribution Binance Vision, derived aggregate research results CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Raw files retained privately with official checksums; source quality [here](../binance-official-source-20261226/README.md). Frozen scope one UTC day 2026-12-20, exact native microsecond spot vs millisecond perp to epoch seconds, 1440 matching minute opens and same bar interval.
+
+Actual deterministic Decimal arithmetic on matched closing prices: all 1,440 basis observations negative; mean −4.871802 bps, median −4.833041 bps, p05 −6.537975, p95 −3.300182. Each hour's mean negative. That is a real descriptive market-specific finding about this day, not executable quotes, funding, arbitrage, recommendation, live efficacy or a general law. Price, funding, mark and fee data must remain distinct. No raw rows or real orders. L1 exploration only; future L2 testing would require independently frozen windows, costs and distinct observations.
