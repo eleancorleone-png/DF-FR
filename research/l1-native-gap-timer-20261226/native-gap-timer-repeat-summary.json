@@ -1,0 +1,16 @@
+{
+  "actual_book_callbacks": 7,
+  "actual_timer_callbacks": 8,
+  "fill_delay_ns_max": 0,
+  "fill_delay_ns_min": 0,
+  "fresh_controls": 4,
+  "orders_at_invalid_minutes": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rejected_invalid_minutes": 4,
+  "scope": "Original observed receive/exchange book timestamps and actual backtest clock; selected gap minutes rejected, adjacent fresh controls submit small virtual IOC. No order queue truth, no independent representative sample or real trades.",
+  "source_snapshot_identity_matches": 8,
+  "status": "L1_NATIVE_CLOCK_STALE_INPUT_FAIL_CLOSED",
+  "virtual_fills": 4,
+  "virtual_orders": 4
+}
