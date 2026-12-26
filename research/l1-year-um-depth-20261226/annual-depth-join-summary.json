@@ -1,0 +1,31 @@
+{
+  "capital_arms": {
+    "1000": {
+      "exceeds_at_least_one_reported_02pct_side": 0,
+      "exceeds_at_least_one_reported_1pct_side": 0,
+      "matched": 36
+    },
+    "10000": {
+      "exceeds_at_least_one_reported_02pct_side": 0,
+      "exceeds_at_least_one_reported_1pct_side": 0,
+      "matched": 36
+    },
+    "100000": {
+      "exceeds_at_least_one_reported_02pct_side": 0,
+      "exceeds_at_least_one_reported_1pct_side": 0,
+      "matched": 36
+    },
+    "1000000": {
+      "exceeds_at_least_one_reported_02pct_side": 0,
+      "exceeds_at_least_one_reported_1pct_side": 0,
+      "matched": 36
+    }
+  },
+  "matched_virtual_nonzero_events": 144,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Minimum reported notional of both sides compared with previous virtual proxy amount, without inferring executable capacity, spreads, partial fills, or order pricing. Two bounded calendar dates. Binance Vision CC BY-NC-SA 4.0.",
+  "snapshot_time_assumption": "UTC dates in official daily archives; publication/arrival times unknown",
+  "status": "L1_PRIOR_REPORTED_DEPTH_DIAGNOSTIC",
+  "unmatched": 0
+}
