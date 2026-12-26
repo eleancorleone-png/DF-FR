@@ -1,0 +1,154 @@
+{
+  "cases": 16,
+  "outside": 3,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rows": [
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 0.10124019235636547,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 0.3543050834344168,
+      "side": "ask",
+      "size": 1000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 0.591834958478516,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 0.8716023563430058,
+      "side": "ask",
+      "size": 10000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 0.8787216695711721,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 1.657967816909229,
+      "side": "ask",
+      "size": 100000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 3.1842660501054953,
+      "outside_prior_envelope": true,
+      "prior_calibration_p95_bps": 3.1392513292567075,
+      "side": "ask",
+      "size": 1000000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 0.10124019235636547,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 0.48848905421839955,
+      "side": "bid",
+      "size": 1000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 0.2216880101400256,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 0.8950698228342379,
+      "side": "bid",
+      "size": 10000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 0.7101013491925635,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 1.6242517056652819,
+      "side": "bid",
+      "size": 100000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_XBTUSD",
+      "full_visible_cost_bps": 3.129916946842199,
+      "outside_prior_envelope": true,
+      "prior_calibration_p95_bps": 3.1223936686208584,
+      "side": "bid",
+      "size": 1000000,
+      "top20_native_filled_fraction": 0.7808672461477677
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 0.317148203355428,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 0.8085589152542373,
+      "side": "ask",
+      "size": 1000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 0.7305110303715062,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 1.332019074513147,
+      "side": "ask",
+      "size": 10000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 2.2857280869965426,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 2.4363727594569733,
+      "side": "ask",
+      "size": 100000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 5.110109276602068,
+      "outside_prior_envelope": true,
+      "prior_calibration_p95_bps": 4.846527217348293,
+      "side": "ask",
+      "size": 1000000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 0.317148203355428,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 1.0637732035530025,
+      "side": "bid",
+      "size": 1000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 0.317148203355428,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 1.3930292814754965,
+      "side": "bid",
+      "size": 10000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 1.0684757921397385,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 2.5284450063211126,
+      "side": "bid",
+      "size": 100000,
+      "top20_native_filled_fraction": 1.0
+    },
+    {
+      "asset": "PF_ETHUSD",
+      "full_visible_cost_bps": 4.684521003714868,
+      "outside_prior_envelope": false,
+      "prior_calibration_p95_bps": 5.197010759264923,
+      "side": "bid",
+      "size": 1000000,
+      "top20_native_filled_fraction": 1.0
+    }
+  ],
+  "scope": "One new full displayed visible snapshot per asset, independent static quote cost compared with earlier historical bucket P95. Top20 native partial separate. Not actual trade outcome, exact current fill or independent statistical validation.",
+  "status": "L1_ACTUAL_FRESH_BOOK_VS_PRIOR_AGGREGATE_ENVELOPE"
+}
