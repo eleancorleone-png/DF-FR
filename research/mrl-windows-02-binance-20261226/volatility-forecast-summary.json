@@ -1,0 +1,32 @@
+{
+  "asset_day_observations": 180,
+  "limitations": "Daily sum of squared hourly open-to-close log moves excludes gaps and is only a variance proxy. Four previously explored month blocks, correlated assets, conservative one-day gap; short-horizon inspiration rather than exact HAR-RV, no independent validation or claim of risk control.",
+  "periods": 4,
+  "real_orders": 0,
+  "references": [
+    "https://doi.org/10.1093/jjfinec/nbp001",
+    "https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf"
+  ],
+  "status": "L1_HISTORICAL_VARIANCE_PROXY_DIAGNOSTIC",
+  "suffix_mutation_controls": 30,
+  "summary": {
+    "gamma": {
+      "qlike_better_folds": 2,
+      "qlike_mean_fold_delta": -0.1115197081,
+      "rmse_better_folds": 3,
+      "rmse_mean_fold_delta": -3.32437e-05
+    },
+    "lag_daily": {
+      "qlike_better_folds": 0,
+      "qlike_mean_fold_delta": 0.8275248644,
+      "rmse_better_folds": 0,
+      "rmse_mean_fold_delta": 0.0001413737
+    },
+    "lag_week": {
+      "qlike_better_folds": 3,
+      "qlike_mean_fold_delta": -0.1693944747,
+      "rmse_better_folds": 3,
+      "rmse_mean_fold_delta": -6.54575e-05
+    }
+  }
+}
