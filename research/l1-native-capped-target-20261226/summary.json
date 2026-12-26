@@ -1,0 +1,43 @@
+{
+  "status": "PASS_SCOPED_NATIVE_CAPPED_VIRTUAL_TARGET_PROXY",
+  "scenario_count": 32,
+  "native_vs_decimal_checks": 520,
+  "max_relative_error": "1.28514042866508185473666956266024107377383400E-16",
+  "partial_targets": 0,
+  "max_scale_stress_0s": [
+    {
+      "asset": "BTC",
+      "assumed_fee_proxy": "9985.70239818",
+      "completion_fraction": "1.00000000",
+      "decisions": 22,
+      "delay_s": 0,
+      "ending_virtual_base": "0E-8",
+      "full": 17,
+      "none": 0,
+      "partial": 0,
+      "perp_total_return": "NOT_COMPUTED",
+      "static_quote_cost_proxy": "1287.38562500",
+      "target_fraction_stress": "1",
+      "unchanged": 5,
+      "virtual_scale": 1000000,
+      "virtual_turnover_proxy": "9985702.39818000"
+    },
+    {
+      "asset": "ETH",
+      "assumed_fee_proxy": "7982.20808826",
+      "completion_fraction": "1.00000000",
+      "decisions": 22,
+      "delay_s": 0,
+      "ending_virtual_base": "0E-8",
+      "full": 17,
+      "none": 0,
+      "partial": 0,
+      "perp_total_return": "NOT_COMPUTED",
+      "static_quote_cost_proxy": "1174.98013000",
+      "target_fraction_stress": "1",
+      "unchanged": 5,
+      "virtual_scale": 1000000,
+      "virtual_turnover_proxy": "7982208.08826000"
+    }
+  ]
+}
