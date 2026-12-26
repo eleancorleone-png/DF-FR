@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SCOPED_AFTER_TARGET_RESEARCH_FEEDBACK_REFUSAL",
+  "prior_observation_ref": "e85fb3e7431f0adbf440e268a9a1cc5591791d4f",
+  "actual_score_ref": "fd954e2cd6211791d59b9a5749c8d8b330407c76",
+  "refs": {
+    "current-hl-research-manifest.json": "cc23714d5a358bd414ec7a5e7157b70e99996060",
+    "current-hl-acquisition-summary.json": "5379bac34373cbab4a5ac6e5cf2ebff284b78db5",
+    "current-hl-market-research-match-v2.py": "89ac05565ac5781cbd34d5dc31d4e424cffe5eca",
+    "current-hl-after-target-summary.json": "079cc6c4fa006b1ec46682ab9d7df30690cddf5e",
+    "current-hl-after-target-reopen.json": "79fd4aece421dea56470a68a7de5078c727c2440",
+    "compare-current-observations.py": "1636f16b3bfc62c3f716d9363261ad8bf694a870",
+    "current-hl-overlap-summary.json": "7a6d3787ce7390195e84cbd15e1d9428d498f443"
+  },
+  "after_target_observed_utc": "2026-12-26T09:08:00.173304+00:00",
+  "completed_candles": 200,
+  "overlap_exact": 199,
+  "new_completed_hours": 1,
+  "refreshed_research_matches": 4,
+  "still_pending_current_asset": 0,
+  "wrong_scope": 1,
+  "qualified_strategies": 0,
+  "decision": "NO_ELIGIBLE_STRATEGY",
+  "private_bundle_sha256": "31aeb3d69d6a066b4213821e6a456f6c964f871b9f99b3d5e6bba252a68dc49c",
+  "private_retained_and_fresh_restore_exact": true,
+  "virtual_orders": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Actual pre-target research → actual official score → updated fixed research manifest → fresh current book and 200 completed candles → correct no-candidate refusal. No formal production registry or positive execution eligibility."
+}
