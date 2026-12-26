@@ -1,0 +1,75 @@
+{
+  "bands": [
+    {
+      "reported_percentage_band": "-5.00",
+      "snapshot_counts_reported_notional_ge_virtual_scale": {
+        "1000": 2880,
+        "10000": 2880,
+        "100000": 2880,
+        "1000000": 2880
+      },
+      "snapshots": 2880
+    },
+    {
+      "reported_percentage_band": "-1.00",
+      "snapshot_counts_reported_notional_ge_virtual_scale": {
+        "1000": 2880,
+        "10000": 2880,
+        "100000": 2880,
+        "1000000": 2880
+      },
+      "snapshots": 2880
+    },
+    {
+      "reported_percentage_band": "-0.20",
+      "snapshot_counts_reported_notional_ge_virtual_scale": {
+        "1000": 2880,
+        "10000": 2880,
+        "100000": 2880,
+        "1000000": 2880
+      },
+      "snapshots": 2880
+    },
+    {
+      "reported_percentage_band": "0.20",
+      "snapshot_counts_reported_notional_ge_virtual_scale": {
+        "1000": 2880,
+        "10000": 2880,
+        "100000": 2880,
+        "1000000": 2880
+      },
+      "snapshots": 2880
+    },
+    {
+      "reported_percentage_band": "1.00",
+      "snapshot_counts_reported_notional_ge_virtual_scale": {
+        "1000": 2880,
+        "10000": 2880,
+        "100000": 2880,
+        "1000000": 2880
+      },
+      "snapshots": 2880
+    },
+    {
+      "reported_percentage_band": "5.00",
+      "snapshot_counts_reported_notional_ge_virtual_scale": {
+        "1000": 2880,
+        "10000": 2880,
+        "100000": 2880,
+        "1000000": 2880
+      },
+      "snapshots": 2880
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "counts of reported notional fields above hypothetical size only; no proof of available executable liquidity, units or historical arrival-time availability; not a market fill or actual size recommendation",
+  "source_sha256": "ac7b8ee00f10875d15bce0f5ae020283ee7c46c1fa8680b40122ccded129018a",
+  "status": "L1_EXPLORATORY_NOTIONAL_PROXY",
+  "virtual_scales": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ]
+}
