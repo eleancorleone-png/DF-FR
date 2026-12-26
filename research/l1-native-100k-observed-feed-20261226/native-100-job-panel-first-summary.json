@@ -1,0 +1,23 @@
+{
+  "actual_virtual_fills": 19618,
+  "actual_virtual_orders": 8087,
+  "book_events_per_job": 120804,
+  "complete_audited_book_callbacks": 12080400,
+  "completed_audited": 100,
+  "distinct_executed_quantity_price_paths": 100,
+  "elapsed_seconds": 727.940191358,
+  "existing_tasks_independently_audited": 0,
+  "failed": 0,
+  "independent_funding_fill_checks": 36418,
+  "new_actual_tasks_this_run": 100,
+  "p50_task_seconds": 3.7596248390000255,
+  "p95_task_seconds": 19.820350384999983,
+  "peak_process_rss_kib": 3284560,
+  "planned": 100,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "100 fixed policy/capital account workloads, one reused immutable native input, distinct quantity/price path count explicitly reported. Each has full native observed-book replay and audit; same provider week, no independent statistical samples, no formal historical fee/settlement truth or L3 M7/M8 acceptance. No result cache reuse.",
+  "source_prepare_seconds": 47.080397275999985,
+  "status": "L1_NATIVE_100_JOB_PANEL_ACTUAL",
+  "worst_task_seconds": 35.51267938199999
+}
