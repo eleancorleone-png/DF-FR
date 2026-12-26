@@ -1,0 +1,23 @@
+[
+  {
+    "archive_sha256": "f7fcae87c4a94df6be80f051c60815f6a5209748378a272b191de19982c0f85c",
+    "arm": "positive",
+    "artifact": "positive.json.gz.b64",
+    "raw_bytes": 75111,
+    "sha256": "4964d8b9e54f5e7c09423c56c8159303266973ff03afb7a8d96e29c0a7e202ee"
+  },
+  {
+    "archive_sha256": "a6efbdf938721ce05cf9d3b29204bd25947bc790dfac87003a8cb80687548edf",
+    "arm": "counter",
+    "artifact": "counter.json.gz.b64",
+    "raw_bytes": 86440,
+    "sha256": "96cd6bc6e3eea334d22ef1a0d978a414ba50488153fc6360f0958c59da9f950b"
+  },
+  {
+    "archive_sha256": "4c2380f013f40ef2a8fe8ed7e3783b1481e69cf29069bc16cac9540b81f7bbe7",
+    "arm": "cash",
+    "artifact": "cash.json.gz.b64",
+    "raw_bytes": 56604,
+    "sha256": "ab4ab7f3bc4a07f9c55a45eaefb5a07dcbc7639532e67d43bd429feab38a524c"
+  }
+]
