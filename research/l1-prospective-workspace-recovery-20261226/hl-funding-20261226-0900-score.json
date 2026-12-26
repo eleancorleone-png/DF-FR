@@ -1,0 +1,22 @@
+{
+  "forecast_sha256": "059fe7d81fdba5957467e81dcd5973df9a0d8625f65d183c6b34902b6d41e05b",
+  "mean_absolute_error": 2.0615e-06,
+  "n": 2,
+  "observed_symbols": [
+    {
+      "source_sha256": "71f5a34c8f6a7c07ced79549a6b11d2e0a9e2c08b97e1f5e2acd8ff7caaf9b0f",
+      "status": "MATCHED_NOMINAL_TARGET",
+      "symbol": "BTC"
+    },
+    {
+      "source_sha256": "0aee8ba9f79e991b7bf204213988ef2d1426326418b84922dcec4e6f7b32451b",
+      "status": "MATCHED_NOMINAL_TARGET",
+      "symbol": "ETH"
+    }
+  ],
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Two correlated same-hour official estimates, current funding used as hypothesis about next paid rate, no explicit forecast timestamp, no profit/strategy inference.",
+  "status": "ACTUAL_TARGET_SCORED",
+  "target_utc": "2026-12-26T09:00:00+00:00"
+}
