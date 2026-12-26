@@ -1,0 +1,15 @@
+{
+  "actual_scores_available": 0,
+  "duplicates": 2,
+  "new": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "records": 2,
+  "scope": "Private committed forecast/outcome binding, read-only observation status. A pending or not-obtained event is never assigned zero error. No strategy eligibility.",
+  "source_pin_rejections": 1,
+  "states": {
+    "BTC_USDM_FUNDING_20261226_1600": "PENDING_TARGET",
+    "KRAKEN_XBT_VARIANCE_20261227": "PENDING_TARGET"
+  },
+  "status": "L1_PROSPECTIVE_OBSERVATION_READ_MODEL"
+}
