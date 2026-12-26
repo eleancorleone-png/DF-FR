@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T07:03:00Z",
+  "updated_utc": "2026-12-26T07:28:27.202Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -140,6 +140,36 @@
       "ref": "893282bfe9217f123ae33d14844b8605e11af686",
       "path": "research/l1-year-um-depth-20261226/relative-depth-volume-summary.json",
       "scope": "5515 matched snapshots, 48 prior-hour blocks; volume and depth not interchangeable, no executable capacity claim"
+    },
+    {
+      "name": "Hyperliquid weekly trade coverage",
+      "ref": "29728530a18282f94dae660373e77003c9ca5873",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-trade-reconcile-summary.json",
+      "scope": "7,646,841 unique provider trades versus 7,653,213 official candle count; 6372 missing, nonrepresentative available week"
+    },
+    {
+      "name": "Hyperliquid causal book and mark inputs",
+      "ref": "6259b4734e7e45e82c26389a65210d8876eae89b",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-account-bridge-summary.json",
+      "scope": "10,080 scheduled minutes, 13 stale book, 3 stale mark, 168 paid funding events"
+    },
+    {
+      "name": "Hyperliquid native virtual weekly ledger",
+      "ref": "621d077a31d69e49e644683f5c1c2156dbf90e07",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-native-virtual-reopen.json",
+      "scope": "32 virtual scenarios, 327936 exact checks, zero additions on reopen, 644 static queries; no exact fill/settlement truth"
+    },
+    {
+      "name": "Hyperliquid independent weekly risk read model",
+      "ref": "d53f5ce06fe63aa83d9ccdcd79998d10e3b50360",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-ledger-risk-summary.json",
+      "scope": "327936 independent checks, 448 stale scenario minutes, 128 missing equity observations; continuous risk UNKNOWN"
+    },
+    {
+      "name": "Hyperliquid recorded funding estimate alignment",
+      "ref": "1369e22ff0043293fa7b85eb828123cddc67a9a7",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-funding-prediction-summary.json",
+      "scope": "167 aligned observations each at 1/5/15/30-minute lead; estimated MAE 5.10e-8 at one minute vs lag 2.86e-6; inferred hour target, not live prospective test"
     }
   ],
   "active": [
@@ -163,8 +193,8 @@
     "real_orders": 0,
     "remaining_specific": {
       "historical_fee_rules": "Current public example is not an authoritative year-long schedule; historical account tier changes and promotions unresolved",
-      "historical_margin_and_liquidation": "Historical applicable brackets and exchange liquidation behavior unresolved; no user-account endpoint authorization",
-      "historical_execution": "Price proxies, aggregate percent-depth, bounded current 20-level snapshots and source trade callbacks do not establish historical fill and queue truth",
+      "historical_margin_and_liquidation": "Current public margin tiers and fees are not historic applicability evidence; actual liquidation and continuous price risk remain unknown",
+      "historical_execution": "Price proxies, aggregate percent-depth, actual public 20-level sampled snapshots and source trade callbacks cover bounded observations; Hyperliquid week has known gaps and no exact queue/fill truth",
       "formal_acceptance": "L3 independent acceptance not run; current real observations and zero-candidate refusal do not substitute for full A",
       "console": "Local read model and bounded verification controller actual; ordinary sandboxed Chromium rendering failed, remote Owner controls not deployed"
     }
