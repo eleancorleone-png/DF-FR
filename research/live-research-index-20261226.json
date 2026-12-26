@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T10:23:29.991Z",
+  "updated_utc": "2026-12-26T10:26:32.833Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -464,6 +464,24 @@
       "ref": "911e049812edb41ac4bf4335f8922f46452b77c4",
       "path": "research/l1-cross-market-carry-20261226/next-day-freeze-receipt.json",
       "scope": "364/365 prior-day samples; immutable pretarget forecast SHA, privately saved and exact restored, one-day observation after UTC Dec27 complete."
+    },
+    {
+      "name": "Actual updated M11 local evidence read model",
+      "ref": "72c6abc9091bd0f29f616796a6707b0505c284cb",
+      "path": "research/l1-m11-fixed-evidence-readmodel-20261226/readmodel-v2-validation.json",
+      "scope": "17 pinned source records, exact read-only projection repeated, 11 deliberate conflicts rejected; actual three pending forecasts, local only."
+    },
+    {
+      "name": "Actual prior-day official carry schema control",
+      "ref": "a4383074695149f8a37e807b7e001f83fe23b173",
+      "path": "research/l1-cross-market-carry-20261226/carry-historical-adapter-control-summary.json",
+      "scope": "Two actual prior-day completed 24h perpetual candle sets and 23 actual paid funding events each, 83ms max offset; actual component deterministic, no future scores."
+    },
+    {
+      "name": "Actual Kraken target-day selector control",
+      "ref": "8f03c14d8a727c5ae31aff447217c4f1d8f880cd",
+      "path": "research/l1-cross-market-carry-20261226/kraken-since-adapter-control.json",
+      "scope": "Two completed prior-day spot records exactly equal previously retained official snapshot; future target not read."
     }
   ],
   "active": [
@@ -540,7 +558,7 @@
       "historical_margin_and_liquidation": "Native mark funding semantics actually verified and differ from Hyperliquid oracle reference; separated external prior-index proxy, not exact settlement. Historical applicable fee/margin/liquidation truth unestablished.",
       "historical_execution": "Actual native virtual IOC/lifecycle, shared budget and netting on observed 20-level snapshots; historical queue, market reaction and exact fills still unknown; explicit observed tape benchmark.",
       "formal_acceptance": "Actual joint market research feedback after no-qualified refusal now adds L1 relative-value, matched opposite control cost/concentration limits, disjoint-time counterexample and joint two-asset source matching; L2/L3 remain not established.",
-      "console": "Actual local ten fixed evidence record projection and bounded verification controller; ordinary sandboxed Chromium rendering failed, remote Owner controls and live refresh not established."
+      "console": "Actual updated 17-fixed-record read-only projection + 11 controls, current joint refusal and three pending forecasts. Ordinary sandboxed Chromium rendering failed; remote Owner controls not deployed."
     }
   }
 }
