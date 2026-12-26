@@ -1,0 +1,30 @@
+{
+  "id": "MRL-01E-BINANCE-HOURLY",
+  "scope": "retrospective two-symbol venue-specific price benchmark, no strategy qualification",
+  "source": "Binance Vision Nov 2026 spot monthly 1h CSV",
+  "input_pins": {
+    "BTC": "685950d060b6a819c8831d4f3064c7517237901d1e9190940031319c1228f9cc",
+    "ETH": "78558bba89323c271cf621ae3105d0649cf25416f7ebea7425d4928714c20f8e"
+  },
+  "inherit": {
+    "source": "MRL-01D frozen 68fec6adae10c42c815175a1854f8214c4cc8fee",
+    "target": "absolute log close return",
+    "burn_in": 240,
+    "targets": [
+      240,
+      719
+    ],
+    "information_cutoff": "t-2",
+    "baseline": "expanding median",
+    "candidate": "rolling 20 median",
+    "bootstrap": "2000 circular paired 24-hour blocks",
+    "rng": "Python random.Random seed20261226 per series",
+    "ci": "linear empirical percentile 2.5–97.5%",
+    "decision": "CI across zero unresolved; scope only one series and one month; no cross-series independence assumed"
+  },
+  "no_retune": true,
+  "historical_availability": "UNKNOWN",
+  "raw_data_private": true,
+  "attribution": "Binance Vision data CC BY-NC-SA 4.0, no raw derivatives publicly redistributed; public archive limited to metadata and aggregate permitted research result",
+  "formal_execution": false
+}
