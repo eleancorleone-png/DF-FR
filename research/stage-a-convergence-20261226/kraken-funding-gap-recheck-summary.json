@@ -1,0 +1,57 @@
+{
+  "observed_at_utc": "2026-12-26T11:28:53.599622+00:00",
+  "results": [
+    {
+      "symbol": "PF_XBTUSD",
+      "rows_original": 8756,
+      "rows_recheck": 8756,
+      "previous_missing": 4,
+      "recheck_missing": 4,
+      "missing_same": true,
+      "exact_common_numeric": 8756,
+      "common": 8756,
+      "new_recovered": 0,
+      "new_missing": 0,
+      "original_sha256": "7414ce444770df74ee84a6084f129142fa0853ece4a4ac5774da3a2ff9600495",
+      "recheck_sha256": "71cfb226f9d410c85abaa188495ca050b300e6fd608b40480b5665bbb8e4b501"
+    },
+    {
+      "symbol": "PF_ETHUSD",
+      "rows_original": 8756,
+      "rows_recheck": 8756,
+      "previous_missing": 4,
+      "recheck_missing": 4,
+      "missing_same": true,
+      "exact_common_numeric": 8756,
+      "common": 8756,
+      "new_recovered": 0,
+      "new_missing": 0,
+      "original_sha256": "05a776a56e5890f055c771e6c56ff013cf7e8660937918ea55bfa96896e945cf",
+      "recheck_sha256": "f0b39704147785925f2d07a07d2198e792f2559445a06d7cda7909e39b09c224"
+    }
+  ],
+  "interpretation": "Persistent missing observation; no causal attribution or imputation; not proof funding was zero. Official requery does not establish historical publication time.",
+  "real_orders": 0,
+  "raw_rows_public": 0,
+  "private_retention": {
+    "archive_sha256": "22a88229fc65d2bd23c2209f9d86ef0412ea2aa524803c9e685c59ada7e996d6",
+    "fresh_restore": "EXACT",
+    "constituents": 3
+  },
+  "official_source_review": {
+    "parameters_changelog": {
+      "url": "https://support.kraken.com/articles/13049711807636-derivatives-platform-parameters-changelog",
+      "displayed_last_updated": "2026-10-01",
+      "most_recent_displayed_entry": "2025-09-04",
+      "conclusion": "Cannot reconstruct the 2025-12-26 to 2026-12-26 margin schedule from displayed dated changes."
+    },
+    "margin": {
+      "url": "https://support.kraken.com/ca/articles/360022632452-derivatives-margin-schedule-maximum-leverage",
+      "conclusion": "Publisher reserves ability to revise schedule without advance notice; present observation does not imply past applicability."
+    },
+    "status": {
+      "url": "https://status.kraken.com/api",
+      "conclusion": "Documented all-incidents and scheduled-maintenance API describes latest 50; not an exhaustive annual source. Search did not establish causation for four gaps."
+    }
+  }
+}
