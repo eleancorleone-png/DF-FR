@@ -1,0 +1,77 @@
+{
+  "attribution": "Hyperliquid OHLCV sample by TikTape (tiktape.xyz). Source market data Hyperliquid.",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "source_revision": "02ce82193e5afe0951a3194631010b9f4fd3926f",
+  "sources": [
+    {
+      "bytes": 2543850,
+      "license": "CC BY 4.0",
+      "name": "ohlcv_1h.parquet",
+      "sha256": "f5507a1ceb8bc00305d41e8294488c29bfa06566a9f0f2149399a7fedbed040c",
+      "source": "https://huggingface.co/datasets/evncrx/hyperliquid-perps-ohlcv-sample/resolve/02ce82193e5afe0951a3194631010b9f4fd3926f/ohlcv_1h.parquet"
+    },
+    {
+      "bytes": 1396869,
+      "license": "CC BY 4.0",
+      "name": "funding_1h.parquet",
+      "sha256": "ab785aca3b60b565f8c4ed3d63c9e205d7a0b9dcab38695928105cfb3dc0f0ff",
+      "source": "https://huggingface.co/datasets/evncrx/hyperliquid-perps-ohlcv-sample/resolve/02ce82193e5afe0951a3194631010b9f4fd3926f/funding_1h.parquet"
+    },
+    {
+      "name": "official-BTC-candle-20261015.json",
+      "request": {
+        "req": {
+          "coin": "BTC",
+          "endTime": 1792108799999,
+          "interval": "1h",
+          "startTime": 1792022400000
+        },
+        "type": "candleSnapshot"
+      },
+      "rows": 24,
+      "sha256": "28a88ffdb395f8f8af58a4c2c52a04c1376de4faa69997e145d64b88ae65d768",
+      "source": "https://api.hyperliquid.xyz/info"
+    },
+    {
+      "name": "official-BTC-funding-20261015.json",
+      "request": {
+        "coin": "BTC",
+        "endTime": 1792108799999,
+        "startTime": 1792022400000,
+        "type": "fundingHistory"
+      },
+      "rows": 24,
+      "sha256": "ea5aadb509d9fe48737a62c4bd2cd6892b57589ee9df7b2151183bc8a2135e65",
+      "source": "https://api.hyperliquid.xyz/info"
+    },
+    {
+      "name": "official-ETH-candle-20261015.json",
+      "request": {
+        "req": {
+          "coin": "ETH",
+          "endTime": 1792108799999,
+          "interval": "1h",
+          "startTime": 1792022400000
+        },
+        "type": "candleSnapshot"
+      },
+      "rows": 24,
+      "sha256": "f4e4b965f195fe0bd61b07296c9f3f8a1a0dbcf3c1833b0c2c883599080a3f52",
+      "source": "https://api.hyperliquid.xyz/info"
+    },
+    {
+      "name": "official-ETH-funding-20261015.json",
+      "request": {
+        "coin": "ETH",
+        "endTime": 1792108799999,
+        "startTime": 1792022400000,
+        "type": "fundingHistory"
+      },
+      "rows": 24,
+      "sha256": "e923b8bd9b8d441b5004c8452fd40895636f474494d9e9ed93f23ccfb50d4c12",
+      "source": "https://api.hyperliquid.xyz/info"
+    }
+  ],
+  "status": "L1_PINNED_CC_BY_HISTORICAL_SAMPLE"
+}
