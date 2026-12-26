@@ -1,0 +1,37 @@
+{
+  "actual": {
+    "filled": "0.000000",
+    "id": "O-20250103-001900-001-000-6",
+    "leaves": "0.100000",
+    "limit_price": "1000.95",
+    "requested": "0.100000",
+    "side": "SELL",
+    "status": "CANCELED",
+    "t": 1735863540000
+  },
+  "cause": "UNESTABLISHED",
+  "expected": {
+    "action": "SELL",
+    "available_lot": 100,
+    "base_after_lot": 0,
+    "base_before_lot": 100,
+    "cash_after8": 499904970000,
+    "cash_before8": 489905479500,
+    "consumed_before_lot": 0,
+    "fee8": 10009500,
+    "filled_lot": 100,
+    "price_cents": 100095,
+    "reason": "OK",
+    "remaining_lot": 0,
+    "requested_lot": 100,
+    "signal": "FLAT",
+    "t": 1735863540000
+  },
+  "index": 18,
+  "native_fills_observed": 22,
+  "native_orders_observed": 45,
+  "native_rows_observed": 120,
+  "raw_bytes": 73846,
+  "raw_sha256": "af5560bbe09acddff043bedf308537bde7afd20ae4b00f4f0651a19feb874a53",
+  "timestamp_ms": 1735863540000
+}

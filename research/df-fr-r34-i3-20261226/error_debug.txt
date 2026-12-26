@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/df-fr-r34-i3/loop.py", line 101, in <module>
+    result={name:run_arm(root/(name+".db"),name=="feedback") for name in ("feedback","no_feedback")}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/df-fr-r34-i3/loop.py", line 86, in run_arm
+    assert reserve(db,t)=="RESERVED";out=execute(t);assert commit(db,t,out)=="COMMITTED"
+                                         ^^^^^^^^^^
+  File "/tmp/df-fr-r34-i3/loop.py", line 29, in execute
+    cash=json.loads(gzip.decompress(base64.b64decode(pin("cash.json.gz.b64").strip(),validate=True)))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/df-fr-r34-i3/loop.py", line 10, in pin
+    raw=(P/name).read_bytes();assert h.sha(raw)==f["source_pins"][name];return raw
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
