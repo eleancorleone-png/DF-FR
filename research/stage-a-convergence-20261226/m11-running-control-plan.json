@@ -1,0 +1,16 @@
+{
+  "status": "SCOPED_M11_RUNNING_CONTROL_TEST_FREEZE",
+  "parent_controller": "f7db3b19d0f17925ed59c5f8da158976f3792ae4",
+  "stage_a_ref": "5f04ffa302613c6f1ec66ba28fe25e56eaccb348",
+  "requirements": "Existing M11 safe checkpoint pause/resume/terminate, independent actual control confirmation, immutable output, duplicate and stale controls. No new formal gate.",
+  "input": "Existing owner-private 100 native-panel results exact archive; plus deterministic synthetic work chunks. No real accounts, no arbitrary shell, no public deployment.",
+  "plan": [
+    "Run a named bounded audit worker process on known fixed files only. Output each completed chunk once with committed cursor and digest, not user-visible raw data.",
+    "Issue actual pause request while first worker is running; worker acknowledges only at checkpoint and exits. Verify committed output count and process absence remain fixed over a finite observation interval.",
+    "Resume from exact committed cursor in a second worker; verify remaining chunks and final ordered digest against independent direct read, no duplicate output.",
+    "Issue actual terminate request to another running task, verify final stopped state, no further committed chunks, no remaining owned worker, reopen exact.",
+    "Duplicate idempotency key, conflicting key reuse, wrong project/test identity and stale command should not change records. Compare actual control state not just button response. Synthetic test identity not real Owner authentication, local proof only."
+  ],
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
