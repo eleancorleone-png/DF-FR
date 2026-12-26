@@ -1,0 +1,11 @@
+{
+  "full_days": 29,
+  "real_orders": 0,
+  "scope": "Existing Kraken XBTUSD hourly vintage; non-overlapping UTC-day proxy sum of hourly log open-close squares; cutoff fixed by position prior to reading derived scores; shares underlying asset/time regime with other data; not independent prospective confirmation.",
+  "status": "L1_CROSS_VENUE_VARIANCE_PROXY",
+  "suffix_mutation_checks": 15,
+  "test_days": 15,
+  "week_better_qlike_days": 11,
+  "week_qlike_delta": -0.18764824100264185,
+  "week_rmse_delta": -0.0003599553997240903
+}
