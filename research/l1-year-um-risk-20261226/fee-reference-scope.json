@@ -1,0 +1,20 @@
+{
+  "status": "HYPOTHETICAL_FEE_REFERENCE_NOT_HISTORICAL_SCHEDULE",
+  "source": "https://www.binance.com/en/support/faq/detail/360033544231",
+  "verified_page_update": "2026-05-01",
+  "checked_utc": "2026-12-26",
+  "observations": [
+    "Official USD-M educational example uses hypothetical 2bp maker and 5bp taker fee, with fees subject to change and actual tier applicable.",
+    "Existing virtual 5bp assumption matches the example number, not proof of a historical account fee; 25bp remains explicit stress, not current or historical fee.",
+    "November 10 futures taker program promotion and August 2025 program update describe eligibility-dependent rebates/discounts, not universal historical rates."
+  ],
+  "references": [
+    "https://www.binance.com/en/support/announcement/detail/62c8e6f2b4d748ffa8bdb536b798d516",
+    "https://www.binance.com/en-AE/support/announcement/detail/bec831262e4b4a49b021e6f4030921be"
+  ],
+  "unresolved": [
+    "Complete historical regular/VIP/taker fee schedule and effective changes",
+    "Historical margin tiers and liquidation rules tied to actual contract/period"
+  ],
+  "decision": "Keep actual computed virtual stress results and do not upgrade M3/M5 historical qualification. No account requests, payment or new privacy access."
+}
