@@ -1,0 +1,16 @@
+{
+  "status": "PASS_SCOPED_L1_NATIVE_OBSERVED_SHARED_IOC",
+  "runtime": "nautilus-trader 2.0.0rc11",
+  "source": "CryptoHFTData/Hyperliquid day 2026-12-04, revision 7f633ae3359405da4215c6a9099dc8da8671a53b, CC BY-NC 4.0, book and mark re-downloaded exactly",
+  "runtime_lock_ref": "573fbeaa80f027e7ecf744b1a9a22792203b37dc",
+  "source_input_ref": "8d840f8560561ad6913fb3a180277fc689ec2e91",
+  "counterexample_ref": "ccb38580390c4e0f4cefad0bb9f343f0dc1b1031",
+  "full_ref": "f111f04fbb6374db15cdfc217832d9a1d0294e5c",
+  "repeat_ref": "3c7b863a7cf0f3ec7b070fde3e4980acdbed740f",
+  "private_result_sha256": "2d23f2c7ee948b917906fd5705a77d9977547a9a23c311a6c436d116be0a05c2",
+  "full_runs": 2,
+  "byte_exact_repeat": true,
+  "real_orders": 0,
+  "raw_rows_public": 0,
+  "scope": "192 cases per run, current hypothetical fee and source-observed depth. Synthetic two same-side intents, one shared gross budget. First observed cumulative fill quantity must reconcile to native terminal before second. Native wallet fee/position only; no persistent lifecycle, realized PnL, actual exchange order/market impact or strategy qualification. Repetitions not independent efficacy evidence."
+}
