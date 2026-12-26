@@ -1,0 +1,309 @@
+[
+  {
+    "file": "PF_ETHUSD-funding.json",
+    "kind": "funding",
+    "rows": 8974,
+    "sha256": "05a776a56e5890f055c771e6c56ff013cf7e8660937918ea55bfa96896e945cf",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_XBTUSD-trade-01.json",
+    "first_utc": 1766707200,
+    "kind": "trade",
+    "last_utc": 1773903600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "4ad0594670f8b658bae4e5fc58cd89637992bb8e111104fd44025c7249c05cc5",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-trade-02.json",
+    "first_utc": 1773907200,
+    "kind": "trade",
+    "last_utc": 1781103600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "b06cd60f7583a5265f0e4469e506ebae2b8dbdbbc26677d2882d72eb064d100e",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-trade-03.json",
+    "first_utc": 1781107200,
+    "kind": "trade",
+    "last_utc": 1788303600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "3f1360e12400225b5d0c74bab85a6982b95072e0b8764678fc0b74c8d9cf0845",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-trade-04.json",
+    "first_utc": 1788307200,
+    "kind": "trade",
+    "last_utc": 1795503600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "de285ae16aa2bdd5ca6dd3423140f5f505ad49553f718873d7fb461f2593c32a",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-trade-05.json",
+    "first_utc": 1795507200,
+    "kind": "trade",
+    "last_utc": 1798239600,
+    "more_candles": false,
+    "rows": 760,
+    "sha256": "53f4e794a2654fbab927f25c6f7040dca4d478045a9eaf16495b740f6cfc3cbf",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-mark-01.json",
+    "first_utc": 1766707200,
+    "kind": "mark",
+    "last_utc": 1773903600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "7cbeac4dd28853f6cc564c0900d4d87963292e13d3710e31e6bdc126aff1faf8",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-mark-02.json",
+    "first_utc": 1773907200,
+    "kind": "mark",
+    "last_utc": 1781103600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "639cc6ff8f1717d3040990794c4b69d6dfc103e3ab82c0a03e59e83165c177ca",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-mark-03.json",
+    "first_utc": 1781107200,
+    "kind": "mark",
+    "last_utc": 1788303600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "70ca0de3636c4180c3e26d2d38913e5806137f87d9d5d298f2e762dfe204713a",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-mark-04.json",
+    "first_utc": 1788307200,
+    "kind": "mark",
+    "last_utc": 1795503600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "80515efef71a1c86a49e9db7e2a7d37223084b193f4c2ee7ebf6d4270de367c2",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-mark-05.json",
+    "first_utc": 1795507200,
+    "kind": "mark",
+    "last_utc": 1798239600,
+    "more_candles": false,
+    "rows": 760,
+    "sha256": "f05af4733b192848d65fd6b8ca45d8711d964c8dc2f59d3f4242582b690b60ed",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-spot-01.json",
+    "first_utc": 1766707200,
+    "kind": "spot",
+    "last_utc": 1773903600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "4629776318d303b5076a174808dc8ca05a33c38709101c53fe90f3e675058860",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-spot-02.json",
+    "first_utc": 1773907200,
+    "kind": "spot",
+    "last_utc": 1781103600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "9e8a152086157b1812ed42c2b03413c782f95453b6581b95463ba98953f4327a",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-spot-03.json",
+    "first_utc": 1781107200,
+    "kind": "spot",
+    "last_utc": 1788303600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "534bb8a58941389ff8d53b2f31f3aef23b4ddd509f3e520e1b2646bfa5126a2a",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-spot-04.json",
+    "first_utc": 1788307200,
+    "kind": "spot",
+    "last_utc": 1795503600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "279f047ff4c40271315fffbc8eadcae48ac4444ff324c83869de715b3e08f933",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_XBTUSD-spot-05.json",
+    "first_utc": 1795507200,
+    "kind": "spot",
+    "last_utc": 1798239600,
+    "more_candles": false,
+    "rows": 760,
+    "sha256": "19dcfd84b8ade48424a980856821d564d2039d6a6f9fa1ec505e7fe040d23ff0",
+    "symbol": "PF_XBTUSD"
+  },
+  {
+    "file": "PF_ETHUSD-trade-01.json",
+    "first_utc": 1766707200,
+    "kind": "trade",
+    "last_utc": 1773903600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "e4fa44d3ee2c5e23ea5ec903060eb5d4bd8911c8c2497ebb741d28330ca4a427",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-trade-02.json",
+    "first_utc": 1773907200,
+    "kind": "trade",
+    "last_utc": 1781103600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "6b5ea0b5ee2121191b4f68a550361c98e458639075ed540a43405279acd85eca",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-trade-03.json",
+    "first_utc": 1781107200,
+    "kind": "trade",
+    "last_utc": 1788303600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "37742fbbcc405001ea9323137ab3e585a7d0382b8feced957cb75e97b20650e2",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-trade-04.json",
+    "first_utc": 1788307200,
+    "kind": "trade",
+    "last_utc": 1795503600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "fc0e87cce9ecc5c19ca82fa64220638bbe7abe2e2082d51232f3531d7c3ab241",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-trade-05.json",
+    "first_utc": 1795507200,
+    "kind": "trade",
+    "last_utc": 1798239600,
+    "more_candles": false,
+    "rows": 760,
+    "sha256": "91ba150bae8bb50b7e12707b3a58282937421516f9ede8965998f1601b31f597",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-mark-01.json",
+    "first_utc": 1766707200,
+    "kind": "mark",
+    "last_utc": 1773903600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "b1722001d4f5887da9a52fad3881cb6063b6f56ade02cc751d0b0c68de7899a9",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-mark-02.json",
+    "first_utc": 1773907200,
+    "kind": "mark",
+    "last_utc": 1781103600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "ae5913255624789ae87414aa9b5dba09d790d220313ea6d0c5b337bfdc6f5f1d",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-mark-03.json",
+    "first_utc": 1781107200,
+    "kind": "mark",
+    "last_utc": 1788303600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "729527ed60ff86c73d1d3e458638543f44356c81cf69981f944d5b95a34adf85",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-mark-04.json",
+    "first_utc": 1788307200,
+    "kind": "mark",
+    "last_utc": 1795503600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "c92cfee0dbb59e8ca133b70ab570ae517304a355d3fafdff4d8915b419968333",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-mark-05.json",
+    "first_utc": 1795507200,
+    "kind": "mark",
+    "last_utc": 1798239600,
+    "more_candles": false,
+    "rows": 760,
+    "sha256": "ce2fb30705276313d67f1a8164ae28ad90fc9bdbe95833aaaf3e75e7a1775b2d",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-spot-01.json",
+    "first_utc": 1766707200,
+    "kind": "spot",
+    "last_utc": 1773903600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "40bd203c1c999c37010ab7768acf9e409074ae13ec3576de7b49dfa8ccb64054",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-spot-02.json",
+    "first_utc": 1773907200,
+    "kind": "spot",
+    "last_utc": 1781103600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "438df15f141bbd44b3412f141c1572898b1a0e29d7135497b643efff5958ce9a",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-spot-03.json",
+    "first_utc": 1781107200,
+    "kind": "spot",
+    "last_utc": 1788303600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "37ef4cef0981cda57b8ff18fae7557dcd6724586d28ca41c639cabcf8cc907b1",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-spot-04.json",
+    "first_utc": 1788307200,
+    "kind": "spot",
+    "last_utc": 1795503600,
+    "more_candles": true,
+    "rows": 2000,
+    "sha256": "36cc6bd706f062612409f534153d40e55a81a76f5c175fb19bb3f3dcc6530039",
+    "symbol": "PF_ETHUSD"
+  },
+  {
+    "file": "PF_ETHUSD-spot-05.json",
+    "first_utc": 1795507200,
+    "kind": "spot",
+    "last_utc": 1798239600,
+    "more_candles": false,
+    "rows": 760,
+    "sha256": "462b6af1ec58b504f30f3c6f222372d00b39d664f00aeaf2618a2b3b9fe7ac50",
+    "symbol": "PF_ETHUSD"
+  }
+]
