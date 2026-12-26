@@ -1,0 +1,49 @@
+{
+  "status": "PASS_SCOPED_NATIVE_NEXT_RECEIPT_LATENCY_DIAGNOSTIC",
+  "refs": {
+    "select-native-latency-inputs.py": "8c579a754ca9607df16da00e342d0ffbdf5ceb36",
+    "native-latency-inputs-summary.json": "204405d9c420b284f2f6b520fbd6305ccf0b052b",
+    "native-observed-latency-control.py": "89feb77e302fdb30cffb88ddfd8ee889aa319c96",
+    "native-observed-latency-smoke-summary.json": "7d6ff43e8a9fd8b0fc5b172c1c7a6b4a1eda5ad7",
+    "native-observed-latency-control-v2.py": "d867b58052575fbc4754211ef9a948bceb295a2c",
+    "native-observed-latency-v2-smoke-summary.json": "7430f7d5c762ecd0cc687b410aec2a5db773ae09",
+    "native-observed-latency-v2-full-summary.json": "9e6561ce6386fee8daef5bf3a1e0844ae95e93be",
+    "native-observed-latency-v2-repeat-summary.json": "b573a99f0892e8d9d86ea477570fa0b6ca784846",
+    "native-observed-latency-selection.py": "82aa49c1616928dfb181c849b81d7c50a0b8cb27",
+    "native-observed-latency-selection-summary.json": "174eb5686894a7d0a007a179187f1e8850d6564c"
+  },
+  "private_result_sha256": "e104d315cdce3d425cc2308717b4eef6453e132a690f2423bda9125e8be66a15",
+  "byte_exact_repeat": true,
+  "initial_exact_due_time_hypothesis": {
+    "matched": 3,
+    "planned": 6,
+    "failed": 3
+  },
+  "corrected_independent_next_received_book_hypothesis": {
+    "matched": 144,
+    "planned": 144,
+    "full_by_delay": [
+      48,
+      44,
+      35
+    ],
+    "zero_by_delay": [
+      0,
+      3,
+      13
+    ],
+    "partial_by_delay": [
+      0,
+      1,
+      0
+    ],
+    "max_extra_ns": [
+      0,
+      554292532,
+      834948051
+    ]
+  },
+  "scope": "The installed native engine in these sparse observed replay windows processed positive-delay commands at the next book receipt, not exactly their nominal due time. Conditional lower prices cannot imply benefit: unfilled intended quantities and unknown opportunity costs retained. Fixed one-hour decisions, stress-only 0/1/5s delays, not measured venue latency or real execution.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
