@@ -1,0 +1,26 @@
+{
+  "actual_native_book_callbacks": 120804,
+  "aggregate_policy_results": [
+    {
+      "fills": 87,
+      "mean_observed_terminal_return_proxy": -0.06915351765831676,
+      "orders": 82,
+      "policy": "trend",
+      "scenarios": 1
+    }
+  ],
+  "book_events_per_job": 120804,
+  "cases_matched": 1,
+  "cases_planned": 1,
+  "checked_funding_and_fills": 255,
+  "elapsed_seconds": 56.41233232500008,
+  "error_count": 0,
+  "exact_sparse_path_matches": 1,
+  "peak_process_rss_kib": 3256068,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "remaining_positions": 0,
+  "scope": "Entire supplied week with >100k genuine sampled observed book updates per job, 168 fixed hourly decisions unchanged and 168 paid funding events; four frozen long/flat exploratory controls, no qualified strategy/OOS or profit inference. Native virtual fills with no boundary funding updates; external single ledger posts prior-index funding proxy and gates later entry based on lesser native/adjusted equity. No continuous liquidation or exact settlement truth.",
+  "skipped_invalid_feed_inputs": 156,
+  "status": "L1_NATIVE_100K_OBSERVED_FEED_PRECISION_PROBE"
+}
