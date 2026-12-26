@@ -1,0 +1,27 @@
+{
+  "id": "MRL-WINDOWS-02",
+  "stage": "L2 candidate pre-data selection",
+  "source": "Binance Vision official spot monthly 1h BTCUSDT ETHUSDT",
+  "selected_months": [
+    "2026-01",
+    "2026-04",
+    "2026-07",
+    "2026-10"
+  ],
+  "rationale": "calendar-spaced disjoint months fixed before download or inspection, not chosen for returns; November exposed excluded",
+  "rules": [
+    "cash",
+    "hold",
+    "sma_12_48",
+    "momentum_24h"
+  ],
+  "costs_bps_per_side": [
+    5,
+    10,
+    25
+  ],
+  "execution": "exploratory next-open proxy; same normalized equity, 48 bar warm-up and prior closes only; no tuning or precise fill assumptions",
+  "goals": "test robustness of November negative outcomes across distinct windows; not formal trading qualification or live signal",
+  "raw_data_private": true,
+  "actual_availability": "future readback required"
+}
