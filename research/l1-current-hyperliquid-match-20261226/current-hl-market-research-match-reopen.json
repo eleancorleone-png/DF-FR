@@ -1,0 +1,26 @@
+{
+  "book_age_ms": 905.873,
+  "book_fresh": true,
+  "book_levels": [
+    20,
+    20
+  ],
+  "candles_complete": true,
+  "candles_completed": 200,
+  "controls": 3,
+  "decision": "NO_ELIGIBLE_STRATEGY",
+  "duplicates": 6,
+  "new": 0,
+  "observation_received_utc": "2026-12-26T08:31:21.794873+00:00",
+  "out_of_scope": 1,
+  "pending": 1,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Actual public current book/candles, source provenance and fixed research evidence verified before observation. Correct no-eligible refusal, no claim production-authoritative registry, no trading or profitability.",
+  "scope_matches": 3,
+  "source_book_sha": "182ab1ac9e6b028ae861218620515e3327ee209488c6126d4a06699f9177ead1",
+  "source_candle_sha": "9f8ccf4bd4541ec9e0f7ac6ec600e2efddc8879ea024e9511ab88edbeae03011",
+  "status": "L1_ACTUAL_CURRENT_RESEARCH_MATCH_AND_REFUSAL",
+  "virtual_orders": 0
+}
