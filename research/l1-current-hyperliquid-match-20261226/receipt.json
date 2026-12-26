@@ -1,0 +1,26 @@
+{
+  "status": "PASS_SCOPED_CURRENT_PUBLIC_MARKET_RESEARCH_REFUSAL",
+  "refs": {
+    "current-hl-research-manifest.json": "8a2e62ce05e64885f6e4cd746500b82a7aa0b65f",
+    "current-hl-public-observation-acquire.py": "471ec79556bce262d690b0a70562250799ea6d6d",
+    "current-hl-acquisition-summary.json": "998f909654ddb251701d43fa182e0fb4a47b2614",
+    "current-hl-market-research-match.py": "2a860bc9dcd08c11f43a3641ebd41941a349b4c6",
+    "current-hl-market-research-match-summary.json": "4132868116896471132d10890a9c865d5db9bc8c",
+    "current-hl-market-research-match-reopen.json": "32883c2006b878d594509c40dfec339618e6d731"
+  },
+  "actual_current_observation_utc": "2026-12-26T08:31:21.794873+00:00",
+  "completed_candles": 200,
+  "book_levels_per_side": 20,
+  "book_age_ms": 905.873,
+  "research_scope_matches": 3,
+  "pending": 1,
+  "wrong_scope": 1,
+  "qualified_strategies": 0,
+  "decision": "NO_ELIGIBLE_STRATEGY",
+  "private_observation_bundle_sha256": "a6ab06895e395a5e543ee3229326ee02740b601d494ba2cc752e9dfa219a1c8a",
+  "private_persistent_save_and_byte_exact_restore": true,
+  "raw_rows_public": 0,
+  "virtual_orders": 0,
+  "real_orders": 0,
+  "scope": "Current public read-only observed market and actual program response, known-at scope bound before observation. This is not active strategy qualification, ongoing Stage B shadow, or full formal A acceptance."
+}
