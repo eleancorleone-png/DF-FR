@@ -1,0 +1,61 @@
+{
+  "actual_new_scenarios": 48,
+  "status": "L1_EXPLORATORY_STATE_MATCH",
+  "summary": [
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 5,
+      "n_asset_months": 8,
+      "negative": 5,
+      "positive": 3,
+      "rule": "lagged_state_hold_cash",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 5,
+      "n_asset_months": 8,
+      "negative": 5,
+      "positive": 3,
+      "rule": "lagged_state_hold_sma",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 10,
+      "n_asset_months": 8,
+      "negative": 6,
+      "positive": 2,
+      "rule": "lagged_state_hold_cash",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 10,
+      "n_asset_months": 8,
+      "negative": 7,
+      "positive": 1,
+      "rule": "lagged_state_hold_sma",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 2,
+      "combined_cost_bps_per_side": 25,
+      "n_asset_months": 8,
+      "negative": 8,
+      "positive": 0,
+      "rule": "lagged_state_hold_cash",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 2,
+      "combined_cost_bps_per_side": 25,
+      "n_asset_months": 8,
+      "negative": 7,
+      "positive": 1,
+      "rule": "lagged_state_hold_sma",
+      "zero": 0
+    }
+  ],
+  "unchanged_96_prior_results": true
+}
