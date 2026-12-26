@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-26T07:37:39.406Z",
+  "updated_utc": "2026-12-26T07:39:55.461Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -212,6 +212,24 @@
       "ref": "3aaf8ec9e9e1c63b1dbd3eeceb5378cd6fe8e2d0",
       "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-observed-quote-error-transfer-summary.json",
       "scope": "4-day empirical P95 4.26bp, subsequent 3 days coverage 4269/4313 (98.98%); exploratory same source, not independent sample nor fill guarantee"
+    },
+    {
+      "name": "Empirically informed adverse-price virtual stress",
+      "ref": "c158980483f63c2a3faacc64fb8cd1c344942f45",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-price-stress-independent-summary.json",
+      "scope": "32 actual virtual scenarios, 327936 independent checks, 644 static depth checks; 12/16 lower final observed equity, 4 equal, 8 quantity paths change; deterministic stress, not fill truth"
+    },
+    {
+      "name": "Adverse-price stress repeat",
+      "ref": "30e6ea0683ee236f1d0f56b87f14fc2bada913bd",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-price-stress-native-reopen.json",
+      "scope": "327936 duplicates, zero new effects"
+    },
+    {
+      "name": "Incremental book predictors for next-hour mark variance",
+      "ref": "b32ddee53b3d65f7df81d810b05842339661df82",
+      "path": "research/l1-crypto-hft-hl-open-sample-20261226/week-book-volatility-increment-summary.json",
+      "scope": "89 development, 66 later hours, book covariates modestly reduce ridge QLIKE 0.3013→0.2958; lag-only raw variance has lower MAE; exploratory week, not proof"
     }
   ],
   "active": [
