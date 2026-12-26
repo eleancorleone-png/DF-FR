@@ -1,0 +1,35 @@
+{
+  "fields": {
+    "close": {
+      "exact_numeric_rows": 168,
+      "max_absolute_diff": "0",
+      "median_nonzero_abs_diff": "0"
+    },
+    "high": {
+      "exact_numeric_rows": 168,
+      "max_absolute_diff": "0",
+      "median_nonzero_abs_diff": "0"
+    },
+    "low": {
+      "exact_numeric_rows": 168,
+      "max_absolute_diff": "0",
+      "median_nonzero_abs_diff": "0"
+    },
+    "open": {
+      "exact_numeric_rows": 168,
+      "max_absolute_diff": "0",
+      "median_nonzero_abs_diff": "0"
+    },
+    "volume": {
+      "exact_numeric_rows": 132,
+      "max_absolute_diff": "2E-11",
+      "median_nonzero_abs_diff": "1E-13"
+    }
+  },
+  "overlap": 168,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "All four OHLC fields exact numerically; volume representation/very small differences preserved, semantic unit/rounding not certified; no raw rows published.",
+  "status": "L1_ACTUAL_INDEPENDENT_QUERY_NUMERIC_PRECISION_RECONCILIATION",
+  "whole_row_representation_exact": 85
+}
