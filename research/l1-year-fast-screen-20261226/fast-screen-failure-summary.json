@@ -1,0 +1,42 @@
+{
+  "families": {
+    "lag_return_reversal": {
+      "negative_both": 247,
+      "points": 250,
+      "positive_both": 0,
+      "positive_both_minus_adverse_drawdown": 0,
+      "positive_high_cost": 0,
+      "positive_low_cost": 3
+    },
+    "lag_return_trend": {
+      "negative_both": 211,
+      "points": 250,
+      "positive_both": 0,
+      "positive_both_minus_adverse_drawdown": 0,
+      "positive_high_cost": 0,
+      "positive_low_cost": 39
+    },
+    "lag_sma": {
+      "negative_both": 244,
+      "points": 250,
+      "positive_both": 0,
+      "positive_both_minus_adverse_drawdown": 0,
+      "positive_high_cost": 0,
+      "positive_low_cost": 6
+    },
+    "lag_vol_scaled": {
+      "negative_both": 201,
+      "points": 250,
+      "positive_both": 0,
+      "positive_both_minus_adverse_drawdown": 0,
+      "positive_high_cost": 0,
+      "positive_low_cost": 49
+    }
+  },
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Counts over parameter points, not independent tests; only development outcomes; no new candidate chosen or qualification.",
+  "status": "L1_DEVELOPMENT_FAILURE_ATTRIBUTION",
+  "test_read": false,
+  "validation_read": false
+}
