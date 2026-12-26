@@ -1,0 +1,13 @@
+{
+  "actual_book_events": 7,
+  "bad_selected": 4,
+  "full_day_decisions": 1440,
+  "missing_mark_total": 1,
+  "private_sha256": "a9e1f0eebc07e0294115f4d2e80a46c9ae1f1043f304c0b4b7e9db04b340be60",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Known provider gap day, collect every invalid fixed minute and immediately adjacent fresh controls; actual prior collector/exchange time, no book recreation. Selected rare cases not representative.",
+  "stale_book_total": 4,
+  "status": "L1_ACTUAL_GAP_MINUTE_INPUTS",
+  "valid_adjacent_controls": 4
+}
