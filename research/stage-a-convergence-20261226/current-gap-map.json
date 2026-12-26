@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "0f9782197572a1f69cfe5c4e5fc7d41217762614",
+  "previous_map_ref": "3b9355ceee63a73bfef621f7a67cb16fd661b039",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -31,7 +31,7 @@
       "id": "M2",
       "status": "PARTIAL_ACTUAL_SIZE_COST_CALIBRATION",
       "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill. Continued original ten-second historical public orders slice using documented opaque cursor: 6977 unique order events (5977 additional), terminal token absent; 30 actual executions within covered interval, 20 strict prior maker placement links, 24 unique prior maker state side/limit matches. Actual new unified derivatives L2 public stream: two depth-100 opening snapshots, 24,963 total book states exact against server top-10 CRC and two independently implemented local states; 1,178 equal timestamp updates, no explicit sequence field. Both top-ten mutation controls detected, both tail mutations missed by CRC. Actual Nautilus rc11 L2 native adapter independently replayed all 24,963 states and 26,815 deltas including 487 derived depth-trim deletes; exact second run. Tardis public metadata confirmed two symbols, documented free-sample query returned 429, ceased without retry; no sample.",
-      "remaining": "Observed listing exhausted within fixed ten-second slice, but not matching-engine completeness. 688 update/cancel prior placements unobserved, same-ms ordering, opening full book and receive times unknown; no true queue/impact/fill. Separately distinguish own-mid depth and arrival drift; independently qualify retained calibration. Bounded current captured replay does not establish historical full book, deep completeness, or exchange matching truth. Native full depth checked against an independent local state, not venue completeness.",
+      "remaining": "PRD requires conservative execution/cost proxy with independent calibration in declared supported historical scope, not true counterfactual exchange fills or historical matching-engine queue. The full initial book/queue/impact facts not supplied are UNKNOWN; supported partial/no-fill and comparable cost treatment still must be tested. Additional deep-history coverage and precision beyond required scoped evidence are Stage B candidates.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
         "b8b2c3075d702bb88d5f407b90ed82fe9b4df0cb",
@@ -75,7 +75,7 @@
       "id": "M5",
       "status": "HOLD_FULL_NARROWED_SOURCE_GAP",
       "observed": "Direct absolute funding, dated fee notice, official year mark/spot/trade and actual historical quote-cost calibration, failure retained.",
-      "remaining": "No fully verified historical execution and rule contract; 5 of 16 later cost envelopes miss scoped diagnostic target; independent formal review/holdout remains.",
+      "remaining": "Mandatory: at least one declared lawful perpetual market archive with historical prices, mark/settlement reference and rate, applicable dated fee/margin regime and independent real liquidity/cost calibration with frozen validation; avoid treating unverifiable counterfactual fills as a PRD gate. Unknown necessary source/rule evidence remains HOLD.",
       "refs": [
         "c158980483f63c2a3faacc64fb8cd1c344942f45",
         "3aaf8ec9e9e1c63b1dbd3eeceb5378cd6fe8e2d0",
@@ -122,7 +122,7 @@
     {
       "id": "M9",
       "status": "SCOPED_ACTUAL_PROGRAMMATIC_BACKEND_INTEGRATION_PASS_FORMAL_HOLD",
-      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore. New unified public depth-100 actual opening snapshot/delta stream, independently replayed 24,963 states, three identical runs; no full research execution chain yet. Actual native L2 dataflow applies 26,815 local delta operations with 24,963 full-depth exact states, two exact runs; no strategy orders. Two bounded actual asset jobs execute existing frozen input→64 cases→22,752 new ledger events→64,704 independent accounting/stat checks→atomic structured output→actual backend HTTP. Two actual end-to-end runs identical logical hash, pause at checkpoint and resume, exact reopen, negative control functions reused and tested.",
+      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore. New unified public depth-100 actual opening snapshot/delta stream, independently replayed 24,963 states, three identical runs; no full research execution chain yet. Actual native L2 dataflow applies 26,815 local delta operations with 24,963 full-depth exact states, two exact runs; no strategy orders. Two bounded actual asset jobs execute existing frozen input→64 cases→22,752 new ledger events→64,704 independent accounting/stat checks→atomic structured output→actual backend HTTP. Two actual end-to-end runs identical logical hash, pause at checkpoint and resume, exact reopen, negative control functions reused and tested. Actual owner-authenticated web UI now receives real backend statistics and requests actual case worker controls, exact results after live bridge run.",
       "remaining": "Supported real market semantics, independent untouched validation and formal full product qualification remain. No reimplementation of this scoped pipeline necessary.",
       "refs": [
         "b8db95a7f91f0a67a649710f5b7e080c2e2a374c",
@@ -131,7 +131,8 @@
         "9c61fb43b9455e12c158a9710479265e1f87e6f4",
         "dd244969142ef23bedeb982c1a8262adaa2635bc",
         "1955cc9d7a96ce6110139a66f37d5bee4c3f9b5e",
-        "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613"
+        "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+        "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa"
       ]
     },
     {
@@ -149,16 +150,17 @@
     },
     {
       "id": "M11",
-      "status": "SCOPED_ACTUAL_LOCAL_RESEARCH_BACKEND_AND_HOSTED_OWNER_IDENTITY_SEPARATELY_PASS_FORMAL_HOLD",
-      "observed": "Actual running process pause/resume/terminate, 100 real prior native outputs restored and direct audit, crash unknown state; seven-domain local HTTP form control exercised using synthetic authenticated test identity. Owner-only hosted sign-in, actual D1 32/32 complete and 1/32 terminated, 33 unique outputs; pause at 2 and resume; reopen exact. Owner-provided Android screenshots show all seven regions, identity verified, legible content, same terminal job states 32/32 and 1/32. Actual local research backend connected to seven-region HTTP read model; two actual jobs, pause/resume real case checkpoints and zero duplicate effects; wrong synthetic session/CSRF/job denied, unowned running projection UNKNOWN, exact reopen. Hosted owner auth from separate prior pilot not connected to this backend.",
-      "remaining": "Bind verified private Owner identity and actual research backend on supported route; real authorized controls and independent formal acceptance. No new public access or data sharing.",
+      "status": "SCOPED_ACTUAL_OWNER_AUTHENTICATED_REAL_BACKEND_BRIDGE_PASS_FORMAL_HOLD",
+      "observed": "Actual running process pause/resume/terminate, 100 real prior native outputs restored and direct audit, crash unknown state; seven-domain local HTTP form control exercised using synthetic authenticated test identity. Owner-only hosted sign-in, actual D1 32/32 complete and 1/32 terminated, 33 unique outputs; pause at 2 and resume; reopen exact. Owner-provided Android screenshots show all seven regions, identity verified, legible content, same terminal job states 32/32 and 1/32. Actual local research backend connected to seven-region HTTP read model; two actual jobs, pause/resume real case checkpoints and zero duplicate effects; wrong synthetic session/CSRF/job denied, unowned running projection UNKNOWN, exact reopen. Hosted owner auth from separate prior pilot not connected to this backend. Existing private owner-only console updated, unauthenticated service request 401. Actual local research worker reports synced and displayed via verified Owner identity, two real 32/32 existing records; new run via actual Owner UI PAUSE accepted and actual backend paused at 28, ETH completed, RESUME accepted and BTC completed 32; 64 exact outputs, 13 sync ticks, no residual pending commands. Raw data remains private local/library, hosted only actual aggregate counts.",
+      "remaining": "Formal independent acceptance, actual hosted real-backend termination/edge and new Android handset view; bounded host running prerequisite, general task registration and disconnection/latest-known-state independent verification. No always-on requirement invented; original synthetic terminate proof preserved.",
       "refs": [
         "07ebc39edf542936ca4d5ceccb09a111219c1e8e",
         "50e67b89bd0e5b4aa3ae141521003bde03cc92f0",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
         "9b773bf3bb4508eb973a1032455092a5f1391344",
         "f7379d654e71c2cc75b4bf8c9969b00ddd7db3ed",
-        "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613"
+        "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+        "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa"
       ]
     },
     {
@@ -179,19 +181,20 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Prioritize actual private Owner-to-research backend binding and untouched frozen forward validation. Formal same-workload and full market rule/execution scope remain under original PRD. Historical unknowable market facts are documented separately; no further duplicate precision research unless essential for a Stage A minimum.",
+  "next_independent_work": "Bounded actual Owner-to-research backend binding now demonstrated; independent assessment of remaining M11/M9, actual declared market-semantic L3 evidence and independent untouched results are next. Prior 3 frozen forward targets have not completed. Preserve objective unknowns; no new strategy search / duplicated calibration unless necessary.",
   "convergence_classification": {
     "required_delivery": [
-      "M9 actual supported native market-semantic full chain / independent L3",
-      "M11 private owner-authenticated real backend binding / controls",
-      "Independent frozen samples and Stage A end-to-end acceptance",
-      "M7/M8 full matched workload and M10 market semantic capacity / declared scope"
+      "Formal M9 actual supported market-semantic chain and independent L3 (scoped program backend already demonstrated)",
+      "Formal M11 independent Owner backend and controls review (bounded actual private pause/resume and read now demonstrated; synthetic hosted terminate retained)",
+      "Independent frozen sample validation and Stage A end-to-end comprehensive acceptance",
+      "M7/M8 matched formal full workload and M10 applicable four-cap capacity / risk verification",
+      "A declared at-least-one lawful perpetual with applicable historical rule/cost and real source independent scoped calibration; no assumed full queue/impact"
     ],
     "objective_unknown": [
-      "Unavailable historical exact initial book and same-time matching order, true counterfactual queue/fill and market impact, exact real account fees and missing old rule records cannot be inferred. Unknown mandatory data remains HOLD; distinguish from precision improvements."
+      "Exact unprovided historic book/matching queue, intra-timestamp actual sequence, real counterfactual fill/impact, precise account-specific fee eligibility and absent past effective rule records; don't infer or silently replace, but only required material facts block declared scope."
     ],
     "stage_B_precision": [
-      "Further calibrated depth/drift/impact envelope and additional regime/market coverage beyond Stage A minima, longer forward monitoring; no deferment of unmet required PRD gates."
+      "Longer active shadow observation, incremental deeper-orderbook and order-arrival/impact precision beyond sufficient Stage A declared scope, cross-market extensions and further capacity distributions. Do not defer mandatory Stage A minima or expand strategy search."
     ]
   }
 }
