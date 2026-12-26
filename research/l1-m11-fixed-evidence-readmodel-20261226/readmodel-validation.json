@@ -1,0 +1,72 @@
+{
+  "actual_fixed_records": 10,
+  "actual_outputs_exact_repeat": true,
+  "negative_cases": [
+    {
+      "case": "tampered blob",
+      "reason": "catalog: blob mismatch",
+      "rejected": true
+    },
+    {
+      "case": "catalog missing exact job",
+      "reason": "panel count conflict",
+      "rejected": true
+    },
+    {
+      "case": "rerun duplicate counts must not disagree",
+      "reason": "event counts mismatch",
+      "rejected": true
+    },
+    {
+      "case": "unexpected current execution",
+      "reason": "current refusal conflict",
+      "rejected": true
+    },
+    {
+      "case": "unverified qualification",
+      "reason": "qualification conflict",
+      "rejected": true
+    },
+    {
+      "case": "real execution boundary",
+      "reason": "baseline: real order boundary",
+      "rejected": true
+    },
+    {
+      "case": "formal stage misrepresentation",
+      "reason": "stage scope conflict",
+      "rejected": true
+    },
+    {
+      "case": "historical rule fabricated",
+      "reason": "historical assumption boundary",
+      "rejected": true
+    },
+    {
+      "case": "continuous drawdown invented",
+      "reason": "sample drawdown must not claim continuous maximum",
+      "rejected": true
+    },
+    {
+      "case": "market counts mismatch",
+      "reason": "current data counts",
+      "rejected": true
+    },
+    {
+      "case": "incorrect compute ratio",
+      "reason": "wall ratio mismatch",
+      "rejected": true
+    },
+    {
+      "case": "missing source",
+      "reason": "missing or extra evidence",
+      "rejected": true
+    }
+  ],
+  "negative_checks": 12,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "result_sha256": "9b5087acb27f507a0de77e29601de8a930115f1d31e1e205972eb5daef01ad04",
+  "scope": "Actual fixed public source aggregate projection, no runtime control, owner web deployment, mobile renderer, continuous data refresh or formal M11 certification.",
+  "status": "L1_LOCAL_FIXED_EVIDENCE_READMODEL"
+}
