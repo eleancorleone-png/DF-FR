@@ -1,0 +1,19 @@
+{
+  "active_quantity_changes_not_on_current_size_grid": 0,
+  "fee_changes_under_current_base_rate": 338,
+  "fee_only_counterfactual_nonpositive_buffers": 0,
+  "observed_path_nonpositive_maintenance_buffers": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "references": [
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/margin-tiers",
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/contract-specifications"
+  ],
+  "sampled_maintenance_checks": 1440,
+  "scenarios": 32,
+  "scope": "Current public tier formula and fee table snapshot applied only as counterfactual to fixed past proxy quantities/cash/mark samples; no claim current rules were historic or feasible exit/liquidation. No account fee inquiry or leverage.",
+  "status": "L1_CURRENT_DOCUMENTED_RULE_COUNTERFACTUAL",
+  "synthetic_margin_boundary_controls": 6,
+  "upper_tier_sampled_events": 0
+}
