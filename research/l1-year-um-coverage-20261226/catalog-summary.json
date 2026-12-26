@@ -1,0 +1,24 @@
+{
+  "common_observed_hours": 8760,
+  "duplicates": 0,
+  "new": 17520,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Price/quote-volume coverage only; no historical mark/funding/fee/book or formal M6 proof. Disjoint segments retained.",
+  "status": "L1_PRIVATE_TYPED_YEAR_CATALOG",
+  "symbols": {
+    "BTCUSDT": {
+      "complete_utc_days": 365,
+      "longest_contiguous_hours": 8760,
+      "rows": 8760,
+      "segments": 1
+    },
+    "ETHUSDT": {
+      "complete_utc_days": 365,
+      "longest_contiguous_hours": 8760,
+      "rows": 8760,
+      "segments": 1
+    }
+  },
+  "total_rows": 17520
+}
