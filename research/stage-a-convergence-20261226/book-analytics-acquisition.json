@@ -1,0 +1,42 @@
+[
+  {
+    "asset": "PF_XBTUSD",
+    "file": "kraken-PF_XBTUSD-analytics-calibration-private.json",
+    "first": 1783641600,
+    "last": 1784847600,
+    "more": false,
+    "period": "calibration",
+    "rows": 336,
+    "sha256": "78119042292b17e6c0e9ba7084f38052c818477b5e508a429ad6702e10f7ff30"
+  },
+  {
+    "asset": "PF_ETHUSD",
+    "file": "kraken-PF_ETHUSD-analytics-calibration-private.json",
+    "first": 1783641600,
+    "last": 1784847600,
+    "more": false,
+    "period": "calibration",
+    "rows": 336,
+    "sha256": "f0ef25ff2de359d0c850cab1b26e984c50e24f1096927b821bc616f3aca8bb55"
+  },
+  {
+    "asset": "PF_XBTUSD",
+    "file": "kraken-PF_XBTUSD-analytics-validation-private.json",
+    "first": 1788998400,
+    "last": 1790204400,
+    "more": false,
+    "period": "validation",
+    "rows": 336,
+    "sha256": "c49855e387e917366d3fb03ba08e2a442a81a6a7ddcdc8ea851d4417c9c563ad"
+  },
+  {
+    "asset": "PF_ETHUSD",
+    "file": "kraken-PF_ETHUSD-analytics-validation-private.json",
+    "first": 1788998400,
+    "last": 1790204400,
+    "more": false,
+    "period": "validation",
+    "rows": 336,
+    "sha256": "4c90fd03ad30143301aa9ec757ba6f62c6c338b90202d0a54b2d8faa12f4d365"
+  }
+]
