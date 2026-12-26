@@ -1,0 +1,25 @@
+{
+  "status": "PASS_SCOPED_SAME_DAY_NATIVE_ETH_TRANSFER",
+  "refs": {
+    "acquire-eth-day-observation.py": "8b3cd82664bb303933b3aa250ec0145c4edf5471",
+    "eth-day-observation-acquisition.json": "994d36e246033db8df53fe086ffcc61ba4a64f57",
+    "select-native-eth-day-strategy-inputs.py": "ea9e4cf99a137ac5fd92157adc463fef21ed625a",
+    "native-eth-day-input-summary.json": "e675a930040ae0c50c0e55a1da09c97a3148d3da",
+    "native-eth-day-strategy-research.py": "87384c01a2f443f30565f77747fc26ad0a40d899",
+    "native-eth-day-strategy-full-summary.json": "7b3680041d53e7f5d1600cdb7acd673f3b9528a2",
+    "native-eth-day-strategy-repeat-summary.json": "6e434f9009e7c8134bacfe97d7eb0484a2734628"
+  },
+  "source_private_sha256": "1e24563c004eb3a9c9fec974dec2b33e6a90e1300fdcfb9b7c6dca034f5aaab0",
+  "byte_exact_repeat": true,
+  "scenarios": 16,
+  "actual_virtual_orders": 112,
+  "actual_virtual_fills": 268,
+  "independent_funding_fill_checks": 652,
+  "trend_positive": 4,
+  "cash_flat": 4,
+  "hold_and_reversion_negative": 8,
+  "qualified_strategies": 0,
+  "scope": "Same date, same venue, different asset, same fixed policy rules and only instrument-precision adaptation. Positive trend proxy in all four capital groups on one correlated day is not independent validation, cannot qualify or execute. All attempts retained.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
