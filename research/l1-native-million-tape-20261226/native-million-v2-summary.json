@@ -1,0 +1,31 @@
+{
+  "actual_orders": 0,
+  "balances_unchanged": true,
+  "end_to_end_seconds": 26.556215022000288,
+  "engine_version": "2.0.0rc11",
+  "engine_wall_seconds": 7.185927791999802,
+  "first_ns": 1797724800102522000,
+  "input_digest": "b6733978fca74257436381e4d2fa53ed4e8c5a4a1f6d44b5cd290ff5547f7600",
+  "input_id_gap_steps": 0,
+  "last_ns": 1797814925186450000,
+  "native_callback_digest": "b6733978fca74257436381e4d2fa53ed4e8c5a4a1f6d44b5cd290ff5547f7600",
+  "peak_rss_kib": 685128,
+  "raw_rows_public": 0,
+  "records": 1000000,
+  "scope": "read-only event callback using previously verified fixture instrument encoding; no historical instrument-rule validation, market execution, trading or performance acceptance",
+  "source_parse_seconds": 16.861963645000287,
+  "sources": [
+    {
+      "date": "2026-12-20",
+      "records": 946860,
+      "source_sha256": "0737ae1f13ec7f33177e711df06cc43cc64406c2a18929053aa29f248c33ea95"
+    },
+    {
+      "date": "2026-12-21",
+      "records": 53140,
+      "source_sha256": "ccece3e31c1f1956438a4917e522a4882d9bd74e4531ac641f66d35b49df4fcc"
+    }
+  ],
+  "status": "L1_REAL_MILLION_NATIVE_TAPE_OBSERVER",
+  "timestamp_regressions": 0
+}
