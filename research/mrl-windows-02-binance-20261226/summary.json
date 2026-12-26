@@ -1,0 +1,116 @@
+{
+  "asset_months": 8,
+  "bars": 5904,
+  "scenarios": 96,
+  "status": "BOUNDED_RETROSPECTIVE_TRANSFER",
+  "summary": [
+    {
+      "better_than_hypothetical_holding": 4,
+      "combined_cost_bps_per_side": 5,
+      "n_asset_months": 8,
+      "negative": 0,
+      "positive": 0,
+      "rule": "cash",
+      "zero": 8
+    },
+    {
+      "better_than_hypothetical_holding": 0,
+      "combined_cost_bps_per_side": 5,
+      "n_asset_months": 8,
+      "negative": 4,
+      "positive": 4,
+      "rule": "hold",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 4,
+      "combined_cost_bps_per_side": 5,
+      "n_asset_months": 8,
+      "negative": 4,
+      "positive": 4,
+      "rule": "sma_12_48",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 5,
+      "n_asset_months": 8,
+      "negative": 6,
+      "positive": 2,
+      "rule": "momentum_24h",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 4,
+      "combined_cost_bps_per_side": 10,
+      "n_asset_months": 8,
+      "negative": 0,
+      "positive": 0,
+      "rule": "cash",
+      "zero": 8
+    },
+    {
+      "better_than_hypothetical_holding": 0,
+      "combined_cost_bps_per_side": 10,
+      "n_asset_months": 8,
+      "negative": 4,
+      "positive": 4,
+      "rule": "hold",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 10,
+      "n_asset_months": 8,
+      "negative": 7,
+      "positive": 1,
+      "rule": "sma_12_48",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 10,
+      "n_asset_months": 8,
+      "negative": 7,
+      "positive": 1,
+      "rule": "momentum_24h",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 4,
+      "combined_cost_bps_per_side": 25,
+      "n_asset_months": 8,
+      "negative": 0,
+      "positive": 0,
+      "rule": "cash",
+      "zero": 8
+    },
+    {
+      "better_than_hypothetical_holding": 0,
+      "combined_cost_bps_per_side": 25,
+      "n_asset_months": 8,
+      "negative": 4,
+      "positive": 4,
+      "rule": "hold",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 3,
+      "combined_cost_bps_per_side": 25,
+      "n_asset_months": 8,
+      "negative": 7,
+      "positive": 1,
+      "rule": "sma_12_48",
+      "zero": 0
+    },
+    {
+      "better_than_hypothetical_holding": 1,
+      "combined_cost_bps_per_side": 25,
+      "n_asset_months": 8,
+      "negative": 8,
+      "positive": 0,
+      "rule": "momentum_24h",
+      "zero": 0
+    }
+  ]
+}
