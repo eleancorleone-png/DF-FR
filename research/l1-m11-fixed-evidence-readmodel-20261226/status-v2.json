@@ -1,0 +1,322 @@
+{
+  "evidence": {
+    "baseline": "https://github.com/eleancorleone-png/DF-FR/blob/8b37e200eadff5d067ec4ffe69b9d384da036d0e/research/l1-native-100k-observed-feed-20261226/100-job-receipt.json",
+    "carry": "https://github.com/eleancorleone-png/DF-FR/blob/7a25402c18b79d9316e2b73272fb5f389fd1e968/research/l1-cross-market-carry-20261226/receipt.json",
+    "carryforecast": "https://github.com/eleancorleone-png/DF-FR/blob/911e049812edb41ac4bf4335f8922f46452b77c4/research/l1-cross-market-carry-20261226/next-day-freeze-receipt.json",
+    "catalog": "https://github.com/eleancorleone-png/DF-FR/blob/2e387fe26abbe88d93dc0f4ca323307a70d823e8/research/l1-native-catalog-20261226/native-catalog-100-parallel-actual.json",
+    "current": "https://github.com/eleancorleone-png/DF-FR/blob/f99d7d3c1970acc36dfee168b8d08143a9709d23/research/l1-current-hyperliquid-feedback-20261226/receipt.json",
+    "funding": "https://github.com/eleancorleone-png/DF-FR/blob/fd954e2cd6211791d59b9a5749c8d8b330407c76/research/l1-prospective-workspace-recovery-20261226/hl-funding-20261226-0900-score.json",
+    "index": "https://github.com/eleancorleone-png/DF-FR/blob/cb5e5362f8797d38677236da3829454ceda85630/research/live-research-index-20261226.json",
+    "joint": "https://github.com/eleancorleone-png/DF-FR/blob/f2a1f790f64604da8d1eab80d24b93510db237a4/research/l1-pair-relative-value-20261226/joint-feedback-receipt.json",
+    "joint_actual": "https://github.com/eleancorleone-png/DF-FR/blob/ff7ac7e7ce74ae5243eb5b7053c67f50e50c9be3/research/l1-pair-relative-value-20261226/joint-first-summary.json",
+    "long": "https://github.com/eleancorleone-png/DF-FR/blob/23107161ada9bdc7d75c700c2bc626c63e62c694/research/l1-tiktape-long-horizon-transfer-20261226/receipt.json",
+    "navigation": "https://github.com/eleancorleone-png/DF-FR/blob/175058e249194d5a3480a5b0ae2900f1312aef61/research/stage-a-evidence-navigation-20261226.json",
+    "pair": "https://github.com/eleancorleone-png/DF-FR/blob/87259afd1b3fb596b0b3441bb30921ba93baf466/research/l1-pair-relative-value-20261226/receipt.json",
+    "regime": "https://github.com/eleancorleone-png/DF-FR/blob/a8cbac57fc335aedd8c518a38a494d524e7c8ef2/research/l1-pair-relative-value-20261226/regime-receipt.json",
+    "risk": "https://github.com/eleancorleone-png/DF-FR/blob/da2edf398080ec09bdd1b979afdf77da1a5075cf/research/l1-native-week-policy-20261226/native-week-observed-risk-summary.json",
+    "rules": "https://github.com/eleancorleone-png/DF-FR/blob/b506fd269632174bf8c15305cdb22c3c3e09579b/research/l1-venue-rule-effective-time-20261226/venue-rule-effective-time-summary.json",
+    "transfer": "https://github.com/eleancorleone-png/DF-FR/blob/cddd5f855d0de8874250fbb1af4cd344c394b5dc/research/l1-pair-relative-value-20261226/kraken-transfer-receipt.json",
+    "week": "https://github.com/eleancorleone-png/DF-FR/blob/5640be45a1cf1c41c84d7ff14b765fd70e1959c4/research/l1-native-week-policy-20261226/receipt.json"
+  },
+  "evidence_index_utc": "2026-12-26T10:23:29.991Z",
+  "latest_joint_market": {
+    "book_received_utc": [
+      "2026-12-26T10:16:03.893102+00:00",
+      "2026-12-26T10:16:05.758425+00:00"
+    ],
+    "book_skew_ms": 1610,
+    "decision": "NO_ELIGIBLE_STRATEGY",
+    "joint_input_available": true,
+    "market_state": {
+      "BTC": {
+        "book_age_ms": 412.102,
+        "book_fresh": true,
+        "book_levels": [
+          20,
+          20
+        ],
+        "candles_complete": true,
+        "candles_completed": 200
+      },
+      "ETH": {
+        "book_age_ms": 667.425,
+        "book_fresh": true,
+        "book_levels": [
+          20,
+          20
+        ],
+        "candles_complete": true,
+        "candles_completed": 200
+      }
+    },
+    "not_current_freshness_claim": true,
+    "virtual_orders": 0
+  },
+  "limits": {
+    "historical_native_calls": 0,
+    "historical_unknown_resolutions": 336,
+    "modules": [
+      {
+        "id": "M0",
+        "remaining": "Formal independent validation of all candidate generator frequency guards and L3.",
+        "status": "SCOPED"
+      },
+      {
+        "id": "M1",
+        "remaining": "Historical publication availability and full dated instrument/state contracts.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "M2",
+        "remaining": "True order queue, impact, latency truth and independently retained calibration.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "M3",
+        "remaining": "Dated historical fee rules, actual applicable discounts/other costs.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "M4",
+        "remaining": "Exact settlement reference and dated contract maintenance/liquidation rules; not proof 1x removes risk.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "M5",
+        "remaining": "Full historical market truth and independent frozen calibration remain absent.",
+        "status": "HOLD_FULL"
+      },
+      {
+        "id": "M6",
+        "remaining": "Formal preregistered coverage/market regime and untouched independent holdouts.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "M7",
+        "remaining": "Same full historically verified cost/rule contract, cold/warm fixed repeats and complete L3.",
+        "status": "SCOPED_NUMERIC_PASS_FORMAL_HOLD"
+      },
+      {
+        "id": "M8",
+        "remaining": "Same full workload formal 1/2/4 cold/warm repeated isolation and native failure tests in full verified scope.",
+        "status": "SCOPED_NUMERIC_PASS_FORMAL_HOLD"
+      },
+      {
+        "id": "M9",
+        "remaining": "Full independent L3 qualification, all formal negative controls and actual market-semantic requirements.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "M10",
+        "remaining": "Historical true capacity, market response and account-rule fee tiers.",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "M11",
+        "remaining": "Verified mobile owner-only backend controls and renderer; remote deployment not authorized or established.",
+        "status": "LOCAL_READMODEL_PARTIAL_REMOTE_HOLD"
+      },
+      {
+        "id": "M12",
+        "remaining": "Actual independent evolution-validation qualification; separate longer-term scope.",
+        "status": "LONG_TERM_NOT_A_MANDATORY_GATE"
+      }
+    ],
+    "remaining": {
+      "console": "Actual local ten fixed evidence record projection and bounded verification controller; ordinary sandboxed Chromium rendering failed, remote Owner controls and live refresh not established.",
+      "formal_acceptance": "Actual joint market research feedback after no-qualified refusal now adds L1 relative-value, matched opposite control cost/concentration limits, disjoint-time counterexample and joint two-asset source matching; L2/L3 remain not established.",
+      "historical_execution": "Actual native virtual IOC/lifecycle, shared budget and netting on observed 20-level snapshots; historical queue, market reaction and exact fills still unknown; explicit observed tape benchmark.",
+      "historical_fee_rules": "Current public example is not an authoritative year-long schedule; historical account tier changes and promotions unresolved",
+      "historical_margin_and_liquidation": "Native mark funding semantics actually verified and differ from Hyperliquid oracle reference; separated external prior-index proxy, not exact settlement. Historical applicable fee/margin/liquidation truth unestablished."
+    }
+  },
+  "market": {
+    "completed_candles": 200,
+    "decision": "NO_ELIGIBLE_STRATEGY",
+    "exact_overlap": 199,
+    "new_hours": 1,
+    "not_current_freshness_claim": true,
+    "observed_at": "2026-12-26T09:08:00.173304+00:00",
+    "research_matches": 4,
+    "virtual_orders_at_observation": 0
+  },
+  "new_research": {
+    "carry_after_hypothetical_1pct_hurdle": {
+      "BTC": -1.3698289212543415e-05,
+      "ETH": -0.0003534216877290342
+    },
+    "carry_annual_proxy": {
+      "BTC": 0.009986301710787456,
+      "ETH": 0.009646578312270965
+    },
+    "carry_cases": 120,
+    "pair_cases": 30,
+    "pair_mechanism_shared_dates_not_independent": {
+      "both_extreme_complete_outcome_days": 35,
+      "both_valid_days": 305,
+      "oriented_outcome_sign_agreement": 35,
+      "signal_sign_agreement": 35
+    },
+    "qualification": 0,
+    "scope": "Research price/funding proxies only, no strategy recommendation, no entry/exit instruction.",
+    "transfer_cases": 45
+  },
+  "prospective": {
+    "old_lost_forecasts": [
+      {
+        "name": "prospective official funding rate",
+        "status": "HOLD_ORIGINAL_PRIVATE_CHECKPOINT_UNAVAILABLE",
+        "target_utc": "2026-12-26T16:00:00Z"
+      },
+      {
+        "name": "prospective variance proxy",
+        "status": "HOLD_ORIGINAL_PRIVATE_CHECKPOINT_UNAVAILABLE",
+        "target_end_utc": "2026-12-28T00:00:00Z"
+      },
+      {
+        "name": "Hyperliquid actual payment target",
+        "status": "HOLD_ORIGINAL_PRIVATE_CHECKPOINT_UNAVAILABLE",
+        "target_utc": "2026-12-26T08:00:00Z"
+      }
+    ],
+    "pending": [
+      {
+        "name": "New independent Kraken variance observation",
+        "ref": "6e821d9d4ec3a6f3cfba0a66805efdf9ed208294",
+        "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
+        "target_end_utc": "2026-12-28T00:00:00Z"
+      },
+      {
+        "name": "Hyperliquid BTC/ETH geometric variance forecast",
+        "ref": "fecc930c312b1a2001cdbf355ec996482cf6baa2",
+        "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
+        "target_end_utc": "2026-12-28T00:00:00Z"
+      },
+      {
+        "name": "Structural carry daily component proxy",
+        "ref": "911e049812edb41ac4bf4335f8922f46452b77c4",
+        "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
+        "target_end_utc": "2026-12-28T00:00:00Z"
+      }
+    ],
+    "score_target_utc": "2026-12-26T09:00:00+00:00",
+    "scored_funding_mae": 2.0615e-06,
+    "scored_funding_n": 2
+  },
+  "research": {
+    "continuous_drawdown": "UNKNOWN",
+    "distinct_market_samples_note": "Repeated capital paths share the same provider week; exact rerun does not add independent samples.",
+    "independently_checked_hours": 48,
+    "long_horizon_noncash_negative": true,
+    "long_horizon_price_proxy_not_native_fill_truth": true,
+    "long_source_hours": 17520,
+    "weekly_cash_flat": 4,
+    "weekly_non_cash_negative": 12,
+    "weekly_policy_risk": [
+      {
+        "fills": 0,
+        "flat": 4,
+        "mean_fee_to_capital": 0.0,
+        "mean_funding_to_capital": 0.0,
+        "mean_gross_realized_return_proxy": 0.0,
+        "mean_net_return_proxy": 0.0,
+        "mean_observed_sample_drawdown": 0.0,
+        "mean_turnover_to_capital": 0.0,
+        "negative": 0,
+        "orders": 0,
+        "partial_orders": 0,
+        "policy": "cash",
+        "positive": 0,
+        "range_observed_sample_drawdown": [
+          0.0,
+          0.0
+        ],
+        "scenarios": 4,
+        "zero_fill_orders": 0
+      },
+      {
+        "fills": 15,
+        "flat": 0,
+        "mean_fee_to_capital": 0.0004157688704575,
+        "mean_funding_to_capital": -0.0006487329528621486,
+        "mean_gross_realized_return_proxy": -0.07521035078,
+        "mean_net_return_proxy": -0.07627485260331965,
+        "mean_observed_sample_drawdown": 0.14751328549335915,
+        "mean_turnover_to_capital": 0.92393082558,
+        "negative": 4,
+        "orders": 8,
+        "partial_orders": 0,
+        "policy": "hold",
+        "positive": 0,
+        "range_observed_sample_drawdown": [
+          0.14748319533915868,
+          0.1475302817142794
+        ],
+        "scenarios": 4,
+        "zero_fill_orders": 0
+      },
+      {
+        "fills": 1008,
+        "flat": 0,
+        "mean_fee_to_capital": 0.01726631870637,
+        "mean_funding_to_capital": -0.00039429076959029556,
+        "mean_gross_realized_return_proxy": -0.053079932505,
+        "mean_net_return_proxy": -0.07074054198096029,
+        "mean_observed_sample_drawdown": 0.11722791166725215,
+        "mean_turnover_to_capital": 38.36959710932,
+        "negative": 4,
+        "orders": 329,
+        "partial_orders": 1,
+        "policy": "trend",
+        "positive": 0,
+        "range_observed_sample_drawdown": [
+          0.11618124221277089,
+          0.11988128191903069
+        ],
+        "scenarios": 4,
+        "zero_fill_orders": 0
+      },
+      {
+        "fills": 1022,
+        "flat": 0,
+        "mean_fee_to_capital": 0.016497828627105,
+        "mean_funding_to_capital": -0.00034711705014520285,
+        "mean_gross_realized_return_proxy": -0.029367187005,
+        "mean_net_return_proxy": -0.046212132682250204,
+        "mean_observed_sample_drawdown": 0.09411948847048948,
+        "mean_turnover_to_capital": 36.66184141572,
+        "negative": 4,
+        "orders": 316,
+        "partial_orders": 4,
+        "policy": "reversion",
+        "positive": 0,
+        "range_observed_sample_drawdown": [
+          0.09049725191035904,
+          0.09646635532168052
+        ],
+        "scenarios": 4,
+        "zero_fill_orders": 0
+      }
+    ],
+    "weekly_virtual_scenarios": 16
+  },
+  "runtime": {
+    "baseline_wall_seconds": 736.372,
+    "book_callbacks_per_run": 12080400,
+    "catalog_wall_seconds": 544.04,
+    "comparison_limit": "Different loader, uncontrolled caches and contention; no formal performance certification.",
+    "distinct_original_paths": 100,
+    "exact_reruns": 100,
+    "observed_wall_ratio": 1.3535254760679363,
+    "virtual_fills_per_run": 19618,
+    "virtual_orders_per_run": 8087
+  },
+  "stage": {
+    "A": "HOLD",
+    "B": "NOT_RUN",
+    "C": "NOT_AUTHORIZED",
+    "qualified_strategies": 0,
+    "real_orders": 0
+  },
+  "status": "READ_ONLY_FIXED_EVIDENCE_SNAPSHOT_NOT_LIVE_CONSOLE"
+}
