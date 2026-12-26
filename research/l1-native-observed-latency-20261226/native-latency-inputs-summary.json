@@ -1,0 +1,9 @@
+{
+  "actual_book_snapshots": 476,
+  "decision_windows": 24,
+  "private_sha256": "fbadacbe2295e927e66a297f319cc043819c5fe564600b4bc59cfcb76de22cc7",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "24 fixed hourly decisions, depth observation windows around each; original source receipt and event timestamps, later book frames available only at native replay time. No actual fill or strategy signal.",
+  "status": "L1_NATIVE_LATENCY_OBSERVED_WINDOWS"
+}
