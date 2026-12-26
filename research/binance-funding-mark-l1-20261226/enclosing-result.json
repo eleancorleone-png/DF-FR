@@ -1,0 +1,22 @@
+{
+  "associated": 90,
+  "exact_timestamp": 50,
+  "id": "BINANCE-FUNDING-MARK-ENCLOSING-HOUR-PROXY",
+  "maximum_offset_ms": 5,
+  "not_exact_settlement": true,
+  "offset_ms_distribution": {
+    "0": 50,
+    "1": 19,
+    "2": 10,
+    "3": 7,
+    "4": 3,
+    "5": 1
+  },
+  "positive_offset_count": 40,
+  "proxy_long_per_one_base_unit_quote": "-349.96760975",
+  "proxy_short_per_one_base_unit_quote": "349.96760975",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "total_events": 90,
+  "unmatched": 0
+}
