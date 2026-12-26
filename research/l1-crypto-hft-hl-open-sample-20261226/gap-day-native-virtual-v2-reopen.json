@@ -1,0 +1,19 @@
+{
+  "active_funding_proxy_postings": 416,
+  "duplicates": 46848,
+  "events_per_scenario": 1464,
+  "exact_fraction_checks": 46848,
+  "flat_controls": 8,
+  "native_static_queries": 106,
+  "new": 0,
+  "partial_or_budget_capped": 27,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rejected_unavailable_scenario_minutes": 128,
+  "scenarios": 32,
+  "scope": "Provider gap day, strictly prior received book and mark, real funding rate and prior observed oracle proxy; no price fabricated in missing mark, no position change in stale book/mark, 1-minute-plus decision, hypothetical fee, no actual fills or exact settlement/liquidation.",
+  "stale_book_scenario_minutes": 128,
+  "stale_mark_scenario_minutes": 32,
+  "status": "L1_GAP_DAY_CAUSAL_NATIVE_VIRTUAL_LEDGER",
+  "unknown_equity_sample_events": 32
+}
