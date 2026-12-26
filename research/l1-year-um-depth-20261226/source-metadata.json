@@ -1,0 +1,42 @@
+{
+  "archives": [
+    {
+      "complete_snapshots": 2635,
+      "date": "2026-03-15",
+      "sha256": "ec2c9c7817808bc4b41977b29e3748cdff5b6f74aea1ecb7320a965c73d7c2a1",
+      "snapshots": 2635,
+      "source": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2026-03-15.zip",
+      "status": "VERIFIED_REPORTED_DEPTH",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "complete_snapshots": 2635,
+      "date": "2026-03-15",
+      "sha256": "f3bc4b865307d7f3083fa2bcacd037ef45b4e69254cbea53cf880fb94e230c9f",
+      "snapshots": 2635,
+      "source": "https://data.binance.vision/data/futures/um/daily/bookDepth/ETHUSDT/ETHUSDT-bookDepth-2026-03-15.zip",
+      "status": "VERIFIED_REPORTED_DEPTH",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "complete_snapshots": 2880,
+      "date": "2026-09-15",
+      "sha256": "ae95753667431b554986095bd3085f6387cb4dd2d8df8c3199c62ad36965ceff",
+      "snapshots": 2880,
+      "source": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2026-09-15.zip",
+      "status": "VERIFIED_REPORTED_DEPTH",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "complete_snapshots": 2880,
+      "date": "2026-09-15",
+      "sha256": "7b78356c74480614ae980688c255e44b384e5cc7bff7eced86a42a2660a7e4b7",
+      "snapshots": 2880,
+      "source": "https://data.binance.vision/data/futures/um/daily/bookDepth/ETHUSDT/ETHUSDT-bookDepth-2026-09-15.zip",
+      "status": "VERIFIED_REPORTED_DEPTH",
+      "symbol": "ETHUSDT"
+    }
+  ],
+  "attribution": "Binance Vision CC BY-NC-SA 4.0",
+  "original_exact_grid_assertion": "FAILED; timestamps can be off-grid, never shifted into earlier availability. Fixed coverage buckets, joins keep original times."
+}
