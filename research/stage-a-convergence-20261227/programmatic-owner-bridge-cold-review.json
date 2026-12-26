@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_SCOPED_INTEGRATION_COLD_REVIEW",
+  "reviewed_prd_blob": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
+  "fixed_refs": [
+    "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+    "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
+    "0d1a713335da63ae3c22d328b5090f39ab39884e"
+  ],
+  "review_status": "SCOPED_M9_M11_INTEGRATION_COLD_REVIEW_PASS_FORMAL_HOLD",
+  "independent_read_only_actual_sqlite": {
+    "two_databases_each_unique_cases": 64,
+    "each_ledger_events": 22752,
+    "each_independent_checks": 64704,
+    "each_engine_checks": 44256,
+    "each_proxy_orders": 1248,
+    "bidirectional_sql_except_difference": 0,
+    "qualification_unknown_flag_conflicts": 0,
+    "cash_undefined_metric_conflicts": 0,
+    "recorded_pause_cursor": 28,
+    "peer_complete_before_resume": true,
+    "resumed_complete": true
+  },
+  "assessment": [
+    "M9 scoped actual pipeline evidence passes cold review. Original requirements for full frozen distinct tasks and end-to-end negative controls still apply; prior 10 rejection checks are primarily statistics/source-control tests. Reuse existing components; no repeat of 64 paths or native replay solely for count.",
+    "M11 actual private real backend binding no longer a missing dependency. Existing synthetic hosted termination proof meets the specific termination-control example scope; real backend termination edge useful but not a separate new gate. Remaining original seven-domain dynamic source/version/time, filtering/search/drilldown, updated smartphone verification, disconnection control and permission/independent review.",
+    "Historical queue, counterfactual actual fills, impact, real account fee eligibility cannot be inferred; mandatory declared actual market rule/fee/funding/mark and cost/liquidity independent calibration remain. Stage B precision only beyond Stage A minima.",
+    "Frozen forward studies waiting until separate targets complete; their results verify particular hypotheses and do not automatically establish strategy OOS or Stage A."
+  ],
+  "next_highest_value": "Connect existing negative control mechanisms and full result classification into actual integrated program backend; then complete remaining M11 controls and scoped independent market/acceptance verification.",
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED"
+  }
+}
