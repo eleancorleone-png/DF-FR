@@ -1,0 +1,73 @@
+{
+  "schema": "DF_FR_ACTUAL_PRIVATE_OWNER_RESEARCH_BACKEND_BRIDGE",
+  "status": "SCOPED_ACTUAL_OWNER_AUTHENTICATED_RESEARCH_BACKEND_PASS",
+  "prior_local_backend_ref": "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+  "private_site_previous_ref": "9b773bf3bb4508eb973a1032455092a5f1391344",
+  "actual_deployment": {
+    "same_existing_site": true,
+    "version": 3,
+    "owner_only_verified": true,
+    "external_viewer_count": 0,
+    "unauthenticated_service_request_http": 401,
+    "official_service_access_available": true,
+    "worker_sha256": "b75c1e8cc796623c40e86b7865576f7627606395c100a3b44897bef2f38f241e",
+    "private_site_source_retained": true,
+    "raw_market_rows_uploaded": 0
+  },
+  "actual_read": {
+    "two_existing_completed_32_of_32_jobs": true,
+    "actual_owner_identity_visible": true,
+    "owner_private_toolbar_visible": true,
+    "actual_browser_rows": [
+      {
+        "job": "research-btc",
+        "committed": 32,
+        "events": 11424,
+        "independent_checks": 32352
+      },
+      {
+        "job": "research-eth",
+        "committed": 32,
+        "events": 11328,
+        "independent_checks": 32352
+      }
+    ]
+  },
+  "actual_control": {
+    "origin": "Actual authenticated Owner browser controlled by Dot within requested testing scope, not physical handset action",
+    "actual_service_sync_ticks": 13,
+    "pause_command": "REQUEST_ACCEPTED",
+    "paused_case_cursor": 28,
+    "pause_checkpoint_retained_while_eth_completed": true,
+    "resume_command": "REQUEST_ACCEPTED",
+    "final_cases": [
+      32,
+      32
+    ],
+    "actual_ack_count": 2,
+    "pending_remaining": 0,
+    "backend_output_records": 64,
+    "logical_output_sha256": "baecbc7d6a8901e55aeb0b8e381efd2d0ed53c19c99d7ad595445746e35dcaac",
+    "exact_existing_local_backend_outputs": true,
+    "actual_final_authenticated_UI_state_confirmed": true,
+    "real_orders": 0
+  },
+  "local_sqlite_integration_tests": "Private route visitor/service separation; owner control request, stale/duplicate/invalid/terminal updates and ack; actual D1 hosted proof+live service sync verified; no arbitrary template execution.",
+  "private_evidence": {
+    "archive_sha256": "0f1763047965ebbcff7407a1fa56d9e717406712b433a03f16f060eb3602a5da",
+    "archive_bytes": 592452,
+    "private_restoration_exact": true,
+    "raw_rows_public": 0
+  },
+  "limits": [
+    "Only bounded two fixed research jobs; service access uses existing owner-private platform gateway. Local worker was running for control and stops after bounded run; not a durable always-on scheduler. Stale/unknown displayed for disconnected active state; no automatic new-job start from site.",
+    "Only actual pause/resume of real backend tested here; termination previously scoped synthetic hosted test. Actual new hosted interface Android physical recheck not yet done. No untouched OOS, true historical market execution, full M11 formal independent acceptance or Stage A acceptance."
+  ],
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "qualified_strategies": 0,
+    "real_orders": 0
+  }
+}
