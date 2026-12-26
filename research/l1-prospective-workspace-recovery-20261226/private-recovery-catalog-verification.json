@@ -1,0 +1,15 @@
+{
+  "status": "PRIVATE_RECOVERY_CATALOG_BYTE_EXACT_RESTORE_AND_VERIFY",
+  "original_loss_ref": "87184e4e682c510d4fd67d6a0994bed3ac6c00f8",
+  "catalog_private_sha256": "44bedbd56b0a62acd16281f4b0c4fd4905626bf159001321f40bb137a77405fe",
+  "catalog_entries": 19,
+  "reconstructible_public_sources": 12,
+  "repeatable_private_artifacts": 5,
+  "retained_live_checkpoints": 2,
+  "actual_fresh_materialization_byte_equal": true,
+  "all_current_catalog_item_hashes_matched": 19,
+  "private_library_ids_public": false,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Private retained recovery catalog restored in a fresh scratch directory and used to verify all 19 actual project artifacts. No deliberate host restart, no proof of unlimited durability, original three forecasts still unavailable."
+}
