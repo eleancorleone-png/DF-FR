@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SCOPED_SHARED_NATIVE_EVENT_CACHE_EQUIVALENCE",
+  "refs": {
+    "native-week-5s-cached-precision-probe.py": "a69b8fbe09da07388dba7c4967313bd097338784",
+    "native-week-5s-cached-precision-summary.json": "afb002bbec44d48db50009ac152bd253784fa0f1",
+    "native-week-5s-cached-precision-time.txt": "94970832d304ee783e70bc72ca829b583495b27a"
+  },
+  "baseline_ref": "fb13751178bcf96a06c54f169e45c1678b710916",
+  "baseline_private_sha256": "6494a3a1c78c42b5ad876640da7f359d47b45b93bbfe56fe507649c0c43ecbf2",
+  "cached_private_sha256": "6494a3a1c78c42b5ad876640da7f359d47b45b93bbfe56fe507649c0c43ecbf2",
+  "exact_output_match": true,
+  "baseline_shell_wall_seconds": 167.185,
+  "cached_shell_wall_seconds": 110.695,
+  "observed_speed_ratio": 1.510321152716925,
+  "actual_jobs": 2,
+  "book_events_per_job": 120804,
+  "second_job_build_seconds": 0.000001011,
+  "cached_peak_rss_kib": 3284288,
+  "scope": "Shared immutable compiled native feed events reused in sequential independent engine instances. Two complete identical results. OS cache and contention not controlled, only observed speed and actual phase times; no formal throughput extrapolation.",
+  "raw_rows_public": 0,
+  "real_orders": 0
+}
