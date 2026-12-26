@@ -1,0 +1,26 @@
+{
+  "status": "L1_DIAGNOSTIC_FREEZE_NOT_NEW_OOS",
+  "prior_result": "ab66299e4f7e756b2336c9213f6c932ca16e383d",
+  "inputs": {
+    "ledger_sha256": "5a335a2dfa117b5f8ff04b0099d99ebfeb0c7219506bc8f0f903d16c06cb0065",
+    "prior_summary_sha256": "7fd6e81cd89db9fe87e4158b4370908766851341f7bb82c981268af29d40de74",
+    "annual_manifest_sha256": "4e411e05fda05dc846789034e0b29fa492484d3dae1c81893b0d36818afa4e65"
+  },
+  "market_scope": "same existing two assets 64 virtual price-proxy cases, no new order, no resizing or candidate tuning",
+  "hypotheses": [
+    "A: row labelled t applies to [t,t+1h) held position (prior convention)",
+    "B: row labelled t+1h applies to [t,t+1h) held position (settlement-time alternative)"
+  ],
+  "protocol": [
+    "Use official raw rate field exactly, same previously committed quantities and proxy fill prices/fees, exact hourly mark-close inputs. Reject missing, duplicate or mismatched source; no zero fill.",
+    "Compute signed total funding and independent mark-to-market NAV from trade cashflow plus position; independently reconstruct realized/entry wallet plus unrealized PnL.",
+    "Check exact funding difference both direct aligned sums and fixed trade-boundary telescoping identity; zero initial and final holdings. Compare return sign, relative ordering within same asset/capital/mode, drawdown, hourly unannualized mean/volatility; no trading/zero denominator UNKNOWN or NOT_APPLICABLE as appropriate.",
+    "Negative controls and deterministic rerun; no formal acceptance or scientific OOS claim. Fixed positions are not a new policy rerun; feedback to relative-size, exact accrual, and historical fee/margin not established."
+  ],
+  "sources": [
+    "https://support.kraken.com/articles/4844359082772-linear-multi-collateral-derivatives-contract-specifications",
+    "https://docs.kraken.com/api-reference/historical-funding-rates/historical-funding-rates"
+  ],
+  "source_access_limitation": "Official all-markets historical CSV export returned HTTP403 on HEAD; stop this path; no access circumvention.",
+  "real_orders": 0
+}
