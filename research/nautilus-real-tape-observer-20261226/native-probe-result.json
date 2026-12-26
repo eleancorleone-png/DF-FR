@@ -1,0 +1,20 @@
+{
+  "actual_orders": 0,
+  "balances_unchanged": true,
+  "engine_version": "2.0.0rc11",
+  "engine_wall_seconds": 7.55681180299996,
+  "first_ns": 1797724800102522000,
+  "input_digest": "8f94c105ae4e956b22c315eb485f7b52f2038dcfefca417775e2a41289cb0d86",
+  "last_ns": 1797811199992579000,
+  "matching_virtual_probe_points": 96,
+  "native_callback_digest": "8f94c105ae4e956b22c315eb485f7b52f2038dcfefca417775e2a41289cb0d86",
+  "peak_rss_kib": 781404,
+  "private_ledger_sha256": "7742389c281a191ceb05d0e10f920b11f2ec7c66595a7c6b659f7084e5c1636c",
+  "raw_rows_public": 0,
+  "records": 946860,
+  "scope": "native callback fixed hypothetical timing probe and arithmetic matched private independent stream, no actual execution or trading",
+  "source_sha256": "0737ae1f13ec7f33177e711df06cc43cc64406c2a18929053aa29f248c33ea95",
+  "status": "PASS_SCOPED_NATIVE_TAPE_OBSERVER",
+  "timestamp_regressions": 0,
+  "verified_hypothetical_cashflow_rows": 288
+}
