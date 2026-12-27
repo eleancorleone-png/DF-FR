@@ -1,0 +1,10 @@
+--- a/sync_contract.py
++++ b/sync_contract.py
+@@ -391,6 +391,7 @@
+         if db.execute('SELECT 1 FROM display_snapshots WHERE content_sha=?',(e['content_sha256'],)).fetchone(): return 'REPLAY_CONTENT_NO_CHANGE'
+         current=db.execute('SELECT revision,source_ms,received_ms FROM display_snapshots ORDER BY revision DESC LIMIT 1').fetchone()
+         if (current and (e['revision']!=current[0]+1 or source_ms<=current[1] or received_ms<current[2])) or (not current and e['revision']!=1): return 'STALE_OR_GAP_NO_CHANGE'
++        if e['contract']==VERSION_LOCAL and e['revision']!=len(e['content']['task_history']):return 'SOURCE_REVISION_MISMATCH_NO_CHANGE'
+         if e['contract']==VERSION_LOCAL and prior_runtime:
+             older={x['task_key'] for x in json.loads(prior_runtime[0])['content']['task_history']}
+             newer={x['task_key'] for x in e['content']['task_history']}

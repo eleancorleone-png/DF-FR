@@ -1,0 +1,182 @@
+--- a/sync_contract.py
++++ b/sync_contract.py
+@@ -230,8 +230,140 @@
+         db.execute('INSERT OR IGNORE INTO display_binding VALUES(1,?,?,?)',(lineage,epoch,origin))
+         require(db.execute('SELECT lineage,epoch,origin FROM display_binding').fetchone()==(lineage,epoch,origin))
+ 
++
++# Explicit bounded local-fixture admission profile, not a live or archived source slot.
++VERSION_LOCAL='df-fr/owner-research-display-sync/v0.4'
++LOCAL_PROFILE='FIXED_SYNTHETIC_ADMISSION_LOCAL_FIXTURE_ONLY'
++LOCAL_SHAPE_REFERENCE_SHA='dea00cd423eaac80d2aaad984118d0235d95bbcfb1afe1db4aeaa22f703a1c16'
++LOCAL_SOURCE_PIN=hashlib.sha256(':'.join((RUNTIME_VERSION_POST,'3a9683a9a4b70097d151f7f7b41695e391bebd447f1e0aa929bd1f001d1fb24a','a6d1484924fef57bb59486c0b4017fbf771026b14b5e028c78001082b6ee0af9','83c46f8d0cab04ff7a4e0712c4fb762684bf91053102d0051578a2264f51cecf',LOCAL_SHAPE_REFERENCE_SHA,LOCAL_PROFILE)).encode()).hexdigest()
++LOCAL_LINEAGE=hashlib.sha256(('df-fr-owner-local-admission-20261227:'+LOCAL_SOURCE_PIN).encode()).hexdigest()
++LOCAL_ROWS={'arena': [{'key': 'qualified', 'label': '合格策略', 'source': 'scope', 'status': 'NOT_ENABLED', 'unit': '项'},
++           {'key': 'arena-status', 'label': '金融竞技', 'source': 'scope', 'status': 'NOT_ENABLED', 'unit': ''}],
++ 'attention': [{'key': 'authorization', 'label': '本运行包真实执行', 'source': 'scope', 'status': 'NOT_ENABLED', 'unit': ''},
++               {'key': 'registry-state',
++                'label': '登记表状态',
++                'source': 'registry',
++                'status': 'NOT_INITIALIZED',
++                'unit': ''},
++               {'key': 'catalog-state',
++                'label': '行情目录状态',
++                'source': 'catalog',
++                'status': 'NOT_INITIALIZED',
++                'unit': ''},
++               {'key': 'worker-state',
++                'label': '计算领取状态表',
++                'source': 'worker',
++                'status': 'OBSERVED_SCOPED',
++                'unit': ''}],
++ 'controls': [{'key': 'claimed', 'label': '已领取合成任务', 'source': 'worker', 'status': 'OBSERVED_SCOPED', 'unit': '项'},
++              {'key': 'fenced', 'label': '已隔离领取', 'source': 'worker', 'status': 'OBSERVED_SCOPED', 'unit': '项'},
++              {'key': 'committed', 'label': '领取后提交', 'source': 'worker', 'status': 'OBSERVED_SCOPED', 'unit': '项'},
++              {'key': 'control-interface', 'label': '本投影控制权限', 'source': 'scope', 'status': 'READ_ONLY', 'unit': ''}],
++ 'market': [{'key': 'bars', 'label': '规范化合成行情', 'source': 'catalog', 'status': 'NOT_INITIALIZED', 'unit': '条'},
++            {'key': 'observation-count',
++             'label': '合成来源观测',
++             'source': 'catalog',
++             'status': 'NOT_INITIALIZED',
++             'unit': '条'},
++            {'key': 'real-orders', 'label': '真实订单', 'source': 'scope', 'status': 'NOT_ENABLED', 'unit': '项'},
++            {'key': 'virtual-control-receipts',
++             'label': '合成虚拟执行结果凭证',
++             'source': 'tasks',
++             'status': 'OBSERVED_SCOPED',
++             'unit': '项'},
++            {'key': 'virtual-ledger', 'label': '正式市场虚拟账本', 'source': 'scope', 'status': 'NOT_INTEGRATED', 'unit': ''}],
++ 'overview': [{'key': 'run-scope', 'label': '当前运行范围', 'source': 'scope', 'status': 'SCOPED', 'unit': ''},
++              {'key': 'task-count', 'label': '任务数量', 'source': 'tasks', 'status': 'OBSERVED_SCOPED', 'unit': '项'},
++              {'key': 'completed', 'label': '已提交合成结果', 'source': 'tasks', 'status': 'OBSERVED_SCOPED', 'unit': '项'},
++              {'key': 'pending', 'label': '等待任务', 'source': 'tasks', 'status': 'OBSERVED_SCOPED', 'unit': '项'}],
++ 'research': [{'key': 'rka', 'label': '合成研究资产引用', 'source': 'registry', 'status': 'NOT_INITIALIZED', 'unit': '项'},
++              {'key': 'revocations', 'label': '合成撤销记录', 'source': 'registry', 'status': 'NOT_INITIALIZED', 'unit': '项'},
++              {'key': 'receipt-count', 'label': '任务结果凭证', 'source': 'tasks', 'status': 'OBSERVED_SCOPED', 'unit': '项'}],
++ 'resources': [{'key': 'source-count', 'label': '合成来源', 'source': 'catalog', 'status': 'NOT_INITIALIZED', 'unit': '项'},
++               {'key': 'cpu', 'label': '实际计算资源', 'source': 'scope', 'status': 'UNKNOWN', 'unit': ''},
++               {'key': 'fees', 'label': '实际账单', 'source': 'scope', 'status': 'UNKNOWN', 'unit': ''}]}
++LOCAL_INVARIANTS={'arena-status': 'NOT_ENABLED',
++ 'authorization': 'NOT_AUTHORIZED',
++ 'bars': None,
++ 'catalog-state': 'NOT_INITIALIZED',
++ 'claimed': 0,
++ 'committed': 0,
++ 'completed': 0,
++ 'control-interface': 'READ_ONLY',
++ 'cpu': None,
++ 'fees': None,
++ 'fenced': 0,
++ 'observation-count': None,
++ 'qualified': 0,
++ 'real-orders': 0,
++ 'receipt-count': 0,
++ 'registry-state': 'NOT_INITIALIZED',
++ 'revocations': None,
++ 'rka': None,
++ 'run-scope': 'SYNTHETIC_ENGINEERING_ONLY',
++ 'source-count': None,
++ 'virtual-control-receipts': 0,
++ 'virtual-ledger': 'NOT_INTEGRATED',
++ 'worker-state': 'PRESENT'}
++LOCAL_SOURCES={'catalog': {'logical_table': 'fixture_sources/fixture_bars/fixture_observations',
++             'source_type': 'LOCAL_SQLITE_RUNTIME',
++             'state': 'NOT_INITIALIZED'},
++ 'registry': {'logical_table': 'research_assets/research_revocations',
++              'source_type': 'LOCAL_SQLITE_RUNTIME',
++              'state': 'NOT_INITIALIZED'},
++ 'scope': {'runtime_version': '0.5.11.post1', 'source_type': 'RUNTIME_CAPABILITY'},
++ 'tasks': {'logical_table': 'tasks/receipts', 'source_type': 'LOCAL_SQLITE_RUNTIME'},
++ 'worker': {'logical_table': 'fixture_worker_claims', 'source_type': 'LOCAL_SQLITE_RUNTIME', 'state': 'PRESENT'}}
++LOCAL_TASKS={'81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453': {'branch': 'B',
++                                                                      'experiment_id': 'W0-fixture-acceptance',
++                                                                      'result_sha256': None,
++                                                                      'run_id': 'beta',
++                                                                      'scope': 'SYNTHETIC_FIXTURE',
++                                                                      'spec_sha256': '684d75b23c5b9a4c086d75c55c55421aface7f6d6654e6a586427e914d549c97',
++                                                                      'state': 'PENDING',
++                                                                      'task_key': '81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453'},
++ 'a0aee0a466beeb1aeca6247d146f0b71e0acd12cc603757a5432a3a22d9993f0': {'branch': 'A',
++                                                                      'experiment_id': 'W0-fixture-acceptance',
++                                                                      'result_sha256': None,
++                                                                      'run_id': 'alpha',
++                                                                      'scope': 'SYNTHETIC_FIXTURE',
++                                                                      'spec_sha256': '0fdeb1a686ef7d1bc104abfb95c7e4025949ef882cbcd0ebea4563e9c05d6633',
++                                                                      'state': 'PENDING',
++                                                                      'task_key': 'a0aee0a466beeb1aeca6247d146f0b71e0acd12cc603757a5432a3a22d9993f0'}}
++
++def validate_local_fixture_content(c):
++    require(exact(c,{'profile','scope','domains','sources','task_history'}) and c['profile']==LOCAL_PROFILE and c['scope']=='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL' and c['sources']==LOCAL_SOURCES and exact(c['domains'],LOCAL_ROWS))
++    hist=c['task_history'];require(isinstance(hist,list) and 1<=len(hist)<=2)
++    keys=[h.get('task_key') for h in hist];require(keys==sorted(set(keys)) and all(k in LOCAL_TASKS and h==LOCAL_TASKS[k] for k,h in zip(keys,hist)))
++    for domain,rows in c['domains'].items():
++        require(isinstance(rows,list) and len(rows)==len(LOCAL_ROWS[domain]))
++        for actual,shape in zip(rows,LOCAL_ROWS[domain]):
++            require(exact(actual,set(shape)|{'value'}) and {k:v for k,v in actual.items() if k!='value'}==shape)
++            value=actual['value'];key=actual['key'];expected=len(hist) if key in ('task-count','pending') else LOCAL_INVARIANTS[key]
++            require(type(value) is type(expected) and value==expected)
++    return c
++
++def from_local_fixture_projection(raw,lineage,epoch,revision):
++    require(isinstance(raw,bytes) and len(raw)<=250000 and lineage==LOCAL_LINEAGE and epoch==1)
++    p=json.loads(raw)
++    require(exact(p,{'domains','next_cursor','read_at','runtime_version','scope','sources','task_history','version'}) and p['runtime_version']==RUNTIME_VERSION_POST and p['version']==SOURCE_VERSION and p['scope']=='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL' and p['next_cursor'] is None)
++    stamp(p['read_at']);require(exact(p['sources'],LOCAL_SOURCES))
++    source_meta={}
++    for k,s in p['sources'].items():
++        require(s.get('read_at')==p['read_at'])
++        source_meta[k]={a:b for a,b in s.items() if a!='read_at'}
++    content=validate_local_fixture_content({'profile':LOCAL_PROFILE,'scope':p['scope'],'domains':p['domains'],'sources':source_meta,'task_history':p['task_history']})
++    return {'contract':VERSION_LOCAL,'source_version':SOURCE_VERSION,'runtime_version':RUNTIME_VERSION_POST,'source_pin':LOCAL_SOURCE_PIN,'lineage':lineage,'epoch':epoch,'revision':revision,'source_read_at':p['read_at'],'projection_sha256':sha(raw),'content_sha256':digest(content),'content':content}
++
++def _check_local_envelope(e):
++    require(e['runtime_version']==RUNTIME_VERSION_POST and e['source_version']==SOURCE_VERSION and e['source_pin']==LOCAL_SOURCE_PIN and e['lineage']==LOCAL_LINEAGE and e['epoch']==1 and integer(e['revision'],1,10**9) and hex64(e['projection_sha256']))
++    require(e['content_sha256']==digest(validate_local_fixture_content(e['content'])))
++    stamp(e['source_read_at'])
++    return RUNTIME_VERSION_POST
++
+ def _check_envelope(e):
+     require(exact(e,{'contract','source_version','runtime_version','source_pin','lineage','epoch','revision','source_read_at','projection_sha256','content_sha256','content'}))
++    if e['contract']==VERSION_LOCAL:return _check_local_envelope(e)
+     runtime=e['runtime_version'];post=runtime==RUNTIME_VERSION_POST;new=runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST)
+     require(runtime in (RUNTIME_VERSION,RUNTIME_VERSION_059,RUNTIME_VERSION_POST) and
+             e['contract']==(VERSION_POST if post else VERSION_059 if new else VERSION) and e['source_version']==SOURCE_VERSION and
+@@ -244,19 +376,26 @@
+     """Insert-only sequential receiver; test caller-supplied timestamp is not a production clock."""
+     runtime=_check_envelope(e)
+     source_ms=stamp(e['source_read_at']); require(integer(received_ms,0,10**14) and 0<=source_ms<=received_ms)
++    if e['contract']==VERSION_LOCAL:require(received_ms-source_ms<=TTL_MS)
+     body=json.dumps(e,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False); h=digest(e)
+     db.execute('BEGIN IMMEDIATE')
+     try:
+         lineage,epoch,origin=db.execute('SELECT lineage,epoch,origin FROM display_binding').fetchone()
+         require(origin in ORIGINS and (e['lineage'],e['epoch'])==(lineage,epoch))
+-        if runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST):require(origin=='ARCHIVE_ONLY')
++        if e['contract']==VERSION_LOCAL:require(origin=='LOCAL_FIXTURE_ONLY')
++        elif runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST):require(origin=='ARCHIVE_ONLY')
+         prior_runtime=db.execute('SELECT envelope FROM display_snapshots ORDER BY revision DESC LIMIT 1').fetchone()
+-        if prior_runtime:require(json.loads(prior_runtime[0])['runtime_version']==runtime)
++        if prior_runtime:require(json.loads(prior_runtime[0])['runtime_version']==runtime and json.loads(prior_runtime[0])['contract']==e['contract'])
+         prior=db.execute('SELECT envelope_sha,received_ms FROM display_snapshots WHERE revision=?',(e['revision'],)).fetchone()
+         if prior: return 'ALREADY_RECORDED' if prior[0]==h else 'VERSION_CONFLICT_NO_CHANGE'
+         if db.execute('SELECT 1 FROM display_snapshots WHERE content_sha=?',(e['content_sha256'],)).fetchone(): return 'REPLAY_CONTENT_NO_CHANGE'
+         current=db.execute('SELECT revision,source_ms,received_ms FROM display_snapshots ORDER BY revision DESC LIMIT 1').fetchone()
+         if (current and (e['revision']!=current[0]+1 or source_ms<=current[1] or received_ms<current[2])) or (not current and e['revision']!=1): return 'STALE_OR_GAP_NO_CHANGE'
++        if e['contract']==VERSION_LOCAL and e['revision']!=len(e['content']['task_history']):return 'SOURCE_REVISION_MISMATCH_NO_CHANGE'
++        if e['contract']==VERSION_LOCAL and prior_runtime:
++            older={x['task_key'] for x in json.loads(prior_runtime[0])['content']['task_history']}
++            newer={x['task_key'] for x in e['content']['task_history']}
++            if not older<newer:return 'SOURCE_REGRESSION_NO_CHANGE'
+         db.execute('INSERT INTO display_snapshots VALUES(?,?,?,?,?,?)',(e['revision'],body,h,e['content_sha256'],source_ms,received_ms)); db.commit()
+         return 'RECORDED_READ_ONLY'
+     finally:
+@@ -273,7 +412,8 @@
+         if not r: return unknown('NOT_RECORDED')
+         body,h,source,received=r; e=json.loads(body)
+         runtime=_check_envelope(e)
+-        if runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST):require(origin=='ARCHIVE_ONLY')
++        if e['contract']==VERSION_LOCAL:require(origin=='LOCAL_FIXTURE_ONLY')
++        elif runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST):require(origin=='ARCHIVE_ONLY')
+         require(digest(e)==h and e['lineage']==lineage and e['epoch']==epoch and stamp(e['source_read_at'])==source and 0<=source<=received)
+         if not integer(displayed_ms,0,10**14) or displayed_ms<received: return unknown('CLOCK_UNKNOWN')
+         if origin=='ARCHIVE_ONLY': status='ARCHIVED_OBSERVATION_NOT_CURRENT'

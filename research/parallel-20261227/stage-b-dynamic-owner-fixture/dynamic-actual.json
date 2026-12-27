@@ -1,0 +1,37 @@
+{
+  "status": "PASS_SCOPED_ACTUAL_DYNAMIC_LOCAL_FIXTURE_OWNER_READ_VIEW",
+  "checks": 25,
+  "producer_cli_processes": 7,
+  "receiver_read_processes": 10,
+  "actual_revision1": {
+    "source_read_ms": 1798371484008,
+    "received_ms": 1798371485066,
+    "displayed_ms": 1798371485454,
+    "projection_sha256": "40bf1bf93684ddaeba1ddaaee7ed828b4bddc8ee1a6ea36ce9e2a4db540fc3a5",
+    "content_sha256": "48c059c49abd351b84a755b81f4705fdf054faf5ebfc376f1ec34be58d25f90a",
+    "pending": 1
+  },
+  "actual_revision2": {
+    "source_read_ms": 1798371486631,
+    "received_ms": 1798371486846,
+    "displayed_ms": 1798371487345,
+    "projection_sha256": "2208699d28fab47138092c9b16c521768853cfabe9e88347304d97bae955e6cc",
+    "content_sha256": "e7b868d7e692246763d54347b3723aad8651dbb2654a6d7b7d580e091d54337b",
+    "pending": 2
+  },
+  "lineage": "c1158073c779856ca732a96ff2a06b11510fc54ef7bd27f4e0f1e5c489315477",
+  "source_pin": "b8d4cdc92e540c9ad462fe300bee1668866c17aa4dcc5bf24063dc5e8364673b",
+  "duplicate_projection_sha256": "b7c4d10051c3aa9d9bb4318c5864d8e5358d19a50d7529b45c299261565321b4",
+  "duplicate_no_refresh": true,
+  "actual_expiry_wall_ms": 1798371547458,
+  "real_expiry_hold": true,
+  "old_receiver_sha256": "86654c0fb677d2b784133598ee9eb2215bfc52639798cb53048ac58da7682baf",
+  "source_db_sha256": "da0cb86e17c886cf9a34bf6a60c8025a0cd83ef1bfb1b93dc97fa06bdd3edc4f",
+  "receiver_db_sha256": "e410f587554d34f00f921f4fec65835721814bd95c196df5be0eca8b3857e516",
+  "old_archive_unchanged": true,
+  "new_view_dynamic_no_static_dictionary": true,
+  "worker_rerun": false,
+  "no_model_between_program_steps": true,
+  "real_orders": 0,
+  "formal_B": "HOLD"
+}
