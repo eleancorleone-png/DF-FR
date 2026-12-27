@@ -1,0 +1,48 @@
+{
+  "study": "X02c",
+  "scope": "Descriptive measurement sensitivity on previously exposed lawful historical BTC trade and mark close sources; no independent OOS or financial performance claim",
+  "frozen_before_new_raw_read": true,
+  "source": {
+    "reuse": "Exact six Jan–Mar 2026 BTC trade/mark close members and already-verified X02a/b loader and original private manifest; check member SHA and nominal clocks against fixed X02b archive. No new acquisition, no raw publication.",
+    "prior": "5e3f569ecadb5b6d8adbc0f13014f51971ff3b58",
+    "license": "Binance Vision; modified aggregate attribution CC BY-NC-SA 4.0; raw private"
+  },
+  "window": {
+    "nominal_end_utc": [
+      "[2026-02-01,2026-03-01)",
+      "[2026-03-01,2026-04-01)"
+    ],
+    "expected_hours": [
+      672,
+      744
+    ],
+    "views": [
+      "trade",
+      "mark"
+    ],
+    "exclude": "Stage A frozen 2026-12-27 01Z–2027-01-03 01Z; no access"
+  },
+  "method": {
+    "base": "For complete UTC hour, compute 60 adjacent one-minute log returns at exact endpoints using prior fixed timestamp convention. No fill/imputation or phase selection. Report missing/zero denominator UNKNOWN.",
+    "k": [
+      1,
+      5,
+      15
+    ],
+    "rv": "Partition exactly 60 returns into fixed nonoverlapping chronological UTC blocks of k; RV_k = sum of squared block log-return sums.",
+    "primary": "Per month and view ratio R5=sum(RV5)/sum(RV1); fixed descriptive material difference |R5−1|>=0.10. Trade-minus-mark ratio as descriptive mechanism comparison.",
+    "secondary": "R15 sensitivity only, count hourly RV5 above/equal/below RV1 (declare numeric equality convention before reading); zero denominators or missing report UNKNOWN, no posthoc threshold",
+    "identity": "Each complete hour independently recompute RVk−RV1 = 2 sum of within-block cross products over i<j using math.fsum; report worst absolute residual and independently checked aggregates."
+  },
+  "limitations": [
+    "Trade and mark views share market/time and are not independent inference.",
+    "No first-availability or revision certainty; no claim which sampling is true volatility.",
+    "Possible effects include finite-path dependence, smoothing and price formation; no causal microstructure identification, significance testing, strategy selection, prediction, return, qualification or ESA.",
+    "No frozen dataset/PRD/strategy pool/venue/account/order access; no true funds or new fees."
+  ],
+  "literature": [
+    "https://doi.org/10.1093/rfs/hhi016",
+    "https://doi.org/10.1198/073500106000000071",
+    "https://www.federalreserve.gov/pubs/ifdp/2007/905/revision/ifdp905r.htm"
+  ]
+}
