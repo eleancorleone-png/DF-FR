@@ -1,0 +1,74 @@
+[
+  {
+    "id": "U01",
+    "status": "部分证实",
+    "evidence": "MRL BTC/ETH MAE改善区间跨零",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U02",
+    "status": "未证实",
+    "evidence": "合成延迟反例；真实状态不可直接观测",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U03",
+    "status": "部分证实",
+    "evidence": "96合成单订单配置；946860观察回调",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U04",
+    "status": "部分证实",
+    "evidence": "720资金费虚拟记账；1472效果重放",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U05",
+    "status": "部分证实",
+    "evidence": "93记录31候选零非现金准入",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U06",
+    "status": "未证实",
+    "evidence": "ER07随机数混杂",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U07",
+    "status": "未证实",
+    "evidence": "不同场所数据不能拼接",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U08",
+    "status": "未证实",
+    "evidence": "已有闭环方案及合成对照",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U09",
+    "status": "未证实",
+    "evidence": "合成代理非真实因果证据",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U10",
+    "status": "部分证实",
+    "evidence": "W0/W1-3合成集成66/66",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U11",
+    "status": "已否证（数学反例）",
+    "evidence": "相同X边际、相反Y条件",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  },
+  {
+    "id": "U12",
+    "status": "已否证（数学反例）",
+    "evidence": "共同流动性及完全相关反例",
+    "provenance": "prior audits or W1-3 receipt; not independent rerun"
+  }
+]
