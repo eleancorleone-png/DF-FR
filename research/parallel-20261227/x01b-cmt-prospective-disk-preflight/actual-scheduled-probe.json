@@ -1,0 +1,13 @@
+{
+  "status": "PASS_ONLY_SCHEDULED_READ_CONTINUITY_TIMING_VARIANCE_OBSERVED",
+  "schedule_planned_utc": "2026-12-27T14:56:11Z",
+  "platform_recorded_last_run_utc": "2026-12-27T14:52:36.706660Z",
+  "platform_run_offset_seconds": -214.29334,
+  "actual_first_read_utc": "2026-12-27T14:53:45Z",
+  "first_read_offset_seconds": -146,
+  "actual_exit": 0,
+  "actual_stdout": "2026-12-27T14:53:45Z\ncmt_curve.py: OK\nprospective.py: OK\ndisk_probe.py: OK\nsynthetic-disk-probe/x01b-private.sqlite: OK\n{\"actual_get_attempts\":0,\"after\":\"25e760bbbb38333e019581d6a5bec1bbe22bd259518e7f72773165a751aa7e81\",\"before\":\"25e760bbbb38333e019581d6a5bec1bbe22bd259518e7f72773165a751aa7e81\",\"common_n\":1,\"forecast_digests\":[[\"2027-02-02\",\"2027-02-01\",\"29544670ef388a0ff873462edba221b1efcb4c6f491d07ef8bfdde5f2afc38a5\"],[\"2027-02-03\",\"2027-02-02\",\"dfc29d457f4006edcb6d6036a914ae387ac2082442e93b97a95cb85ffc13ffe1\"]],\"forecast_lineages\":2,\"observations\":22,\"phase\":\"NEW_PROCESS_READONLY_DISK_SYNTHETIC\",\"readonly_write_refused\":true,\"score_status\":\"HOLD_INSUFFICIENT_COVERAGE\",\"time_scope\":\"synthetic labels; actual physical disk and process only\"}\n2026-12-27T14:53:45Z\n",
+  "base_disk_ref": "590b99c1307884628410803fed5493ca2bb7d7f6",
+  "actual_get_attempts": 0,
+  "scheduler_scope": "One real scheduled notification and reattach of exact previously-authorized cloud completed read-only synthetic disk check while root handling other work; not isolated idle-host proof or reliable exact timing. Trigger early relative to nominal schedule. Four source/file SHA match, 22 observation bindings/2 forecasts, same private artificial DB hash and denied readonly mutation. For future fixed 30-min windows select midpoint scheduling with strict actual-UTC gate; early/outside or late/outside is missed, no GET/backfill; no promised coverage. Initial one-time task finished; no true collection performed."
+}
