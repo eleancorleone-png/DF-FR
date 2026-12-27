@@ -1,0 +1,42 @@
+{
+  "result_sha256": "2c05c8c6d4044b42dbbf12bc426cd41064eb355e461d5810df3414a19745e7e5",
+  "result_bytes": 1432505,
+  "replicas_uncompressed_bytes": 1422704,
+  "encoding": "ordered base64 chunks, gzip; json rows",
+  "chunks": [
+    {
+      "name": "replica-pack-00.b64",
+      "sha256": "f4e496abb0940aeddff46c5cfbd7746a9a94446d834c14202dd9e744c91cadcf"
+    },
+    {
+      "name": "replica-pack-01.b64",
+      "sha256": "bfa647f2a0a60b006c2b00f4673d41091a61c0f8ea7156c9bdbd99edab2446af"
+    },
+    {
+      "name": "replica-pack-02.b64",
+      "sha256": "0ee53cfd2e98edac29af07f4cf9c542e4efa359ba94e3690d2a23b4d9fa53004"
+    },
+    {
+      "name": "replica-pack-03.b64",
+      "sha256": "9489d6ce02a603b92b7e960407124c8ab0ec68a5f20b9b05cbbbfafed9241043"
+    },
+    {
+      "name": "replica-pack-04.b64",
+      "sha256": "53074b6ffccf80dd8996ff94de0a9ef6a4af3f3e39c65d93fa34da4721b2cd57"
+    },
+    {
+      "name": "replica-pack-05.b64",
+      "sha256": "96ad9e81305bcfeda9e6d55ac815c7ad88367520047892ca49d2652a9c9d3c5a"
+    },
+    {
+      "name": "replica-pack-06.b64",
+      "sha256": "28fbd4b508b2a9937c5411e9c451a5a5b5af06e77ef9ff09abfefd3bc846ac1a"
+    },
+    {
+      "name": "replica-pack-07.b64",
+      "sha256": "1b0bfa30aba29795cfe3df134d225d4d33ecda6dd4579e064810f425d5d08f88"
+    }
+  ],
+  "aggregate_sha256": "d558885da7eab207c6e8f59179acf82109307866992e399b9c9cbefc27c3381d",
+  "exact_reconstruction": true
+}
