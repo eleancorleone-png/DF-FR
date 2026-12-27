@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_POSTHOC_SYNTHETIC_EVALUATION_DIAGNOSTIC",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "b512c1af999b11a4b2277e6b98d07f2b0fc2ce96",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-R13-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-BSR07-4",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06A-EVAL-20261227-1",
+  "new_asset_content_hash": "cd16a9554494f20b7b80226d188ac9b91b84e002a9fd723b4d81c00aa41a665a",
+  "new_source_result_ref": "git:blob:9fe4ec6890ebf804a35e93a2061f0a4905a9b5da",
+  "raw_result_sha256": "401e3659658f20a424ada0f3c2e77366c876a641943d005c74b1ee9ebd12abe4",
+  "new_evidence_role": "posthoc_finite_grid_descriptive_observation_research_only",
+  "disposition": "Finite-grid planted truth-match occurrence losses concentrated at final retention not dedup in X06a edge; no proof actual useful or condition-valid strategies lost, no change original no-joint-support or ESA.",
+  "retained_gaps": [
+    "pre-identifiable condition-specific utility vs global utility on equal budget and independent validation",
+    "actual strategy economics, costs, feedback, risk and evaluation qualification",
+    "test other mechanisms without posthoc selection"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Independent read-only aggregate source/freeze/result and all counts, nested class/loss arithmetic verified, no experiment rerun."
+}
