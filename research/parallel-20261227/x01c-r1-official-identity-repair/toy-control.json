@@ -1,0 +1,15 @@
+{
+  "actual_get": 0,
+  "controls": 13,
+  "status": "PASS",
+  "source_sha256": "09c381d7ca5054969801d56932bf520ae813f1d28a70b67aecf650b96ac02377",
+  "source_bytes": 13171,
+  "actual_stdout": "source 13171 09c381d7ca5054969801d56932bf520ae813f1d28a70b67aecf650b96ac02377\n{\"actual_get\": 0, \"controls\": 13, \"status\": \"PASS\"}\n",
+  "old_functions_unchanged": [
+    "inventory",
+    "panel",
+    "fit",
+    "aggregate"
+  ],
+  "old_history_access": false
+}
