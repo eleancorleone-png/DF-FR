@@ -1,0 +1,63 @@
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -107,6 +107,9 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
++    if type(obj) is dict and obj.get('schema')=='df-fr/synthetic-virtual-match-fixture-spec/v0.1':
++        from .match_fixture import parse_obj
++        return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema') in ('df-fr/typed-pressure-rank-batch-prepare-spec/v0.2','df-fr/typed-pressure-rank-batch-child-spec/v0.2'):
+         from .typed_rank_batch_contract import parse_obj
+         return parse_obj(obj)
+--- a/src/df_fr_runtime/cli.py
++++ b/src/df_fr_runtime/cli.py
+@@ -40,6 +40,9 @@
+     p=sub.add_parser('virtual-ledger');p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('--offset',type=int,default=0);p.add_argument('--limit',type=int,default=20)
+     sub.add_parser('fast-proxy-control')
+     p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
++    sub.add_parser('match-fixture-control')
++    sub.add_parser('match-fixture-submit').add_argument('database',type=Path)
++    sub.add_parser('match-fixture-credential').add_argument('database',type=Path)
+     sub.add_parser('typed-batch-control')
+     p=sub.add_parser('typed-batch-prepare-admit');p.add_argument('database',type=Path);p.add_argument('--controls-sha256',required=True)
+     sub.add_parser('typed-batch-native-admit').add_argument('database',type=Path)
+@@ -133,6 +136,15 @@
+         elif ns.action == 'fast-submit':
+             payload=fast_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
+             out=task_store.submit(ns.database,payload,_captured_fast=True)
++        elif ns.action == 'match-fixture-control':
++            from . import match_fixture
++            out=match_fixture.literal_control()
++        elif ns.action == 'match-fixture-submit':
++            from . import match_fixture
++            out=task_store.submit(ns.database,match_fixture.freeze(),_captured_virtual=True)
++        elif ns.action == 'match-fixture-credential':
++            from . import match_fixture
++            out=match_fixture.capture(ns.database)
+         elif ns.action == 'typed-batch-control':
+             from . import typed_rank_batch_entry as E
+             out=E.control_readout()
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.13"
++__version__ = "0.5.14"
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.13"
++version = "0.5.14"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+@@ -20,4 +20,4 @@
+ where = ["src"]
+ 
+ [tool.setuptools.package-data]
+-df_fr_runtime = ["knowledge_scale_prior_freeze.json", "typed_rank_protocol.json", "typed_rank_batch_protocol.json"]
++df_fr_runtime = ["knowledge_scale_prior_freeze.json", "typed_rank_protocol.json", "typed_rank_batch_protocol.json", "match_fixture_protocol.json"]
