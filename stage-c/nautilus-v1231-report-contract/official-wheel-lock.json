@@ -1,0 +1,124 @@
+[
+  {
+    "filename": "nautilus_trader-1.231.0-cp312-cp312-manylinux_2_35_x86_64.whl",
+    "license_expression": null,
+    "license_summary": "LGPL-3.0-or-later",
+    "name": "nautilus_trader",
+    "requires_dist": [
+      "click<9.0.0,>=8.4.1",
+      "fsspec==2026.2.0",
+      "msgspec<1.0.0,>=0.21.1",
+      "numpy>=1.26.4",
+      "pandas<4.0.0,>=2.3.3",
+      "portion>=2.6.1",
+      "pyarrow>=25.0.0",
+      "pytz>=2026.2",
+      "tqdm<5.0.0,>=4.68.4",
+      "tzdata>=2026.3",
+      "uvloop==0.22.1; sys_platform != \"win32\""
+    ],
+    "sha256": "8c438e95c275a13df0c0ddb7012c462708b5e99ff3612e36a1b7bd49ab39c216",
+    "size": 189045623,
+    "url": "https://files.pythonhosted.org/packages/06/16/8862b5ab63b81d21b3b12a138e8c64cd8702927973a2892cc1452aaf883c/nautilus_trader-1.231.0-cp312-cp312-manylinux_2_35_x86_64.whl",
+    "version": "1.231.0"
+  },
+  {
+    "filename": "fsspec-2026.2.0-py3-none-any.whl",
+    "license_expression": "BSD-3-Clause",
+    "license_summary": "",
+    "name": "fsspec",
+    "requires_dist": [],
+    "sha256": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437",
+    "size": 202505,
+    "url": "https://files.pythonhosted.org/packages/e6/ab/fb21f4c939bb440104cc2b396d3be1d9b7a9fd3c6c2a53d98c45b3d7c954/fsspec-2026.2.0-py3-none-any.whl",
+    "version": "2026.2.0"
+  },
+  {
+    "filename": "msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license_expression": "BSD-3-Clause",
+    "license_summary": "",
+    "name": "msgspec",
+    "requires_dist": [],
+    "sha256": "21995e74b5c598c2e004110ad66ec7f1b8c20bf2bcf3b2de8fd9a3094422d3ff",
+    "size": 225025,
+    "url": "https://files.pythonhosted.org/packages/b5/d1/d4cd9fe89c7d400d7a18f86ccc94daa3f0927f53558846fcb60791dce5d6/msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "0.21.1"
+  },
+  {
+    "filename": "pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "license_expression": null,
+    "license_summary": "BSD 3-Clause License",
+    "name": "pandas",
+    "requires_dist": [
+      "numpy>=1.22.4; python_version < \"3.11\"",
+      "numpy>=1.23.2; python_version == \"3.11\"",
+      "numpy>=1.26.0; python_version >= \"3.12\"",
+      "python-dateutil>=2.8.2",
+      "pytz>=2020.1",
+      "tzdata>=2022.7"
+    ],
+    "sha256": "b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89",
+    "size": 12362693,
+    "url": "https://files.pythonhosted.org/packages/e5/63/cd7d615331b328e287d8233ba9fdf191a9c2d11b6af0c7a59cfcec23de68/pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "2.3.3"
+  },
+  {
+    "filename": "portion-2.6.1-py3-none-any.whl",
+    "license_expression": null,
+    "license_summary": "LGPLv3",
+    "name": "portion",
+    "requires_dist": [
+      "sortedcontainers~=2.2"
+    ],
+    "sha256": "764d0be5479842f011feccc6f4bf80454dd944ef16309fceb2b5ae229cf05df3",
+    "size": 27389,
+    "url": "https://files.pythonhosted.org/packages/da/9e/21c4088d1d433cfbf0578f138a6df59527dbd9e9d67355ee31b17e6dc774/portion-2.6.1-py3-none-any.whl",
+    "version": "2.6.1"
+  },
+  {
+    "filename": "tqdm-4.68.4-py3-none-any.whl",
+    "license_expression": null,
+    "license_summary": "MPL-2.0 AND MIT",
+    "name": "tqdm",
+    "requires_dist": [
+      "colorama; platform_system == \"Windows\""
+    ],
+    "sha256": "5168118b2368f48c561afda8020fd79195b1bdb0bdf8086b88442c267a315dc2",
+    "size": 676612,
+    "url": "https://files.pythonhosted.org/packages/22/2a/5e5e750890ada51017d18d0d4c30da696e5b5bd3180947729927628fc3cb/tqdm-4.68.4-py3-none-any.whl",
+    "version": "4.68.4"
+  },
+  {
+    "filename": "uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license_expression": null,
+    "license_summary": "MIT License",
+    "name": "uvloop",
+    "requires_dist": [],
+    "sha256": "7b5b1ac819a3f946d3b2ee07f09149578ae76066d70b44df3fa990add49a82e4",
+    "size": 4426307,
+    "url": "https://files.pythonhosted.org/packages/5f/6f/e62b4dfc7ad6518e7eff2516f680d02a0f6eb62c0c212e152ca708a0085e/uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "0.22.1"
+  },
+  {
+    "filename": "sortedcontainers-2.4.0-py2.py3-none-any.whl",
+    "license_expression": null,
+    "license_summary": "Apache 2.0",
+    "name": "sortedcontainers",
+    "requires_dist": [],
+    "sha256": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0",
+    "size": 29575,
+    "url": "https://files.pythonhosted.org/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl",
+    "version": "2.4.0"
+  },
+  {
+    "filename": "six-1.17.0-py2.py3-none-any.whl",
+    "license_expression": null,
+    "license_summary": "MIT",
+    "name": "six",
+    "requires_dist": [],
+    "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "size": 11050,
+    "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+    "version": "1.17.0"
+  }
+]

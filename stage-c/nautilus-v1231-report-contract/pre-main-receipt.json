@@ -1,0 +1,20 @@
+{
+  "base": "9309b174ba1d04f555dbb54e7a2b4cfdbd97da03",
+  "main_runs": 0,
+  "python": "3.12.16",
+  "scope": "ARTIFICIAL_TYPED_REPORT_ONLY",
+  "source_sha256": {
+    "README.md": "1542f8a3d9cbd0271185d7f2618442641cfc773fec260608fef2f237f19dfdfd",
+    "official-wheel-lock.json": "3979bb34d8ea340b067d48617f24710bf50e96e5b159ef01fd9e90fac0fc5a64",
+    "prepare.py": "bf7ab8db823cc81a75d3da8c5568404f1643d524059096434c9c26a93687525d",
+    "typed_report_check.py": "18e62dbde91fcb7fbc472ccfcfd7e6ac831908d6fd2ad1d9c1db70a78d76246e"
+  },
+  "system_dependency_versions": {
+    "click": "8.4.2",
+    "numpy": "2.3.5",
+    "pyarrow": "25.0.1",
+    "python-dateutil": "4.0.0",
+    "pytz": "2026.6",
+    "tzdata": "2026.6"
+  }
+}
