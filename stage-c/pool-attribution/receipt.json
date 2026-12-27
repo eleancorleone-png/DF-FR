@@ -1,0 +1,82 @@
+{
+  "status": "PASS_SCOPED_FIXED_ARTIFICIAL_POOL_ATTRIBUTION",
+  "source_ref": "fa7588426406115500df9a1231461ee2faac6b91",
+  "authority_interpretation_ref": "2b631fb872417da99c0273081e4f13b33344781d",
+  "actual_test": {
+    "exit": 0,
+    "bytes": 29914,
+    "sha256": "4a7b1185540a070cc72e601d5bdbd3fe25c702cfad3cb474dfd74491bd425433",
+    "checks": 50,
+    "processes": 19,
+    "stderr_bytes": 0,
+    "source_unchanged": true
+  },
+  "final_artificial_scope": {
+    "account": "FIXED_ARTIFICIAL_ACCOUNT",
+    "balanced_by_unit": {
+      "COUPON": 0,
+      "PAPER": 0,
+      "STAMP": 0
+    },
+    "cash": 921,
+    "current_version": "A:v2",
+    "external_dispatches": 0,
+    "external_unknown": true,
+    "fee": 4,
+    "holding": 3,
+    "ledger_events": 4,
+    "new_risk_authorized": false,
+    "new_risk_status": "HOLD_UNKNOWN_EXTERNAL",
+    "pool": "FIXED_ARTIFICIAL_POOL",
+    "pool_available": 843,
+    "pool_available_scope": "KNOWN_ARTIFICIAL_BALANCE_MINUS_KNOWN_RESERVES_NOT_AUTHORITY",
+    "pool_reserve": 78,
+    "posting_rows": 16,
+    "real_funds": false,
+    "real_orders": 0,
+    "responsibility": {
+      "A:v1": {
+        "fee": 1,
+        "holding": 2,
+        "principal": 50,
+        "remaining": 1,
+        "reserve": 26
+      },
+      "A:v2": {
+        "fee": 0,
+        "holding": 0,
+        "principal": 0,
+        "remaining": 2,
+        "reserve": 52
+      },
+      "OWNER_EXTERNAL": {
+        "fee": 1,
+        "holding": 1,
+        "principal": 25,
+        "remaining": 0,
+        "reserve": 0
+      },
+      "UNKNOWN_ATTRIBUTION": {
+        "fee": 2,
+        "holding": 0,
+        "principal": 0,
+        "remaining": 0,
+        "reserve": 0
+      }
+    },
+    "scope": "STAGE_C_FIXED_ARTIFICIAL_POOL_ATTRIBUTION_ONLY",
+    "source_facts": 9,
+    "status": "HOLD_EXTERNAL_UNKNOWN"
+  },
+  "actual_db_sha256": "de03da5cc636b913703f2e93f879c4ebe8953e0be9185f7d6642fa42907fe0a9",
+  "originals_unchanged": true,
+  "integrity": "ok",
+  "foreign_key_errors": 0,
+  "scope": "Single isolated artificial profile. Same exact ledger/source facts and one common balance; historical version responsibility distinct, external confirmed and unknown attribution separated; shared reserve counted once and account risk outranks local probe. Confirmed synthetic unassigned fee posted even while unresolved external fact remains HOLD; no invented external order or quantity. No real/actual venue/account, actual funds, generic allocation, multi-account, production, promotion, authorization or new governance. New identity-only patch on isolated copy, original core and five old databases untouched.",
+  "actual_fixture_runs": 1,
+  "old_lifecycle_runs": 0,
+  "real_orders": 0,
+  "real_funds": false,
+  "external_dispatches": 0,
+  "new_fees": false
+}
