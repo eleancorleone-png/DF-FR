@@ -194,3 +194,15 @@ core-venv/bin/df-fr task-status scratch-tasks.sqlite TASK_KEY
 ```
 
 Fixed input is canonical by value; generic config paths and direct pending task compute refuse fast kind. Same task/worker/receipt, no separate database; stale/forged result rules retained; absent NumPy gives refusal without completion, exact core replay. Actual no market access, actual fills NOT_APPLICABLE, no real orders, no strategy qualification. General real data fast-screen/Arrow adapter and native precision comparison remain separate future engineering; existing old matched fast performance and stats remain unaffected. No OOS or PRD changes.
+
+## W1-4 independent bounded dispatch (0.4.7)
+
+`worker-batch` drains a bounded page of eligible synthetic fixture tasks through the existing durable task/claim/receipt store, no new scheduler, database or model. A dependency-free core process can evaluate integer fixtures; the separate pinned native environment observes and simulates the two native synthetic controls; the existing NumPy fast environment computes its fixed proxy control. Missing dependency/version is reported and not claimed; already active claims are never automatically reclaimed. Explicitly fenced pure tasks may be claimed under the next generation. The command does not time out, kill or retry another process, and never produces external side effects. A failed compute/commit leaves state for review, not false success. JSON summary is a local diagnostic, not durable attempt history, authority or a service. Fixed bounds: scan up to 64 candidates/page, attempt budget 1–32. Use returned next_cursor as --after (last scanned key, not last committed) to reach later compatible tasks behind a dependency-blocked prefix; new pass starts default cursor, so blocked tasks are not permanently skipped. Hash-key order is deterministic, not chronological or urgency-prioritized. This is bounded skill-free deterministic processing and CLI invocation independent of any Dot model session; no installed OS service or unbounded background operation.
+
+```
+core-venv/bin/df-fr worker-batch scratch-tasks.sqlite core-worker --max-tasks 8
+native-venv/bin/df-fr worker-batch scratch-tasks.sqlite native-worker --max-tasks 8
+fast-venv/bin/df-fr worker-batch scratch-tasks.sqlite fast-worker --max-tasks 8
+```
+
+Fresh synthetic test verifies one store with four different adapters: core commits integer and reports three dependency blockers, native commits observation and virtual control and leaves fast blocked, fast completes remaining proxy; next core batch sees no eligible tasks. A competing active claim remains untouched; explicit pure fence enables new generation; max-task budget refused when invalid. A distinct 65 blocked-prefix/eligible-suffix synthetic test validates cursor progress; logging failed compute is a source-only path in this round, not a fault-injection claim. No real strategy eligibility, execution, market requests, automatic worker takeover, long-running daemon or HA. Stage A frozen data, acceptance and schedule unchanged. Formal B still NOT_RUN.

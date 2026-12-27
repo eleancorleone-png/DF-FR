@@ -1,0 +1,46 @@
+{
+  "schema": "DF_FR_STAGE_B_W1_4_R1_RECEIPT",
+  "status": "PASS_SCOPED_BOUNDED_PROGRAM_DRIVEN_DRAIN",
+  "base_commit": "ed51ba6ebc2267a2eaf7777e4b1f1a30f6a83433",
+  "prior_w2_6": "ed51ba6ebc2267a2eaf7777e4b1f1a30f6a83433",
+  "actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "runtime": "0.4.7",
+    "native_version": "2.0.0rc11",
+    "fast_numpy": "2.3.5",
+    "r0": {
+      "wheel_sha256": "36f507bbedbbb0d2dc681f61fb43a208882609ad07a53f7977c3ca274df2b255",
+      "tests": 4,
+      "failed": 0,
+      "seconds": 4.952
+    },
+    "r1": {
+      "wheel_sha256": "f781d487babe069458392e4bd2a3b55e81a18edda620115df55df6a7ed140f1e",
+      "tests": 5,
+      "failed": 0,
+      "seconds": 16.337
+    }
+  },
+  "actual_controls": [
+    "same store 4 adapter tasks, core commits1 and blocks3, native commits2 and blocks fast, fast commits1, next core observes no eligible work",
+    "active claim never auto taken, explicit pure fence advances generation",
+    "bounded budget and page",
+    "R1 actual 65 dependency-blocked prefix + one compatible suffix; first64 scanned0 attempted non-null cursor, next page commits target; 66 tasks/1 receipt"
+  ],
+  "review": "R0 cold review identified page progress limitation; R1 cursor fix and 5-test receipt read independently, scoped PASS. No independent rerun.",
+  "limits": [
+    "bounded caller-driven pagination is not persistent fair scheduler; reset to rescan changed environment",
+    "no daemon, host restart, timed takeover, distributed authority, actual market or trading",
+    "compute failure summary path reviewed source only, no recorded failure injection here; claim review required, no durable attempt log",
+    "0.4.6 full 135 integrated tests scoped on preceding wheel, 0.4.7 targeted batch 5 tests actual"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}
