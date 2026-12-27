@@ -1,0 +1,52 @@
+{
+  "scope": "original ordinary WSL2 private isolated exploratory research, one main run, no new market data or formal qualification",
+  "fixed_protocol_commit": "b484d1228c2f2a5affac49d826bb884c921adde3",
+  "fixed_source_commit": "9d1ea5994b8f74e804ce37c54fa5b218d3f2a477",
+  "official_dependencies": {
+    "numpy": {
+      "version": "2.3.5",
+      "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 16606086,
+      "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "source": "https://pypi.org/project/numpy/2.3.5/#files"
+    },
+    "pip": {
+      "version": "25.3",
+      "bytes": 1778622,
+      "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd",
+      "source": "https://pypi.org/project/pip/25.3/#files"
+    },
+    "installation": "official isolated wheel verified; first normal venv unavailable ensurepip, no system changes or sudo; separate ordinary venv --without-pip + verified pip wheel offline installation no deps; numpy import and integer dot control passed before experiment; main and controls no downloads"
+  },
+  "actual_control": {
+    "exit": 0,
+    "stdout": {
+      "cash_hold_identity": true,
+      "causal_prefix": true,
+      "cost_scalar": true,
+      "historical_input_read": false,
+      "paired_guided_template_attempts": 32,
+      "paired_random_attempts": 32,
+      "real_orders": 0,
+      "status": "PASS_SCOPED_NO_MARKET_TOY_CONTROLS",
+      "tiny_panel_dedup_and_shared_metrics": {
+        "shared_ast_metric_checks": 103,
+        "shared_behavior_metric_checks": 184
+      }
+    }
+  },
+  "actual_main": {
+    "exit": 0,
+    "aggregate_sha256": "dabcc53c3d933432010ebef5c1a7e7778aa7c65bbb0895be337c142717b9ee3d",
+    "bytes": 6945,
+    "source_inputs": "previously exposed exact private source pins; no new acquire, raw rows not exported",
+    "actual_primary_runs": 1
+  },
+  "posthoc_retained_aggregate_check": {
+    "exit": 0,
+    "sha256": "ae0326495e98ff09354b71074eb2d53fa5adc01b8a32d27cadc1cfe220cab65f",
+    "bytes": 1423,
+    "scope": "independent arithmetic across previously retained private asset-year summaries; descriptive no new main rerun"
+  },
+  "public_only": "No raw prices, daily panel, or private file paths. Attribution retained in actual aggregate."
+}
