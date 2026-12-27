@@ -1,0 +1,214 @@
+{
+  "actual_consume_processes": 12,
+  "checkpoint_sha256": {
+    "progress-000001.json": "2e5155eddd47dc15e2a11ce9ae92819f611d3840903dc079e96a777eb03fc6f7",
+    "progress-000002.json": "68026122fcf752baa460bb25bb8bac76d50d999a87cadac3f9e69822c20677c6",
+    "progress-000003.json": "9b72fa8e35166571303a3e03edeed0b8ed8082e8b93e0e5388a9e9a0d9c4d52b",
+    "progress-000004.json": "9f3ed656587f652a217c267eb5baf73ac706430e19365e74b22c7be2f74fcaff",
+    "progress-000005.json": "28be25b792c92e2a245e6cf31d2891e3f6feec372b763a5d843f9468eda9bda3",
+    "progress-000006.json": "f472940bdfa6e7b6902719de29801d50dee12325781b409609d755b38eff1941"
+  },
+  "checkpoints": 6,
+  "checks": 40,
+  "existing_asof_equal": true,
+  "formal_B": "HOLD",
+  "frozen_boundary_refused": true,
+  "no_market_requests": true,
+  "no_raw_or_prices_read": true,
+  "no_research_worker_rerun": true,
+  "observations": [
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 0,
+        "PF_XBTUSD": 0
+      },
+      "checkpoint_sha256": "2e5155eddd47dc15e2a11ce9ae92819f611d3840903dc079e96a777eb03fc6f7",
+      "committed": true,
+      "coverage": "BEFORE_CAPTURE",
+      "last_ordinal": -1,
+      "messages": 0,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 0,
+          "PF_XBTUSD": 0
+        },
+        "first_ordinal": null,
+        "last_ordinal": null,
+        "message_identity_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "messages": 0
+      },
+      "seq": 1,
+      "status": "NO_NEW_OBSERVATIONS"
+    },
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 1454,
+        "PF_XBTUSD": 2635
+      },
+      "checkpoint_sha256": "68026122fcf752baa460bb25bb8bac76d50d999a87cadac3f9e69822c20677c6",
+      "committed": true,
+      "coverage": "WITHIN_CAPTURE",
+      "last_ordinal": 4095,
+      "messages": 4096,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 1454,
+          "PF_XBTUSD": 2635
+        },
+        "first_ordinal": 0,
+        "last_ordinal": 4095,
+        "message_identity_sha256": "563fd6fe95f5fa0f9657efbebacd631386573699a02d35e8195474c9c75b7c62",
+        "messages": 4096
+      },
+      "seq": 2,
+      "status": "MORE_AT_CUTOFF"
+    },
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 2072,
+        "PF_XBTUSD": 3920
+      },
+      "checkpoint_sha256": "9b72fa8e35166571303a3e03edeed0b8ed8082e8b93e0e5388a9e9a0d9c4d52b",
+      "committed": true,
+      "coverage": "WITHIN_CAPTURE",
+      "last_ordinal": 6000,
+      "messages": 6001,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 618,
+          "PF_XBTUSD": 1285
+        },
+        "first_ordinal": 4096,
+        "last_ordinal": 6000,
+        "message_identity_sha256": "bd82a19a236902bd765aa8ca75dd09f7521f85cf4030b62a1ccba2e57fc76a72",
+        "messages": 1905
+      },
+      "seq": 3,
+      "status": "CUTOFF_COMPLETE"
+    },
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 2072,
+        "PF_XBTUSD": 3920
+      },
+      "checkpoint_sha256": "9b72fa8e35166571303a3e03edeed0b8ed8082e8b93e0e5388a9e9a0d9c4d52b",
+      "committed": false,
+      "coverage": "WITHIN_CAPTURE",
+      "last_ordinal": 6000,
+      "messages": 6001,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 0,
+          "PF_XBTUSD": 0
+        },
+        "first_ordinal": null,
+        "last_ordinal": null,
+        "message_identity_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "messages": 0
+      },
+      "seq": 3,
+      "status": "NO_NEW_OBSERVATIONS"
+    },
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 4554,
+        "PF_XBTUSD": 9617
+      },
+      "checkpoint_sha256": "9f3ed656587f652a217c267eb5baf73ac706430e19365e74b22c7be2f74fcaff",
+      "committed": true,
+      "coverage": "AFTER_CAPTURE",
+      "last_ordinal": 14192,
+      "messages": 14193,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 2482,
+          "PF_XBTUSD": 5697
+        },
+        "first_ordinal": 6001,
+        "last_ordinal": 14192,
+        "message_identity_sha256": "7ed27c86dc0aed01222975d0c25b4f0e257bb879bec9bc34a0fc174083606438",
+        "messages": 8192
+      },
+      "seq": 4,
+      "status": "MORE_AT_CUTOFF"
+    },
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 7369,
+        "PF_XBTUSD": 14983
+      },
+      "checkpoint_sha256": "28be25b792c92e2a245e6cf31d2891e3f6feec372b763a5d843f9468eda9bda3",
+      "committed": true,
+      "coverage": "AFTER_CAPTURE",
+      "last_ordinal": 22384,
+      "messages": 22385,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 2815,
+          "PF_XBTUSD": 5366
+        },
+        "first_ordinal": 14193,
+        "last_ordinal": 22384,
+        "message_identity_sha256": "4e2afd3f9065d3e4815a8db3a53a8c2c161cb3ef31d152f6135b31415103fac6",
+        "messages": 8192
+      },
+      "seq": 5,
+      "status": "MORE_AT_CUTOFF"
+    },
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 8018,
+        "PF_XBTUSD": 16945
+      },
+      "checkpoint_sha256": "f472940bdfa6e7b6902719de29801d50dee12325781b409609d755b38eff1941",
+      "committed": true,
+      "coverage": "AFTER_CAPTURE",
+      "last_ordinal": 24999,
+      "messages": 25000,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 649,
+          "PF_XBTUSD": 1962
+        },
+        "first_ordinal": 22385,
+        "last_ordinal": 24999,
+        "message_identity_sha256": "dd873d4eb51c7b55345263fba81125879a36fa167bf0237548cd9c0c73071fd9",
+        "messages": 2615
+      },
+      "seq": 6,
+      "status": "CUTOFF_COMPLETE"
+    },
+    {
+      "book_records_by_asset": {
+        "PF_ETHUSD": 8018,
+        "PF_XBTUSD": 16945
+      },
+      "checkpoint_sha256": "f472940bdfa6e7b6902719de29801d50dee12325781b409609d755b38eff1941",
+      "committed": false,
+      "coverage": "AFTER_CAPTURE",
+      "last_ordinal": 24999,
+      "messages": 25000,
+      "page": {
+        "book_records_by_asset": {
+          "PF_ETHUSD": 0,
+          "PF_XBTUSD": 0
+        },
+        "first_ordinal": null,
+        "last_ordinal": null,
+        "message_identity_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "messages": 0
+      },
+      "seq": 6,
+      "status": "NO_NEW_OBSERVATIONS"
+    }
+  ],
+  "real_orders": 0,
+  "rollback_refused": true,
+  "source_book_records": 24963,
+  "source_index_sha256": "e1b1fc3da3e4cb5a05c302a25dc2f582784483eaa58b6fb9a04ad8e494e44f99",
+  "source_index_unchanged": true,
+  "source_messages": 25000,
+  "status": "PASS_SCOPED_ACTUAL_PRE_FREEZE_METADATA_CURSOR",
+  "tampered_checkpoint_refused": true,
+  "wrong_pin_refused": true
+}

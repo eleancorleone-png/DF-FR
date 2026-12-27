@@ -1,0 +1,42 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,8 +4,8 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.9"
+-description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata)"
++version = "0.5.10"
++description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+ 
+--- a/src/df_fr_runtime/cli.py
++++ b/src/df_fr_runtime/cli.py
+@@ -6,7 +6,7 @@
+ from .contract import ContractError, LIMIT_BYTES, canonical, parse
+ from .engine import run_fixture
+ from . import research_evidence,research_experiment,research_catalog
+-from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check, ura_reference, capture_index
++from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check, ura_reference, capture_index, capture_progress
+ 
+ def main(argv=None):
+     parser = argparse.ArgumentParser(prog="df-fr")
+@@ -52,6 +52,7 @@
+     p=sub.add_parser('ura-reference');p.add_argument('root',type=Path);p.add_argument('selector');p.add_argument('--manifest-sha256',required=True)
+     p=sub.add_parser('capture-index-build');p.add_argument('archive',type=Path);p.add_argument('output',type=Path)
+     p=sub.add_parser('capture-index-asof');p.add_argument('index',type=Path);p.add_argument('cutoff_ns',type=int);p.add_argument('--index-sha256',required=True)
++    p=sub.add_parser('capture-index-consume');p.add_argument('index',type=Path);p.add_argument('checkpoint_directory',type=Path);p.add_argument('cutoff_ns',type=int);p.add_argument('--index-sha256',required=True);p.add_argument('--max-messages',type=int,default=4096)
+     ns = parser.parse_args(argv)
+     try:
+         if ns.action == "task-init":
+@@ -99,6 +100,9 @@
+                 # Consistent with the fixed standalone source: do not expose
+                 # private paths, raw fields or source exception messages.
+                 raise ContractError('CAPTURE_INDEX_REJECTED') from None
++        elif ns.action == 'capture-index-consume':
++            try:out=capture_progress.consume(ns.index,ns.checkpoint_directory,ns.cutoff_ns,ns.index_sha256,ns.max_messages)
++            except Exception:raise ContractError('CAPTURE_PROGRESS_REJECTED') from None
+         elif ns.action == 'snapshot-create':
+             out=snapshot.create(ns.database,ns.bundle)
+         elif ns.action == 'snapshot-verify':

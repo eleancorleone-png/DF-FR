@@ -1,0 +1,40 @@
+--- a/src/df_fr_runtime/capture_progress.py
++++ b/src/df_fr_runtime/capture_progress.py
+@@ -20,7 +20,7 @@
+ def add(a,b):return {k:a[k]+b[k] for k in ASSETS}
+ def load(dir):
+     require(dir.is_dir() and not dir.is_symlink())
+-    seq=[];prev=None;last=-1;cutoff=-1;receive=None;tot=zero()
++    seq=[];prev=None;last=-1;cutoff=-1;receive=None;tot=zero();last_page=None
+     for p in dir.iterdir():
+         m=NAMES.fullmatch(p.name)
+         # Any unclassified artifact (including interrupted temp publication) is unknown.
+@@ -40,11 +40,11 @@
+             last+=nmsg;receive_new=r['last_receive_ns'];require(type(receive_new) is int and (receive is None or receive_new>=receive) and receive_new<=r['cutoff_ns'])
+             receive=receive_new
+         else:
+-            require(pg['first_ordinal'] is None and pg['last_ordinal'] is None and pg['book_records_by_asset']==zero() and r['cutoff_ns']>cutoff)
++            require(pg['first_ordinal'] is None and pg['last_ordinal'] is None and pg['book_records_by_asset']==zero() and r['cutoff_ns']>cutoff and pg['message_identity_sha256']==sha(encode([])))
+         tot=add(tot,pg['book_records_by_asset'])
+         require(r['last_ordinal']==last and r['last_receive_ns']==receive and r['messages']==last+1 and r['book_records_by_asset']==tot)
+-        cutoff=r['cutoff_ns'];prev=sha(raw)
+-    return {'seq':len(seq),'previous_sha256':prev,'last_ordinal':last,'last_receive_ns':receive,'cutoff_ns':cutoff,'messages':last+1,'book_records_by_asset':tot}
++        cutoff=r['cutoff_ns'];prev=sha(raw);last_page=pg
++    return {'seq':len(seq),'previous_sha256':prev,'last_ordinal':last,'last_receive_ns':receive,'cutoff_ns':cutoff,'messages':last+1,'book_records_by_asset':tot,'last_page':last_page}
+ def observed_counts(db,last):
+     counts=dict(db.execute('SELECT asset,count(*) FROM book_record WHERE ordinal<=? GROUP BY asset',(last,)))
+     return {a:counts.get(a,0) for a in ASSETS}
+@@ -64,6 +64,13 @@
+         last=prev['last_ordinal']
+         require(db.execute('SELECT count(*) FROM message WHERE ordinal<=?',(last,)).fetchone()[0]==prev['messages'] and observed_counts(db,last)==prev['book_records_by_asset'])
+         if last>=0:require(db.execute('SELECT receive_ns FROM message WHERE ordinal=?',(last,)).fetchone()==(prev['last_receive_ns'],))
++        # The newest checkpoint has no child digest to bind its page identity:
++        # verify that bounded page directly against the immutable source on reopen.
++        tail=prev['last_page']
++        if tail and tail['messages']:
++            identity=db.execute('SELECT ordinal,receive_ns,message_type,raw_sha256 FROM message WHERE ordinal BETWEEN ? AND ? ORDER BY ordinal',(tail['first_ordinal'],tail['last_ordinal'])).fetchall()
++            tail_counts=dict(db.execute('SELECT asset,count(*) FROM book_record WHERE ordinal BETWEEN ? AND ? GROUP BY asset',(tail['first_ordinal'],tail['last_ordinal'])))
++            require(len(identity)==tail['messages'] and sha(encode(identity))==tail['message_identity_sha256'] and {a:tail_counts.get(a,0) for a in ASSETS}==tail['book_records_by_asset'])
+         rows=db.execute('SELECT ordinal,receive_ns,message_type,raw_sha256 FROM message WHERE ordinal>? AND receive_ns<=? ORDER BY ordinal LIMIT ?',(last,cutoff_ns,max_messages)).fetchall()
+         require(all(r[0]==last+i for i,r in enumerate(rows,1)))
+         end=rows[-1][0] if rows else last
