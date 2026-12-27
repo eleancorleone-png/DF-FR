@@ -1,0 +1,26 @@
+{
+  "status": "PASS_SCOPED_EXPOSED_HISTORICAL_DESCRIPTION",
+  "protocol_commit": "0cc5ebeb0ac89cd2e7af529735d5321be18b6bad",
+  "protocol_blob": "67d175aab60388f1c8b0a7c8ceb3fca2a35bbf31",
+  "actual": {
+    "exit": 0,
+    "wall_seconds": 5.653416587,
+    "source_sha256": "a74d5fbcfb5705c237c0863a2c2a4e3da06e3cd89b9463147be1fc879fae4317",
+    "stdout_sha256": "966da7683b3c61ec77c1c76d684c7d8c527b1fee710a8095772ae28aa393ea1e",
+    "stdout_bytes": 7807,
+    "old_source_pins_matched": true,
+    "source_members": 6,
+    "internal_scalar_partition_agreement": true,
+    "new_market_requests": 0
+  },
+  "independent_stored_aggregate_check": {
+    "checks": 139,
+    "result_sha256": "fc59c816323c796b5d5935b1de80f2129d87eaba0268851b8d190e7903d55d80",
+    "raw_replay": false
+  },
+  "conclusion": "Hypothetical 1h→3h delayed same-run coverage fell by 20.83 and 20.49 percentage points on trade and mark views. All fixed month/view cases crossed descriptive 10pp flag. About 62% and 61% of complete historical high-label runs are <=3 nominal hours. Ordinary lag agreement includes cross-run matches; not actual delay, latent state, market prediction, qualified strategy or causal evidence.",
+  "source_attribution": "Source: Binance Vision, https://data.binance.vision/; modified aggregate CC BY-NC-SA 4.0; no original prices or labels reproduced",
+  "qualification": false,
+  "real_orders": 0,
+  "no_frozen_oos_read": true
+}

@@ -1,0 +1,3 @@
+# Attribution and scope
+
+Source: Binance Vision (https://data.binance.vision/). Derived and modified descriptive aggregate results in `result.json`, `cold-result.json` and the result portion of the receipts are made available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Original public market data and metadata remain unmodified in authorized private storage; no raw market records, labels, threshold or execution prices are published. Terms: https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md. Dedicated non-commercial descriptive research only; two views of one exposed historical market, not independent OOS, strategy generation, trading, or actual publication latency.

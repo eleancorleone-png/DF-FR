@@ -1,0 +1,265 @@
+{
+  "actual_availability": "UNKNOWN",
+  "archive_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+  "calibration_hours": 742,
+  "esa_granted": false,
+  "limits": [
+    "same nominal historical market, two dependent price views; no independent sample",
+    "lag is hypothetical, not observed publication, availability or execution latency",
+    "thresholded realized-volatility proxy is not latent market truth or strategy applicability",
+    "only aggregate descriptive measures, no forecasts, trading or causal inference",
+    "right-end Apr1 label not constructed; previous-Jan history only resolves left boundary"
+  ],
+  "loader_sha256": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+  "model_fitting": false,
+  "model_training": false,
+  "new_market_requests": 0,
+  "no_frozen_oos_read": true,
+  "prior_exposure": "YES",
+  "prior_sha256": {
+    "execute.py": "d18d45617194db134b884918bdb22c27812804f2062ea3b5492b877f4e5478b7",
+    "freeze.json": "f467a6251fbd80b51ff7f7836ad7e2cbccec87c5bc07063c5c62d83fcdfd1425",
+    "summarize.py": "39677fd9eea5d774e39d64263bdd525817c07dd8f77c42f4c604d83bb5db23c1"
+  },
+  "protocol_blob": "67d175aab60388f1c8b0a7c8ceb3fca2a35bbf31",
+  "protocol_commit": "0cc5ebeb0ac89cd2e7af529735d5321be18b6bad",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "source": "Source: Binance Vision, https://data.binance.vision/; modified descriptive aggregates, CC BY-NC-SA 4.0",
+  "source_members_count": 6,
+  "status": "SCOPED_EXPOSED_HISTORICAL_RUN_CONTINUITY",
+  "strategy_generation": false,
+  "threshold_public": false,
+  "views": {
+    "mark": {
+      "combined_runs": {
+        "complete_lengths": {
+          "length_1": 60,
+          "length_2_to_3": 37,
+          "length_4plus": 61
+        },
+        "complete_unavailable_lag_1_count": 60,
+        "complete_unavailable_lag_1_fraction": 0.379746835443038,
+        "complete_unavailable_lag_3_count": 97,
+        "complete_unavailable_lag_3_fraction": 0.6139240506329114,
+        "high_hours": 859,
+        "high_hours_by_run_status": {
+          "both": 0,
+          "complete": 855,
+          "left_only": 4,
+          "right_only": 0
+        },
+        "high_runs": 159,
+        "left_censored_total": 1,
+        "right_censored_total": 0,
+        "status_counts_exclusive": {
+          "both": 0,
+          "complete": 158,
+          "left_only": 1,
+          "right_only": 0
+        }
+      },
+      "groups": {
+        "2026-02": {
+          "decline_ge_10pp": true,
+          "delta_C3_minus_C1": -0.179372197309417,
+          "lag_1": {
+            "B": 0,
+            "C": 0.8475336322869955,
+            "F": 68,
+            "M": 68,
+            "N": 158,
+            "S": 378,
+            "high": 446,
+            "lag_high_agreement": 0.8475336322869955,
+            "lag_high_count": 446,
+            "n": 672
+          },
+          "lag_3": {
+            "B": 51,
+            "C": 0.6681614349775785,
+            "F": 97,
+            "M": 97,
+            "N": 129,
+            "S": 298,
+            "high": 446,
+            "lag_high_agreement": 0.7825112107623319,
+            "lag_high_count": 446,
+            "n": 672
+          }
+        },
+        "2026-03": {
+          "decline_ge_10pp": true,
+          "delta_C3_minus_C1": -0.23244552058111378,
+          "lag_1": {
+            "B": 0,
+            "C": 0.7820823244552058,
+            "F": 91,
+            "M": 90,
+            "N": 240,
+            "S": 323,
+            "high": 413,
+            "lag_high_agreement": 0.7820823244552058,
+            "lag_high_count": 414,
+            "n": 744
+          },
+          "lag_3": {
+            "B": 66,
+            "C": 0.549636803874092,
+            "F": 123,
+            "M": 120,
+            "N": 208,
+            "S": 227,
+            "high": 413,
+            "lag_high_agreement": 0.7094430992736077,
+            "lag_high_count": 416,
+            "n": 744
+          }
+        },
+        "combined": {
+          "decline_ge_10pp": true,
+          "delta_C3_minus_C1": -0.20488940628637953,
+          "lag_1": {
+            "B": 0,
+            "C": 0.8160651920838184,
+            "F": 159,
+            "M": 158,
+            "N": 398,
+            "S": 701,
+            "high": 859,
+            "lag_high_agreement": 0.8160651920838184,
+            "lag_high_count": 860,
+            "n": 1416
+          },
+          "lag_3": {
+            "B": 117,
+            "C": 0.6111757857974389,
+            "F": 220,
+            "M": 217,
+            "N": 337,
+            "S": 525,
+            "high": 859,
+            "lag_high_agreement": 0.7473806752037253,
+            "lag_high_count": 862,
+            "n": 1416
+          }
+        }
+      }
+    },
+    "trade": {
+      "combined_runs": {
+        "complete_lengths": {
+          "length_1": 64,
+          "length_2_to_3": 36,
+          "length_4plus": 61
+        },
+        "complete_unavailable_lag_1_count": 64,
+        "complete_unavailable_lag_1_fraction": 0.39751552795031053,
+        "complete_unavailable_lag_3_count": 100,
+        "complete_unavailable_lag_3_fraction": 0.6211180124223602,
+        "high_hours": 845,
+        "high_hours_by_run_status": {
+          "both": 0,
+          "complete": 841,
+          "left_only": 4,
+          "right_only": 0
+        },
+        "high_runs": 162,
+        "left_censored_total": 1,
+        "right_censored_total": 0,
+        "status_counts_exclusive": {
+          "both": 0,
+          "complete": 161,
+          "left_only": 1,
+          "right_only": 0
+        }
+      },
+      "groups": {
+        "2026-02": {
+          "decline_ge_10pp": true,
+          "delta_C3_minus_C1": -0.18140589569161003,
+          "lag_1": {
+            "B": 0,
+            "C": 0.8412698412698413,
+            "F": 70,
+            "M": 70,
+            "N": 161,
+            "S": 371,
+            "high": 441,
+            "lag_high_agreement": 0.8412698412698413,
+            "lag_high_count": 441,
+            "n": 672
+          },
+          "lag_3": {
+            "B": 47,
+            "C": 0.6598639455782312,
+            "F": 103,
+            "M": 103,
+            "N": 128,
+            "S": 291,
+            "high": 441,
+            "lag_high_agreement": 0.7664399092970522,
+            "lag_high_count": 441,
+            "n": 672
+          }
+        },
+        "2026-03": {
+          "decline_ge_10pp": true,
+          "delta_C3_minus_C1": -0.2376237623762376,
+          "lag_1": {
+            "B": 0,
+            "C": 0.7747524752475248,
+            "F": 92,
+            "M": 91,
+            "N": 248,
+            "S": 313,
+            "high": 404,
+            "lag_high_agreement": 0.7747524752475248,
+            "lag_high_count": 405,
+            "n": 744
+          },
+          "lag_3": {
+            "B": 67,
+            "C": 0.5371287128712872,
+            "F": 122,
+            "M": 120,
+            "N": 218,
+            "S": 217,
+            "high": 404,
+            "lag_high_agreement": 0.7029702970297029,
+            "lag_high_count": 406,
+            "n": 744
+          }
+        },
+        "combined": {
+          "decline_ge_10pp": true,
+          "delta_C3_minus_C1": -0.20828402366863896,
+          "lag_1": {
+            "B": 0,
+            "C": 0.8094674556213017,
+            "F": 162,
+            "M": 161,
+            "N": 409,
+            "S": 684,
+            "high": 845,
+            "lag_high_agreement": 0.8094674556213017,
+            "lag_high_count": 846,
+            "n": 1416
+          },
+          "lag_3": {
+            "B": 114,
+            "C": 0.6011834319526628,
+            "F": 225,
+            "M": 223,
+            "N": 346,
+            "S": 508,
+            "high": 845,
+            "lag_high_agreement": 0.736094674556213,
+            "lag_high_count": 847,
+            "n": 1416
+          }
+        }
+      }
+    }
+  }
+}
