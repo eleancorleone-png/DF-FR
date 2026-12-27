@@ -1,0 +1,164 @@
+--- a/sync_contract.py
++++ b/sync_contract.py
+@@ -22,6 +22,19 @@
+ SOURCE_PIN_059=hashlib.sha256(':'.join((*SOURCE_COMPONENTS_059,PROJECTION_SHA_059,ENGINEERING_RECEIPT_SHA_059,ARCHIVE_REF_059,ARCHIVE_BLOB_059)).encode()).hexdigest()
+ CONTENT_SHA_059='e1540007e05b0e270a1bb1344f7921f52f63a7a94d9a70d98dcce63586ce6e26'
+ 
++# Separate immutable repaired-post1 source, never a new live producer.
++VERSION_POST='df-fr/owner-research-display-sync/v0.3'
++RUNTIME_VERSION_POST='0.5.11.post1'
++ARCHIVE_REF_POST='faeef986fde735a1ada89d7ecace6207d6222d23'
++ARCHIVE_BLOB_POST='c6649a37d1181ba83e3150b234f656d3f1a10142'
++SOURCE_COMPONENTS_POST=('b86b397749136ac817eff68f248d8d4a08874e835134dd1aef89d780b03fa91a','0d21704d9a3c664673ca7c4ac11671a59e69ba8aa10a6b9039a3a091b293c825')
++PROJECTION_SHA_POST='db452c30ebbeff00593f32386376ea02a5cb0aa3083a96e6e22790b98aaef138'
++PRODUCER_RECEIPT_SHA_POST='c26757b00847c5d4676541e83761b6f642ca1c9db2f9f2968a7e8c62f5806617'
++SOURCE_READ_AT_POST='2026-12-27T10:53:31.446842Z'
++SOURCE_PIN_POST=hashlib.sha256(':'.join((*SOURCE_COMPONENTS_POST,PROJECTION_SHA_POST,PRODUCER_RECEIPT_SHA_POST,ARCHIVE_REF_POST,ARCHIVE_BLOB_POST)).encode()).hexdigest()
++CONTENT_SHA_POST='4d229159dd208759eb394f351c6019ccf277da1f27190ad21858594fd366dc8f'
++
++
+ DOMAINS = {
+  'arena': {'qualified','arena-status'},
+  'attention': {'authorization','registry-state','catalog-state','worker-state','ura-execution','research-receipt-qualification'},
+@@ -45,6 +58,41 @@
+ DOMAINS_059={**DOMAINS,'research':DOMAINS['research']|{'catalog-mature-feedback-engineering-receipts','catalog-mature-feedback-child-engineering-receipts'}}
+ KINDS_059={**KINDS,'SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY':'FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK','SYNTHETIC_MATURE_FEEDBACK_CHILD_ENGINEERING_ONLY':'FIXED_DECLARATIVE_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK'}
+ SCOPE_059=SCOPE_PREFIX+'FIXED_CATALOG_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE_PLUS_SEPARATE_URA_REFERENCE_STATUS'
++SCOPE_POST='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE_PLUS_SEPARATE_CAPTURE_ARCHIVE_PROGRESS_STATUS'
++CAPTURE_SOURCE_POST={'book_records_by_asset': {'PF_ETHUSD': 8018, 'PF_XBTUSD': 16945},
++ 'checkpoint_sha256': 'f472940bdfa6e7b6902719de29801d50dee12325781b409609d755b38eff1941',
++ 'coverage': 'AFTER_CAPTURE',
++ 'decision_eligible': False,
++ 'execution_eligible': False,
++ 'freshness': 'NOT_CURRENT_ARCHIVE_ONLY',
++ 'index_sha256': 'e1b1fc3da3e4cb5a05c302a25dc2f582784483eaa58b6fb9a04ad8e494e44f99',
++ 'read_at': '2026-12-27T10:53:31.519439Z',
++ 'real_orders': 0,
++ 'recorded_cutoff_ns': '1798327220756288668',
++ 'recorded_receive_ns': '1798327220756288667',
++ 'schema_version': 'df-fr/capture-progress/v0.1',
++ 'scope': 'recorded_local_receive_ns_not_verified_UTC_or_latency; venue timestamps descriptive '
++          'only',
++ 'source_archive_sha256': 'a86ea4b8998e46bbe73ffbeba21e8581d13170af09de9b25f83be26228d1f4fd',
++ 'source_completeness': 'UNKNOWN_NOT_INFERRED',
++ 'source_type': 'PRIVATE_PRE_FREEZE_CAPTURE_METADATA_CHECKPOINT',
++ 'state': 'ARCHIVE_WATERMARK_RECORDED'}
++CAPTURE_ROWS_POST={'attention': {'capture-progress-completeness': {'status': 'UNKNOWN',
++                                                 'value': 'UNKNOWN_NOT_INFERRED'},
++               'capture-progress-decision': {'status': 'HOLD',
++                                             'value': 'REFUSED_ARCHIVE_METADATA_ONLY'},
++               'capture-progress-freshness': {'status': 'HISTORICAL_ONLY',
++                                              'value': 'NOT_CURRENT_ARCHIVE_ONLY'},
++               'capture-progress-state': {'status': 'OBSERVED_HISTORICAL_SCOPED',
++                                          'value': 'ARCHIVE_WATERMARK_RECORDED'}},
++ 'resources': {'capture-progress-book-records': {'status': 'OBSERVED_HISTORICAL_SCOPED',
++                                                 'value': 24963},
++               'capture-progress-checkpoints': {'status': 'OBSERVED_HISTORICAL_SCOPED', 'value': 6},
++               'capture-progress-messages': {'status': 'OBSERVED_HISTORICAL_SCOPED',
++                                             'value': 25000},
++               'capture-progress-ordinal': {'status': 'OBSERVED_HISTORICAL_SCOPED', 'value': 24999},
++               'capture-progress-remaining': {'status': 'OBSERVED_HISTORICAL_SCOPED', 'value': 0}}}
++DOMAINS_POST={**DOMAINS_059,**{k:DOMAINS_059[k]|set(v) for k,v in CAPTURE_ROWS_POST.items()}}
+ TASK_STATES = {'COMPLETED','PENDING'}  # exact current task_store schema
+ ORIGINS = {'ARCHIVE_ONLY','LOCAL_FIXTURE_ONLY'}
+ # Claims and task/receipt state in current runtime are separate, with explicit unknown / absent claims.
+@@ -71,15 +119,18 @@
+ def exact(x,keys): return isinstance(x,dict) and set(x)==set(keys)
+ 
+ def validate_content(c,runtime_version=RUNTIME_VERSION):
+-    require(runtime_version in (RUNTIME_VERSION,RUNTIME_VERSION_059))
+-    new=runtime_version==RUNTIME_VERSION_059
+-    domains=DOMAINS_059 if new else DOMAINS
++    require(runtime_version in (RUNTIME_VERSION,RUNTIME_VERSION_059,RUNTIME_VERSION_POST))
++    post=runtime_version==RUNTIME_VERSION_POST
++    new=runtime_version in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST)
++    domains=DOMAINS_POST if post else DOMAINS_059 if new else DOMAINS
+     kinds=KINDS_059 if new else KINDS
+-    scopes={SCOPE_059} if new else SCOPES
+-    require(exact(c,{'scope','domains','receipts','child_evidence'} if new else {'scope','domains','receipts'}) and c['scope'] in scopes and exact(c['domains'],domains))
++    scopes={SCOPE_POST} if post else {SCOPE_059} if new else SCOPES
++    require(exact(c,{'scope','domains','receipts','child_evidence','capture_evidence'} if post else {'scope','domains','receipts','child_evidence'} if new else {'scope','domains','receipts'}) and c['scope'] in scopes and exact(c['domains'],domains))
+     for k,rows in c['domains'].items():
+         require(isinstance(rows,dict) and set(rows)<=domains[k] and 0<len(rows)<=16)
+         for key,row in rows.items():
++            if post and key in CAPTURE_ROWS_POST.get(k,{}):
++                require(row==CAPTURE_ROWS_POST[k][key]);continue
+             require(exact(row,{'status','value'}) and row['status'] in STATUSES)
+             v=row['value']; require(v is None or integer(v,0,10**9) or isinstance(v,str) and v in STRINGS)
+     require(c['domains']['arena'].get('qualified',{}).get('value')==0 and c['domains']['market'].get('real-orders',{}).get('value')==0 and c['domains']['controls'].get('control-interface',{}).get('value')=='READ_ONLY')
+@@ -118,16 +169,19 @@
+         counts=child['resource_counters']
+         require(exact(counts,{'arm_count','candidate_scoring_calls','dev_rows_scored_candidates','logical_step','mature_feedback_events','mature_parent_origin','new_proposal_scoring_calls','new_proposal_slots','prior_feedback_reapplied','remaining_unobserved_events','unique_new_synthetic_dev_panels'}))
+         require(all(integer(v,0,10**9) for v in counts.values()))
++    if post:
++        require(c['capture_evidence']==CAPTURE_SOURCE_POST)
++        for k,rows in CAPTURE_ROWS_POST.items():require(all(c['domains'][k].get(key)==row for key,row in rows.items()))
+     return c
+ 
+ def from_projection(raw,lineage,epoch,revision):
+     """Extract a deliberately small, read-only display slice; no new statistics."""
+     require(isinstance(raw,bytes) and len(raw)<=250000)
+     p=json.loads(raw)
+-    runtime=p['runtime_version'];new=runtime==RUNTIME_VERSION_059
+-    require(runtime in (RUNTIME_VERSION,RUNTIME_VERSION_059) and p['version']==SOURCE_VERSION and p['scope'] in ({SCOPE_059} if new else SCOPES) and p['next_cursor'] is None)
+-    if new:require(sha(raw)==PROJECTION_SHA_059)
+-    require(exact(p['domains'],DOMAINS_059 if new else DOMAINS) and len(p['task_history'])==len(p['research_task_details'])<=16)
++    runtime=p['runtime_version'];post=runtime==RUNTIME_VERSION_POST;new=runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST)
++    require(runtime in (RUNTIME_VERSION,RUNTIME_VERSION_059,RUNTIME_VERSION_POST) and p['version']==SOURCE_VERSION and p['scope'] in ({SCOPE_POST} if post else {SCOPE_059} if new else SCOPES) and p['next_cursor'] is None)
++    if new:require(sha(raw)==(PROJECTION_SHA_POST if post else PROJECTION_SHA_059))
++    require(exact(p['domains'],DOMAINS_POST if post else DOMAINS_059 if new else DOMAINS) and len(p['task_history'])==len(p['research_task_details'])<=16)
+     history={}
+     history_keys={'task_key','spec_sha256','result_sha256','scope','state','branch','experiment_id','run_id'}
+     for h in p['task_history']:
+@@ -158,10 +212,14 @@
+         require(len(children)==1)
+         child=children[0];summary=child['result_summary']
+         content['child_evidence']={'task_key':child['task_key'],**{k:summary[k] for k in ('parent','resource_counters','clock_scope','scientific_result','financial_inference','state_fingerprint_sha256')},'unobserved_status':'UNKNOWN_NOT_OBSERVED'}
++    if post:
++        require(p['sources'].get('capture-archive-progress')==CAPTURE_SOURCE_POST)
++        require(all(x['source']=='capture-archive-progress' for k,items in p['domains'].items() for x in items if x['key'] in CAPTURE_ROWS_POST.get(k,{})))
++        content['capture_evidence']=p['sources']['capture-archive-progress']
+     content=validate_content(content,runtime)
+     # Earliest observed source timestamp, not latest receipt processing time, not market event time.
+     source_at=min([p['read_at']]+[x['read_at'] for x in p['sources'].values()],key=stamp)
+-    return {'contract':VERSION_059 if new else VERSION,'source_version':SOURCE_VERSION,'runtime_version':runtime,'source_pin':SOURCE_PIN_059 if new else SOURCE_PIN,'lineage':lineage,'epoch':epoch,'revision':revision,'source_read_at':source_at,'projection_sha256':sha(raw),'content_sha256':digest(content),'content':content}
++    return {'contract':VERSION_POST if post else VERSION_059 if new else VERSION,'source_version':SOURCE_VERSION,'runtime_version':runtime,'source_pin':SOURCE_PIN_POST if post else SOURCE_PIN_059 if new else SOURCE_PIN,'lineage':lineage,'epoch':epoch,'revision':revision,'source_read_at':source_at,'projection_sha256':sha(raw),'content_sha256':digest(content),'content':content}
+ 
+ def initialize(db,lineage,epoch,origin='ARCHIVE_ONLY'):
+     # One expected lineage+epoch per display store. Config is external to envelope, not authentication.
+@@ -174,12 +232,12 @@
+ 
+ def _check_envelope(e):
+     require(exact(e,{'contract','source_version','runtime_version','source_pin','lineage','epoch','revision','source_read_at','projection_sha256','content_sha256','content'}))
+-    runtime=e['runtime_version'];new=runtime==RUNTIME_VERSION_059
+-    require(runtime in (RUNTIME_VERSION,RUNTIME_VERSION_059) and
+-            e['contract']==(VERSION_059 if new else VERSION) and e['source_version']==SOURCE_VERSION and
+-            e['source_pin']==(SOURCE_PIN_059 if new else SOURCE_PIN) and hex64(e['lineage']) and integer(e['epoch'],1,10**6) and integer(e['revision'],1,10**9))
++    runtime=e['runtime_version'];post=runtime==RUNTIME_VERSION_POST;new=runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST)
++    require(runtime in (RUNTIME_VERSION,RUNTIME_VERSION_059,RUNTIME_VERSION_POST) and
++            e['contract']==(VERSION_POST if post else VERSION_059 if new else VERSION) and e['source_version']==SOURCE_VERSION and
++            e['source_pin']==(SOURCE_PIN_POST if post else SOURCE_PIN_059 if new else SOURCE_PIN) and hex64(e['lineage']) and integer(e['epoch'],1,10**6) and integer(e['revision'],1,10**9))
+     require(hex64(e['projection_sha256']) and e['content_sha256']==digest(validate_content(e['content'],runtime)))
+-    if new:require(e['projection_sha256']==PROJECTION_SHA_059 and e['content_sha256']==CONTENT_SHA_059 and e['source_read_at']==SOURCE_READ_AT_059)
++    if new:require(e['projection_sha256']==(PROJECTION_SHA_POST if post else PROJECTION_SHA_059) and e['content_sha256']==(CONTENT_SHA_POST if post else CONTENT_SHA_059) and e['source_read_at']==(SOURCE_READ_AT_POST if post else SOURCE_READ_AT_059))
+     return runtime
+ 
+ def put(db,e,received_ms):
+@@ -191,7 +249,7 @@
+     try:
+         lineage,epoch,origin=db.execute('SELECT lineage,epoch,origin FROM display_binding').fetchone()
+         require(origin in ORIGINS and (e['lineage'],e['epoch'])==(lineage,epoch))
+-        if runtime==RUNTIME_VERSION_059:require(origin=='ARCHIVE_ONLY')
++        if runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST):require(origin=='ARCHIVE_ONLY')
+         prior_runtime=db.execute('SELECT envelope FROM display_snapshots ORDER BY revision DESC LIMIT 1').fetchone()
+         if prior_runtime:require(json.loads(prior_runtime[0])['runtime_version']==runtime)
+         prior=db.execute('SELECT envelope_sha,received_ms FROM display_snapshots WHERE revision=?',(e['revision'],)).fetchone()
+@@ -215,7 +273,7 @@
+         if not r: return unknown('NOT_RECORDED')
+         body,h,source,received=r; e=json.loads(body)
+         runtime=_check_envelope(e)
+-        if runtime==RUNTIME_VERSION_059:require(origin=='ARCHIVE_ONLY')
++        if runtime in (RUNTIME_VERSION_059,RUNTIME_VERSION_POST):require(origin=='ARCHIVE_ONLY')
+         require(digest(e)==h and e['lineage']==lineage and e['epoch']==epoch and stamp(e['source_read_at'])==source and 0<=source<=received)
+         if not integer(displayed_ms,0,10**14) or displayed_ms<received: return unknown('CLOCK_UNKNOWN')
+         if origin=='ARCHIVE_ONLY': status='ARCHIVED_OBSERVATION_NOT_CURRENT'
