@@ -1,0 +1,108 @@
+{
+  "id": "X01c-public-cot-physical-inventory-lag",
+  "purpose": "New non-price physical commodity research, test whether delayed aggregate WTI futures positioning helps describe later Cushing government survey crude-stock changes beyond equally delayed inventory persistence. Not actual price, return, trading signals, execution, formal eligibility, or future market data.",
+  "not_price_route": {
+    "status": "HOLD",
+    "reason": "EIA STEO historical WTI and Brent spot prices purchased/licensed Refinitiv, EIA third-party copyright exception; not acquiring those prices or rerouting.",
+    "evidence": [
+      "https://www.eia.gov/analysis/handbook/pdf/STEO_Crude_Oil_Price.pdf",
+      "https://www.eia.gov/about/copyrights_reuse.php"
+    ]
+  },
+  "sources": {
+    "cot": {
+      "publisher": "CFTC US government report",
+      "policy": [
+        "https://www.cftc.gov/WebPolicy/index.htm",
+        "https://www.cftc.gov/data",
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
+      ],
+      "meta": "https://publicreportinghub.cftc.gov/api/views/72hh-3qpy.json",
+      "meta_observed_bytes": 329629,
+      "meta_sha256": "07a6fc2b48e46a1f3470e7f490ee7341c9b5fd1698f4410459641078a83d498f",
+      "dataset": "72hh-3qpy Disaggregated - Futures Only",
+      "endpoint": "https://publicreportinghub.cftc.gov/resource/72hh-3qpy.csv",
+      "select": "report_date_as_yyyy_mm_dd,cftc_contract_market_code,market_and_exchange_names,contract_market_name,futonly_or_combined,open_interest_all,m_money_positions_long_all,m_money_positions_short_all",
+      "where": "cftc_contract_market_code='067651' AND report_date_as_yyyy_mm_dd >= '2012-01-01T00:00:00' AND report_date_as_yyyy_mm_dd < '2026-01-01T00:00:00'",
+      "order": "report_date_as_yyyy_mm_dd ASC",
+      "limit": 1000,
+      "scope": "exact code067651 NYMEX LIGHT SWEET CRUDE OIL; futures-only identity must verify including returned names and category, no merged products, no pagination/retry if cap reached. Nonnegative integer long/short/OI and OI>0; dates unique, labels in-range, conflicts HOLD. Report labels and historical original release/revision vintage not same."
+    },
+    "inventory": {
+      "publisher": "EIA U.S. government EIA-803 survey",
+      "species": "Weekly Cushing Oklahoma crude oil ending stocks excluding SPR, thousand barrels",
+      "series": "W_EPC0_SAX_YCUOK_MBBL",
+      "endpoint": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPC0_SAX_YCUOK_MBBL",
+      "evidence": [
+        "https://www.eia.gov/Survey/",
+        "https://www.eia.gov/dnav/pet/tbldefs/pet_stoc_wstk_tbldef2.asp",
+        "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+        "https://www.eia.gov/petroleum/supply/weekly/pdf/wpsr-methodology.pdf",
+        "https://www.eia.gov/about/copyrights_reuse.php"
+      ],
+      "scope": "Official own government EIA-803 sampled mandatory statistics (not Refinitiv prices). Exact single series heading/units/weekly date layout must validate; official HTML full-series raw bytes may include out-of-range dates: ordinary original host private only, index date labels/strip all out-of-range before numeric reading, 2026 values never parsed/printed/model-accessed; no unrelated dataset. Nonnegative integer levels, unique Friday dates and no conflicts, missing weeks not filled. Normally releases Wednesdays except exceptions and revised estimates; historic actual issue times/vintages UNKNOWN."
+    }
+  },
+  "acquisition": {
+    "host": "authorized ordinary original WSL, mode0700/0600, new isolated path",
+    "max_get_per_source": 1,
+    "timeout_seconds": 30,
+    "max_body_bytes": 8388608,
+    "scope": "no auth/account/key/fee, HTTPS official URL, no redirect to another source, no retry/pagination, pin response bytes/status/time/content-type with source identity, fail closed if rejected/cap/schema/boundary. No real source data to model or public repo; raw bytes preserved privately."
+  },
+  "labels": [
+    "2012-01-01",
+    "2025-12-31"
+  ],
+  "excluded_inclusive": [
+    [
+      "2013-10-01",
+      "2013-11-30"
+    ],
+    [
+      "2018-12-24",
+      "2019-03-31"
+    ],
+    [
+      "2023-01-31",
+      "2023-03-31"
+    ],
+    [
+      "2025-10-01",
+      "2025-12-31"
+    ]
+  ],
+  "exclusion_scope": "Conservative broad exclusion for known actual CFTC 2013/2019 government delays, 2023 ION incident, 2025 government delay; if any input date or anchor or target or calendar interval from earliest input to target intersects any exclusion, drop entire anchor. This doesn't establish actual availability elsewhere.",
+  "fields": {
+    "anchor": "Friday F, F+7 within the same fit or evaluation period and 2012–2025; include only full common rows",
+    "Y": "S(F+7)-S(F), signed thousand barrels",
+    "I": "S(F-28)-S(F-35), signed thousand barrels",
+    "M": "(managed-money long-short)/open interest of unique most recent COT date <= F-24 days, age 24..31 inclusive; otherwise drop entire row",
+    "no_interpolation": true
+  },
+  "estimation": {
+    "train": "2012–2019 anchors and targets",
+    "test": "2020–2025 anchors and targets",
+    "baseline": "one OLS [intercept,I] on fixed complete train rows",
+    "augmented": "one OLS [intercept,I,M] on same fixed train rows",
+    "diagnostics": [
+      "zero change",
+      "fixed persistence I"
+    ],
+    "no_model_selection": true,
+    "rank_zero_variance_or_nonfinite": "HOLD",
+    "min_common_eval": 200,
+    "min_valid_calendar_blocks": 20,
+    "bootstrap": {
+      "calendar_blocks": "non-overlapping 13-week blocks anchored to first Friday of test period including empty blocks; resample same number with replacement, preserve paired AE differences; empty draw skipped, >=1900 draws retained",
+      "draws": 2000,
+      "seed": 20261228,
+      "percentile": "sorted[floor((n-1)*p)] at .025 and .975"
+    },
+    "primary": "MAE(B)-MAE(A); point improvement >=0.05*baseline MAE AND paired bootstrap 95% lower strictly >0 = SUPPORTED_SCOPED. If upper<=0 = NOT_SUPPORTED; if positive but upper<.05*observed baseline MAE = NOT_SUPPORTED_MATERIAL_DESCRIPTIVE; otherwise UNRESOLVED. Baseline MAE=0 or coverage/rank fails HOLD. No retuning; output counts/MAEs/deltas/CI/annual/block coverage and no raw values."
+  },
+  "limits": [
+    "Calendar labels are not historical actual receipt or original publication. 24 day lag and exclusions reduce but do not prove historical real-time availability. Current revised archive, time-split exploratory descriptive; not independent market forward, no actual market price or forecast profit, no trade, no ESA, no formal frozen A or B effect.",
+    "No new source scope, credential, account or fee. If endpoint returns denial/uncertain identity or cannot parse exact weekly schema, stop affected route; do not retry or change to other source."
+  ]
+}
