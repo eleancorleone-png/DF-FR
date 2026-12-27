@@ -1,0 +1,21 @@
+# Stage B program independence — bounded original-node synthetic worker, 2026-12-27
+
+**PASS_SCOPED_BOUNDED_UNATTENDED_SYNTHETIC_PROGRAM**, not continuous production Stage B, real shadow execution, cross-node failover, or formal acceptance.
+
+## Actual host, material and execution
+- Owner directed use of recovered original PC. Child seat could not attach (NOT FOUND despite online list); root actually attached exact authorized original PC and ran on ordinary dedicated NorthStarUbuntu Python 3.12.3. New private isolated directory, no prior/frozen database used. Cloud seat prepared a minimal handoff; no cloud run. Official Library materialization and SHA verification actual.
+- ZIP 120165 B SHA256 cc7258c1c5717c48349686c46322b56d0ed2c09c20e8f8c79641b39921a43974; CRC and all four member hashes independently verified original host. Existing wheel 0.5.11.post1, 120655 B SHA256 3a9683a9a4b70097d151f7f7b41695e391bebd447f1e0aa929bd1f001d1fb24a. Pure Python wheel extracted into an isolated package directory, not pip-installed; runtime and importlib metadata version matched using actual interpreter. Optional native/fast extras not installed or used. Existing W0 alpha and beta synthetic fixture hashes recorded in stop receipt; source launcher SHA256 60887cf30d6d4fa68e1a7adf49f2441ff30d9219a1bdae2b61ed7b043151a1ab.
+- First attempt: WSL detached nohup reported process start, then process absent, zero-byte log, actual-run directory/database **absent**. No experiment effect, cause of lifecycle exit not established. Distinct supported host-held background route: Windows hidden foreground WSL process running the same bounded launcher (120s ceiling; no model or shell interaction between steps). Actual controller exited; stdout PASS_SCOPED; no matching runner process. It reused existing runtime CLI, not a new service, scheduler or daemon. No attempt to keep WSL alive indefinitely or alter existing tasks.
+- The actual launcher ran nine distinct exit-0 CLI subprocesses including two distinct worker-batch processes, each max-tasks=1; first completed one task and exited leaving one pending, durable readout observed; later second process reopened same database and completed the second distinct task. Actual original-stage task/receipt/market counters (total,pending,completed,receipts,claimed,qualified,real orders): before (2,2,0,0,0,0,0), mid (2,1,1,1,0,0,0), end (2,0,2,2,0,0,0); control-interface READ_ONLY throughout. Both batch outputs actual attempted=1, real_market_requests=0, real_orders=0, unique COMMITTED task keys. A separate subsequent read-only CLI process reopened same DB and verified unchanged SHA256 fbba3b6fbd8880434fc7b93c5076d80686d1cb78d48fe0a18b5ec8498b91fddc, final 2/0/2/2. Input hashes unchanged. No re-execution after stop.
+ 
+## Actual artifact digest manifest
+- before 7465B SHA256 1ca86c1910ad7e1d0a31a6071ce99d8a3769ae20dad8566e3f5b17ea4f9f2fe3
+- first-batch.json 581B SHA256 31702d25bcd99591529ace829fb94e6b3d886cf77c453e61ba9848e6756c5c96 (exact public synthetic copy)
+- mid 7529B SHA256 dea00cd423eaac80d2aaad984118d0235d95bbcfb1afe1db4aeaa22f703a1c16
+- stop-first 103B SHA256 430d81410b644f10711dad99bb3c28c0fb125867000d9a989fb0f60e29f3d629
+- second-batch.json 520B SHA256 629a28190ecd80e8b28c6b9b774186bce80eaa2c422023c02b0cb359580bfcfc (exact public synthetic copy)
+- final 7593B SHA256 5a35c8813849b027a9bd4765753af166dc1f07fb8584cadf5eec22459821ec24
+- original-stop.json 1527B SHA256 c5ab8be94fa436e4e8c27037c7857fb97bddea022abfe54b107af64df17e0cdb (exact public synthetic copy)
+- separate reopen 5277B SHA256 ad0e5f1fbceb6855e2a88a02d3526216ddf7ccbb0bf480f51b678e037cede88b.
+ 
+Full original DB and readouts retained privately, no local paths or raw data published. These prove limited autonomous finite program execution on the actual host using existing worker, durable intermediate state, controlled budget, process reopening and stop; **not** fault-injected mid-transaction crash, unattended OS startup, sustained scheduling, actual new-data strategy flow, cloud/host automatic failover, real authority/Owner deployment, or long-term operational uptime. No formal Stage A changes, frozen samples, real market requests, orders or fees. No model calls between the steps of the successful program. Preserve first failed detached start as a negative engineering observation, not a new acceptance gate.
