@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_NEGATIVE_SYNTHETIC_ACTIVE_MECHANISM_PROBE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "73b7bfad821356ad556c33592072fb7b3a0d86a7",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06C-ACTIVE-MECHANISM-PROBE-20261227-1",
+  "new_source_result_ref": "git:blob:19d78466dc728124188a22b1e11c6638d7327f21",
+  "raw_result_sha256": "6592f8ea8c641925b0cd6e438b5ddd75fa479075a8e010f247ee8c3ce854fe19",
+  "new_evidence_role": "synthetic_active_mechanism_probe_negative_existing_worker_research_only",
+  "result_commit": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+  "review_commit": "8e149c360fc9caa36549aca371cb0f15be24a235",
+  "disposition": "纯合成九个受限Bool候选+空模型，125格中75共同域完全clone，10预测签名。64独立rep×4世界×4臂×12不重复query，共12288查询标签、262144独立audit预测，每臂同评分预算，368640签名评分。ALIGNED target-aware较uniform Brier改善+0.0085801293，近似95%配对区间[0.0052601775,0.0119000811]下界未达预登记0.01，主假设未获支持；熵与反向支持点估计相近。MISMATCH +0.01223742与COMMON_ONLY −0.00020280均描述性；NULL −0.0227235035，[−0.0311479572,−0.0142990499]，四臂Brier点估计均劣于常数0.25，无信号风险。保留负面并非真实市场或策略发现。既有worker原机一次主DGP及提交，回放存储回执并复核有限聚合算术；源/协议不修订。冷审说明check_result未明确拒绝COMMON_ONLY非零rare，实际四臂各16384 common/0 rare且rare Brier null，独立核算无影响本次结论。",
+  "retained_gaps": [
+    "independent real financial research and unknown mechanism/likelihood/support",
+    "target-aware acquisition vs entropy or reversed-support incremental merit",
+    "no-signal detection and evidence-driven correction",
+    "explicit strict COMMON_ONLY verifier support invariant",
+    "strategy/qualification/formal Stage B and active market intervention unproven"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Cold review scoped negative result and actual worker integration. Fixed public aggregate and paired contrasts byte hashes reverified; 12 paired mean/SE/interval checks recomputed; all four COMMON_ONLY arms 16384 common, 0 rare, rare Brier null. No primary rerun.",
+  "new_asset_content_hash": "2659732e1e5b75ab0b739ab2bf02bf0cb2e792e2e7f7b676db27dcd28da729ae"
+}
