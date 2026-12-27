@@ -1,2 +1,19 @@
-# URA provisional transfer
-限定综合资产种子，不是全量原文提取。实际读取 FSR/ER/BSR10 综合审查、Stage B 草案、W1-3 commit diff ab47506faa9ce707c26647ee57667896d8082ab6。R审查引用89bb293439929d8cea10ecfa3f023b29007aab84不是可解析commit，未定位原文件。四系列原文全量读取、RKA实际契约字段核对及独立代码审计未完成。来源为 research/df-fr-fsr-phase1-transfer-audit-20261226.md、research/df-fr-er01-er08-engineering-transfer-audit-20261226.md、research/stage-b-external/BSR10.md。资产仅为建议导入材料，不是RKA注册记录或ESA资格，不新增schema。Dot先核对现有RKA与原始证据，按实际契约导入；不重复已通过实验，仅补缺口。预测、虚拟经济效用、真实成交分开。原六臂及W5 2×2不变。W5冻结未解除，Stage A HOLD/B NOT_RUN/C NOT_AUTHORIZED按W1-3回执。不读冻结样本、不新增费用、不改PRD、不启动C。负结果保留，不显著不等于否证。候选实验由Dot自主选择。尚未直接发送Dot消息。
+# DF-FR URA v2 · Dot 科研输入
+
+直接从 EXPERIMENT-POOL 选增量问题。按 assets 查 ASSETS 的 asset_id，在 MATRIX 的 rows 按 asset 读 records 中的推导、条件、原结果。engineering_context 指向同文件 evidence，components 指向 INDEX.sources。优先读取对应几项，复查时按 commit 与 path 取正文，只有对象号的条目用 fetch_blob(blob)。sha256 对 UTF-8 原文计算。编号合卷、增补及同一命题的多份原文保留各自来源。INDEX 的 selection_from_R25 记录历史选型及替换条件，后续回执优先。
+
+主系列 74 个编号，80 份 Markdown 含增补和 R25 附件。BSR01–03 合卷。R36 只有恢复稿与后补实验，不能称逐字原稿已恢复。另吸收 TR、PL、MSC 共20项。旧 U01–U12 保留为标签。U11 与 U12 的全称反例已结案，X07、X05、X03 只研究条件迁移、依赖与共享容量。基础观察口径沿用 V0.9 及修订，G25 为预启动草案。Stage A HOLD，B 正式运行 NOT_RUN，C 未授权。现有工程继续，候选均不设门槛。
+
+## 当前能复用什么
+
+- V10 的 MAE 区间跨零，D1 逻辑概率预测四折无改善，D3 在线遗忘仅三个月份单元改善。已暴露观察不能变成独立验证。预测评分、因子残差、扣成本虚拟净值分别报告。
+- V0 成交带与 V1 静态簿属不同场所。V8 同场所代理、V9 资金费和 V6 虚拟账本只支持各自口径。无排队真值。D0 滞回开发结果存在换手恶化。保留现金和零候选。
+- 单机任务复用 P11、P12，目录 P4，投影 P10，W45 只作验证副本。P9 使用 rc11 观察合成序列，撮合关闭。P0 已接入共享持久工作任务，R0 集成116项通过，修订后 R1 只跑8项定向检查，未部署常驻服务。C3 是限定原生差分，C4/C6 是统计与谱系入口。G30/G31 冷暖结果不再重复。G28 是范围审查，G32、V19 为既有独立复核，本次只读回执。
+- 当前可按价值先看 X05 的依赖误报、X03 的共享流动性。若具备新合法窗口，X01 的预测和 X02 的六臂净效用可共用输入。没有合格策略仅记录拒绝。X04 接同一虚拟流。X10 等具有测试节点再做。X07/X08 与 X09 自选，X06 保持 W5 原冻结，不改原 2×2。依赖字段表示可复用前件，不要求整项先跑完。资源是量级估算，未新增费用。
+- 不用原A冻结窗口、未公开样本或不允许的训练数据。每次选择前对照 existing 和新增回执，只有域、机制或独立样本确有缺口才执行。保留完整尝试、失败和未决。可比结果按现有流程独立复核，更新同一资产版本、证据引用和矩阵，消耗掉对应缺口。部分结果只缩小适用域。没有显著改善时保留不确定。
+
+## 兼容和边界
+
+ASSETS 每行按 K1 Draft 2020-12 契约验证。content_hash 的本次导出约定为移除此字段后 UTF-8 紧凑 JSON，键递归排序，非 ASCII 不转义，取 SHA-256。实体 git:blob 标识由 INDEX 解到仓库。draft 与 research 仅供吸收。supported 表示给定条件下的解析结论，observation 表示原文限定观察，falsified 针对标题中的全称命题，正文保留反例；hypothesis 包含尚待实际应用的设计。外文链接沿用报告，未逐篇重新核查。45 个工程证据对象按 blob 去重，不能相加为独立实验数。衍生数据遵循原来源署名及权利限制，含 Binance Vision、Hydromancer / Joshua Yap、TikTape，原始数据不在本包。
+
+G17 的 register(path,asset_id,version,key,known,effective,until) 接受整数版本与同库 COMPLETED 合成任务，重算 spec、receipt、source 和正文绑定。不能把本包 JSONL 当任务或用文献摘要伪造 key。只对真实存在的适配任务用原入口，保留独立的字符串资产版本与整数任务版本对应。可见下界为 max(known,effective)，到 until 失效；撤销到两个时点均已到达才可见，代码先判撤销再判过期。同版本异内容冲突。match 请求 esa 恒拒绝。D4 的真实观测范围判断也无注册权威。本包未写注册库、未授予 ESA 或实际交易权限。
