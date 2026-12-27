@@ -1,0 +1,76 @@
+{
+  "status": "PASS_SCOPED_PACKAGED_C0_OBSERVER",
+  "source_ref": "685745f0d80668b4a9ad2d3e24c83bc22854174d",
+  "actual_test": {
+    "bytes": 28952,
+    "sha256": "18ac80a89e77b77e89a0a2f536e10f0b81e36f4b30835836864dfcf89f3f03af",
+    "exit": 0,
+    "calls": [
+      {
+        "case": "installed_identity",
+        "exit": 0
+      },
+      {
+        "case": "old_help",
+        "exit": 0
+      },
+      {
+        "case": "new_legacy_help",
+        "exit": 0
+      },
+      {
+        "case": "old_effect_reconcile",
+        "exit": 0
+      },
+      {
+        "case": "new_legacy_reconcile",
+        "exit": 0
+      },
+      {
+        "case": "installed_three_partitions",
+        "exit": 0
+      },
+      {
+        "case": "installed_four_partitions",
+        "exit": 0
+      },
+      {
+        "case": "missing_effect",
+        "exit": 2
+      },
+      {
+        "case": "wrong_effect_pin",
+        "exit": 2
+      },
+      {
+        "case": "wrong_effect_app",
+        "exit": 2
+      },
+      {
+        "case": "explicit_interpreter_option_refused",
+        "exit": 2
+      },
+      {
+        "case": "installed_read_side_clock",
+        "exit": 0
+      }
+    ],
+    "original_databases_unchanged": true
+  },
+  "distribution": {
+    "version": "0.1.1",
+    "underlying_source_version": "0.1.0",
+    "wheel_bytes": 24018,
+    "wheel_sha256": "507439289f59d9f101ea51aa862fbd64e771320c4a38811d1ec69a7f598b352b",
+    "build_exit": 0,
+    "install_exit": 0,
+    "offline_no_index_no_dependencies": true,
+    "private_wheel_not_published": true
+  },
+  "source_unchanged": true,
+  "scope": "Fresh isolated package version, old CLI help and reconcile byte exact, legacy three partitions exact, fourth synthetic closed snapshot, missing/wrong pin/wrong app HOLD, explicit interpreter option rejected, future/expired observer clock drops observations. Source time/currentness/liveness/authority UNKNOWN or false. Local trusted scope, not formal C/Owner acceptance, production, network, continuous lifecycle or cross-host atomicity.",
+  "new_lifecycle_runs": 0,
+  "real_orders": 0,
+  "real_funds": false,
+  "new_fees": false
+}
