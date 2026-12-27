@@ -1,0 +1,50 @@
+{
+  "status": "HOLD_DESKTOP_AND_ANDROID_ACTUAL_PAGE_UNVERIFIED",
+  "scope": "READONLY_OWNER_SITE_METADATA_AND_BROWSER_CAPABILITY_ONLY",
+  "prior_deployment_ref": "e91fb5e137a18d10c42818df568871ac763c0fc8",
+  "metadata_observed": [
+    {
+      "label": "CURRENT_OWNER_CONSOLE",
+      "latest_version": 7,
+      "site_status": "active",
+      "current_caller_role": "owner",
+      "access": "custom",
+      "allowlist_count": 1,
+      "group_count": 0,
+      "external_visitor_count": 0,
+      "live_url_present": true
+    },
+    {
+      "label": "OLDER_PRIVATE_PREVIEW",
+      "latest_version": 5,
+      "site_status": "active",
+      "current_caller_role": "owner",
+      "access": "custom",
+      "allowlist_count": 1,
+      "group_count": 0,
+      "external_visitor_count": 0,
+      "live_url_present": true
+    }
+  ],
+  "actual_original_authorized_host_attached": true,
+  "browser_inventory_checked": true,
+  "controllable_browser_sessions": 0,
+  "actual_page_load_attempts": 0,
+  "desktop_actual_render": "HOLD",
+  "android_actual_render": "HOLD",
+  "seven_domain_actual_visible_status": "UNVERIFIED",
+  "b_c_archive_readside_actual_render": "UNVERIFIED",
+  "dynamic_source_live": "NOT_PROVEN",
+  "actual_owner_session_page_identity": "UNVERIFIED",
+  "site_mutations": 0,
+  "publications": 0,
+  "permissions_changes": 0,
+  "logins": 0,
+  "control_actions": 0,
+  "real_orders": 0,
+  "limits": [
+    "Metadata proves active publication and access policy at read time, not actual rendering or current upstream source.",
+    "No alternate browser retried or unrelated application operated.",
+    "No private URL, account identifier, Site identifier, other page details, credentials or raw data in this receipt."
+  ]
+}
