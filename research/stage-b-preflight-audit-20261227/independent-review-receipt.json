@@ -1,0 +1,48 @@
+{
+  "status": "GO_DRAFT_WITH_TARGETED_CLARIFICATIONS_RESOLVED",
+  "reviewed_initial_commit": "9a171b5fed74013427de7ff31e20c3f53c1beb44",
+  "corrected_commit": "13d1265f64d6ac2ac59f737968ef55d8d87b3736",
+  "independent_review_scope": "Four deliverables and Owner deferred vision actual fixed read; original acceptance/OOS/permissions, metrics and budgets checked; no material selection or authorization error observed",
+  "corrections": [
+    "clarify signed absolute per-coin funding rate",
+    "restrict engineering readiness to limited asset reuse and preparation proposal",
+    "explicit one-click A/B console operation in authorized tasks",
+    "explicit ecology 2x2 and separate predictive-risk-adjusted indicators"
+  ],
+  "readback": [
+    {
+      "path": "research/stage-b-preflight-audit-20261227/README.md",
+      "sha": "c903fcdeb49b6ed2f18614ce98fab20a23fc0708",
+      "match": true
+    },
+    {
+      "path": "research/stage-b-preflight-audit-20261227/component-and-technology-selection.md",
+      "sha": "ce98a94a831abb6734a8e3264937d4a8e002b81a",
+      "match": true
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-STAGE-B-PRELAUNCH-DRAFT-20261227.md",
+      "sha": "d02d9f47bb4fce4ec92b207a48867883408eadee",
+      "match": true
+    },
+    {
+      "path": "research/stage-b-preflight-audit-20261227/source-inventory.json",
+      "sha": "536a534a35f015ddec641501f2d2633407b334f4",
+      "match": true
+    }
+  ],
+  "original_PRD_unchanged": true,
+  "formal": {
+    "stage_A": "HOLD_NOT_FORMALLY_ACCEPTED",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "G2": "HOLD",
+    "qualified_strategies": 0,
+    "real_orders": 0
+  },
+  "no_experiments_rerun": true,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "no_permission_change": true
+}
