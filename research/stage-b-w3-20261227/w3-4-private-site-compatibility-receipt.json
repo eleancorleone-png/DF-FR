@@ -1,0 +1,19 @@
+{
+  "status": "PASS_SCOPED_ACTUAL_RUNTIME_PAYLOAD_A_ARCHIVE_ROUTE_REFUSAL",
+  "old_route_status": 400,
+  "old_route_result": "INVALID_NO_CHANGE",
+  "db_touches": 0,
+  "domain_count": 7,
+  "common_row_shape": true,
+  "distinct_source_scope": true,
+  "scope_mismatch_expected": true,
+  "actual_site_change": false,
+  "network_requests": 0,
+  "raw_rows_public": 0,
+  "previous_private_v5_archive_sha256": "c825796ef5a78d93fb626f0f6453e2c295f81a69aceba826c567648173e13193",
+  "previous_private_v6_archive_sha256": "a709946e60a4b59a46c648f8d29fe1ae14703c04d7f88c532b71a01d13f535fb",
+  "archived_v5_overview_js_sha256": "20dab1e26e0b814416ce08d8cd5e4a5c507803fb52c70bf3201409979d1fe714",
+  "test_sha256": "3aefead96d590b643cb9ea8261290f21c22ec2f3bd587e313deba0c83439ed28",
+  "formal_B_backend_binding": "HOLD: no durable host; distinct B status route required; preserve A archive route",
+  "private_site_source_published": false
+}

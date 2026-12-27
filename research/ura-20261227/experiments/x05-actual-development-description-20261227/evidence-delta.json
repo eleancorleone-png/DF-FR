@@ -1,0 +1,38 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_ACTUAL_DEVELOPMENT_DESCRIPTION",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "7b45e2759f6cc5037bbaa629496bc0e8cbb87832",
+  "experiment_id": "X05",
+  "base_assets": [
+    "URA-R19-1",
+    "URA-R19-2",
+    "URA-R32-1",
+    "URA-R32-2",
+    "URA-FSR03-2",
+    "URA-BSR06-2",
+    "URA-BSR06-3",
+    "URA-BSR06-4"
+  ],
+  "new_asset_id": "URA-X05-20261227-2",
+  "new_asset_content_hash": "295571698c315df1494468ce0715f0ed999903120a1ba69eddca19bb1468ab3b",
+  "new_source_result_ref": "git:blob:bfd08716d7737c51681a28a87f68eb4ea8dbd126",
+  "raw_result_sha256": "e5cbd9346480b5d2d20a2787ceeb5f11e52c437b8751f8a10026c92a577fae4d",
+  "new_evidence_role": "actual_development_descriptive_observation_research_only",
+  "disposition": "Same-product trade/mark views are correlated; rolling hour lag-one correlation dominated by mechanical overlap; fixed hourly nonoverlap substantially lower in this sample only.",
+  "retained_gaps": [
+    "historic availability UNKNOWN",
+    "no independence or effective N inference",
+    "no p values or confidence intervals, no prediction or strategy efficacy",
+    "previous synthetic X05 limitations retained"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Independent read-only review of frozen code, aggregate result, existing import receipt and hashes; counts and formulas match; no raw data inspection or rerun.",
+  "source_attribution": "Binance Vision https://data.binance.vision/; derived aggregate CC BY-NC-SA 4.0; no raw prices published"
+}

@@ -1,0 +1,67 @@
+{
+  "elapsed_seconds": 1.0405073499999844,
+  "fixed_UTC_hour_nonoverlap_60m": {
+    "adjacent_shared_minute_differences": 0,
+    "cross_source_paired_n": 743,
+    "mark": {
+      "lag1_paired_n": 742,
+      "lag1_pearson": 0.07278035232804814,
+      "n": 743
+    },
+    "trade": {
+      "lag1_paired_n": 742,
+      "lag1_pearson": 0.07502374536042945,
+      "n": 743
+    },
+    "trade_mark_pearson": 0.9994396551466972
+  },
+  "historical_available": "UNKNOWN",
+  "limitations": [
+    "descriptive only; pre-exposed development source, not independent sample or prediction/efficacy",
+    "overlapping 60m windows mechanically share 59/60 minute increments even in IID, not intrinsic market predictability",
+    "same product trade and mark are correlated views, not independent markets; no effective N, p values or CI",
+    "historical available time UNKNOWN, no actual executable price or fill inference"
+  ],
+  "missing_or_imputed": 0,
+  "new_strategy_search": false,
+  "no_OOS_read": true,
+  "raw_rows_public": 0,
+  "real_market_requests": 0,
+  "real_orders": 0,
+  "rolling_60m_step_1m": {
+    "adjacent_shared_minute_differences": 59,
+    "cross_source_paired_n": 44580,
+    "mark": {
+      "lag1_paired_n": 44579,
+      "lag1_pearson": 0.981281900669305,
+      "n": 44580
+    },
+    "trade": {
+      "lag1_paired_n": 44579,
+      "lag1_pearson": 0.9807876358427832,
+      "n": 44580
+    },
+    "trade_mark_pearson": 0.9995009649966354,
+    "window_minute_differences": 60
+  },
+  "same_clock_one_minute": {
+    "absolute_log_basis_bps_median": 0.1023860385540587,
+    "absolute_log_basis_bps_p95": 1.9026976428486697,
+    "mark": {
+      "lag1_paired_n": 44638,
+      "lag1_pearson": -0.03870151418709137,
+      "n": 44639
+    },
+    "same_clock_paired_n": 44639,
+    "trade": {
+      "lag1_paired_n": 44638,
+      "lag1_pearson": -0.061300153615294284,
+      "n": 44639
+    },
+    "trade_mark_pearson": 0.9731125105350718
+  },
+  "source": "Binance Vision BTCUSDT USD-M Jan2026 existing private development archive; CC BY-NC-SA4.0",
+  "source_db_sha256": "73c1baf21c7eb69ffaa441952edfc21dea1534d1aba6698071a8ce9609c5b13e",
+  "source_rows_each": 44640,
+  "status": "SCOPED_ACTUAL_DEVELOPMENT_DEPENDENCE_DESCRIPTION"
+}
