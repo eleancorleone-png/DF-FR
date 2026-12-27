@@ -36,6 +36,8 @@ def _open(path, mode='rw'):
     try:
         if db.execute('PRAGMA application_id').fetchone()[0]!=APP_ID or db.execute('PRAGMA user_version').fetchone()[0]!=VERSION:
             raise TaskError('DATABASE_IDENTITY_MISMATCH')
+        if mode=='rw' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fixture_snapshot_role'").fetchone() is not None:
+            raise TaskError('SNAPSHOT_READ_ONLY')
         yield db
     except sqlite3.Error as exc:
         raise TaskError('DATABASE_ERROR') from exc

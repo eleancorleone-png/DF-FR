@@ -100,3 +100,17 @@ DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s 
 ```
 
 Projection opens read-only SQLite and transactionally reads current counts for task state, claim state, research references and observations. Task receipt/state relational consistency and paginated task metadata checked; no raw payloads. Counts are table counts, not as-of eligible counts or proof of a live process, nor authenticated market/financial facts; full independent source re-audit of optional tables is not performed by the view. Partial schema returns INCONSISTENT; uninitialized/missing fields return null, clearly different from observed zero. Query timestamp is local read time, not independently verified event freshness; actual CPU/billing unknown. No write, no control actions, no server/network, no authorization feature in this function. Pagination uses task-key hash order, not chronology or a global snapshot across calls; exact content verification applies to the selected page only. Owner UI integration still requires separately verified binding to this adapter and correct A/B data scopes/permissions on the existing Site. Stage A original console and frozen tasks unchanged.
+
+## W4-1 same-host synthetic verification snapshot (0.4.0)
+
+Reuse SQLite's online backup API and the earlier single-host integrity/transaction evidence. One newly created exclusive private-local bundle directory with `snapshot.sqlite` and hash/size/count manifest written last. Exact restore to a separately reserved file verifies bytes and structural SQLite integrity/FK/allowed table names/cardinality. Marker `VERIFICATION_ONLY` prevents supported application mutation paths on the copy; the original continues independently. The marker is not authenticated or OS-enforced, and cannot authorize takeover. Neither restored copy nor snapshot can be used as an authority via the current CLI. No automatic deletion or overwrite on failure. An absent/incomplete manifest is not valid. Partial failed output may remain; restore destination publication is not atomic, and the 64MiB verification limit is not a preflight backup allocation bound.
+
+```
+.fixture-venv/bin/df-fr snapshot-create scratch-tasks.sqlite new-fixture-bundle
+.fixture-venv/bin/df-fr snapshot-verify new-fixture-bundle
+.fixture-venv/bin/df-fr snapshot-restore new-fixture-bundle new-verification-copy.sqlite
+.fixture-venv/bin/df-fr runtime-status new-verification-copy.sqlite
+DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s tests -p test_snapshot.py -v
+```
+
+This is not a full semantic integrity audit of each record, authentication, encryption or data privacy guarantee. Only synthetic stores, same underlying host, no network transfer, no syncing live SQLite/WAL. Actual tests show original DB unchanged by snapshot, source continuation *after* snapshot, copy retains old state, no overwrite, corrupted hashes and extra tables refused and supported write APIs refuse copy. No actual concurrent writes during backup, interrupted snapshot publication, physical power loss, real cross-node synchronization, long-running worker takeover, distributed authority or failover/RPO/RTO validation. User device access, data-license terms/permissions and actual storage resources remain separate prerequisites. Do not use `snapshot-restore` to activate a real trading or authoritative worker node. Stage A data and pending OOS have not been touched.

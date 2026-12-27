@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection
+from . import task_store, registry, worker, catalog, projection, snapshot
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -29,6 +29,9 @@ def main(argv=None):
     p=sub.add_parser('catalog-ingest');p.add_argument('database',type=Path);p.add_argument('source_file',type=Path)
     p=sub.add_parser('catalog-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
     p=sub.add_parser('runtime-status');p.add_argument('database',type=Path);p.add_argument('--limit',type=int,default=20);p.add_argument('--after')
+    p=sub.add_parser('snapshot-create');p.add_argument('database',type=Path);p.add_argument('bundle',type=Path)
+    sub.add_parser('snapshot-verify').add_argument('bundle',type=Path)
+    p=sub.add_parser('snapshot-restore');p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path)
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -67,6 +70,12 @@ def main(argv=None):
             out=catalog.observe(ns.database,ns.series,ns.decision_us)
         elif ns.action == 'runtime-status':
             out=projection.project(ns.database,ns.limit,ns.after)
+        elif ns.action == 'snapshot-create':
+            out=snapshot.create(ns.database,ns.bundle)
+        elif ns.action == 'snapshot-verify':
+            out=snapshot.verify(ns.bundle)
+        elif ns.action == 'snapshot-restore':
+            out=snapshot.restore(ns.bundle,ns.destination)
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
@@ -79,7 +88,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:

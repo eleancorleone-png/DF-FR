@@ -1,0 +1,41 @@
+{
+  "schema": "DF_FR_STAGE_B_W4_1_RECEIPT",
+  "status": "PASS_SCOPED_SAME_HOST_SYNTHETIC_VERIFICATION_COPY",
+  "base_commit": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+  "prior_w3_1": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+  "actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "wheel": "df-fr-runtime==0.4.0",
+    "offline_wheel_sha256": "afce167a6c76bfc233021c1eac32e673239d61dd76bd76a2a91f347afd1b6ffd",
+    "tests": 10,
+    "failed": 0,
+    "seconds": 6.125
+  },
+  "controls": [
+    "SQLite online backup API, marked verification-only copy",
+    "manifest SHA size and counts, integrity and FK check",
+    "exclusive no-overwrite local restore",
+    "source file unchanged",
+    "source continues after snapshot, copy remains old",
+    "supported mutation paths refused on marked copies",
+    "copy cannot itself be authority",
+    "tampered manifest/snapshot/missing manifest/unsupported extra table refusal"
+  ],
+  "independent_review": "PASS_SCOPED_SAME_HOST_SYNTHETIC_VERIFICATION_COPY; actual source/result read, no independent rerun",
+  "limits": [
+    "same host only; source progression after snapshot, not concurrent writes during backup",
+    "marker not authenticated/OS role boundary; hash/manifest not encryption or privacy",
+    "structural integrity/table allowlist not complete semantic validation",
+    "max bytes verification bound not preflight allocation, incomplete artifacts retained, restore not atomic publication",
+    "no failover, two host, power loss, actual RPO/RTO, production or authority transfer"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

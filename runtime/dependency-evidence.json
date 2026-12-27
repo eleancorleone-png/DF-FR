@@ -134,5 +134,14 @@
     "existing_projection_blob": "126f56790cdaf3997041d3cacdcc54c27b5a074c",
     "existing_ledger_projection_blob": "7b27206d92c7ab44d43d4b083311530dd67d1946",
     "actual_site_binding": "NOT_RUN"
+  },
+  "w4_1_actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "isolated_runtime_distribution": "df-fr-runtime==0.4.0",
+    "installed_offline": true,
+    "new_dependencies": [],
+    "status": "SCOPED_SAME_HOST_SYNTHETIC_VERIFICATION_COPY",
+    "cross_node_failover": "NOT_RUN"
   }
 }
