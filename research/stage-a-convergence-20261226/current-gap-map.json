@@ -2,7 +2,7 @@
   "schema": "DF_FR_EXISTING_STAGE_A_CONVERGENCE_NAVIGATION",
   "status": "CONVERGENCE_IN_PROGRESS_NOT_ACCEPTED",
   "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
-  "previous_map_ref": "e96cb7449205f6f7d7f45a57591283389060ceba",
+  "previous_map_ref": "3d1cb07baa0753cc22101009a54b9ca3c8b1ed83",
   "actual_convergence_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
   "dimensions": [
     {
@@ -101,26 +101,28 @@
     },
     {
       "id": "M7",
-      "status": "SCOPED_NUMERIC_PASS_FORMAL_HOLD",
-      "observed": "Actual prior 100×120804 native runs; no repeat just for speed.",
-      "remaining": "Same verified market/fee/rule contract, matched cold/warm formal runs and evidence.",
+      "status": "SCOPED_NUMERIC_EVIDENCE_MATCHED_FULL_PANEL_ACTUALLY_RUNNING_FORMAL_HOLD",
+      "observed": "Actual prior 100×120804 native runs; no repeat just for speed. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet.",
+      "remaining": "Await actual finite benchmark output, then independent original PRD evaluation; full historical rule/market semantics remain separate.",
       "refs": [
         "f6450db1bbe530d4aab4890c4f83ce6c8c7866f6",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
         "e728fe08f46fc0da0a1494ff5d84303965a8aa3",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "0d0d904c23512a693f29e33ab396c88a14c5d3d3"
       ]
     },
     {
       "id": "M8",
-      "status": "SCOPED_NUMERIC_PASS_FORMAL_HOLD",
-      "observed": "Prior 1/2/4 native exact, four catalog 100 workloads exact; actual local checkpoint recovery and no dup.",
-      "remaining": "Formal same-workload 1/2/4 cold/warm and isolated failures with full verified market scope.",
+      "status": "SCOPED_NUMERIC_EVIDENCE_MATCHED_FULL_PANEL_ACTUALLY_RUNNING_FORMAL_HOLD",
+      "observed": "Prior 1/2/4 native exact, four catalog 100 workloads exact; actual local checkpoint recovery and no dup. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet.",
+      "remaining": "Await actual finite benchmark output, then independent original PRD evaluation; full historical rule/market semantics remain separate.",
       "refs": [
         "b1e8ec4fe9517a601b01e06639c663f4fcf1d613",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
         "006cb9f89f049def532d05950dbf90fcb9924768",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "0d0d904c23512a693f29e33ab396c88a14c5d3d3"
       ]
     },
     {
@@ -189,15 +191,14 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Actual required new prospective strategy sample frozen 2026-12-27 01:00 to 2027-01-03 01:00 UTC, one scoring scheduled after full end. Original old test arrays loaded annual data, independence unproved, don't open. Historical rule/cost scoped audit complete; same-loader full native performance benchmark source recovered and matched repeats planned. Continue formal original acceptance; no false completion.",
+  "next_independent_work": "Current actual matched benchmark underway, private source recovery exact. Scoring future independent strategy window only after Jan3, other three hypothesis windows after Dec28; no holdout peek. Review remaining seven-domain mobile UI/declared market execution scope and formal end-to-end qualification, not endless component expansion.",
   "convergence_classification": {
     "required_delivery": [
-      "Formal M9 actual supported market-semantic chain and independent L3 (scoped program backend already demonstrated)",
-      "Formal M11 independent seven-domain dynamic data, user interaction and declared permission/connection review; bounded real backend and previous synthetic terminal control established",
-      "Independent frozen sample validation and Stage A end-to-end comprehensive acceptance",
-      "M7/M8 matched formal full workload and M10 applicable four-cap capacity / risk verification",
-      "A declared at-least-one lawful perpetual with applicable historical rule/cost and real source independent scoped calibration; no assumed full queue/impact",
-      "New genuinely unobserved strategy sample comparison; frozen existing policy set before Jan3 target, no new search. Previously frozen risk/carry hypotheses separate."
+      "Original M9/M11 formal comprehensive review (bounded real program backend, integrated negatives, private robotically controlled owner console and dynamic arena verified)",
+      "Actual same-loader full native performance and cold/warm repetitions currently running; M6 declared true annual and risk/context evidence remain scoped",
+      "M5 minimum one declared perpetual applicable dated real rules, conservative independent execution/cost calibration and M10 full-scale risk/capacity scope; no queue truth requirement",
+      "Independent genuine untouched strategy OOS now frozen; prior no-winner stop and separate risk/carry predictive freezes preserved",
+      "Formal end-to-end original nine criteria and real research-state refusal chain independent review; user maintains acceptance boundary"
     ],
     "objective_unknown": [
       "Exact unprovided historic book/matching queue, intra-timestamp actual sequence, real counterfactual fill/impact, precise account-specific fee eligibility and absent past effective rule records; don't infer or silently replace, but only required material facts block declared scope."
