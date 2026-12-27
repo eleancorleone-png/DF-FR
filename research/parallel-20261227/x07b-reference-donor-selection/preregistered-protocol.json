@@ -1,0 +1,36 @@
+{
+  "schema": "DF_FR_X07B_REFERENCE_DONOR_SELECTION_PREREG_V1",
+  "title": "Historical reference donor-selection evaluator transfer",
+  "parent": "X07 research-only / X07a real-real fidelity diagnostic",
+  "scope": "Already-exposed fixed historical reference prices only. No strategy, profit, trading, training, formal qualification, independent OOS, or Stage A change.",
+  "source": {
+    "provider": "Coin Metrics, Inc.",
+    "license": "CC BY-NC 4.0",
+    "source_commit": "f1a36afb962731c387bb03982758ab0103063da5",
+    "BTC_sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+    "ETH_sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+    "reader_commit": "1a4cbddeea94035d3a04517c082b9085ed262050",
+    "reader_sha256": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc",
+    "reader_reuse": "Exact X07a source pin; use read_bytes/read_panel/w1/acf only. No old study run. Data restored privately; raw data and individual anchor distance panel never publicly archived."
+  },
+  "hypothesis": "Does selecting one eligible past scenario donor using both marginal and temporal similarity to a completed recent target window improve combined rank regret in the subsequent, non-overlapping historical target window versus selecting based on marginal distance alone?",
+  "design": {
+    "calendar": "2017 same fixed calibration (364 common log returns and per-asset median absolute scale). 2018–2025 each year exactly four 90-return blocks indexed 0..3 starting Jan1; final 5/6 unused. Same data and source semantics as X07a.",
+    "anchors": "16, year ascending 2018..2025 then BTC, ETH. Anchor is target asset block2; review block3 only becomes visible to retrospective scorer after selection. For each anchor four fixed donors from both assets in blocks0 and1 of that same year, order BTC0,BTC1,ETH0,ETH1. All end before anchor start.",
+    "distances": "Empirical normalized raw-return W1 and absolute gap in abs-return lag1 Pearson rho, as X07a; for each candidate, two metrics vs visible block2 and two vs review block3. Exactly 16*4*2=128 comparisons and 256 distance values, equally available during scoring. No optional extra candidates, features, thresholds, search or re-fit.",
+    "panel": "Private immutable 16x4x4 finite distances (W_visible,T_visible,W_review,T_review). Worker captures at admission with strict exact row order and dimensions, source/reader/protocol/implementation pins, canonical SHA256; no raw prices, individual returns, scaling value, executable code, arbitrary path/module, external I/O. Private task database and panel never publicly transferred. Source reader verifies both pinned raw SHA, git blob, byte size and actual complete dates before extraction. Any failure -> HOLD. Review distances held out of selection logic.",
+    "arms": [
+      "W1_ONLY",
+      "TEMPORAL_ONLY",
+      "JOINT_RANK",
+      "RANDOM_NEGATIVE"
+    ],
+    "rank": "For vector x of four distances, midrank(i)=1+count(x[j]<x[i]-1e-12)+0.5*count(j!=i and abs(x[j]-x[i])<=1e-12), i from 0..3. Strict comparisons equivalent to sign of pairwise difference outside tolerance; no chain-merging ties. W1_ONLY chooses minimum visible W rank, TEMPORAL_ONLY minimum visible T rank, JOINT_RANK min visible W_rank+T_rank; ties choose first candidate in fixed order. Random chooses unsigned first 8 bytes big-endian SHA256 ASCII '2026122707:<year>:<asset>' mod4, candidate order fixed. Each arm sees four visible scores on both axes and retains exactly one; random ignores scores by design. Review label not used by selection.",
+    "primary": "Review joint regret = selected review W rank + selected review T rank − minimum review W_rank+T_rank among same four donors. Primary improvement = mean regret(W1_ONLY)−mean regret(JOINT_RANK), positive favorable. Require all 16 valid anchors. Support only if improvement >=0.50 rank units AND both review per-axis mean ranks JOINT_RANK−W1_ONLY <=0.25. Otherwise NO_SUPPORT; fewer valid -> UNKNOWN/HOLD. No p-value, confidence interval, independent market claim. Do not tune if fail.",
+    "secondary": "Per-arm aggregate mean joint regret and each review rank; pairwise JOINT vs W1 win/tie/loss counts in joint regret; per-axis mean deterioration; report temporal-only/random arms as prespecified comparators, no additional inference. All arms same 4 candidate eval per anchor, 1 retention; logical 64 evaluated candidates per arm, all reuse same actual 256 distances.",
+    "checks": "Hard exact panel shape/order/pins and result schema; selection invariant to any change in review distance matrix (synthetic negative control, no actual new data). Review rank checker recomputes only deterministic finite arithmetic from captured panel, never raw or same historical preprocessor. All rankings sum ten per metric; regret nonnegative. Worker no network and no raw read. Unchanged result on replay; altered receipt and malformed panel rejected. No per-anchor public results."
+  },
+  "decision_scope": "Fixed historical retrospective context-matching evidence, not prediction truth, strategy efficacy, independent OOS, causal rule, actual execution or evidence of generator financial merit. Cross-asset shared market plus within-year common candidates, 16 anchors dependent. Inference only descriptive. Preserve negative result and all limits. X07a already showed rank conflict; this tests whether joint visible selection improves subsequent scenario-match ordering under a non-overlapping target label, a separate question.",
+  "implementation": "Reuse existing task_store/worker/engine/receipt validation; explicit fixed DonorSpec(ExperimentSpec) route, not generic code runner or mutable-family loader. Captured private panel canonical bytes in same task spec; raw inputs prepared once outside worker by pinned reader. Store/claim/commit/replay as existing. Independent implementation of checker on panel. Minimal additive module and narrowly pinned parser/dispatch patch delivered separately. No edits to official Stage A or existing eligibility.",
+  "outputs": "Public fixed protocol/code/aggregate and scope receipt only; no raw files, per-anchor panel or task DB. Private paths not exposed. Release attribution Coin Metrics, Inc., source URL fixed commit CC BY-NC4.0, modifications include fixed date restriction, scaling, empirical distances and aggregate rank statistics. No endorsement."
+}
