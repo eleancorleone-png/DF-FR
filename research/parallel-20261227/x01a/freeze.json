@@ -1,0 +1,42 @@
+{
+  "schema": "DF_FR_X01A_HISTORICAL_DESCRIPTION_FREEZE_V1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "owner_scope_commit": "763d4737853167642a4d5d64ab8e8132c7de6831",
+  "code_sha256": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+  "numpy_version": "2.3.5",
+  "outer_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+  "fixed_manifest_sha256": "e27115d7fc21565898a151063a2d05191c3f05379da81235e8f9ebdc3e2bfa59",
+  "source_reader_commit": "e3e6189cb576e7911f56f1284d20f56cdc0faa82",
+  "reader_git_blobs": {
+    "historical_fast_check.py": "f17dece9243ddf220683067f27723fbec54756df",
+    "historical_archive.py": "c5315ad4f37f816873a72cfa518ab179baf64acb"
+  },
+  "instrument": "BTCUSDT USD-M existing private authorized Binance Vision development",
+  "period": "2026-01-01 00Z to 2026-04-01 00Z minute open half-open; six known price archive members only",
+  "no_frozen_stage_a_read": true,
+  "no_new_market_requests": true,
+  "model_fitting": false,
+  "model_training": false,
+  "no_strategies": true,
+  "real_orders": 0,
+  "question": "Does the one fixed basis-modulated historical descriptive rule reduce absolute next-hour absolute trade-return error relative to a lagged volatility median? Not a market-validated prediction model.",
+  "basis": "median of 60 minute-close absolute log trade/mark basis in bps for completed UTC hour ending at t-1h, with descriptive feature scale m equal to median of hourly basis ending Jan1 01Z through Feb28 23Z (1415 hours); no exposure of m or per-row data",
+  "baseline": "median of 24 absolute nonoverlap trade-close hour log changes in bps, last ending t-1h",
+  "challenge": "base*clip(1+0.25*(b/m-1),0.75,1.25); constants fixed, no outcome-fitting or tuning; refuse invalid or zero m",
+  "target": "abs log trade close t+1h / t in bps, independent hour labels on non-overlap UTC grid; March1 00Z to Apr1 00Z decision time half-open, 744 old exposed targets, last ending Apr1 00Z",
+  "availability": "Actual first published/available time UNKNOWN; lag is hypothetical conservative, not sufficient proof of a live actionable decision.",
+  "primary": "paired MAE improvement mean abs error baseline minus challenger in bps; descriptive 95% circular block bootstrap using 72h chunks, 2000 draws, SeedSequence root 2026122701; fixed practical tolerance 0.1bp: lower>0.1 limited support, upper<−0.1 limited reversal, otherwise UNRESOLVED.",
+  "sensitivities": "24/168h chunks 2000 draws with independent spawned seeds, same underlying paired mean, descriptive interval-direction check only. No extra acceptance threshold.",
+  "scope": "previously exposed historical development, not independent OOS, no causal conclusion, no real or virtual strategy execution or ESA",
+  "source_attribution": "https://data.binance.vision/; Binance Vision CC BY-NC-SA 4.0 on derived aggregate; no original prices/normalizer/predictions published",
+  "terms_checked": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md v1.1 §4.1,4.6,4.7; permitted non-commercial personal research only, no provider model training/strategy development, no external raw distribution",
+  "limitations": [
+    "single product, two correlated views, single previously exposed evaluation month",
+    "circular bootstrap assumes approximate stationarity and very few effective long blocks",
+    "absence of improvement would be limited to this one fixed rule; never tune on March to declare a winner"
+  ],
+  "reader_file_sha256": {
+    "historical_fast_check.py": "b7b98d119a29aeee9cc77bc5bbf68252d0020ab0865225ed3222abb8257e4330",
+    "historical_archive.py": "b96287d1e949bd0435a78cfd464ac5a1bfc2073176c1738c52c36cf15fa2e1e9"
+  }
+}
