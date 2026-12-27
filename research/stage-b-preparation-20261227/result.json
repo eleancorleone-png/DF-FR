@@ -1,0 +1,75 @@
+{
+  "batch_counts": [
+    {
+      "BLOCKED_DEPENDENCY": 3,
+      "COMMITTED": 1
+    },
+    {
+      "BLOCKED_DEPENDENCY": 1,
+      "COMMITTED": 2
+    },
+    {
+      "BLOCKED_DEPENDENCY": 0,
+      "COMMITTED": 1
+    }
+  ],
+  "checks": [
+    "catalog_canonical_two_sources",
+    "three_env_independent_batch_drain",
+    "all_four_receipts_verified_dependency_free_core_and_esa_refused",
+    "seven_domains_and_virtual_ledger_pagination",
+    "verification_copy_all_four_receipts_no_writes"
+  ],
+  "elapsed_seconds": 6.064833271000225,
+  "fast_max_abs_error": 1.1368683772161603e-13,
+  "formal_stage_A": "HOLD",
+  "formal_stage_B": "NOT_RUN",
+  "formal_stage_C": "NOT_AUTHORIZED",
+  "native_callback_count": 2,
+  "no_OOS_read": true,
+  "no_strategy_search": true,
+  "qualified_strategies": 0,
+  "real_market_requests": 0,
+  "real_orders": 0,
+  "receipt_sha256": {
+    "fast": "8fb80e7951be88d8e26fea1cb7deff3945d976041615df09b4d2db7af7233c76",
+    "integer": "d643e26c047c2c65280a0dfc2f2c541b2c44a5b61a259ea90081f89dbe53b5f7",
+    "native": "834ab204bf6fa5f94f1868d80fb0bea96cf373942c15e137f9ddae3f924baa6a",
+    "virtual": "d21e50afa8866cbc7d2806ce14c865efe81b351546a5621511b19f7dd32d70c3"
+  },
+  "snapshot_manifest_counts": {
+    "fixture_bars": 2,
+    "fixture_catalog_meta": 1,
+    "fixture_observations": 4,
+    "fixture_snapshot_role": 1,
+    "fixture_sources": 2,
+    "fixture_worker_claims": 4,
+    "receipts": 4,
+    "research_assets": 4,
+    "research_registry_meta": 1,
+    "research_revocations": 0,
+    "tasks": 4
+  },
+  "status": "PASS_SCOPED_W0_W4_SYNTHETIC_INTEGRATED_WORKFLOW",
+  "store_counts": {
+    "fixture_bars": 2,
+    "fixture_observations": 4,
+    "fixture_sources": 2,
+    "fixture_worker_claims": 4,
+    "receipts": 4,
+    "research_assets": 4,
+    "tasks": 4
+  },
+  "virtual_metrics": {
+    "all_cancels": 4,
+    "end_equity_at_synthetic_mark": "99937.3615",
+    "fee_plus_spread_fraction_initial": "0.000626385",
+    "fee_quote": "61.972",
+    "fill_count": 8,
+    "partial_count": 2,
+    "spread_cost_quote": "0.6665",
+    "submitted_orders": 10,
+    "unfilled_base": "10.663",
+    "zero_fill_cancels": 2
+  }
+}

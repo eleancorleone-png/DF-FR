@@ -1,0 +1,86 @@
+{
+  "schema": "DF_FR_STAGE_B_PREPARED_RUNTIME_CONSOLIDATION",
+  "status": "SCOPED_SYNTHETIC_W0_W4_INTEGRATED_PREPARATION",
+  "runtime_fixed_commit": "3e67cd5020b808398cec81b03c77519f2cd6e14f",
+  "runtime": "0.4.7",
+  "source_readback_match": 41,
+  "previous_integrated_mechanical_tests": {
+    "runtime": "0.4.6",
+    "tests": 135,
+    "failures": 0,
+    "seconds": 91.464
+  },
+  "latest_R1_batch_tests": {
+    "runtime": "0.4.7",
+    "tests": 5,
+    "failures": 0,
+    "seconds": 16.337
+  },
+  "separate_new_integrated_probe": {
+    "actual_elapsed": 6.064833271000225,
+    "checks": 5,
+    "task_receipts": 4,
+    "unique_claims": 4,
+    "research_only_refs": 4,
+    "source_count": 2,
+    "canonical_bars": 2,
+    "observations": 4,
+    "core_native_fast_commits": [
+      1,
+      2,
+      1
+    ],
+    "core_replay_verified": 4,
+    "virtual_submissions": 10,
+    "virtual_fills": 8,
+    "native_observation_callbacks": 2,
+    "fast_fraction_max_abs_error": 1.1368683772161603e-13,
+    "verification_copy_receipts": 4,
+    "copy_write_refused": true,
+    "result_sha256": "9254804295ac00f14aafb5ae328628dca4d172cd2bbb99c2cede59605e8ecca3"
+  },
+  "review": "Independent cold source/result review PASS_SCOPED_SYNTHETIC_INTEGRATED_WORKFLOW; no independent rerun",
+  "references": {
+    "w0": "480906bcc32447e6f72e11839a2dc0803677cb54",
+    "w1_1": "c7068aa0d7f30c7e0b6181ccaef8a406c75be47d",
+    "w1_2": "35fa3354d9feb3a091dce919be2fb4b8a662c059",
+    "w1_3": "ab47506faa9ce707c26647ee57667896d8082ab6",
+    "w1_4": "3e67cd5020b808398cec81b03c77519f2cd6e14f",
+    "w2_1": "c968a6e3b497b1f5fd4858b63aa39c9bb1775e37",
+    "w2_2": "ffa6b166026dc317d40e7c6f4c21c183ae193679",
+    "w2_3": "b510cffaef6bae5006e39e9128ca0056c6718837",
+    "w2_4": "9143ad75eca28d00999c1d5fae5d496427ed35d4",
+    "w2_5": "c6c0ac34a7bb114154229ec29aa1b16e6738388f",
+    "w2_6": "ed51ba6ebc2267a2eaf7777e4b1f1a30f6a83433",
+    "w3_1": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+    "w3_2": "25c58f53b4600377fd177440a7f38f7ef0cf34bd",
+    "w4_1": "4f455af02a23df334f0060851cb0496886b641fc",
+    "ura_delivery": "e9d8e498b9ec8b475939133625c984c5f768c303",
+    "ura_takeover": "56ef571e06ddac29141280df219121a5b40a79b4",
+    "ura_x05": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+    "ura_lookup": "402160291bdca1e600360dac80fbd3ade6378971"
+  },
+  "remaining": [
+    "W2 actual authorized real-market adapter and continuous shadow runtime with real time authority and isolated new window; do not ingest A frozen window or start formal B",
+    "W3 bind existing owner-only v6 Site to authoritative long-running backend after scope/host verified; current site unchanged",
+    "W4 actual two-node failure and unique authority not verified; current authorized designated historical original connection still offline at latest check despite other same-name online sessions; no identity switch or unauthorized original-machine action",
+    "Program background supervision long-worker durable diagnostic state and actual resource availability still unknown; bounded synthetic dispatch is not a deployed daemon",
+    "Historically necessary real cost/rules, frozen OOS, zero strategy eligibility still formal Stage A/G2 HOLD; original acceptance unchanged",
+    "URA X05 new scoped synthetic result only; next X03 only incremental shared multi-intent/capital comparison and true same-place evidence when available; X06 frozen, X01/X02 require new lawful scope/qualification. No mechanical completion or new research gates."
+  ],
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "G2": "HOLD",
+    "qualified_strategies": 0,
+    "real_orders": 0
+  },
+  "existing_PRD_unchanged": true,
+  "ura_five_original_unchanged": true,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0,
+  "site_publication": false
+}
