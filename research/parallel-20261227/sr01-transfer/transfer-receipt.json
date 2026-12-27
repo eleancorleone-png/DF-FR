@@ -1,0 +1,26 @@
+{
+  "status": "READ_ONLY_EXISTING_SR01_TRANSFER",
+  "original_commit": "e1e56d35556a34a4d85fb81e64dd900f40e7c91d",
+  "artifact_sha256": {
+    "check.py": "2401bd10c65a4e273972d5daa66d89813a4e7c8b114904b0387dd4a0644534df",
+    "sources.json": "bac41214161d63b7ecf4170fccb1bb6c063d14ada9baad87d478155c1e4b518f",
+    "results.json": "1c70b5e38c29f31f288a437c9882ed3f26bf46381421f8b16dc2af13f0874494",
+    "sr01.py": "40325ac6c5aa3e781da9a47c004cbf25177c6f7efdc627bcd83e5c43c4579f77",
+    "README.md": "2676076336bfb9c16323a1645d44d327ba885dc0e1bffe520d782c1132ab0465"
+  },
+  "aggregate_checks": 414,
+  "analytic_examples": {
+    "base": 0.2744747081712063,
+    "rare": -0.1380562659846547,
+    "noisy": -0.11333333333333336,
+    "lag": -0.04863627953307385,
+    "cost": 0.05447470817120631,
+    "rare_clean": 0.49999999999999994
+  },
+  "original_experiment_reexecuted": false,
+  "not_preregistered": true,
+  "esa_granted": false,
+  "real_orders": 0,
+  "no_frozen_oos_read": true,
+  "limit": "No per-replica values, independent simulation reproduction or financial validity claimed"
+}
