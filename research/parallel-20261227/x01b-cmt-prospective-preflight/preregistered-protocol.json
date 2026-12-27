@@ -1,0 +1,43 @@
+{
+  "study": "X01b prospective CMT",
+  "status": "PREFLIGHT_ONLY",
+  "source": {
+    "url_month": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=YYYYMM",
+    "parser_sha256": "41575449ac7a6011a318435f8bce214c2ced7cea131b7a4544ee61b3d335e747",
+    "license": "CC0 1.0",
+    "attribution": "U.S. Department of the Treasury, Office of Debt Management",
+    "max_response_bytes": 2097152
+  },
+  "target_dates_et": [
+    "2027-01-04",
+    "2027-05-31"
+  ],
+  "weekday_only": true,
+  "schedule": {
+    "primary": "next UTC date 00:30 inclusive <= actual receipt <01:00",
+    "fallback": "same UTC date 06:30 inclusive <= actual receipt <07:00 only after HTTP200 valid XML missing date entirely",
+    "no_retry": "all other failures/late/crash/duplicate",
+    "max_get": 212,
+    "first_observation": "actual receipt completion UTC, not publication timestamp; no backfill; first immutable complete row only; revisions logged not overwritten",
+    "forecast_freeze": "origin current captured weekday, next fixed weekday target, lock and commit acknowledgement strictly before target 12:00 ET; any future row including incomplete rejects response"
+  },
+  "warmup": "20 mature absolute adjacent-weekday 5Y changes including origin, gap never bridged; first 21 complete adjacent observations minimum",
+  "predictors": {
+    "F": "(5*abs(delta2Y)+3*abs(delta10Y))/8",
+    "P": "abs(delta5Y)",
+    "M": "median last20 mature 5Y absolute changes"
+  },
+  "primary": {
+    "target": "abs next adjacent weekday delta5Y bp",
+    "loss": "absolute error; common targets only",
+    "improvement": "MAE P-F and M-F",
+    "threshold_bp": "1/2",
+    "min_common": 60,
+    "min_weeks_with_valid": 12,
+    "bootstrap": "2000 draws calendar week nonoverlapping blocks including empty weeks, fixed seed 20270105; sample same count blocks with replacement, percentile floor((n-1)*p); 2-week nonoverlap sensitivity seed20270106; no multiplicity claim, joint criterion both lower >=.5; either upper <.5 NOT_SUPPORTED; else UNRESOLVED",
+    "score_earliest_utc": "2027-06-01T07:00:00Z"
+  },
+  "scope": "Reference-curve volatility proxy, temporal prospective holdout only, not IID or market execution, no trading or formal qualification; no overlap with A; no public daily forecast or raw values",
+  "storage": "SQLite private 0700 parent/0600 DB, durable claim before GET, raw BLOB/hash/metadata, forecast immutable payload digest and post-commit acknowledgement, no raw or forecasts stdout",
+  "controls": "only synthetic, current in-memory reopen via serialize/deserialize; disk and actual scheduler NOT_RUN"
+}
