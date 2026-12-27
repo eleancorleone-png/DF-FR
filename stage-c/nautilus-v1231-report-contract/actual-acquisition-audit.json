@@ -1,0 +1,74 @@
+[
+  {
+    "actual_sha256": "8c438e95c275a13df0c0ddb7012c462708b5e99ff3612e36a1b7bd49ab39c216",
+    "actual_size": 189045623,
+    "exact": true,
+    "expected_sha256": "8c438e95c275a13df0c0ddb7012c462708b5e99ff3612e36a1b7bd49ab39c216",
+    "expected_size": 189045623,
+    "filename": "nautilus_trader-1.231.0-cp312-cp312-manylinux_2_35_x86_64.whl"
+  },
+  {
+    "actual_sha256": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437",
+    "actual_size": 202505,
+    "exact": true,
+    "expected_sha256": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437",
+    "expected_size": 202505,
+    "filename": "fsspec-2026.2.0-py3-none-any.whl"
+  },
+  {
+    "actual_sha256": "21995e74b5c598c2e004110ad66ec7f1b8c20bf2bcf3b2de8fd9a3094422d3ff",
+    "actual_size": 225025,
+    "exact": true,
+    "expected_sha256": "21995e74b5c598c2e004110ad66ec7f1b8c20bf2bcf3b2de8fd9a3094422d3ff",
+    "expected_size": 225025,
+    "filename": "msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "actual_sha256": "b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89",
+    "actual_size": 12362693,
+    "exact": true,
+    "expected_sha256": "b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89",
+    "expected_size": 12362693,
+    "filename": "pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "actual_sha256": "764d0be5479842f011feccc6f4bf80454dd944ef16309fceb2b5ae229cf05df3",
+    "actual_size": 27389,
+    "exact": true,
+    "expected_sha256": "764d0be5479842f011feccc6f4bf80454dd944ef16309fceb2b5ae229cf05df3",
+    "expected_size": 27389,
+    "filename": "portion-2.6.1-py3-none-any.whl"
+  },
+  {
+    "actual_sha256": "5168118b2368f48c561afda8020fd79195b1bdb0bdf8086b88442c267a315dc2",
+    "actual_size": 676612,
+    "exact": true,
+    "expected_sha256": "5168118b2368f48c561afda8020fd79195b1bdb0bdf8086b88442c267a315dc2",
+    "expected_size": 676612,
+    "filename": "tqdm-4.68.4-py3-none-any.whl"
+  },
+  {
+    "actual_sha256": "d12acbafe995ee480c8bf6232f794b8237bb9525748bc233fbdde84b2e524c78",
+    "actual_size": 3482556,
+    "exact": false,
+    "expected_sha256": "7b5b1ac819a3f946d3b2ee07f09149578ae76066d70b44df3fa990add49a82e4",
+    "expected_size": 4426307,
+    "filename": "uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "actual_sha256": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0",
+    "actual_size": 29575,
+    "exact": true,
+    "expected_sha256": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0",
+    "expected_size": 29575,
+    "filename": "sortedcontainers-2.4.0-py2.py3-none-any.whl"
+  },
+  {
+    "actual_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "actual_size": 11050,
+    "exact": true,
+    "expected_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "expected_size": 11050,
+    "filename": "six-1.17.0-py2.py3-none-any.whl"
+  }
+]

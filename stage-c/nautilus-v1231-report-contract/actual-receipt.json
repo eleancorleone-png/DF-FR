@@ -1,0 +1,23 @@
+{
+  "status": "HOLD_ACQUISITION_INTEGRITY",
+  "source_commit": "95673cc5d466cd6286cba191ffd1b6fdecc42833",
+  "acquisition_exit": 1,
+  "observed_exception": "AssertionError in prepare.py size and SHA256 check",
+  "files_expected": 9,
+  "files_exact": 8,
+  "failed": "uvloop-0.22.1",
+  "expected_bytes": 4426307,
+  "actual_bytes": 3482556,
+  "expected_sha256": "7b5b1ac819a3f946d3b2ee07f09149578ae76066d70b44df3fa990add49a82e4",
+  "actual_sha256": "d12acbafe995ee480c8bf6232f794b8237bb9525748bc233fbdde84b2e524c78",
+  "reason_for_shorter_file": "UNKNOWN",
+  "install_attempts": 0,
+  "main_typed_report_runs": 0,
+  "actual_type_check": "NOT_RUN",
+  "alternate_source_attempts": 0,
+  "real_orders": 0,
+  "real_funds": false,
+  "account_connections": 0,
+  "market_data_acquisitions": 0,
+  "production_version_selected": false
+}
