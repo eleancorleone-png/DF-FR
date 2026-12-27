@@ -1,0 +1,18 @@
+{
+  "schema": "DF_FR_URA_LOOKUP_SCOPED_READBACK",
+  "status": "PASS_READ_ONLY_URI_RESEARCH_REFERENCE",
+  "base_delivery_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "base_hash_validated": 5,
+  "delta_hash_validated": 2,
+  "base_asset_count": 118,
+  "additive_asset_count": 1,
+  "actual_queries": {
+    "experiments": 10,
+    "assets": 2,
+    "unknown_refused": 1
+  },
+  "independent_review": "fixed source and independent SHA checks 5/5 + 2/2; no rerun; no material blocker",
+  "scope": "research-only read of stored assets; exact fixed manifest consistency not trusted source authority/authentication; no DB/ESA/task/network writes",
+  "source_limitations_preserved": true,
+  "new_fees": 0
+}

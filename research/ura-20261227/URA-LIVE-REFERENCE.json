@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_URA_LIVE_REFERENCE_V1",
+  "delivery_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "scope": "RESEARCH_ONLY_NO_ESA",
+  "base_files": {
+    "URA-ASSETS.jsonl": "136f406672e57b3d7943f63782d916b92ce0fc1002d4dcd764c0b8d8d3803b41",
+    "URA-EVIDENCE-MATRIX.json": "0e5940fffa713467e25526a1bc6d0ff04a770b55c0d0acbb4a611d9312739605",
+    "URA-EXPERIMENT-POOL.json": "8562862f799c599b29d5e958ffb824213a599271c4cc564cd031e417130f70af",
+    "URA-INDEX.json": "6bf97fbff7424225dd8d3db0a33b80d782340836a31325bf264cb0fcbfa0031d",
+    "URA-TRANSFER.md": "dde7bc8e5fc402fcf4fae7c3eb4c1566f9af7102062d23e85c0893d58bbde471"
+  },
+  "additive_deltas": [
+    {
+      "asset_file": "experiments/x05-dependency-peeking-20261227/asset-delta.jsonl",
+      "asset_sha256": "cac12ba24f6f8a37701a5a5a610aae9dd2187d2635b79d6fbce9028614c907f1",
+      "evidence_file": "experiments/x05-dependency-peeking-20261227/evidence-delta.json",
+      "evidence_sha256": "57acc390e194d992a348c47e4f8e5f733d87508642740da79388fd5f8d738cfa",
+      "result_commit": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd"
+    }
+  ],
+  "limits": [
+    "Original base files immutable, additive delta manifests updated explicitly",
+    "Read-only query helper; no automatic registry/task or ESA admission, no new governance",
+    "Local hashes are consistency not signatures; R36 source gap and inherited unreviewed literature unchanged"
+  ]
+}
