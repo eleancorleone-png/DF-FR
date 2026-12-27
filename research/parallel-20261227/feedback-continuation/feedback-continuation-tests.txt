@@ -1,0 +1,13 @@
+test_actual_reopen_no_calculation_no_write (test_feedback_continuation.Continuation.test_actual_reopen_no_calculation_no_write) ... ok
+test_duplicate_and_unobserved_promotions_rejected (test_feedback_continuation.Continuation.test_duplicate_and_unobserved_promotions_rejected) ... ok
+test_missing_parent_or_database_rejected (test_feedback_continuation.Continuation.test_missing_parent_or_database_rejected) ... ok
+test_no_db_effect_across_cli_reopens (test_feedback_continuation.Continuation.test_no_db_effect_across_cli_reopens) ... ok
+test_parent_pending_and_claim_rejected (test_feedback_continuation.Continuation.test_parent_pending_and_claim_rejected) ... ok
+test_tampered_receipt_rejected_even_with_rehashed_result (test_feedback_continuation.Continuation.test_tampered_receipt_rejected_even_with_rehashed_result) ... ok
+test_wrong_pin_rejects_before_db_access (test_feedback_continuation.Continuation.test_wrong_pin_rejects_before_db_access) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.382s
+
+OK
+ACTUAL_DB_SHA256_BEFORE_AFTER e0688c2781487f17d8b68a9c19cad0514b6c8132c9b1d23e5433ec3171ec67ae
