@@ -1,0 +1,13 @@
+test_01_real_cli_unknown_then_linked_posting (__main__.Bound.test_01_real_cli_unknown_then_linked_posting) ... ok
+test_02_abort_atomic_source_and_ledger (__main__.Bound.test_02_abort_atomic_source_and_ledger) ... ok
+test_03_replay_conflict_and_wrong_identity (__main__.Bound.test_03_replay_conflict_and_wrong_identity) ... ok
+test_04_missing_wrong_predecessor (__main__.Bound.test_04_missing_wrong_predecessor) ... ok
+test_05_corrupt_evidence_holds_without_repair (__main__.Bound.test_05_corrupt_evidence_holds_without_repair) ... ok
+test_06_causal_link_gap_holds (__main__.Bound.test_06_causal_link_gap_holds) ... ok
+test_07_duplicate_confirmations_serialized (__main__.Bound.test_07_duplicate_confirmations_serialized) ... ok
+test_08_bound_identity_blocks_standalone_bypass (__main__.Bound.test_08_bound_identity_blocks_standalone_bypass) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.984s
+
+OK

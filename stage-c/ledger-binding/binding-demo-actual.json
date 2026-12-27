@@ -1,0 +1,128 @@
+{
+  "duplicate_confirmation_no_effect": true,
+  "final_private_synthetic_demo_db_sha256": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+  "observations": {
+    "confirmed-source": {
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "balances": {
+        "fee-sink": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 1250
+        },
+        "origin": {
+          "COUPON": -1000,
+          "PAPER": -2000,
+          "STAMP": -30000
+        },
+        "storage": {
+          "COUPON": 250,
+          "PAPER": 550,
+          "STAMP": 0
+        },
+        "wallet": {
+          "COUPON": 750,
+          "PAPER": 1450,
+          "STAMP": 28750
+        }
+      },
+      "confirmed_links": 2,
+      "external_dispatches": 0,
+      "historical_unknown_facts": 1,
+      "ledger_events": 2,
+      "posting_rows": 12,
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING",
+      "source_facts": 3,
+      "status": "BOUND_RECONCILED_SYNTHETIC",
+      "unresolved_unknown_facts": 0
+    },
+    "opening-source": {
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "balances": {
+        "fee-sink": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "origin": {
+          "COUPON": -1000,
+          "PAPER": -2000,
+          "STAMP": -30000
+        },
+        "storage": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "wallet": {
+          "COUPON": 1000,
+          "PAPER": 2000,
+          "STAMP": 30000
+        }
+      },
+      "confirmed_links": 1,
+      "external_dispatches": 0,
+      "historical_unknown_facts": 0,
+      "ledger_events": 1,
+      "posting_rows": 6,
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING",
+      "source_facts": 1,
+      "status": "BOUND_RECONCILED_SYNTHETIC",
+      "unresolved_unknown_facts": 0
+    },
+    "unknown-source": {
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "balances": {
+        "fee-sink": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "origin": {
+          "COUPON": -1000,
+          "PAPER": -2000,
+          "STAMP": -30000
+        },
+        "storage": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "wallet": {
+          "COUPON": 1000,
+          "PAPER": 2000,
+          "STAMP": 30000
+        }
+      },
+      "confirmed_links": 1,
+      "external_dispatches": 0,
+      "historical_unknown_facts": 1,
+      "ledger_events": 1,
+      "posting_rows": 6,
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING",
+      "source_facts": 2,
+      "status": "BOUND_RECONCILED_SYNTHETIC",
+      "unresolved_unknown_facts": 1
+    }
+  },
+  "scope": "Fixed source/receipt facts and artificial ledger in one local transaction, no actual external execution",
+  "status": "PASS_SCOPED_ARTIFICIAL_MOCK_SOURCE_LEDGER_BINDING"
+}

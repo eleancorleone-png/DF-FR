@@ -1,0 +1,65 @@
+{
+  "actual_cli_tests_passed": 8,
+  "actual_test_exit_code": 0,
+  "artifact_sha256": {
+    "README.md": "09eb55c41f5fc5076e6f91e2f3caf9d4c72e53391679f70a554afc7af8cc1e61",
+    "binding-demo-actual.json": "09a609fdd435781f4bd0142022f98d8b45488055233291809119b552d4952953",
+    "bound_ledger.py": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "ledger_mock.py": "9e88537649792af8b210432e23c29a23bc62a803d20102b6e4c1b5492ca5992d",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "3c2fd7bc7daff9433052d0eac07c876fcf4d07f8bda07fe55d4b9c2e25489af0",
+    "run_demo.py": "1007d023f64c183edfaa3fd0f524ee0353598fe8a04704d36bdb595a28c8c89f",
+    "test-actual.log": "e6bc94ee93df3cf1393d884f08d4e938af1910e51c0d2f5240ff34bb35b61ba0",
+    "test_bound_ledger.py": "cbc10ec6ff464baa72d6d03244ee92697e511b4f61df2e2526aee0d45d637792"
+  },
+  "base_artifacts_unchanged": {
+    "artificial-ledger-demo.sqlite": "42f6885902606e54a7039ad996b808fbefe6d8a9f6ab6aaf052834e8f12d1a3c",
+    "ledger-contract-receipt.json": "2e053478b192195da6b32c9d6f4ec1e9a33586acbb8867fc10700dfa6b45d69a",
+    "ledger_mock.py": "82135d92e8257dae48a5e2d10b336a5dd954472da5d930de2b008f6ce727c837",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "dc38474456cebcfca689d707cb08c14c2f8ab23233d5f68ceeab53187798d985"
+  },
+  "base_branch_commit": "edfd99095ea63492c8b553a00af9642c924df65c",
+  "base_source_blobs": {
+    "common": "944a98c1d27526741b2d82bf57be05d96ccb1bec",
+    "ledger": "242a853dda04a4adca4098af1b263cfa44b1caf9",
+    "receipt": "21c46db938be898d928a28ac989ba3f962c6ed3b"
+  },
+  "bound_identity_refuses_standalone_entry": true,
+  "corrupt_source_or_missing_link_hold_no_repair": true,
+  "demo_final": {
+    "balanced_by_unit": {
+      "COUPON": 0,
+      "PAPER": 0,
+      "STAMP": 0
+    },
+    "confirmed_links": 2,
+    "historical_unknown_facts": 1,
+    "ledger_events": 2,
+    "posting_rows": 12,
+    "source_facts": 3,
+    "unresolved_unknown_facts": 0
+  },
+  "duplicate_confirmations_one_link_one_effect": true,
+  "external_dispatches": 0,
+  "frozen_oos_read": false,
+  "legacy_full_experiment_rerun": false,
+  "legacy_minimal_fresh_opening_compatibility": true,
+  "limits": "Fixed synthetic source and ledger relation in one local mock transaction; no actual external acknowledgement/venue/real exposure, production reconciliation, cross-node execution authority or real funds authorization.",
+  "new_fees": false,
+  "new_market_requests": 0,
+  "new_strategy_search": false,
+  "previous_common_source_unchanged_sha256": "d3b7a5f14273b1dd7354c4310cbd7c2b2c2708bd3555c001f53fb19ca86fc552",
+  "private_synthetic_demo_db_sha256": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+  "raw_market_rows_public": 0,
+  "real_account_access": false,
+  "real_funds": false,
+  "real_orders": 0,
+  "replay_no_effect": true,
+  "source_and_posting_atomic_abort": true,
+  "status": "PASS_SCOPED_ARTIFICIAL_MOCK_SOURCE_LEDGER_BINDING",
+  "unittest_reported_seconds": 5.984,
+  "unknown_source_no_additional_postings": true,
+  "unknown_source_unchanged_sha256": "d3b05d15094bb16a8b11b6966c1b677ce09bf3638c79aa8afc31b04d85fabc46",
+  "wrong_hash_target_predecessor_and_duplicate_new_source_refused": true
+}
