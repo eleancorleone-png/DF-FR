@@ -1,0 +1,19 @@
+{
+  "status": "HOLD_CONTINUOUS_HOST_AND_SECOND_NODE_NOT_QUALIFIED",
+  "runtime_anchor": "3e67cd5020b808398cec81b03c77519f2cd6e14f",
+  "synthetic_integrated_evidence": "77b425c5839b945ed5933cd911e48dbcaaab3661",
+  "node_admission_hold": "4254296f581a91316ad43586cb14c825e773271f",
+  "actual_cloud_readonly_check": {
+    "process_1": "codex",
+    "systemd_binary": "257",
+    "systemd_user_supervisor": "UNAVAILABLE",
+    "python": "3.12.16",
+    "new_service_installed": false
+  },
+  "actual_original_node_check": "authorized ordinary writable identity not verified; no writes/transfers/tests",
+  "inference": "Current cloud session can execute authorized computations but no verified OS user supervisor/continuous 24h availability; no claim persistent Stage B deployment. Do not start a service or use a different identity merely to pass a check.",
+  "remaining": "Formal read-only market adapter and legal data window, independent stable runtime host/owner binding and second authorized test node. Existing A time-bound operations unchanged.",
+  "new_fees": 0,
+  "no_OOS_read": true,
+  "real_orders": 0
+}
