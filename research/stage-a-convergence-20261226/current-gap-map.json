@@ -101,28 +101,30 @@
     },
     {
       "id": "M7",
-      "status": "SCOPED_NUMERIC_EVIDENCE_MATCHED_FULL_PANEL_ACTUALLY_RUNNING_FORMAL_HOLD",
-      "observed": "Actual prior 100×120804 native runs; no repeat just for speed. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet.",
-      "remaining": "Await actual finite benchmark output, then independent original PRD evaluation; full historical rule/market semantics remain separate.",
+      "status": "SCOPED_SINGLE_COLD_NUMERIC_PASS_MATCHED_PANEL_INTERRUPTED_FORMAL_HOLD",
+      "observed": "Actual prior 100×120804 native runs; no repeat just for speed. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet. First matched cold pass actually completed 100/100 in 624.59s incl 53,218 independent checks, 0/8,743 cache pages resident before run. Second pass 12/100 exact; execution transport disconnected, final summary absent; private results recovered and verified.",
+      "remaining": "Remaining matched parallel and cold/warm passes unverified; use completed evidence and no blind restart. Historical declared market semantics separate.",
       "refs": [
         "f6450db1bbe530d4aab4890c4f83ce6c8c7866f6",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
         "e728fe08f46fc0da0a1494ff5d84303965a8aa3",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "0d0d904c23512a693f29e33ab396c88a14c5d3d3"
+        "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
+        "dfe283e148f494e669a9539c1cabafbe45926c66"
       ]
     },
     {
       "id": "M8",
-      "status": "SCOPED_NUMERIC_EVIDENCE_MATCHED_FULL_PANEL_ACTUALLY_RUNNING_FORMAL_HOLD",
-      "observed": "Prior 1/2/4 native exact, four catalog 100 workloads exact; actual local checkpoint recovery and no dup. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet.",
-      "remaining": "Await actual finite benchmark output, then independent original PRD evaluation; full historical rule/market semantics remain separate.",
+      "status": "SCOPED_SINGLE_COLD_NUMERIC_PASS_MATCHED_PANEL_INTERRUPTED_FORMAL_HOLD",
+      "observed": "Prior 1/2/4 native exact, four catalog 100 workloads exact; actual local checkpoint recovery and no dup. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet. First matched cold pass actually completed 100/100 in 624.59s incl 53,218 independent checks, 0/8,743 cache pages resident before run. Second pass 12/100 exact; execution transport disconnected, final summary absent; private results recovered and verified.",
+      "remaining": "Remaining matched parallel and cold/warm passes unverified; use completed evidence and no blind restart. Historical declared market semantics separate.",
       "refs": [
         "b1e8ec4fe9517a601b01e06639c663f4fcf1d613",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
         "006cb9f89f049def532d05950dbf90fcb9924768",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "0d0d904c23512a693f29e33ab396c88a14c5d3d3"
+        "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
+        "dfe283e148f494e669a9539c1cabafbe45926c66"
       ]
     },
     {
@@ -191,7 +193,7 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Current actual matched benchmark underway, private source recovery exact. Scoring future independent strategy window only after Jan3, other three hypothesis windows after Dec28; no holdout peek. Review remaining seven-domain mobile UI/declared market execution scope and formal end-to-end qualification, not endless component expansion.",
+  "next_independent_work": "Actual matched benchmark interrupted; preserve and reuse 100 fully audited single-cold cases and 12 second-pass records. Resolve durable execution route before additional matched measurements. Independent OOS only after Jan3; prediction target observations after Dec28. Finish existing seven-domain console scope and declared market qualification; avoid component expansion.",
   "convergence_classification": {
     "required_delivery": [
       "Original M9/M11 formal comprehensive review (bounded real program backend, integrated negatives, private robotically controlled owner console and dynamic arena verified)",
