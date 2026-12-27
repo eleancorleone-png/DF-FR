@@ -1,0 +1,5 @@
+{"id":"SR07-A","type":"derived","claim":"future regret <= search gap + 2 uniform estimation error + 2 uniform shift","scope":"fixed class","source":"THEORY.md"}
+{"id":"SR07-B","type":"diagnostic","optimism":45.69217478,"shift":35.3984375,"residual":-1.194827849,"unit":"bp/96 steps","scope":"SR06 hybrid synthetic selected paths","source":"bridge_summary.csv"}
+{"id":"SR07-C","type":"contrast","pair":"rare fresh 512-128","delta":-0.127929687,"unit":"bp/observation","scope":"fixed synthetic observation budget","source":"contrasts.csv"}
+{"id":"SR07-D","type":"negative","null128_reuse8":0.330810547,"null128_fresh":0.045654297,"scope":"synthetic iid","source":"summary.csv"}
+{"id":"SR07-E","type":"posthoc","stable":0.818920898,"rotated":-0.39197998,"scope":"hard failure transfer minus uniform","source":"failure.csv"}
