@@ -1,0 +1,67 @@
+--- a/df_fr_c/mock_contract.py
++++ b/df_fr_c/mock_contract.py
+@@ -19,6 +19,7 @@
+ LEDGER_APP=0x4446434C
+ BOUND_LEDGER_APP=0x44464342
+ EFFECT_LEDGER_APP=0x44464345
++UNKNOWN_EFFECT_APP=0x44464355
+ VERSION=1
+ NORMAL_SCOPE="STAGE_C_ISOLATED_FIXED_MOCK_NO_FUNDS"
+ UNKNOWN_SCOPE="STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION"
+@@ -26,7 +27,8 @@
+ LEDGER_SCOPE="STAGE_C_FIXED_ARTIFICIAL_LEDGER_ONLY"
+ BOUND_LEDGER_SCOPE="STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING"
+ EFFECT_LEDGER_SCOPE="STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY"
+-SCOPES={NORMAL_APP:NORMAL_SCOPE,UNKNOWN_APP:UNKNOWN_SCOPE,MARKER_APP:MARKER_SCOPE,LEDGER_APP:LEDGER_SCOPE,BOUND_LEDGER_APP:BOUND_LEDGER_SCOPE,EFFECT_LEDGER_APP:EFFECT_LEDGER_SCOPE}
++UNKNOWN_EFFECT_SCOPE="STAGE_C_FIXED_ARTIFICIAL_UNKNOWN_EXACT_EFFECT_ONLY"
++SCOPES={NORMAL_APP:NORMAL_SCOPE,UNKNOWN_APP:UNKNOWN_SCOPE,MARKER_APP:MARKER_SCOPE,LEDGER_APP:LEDGER_SCOPE,BOUND_LEDGER_APP:BOUND_LEDGER_SCOPE,EFFECT_LEDGER_APP:EFFECT_LEDGER_SCOPE,UNKNOWN_EFFECT_APP:UNKNOWN_EFFECT_SCOPE}
+ # All existing numbers are artificial bookkeeping coupon values, not market rules.
+ INITIAL=1000
+ FIXED_PRICE=25
+@@ -97,7 +99,7 @@
+     """Common local transaction/reconcile boundary; archived identities never writable."""
+     need(type(app) is int and app in SCOPES,"MOCK_SCOPE_NOT_SUPPORTED")
+     need(mode in ("ro","rw"),"MOCK_MODE_NOT_SUPPORTED")
+-    need(mode=="ro" or app in (MARKER_APP,LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP),"ARCHIVED_MOCK_WRITE_REFUSED")
++    need(mode=="ro" or app in (MARKER_APP,LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP),"ARCHIVED_MOCK_WRITE_REFUSED")
+     try:
+         db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode="+mode,uri=True,isolation_level=None,timeout=5)
+     except sqlite3.Error:
+--- a/df_fr_c/ledger_mock.py
++++ b/df_fr_c/ledger_mock.py
+@@ -8,7 +8,7 @@
+ import os
+ import re
+ import sqlite3
+-from .mock_contract import (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,LEDGER_SCOPE,VERSION,MAX_INT,ContractError,need,unit,
++from .mock_contract import (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,LEDGER_SCOPE,VERSION,MAX_INT,ContractError,need,unit,
+                            event_row,event_disposition,audit_prefix,transaction,check_integrity)
+ from .ledger_oracle import POSTINGS,BALANCES,REVERSE_LINKS
+ 
+@@ -111,7 +111,7 @@
+ def init(path):return _init_storage(path,LEDGER_APP)
+ 
+ def _init_storage(path,app):
+-    need(app in (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP),'FIXED_LEDGER_IDENTITY_REQUIRED')
++    need(app in (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP),'FIXED_LEDGER_IDENTITY_REQUIRED')
+     fd=os.open(Path(path),os.O_CREAT|os.O_EXCL|os.O_RDWR,0o600);os.close(fd)
+     db=sqlite3.connect(path,isolation_level=None)
+     try:
+@@ -126,7 +126,7 @@
+              PRIMARY KEY(event_id,ordinal));
+            CREATE TABLE balances(mock_account TEXT,unit TEXT,amount INTEGER NOT NULL CHECK(typeof(amount)='integer'),
+              PRIMARY KEY(mock_account,unit));""")
+-        if app in (BOUND_LEDGER_APP,EFFECT_LEDGER_APP):
++        if app in (BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP):
+             db.execute('''CREATE TABLE source_facts(seq INTEGER PRIMARY KEY,source_id TEXT UNIQUE NOT NULL,
+              payload TEXT NOT NULL,payload_sha256 TEXT NOT NULL,receipt TEXT NOT NULL,
+              linked_event TEXT UNIQUE REFERENCES events(event_id))''')
+@@ -139,7 +139,7 @@
+ def _audit(db,profile=DEFAULT_PROFILE):
+     app=db.execute("PRAGMA application_id").fetchone()[0]
+     need((profile is DEFAULT_PROFILE and app in (LEDGER_APP,BOUND_LEDGER_APP)) or
+-         (profile.app==app==EFFECT_LEDGER_APP),'FIXED_LEDGER_PROFILE_IDENTITY_REQUIRED')
++         (profile.app==app and app in (EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP)),'FIXED_LEDGER_PROFILE_IDENTITY_REQUIRED')
+     rows=db.execute('SELECT seq,event_id,payload,payload_sha256,receipt FROM events ORDER BY seq').fetchall()
+     n=audit_prefix(rows,profile.expected())
+     need(db.execute('SELECT reverse_of FROM events ORDER BY seq').fetchall()==[(v,) for v in profile.reverse_links[:n]],
