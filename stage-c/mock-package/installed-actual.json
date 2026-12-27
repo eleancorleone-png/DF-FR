@@ -1,0 +1,222 @@
+{
+  "assertions": 22,
+  "calls": [
+    {
+      "exit": 0,
+      "label": "installed-package-identity",
+      "result": {
+        "entry_points": [
+          [
+            "df-fr-c",
+            "df_fr_c.effect_profile:main"
+          ]
+        ],
+        "in_venv": true,
+        "requires": [],
+        "sha256": {
+          "__init__.py": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea",
+          "bound_ledger.py": "e2abcb49265fe0cd6921f4c7603e361c9c7c9207419eed053f45f94d44ff0e7b",
+          "effect_oracle.py": "df7f154879039cb4922dd20e3715cfc33f73dc485e547a08fa3124658db01ca7",
+          "effect_profile.py": "1717879bd9b1bc37945daad5150a9ed6f4b2108beb95d028a95ec239a0953c04",
+          "ledger_mock.py": "16b78f3e2f9a31d489dbe91f4f1a7fcfa6ab97e64eb4b540e28041c7070883c2",
+          "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+          "mock_contract.py": "96b4ee9ef9b5a284a20591924aaf6415f7ef8457633220974cf50f347b2db436"
+        },
+        "site_packages": true,
+        "version": "0.1.0"
+      },
+      "stdout_sha256": "0fac73ef3a6bbcf3f0b1de226976a88f1d79be9e2bdb3190533782055e671bad"
+    },
+    {
+      "exit": 0,
+      "label": "installed-existing-effect-reconcile",
+      "result": {
+        "available_paper_ticks": 949,
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_paper_ticks": 949,
+        "external_dispatches": 0,
+        "fee_paper_ticks": 1,
+        "holding_coupon_ticks": 2,
+        "ledger_events": 2,
+        "posting_rows": 9,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining_coupon_ticks": 0,
+        "reserve_paper_ticks": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "source_facts": 5,
+        "status": "RECONCILED_FIXED_PROFILE_ONLY"
+      },
+      "stdout_sha256": "42787ad40ece7e67a5ea851dbb5f58e5510a4de93248368b85f90b0adf7d53e1"
+    },
+    {
+      "exit": 2,
+      "label": "installed-wrong-old-app",
+      "result": {
+        "real_orders": 0,
+        "reason": "MOCK_DATABASE_IDENTITY_MISMATCH",
+        "status": "REFUSED"
+      },
+      "stdout_sha256": "572d63b2a05624ae08ac2eb3b5e06d4286808da9c4ae63728ce2e2b2b2d651a1"
+    },
+    {
+      "exit": 2,
+      "label": "installed-absent-db",
+      "result": {
+        "real_orders": 0,
+        "reason": "MOCK_DATABASE_UNAVAILABLE",
+        "status": "REFUSED"
+      },
+      "stdout_sha256": "10278541dfd699f666d8516b7c703fa0d5e49281537b54435a1b43798ce1fded"
+    },
+    {
+      "exit": 0,
+      "label": "installed-bound-old-readonly",
+      "result": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "balances": {
+          "fee-sink": {
+            "COUPON": 0,
+            "PAPER": 0,
+            "STAMP": 1250
+          },
+          "origin": {
+            "COUPON": -1000,
+            "PAPER": -2000,
+            "STAMP": -30000
+          },
+          "storage": {
+            "COUPON": 250,
+            "PAPER": 550,
+            "STAMP": 0
+          },
+          "wallet": {
+            "COUPON": 750,
+            "PAPER": 1450,
+            "STAMP": 28750
+          }
+        },
+        "confirmed_links": 2,
+        "external_dispatches": 0,
+        "historical_unknown_facts": 1,
+        "ledger_events": 2,
+        "posting_rows": 12,
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING",
+        "source_facts": 3,
+        "status": "BOUND_RECONCILED_SYNTHETIC",
+        "unresolved_unknown_facts": 0
+      },
+      "stdout_sha256": "16c24a9f77721e13411650e21dcf9c16c422dd6356799e2e7c896fb3e54f95d3"
+    },
+    {
+      "exit": 0,
+      "label": "installed-standalone-old-readonly",
+      "result": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "balances": {
+          "fee-sink": {
+            "COUPON": 0,
+            "PAPER": 0,
+            "STAMP": 1000
+          },
+          "origin": {
+            "COUPON": -1000,
+            "PAPER": -2000,
+            "STAMP": -30000
+          },
+          "storage": {
+            "COUPON": 200,
+            "PAPER": 500,
+            "STAMP": 0
+          },
+          "wallet": {
+            "COUPON": 800,
+            "PAPER": 1500,
+            "STAMP": 29000
+          }
+        },
+        "events": 4,
+        "postings": 24,
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_ONLY",
+        "status": "ARTIFICIAL_LEDGER_RECONCILED"
+      },
+      "stdout_sha256": "b0e49019e5db221e06dbbb335a30e6e76485ba9fafb8d2258463916ae0140c92"
+    }
+  ],
+  "checks": [
+    "existing private effect DB pinned",
+    "old_bound matches earlier completed fixture",
+    "old_standalone matches earlier completed fixture",
+    "wheel package source exactly reconstructed",
+    "wheel exact expected member allowlist",
+    "zero runtime dependencies and Python bound",
+    "exact existing entrypoint",
+    "wheel pure Python tag",
+    "wheel RECORD covers and verifies all members",
+    "installed-package-identity exit",
+    "actual installed package and source hashes",
+    "installed-existing-effect-reconcile exit",
+    "new installed actual existing DB result exact",
+    "installed-wrong-old-app exit",
+    "wrong app refused",
+    "installed-absent-db exit",
+    "missing DB refused, not created",
+    "installed-bound-old-readonly exit",
+    "installed-standalone-old-readonly exit",
+    "installed-bound-old-readonly old stdout byte-identical",
+    "installed-standalone-old-readonly old stdout byte-identical",
+    "all existing DB hashes unchanged"
+  ],
+  "existing_db_sha256": {
+    "effect": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+    "old_bound": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+    "old_standalone": "42f6885902606e54a7039ad996b808fbefe6d8a9f6ab6aaf052834e8f12d1a3c"
+  },
+  "network_market_requests": 0,
+  "new_costs": false,
+  "new_lifecycle_runs": 0,
+  "package_sha256": {
+    "__init__.py": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea",
+    "bound_ledger.py": "e2abcb49265fe0cd6921f4c7603e361c9c7c9207419eed053f45f94d44ff0e7b",
+    "effect_oracle.py": "df7f154879039cb4922dd20e3715cfc33f73dc485e547a08fa3124658db01ca7",
+    "effect_profile.py": "1717879bd9b1bc37945daad5150a9ed6f4b2108beb95d028a95ec239a0953c04",
+    "ledger_mock.py": "16b78f3e2f9a31d489dbe91f4f1a7fcfa6ab97e64eb4b540e28041c7070883c2",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "96b4ee9ef9b5a284a20591924aaf6415f7ef8457633220974cf50f347b2db436"
+  },
+  "real_funds": false,
+  "real_orders": 0,
+  "status": "PASS_SCOPED_INSTALLED_C_MOCK_PACKAGE_READONLY",
+  "wheel_bytes": 15732,
+  "wheel_members": [
+    "df_fr_c/__init__.py",
+    "df_fr_c/bound_ledger.py",
+    "df_fr_c/effect_oracle.py",
+    "df_fr_c/effect_profile.py",
+    "df_fr_c/ledger_mock.py",
+    "df_fr_c/ledger_oracle.py",
+    "df_fr_c/mock_contract.py",
+    "df_fr_c_mock-0.1.0.dist-info/METADATA",
+    "df_fr_c_mock-0.1.0.dist-info/WHEEL",
+    "df_fr_c_mock-0.1.0.dist-info/entry_points.txt",
+    "df_fr_c_mock-0.1.0.dist-info/top_level.txt",
+    "df_fr_c_mock-0.1.0.dist-info/RECORD"
+  ],
+  "wheel_sha256": "4fd2dd13c915288e08d9e83a62b00c270415a373029a012417aed9eff9553877"
+}

@@ -1,0 +1,69 @@
+{
+  "base_sha256": {
+    "bound_ledger.py": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "ledger_mock.py": "9e88537649792af8b210432e23c29a23bc62a803d20102b6e4c1b5492ca5992d",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "3c2fd7bc7daff9433052d0eac07c876fcf4d07f8bda07fe55d4b9c2e25489af0"
+  },
+  "before_package_import_sha256": {
+    "bound_ledger.py": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "effect_oracle.py": "df7f154879039cb4922dd20e3715cfc33f73dc485e547a08fa3124658db01ca7",
+    "effect_profile.py": "0ad5914de6dc90acbb18359e1f984064a28950bb1813d3dadfbfaabb738c527f",
+    "ledger_mock.py": "3fa2c2be9ede69bb165e4bc222388eb6590f17aa1ed4f7d71e06c171056cf0ad",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "96b4ee9ef9b5a284a20591924aaf6415f7ef8457633220974cf50f347b2db436"
+  },
+  "package_sha256": {
+    "__init__.py": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea",
+    "bound_ledger.py": "e2abcb49265fe0cd6921f4c7603e361c9c7c9207419eed053f45f94d44ff0e7b",
+    "effect_oracle.py": "df7f154879039cb4922dd20e3715cfc33f73dc485e547a08fa3124658db01ca7",
+    "effect_profile.py": "1717879bd9b1bc37945daad5150a9ed6f4b2108beb95d028a95ec239a0953c04",
+    "ledger_mock.py": "16b78f3e2f9a31d489dbe91f4f1a7fcfa6ab97e64eb4b540e28041c7070883c2",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "96b4ee9ef9b5a284a20591924aaf6415f7ef8457633220974cf50f347b2db436"
+  },
+  "profile_sha256": {
+    "effect_oracle.py": "df7f154879039cb4922dd20e3715cfc33f73dc485e547a08fa3124658db01ca7",
+    "effect_profile.py": "0ad5914de6dc90acbb18359e1f984064a28950bb1813d3dadfbfaabb738c527f",
+    "ledger-kernel.patch": "37e420b13eeda61d4184d2d92ab260b2fb84f1402855761d58dfca8aa12c6a47",
+    "mock-contract.patch": "67d419b8c712faf53a5c6795bc773c147c38db2093e2901aa6784d4022d64337"
+  },
+  "pyproject_sha256": "d0e4e5b1efc38df62cf6f25feb7540024b424fe88e7a46f2890705eaef90f8d4",
+  "relative_import_only": {
+    "bound_ledger.py": [
+      [
+        "from mock_contract import",
+        "from .mock_contract import"
+      ],
+      [
+        "import ledger_mock as ledger",
+        "from . import ledger_mock as ledger"
+      ]
+    ],
+    "effect_profile.py": [
+      [
+        "from mock_contract import",
+        "from .mock_contract import"
+      ],
+      [
+        "import ledger_mock as ledger",
+        "from . import ledger_mock as ledger"
+      ],
+      [
+        "from effect_oracle import",
+        "from .effect_oracle import"
+      ]
+    ],
+    "ledger_mock.py": [
+      [
+        "from mock_contract import",
+        "from .mock_contract import"
+      ],
+      [
+        "from ledger_oracle import",
+        "from .ledger_oracle import"
+      ]
+    ]
+  },
+  "status": "FIXED_RECONSTRUCTION_PACKAGE_IMPORTS_ONLY"
+}

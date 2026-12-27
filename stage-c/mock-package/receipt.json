@@ -1,0 +1,43 @@
+{
+  "actual_assertions_passed": 22,
+  "actual_installed_processes": 6,
+  "artifacts_sha256": {
+    "README.md": "5511af34a5fbd7060603245aefe67c44534fa87715f862607b0627a5ac5d408c",
+    "__init__.py": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea",
+    "installed-actual.json": "8d55a631ac0c5999228e4e3b7341c2dfec8c45640148a41f25095bb72edc957c",
+    "pyproject.toml": "d0e4e5b1efc38df62cf6f25feb7540024b424fe88e7a46f2890705eaef90f8d4",
+    "reconstruct-actual.json": "32f74b603a56f7325d3fab00dd1d9c1c2620f3b7c664914e5bc02d387ac4a6d6",
+    "reconstruct_package.py": "8ea26f577fa3f0ef14937ff59eb004888785cd9258e63ecd1faa45b12e27a138",
+    "test_installed_package.py": "338613c333ab970da2072e8793cabc7205a9f59aac07600d620c56daa5b9ad3d"
+  },
+  "build_environment": {
+    "pip": "26.3",
+    "python": "3.12.16",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "build_exit": 0,
+  "build_log_sha256": "3ad43cd6aa9cc68fee2e525e18c6707d522389c883d2f0395c5b79f187f1df35",
+  "fixed_source_ref": "e22f48a50cde55258acbf54a42aac57ccf33ae21",
+  "frozen_data_read": false,
+  "install_exit": 0,
+  "install_log_sha256": "e696c56d089a78a10bd6522a5c92431b9f9521a4bcfec6403c0b32f7b32e8df7",
+  "installed_help_exit": 0,
+  "installed_test_exit": 0,
+  "limits": "Isolated fixed mock package build/install/read-only on one Python host; no new lifecycle, real execution, production authority, cross-host build reproducibility, or Owner deployment.",
+  "market_requests": 0,
+  "new_fees": false,
+  "new_mock_lifecycle_runs": 0,
+  "old_DB_hashes_unchanged": true,
+  "private_wheel": {
+    "bytes": 15732,
+    "filename": "df_fr_c_mock-0.1.0-py3-none-any.whl",
+    "published": false,
+    "sha256": "4fd2dd13c915288e08d9e83a62b00c270415a373029a012417aed9eff9553877"
+  },
+  "real_account_access": false,
+  "real_funds": false,
+  "real_orders": 0,
+  "runtime_dependencies": [],
+  "status": "PASS_SCOPED_INSTALLED_C_MOCK_PACKAGE_READONLY"
+}
