@@ -1,0 +1,48 @@
+{
+  "status": "PARTIAL_HOLD_EXECUTION_SESSION_DISCONNECTED",
+  "observed_utc": "2026-12-27T00:35:40Z",
+  "started_utc": "2026-12-27T00:21:40Z",
+  "last_checkpoint_utc": "2026-12-27T00:33:06Z",
+  "plan_commit": "4afc72de526de889e86cdd24a080cdf42375afea",
+  "runner_commit": "cfc3432bac776e8bd52ae05f4a64a58ff5a5cb8e",
+  "actual_completed_passes": [
+    {
+      "label": "1-cold",
+      "workers": 1,
+      "actual_exact_tasks": 100,
+      "book_callbacks": 12080400,
+      "virtual_orders": 8087,
+      "virtual_fills": 19618,
+      "independent_checks": 53218,
+      "wall_seconds_including_full_audit": 624.5878215,
+      "peak_sampled_rss_kib": 985752,
+      "cache_before_measured_pages": 8743,
+      "cache_before_resident_pages": 0,
+      "numeric_15min_met": true,
+      "failed": 0
+    }
+  ],
+  "partial_pass": {
+    "label": "2-cold",
+    "actual_exact_task_records": 12,
+    "failed_at_last_checkpoint": 0,
+    "full_pass_audit": "NOT_RUN"
+  },
+  "verification": {
+    "logical_output_matches_fixed_prior": 112,
+    "completed_pass_index_exact": true,
+    "terminal_summary_exists": false,
+    "terminal_transport": "disconnected; session recovery timed out",
+    "cause": "UNKNOWN",
+    "private_archive_verified_exact": true,
+    "private_archive_sha256": "0862664be4415fbb903910e9b22a2d3257dbc014e716943203967c7a5582fedc"
+  },
+  "remaining_passes": "2-cold incomplete; all six 4-worker cold/warm passes not run",
+  "matched_parallel_speedup": "UNKNOWN",
+  "M7": "HOLD",
+  "M8": "HOLD",
+  "stage_a": "HOLD",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "qualified_strategies": 0
+}
