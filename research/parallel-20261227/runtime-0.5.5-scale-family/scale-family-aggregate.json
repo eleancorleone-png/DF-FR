@@ -1,0 +1,129 @@
+{
+  "arm_row_fields": [
+    "proposal_ids",
+    "dev_error_counts",
+    "selected_id",
+    "test_error_count_or_minus1_cash",
+    "selected_positive_count",
+    "true_positive_count",
+    "family_feature_sign_agreement"
+  ],
+  "catalog_release": "0.4.0",
+  "esa_granted": false,
+  "financial_inference": false,
+  "joint_scientific_criterion": "NOT_EVALUATED_ENGINEERING_ONLY",
+  "no_frozen_oos_read": true,
+  "profile_sha256": "7c47d1a90e30df0b0c64204bfc6dc1f30e9a3c21fd13a8c93edcb633cf8a6ce6",
+  "real_market_data": false,
+  "real_orders": 0,
+  "replicas_per_world": 4,
+  "resource_counters": {
+    "candidate_scoring_calls": 432,
+    "dev_rows_scored_candidates": 110592,
+    "heldout_selected_forecast_rows": 9216,
+    "priority_keys_per_replica": 64,
+    "unique_generated_dev_test_rows": 6144
+  },
+  "result_sha256": "f74783bdc3d9c4a91dddc343754e216ea409f86505cb365320836e80aabf5526",
+  "scientific_result": false,
+  "seed": 2026122711,
+  "status": "SCOPED_SYNTHETIC_SCALE_PRIOR_ENGINEERING_CHECK",
+  "world_arm_means": {
+    "ALIGNED_SCALE_INVARIANT": {
+      "knowledge": {
+        "abstract_cost_after_utility": 0.1763671875,
+        "constant_test_brier": 0.25,
+        "coverage": 0.501953125,
+        "dimensionless_proposals": 9.0,
+        "family_feature_sign_agreement": 0.5,
+        "rejected_to_constant": 0.0,
+        "score_evaluations": 12.0,
+        "test_brier": 0.19339843749999996
+      },
+      "reversed": {
+        "abstract_cost_after_utility": 0.1763671875,
+        "constant_test_brier": 0.25,
+        "coverage": 0.501953125,
+        "dimensionless_proposals": 2.75,
+        "family_feature_sign_agreement": 0.5,
+        "rejected_to_constant": 0.0,
+        "score_evaluations": 12.0,
+        "test_brier": 0.19339843749999996
+      },
+      "uniform": {
+        "abstract_cost_after_utility": 0.1763671875,
+        "constant_test_brier": 0.25,
+        "coverage": 0.501953125,
+        "dimensionless_proposals": 6.0,
+        "family_feature_sign_agreement": 0.5,
+        "rejected_to_constant": 0.0,
+        "score_evaluations": 12.0,
+        "test_brier": 0.19339843749999996
+      }
+    },
+    "MISMATCH_ABSOLUTE": {
+      "knowledge": {
+        "abstract_cost_after_utility": 0.13173828125,
+        "constant_test_brier": 0.25,
+        "coverage": 0.2939453125,
+        "dimensionless_proposals": 9.0,
+        "family_feature_sign_agreement": 0.25,
+        "rejected_to_constant": 0.5,
+        "score_evaluations": 12.0,
+        "test_brier": 0.21828124999999998
+      },
+      "reversed": {
+        "abstract_cost_after_utility": 0.1974609375,
+        "constant_test_brier": 0.25,
+        "coverage": 0.369140625,
+        "dimensionless_proposals": 1.25,
+        "family_feature_sign_agreement": 0.75,
+        "rejected_to_constant": 0.25,
+        "score_evaluations": 12.0,
+        "test_brier": 0.169609375
+      },
+      "uniform": {
+        "abstract_cost_after_utility": 0.18017578125,
+        "constant_test_brier": 0.25,
+        "coverage": 0.4541015625,
+        "dimensionless_proposals": 5.25,
+        "family_feature_sign_agreement": 0.5,
+        "rejected_to_constant": 0.25,
+        "score_evaluations": 12.0,
+        "test_brier": 0.19763671875
+      }
+    },
+    "NULL": {
+      "knowledge": {
+        "abstract_cost_after_utility": 0.0,
+        "constant_test_brier": 0.25,
+        "coverage": 0.0,
+        "dimensionless_proposals": 10.0,
+        "family_feature_sign_agreement": 0.0,
+        "rejected_to_constant": 1.0,
+        "score_evaluations": 12.0,
+        "test_brier": 0.25
+      },
+      "reversed": {
+        "abstract_cost_after_utility": 0.0,
+        "constant_test_brier": 0.25,
+        "coverage": 0.0,
+        "dimensionless_proposals": 3.0,
+        "family_feature_sign_agreement": 0.0,
+        "rejected_to_constant": 1.0,
+        "score_evaluations": 12.0,
+        "test_brier": 0.25
+      },
+      "uniform": {
+        "abstract_cost_after_utility": 0.0,
+        "constant_test_brier": 0.25,
+        "coverage": 0.0,
+        "dimensionless_proposals": 7.0,
+        "family_feature_sign_agreement": 0.0,
+        "rejected_to_constant": 1.0,
+        "score_evaluations": 12.0,
+        "test_brier": 0.25
+      }
+    }
+  }
+}

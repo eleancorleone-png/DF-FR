@@ -1,13 +1,12 @@
 """Data-only finite catalog; no dynamic import, code loader or arbitrary input.
 
 The reviewed operator-installed data wheel is the admission trust boundary.
-A manifest digest detects changes, not author authenticity. Only the one
-internal integer contract fixture family is implemented; no scientific or
-trading claim. New algorithm families still need separately reviewed code.
+A manifest digest detects changes, not author authenticity. Only explicitly finite internal engineering computation families are implemented;
+no financial research or trading claim. New algorithm families still need separately reviewed code.
 """
 from dataclasses import dataclass
 from hashlib import sha256
-from importlib.metadata import distribution,PackageNotFoundError
+from importlib.metadata import distribution,version,PackageNotFoundError
 import json
 from pathlib import Path,PurePosixPath
 import re
@@ -22,16 +21,48 @@ SCOPE="FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE"
 ADAPTER="fixed_declarative_catalog_fixture_v1"
 FAMILY="builtin_integer_contract_probe_v1"
 IMPLEMENTATION_SHA="cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f"
+CAT_SCHEMA_V2="df-fr/fixed-research-catalog/v0.2"
+CAT_SCOPE_V2="FIXED_DECLARATIVE_RESEARCH_CATALOG_ONLY"
+MINI_FAMILY="scale_prior_small_engineering_v1"
+MINI_SCOPE="FIXED_DECLARATIVE_SCALE_PRIOR_ENGINEERING_CHECK"
+MINI_SCHEMA="df-fr/fixed-catalog-scale-family-spec/v0.1"
+MINI_ADAPTER="fixed_declarative_scale_family_v1"
+MINI_PINS={"catalog_scale_family.py":"14817a00d74654ba8cd936a081b30d8bb10fe72693c7e0ef855ad5576bc1b047",
+ "catalog_scale_family_contract.py":"f8d6de44bc03c381823bd8820ca30cb6ac672b737cdd44bec11027f58b0e00fa",
+ "knowledge_scale_prior.py":"6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+ "research_result_contract.py":"a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7"}
+MINI_IMPLEMENTATION_SHA="87ab346f6401185a683943ca2b2035f32e9d7094ad8fde96b01f623252010040"
+MINI_SEEDS={"SCALE_PRIOR_CHECK_01":2026122711,"SCALE_PRIOR_CHECK_02":2026122712,
+            "SCALE_PRIOR_CHECK_03":2026122713,"SCALE_PRIOR_CHECK_04":2026122714}
 MAX_CATALOG_BYTES=16384
 class ResearchCatalogError(ValueError):pass
 def need(ok,reason):
     if not ok:raise ResearchCatalogError(reason)
-def verify_family():
+def verify_family(family=FAMILY):
     root=Path(__file__).resolve().parent
-    with (root/"catalog_fixture_family.py").open("rb") as f:raw=f.read(65537)
-    need(len(raw)<=65536 and sha256(raw).hexdigest()==IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+    need(family in (FAMILY,MINI_FAMILY),"CATALOG_FAMILY_OR_SCOPE")
+    if family==MINI_FAMILY:
+        need(digest(MINI_PINS)==MINI_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+        pins=MINI_PINS
+    else:pins={"catalog_fixture_family.py":IMPLEMENTATION_SHA}
+    for name,pin in pins.items():
+        with (root/name).open("rb") as f:raw=f.read(65537)
+        need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
 
 def profile(p):
+    if type(p) is dict and p.get("family")==MINI_FAMILY:
+        _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
+        ident=p["experiment_id"]
+        need(type(ident) is str and ident in MINI_SEEDS and p["scope"]==MINI_SCOPE,"CATALOG_MINI_PROFILE_OR_SCOPE")
+        need(type(p["seed"]) is int and p["seed"]==MINI_SEEDS[ident] and p["seed_version"]=="FIXED_SCALE_SEED_SLOTS_V1"
+             and p["budget_version"]=="FIXED_SCALE_SMALL_BUDGET_V1","CATALOG_FIXED_PROFILE_VERSION")
+        _fields(p["parameters"],("replicas_per_world",),"CATALOG_MINI_PARAMETERS")
+        n=p["parameters"]["replicas_per_world"]
+        need(type(n) is int and n in (2,4),"CATALOG_MINI_BUDGET")
+        b={"world_count":3,"replicas_per_world":n,"arm_count":3,"proposal_budget_each_arm":12,
+           "dev_rows":256,"test_rows":256,"candidate_space":64,"candidate_scoring_calls":3*n*3*12}
+        need(canonical(p["budget"])==canonical(b),"CATALOG_BUDGET_MISMATCH")
+        return p
     _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","values"),"CATALOG_PROFILE_FIELDS")
     ident=p["experiment_id"];need(type(ident) is str and re.fullmatch(r"[A-Z][A-Z0-9_]{2,39}",ident) is not None,"CATALOG_PROFILE_ID")
     need(p["family"]==FAMILY and p["scope"]==SCOPE,"CATALOG_FAMILY_OR_SCOPE")
@@ -43,10 +74,11 @@ def profile(p):
 
 def manifest(m):
     _fields(m,("schema","release","scope","profiles"),"CATALOG_FIELDS")
-    need(m["schema"]==CAT_SCHEMA and m["scope"]==SCOPE and type(m["release"]) is str
+    need((m["schema"],m["scope"]) in ((CAT_SCHEMA,SCOPE),(CAT_SCHEMA_V2,CAT_SCOPE_V2)) and type(m["release"]) is str
          and re.fullmatch(r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}",m["release"]) is not None,"CATALOG_IDENTITY")
     rows=m["profiles"];need(type(rows) is list and 1<=len(rows)<=16,"CATALOG_PROFILE_COUNT")
     ids=[profile(p)["experiment_id"] for p in rows]
+    if m["schema"]==CAT_SCHEMA:need(all(p["family"]==FAMILY for p in rows),"CATALOG_V1_FIXTURE_ONLY")
     need(ids==sorted(set(ids)),"CATALOG_PROFILE_ORDER_OR_DUPLICATE")
     need(len(canonical(m))<=MAX_CATALOG_BYTES,"CATALOG_TOO_LARGE")
     return m
@@ -74,7 +106,7 @@ def installed(expected_pin):
         if isinstance(exc,(ResearchCatalogError,ContractError)):raise
         raise ResearchCatalogError("CATALOG_INVALID_JSON") from None
     need(raw==canonical(m) and m["release"]==d.version,"CATALOG_VERSION_OR_CANONICAL_MISMATCH")
-    verify_family()
+    for family in sorted({p["family"] for p in m["profiles"]}):verify_family(family)
     return m
 
 @dataclass(frozen=True)
@@ -84,12 +116,17 @@ class CatalogSpec(ExperimentSpec):
     profile_sha256:str
     manifest_bytes:bytes
     @property
-    def market_id(self):return "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
+    def market_id(self):
+        return "SYNTHETIC.SCALE_PRIOR_ENGINEERING_ONLY" if self.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
     def captured_profile(self):
         m=manifest(json.loads(self.manifest_bytes))
         return find(m,self.experiment_id)
     def plan(self):
         out=super().plan()
+        if self.captured_profile()["family"]==MINI_FAMILY:
+            return {**out,"schema":"df-fr/fixed-catalog-scale-family-plan/v0.1","scope":MINI_SCOPE,
+              "adapter":MINI_ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
+              "profile_sha256":self.profile_sha256,"family":MINI_FAMILY,"scientific_result":False}
         return {**out,"schema":"df-fr/fixed-catalog-contract-fixture-plan/v0.1",
                 "scope":SCOPE,"adapter":ADAPTER,"catalog_sha256":self.catalog_sha256,
                 "catalog_release":self.catalog_release,"profile_sha256":self.profile_sha256,
@@ -101,8 +138,10 @@ def find(m,ident):
     raise ResearchCatalogError("CATALOG_PROFILE_NOT_FOUND")
 
 def obj_for(m,p):
-    return {"schema":SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
-        "branch":"B","scope":SCOPE,"adapter":ADAPTER,"protocol_sha256":digest(p),"implementation_sha256":IMPLEMENTATION_SHA,
+    mini=p["family"]==MINI_FAMILY
+    return {"schema":MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
+        "branch":"B","scope":MINI_SCOPE if mini else SCOPE,"adapter":MINI_ADAPTER if mini else ADAPTER,
+        "protocol_sha256":digest(p),"implementation_sha256":MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
         "seed":p["seed"],"seed_version":p["seed_version"],"budget_version":p["budget_version"],"budget_sha256":digest(p["budget"]),
         "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m}
 
@@ -116,8 +155,8 @@ def parse_obj(o):
 
 def list_installed(catalog_sha):
     m=installed(catalog_sha)
-    return {"status":"FIXED_DATA_CATALOG_LIST","scope":SCOPE,"catalog_release":m["release"],"catalog_sha256":catalog_sha,
-      "profiles":[{"experiment_id":p["experiment_id"],"profile_sha256":digest(p),"family":FAMILY,"budget":p["budget"]} for p in m["profiles"]],
+    return {"status":"FIXED_DATA_CATALOG_LIST","scope":m["scope"],"catalog_release":m["release"],"catalog_sha256":catalog_sha,
+      "profiles":[{"experiment_id":p["experiment_id"],"profile_sha256":digest(p),"family":p["family"],"budget":p["budget"]} for p in m["profiles"]],
       "esa_granted":False,"real_orders":0,"scientific_computation":False}
 
 def freeze(ident,catalog_sha,profile_sha):
@@ -131,16 +170,26 @@ def same_profile(a,b):
         b.experiment_id,b.run_id,b.profile_sha256,b.implementation_sha256,b.budget_sha256)
 
 def wrap(spec,result):
-    return {"status":"COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE",**spec.plan(),"result":result,"result_sha256":digest(result)}
+    status="COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
+    return {"status":status,**spec.plan(),"result":result,"result_sha256":digest(result)}
 
 def validate_captured(spec):
     m=manifest(json.loads(spec.manifest_bytes));p=find(m,spec.experiment_id)
     need(spec==parse_obj(obj_for(m,p)),"CATALOG_CAPTURE_MISMATCH")
-    verify_family();return p
+    verify_family(p["family"]);return p
 
 def run(spec):
     # Compute only the bounded built-in family; data cannot choose a module.
     p=validate_captured(spec)
+    if p["family"]==MINI_FAMILY:
+        try:actual=version("numpy")
+        except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
+        need(actual=="2.3.5","NUMPY_PIN")
+        from .catalog_scale_family import calculate
+        from .catalog_scale_family_contract import validate_result
+        result=calculate(p)
+        need(validate_result(p,result),"CATALOG_MINI_RESULT_CONTRACT")
+        verify_family(MINI_FAMILY);return wrap(spec,result)
     from .catalog_fixture_family import calculate,independent_check
     result=calculate(p["values"])
     need(independent_check(p["values"],result),"CATALOG_FIXTURE_ORACLE")
@@ -149,6 +198,10 @@ def run(spec):
 def verified_receipt(spec,receipt):
     try:
         p=validate_captured(spec)
+        if p["family"]==MINI_FAMILY:
+            from .catalog_scale_family_contract import validate_result
+            result=receipt["result"]
+            return validate_result(p,result) and canonical(receipt)==canonical(wrap(spec,result))
         from .catalog_fixture_family import independent_check
         result=receipt["result"]
         return independent_check(p["values"],result) and canonical(receipt)==canonical(wrap(spec,result))

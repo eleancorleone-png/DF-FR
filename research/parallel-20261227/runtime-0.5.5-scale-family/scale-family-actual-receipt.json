@@ -1,0 +1,209 @@
+{
+  "actual_worker": {
+    "attempted": 1,
+    "commands": 1,
+    "committed": 1,
+    "new_mini02": "listed only; never admitted or executed",
+    "old_fixture_repeat": "ALREADY_ADMITTED",
+    "repeat_batch_attempted": 0,
+    "same_profile_v05": "ALREADY_ADMITTED",
+    "worker_wall_seconds": 0.5325633479999965
+  },
+  "aggregate_sha256": "efcecc869ace90198fb5000018ea47390d54b7ef040a17ca81b0c4f4467edcc1",
+  "approved_scope": "One new small synthetic engineering calculation only; no formal scientific CI, algorithm promotion, financial inference, new qualification.",
+  "base_catalog_blob": "6c5bed8ddb6686c76994da4f4dabcb96b4898761",
+  "base_frozen_knowledge_source": "KNOWLEDGE_PRIOR_SCALE (not X06b), unchanged source sha 6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+  "base_runtime": "0.5.4",
+  "base_source_ref": "research/parallel-20261227 (fixed 0.5.4 source readback)",
+  "budget_sha256": "eda238e61104821371379e0660fc763ca08fb22a716f13c39c309717d355e475",
+  "build_log_sha256": "d31cfac4a901f5a5f3325d306adfebb86ac22786361243c422f097877d576f57",
+  "candidate_runtime": "0.5.5",
+  "catalog_release": "0.4.0",
+  "catalog_sha256": "074fdf8aabe03fce465fbdd670aff35e5c0e36bba0f4a0f1deb88cfc8db7b834",
+  "catalog_sources": {
+    "0.4.0": {
+      "manifest_sha256": "074fdf8aabe03fce465fbdd670aff35e5c0e36bba0f4a0f1deb88cfc8db7b834",
+      "pyproject_sha256": "6044bc5c6f943258abe77ad9bdef915af31f3f082e1038845f6aa6dd961a3fdf"
+    },
+    "0.5.0": {
+      "manifest_sha256": "0e51a7f306cc91e19b842d0fa6fb4eb72d64d89ec4f79c1cf4f447644b36a354",
+      "pyproject_sha256": "1b70d3634e0acabfe56fa39c6735858dc5b0f9f270b3509e9444548989f5ab4c"
+    }
+  },
+  "commands_sha256": "884a733a372b34235a23abf590e7123a3a2dbb851b1856ef5fa2802eaeeeb9a2",
+  "execution_script_sha256": "73a6a2e6c48600cad2c58e5ea2d45828546b8eab3871f2b8faa6093c22054eca",
+  "family_pins": {
+    "catalog_scale_family.py": "14817a00d74654ba8cd936a081b30d8bb10fe72693c7e0ef855ad5576bc1b047",
+    "catalog_scale_family_contract.py": "f8d6de44bc03c381823bd8820ca30cb6ac672b737cdd44bec11027f58b0e00fa",
+    "knowledge_scale_prior.py": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+    "research_result_contract.py": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7"
+  },
+  "heldout_counter_scope": "Contains constant reject/cash forecasts; not number of noncash predictions.",
+  "implementation_sha256": "87ab346f6401185a683943ca2b2035f32e9d7094ad8fde96b01f623252010040",
+  "installed_tests_sha256": "b1c4b0df07df277a0d33ccc1c43994306ac49aa186b93585932afa97997ed9ec",
+  "limits": [
+    "Only predefined seed slots (2026122711\u201314), N=2 or 4, T256/B12/64 candidates, existing three worlds/arms; catalog contains no market data, scripts or arbitrary parameters.",
+    "Reuses previously frozen pure functions unchanged, never calls their original full experiment. Small engineering aggregate deliberately has no inference/CI or winner criterion; cannot establish financial effects.",
+    "Independent compact-row oracle recomputes selection, counts, shared evidence consistency and mean metrics, not the DGP or actual prediction correctness. No source authentication by checksums alone.",
+    "Data-only catalog upgrade does not rebuild the core within this fixed family; future genuinely new method families need independently reviewed built-in code.",
+    "Only local copied logical database with original schema and worker, no second scheduler, no cross-node authority or persistent host proof; current formal Stage B and C real execution not authorized."
+  ],
+  "offline_builds": [
+    {
+      "exit": 0,
+      "path": "./runtime",
+      "seconds": 2.222189345000004
+    },
+    {
+      "exit": 0,
+      "path": "./catalog-build/0.4.0",
+      "seconds": 1.6024665230000323
+    },
+    {
+      "exit": 0,
+      "path": "./catalog-build/0.5.0",
+      "seconds": 1.6331308999999692
+    }
+  ],
+  "old_two_receipts_exact_before_after": true,
+  "original_main_experiment_DB_accessed": false,
+  "original_previous_fixture_DB_sha256": "9ae8404d011483a7dc74cbc46807e09ff393ce26c9b746b71dafd2449919c45a",
+  "original_previous_fixture_DB_unchanged": true,
+  "patch_sha256": "47be762c67f2316398e982f0c49657dc9cca3926cabd92da4698a382440ce03f",
+  "profile_id": "SCALE_PRIOR_CHECK_01",
+  "profile_sha256": "7c47d1a90e30df0b0c64204bfc6dc1f30e9a3c21fd13a8c93edcb633cf8a6ce6",
+  "projection_scope_distinct": "old fixture and scale prior engineering checks shown separately",
+  "resource_counters": {
+    "candidate_scoring_calls": 432,
+    "dev_rows_scored_candidates": 110592,
+    "heldout_selected_forecast_rows": 9216,
+    "priority_keys_per_replica": 64,
+    "unique_generated_dev_test_rows": 6144
+  },
+  "result_bytes": 7943,
+  "result_file_sha256": "f74783bdc3d9c4a91dddc343754e216ea409f86505cb365320836e80aabf5526",
+  "result_sha256": "f74783bdc3d9c4a91dddc343754e216ea409f86505cb365320836e80aabf5526",
+  "scope": "fixed catalog family within same existing logical durable task store; exact copied previous local DB preserved",
+  "seed": 2026122711,
+  "single_logical_DB_counts": {
+    "fixture_worker_claims": 3,
+    "receipts": 3,
+    "research_assets": 0,
+    "tasks": 3
+  },
+  "source_changes": {
+    "pyproject.toml": {
+      "after_sha256": "9789a9ed4279ff1d9191c36ddaa005809f75a2292a636aa1f0dab751cafe4212",
+      "before_sha256": "01f7597ee41cd83e3bc08d6cadce7d2d1836a6361b231950663f7fec292dbcf2"
+    },
+    "src/df_fr_runtime/__init__.py": {
+      "after_sha256": "819020a1cae65e90408ab76f1409ee6f817d2a8e1fbdd40a5e1c8d631c4a3fee",
+      "before_sha256": "c2a53e741470f2669cf593a2245742d46b2df78c18ee7b893f88c53a081b7192"
+    },
+    "src/df_fr_runtime/batch_worker.py": {
+      "after_sha256": "66c1ebb60ff419b8b8e48bbbaff2b6dc7f04b846ab4431a8874d83cd7a760bd7",
+      "before_sha256": "b11edc4d2b37b58019b20a7bf48a161e66f3cf3b8f10fc6aca6f1ea442ebb164"
+    },
+    "src/df_fr_runtime/catalog_scale_family.py": {
+      "after_sha256": "14817a00d74654ba8cd936a081b30d8bb10fe72693c7e0ef855ad5576bc1b047",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/catalog_scale_family_contract.py": {
+      "after_sha256": "f8d6de44bc03c381823bd8820ca30cb6ac672b737cdd44bec11027f58b0e00fa",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/contract.py": {
+      "after_sha256": "6ff86030a0a9528d678c01c3cec570ef95250d8fd30d1c1bdbaf6da72ae8b268",
+      "before_sha256": "235f5cb981af0b8adefd988e8f3503b51764fc27ca5cce3fe2b41e6dc8103240"
+    },
+    "src/df_fr_runtime/projection.py": {
+      "after_sha256": "6abc82a3ab5eb9e1c928b38dc24bf8f90ac49db4430eff8da22560e17e137699",
+      "before_sha256": "d6ca943c96f1d6461087f5a73440d9dc64947f442194e60f5c899a239e8a3af8"
+    },
+    "src/df_fr_runtime/research_catalog.py": {
+      "after_sha256": "a704c5f4c75c630a4f999ed216bf4df42818951f9e8e9874a65853be13909113",
+      "before_sha256": "ae2db61b5597694c6568541eae35811d8c9b3ea0bae532c1d8008158cedb0a7d"
+    }
+  },
+  "spec_sha256": "9d5d0b59de0a8f3b6af0ff6b86ca2a02ac479d26fd0b37126c72d303f0771c12",
+  "status": "SCOPED_ACTUAL_SMALL_SYNTHETIC_SCALE_FAMILY_ENGINEERING_PASS",
+  "strict_scope": {
+    "esa_granted": false,
+    "financial_inference": false,
+    "frozen_OOS_read": false,
+    "previous_large_experiment_reexecuted": false,
+    "real_execution_authorized": false,
+    "real_market_data": false,
+    "real_orders": 0,
+    "scientific_result": false
+  },
+  "task_key": "02894db5f7b333679a6c3e6545055f44fb4b3a1097ed41d69ecb9aa903179005",
+  "tests": {
+    "actual_installed_tests_passed": 7,
+    "legacy_053_receipt": "previous saved result only, exact hash35246254... and original read-only verifier checks, no old main module import/score",
+    "legacy_054_receipts": "actual original two integer receipt readback unchanged, no recompute",
+    "negative_controls": "seed/ID/raw data/path/family/budget/scope/Stage A; duplicate proposal ID, wrong selection, changed aggregate/counter, fake science/ESA, wrong seed; generic submission denied; registry denied",
+    "observed_unittest_seconds": 0.975,
+    "read_sentinels": "c.run/c.installed/engine.run_adapter patched to throw; old captured read still passes; original and new computation modules not imported",
+    "source": "separately observed test command output"
+  },
+  "unchanged_core": {
+    "catalog_fixture_family.py": {
+      "after": "cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f",
+      "before": "cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f"
+    },
+    "engine.py": {
+      "after": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740",
+      "before": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740"
+    },
+    "knowledge_scale_prior.py": {
+      "after": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+      "before": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17"
+    },
+    "registry.py": {
+      "after": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd",
+      "before": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd"
+    },
+    "research_evidence.py": {
+      "after": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d",
+      "before": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d"
+    },
+    "research_experiment.py": {
+      "after": "c93db6a9addbf95ac87af7a00e68028b4a00781424972ba7f60613541e0324d9",
+      "before": "c93db6a9addbf95ac87af7a00e68028b4a00781424972ba7f60613541e0324d9"
+    },
+    "research_result_contract.py": {
+      "after": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7",
+      "before": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7"
+    },
+    "task_store.py": {
+      "after": "665398bf8f4ea2022853a0c929c535cd15b7551f3ff68e9d2c0417fe5b85c364",
+      "before": "665398bf8f4ea2022853a0c929c535cd15b7551f3ff68e9d2c0417fe5b85c364"
+    },
+    "ura_reference.py": {
+      "after": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b",
+      "before": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b"
+    },
+    "worker.py": {
+      "after": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5",
+      "before": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5"
+    }
+  },
+  "wheels": {
+    "df_fr_fixed_research_catalog-0.4.0-py3-none-any.whl": {
+      "bytes": 1943,
+      "data_only": true,
+      "sha256": "ceac3c3848d88df8088eccec04240935b415e06ff4b6fa3d1af38d03e68686bf"
+    },
+    "df_fr_fixed_research_catalog-0.5.0-py3-none-any.whl": {
+      "bytes": 1966,
+      "data_only": true,
+      "sha256": "b2f779a672057b78623eb74009b45674ddc3a40c6d5385f49d85cdd913a5781a"
+    },
+    "df_fr_runtime-0.5.5-py3-none-any.whl": {
+      "bytes": 88729,
+      "data_only": false,
+      "sha256": "f69d7607865c0cab1b3e881aec8e699b760d7d803e6dea3aa2531ca5150391fe"
+    }
+  }
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "df-fr-runtime"
-version = "0.5.4"
+version = "0.5.5"
 description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA and capture metadata)"
 requires-python = ">=3.12,<3.14"
 dependencies = []

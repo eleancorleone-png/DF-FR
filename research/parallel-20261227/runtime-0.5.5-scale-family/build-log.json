@@ -1,0 +1,23 @@
+[
+  {
+    "exit": 0,
+    "path": "./runtime",
+    "seconds": 2.222189345000004,
+    "stderr": "",
+    "stdout": "Processing ./runtime\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: df-fr-runtime\n  Building wheel for df-fr-runtime (pyproject.toml): started\n  Building wheel for df-fr-runtime (pyproject.toml): finished with status 'done'\n  Created wheel for df-fr-runtime: filename=df_fr_runtime-0.5.5-py3-none-any.whl size=88729 sha256=f69d7607865c0cab1b3e881aec8e699b760d7d803e6dea3aa2531ca5150391fe\n  Stored in directory: /tmp/pip-ephem-wheel-cache-jx4jrx9c/wheels/df/5a/dd/ad0e96da92eff8e6c1e5b3704185671b90d52cb6876ef463ac\nSuccessfully built df-fr-runtime\n"
+  },
+  {
+    "exit": 0,
+    "path": "./catalog-build/0.4.0",
+    "seconds": 1.6024665230000323,
+    "stderr": "",
+    "stdout": "Processing ./catalog-build/0.4.0\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: df-fr-fixed-research-catalog\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): started\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): finished with status 'done'\n  Created wheel for df-fr-fixed-research-catalog: filename=df_fr_fixed_research_catalog-0.4.0-py3-none-any.whl size=1943 sha256=ceac3c3848d88df8088eccec04240935b415e06ff4b6fa3d1af38d03e68686bf\n  Stored in directory: /tmp/pip-ephem-wheel-cache-j_0yco7x/wheels/ac/f3/9e/14ddca0cdfc22c24a537e3dd3f114ee85310a6f120566cb466\nSuccessfully built df-fr-fixed-research-catalog\n"
+  },
+  {
+    "exit": 0,
+    "path": "./catalog-build/0.5.0",
+    "seconds": 1.6331308999999692,
+    "stderr": "",
+    "stdout": "Processing ./catalog-build/0.5.0\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: df-fr-fixed-research-catalog\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): started\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): finished with status 'done'\n  Created wheel for df-fr-fixed-research-catalog: filename=df_fr_fixed_research_catalog-0.5.0-py3-none-any.whl size=1966 sha256=b2f779a672057b78623eb74009b45674ddc3a40c6d5385f49d85cdd913a5781a\n  Stored in directory: /tmp/pip-ephem-wheel-cache-fiwkma63/wheels/32/a2/86/c9e09f6440b250a9a5dbd9cc47dd5e86219c9fa7c46821c8ab\nSuccessfully built df-fr-fixed-research-catalog\n"
+  }
+]

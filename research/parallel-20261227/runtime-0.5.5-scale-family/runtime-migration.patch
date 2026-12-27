@@ -1,0 +1,388 @@
+--- a/runtime/pyproject.toml
++++ b/runtime/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.4"
++version = "0.5.5"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA and capture metadata)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/runtime/src/df_fr_runtime/__init__.py
++++ b/runtime/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.4"
++__version__ = "0.5.5"
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_scale_family.py
+@@ -0,0 +1,49 @@
++"""Finite engineering calculation using the previously frozen scale-prior primitives.
++
++Does not call the original full run_experiment or alter its globals. Synthetic
++only, small frozen profile, no confidence intervals, qualification, strategy,
++market data, account, external I/O or network.
++"""
++import math
++import numpy as np
++
++def calculate(profile):
++    from . import knowledge_scale_prior as prior
++    if np.__version__!="2.3.5" or (prior.T,prior.B,len(prior.CANDIDATES))!=(256,12,64):
++        raise ValueError("FIXED_SCALE_FAMILY_DEPENDENCY")
++    n=profile["parameters"]["replicas_per_world"];seed=profile["seed"]
++    rows=[];seeds=np.random.SeedSequence(seed).spawn(3*n)
++    for wi,world in enumerate(prior.WORLDS):
++        for i in range(n):
++            pseed,dseed,tseed,sseed=seeds[wi*n+i].spawn(4)
++            rng=np.random.default_rng(pseed)
++            plant=(1 if world=="MISMATCH_ABSOLUTE" else 0,int(rng.integers(4)),
++                   float(rng.choice([-.6,-.4,.4,.6])),int(rng.choice([-1,1])))
++            dev=prior._data(dseed,world,plant,False)
++            test=prior._data(tseed,world,plant,True)
++            srng=np.random.default_rng(sseed);priorities=-np.log(np.maximum(srng.random(64),np.finfo(float).tiny))
++            arms={}
++            for arm in prior.ARMS:
++                cid,ids,errors=prior._search(arm,priorities,dev)
++                if cid<0:te=-1;pos=tp=0
++                else:
++                    signal=prior._signal(test[0],prior.CANDIDATES[cid])
++                    te=int(np.count_nonzero(signal!=test[1]));pos=int(np.count_nonzero(signal))
++                    tp=int(np.count_nonzero(signal & (test[1]==1)))
++                agree=bool(cid>=0 and world!="NULL" and
++                    (prior.CANDIDATES[cid][0],prior.CANDIDATES[cid][1],prior.CANDIDATES[cid][3])==(plant[0],plant[1],plant[3]))
++                arms[arm]=[ids,errors,cid,te,pos,tp,agree]
++            rows.append({"world":world,"replica":i,"plant":list(plant) if world!="NULL" else None,"arms":arms})
++    aggregate={}
++    for world in prior.WORLDS:
++        group=[r for r in rows if r["world"]==world]
++        aggregate[world]={}
++        for arm in prior.ARMS:
++            m=[prior.row_metrics(r["arms"][arm]) for r in group]
++            aggregate[world][arm]={k:float(math.fsum(v[k] for v in m)/n) for k in m[0]}
++    return {"status":"SCOPED_SYNTHETIC_SCALE_PRIOR_ENGINEERING_CHECK","seed":seed,"replicas_per_world":n,
++       "arm_row_fields":list(prior.ARM_FIELDS),"replicas":rows,"world_arm_means":aggregate,
++       "resource_counters":{"candidate_scoring_calls":3*n*3*12,"dev_rows_scored_candidates":3*n*3*12*256,
++          "heldout_selected_forecast_rows":3*n*3*256,"unique_generated_dev_test_rows":3*n*2*256,"priority_keys_per_replica":64},
++       "scientific_result":False,"financial_inference":False,"joint_scientific_criterion":"NOT_EVALUATED_ENGINEERING_ONLY",
++       "real_market_data":False,"real_orders":0,"esa_granted":False,"no_frozen_oos_read":True}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_scale_family_contract.py
+@@ -0,0 +1,30 @@
++"""Independent bounded row arithmetic; imports neither NumPy nor calculation."""
++import math
++from fractions import Fraction
++from .contract import canonical
++from .research_result_contract import check_row,fields,need,close,mean,WORLDS,ARMS,ROW_FIELDS,METRICS
++
++TOP=("status","seed","replicas_per_world","arm_row_fields","replicas","world_arm_means","resource_counters",
++     "scientific_result","financial_inference","joint_scientific_criterion","real_market_data","real_orders","esa_granted","no_frozen_oos_read")
++def validate_result(profile,r):
++    try:
++        fields(r,TOP);need(len(canonical(r))<=131072)
++        n=profile["parameters"]["replicas_per_world"];seed=profile["seed"]
++        need(type(r["seed"]) is int and r["seed"]==seed and type(r["replicas_per_world"]) is int and r["replicas_per_world"]==n)
++        need(r["status"]=="SCOPED_SYNTHETIC_SCALE_PRIOR_ENGINEERING_CHECK" and r["arm_row_fields"]==ROW_FIELDS)
++        need(r["scientific_result"] is False and r["financial_inference"] is False and r["joint_scientific_criterion"]=="NOT_EVALUATED_ENGINEERING_ONLY")
++        need(r["real_market_data"] is False and type(r["real_orders"]) is int and r["real_orders"]==0
++             and r["esa_granted"] is False and r["no_frozen_oos_read"] is True)
++        expected={"candidate_scoring_calls":3*n*3*12,"dev_rows_scored_candidates":3*n*3*12*256,
++          "heldout_selected_forecast_rows":3*n*3*256,"unique_generated_dev_test_rows":3*n*2*256,"priority_keys_per_replica":64}
++        need(canonical(r["resource_counters"])==canonical(expected))
++        rows=r["replicas"];need(type(rows) is list and len(rows)==3*n)
++        fields(r["world_arm_means"],WORLDS)
++        for wi,world in enumerate(WORLDS):
++            checked=[check_row(rows[wi*n+i],world,i) for i in range(n)]
++            group=r["world_arm_means"][world];fields(group,ARMS)
++            for arm in ARMS:
++                fields(group[arm],METRICS)
++                for metric in METRICS:close(group[arm][metric],mean([x[arm][metric] for x in checked]))
++        return True
++    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,RecursionError):return False
+--- a/runtime/src/df_fr_runtime/research_catalog.py
++++ b/runtime/src/df_fr_runtime/research_catalog.py
+@@ -1,13 +1,12 @@
+ """Data-only finite catalog; no dynamic import, code loader or arbitrary input.
+ 
+ The reviewed operator-installed data wheel is the admission trust boundary.
+-A manifest digest detects changes, not author authenticity. Only the one
+-internal integer contract fixture family is implemented; no scientific or
+-trading claim. New algorithm families still need separately reviewed code.
++A manifest digest detects changes, not author authenticity. Only explicitly finite internal engineering computation families are implemented;
++no financial research or trading claim. New algorithm families still need separately reviewed code.
+ """
+ from dataclasses import dataclass
+ from hashlib import sha256
+-from importlib.metadata import distribution,PackageNotFoundError
++from importlib.metadata import distribution,version,PackageNotFoundError
+ import json
+ from pathlib import Path,PurePosixPath
+ import re
+@@ -22,16 +21,48 @@
+ ADAPTER="fixed_declarative_catalog_fixture_v1"
+ FAMILY="builtin_integer_contract_probe_v1"
+ IMPLEMENTATION_SHA="cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f"
++CAT_SCHEMA_V2="df-fr/fixed-research-catalog/v0.2"
++CAT_SCOPE_V2="FIXED_DECLARATIVE_RESEARCH_CATALOG_ONLY"
++MINI_FAMILY="scale_prior_small_engineering_v1"
++MINI_SCOPE="FIXED_DECLARATIVE_SCALE_PRIOR_ENGINEERING_CHECK"
++MINI_SCHEMA="df-fr/fixed-catalog-scale-family-spec/v0.1"
++MINI_ADAPTER="fixed_declarative_scale_family_v1"
++MINI_PINS={"catalog_scale_family.py":"14817a00d74654ba8cd936a081b30d8bb10fe72693c7e0ef855ad5576bc1b047",
++ "catalog_scale_family_contract.py":"f8d6de44bc03c381823bd8820ca30cb6ac672b737cdd44bec11027f58b0e00fa",
++ "knowledge_scale_prior.py":"6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
++ "research_result_contract.py":"a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7"}
++MINI_IMPLEMENTATION_SHA="87ab346f6401185a683943ca2b2035f32e9d7094ad8fde96b01f623252010040"
++MINI_SEEDS={"SCALE_PRIOR_CHECK_01":2026122711,"SCALE_PRIOR_CHECK_02":2026122712,
++            "SCALE_PRIOR_CHECK_03":2026122713,"SCALE_PRIOR_CHECK_04":2026122714}
+ MAX_CATALOG_BYTES=16384
+ class ResearchCatalogError(ValueError):pass
+ def need(ok,reason):
+     if not ok:raise ResearchCatalogError(reason)
+-def verify_family():
++def verify_family(family=FAMILY):
+     root=Path(__file__).resolve().parent
+-    with (root/"catalog_fixture_family.py").open("rb") as f:raw=f.read(65537)
+-    need(len(raw)<=65536 and sha256(raw).hexdigest()==IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
++    need(family in (FAMILY,MINI_FAMILY),"CATALOG_FAMILY_OR_SCOPE")
++    if family==MINI_FAMILY:
++        need(digest(MINI_PINS)==MINI_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
++        pins=MINI_PINS
++    else:pins={"catalog_fixture_family.py":IMPLEMENTATION_SHA}
++    for name,pin in pins.items():
++        with (root/name).open("rb") as f:raw=f.read(65537)
++        need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+ 
+ def profile(p):
++    if type(p) is dict and p.get("family")==MINI_FAMILY:
++        _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
++        ident=p["experiment_id"]
++        need(type(ident) is str and ident in MINI_SEEDS and p["scope"]==MINI_SCOPE,"CATALOG_MINI_PROFILE_OR_SCOPE")
++        need(type(p["seed"]) is int and p["seed"]==MINI_SEEDS[ident] and p["seed_version"]=="FIXED_SCALE_SEED_SLOTS_V1"
++             and p["budget_version"]=="FIXED_SCALE_SMALL_BUDGET_V1","CATALOG_FIXED_PROFILE_VERSION")
++        _fields(p["parameters"],("replicas_per_world",),"CATALOG_MINI_PARAMETERS")
++        n=p["parameters"]["replicas_per_world"]
++        need(type(n) is int and n in (2,4),"CATALOG_MINI_BUDGET")
++        b={"world_count":3,"replicas_per_world":n,"arm_count":3,"proposal_budget_each_arm":12,
++           "dev_rows":256,"test_rows":256,"candidate_space":64,"candidate_scoring_calls":3*n*3*12}
++        need(canonical(p["budget"])==canonical(b),"CATALOG_BUDGET_MISMATCH")
++        return p
+     _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","values"),"CATALOG_PROFILE_FIELDS")
+     ident=p["experiment_id"];need(type(ident) is str and re.fullmatch(r"[A-Z][A-Z0-9_]{2,39}",ident) is not None,"CATALOG_PROFILE_ID")
+     need(p["family"]==FAMILY and p["scope"]==SCOPE,"CATALOG_FAMILY_OR_SCOPE")
+@@ -43,10 +74,11 @@
+ 
+ def manifest(m):
+     _fields(m,("schema","release","scope","profiles"),"CATALOG_FIELDS")
+-    need(m["schema"]==CAT_SCHEMA and m["scope"]==SCOPE and type(m["release"]) is str
++    need((m["schema"],m["scope"]) in ((CAT_SCHEMA,SCOPE),(CAT_SCHEMA_V2,CAT_SCOPE_V2)) and type(m["release"]) is str
+          and re.fullmatch(r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}",m["release"]) is not None,"CATALOG_IDENTITY")
+     rows=m["profiles"];need(type(rows) is list and 1<=len(rows)<=16,"CATALOG_PROFILE_COUNT")
+     ids=[profile(p)["experiment_id"] for p in rows]
++    if m["schema"]==CAT_SCHEMA:need(all(p["family"]==FAMILY for p in rows),"CATALOG_V1_FIXTURE_ONLY")
+     need(ids==sorted(set(ids)),"CATALOG_PROFILE_ORDER_OR_DUPLICATE")
+     need(len(canonical(m))<=MAX_CATALOG_BYTES,"CATALOG_TOO_LARGE")
+     return m
+@@ -74,7 +106,7 @@
+         if isinstance(exc,(ResearchCatalogError,ContractError)):raise
+         raise ResearchCatalogError("CATALOG_INVALID_JSON") from None
+     need(raw==canonical(m) and m["release"]==d.version,"CATALOG_VERSION_OR_CANONICAL_MISMATCH")
+-    verify_family()
++    for family in sorted({p["family"] for p in m["profiles"]}):verify_family(family)
+     return m
+ 
+ @dataclass(frozen=True)
+@@ -84,12 +116,17 @@
+     profile_sha256:str
+     manifest_bytes:bytes
+     @property
+-    def market_id(self):return "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
++    def market_id(self):
++        return "SYNTHETIC.SCALE_PRIOR_ENGINEERING_ONLY" if self.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
+     def captured_profile(self):
+         m=manifest(json.loads(self.manifest_bytes))
+         return find(m,self.experiment_id)
+     def plan(self):
+         out=super().plan()
++        if self.captured_profile()["family"]==MINI_FAMILY:
++            return {**out,"schema":"df-fr/fixed-catalog-scale-family-plan/v0.1","scope":MINI_SCOPE,
++              "adapter":MINI_ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
++              "profile_sha256":self.profile_sha256,"family":MINI_FAMILY,"scientific_result":False}
+         return {**out,"schema":"df-fr/fixed-catalog-contract-fixture-plan/v0.1",
+                 "scope":SCOPE,"adapter":ADAPTER,"catalog_sha256":self.catalog_sha256,
+                 "catalog_release":self.catalog_release,"profile_sha256":self.profile_sha256,
+@@ -101,8 +138,10 @@
+     raise ResearchCatalogError("CATALOG_PROFILE_NOT_FOUND")
+ 
+ def obj_for(m,p):
+-    return {"schema":SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
+-        "branch":"B","scope":SCOPE,"adapter":ADAPTER,"protocol_sha256":digest(p),"implementation_sha256":IMPLEMENTATION_SHA,
++    mini=p["family"]==MINI_FAMILY
++    return {"schema":MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
++        "branch":"B","scope":MINI_SCOPE if mini else SCOPE,"adapter":MINI_ADAPTER if mini else ADAPTER,
++        "protocol_sha256":digest(p),"implementation_sha256":MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
+         "seed":p["seed"],"seed_version":p["seed_version"],"budget_version":p["budget_version"],"budget_sha256":digest(p["budget"]),
+         "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m}
+ 
+@@ -116,8 +155,8 @@
+ 
+ def list_installed(catalog_sha):
+     m=installed(catalog_sha)
+-    return {"status":"FIXED_DATA_CATALOG_LIST","scope":SCOPE,"catalog_release":m["release"],"catalog_sha256":catalog_sha,
+-      "profiles":[{"experiment_id":p["experiment_id"],"profile_sha256":digest(p),"family":FAMILY,"budget":p["budget"]} for p in m["profiles"]],
++    return {"status":"FIXED_DATA_CATALOG_LIST","scope":m["scope"],"catalog_release":m["release"],"catalog_sha256":catalog_sha,
++      "profiles":[{"experiment_id":p["experiment_id"],"profile_sha256":digest(p),"family":p["family"],"budget":p["budget"]} for p in m["profiles"]],
+       "esa_granted":False,"real_orders":0,"scientific_computation":False}
+ 
+ def freeze(ident,catalog_sha,profile_sha):
+@@ -131,16 +170,26 @@
+         b.experiment_id,b.run_id,b.profile_sha256,b.implementation_sha256,b.budget_sha256)
+ 
+ def wrap(spec,result):
+-    return {"status":"COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE",**spec.plan(),"result":result,"result_sha256":digest(result)}
++    status="COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
++    return {"status":status,**spec.plan(),"result":result,"result_sha256":digest(result)}
+ 
+ def validate_captured(spec):
+     m=manifest(json.loads(spec.manifest_bytes));p=find(m,spec.experiment_id)
+     need(spec==parse_obj(obj_for(m,p)),"CATALOG_CAPTURE_MISMATCH")
+-    verify_family();return p
++    verify_family(p["family"]);return p
+ 
+ def run(spec):
+     # Compute only the bounded built-in family; data cannot choose a module.
+     p=validate_captured(spec)
++    if p["family"]==MINI_FAMILY:
++        try:actual=version("numpy")
++        except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
++        need(actual=="2.3.5","NUMPY_PIN")
++        from .catalog_scale_family import calculate
++        from .catalog_scale_family_contract import validate_result
++        result=calculate(p)
++        need(validate_result(p,result),"CATALOG_MINI_RESULT_CONTRACT")
++        verify_family(MINI_FAMILY);return wrap(spec,result)
+     from .catalog_fixture_family import calculate,independent_check
+     result=calculate(p["values"])
+     need(independent_check(p["values"],result),"CATALOG_FIXTURE_ORACLE")
+@@ -149,6 +198,10 @@
+ def verified_receipt(spec,receipt):
+     try:
+         p=validate_captured(spec)
++        if p["family"]==MINI_FAMILY:
++            from .catalog_scale_family_contract import validate_result
++            result=receipt["result"]
++            return validate_result(p,result) and canonical(receipt)==canonical(wrap(spec,result))
+         from .catalog_fixture_family import independent_check
+         result=receipt["result"]
+         return independent_check(p["values"],result) and canonical(receipt)==canonical(wrap(spec,result))
+--- a/runtime/src/df_fr_runtime/contract.py
++++ b/runtime/src/df_fr_runtime/contract.py
+@@ -107,7 +107,7 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
+-    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-catalog-contract-fixture-spec/v0.1':
++    if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1'):
+         from .research_catalog import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-research-experiment-spec/v0.1':
+--- a/runtime/src/df_fr_runtime/batch_worker.py
++++ b/runtime/src/df_fr_runtime/batch_worker.py
+@@ -12,12 +12,12 @@
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec
+ from .research_experiment import ExperimentSpec
+-from .research_catalog import CatalogSpec
++from .research_catalog import CatalogSpec,FAMILY as CATALOG_FIXTURE_FAMILY,MINI_FAMILY
+ 
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
+-    if isinstance(spec,CatalogSpec):return None
++    if isinstance(spec,CatalogSpec) and spec.captured_profile()["family"]==CATALOG_FIXTURE_FAMILY:return None
+     if isinstance(spec,(NativeSpec,VirtualSpec)):package,required='nautilus-trader','2.0.0rc11'
+     elif isinstance(spec,(FastSpec,ExperimentSpec)):package,required='numpy','2.3.5'
+     else:return None
+@@ -36,7 +36,7 @@
+         # Avoid searching the entire history; deterministic bounded page.
+         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
+                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
+-    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;other_seen=False
++    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;mini_seen=False;other_seen=False
+     for (key,) in rows[:64]:
+         if attempted>=max_tasks:break
+         last=key
+@@ -44,7 +44,9 @@
+             with _open(path,'ro') as db:
+                 db.execute('BEGIN');spec,state,_=_load(db,key)
+             if isinstance(spec,EvidenceSpec):research_seen=True
+-            if isinstance(spec,CatalogSpec):catalog_seen=True
++            if isinstance(spec,CatalogSpec):
++                if spec.captured_profile()["family"]==MINI_FAMILY:mini_seen=True
++                else:catalog_seen=True
+             elif isinstance(spec,ExperimentSpec):experiment_seen=True
+             else:other_seen=True
+             if state!='PENDING':outcomes.append({'task_key':key,'status':'NO_LONGER_PENDING'});continue
+@@ -62,5 +64,5 @@
+             # Unknown or failed compute is not a success, and a claimed task is
+             # never blindly reclaimed. Retain only structured type, not raw traceback.
+             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
+-    return {'status':'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
++    return {'status':'BOUNDED_RESEARCH_CATALOG_SCALE_FAMILY_DRAIN_COMPLETE' if mini_seen and not (catalog_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen or mini_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}
+--- a/runtime/src/df_fr_runtime/projection.py
++++ b/runtime/src/df_fr_runtime/projection.py
+@@ -12,7 +12,7 @@
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec,SCOPE as EVIDENCE_SCOPE
+ from .research_experiment import ExperimentSpec,SCOPE as EXPERIMENT_SCOPE
+-from .research_catalog import CatalogSpec,SCOPE as CATALOG_SCOPE
++from .research_catalog import CatalogSpec,SCOPE as CATALOG_SCOPE,MINI_SCOPE
+ 
+ class ProjectionError(ValueError):pass
+ 
+@@ -46,6 +46,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        mini_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-scale-family-spec/v0.1'").fetchone()[0]
++        mini_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_SCALE_PRIOR_ENGINEERING_CHECK'").fetchone()[0]
+         catalog_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-contract-fixture-spec/v0.1'").fetchone()[0]
+         catalog_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE'").fetchone()[0]
+         experiment_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-research-experiment-spec/v0.1'").fetchone()[0]
+@@ -76,7 +78,7 @@
+             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
+                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
+                   'result_sha256':None if result is None else result['result_sha256'],
+-                  'scope':CATALOG_SCOPE if isinstance(spec,CatalogSpec) else EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
++                  'scope':spec.plan()['scope'] if isinstance(spec,CatalogSpec) else EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+     source_types={
+        'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},
+@@ -94,9 +96,15 @@
+       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
+       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
++    if mini_tasks:
++        scope += "_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK"
++        domains["overview"][0]["value"]="ENGINEERING_FIXED_CATALOG_SCALE_PRIOR_CHECK_ONLY"
++        domains["overview"][2]["label"]="已提交任务结果"
++        domains["controls"][0]["label"]="已领取任务"
++        domains["research"].append(row("catalog-scale-family-engineering-receipts","固定尺度族工程验证凭证",mini_receipts,"tasks","项"))
+     if catalog_tasks:
+         scope += "_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE"
+-        domains["overview"][0]["value"]="ENGINEERING_FIXED_CATALOG_CONTRACT_FIXTURE_ONLY"
++        domains["overview"][0]["value"]="ENGINEERING_FIXED_CATALOG_FIXTURE_AND_SCALE_CHECK_ONLY" if mini_tasks else "ENGINEERING_FIXED_CATALOG_CONTRACT_FIXTURE_ONLY"
+         domains["overview"][2]["label"]="已提交任务结果"
+         domains["controls"][0]["label"]="已领取任务"
+         domains["research"].append(row("catalog-contract-fixture-receipts","固定目录工程契约凭证",catalog_receipts,"tasks","项"))
+@@ -118,7 +126,7 @@
+         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
++        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+     if ura_root is not None:
+         from .ura_reference import summary
+         ura=summary(ura_root,ura_pin)
