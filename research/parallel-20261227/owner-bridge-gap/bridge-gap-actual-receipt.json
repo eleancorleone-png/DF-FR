@@ -1,0 +1,92 @@
+{
+  "status": "PASS_SCOPED_LOCAL_CONTRACT_GAP_ON_EXISTING_ARCHIVE_AND_LOCAL_PROJECTIONS__LIVE_DYNAMIC_SYNC_HOLD",
+  "scope": "Existing Owner-private fixed source audit; no live route, gateway, credential, permission, runtime or market change. Local synthetic subject is a test fixture only.",
+  "source_archive_sha256": {
+    "v5": "c825796ef5a78d93fb626f0f6453e2c295f81a69aceba826c567648173e13193",
+    "v6": "a709946e60a4b59a46c648f8d29fe1ae14703c04d7f88c532b71a01d13f535fb"
+  },
+  "v6_bundled_server_sha256": "3d85d6e941d92819399737f56a9fa3f91de9ab781a1c73987f0808b7a21bae85",
+  "v6_embedded_source_checks": {
+    "overview": {
+      "sha256": "20dab1e26e0b814416ce08d8cd5e4a5c507803fb52c70bf3201409979d1fe714",
+      "exact_source_bytes_except_export_keyword_and_outer_whitespace": true
+    },
+    "research": {
+      "sha256": "48fb05c3475bff87361fdcb970eb4ea69323e91f5253204a06e4698bd835eeba",
+      "exact_source_bytes_except_export_keyword_and_outer_whitespace": true
+    }
+  },
+  "previous_actual_sync_evidence": {
+    "v5": [
+      {
+        "digest_equal": true,
+        "expected_digest": "21d57dd8c75f012931a3da7d43532d3a5a63170c8c7d828c2260d0003fbce5b6",
+        "http_status": 200,
+        "response_status": "SYNCED",
+        "revision": 1,
+        "server_digest": "21d57dd8c75f012931a3da7d43532d3a5a63170c8c7d828c2260d0003fbce5b6",
+        "unauth_get_status": 401
+      },
+      {
+        "digest_equal": true,
+        "expected_digest": "a4de62cda9f5891bc88ee438cdd541acd935a805bf41139bdf77ef5fc0ed521c",
+        "http_status": 200,
+        "response_status": "SYNCED",
+        "revision": 2,
+        "server_digest": "a4de62cda9f5891bc88ee438cdd541acd935a805bf41139bdf77ef5fc0ed521c",
+        "unauth_get_status": 401
+      }
+    ],
+    "v6_ledger_batches_count": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ]
+  },
+  "current_projection_sha256": {
+    "evidence-owner-research-projection.json": "cf393d056ff58a2425c0d61d0e058426ff2f0758012ad7c5475457a808f22aed",
+    "experiment-owner-research-projection.json": "a1bb7a2abeba76930f566f5a39b740567a6530593a8b05469314480269b10581",
+    "family-owner-research-projection.json": "135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387"
+  },
+  "test": {
+    "status": "PASS_SCOPED_LOCAL_CONTRACT_GAP",
+    "checks": 12,
+    "cases": [
+      "fixture_existing_archive_versions",
+      "projection_0_overview_contract_rejects_before_database",
+      "projection_0_research_contract_rejects_before_database",
+      "projection_1_overview_contract_rejects_before_database",
+      "projection_1_research_contract_rejects_before_database",
+      "projection_2_overview_contract_rejects_before_database",
+      "projection_2_research_contract_rejects_before_database",
+      "owner_read_only",
+      "read_without_subject_denied",
+      "old_replay_not_current_refresh",
+      "reopen_prior_archive_unchanged",
+      "disconnect_unknown_no_snapshot"
+    ],
+    "actual_v6_bundled_module_bytes_tested": true,
+    "network_calls": 0,
+    "actual_gateway_tested": false,
+    "online_changes": 0,
+    "live_capital": false
+  },
+  "test_source_sha256": "51cbb095ca7b251c08a36a6731a63ca6ffc59bc7eb0f6ffdf8467f0ad156f022",
+  "test_output_sha256": "713ca6dccfeee1ee76419b5e1e4bf3ef223252d84a93b0df0fcac9f643181b9d",
+  "findings": [
+    "Existing overview supports immutable Git evidence snapshots only: integer sequential version and Git source commit/path/blob; current 0.5.6 product read model has runtime source SHA identity, task details and page semantics, not that schema. Mapping these fields to fabricated Git refs or relying on newest stored archive as live status is invalid.",
+    "Existing approved backend report bridge supports its two finite legacy runs and two fixed 32-case jobs with control acknowledgements; it does not support general worker research receipts and read-only task lifecycle scopes. Do not broaden this control pathway or reinterpret new tasks as old ones.",
+    "Existing v6 virtual ledger sync is a fixed, source-pinned 64-case historical proxy drilldown, not a research task sync channel.",
+    "The local checks exercised known v6 embedded route modules with fixture subject and temporary SQLite only; older snapshots remain intact after rejected projections and replay, and absent backend returns UNKNOWN with no snapshot. Actual gateway authentication and persistent host sync NOT_TESTED."
+  ],
+  "next_dependency": {
+    "site_update": "HOLD_REQUIRES_OWNER_DECISION: one additive read-only endpoint/schema and separately scoped display inside existing Owner-private Site; retain existing gateway, no controls or permission expansion; a local proposal and one actual Site update only if authorized.",
+    "running_host": "HOLD: independently verified persistent ordinary-permission DF-FR host and already-authorized official service-access invocation. Do not create credentials/identity/tunnel or expose ports. Until established, any operator-provided immutable snapshot must be labeled archived, not current.",
+    "protocol": "Bind stable source identity + DB lineage/epoch + monotone revision + projection SHA + verified receipt refs and source observation time; exact replay cannot refresh observation time; conflict/unknown/older revisions do not advance current; disconnect/expired observation shows UNKNOWN; no new execution authority. This is a recommendation, not implemented or tested live."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS_SCOPED_LOCAL_CONTRACT_GAP",
+  "checks": 12,
+  "cases": [
+    "fixture_existing_archive_versions",
+    "projection_0_overview_contract_rejects_before_database",
+    "projection_0_research_contract_rejects_before_database",
+    "projection_1_overview_contract_rejects_before_database",
+    "projection_1_research_contract_rejects_before_database",
+    "projection_2_overview_contract_rejects_before_database",
+    "projection_2_research_contract_rejects_before_database",
+    "owner_read_only",
+    "read_without_subject_denied",
+    "old_replay_not_current_refresh",
+    "reopen_prior_archive_unchanged",
+    "disconnect_unknown_no_snapshot"
+  ],
+  "actual_v6_bundled_module_bytes_tested": true,
+  "network_calls": 0,
+  "actual_gateway_tested": false,
+  "online_changes": 0,
+  "live_capital": false
+}
