@@ -1,0 +1,625 @@
+--- a/runtime/README.md
++++ b/runtime/README.md
+@@ -293,3 +293,7 @@
+     df-fr runtime-status DB --ecb-reference-root FIXED_PUBLIC_METADATA_DIR --ecb-reference-result-sha256 8edd1e824313cb67c7f5a66db212b8649dec43b5d7e2c81eb3fdaa92d8674351
+ 
+ The directory contains only the exact fixed freeze.json, result.json and acquisition-receipt.json. All three pins are checked before and after read. Three distinct information-only source IDs and nine existing-contract rows are appended in resources/market/attention, no other schema or database change. The reference rate is currency per EUR; it is not a tradable market, OHLCV, execution quote or as-of input. Historical first publication and vintage UNKNOWN, retrieval date distinct from original observation/date window and present read time. Quoted raw SHA is from prior evidence, no raw bytes opened. No task/registry/ESA/strategy/search admission, no automatic acquisition, no real execution or deployment. Missing flag, bad pin, incorrect metadata or collision fails closed. Without flags all prior projection logic is unchanged except normal version/read timestamps. Hosted Owner snapshot schema and permissions not changed. Source: ECB statistics; DF-FR derived aggregates, original rates not published.
++
++### 0.5.9 bounded child maturity execution (isolated B candidate)
++
++The fixed continuation family, SR02_FEEDBACK_CONTINUATION_01, captures a completed parent from the same task database and exact previous state fingerprint. At child admission and each child load, the existing transaction verifies the fixed parent receipt, claim, prior snapshot and captured identities. The child adapter remains pure and does not read a store. Only one newly generated declared synthetic panel for parent origin 4 is scored at logical step 6; no previous maturity evidence is replayed. Two arms use original posterior/proposal functions and independent Decimal receipt checks; the next proposals are not evaluated. Other missing/future feedback remains unobserved. Neither logical time nor hashed source panels are real availability or externally authenticated evidence. No new database schema, solver service, registry, strategy qualification, live trading, or Owner Site deployment.
+--- a/runtime/pyproject.toml
++++ b/runtime/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.8"
++version = "0.5.9"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/runtime/src/df_fr_runtime/__init__.py
++++ b/runtime/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.8"
++__version__ = "0.5.9"
+--- a/runtime/src/df_fr_runtime/contract.py
++++ b/runtime/src/df_fr_runtime/contract.py
+@@ -107,7 +107,7 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
+-    if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1','df-fr/fixed-catalog-mature-feedback-spec/v0.1'):
++    if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1','df-fr/fixed-catalog-mature-feedback-spec/v0.1','df-fr/fixed-catalog-mature-feedback-child-spec/v0.1'):
+         from .research_catalog import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-research-experiment-spec/v0.1':
+--- a/runtime/src/df_fr_runtime/task_store.py
++++ b/runtime/src/df_fr_runtime/task_store.py
+@@ -19,6 +19,7 @@
+ from .research_evidence import EvidenceSpec
+ from .research_experiment import ExperimentSpec
+ from .research_catalog import CatalogSpec,same_profile
++from .catalog_feedback_child_protocol import FAMILY as FEEDBACK_CHILD_FAMILY
+ 
+ APP_ID = 0x44465231
+ VERSION = 1
+@@ -89,6 +90,11 @@
+         raise TaskError('STORED_SPEC_INVALID') from exc
+     if spec.spec_sha256!=sha or task_key(spec)!=key:
+         raise TaskError('STORED_SPEC_MISMATCH')
++    if isinstance(spec,CatalogSpec) and spec.captured_profile()["family"]==FEEDBACK_CHILD_FAMILY:
++        from .research_catalog import verify_family
++        verify_family(FEEDBACK_CHILD_FAMILY)
++        from .catalog_feedback_child_binding import verify_parent
++        verify_parent(db,spec)
+     r = db.execute('SELECT result,result_sha FROM receipts WHERE task_key=?',(key,)).fetchone()
+     if state == 'PENDING' and r is not None or state == 'COMPLETED' and r is None:
+         raise TaskError('TASK_RECEIPT_CONFLICT')
+@@ -125,6 +131,11 @@
+     normalized=canonical(json.loads(payload))
+     with _open(path) as db:
+         db.execute('BEGIN IMMEDIATE')
++        if isinstance(spec,CatalogSpec) and spec.captured_profile()["family"]==FEEDBACK_CHILD_FAMILY:
++            from .research_catalog import verify_family
++            verify_family(FEEDBACK_CHILD_FAMILY)
++            from .catalog_feedback_child_binding import verify_parent
++            verify_parent(db,spec)
+         if db.execute('SELECT 1 FROM tasks WHERE task_key=?',(key,)).fetchone() is not None:
+             old,state,_=_load(db,key)
+             if old.spec_sha256!=spec.spec_sha256:
+--- a/runtime/src/df_fr_runtime/research_catalog.py
++++ b/runtime/src/df_fr_runtime/research_catalog.py
+@@ -37,25 +37,38 @@
+ from . import catalog_feedback_protocol as FB
+ FB_PINS={'catalog_feedback_protocol.py': '5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7', 'catalog_feedback_contract.py': 'ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b', 'catalog_feedback_family.py': 'ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd'}
+ FB_IMPLEMENTATION_SHA="da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287"
++from . import catalog_feedback_child_protocol as FC
++FC_PINS={'catalog_feedback_child_binding.py': '193c58861e12fee4531ecf66611b30a5063b9a11d91003d81c22475fd5e0e1c1', 'catalog_feedback_child_contract.py': 'ee8e0ad116113fa2dc8014113673bb8f767014969eb59ed26dde357bb51b3786', 'catalog_feedback_child_protocol.py': '0fb876b28530c0d6f08d39c496a5f5fa16df14ff691a98d10d1e94c1c04d720c', 'catalog_feedback_child_family.py': '8a48f067dae68c622e81f33037a374a8a61880f9d06b28baad8bc4e9351b9696', 'feedback_continuation.py': '6f8540a31cddafa049d56ee110671c826f920915919283d244ef1b8224952483', 'verify_panel_consistency.py': '2d20f639043fc431f2f1e8ee6e87a04c44cbe1bae68280500ffa60b38e21e236', 'catalog_feedback_protocol.py': '5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7', 'catalog_feedback_family.py': 'ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd', 'catalog_feedback_contract.py': 'ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b'}
++FC_IMPLEMENTATION_SHA="c9f748c849b69125c489a8a49d684da9623b580503546eab0a3ca6587ca1ca49"
+ MAX_CATALOG_BYTES=16384
+ class ResearchCatalogError(ValueError):pass
+ def need(ok,reason):
+     if not ok:raise ResearchCatalogError(reason)
+ def verify_family(family=FAMILY):
+     root=Path(__file__).resolve().parent
+-    need(family in (FAMILY,MINI_FAMILY,FB.FAMILY),"CATALOG_FAMILY_OR_SCOPE")
++    need(family in (FAMILY,MINI_FAMILY,FB.FAMILY,FC.FAMILY),"CATALOG_FAMILY_OR_SCOPE")
+     if family==MINI_FAMILY:
+         need(digest(MINI_PINS)==MINI_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+         pins=MINI_PINS
+     elif family==FB.FAMILY:
+         need(digest(FB_PINS)==FB_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+         pins=FB_PINS
++    elif family==FC.FAMILY:
++        need(digest(FC_PINS)==FC_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
++        pins=FC_PINS
+     else:pins={"catalog_fixture_family.py":IMPLEMENTATION_SHA}
+     for name,pin in pins.items():
+         with (root/name).open("rb") as f:raw=f.read(65537)
+         need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+ 
+ def profile(p):
++    if type(p) is dict and p.get("family")==FC.FAMILY:
++        _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
++        need(p["experiment_id"]==FC.EXPERIMENT and p["scope"]==FC.SCOPE and type(p["seed"]) is int and p["seed"]==FC.SEED
++             and p["seed_version"]=="FIXED_FEEDBACK_CHILD_SEED_V1" and p["budget_version"]=="FIXED_FEEDBACK_CHILD_BUDGET_V1","CATALOG_FEEDBACK_CHILD_PROFILE")
++        need(canonical(p["parameters"])==canonical(FC.PARAMETERS),"CATALOG_FEEDBACK_CHILD_PARAMETERS")
++        need(canonical(p["budget"])==canonical(FC.BUDGET),"CATALOG_BUDGET_MISMATCH")
++        return p
+     if type(p) is dict and p.get("family")==FB.FAMILY:
+         _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
+         need(p["experiment_id"]==FB.EXPERIMENT and p["scope"]==FB.SCOPE and type(p["seed"]) is int and p["seed"]==FB.SEED
+@@ -130,6 +143,7 @@
+     manifest_bytes:bytes
+     @property
+     def market_id(self):
++        if self.captured_profile()["family"]==FC.FAMILY:return "SYNTHETIC.MATURE_FEEDBACK_CHILD_ENGINEERING_ONLY"
+         if self.captured_profile()["family"]==FB.FAMILY:return "SYNTHETIC.MATURE_FEEDBACK_ENGINEERING_ONLY"
+         return "SYNTHETIC.SCALE_PRIOR_ENGINEERING_ONLY" if self.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
+     def captured_profile(self):
+@@ -137,6 +151,10 @@
+         return find(m,self.experiment_id)
+     def plan(self):
+         out=super().plan()
++        if self.captured_profile()["family"]==FC.FAMILY:
++            return {**out,"schema":"df-fr/fixed-catalog-mature-feedback-child-plan/v0.1","scope":FC.SCOPE,
++              "adapter":FC.ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
++              "profile_sha256":self.profile_sha256,"family":FC.FAMILY,"scientific_result":False}
+         if self.captured_profile()["family"]==FB.FAMILY:
+             return {**out,"schema":"df-fr/fixed-catalog-mature-feedback-plan/v0.1","scope":FB.SCOPE,
+               "adapter":FB.ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
+@@ -156,10 +174,10 @@
+     raise ResearchCatalogError("CATALOG_PROFILE_NOT_FOUND")
+ 
+ def obj_for(m,p):
+-    mini=p["family"]==MINI_FAMILY;feedback=p["family"]==FB.FAMILY
+-    return {"schema":FB.SCHEMA if feedback else MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
+-        "branch":"B","scope":FB.SCOPE if feedback else MINI_SCOPE if mini else SCOPE,"adapter":FB.ADAPTER if feedback else MINI_ADAPTER if mini else ADAPTER,
+-        "protocol_sha256":digest(p),"implementation_sha256":FB_IMPLEMENTATION_SHA if feedback else MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
++    mini=p["family"]==MINI_FAMILY;feedback=p["family"]==FB.FAMILY;child=p["family"]==FC.FAMILY
++    return {"schema":FC.SCHEMA if child else FB.SCHEMA if feedback else MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
++        "branch":"B","scope":FC.SCOPE if child else FB.SCOPE if feedback else MINI_SCOPE if mini else SCOPE,"adapter":FC.ADAPTER if child else FB.ADAPTER if feedback else MINI_ADAPTER if mini else ADAPTER,
++        "protocol_sha256":digest(p),"implementation_sha256":FC_IMPLEMENTATION_SHA if child else FB_IMPLEMENTATION_SHA if feedback else MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
+         "seed":p["seed"],"seed_version":p["seed_version"],"budget_version":p["budget_version"],"budget_sha256":digest(p["budget"]),
+         "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m}
+ 
+@@ -188,7 +206,7 @@
+         b.experiment_id,b.run_id,b.profile_sha256,b.implementation_sha256,b.budget_sha256)
+ 
+ def wrap(spec,result):
+-    status="COMPLETED_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK" if spec.captured_profile()["family"]==FB.FAMILY else "COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
++    status="COMPLETED_FIXED_CATALOG_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK" if spec.captured_profile()["family"]==FC.FAMILY else "COMPLETED_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK" if spec.captured_profile()["family"]==FB.FAMILY else "COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
+     return {"status":status,**spec.plan(),"result":result,"result_sha256":digest(result)}
+ 
+ def validate_captured(spec):
+@@ -199,6 +217,15 @@
+ def run(spec):
+     # Compute only the bounded built-in family; data cannot choose a module.
+     p=validate_captured(spec)
++    if p["family"]==FC.FAMILY:
++        try:actual=version("numpy")
++        except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
++        need(actual=="2.3.5","NUMPY_PIN")
++        from .catalog_feedback_child_family import calculate
++        from .catalog_feedback_child_contract import validate_result
++        result=calculate(p)
++        need(validate_result(p,result),"CATALOG_FEEDBACK_CHILD_RESULT_CONTRACT")
++        verify_family(FC.FAMILY);return wrap(spec,result)
+     if p["family"]==FB.FAMILY:
+         try:actual=version("numpy")
+         except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
+@@ -225,6 +252,10 @@
+ def verified_receipt(spec,receipt):
+     try:
+         p=validate_captured(spec)
++        if p["family"]==FC.FAMILY:
++            from .catalog_feedback_child_contract import validate_result
++            result=receipt["result"]
++            return validate_result(p,result) and canonical(receipt)==canonical(wrap(spec,result))
+         if p["family"]==FB.FAMILY:
+             from .catalog_feedback_contract import validate_result
+             result=receipt["result"]
+--- a/runtime/src/df_fr_runtime/batch_worker.py
++++ b/runtime/src/df_fr_runtime/batch_worker.py
+@@ -14,6 +14,7 @@
+ from .research_experiment import ExperimentSpec
+ from .research_catalog import CatalogSpec,FAMILY as CATALOG_FIXTURE_FAMILY,MINI_FAMILY
+ from .catalog_feedback_protocol import FAMILY as FEEDBACK_FAMILY
++from .catalog_feedback_child_protocol import FAMILY as FEEDBACK_CHILD_FAMILY
+ 
+ class BatchError(ValueError):pass
+ 
+@@ -46,7 +47,7 @@
+                 db.execute('BEGIN');spec,state,_=_load(db,key)
+             if isinstance(spec,EvidenceSpec):research_seen=True
+             if isinstance(spec,CatalogSpec):
+-                if spec.captured_profile()["family"]==FEEDBACK_FAMILY:feedback_seen=True
++                if spec.captured_profile()["family"] in (FEEDBACK_FAMILY,FEEDBACK_CHILD_FAMILY):feedback_seen=True
+                 elif spec.captured_profile()["family"]==MINI_FAMILY:mini_seen=True
+                 else:catalog_seen=True
+             elif isinstance(spec,ExperimentSpec):experiment_seen=True
+--- a/runtime/src/df_fr_runtime/projection.py
++++ b/runtime/src/df_fr_runtime/projection.py
+@@ -63,6 +63,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        feedback_child_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-child-spec/v0.1'").fetchone()[0]
++        feedback_child_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK'").fetchone()[0]
+         feedback_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-spec/v0.1'").fetchone()[0]
+         feedback_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK'").fetchone()[0]
+         mini_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-scale-family-spec/v0.1'").fetchone()[0]
+@@ -117,6 +119,12 @@
+       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
+       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
++    if feedback_child_tasks:
++        scope += '_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK'
++        domains['overview'][0]['value']='ENGINEERING_FIXED_MATURE_FEEDBACK_CHILD_CHECK_ONLY'
++        domains['overview'][2]['label']='已提交任务结果'
++        domains['controls'][0]['label']='已领取任务'
++        domains['research'].append(row('catalog-mature-feedback-child-engineering-receipts','跨任务成熟反馈工程凭证',feedback_child_receipts,'tasks','项'))
+     if feedback_tasks:
+         scope += '_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK'
+         domains['overview'][0]['value']='ENGINEERING_FIXED_MATURE_FEEDBACK_CHECK_ONLY'
+@@ -145,8 +153,8 @@
+         domains['overview'][2]['label']='已提交任务结果'
+         domains['controls'][0]['label']='已领取任务'
+         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks))>1:
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status
+@@ -156,7 +164,7 @@
+         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks or feedback_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
++        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks or feedback_tasks or feedback_child_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+     ura_updates=None
+     if ura_root is not None:
+         from .ura_reference import load,_summary
+--- a/runtime/src/df_fr_runtime/research_projection.py
++++ b/runtime/src/df_fr_runtime/research_projection.py
+@@ -8,6 +8,7 @@
+ from .research_experiment import ExperimentSpec
+ from .research_catalog import CatalogSpec,MINI_FAMILY
+ from .catalog_feedback_protocol import FAMILY as FEEDBACK_FAMILY
++from .catalog_feedback_child_protocol import FAMILY as FEEDBACK_CHILD_FAMILY
+ 
+ # Fixed public result-pack receipt at commit 697fff4d867e167dcf630073eb46754393703b39,
+ # blob 5c83815b907c8ff7f9fdad65897e2a495fc41d97. The aggregate omits replica rows.
+@@ -28,6 +29,7 @@
+ 
+ def kind(spec):
+     if isinstance(spec,CatalogSpec):
++        if spec.captured_profile()["family"]==FEEDBACK_CHILD_FAMILY:return "SYNTHETIC_MATURE_FEEDBACK_CHILD_ENGINEERING_ONLY"
+         if spec.captured_profile()["family"]==FEEDBACK_FAMILY:return "SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY"
+         return "SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY" if spec.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY"
+     if isinstance(spec,EvidenceSpec):
+@@ -48,6 +50,8 @@
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
+     if isinstance(spec,CatalogSpec):
++        if spec.captured_profile()["family"]==FEEDBACK_CHILD_FAMILY:
++            return {"status":"ENGINEERING_MATURE_FEEDBACK_CHILD_ONLY",**take(r,("seed","resource_counters","scientific_result","financial_inference","clock_scope","parent","state_fingerprint_sha256"))}
+         if spec.captured_profile()["family"]==FEEDBACK_FAMILY:
+             return {"status":"ENGINEERING_MATURE_FEEDBACK_ONLY",**take(r,("seed","resource_counters","scientific_result","financial_inference","clock_scope","cross_task_feedback"))}
+         if spec.captured_profile()["family"]==MINI_FAMILY:
+@@ -94,7 +98,7 @@
+ 
+ def bind_ura(info,updates,manifest_pin):
+     ident=info["experiment_id"]
+-    if info["classification"] in ("SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY","SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY","SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY"):
++    if info["classification"] in ("SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY","SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY","SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY","SYNTHETIC_MATURE_FEEDBACK_CHILD_ENGINEERING_ONLY"):
+         return {"status":"ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK"}
+     if info["receipt_status"]!="VERIFIED_LOCAL_RECEIPT":
+         return {"status":"WAITING_LOCAL_RECEIPT"}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_feedback_child_protocol.py
+@@ -0,0 +1,9 @@
++"""One declared local synthetic continuation, bound to fixed parent receipt."""
++FAMILY="sr02_mature_feedback_child_engineering_v1"
++SCOPE="FIXED_DECLARATIVE_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK"
++SCHEMA="df-fr/fixed-catalog-mature-feedback-child-spec/v0.1"
++ADAPTER="fixed_declarative_mature_feedback_child_v1"
++EXPERIMENT="SR02_FEEDBACK_CONTINUATION_01"
++SEED=2026122721
++PARAMETERS={'parent': {'task_key': 'b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010', 'spec_sha256': '2bbbf80be92c543aa0ee789f22b5e087de4570286f0746e69e900b619537c020', 'profile_sha256': '5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28', 'implementation_sha256': 'da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287', 'result_sha256': '8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7', 'receipt_sha256': '2ff8bf30e8703a2be5c5e0e8d214fe883edc00e1bb2a464cdd8f5fea4f710213', 'worker_generation': 1, 'worker_state': 'COMMITTED'}, 'state_fingerprint_sha256': '16fc85ae6ccac0ca8d9d88e3525519afd4cfc5046e9120fa2aeb1ba0d79c9298', 'source_logical_cutoff': 5, 'child_logical_step': 6, 'maturing_origin': 4, 'prior_by_arm': {'knowledge': [0.3314363741472319, 0.32728765722748354, 0.172322625305, 0.16895334332028444], 'neutral': [0.4132758329077884, 0.1846900195300621, 0.18000107181665334, 0.22203307574549597]}, 'parent_proposals': {'knowledge': {'ids': [32, 33, 10, 31, 28, 19], 'proposal_sha256': '5c8e8a165967e848ec6a3fc36db3c2cd3b077d997031a3eb0fcf925236102ab2', 'pending_status_sha256': 'bd356eec11f05553a1325d44f9f4e7a8f6ed757c622c05bb6117bfe5cc1c83d9'}, 'neutral': {'ids': [32, 33, 10, 31, 28, 11], 'proposal_sha256': 'd3a87cd09e4dc05ce9fad170aa276b5fc95ea3a406d393723c34ab9aa5e93f2b', 'pending_status_sha256': '3bb8f078b6c19c1a1172d58a181525aec0da105f9a1f61f7c9d4e403c10680f3'}}, 'previously_applied_evidence': [{'origin_step': 0, 'available_step': 2, 'arm': 'knowledge', 'proposal_sha256': '7136c8c61170f9879282b8ea46ae1debc2157dda76e190ce351008264410bfcc', 'feedback_sha256': 'f742189b58ba099ea3059f867ce469cd3777129cf5d57663194d7d3c7ac3c684', 'source_panel_sha256': 'c557520b4bc846e009a061746f151e2ca293ac1acc5cb253514cd87b57642c67'}, {'origin_step': 0, 'available_step': 2, 'arm': 'neutral', 'proposal_sha256': '776599b059992cb416bc736abaf26c70739229a7b349758460fc0a4f3cbc96aa', 'feedback_sha256': '9102874c7982a11b206d7b72665faaee0f2dd4919000fe424e731dfedfebe83a', 'source_panel_sha256': 'c557520b4bc846e009a061746f151e2ca293ac1acc5cb253514cd87b57642c67'}, {'origin_step': 3, 'available_step': 4, 'arm': 'knowledge', 'proposal_sha256': '0983ea80babb3ecdfba34e33a995cf6f05001fe948d28d6e087326639c051302', 'feedback_sha256': 'b43172303ca16556b8327e41d5dfc2d9a152cb9e68b9b8046795a7e21212eecd', 'source_panel_sha256': '3aaa038db27bde997e380b71273846984abbc57667cd6cf388b8cfb220e53a2d'}, {'origin_step': 3, 'available_step': 4, 'arm': 'neutral', 'proposal_sha256': 'a9bdbf565f383cc7737422ce9f32624f1d91c9e3e7f18512c883b868a8c13343', 'feedback_sha256': 'de3093df41ac7316f58930331d21798411649ce1a5d7eff88ce6bb7f87718f15', 'source_panel_sha256': '3aaa038db27bde997e380b71273846984abbc57667cd6cf388b8cfb220e53a2d'}, {'origin_step': 2, 'available_step': 5, 'arm': 'knowledge', 'proposal_sha256': 'a7c2bd807cb279aff3700fceb4806bd4fa2e4f9da4c284ae51aa6b57d44c80ae', 'feedback_sha256': 'da8c41179a075b467fee6fd327a34d0ba744e5fc884ff6efb18715f77aadabc0', 'source_panel_sha256': '8bdc95d7736767d1f2e05967f9f34de33be4cfc403658ffcf82574ef60ad1e17'}, {'origin_step': 2, 'available_step': 5, 'arm': 'neutral', 'proposal_sha256': 'bb8e0a4eac3d5ba1fb6840d01a7250dc61a0509a675bd05b25705863fefe80cb', 'feedback_sha256': '3a1276c956f5cdd93873f0b10dfccd71650ab5b5d2935e42254f65efc64c9e80', 'source_panel_sha256': '8bdc95d7736767d1f2e05967f9f34de33be4cfc403658ffcf82574ef60ad1e17'}], 'remaining_unobserved': [{'origin_step': 1, 'available_step': None, 'arm': 'knowledge', 'proposal_sha256': 'd37a55ba15adbe406323f409f8b3fc9981923120fbabb8252ab21e4bccd9e693', 'feedback_sha256': '309daf376e21c7c766d50e90faf539348e7cf88fad9a96ed5a545fa7e77a9d5b', 'status': 'MISSING_NO_EVALUATION'}, {'origin_step': 1, 'available_step': None, 'arm': 'neutral', 'proposal_sha256': '104e1bd3ddd733cda844e9d9b5c52cd70585aef557073e304b00f655e263d273', 'feedback_sha256': '7ce3c178245900aaecd0680b79ebc7a0388b7f6034f94852c2f1a3cdcca2b071', 'status': 'MISSING_NO_EVALUATION'}, {'origin_step': 5, 'available_step': 7, 'arm': 'knowledge', 'proposal_sha256': 'dd1d0d31ddfaaef8b87f16381802adae8bd70770d6f6020e18e3743e9911e1ff', 'feedback_sha256': '0b30c17ccca839480fcebe353426c26af0f46c1e954297eee77c191db06532ef', 'status': 'NOT_MATURED_NO_EVALUATION'}, {'origin_step': 5, 'available_step': 7, 'arm': 'neutral', 'proposal_sha256': '5962495c18bb4fb0521edf2374c80dd9b4e9299d25246981d4cd316c42104bf7', 'feedback_sha256': '433a9e2fb66ffdd5d56b54d44cf0eecb914c0a595ababf4b169cb0800a101a3a', 'status': 'NOT_MATURED_NO_EVALUATION'}]}
++BUDGET={'logical_step': 6, 'arm_count': 2, 'mature_parent_origin': 4, 'mature_feedback_events': 2, 'candidate_scoring_calls': 12, 'dev_rows_scored_candidates': 864, 'unique_new_synthetic_dev_panels': 1, 'new_proposal_slots': 12, 'new_proposal_scoring_calls': 0, 'prior_feedback_reapplied': 0, 'remaining_unobserved_events': 4}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_feedback_child_family.py
+@@ -0,0 +1,39 @@
++"""One new artificial origin-4 feedback at declared logical step 6; no old feedback replay."""
++import numpy as np
++from . import catalog_feedback_child_protocol as C
++from . import catalog_feedback_protocol as P
++from .catalog_feedback_family import posterior,proposal,source_panel
++from .contract import canonical,digest
++
++def calculate(profile):
++    if np.__version__!="2.3.5" or profile["seed"]!=C.SEED or canonical(profile["parameters"])!=canonical(C.PARAMETERS):
++        raise ValueError("FIXED_CHILD_PROFILE")
++    state=profile["parameters"]; origin=state["maturing_origin"]; step=state["child_logical_step"]
++    panel,label,panel_sha=source_panel(profile["seed"],origin)  # previously not evaluated
++    if panel_sha in {v["source_panel_sha256"] for v in state["previously_applied_evidence"]}:
++        raise ValueError("PANEL_REUSED")
++    keys=np.random.default_rng(np.random.SeedSequence([profile["seed"],step,19])).exponential(size=3*P.WIDTH)
++    feedback=[];proposals=[]
++    for arm in P.ARMS:
++        p=state["parent_proposals"][arm];ids=np.array(p["ids"],dtype=int)
++        errors=(panel[ids]!=label).sum(1)
++        before=np.array(state["prior_by_arm"][arm],dtype=float);after=posterior(before,ids,errors)
++        body={"origin_step":origin,"available_step":step,"arm":arm,"status":"MATURED_NEW_SYNTHETIC_EVIDENCE",
++              "proposal_sha256":p["proposal_sha256"],"parent_pending_status_sha256":p["pending_status_sha256"],
++              "source_panel_sha256":panel_sha,"dev_errors":errors.tolist(),"prior_before":before.tolist(),"prior_after":after.tolist()}
++        feedback.append({**body,"feedback_sha256":digest(body)})
++        proposals.append(proposal(after,keys,step,arm))
++    score_count=sum(len(x["dev_errors"]) for x in feedback)
++    resources={"logical_step":step,"arm_count":len(P.ARMS),"mature_parent_origin":origin,"mature_feedback_events":len(feedback),
++     "candidate_scoring_calls":score_count,"dev_rows_scored_candidates":score_count*P.DEV,
++     "unique_new_synthetic_dev_panels":len({x["source_panel_sha256"] for x in feedback}),
++     "new_proposal_slots":sum(len(x["ids"]) for x in proposals),"new_proposal_scoring_calls":0,
++     "prior_feedback_reapplied":0,"remaining_unobserved_events":len(state["remaining_unobserved"])}
++    if resources!=C.BUDGET:raise ValueError("CHILD_BUDGET")
++    return {"status":"SCOPED_NEW_CHILD_MATURE_FEEDBACK_ENGINEERING_ONLY","seed":profile["seed"],
++     "parent":state["parent"],"state_fingerprint_sha256":state["state_fingerprint_sha256"],
++     "prior_applied_feedback_sha256":[x["feedback_sha256"] for x in state["previously_applied_evidence"]],
++     "new_feedback":feedback,"proposals":proposals,"new_proposal_status":"NOT_EVALUATED_NO_FEEDBACK_YET",
++     "remaining_unobserved":state["remaining_unobserved"],"resource_counters":resources,
++     "clock_scope":"LOGICAL_SYNTHETIC_STEPS_ONLY","source":"NEW_PREDECLARED_SYNTHETIC_PANEL_NOT_REAL_OBSERVATION",
++     "scientific_result":False,"financial_inference":False,"real_market_data":False,"real_orders":0,"esa_granted":False,"no_frozen_oos_read":True}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_feedback_child_contract.py
+@@ -0,0 +1,52 @@
++"""Independent child receipt finite arithmetic; reuse previous Decimal oracle, no DGP."""
++from decimal import localcontext
++import math
++from .contract import canonical,digest
++from . import catalog_feedback_child_protocol as C
++from . import catalog_feedback_protocol as P
++from .catalog_feedback_contract import update,close,fields,integer,hex64,d,need
++
++def validate_result(profile,r):
++    try:
++        fields(r,("status","seed","parent","state_fingerprint_sha256","prior_applied_feedback_sha256","new_feedback","proposals","new_proposal_status","remaining_unobserved",
++          "resource_counters","clock_scope","source","scientific_result","financial_inference","real_market_data","real_orders","esa_granted","no_frozen_oos_read"))
++        need(len(canonical(r))<=65536 and r["status"]=="SCOPED_NEW_CHILD_MATURE_FEEDBACK_ENGINEERING_ONLY" and r["seed"]==C.SEED==profile["seed"])
++        p=profile["parameters"];need(canonical(p)==canonical(C.PARAMETERS))
++        need(r["parent"]==p["parent"] and r["state_fingerprint_sha256"]==p["state_fingerprint_sha256"])
++        need(r["clock_scope"]=="LOGICAL_SYNTHETIC_STEPS_ONLY" and r["source"]=="NEW_PREDECLARED_SYNTHETIC_PANEL_NOT_REAL_OBSERVATION")
++        need(r["scientific_result"] is False and r["financial_inference"] is False and r["real_market_data"] is False and r["esa_granted"] is False and r["no_frozen_oos_read"] is True and type(r["real_orders"]) is int and r["real_orders"]==0)
++        need(r["new_proposal_status"]=="NOT_EVALUATED_NO_FEEDBACK_YET")
++        need(canonical(r["resource_counters"])==canonical(C.BUDGET)==canonical(profile["budget"]))
++        need(canonical(r["remaining_unobserved"])==canonical(p["remaining_unobserved"]))
++        prior=[x["feedback_sha256"] for x in p["previously_applied_evidence"]]
++        need(r["prior_applied_feedback_sha256"]==prior and len(set(prior))==6)
++        need(type(r["new_feedback"]) is list and len(r["new_feedback"])==2 and type(r["proposals"]) is list and len(r["proposals"])==2)
++        panels=set();ids_seen=set(prior);maps=[];common_keys=None
++        old_panels={x["source_panel_sha256"] for x in p["previously_applied_evidence"]}
++        for arm,f,pr in zip(P.ARMS,r["new_feedback"],r["proposals"]):
++            fields(f,("origin_step","available_step","arm","status","proposal_sha256","parent_pending_status_sha256","source_panel_sha256","dev_errors","prior_before","prior_after","feedback_sha256"))
++            old=p["parent_proposals"][arm];initial=p["prior_by_arm"][arm]
++            need(f["origin_step"]==4 and f["available_step"]==6 and f["arm"]==arm and f["status"]=="MATURED_NEW_SYNTHETIC_EVIDENCE")
++            need(f["proposal_sha256"]==old["proposal_sha256"] and f["parent_pending_status_sha256"]==old["pending_status_sha256"])
++            need(hex64(f["source_panel_sha256"]) and f["source_panel_sha256"] not in old_panels)
++            panels.add(f["source_panel_sha256"])
++            need(f["feedback_sha256"] not in ids_seen and f["feedback_sha256"]==digest({k:v for k,v in f.items() if k!="feedback_sha256"}))
++            ids_seen.add(f["feedback_sha256"])
++            errs=f["dev_errors"];need(type(errs) is list and len(errs)==P.B and all(integer(x,0,P.DEV) for x in errs))
++            need(close(f["prior_before"],initial) and close(f["prior_after"],update(initial,old["ids"],errs)))
++            maps.append(dict(zip(old["ids"],errs)))
++            fields(pr,("origin_step","arm","prior","ids","priority_keys","source_protocol_sha256","proposal_sha256"))
++            need(pr["origin_step"]==6 and pr["arm"]==arm and close(pr["prior"],f["prior_after"]) and pr["source_protocol_sha256"]==digest(P.SOURCE))
++            need(pr["proposal_sha256"]==digest({k:v for k,v in pr.items() if k!="proposal_sha256"}))
++            keys=pr["priority_keys"];need(type(keys) is list and len(keys)==3*P.WIDTH and all(type(x) is float and math.isfinite(x) and x>0 for x in keys))
++            if common_keys is None:common_keys=keys
++            else:need(common_keys==keys)
++            with localcontext() as ctx:
++                ctx.prec=50
++                posterior=f["prior_after"]
++                weights=[d(.2)+d(.8)*(3*d(posterior[i])+d(posterior[3])) for i in range(3)]
++                expected=sorted(range(3*P.WIDTH),key=lambda i:(d(keys[i])/weights[i//P.WIDTH],i))[:P.B]
++            need(type(pr["ids"]) is list and all(integer(i,0,3*P.WIDTH-1) for i in pr["ids"]) and pr["ids"]==expected)
++        need(len(panels)==1 and all(maps[0][i]==maps[1][i] for i in set(maps[0])&set(maps[1])))
++        return True
++    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,RecursionError):return False
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_feedback_child_binding.py
+@@ -0,0 +1,30 @@
++"""Fixed child admission/readback dependency check in the existing task transaction."""
++from . import catalog_feedback_child_protocol as C
++from .contract import canonical
++
++def verify_parent(db,spec):
++    from . import task_store,worker
++    from .feedback_continuation import validate_and_export
++    def need(ok):
++        if not ok:raise task_store.TaskError("MATURE_FEEDBACK_PARENT_MISMATCH")
++    p=spec.captured_profile()
++    need(p["family"]==C.FAMILY and canonical(p["parameters"])==canonical(C.PARAMETERS))
++    parent_key=C.PARAMETERS["parent"]["task_key"]
++    need(task_store.task_key(spec)!=parent_key)
++    try:
++        parent,state,receipt=task_store._load(db,parent_key)
++        claim=worker._claim(db,parent_key)
++        x=validate_and_export(parent,state,receipt,claim)
++    except (ValueError,KeyError,TypeError) as ex:
++        raise task_store.TaskError("MATURE_FEEDBACK_PARENT_NOT_VERIFIED") from ex
++    s=x["state"];r=receipt["result"]
++    props={v["arm"]:v for v in r["steps"][4]["proposals"]}
++    pending={v["arm"]:v for v in s["unobserved_status_records"] if v["origin_step"]==4}
++    actual={"parent":x["parent"],"state_fingerprint_sha256":x["state_fingerprint_sha256"],
++      "source_logical_cutoff":s["source_logical_cutoff"],"child_logical_step":6,"maturing_origin":4,
++      "prior_by_arm":{a:s["last_prior_by_arm"][a]["prior"] for a in ("knowledge","neutral")},
++      "parent_proposals":{a:{"ids":props[a]["ids"],"proposal_sha256":props[a]["proposal_sha256"],
++                            "pending_status_sha256":pending[a]["feedback_sha256"]} for a in props},
++      "previously_applied_evidence":s["applied_evidence"],
++      "remaining_unobserved":[v for v in s["unobserved_status_records"] if v["origin_step"]!=4]}
++    need(canonical(actual)==canonical(p["parameters"]))
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/feedback_continuation.py
+@@ -0,0 +1,120 @@
++"""Read-only export of bounded next-generation state from one fixed local parent receipt.
++
++No new task, database, candidate scoring, posterior update, model, market time or execution.
++Uses installed 0.5.7 _load within one read transaction plus the independent fixed supplement.
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++from df_fr_runtime import task_store,contract,worker
++from df_fr_runtime.research_catalog import CatalogSpec,FB_IMPLEMENTATION_SHA
++from df_fr_runtime.catalog_feedback_protocol import FAMILY,SCOPE,BUDGET,DUE,ARMS
++from df_fr_runtime.catalog_feedback_contract import validate_result
++from . import verify_panel_consistency as panel
++
++PARENT_KEY="b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010"
++PARENT_SPEC_SHA="2bbbf80be92c543aa0ee789f22b5e087de4570286f0746e69e900b619537c020"
++PARENT_RESULT_SHA="8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7"
++PARENT_RECEIPT_SHA="2ff8bf30e8703a2be5c5e0e8d214fe883edc00e1bb2a464cdd8f5fea4f710213"
++PARENT_PROFILE_SHA="5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28"
++PARENT_FAMILY_SHA="da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287"
++SUPPLEMENT_SOURCE_SHA="2d20f639043fc431f2f1e8ee6e87a04c44cbe1bae68280500ffa60b38e21e236"
++CUTOFF=5
++
++def need(ok,reason):
++    if not ok:raise ValueError(reason)
++def derive_state(r):
++    """Read last verified prior, never advance the posterior or evaluate a proposal."""
++    proposals={}
++    by_digest={}
++    for step in r["steps"]:
++        for p in step["proposals"]:
++            key=(p["origin_step"],p["arm"])
++            need(key not in proposals,"DUPLICATE_PROPOSAL_IDENTITY")
++            proposals[key]=p
++    seen=set()
++    for e in r["feedback"]:
++        key=(e["origin_step"],e["arm"])
++        need(key not in seen and e["feedback_sha256"] not in by_digest,"DUPLICATE_FEEDBACK_IDENTITY")
++        seen.add(key);by_digest[e["feedback_sha256"]]=e
++        need(e["proposal_sha256"]==proposals[key]["proposal_sha256"],"PROPOSAL_IDENTITY_CONFLICT")
++    need(seen=={(origin,arm) for origin in range(len(DUE)) for arm in ARMS},"FEEDBACK_COVERAGE")
++    applied=[];consumed=set()
++    for step in r["steps"]:
++        t=step["logical_step"]
++        need(type(t) is int and 0<=t<=CUTOFF,"LOGICAL_CUTOFF_CONFLICT")
++        for sha in step["applied_feedback_sha256"]:
++            need(sha not in consumed and sha in by_digest,"FEEDBACK_REAPPLICATION_OR_UNKNOWN")
++            e=by_digest[sha]
++            need(e["status"]=="MATURED_EVALUATED" and e["available_step"]==t and t<=CUTOFF,
++                 "NON_MATURE_FEEDBACK_APPLIED")
++            need(e["source_panel_sha256"] is not None and e["dev_errors"] is not None,"MATURE_EVIDENCE_MISSING")
++            consumed.add(sha)
++            applied.append({k:e[k] for k in ("origin_step","available_step","arm","proposal_sha256","feedback_sha256","source_panel_sha256")})
++    unobserved=[]
++    for e in r["feedback"]:
++        sha=e["feedback_sha256"]
++        if sha in consumed:continue
++        due=DUE[e["origin_step"]]
++        need(e["available_step"]==due,"SCHEDULE_IDENTITY_CONFLICT")
++        need(e["status"]==("MISSING_NO_EVALUATION" if due is None else "NOT_MATURED_NO_EVALUATION") and
++             (due is None or due>CUTOFF),"UNOBSERVED_STATUS_CONFLICT")
++        need(all(e[k] is None for k in ("source_panel_sha256","dev_errors","prior_before","prior_after")),"UNOBSERVED_MUST_NOT_HAVE_MEASUREMENT")
++        unobserved.append({k:e[k] for k in ("origin_step","available_step","arm","proposal_sha256","feedback_sha256","status")})
++    need(len(applied)==6 and len(unobserved)==6,"FIXED_FEEDBACK_COUNTS")
++    need([s["logical_step"] for s in r["steps"]]==list(range(CUTOFF+1)),"LOGICAL_STEP_COVERAGE")
++    last={p["arm"]:{"prior":p["prior"],"last_proposal_sha256":p["proposal_sha256"]} for p in r["steps"][-1]["proposals"]}
++    need(set(last)==set(ARMS),"LAST_PRIOR_IDENTITIES")
++    return {"source_logical_cutoff":CUTOFF,"planned_next_logical_step":CUTOFF+1,
++            "clock_scope":"LOGICAL_SYNTHETIC_STEPS_ONLY","next_step_observation":"NOT_OBSERVED_NOT_MATURED",
++            "last_prior_by_arm":last,"applied_evidence":applied,"unobserved_status_records":unobserved,
++            "resource_counters_parent_only":r["resource_counters"],
++            "new_evidence_applied":0,"new_scoring_calls":0,"new_proposals_generated":0,
++            "task_admission":False,"registry_admission":False,"esa_granted":False,
++            "real_execution_authorized":False,"financial_inference":False,"real_orders":0}
++
++def validate_and_export(spec,state,receipt,claim):
++    need(state=="COMPLETED" and receipt is not None,"PARENT_NOT_COMPLETED")
++    need(claim is not None and claim[0]==1 and claim[2]=="COMMITTED","PARENT_CLAIM_NOT_COMMITTED")
++    need(isinstance(spec,CatalogSpec) and task_store.task_key(spec)==PARENT_KEY and spec.spec_sha256==PARENT_SPEC_SHA and
++         spec.profile_sha256==PARENT_PROFILE_SHA and spec.implementation_sha256==PARENT_FAMILY_SHA==FB_IMPLEMENTATION_SHA,
++         "PARENT_SPEC_IDENTITY")
++    p=spec.captured_profile()
++    need(p["family"]==FAMILY and p["scope"]==SCOPE and p["budget"]==BUDGET,"PARENT_PROFILE_SCOPE")
++    need(receipt["result_sha256"]==PARENT_RESULT_SHA and contract.digest(receipt["result"])==PARENT_RESULT_SHA and
++         contract.digest(receipt)==PARENT_RECEIPT_SHA,"PARENT_RECEIPT_PIN")
++    r=receipt["result"]
++    need(validate_result(p,r),"PARENT_ORIGINAL_RESULT_ORACLE")
++    need(hashlib.sha256(Path(panel.__file__).read_bytes()).hexdigest()==SUPPLEMENT_SOURCE_SHA,"SUPPLEMENT_SOURCE_PIN")
++    checks=panel.verify_panel_consistency(r)
++    need(checks["distinct_panel_digests"]==3 and checks["shared_candidate_comparisons"]==13,"PARENT_SUPPLEMENT_ORACLE")
++    obj={"schema":"df-fr/fixed-feedback-continuation/v0.1","status":"READ_ONLY_NEXT_GENERATION_STATE_NOT_ADMITTED",
++         "parent":{"task_key":PARENT_KEY,"spec_sha256":PARENT_SPEC_SHA,"profile_sha256":PARENT_PROFILE_SHA,
++                   "implementation_sha256":PARENT_FAMILY_SHA,"result_sha256":PARENT_RESULT_SHA,"receipt_sha256":PARENT_RECEIPT_SHA,
++                   "worker_generation":claim[0],"worker_state":claim[2]},
++         "state":derive_state(r)}
++    return {**obj,"state_fingerprint_sha256":contract.digest(obj)}
++
++def export(path,key=PARENT_KEY,result_pin=PARENT_RESULT_SHA,receipt_pin=PARENT_RECEIPT_SHA):
++    need((key,result_pin,receipt_pin)==(PARENT_KEY,PARENT_RESULT_SHA,PARENT_RECEIPT_SHA),"PARENT_EXPECTED_PIN_MISMATCH")
++    with task_store._open(path,'ro') as db:
++        db.execute('BEGIN')
++        spec,state,result=task_store._load(db,key)
++        claim=worker._claim(db,key)
++        return validate_and_export(spec,state,result,claim)
++
++def main():
++    ap=argparse.ArgumentParser()
++    ap.add_argument("database",type=Path);ap.add_argument("--parent-task-key",required=True)
++    ap.add_argument("--parent-result-sha256",required=True);ap.add_argument("--parent-receipt-sha256",required=True)
++    args=ap.parse_args()
++    try: out=export(args.database,args.parent_task_key,args.parent_result_sha256,args.parent_receipt_sha256)
++    except (ValueError,TypeError,KeyError,OSError) as exc:
++        # fixed protocol failures are short reason codes; never log raw receipt/payload
++        import sys
++        print(json.dumps({"status":"REFUSED_NO_CHANGE","reason":str(exc) if str(exc).isupper() and len(str(exc))<=100 else "PARENT_READ_OR_FORMAT_UNKNOWN"}),file=sys.stderr)
++        return 2
++    print(contract.canonical(out).decode('utf8'))
++    return 0
++if __name__=="__main__":raise SystemExit(main())
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/verify_panel_consistency.py
+@@ -0,0 +1,74 @@
++"""Additive read-only check for one persisted SR02-derived engineering result.
++
++The frozen family verifier and identity are unchanged. This checks two additional
++internal invariants from recorded rows, not the DGP, provenance, or finances.
++"""
++import argparse
++import hashlib
++import json
++import re
++from pathlib import Path
++
++EXPECTED_FILE_SHA256 = "755a888600a95e26cb700f6f798d05734f02ea07f5758165ad496e51166e6ae2"
++EXPECTED_RESULT_SHA256 = "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7"
++ORIGINS = (0,3,2)
++ARMS = ("knowledge","neutral")
++def require(ok,reason):
++    if not ok:raise ValueError(reason)
++def canonical(x):return json.dumps(x,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
++def digest(x):return hashlib.sha256(canonical(x)).hexdigest()
++def valid_sha(s):return type(s) is str and re.fullmatch("[0-9a-f]{64}",s) is not None
++def verify_panel_consistency(r):
++    """Assumes previously verified finite result; independently validates panel-specific rows."""
++    proposals={}
++    for step in r["steps"]:
++        for row in step["proposals"]:
++            k=(row["origin_step"],row["arm"])
++            require(k not in proposals,"DUPLICATE_PROPOSAL")
++            proposals[k]=row
++    feedback={}
++    for row in r["feedback"]:
++        if row["status"]!="MATURED_EVALUATED":continue
++        k=(row["origin_step"],row["arm"])
++        require(k not in feedback,"DUPLICATE_MATURE_FEEDBACK")
++        feedback[k]=row
++    require(set(feedback)=={(t,a) for t in ORIGINS for a in ARMS},"MATURE_FEEDBACK_COVERAGE")
++    panels=set()
++    checks=[]
++    for origin in ORIGINS:
++        shared_panel=None
++        maps=[]
++        for arm in ARMS:
++            f=feedback[origin,arm];p=proposals[origin,arm]
++            require(f["proposal_sha256"]==p["proposal_sha256"],"PROPOSAL_BINDING")
++            ids=p["ids"];errs=f["dev_errors"]
++            require(type(ids) is list and len(ids)==6 and len(set(ids))==6 and
++                    all(type(i) is int and 0<=i<36 for i in ids),"CANDIDATE_IDS")
++            require(type(errs) is list and len(errs)==6 and
++                    all(type(e) is int and 0<=e<=72 for e in errs),"CANDIDATE_ERRORS")
++            panel=f["source_panel_sha256"]
++            require(valid_sha(panel),"PANEL_DIGEST_FORMAT")
++            if shared_panel is None:shared_panel=panel
++            else:require(shared_panel==panel,"PAIRED_PANEL_MISMATCH")
++            maps.append(dict(zip(ids,errs)))
++        require(shared_panel not in panels,"DISTINCT_ORIGIN_PANEL_MISMATCH")
++        panels.add(shared_panel)
++        overlap=set(maps[0])&set(maps[1])
++        require(all(maps[0][i]==maps[1][i] for i in overlap),"SHARED_CANDIDATE_ERROR_MISMATCH")
++        checks.append({"origin":origin,"same_panel_per_arm":True,"shared_candidate_count":len(overlap),
++                       "shared_candidate_errors_equal":True})
++    return {"status":"PASS_SCOPED_ADDITIONAL_PANEL_CONSISTENCY","mature_origins":len(ORIGINS),
++            "distinct_panel_digests":len(panels),"shared_candidate_comparisons":sum(x["shared_candidate_count"] for x in checks),
++            "origin_checks":checks,"dgp_reexecuted":False,"financial_inference":False}
++
++def main():
++    parser=argparse.ArgumentParser();parser.add_argument("result",type=Path);args=parser.parse_args()
++    raw=args.result.read_bytes()
++    require(hashlib.sha256(raw).hexdigest()==EXPECTED_FILE_SHA256,"PERSISTED_FILE_PIN_MISMATCH")
++    result=json.loads(raw)
++    require(digest(result)==EXPECTED_RESULT_SHA256,"CANONICAL_RESULT_PIN_MISMATCH")
++    out=verify_panel_consistency(result)
++    out["persisted_file_sha256"]=EXPECTED_FILE_SHA256
++    out["canonical_result_sha256"]=EXPECTED_RESULT_SHA256
++    print(json.dumps(out,indent=2))
++if __name__=="__main__":main()

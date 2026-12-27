@@ -1,0 +1,223 @@
+{
+  "by_ending_year": {
+    "2017": {
+      "abs_delta_ge_0_20": false,
+      "corr_eur": 0.20645450145433195,
+      "corr_usd": 0.3277944431227426,
+      "covariance_terms": {
+        "cov_usd_actual": 9.421270214960039e-06,
+        "cov_usd_identity": 9.421270214960037e-06,
+        "cov_xy": 5.025763341632081e-06,
+        "cov_xz": 8.141762070348326e-06,
+        "cov_yz": 8.450914327865048e-06,
+        "residual": 1.6940658945086007e-21,
+        "var_z": 2.098818327154133e-05
+      },
+      "cross_year_intervals": 0,
+      "delta_usd_minus_eur": 0.12133994166841064,
+      "max_row_identity_error": 0.0,
+      "n": 254,
+      "one_day_intervals": 203
+    },
+    "2018": {
+      "abs_delta_ge_0_20": false,
+      "corr_eur": 0.12573633655391867,
+      "corr_usd": 0.22243510373429876,
+      "covariance_terms": {
+        "cov_usd_actual": 4.451591185114353e-06,
+        "cov_usd_identity": 4.45159118511435e-06,
+        "cov_xy": 2.3679716466976264e-06,
+        "cov_xz": 3.847116896109624e-06,
+        "cov_yz": 1.5270319334246815e-05,
+        "residual": 3.3881317890172014e-21,
+        "var_z": 2.1201055768773164e-05
+      },
+      "cross_year_intervals": 1,
+      "delta_usd_minus_eur": 0.09669876718038009,
+      "max_row_identity_error": 0.0,
+      "n": 255,
+      "one_day_intervals": 200
+    },
+    "2019": {
+      "abs_delta_ge_0_20": false,
+      "corr_eur": -0.11106337170544797,
+      "corr_usd": -0.04703724969528995,
+      "covariance_terms": {
+        "cov_usd_actual": -8.427680581577703e-07,
+        "cov_usd_identity": -8.427680581577707e-07,
+        "cov_xy": -2.0180047046582853e-06,
+        "cov_xz": 1.3800986563924735e-06,
+        "cov_yz": 7.399093375623001e-06,
+        "residual": 3.1763735522036263e-22,
+        "var_z": 9.954428678515989e-06
+      },
+      "cross_year_intervals": 1,
+      "delta_usd_minus_eur": 0.06402612201015803,
+      "max_row_identity_error": 0.0,
+      "n": 255,
+      "one_day_intervals": 200
+    },
+    "2020": {
+      "abs_delta_ge_0_20": false,
+      "corr_eur": 0.2173764393509197,
+      "corr_usd": 0.3919564051459906,
+      "covariance_terms": {
+        "cov_usd_actual": 1.4403623517273466e-05,
+        "cov_usd_identity": 1.4403623517273468e-05,
+        "cov_xy": 6.407840314971471e-06,
+        "cov_xz": 5.348792444977906e-06,
+        "cov_yz": 1.0333101815217562e-05,
+        "residual": -1.6940658945086007e-21,
+        "var_z": 2.3677677462497464e-05
+      },
+      "cross_year_intervals": 1,
+      "delta_usd_minus_eur": 0.17457996579507093,
+      "max_row_identity_error": 0.0,
+      "n": 257,
+      "one_day_intervals": 204
+    },
+    "2021": {
+      "abs_delta_ge_0_20": false,
+      "corr_eur": 0.01892730648401227,
+      "corr_usd": 0.1918573755067217,
+      "covariance_terms": {
+        "cov_usd_actual": 2.6555070886064825e-06,
+        "cov_usd_identity": 2.655507088606483e-06,
+        "cov_xy": 2.2005921064068311e-07,
+        "cov_xz": 2.409634153541266e-06,
+        "cov_yz": 6.017707685781868e-06,
+        "residual": -4.235164736271502e-22,
+        "var_z": 1.0862789717288933e-05
+      },
+      "cross_year_intervals": 1,
+      "delta_usd_minus_eur": 0.1729300690227094,
+      "max_row_identity_error": 0.0,
+      "n": 258,
+      "one_day_intervals": 206
+    },
+    "2022": {
+      "abs_delta_ge_0_20": true,
+      "corr_eur": 0.18942306376365348,
+      "corr_usd": 0.47143381832411974,
+      "covariance_terms": {
+        "cov_usd_actual": 2.82181604670085e-05,
+        "cov_usd_identity": 2.8218160467008503e-05,
+        "cov_xy": 6.5038183050223e-06,
+        "cov_xz": 2.0891238471461444e-06,
+        "cov_yz": 1.7402170535744977e-05,
+        "residual": -3.3881317890172014e-21,
+        "var_z": 4.1205636544877324e-05
+      },
+      "cross_year_intervals": 1,
+      "delta_usd_minus_eur": 0.28201075456046626,
+      "max_row_identity_error": 1.734723475976807e-18,
+      "n": 257,
+      "one_day_intervals": 205
+    }
+  },
+  "common_intervals": 1536,
+  "cross_year_intervals_total": 5,
+  "first_availability": "UNKNOWN",
+  "independent_aggregate_arithmetic_check": "NumPy sample covariance and derived correlation agree with centered math.fsum implementation within 1e-12",
+  "input_sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+  "limits": [
+    "reference rates and algebraic cross-rates are not executable quotes or independent observations",
+    "periods and currency changes not independent; no prediction or causal inference",
+    "correlation sensitivity is a descriptive measurement effect, not evidence of economic performance"
+  ],
+  "model_training": false,
+  "no_frozen_oos_read": true,
+  "observations_per_series": 1537,
+  "original_vintage": "UNKNOWN",
+  "periods": {
+    "2017-2019": {
+      "all": {
+        "abs_delta_ge_0_20": false,
+        "corr_eur": 0.08788098066719575,
+        "corr_usd": 0.19178648720418648,
+        "covariance_terms": {
+          "cov_usd_actual": 4.331757386141926e-06,
+          "cov_usd_identity": 4.331757386141925e-06,
+          "cov_xy": 1.8080913296858901e-06,
+          "cov_xz": 4.471843667544992e-06,
+          "cov_yz": 1.0435538396436247e-05,
+          "residual": 1.6940658945086007e-21,
+          "var_z": 1.7431048120437275e-05
+        },
+        "cross_year_intervals": 2,
+        "delta_usd_minus_eur": 0.10390550653699072,
+        "max_row_identity_error": 0.0,
+        "n": 764,
+        "one_day_intervals": 603
+      },
+      "one_day": {
+        "abs_delta_ge_0_20": false,
+        "corr_eur": 0.0550692247961223,
+        "corr_usd": 0.16028292922825815,
+        "covariance_terms": {
+          "cov_usd_actual": 3.676083931273119e-06,
+          "cov_usd_identity": 3.6760839312731187e-06,
+          "cov_xy": 1.14858963503602e-06,
+          "cov_xz": 4.807397963985873e-06,
+          "cov_yz": 1.0181820458904691e-05,
+          "residual": 4.235164736271502e-22,
+          "var_z": 1.7516712719127663e-05
+        },
+        "cross_year_intervals": 0,
+        "delta_usd_minus_eur": 0.10521370443213585,
+        "max_row_identity_error": 0.0,
+        "n": 603,
+        "one_day_intervals": 603
+      }
+    },
+    "2020-2022": {
+      "all": {
+        "abs_delta_ge_0_20": true,
+        "corr_eur": 0.1681262422691631,
+        "corr_usd": 0.40782958673361586,
+        "covariance_terms": {
+          "cov_usd_actual": 1.5100442243314405e-05,
+          "cov_usd_identity": 1.5100442243314407e-05,
+          "cov_xy": 4.371111581738476e-06,
+          "cov_xz": 3.3119195516202804e-06,
+          "cov_yz": 1.1208594649124319e-05,
+          "residual": -1.6940658945086007e-21,
+          "var_z": 2.524984486232053e-05
+        },
+        "cross_year_intervals": 3,
+        "delta_usd_minus_eur": 0.23970334446445277,
+        "max_row_identity_error": 1.734723475976807e-18,
+        "n": 772,
+        "one_day_intervals": 615
+      },
+      "one_day": {
+        "abs_delta_ge_0_20": true,
+        "corr_eur": 0.19465530381569102,
+        "corr_usd": 0.4267098503363202,
+        "covariance_terms": {
+          "cov_usd_actual": 1.5276613002217056e-05,
+          "cov_usd_identity": 1.5276613002217056e-05,
+          "cov_xy": 4.832969541159156e-06,
+          "cov_xz": 3.616427874542433e-06,
+          "cov_yz": 1.1589767708299647e-05,
+          "residual": 0.0,
+          "var_z": 2.564983904389998e-05
+        },
+        "cross_year_intervals": 0,
+        "delta_usd_minus_eur": 0.23205454652062918,
+        "max_row_identity_error": 4.336808689942018e-19,
+        "n": 615,
+        "one_day_intervals": 615
+      }
+    }
+  },
+  "prior_exposure": "UNKNOWN",
+  "protocol_blob": "b450387ee8d85b821a1a87ae27a2c8cbc26616d7",
+  "protocol_commit": "99f2cc1bbdce6585715586488e69c370f70f2c38",
+  "qualification": false,
+  "raw_rows_public": 0,
+  "reader_sha256": "d3caea6148d666bed7fcd47484834f6893b91e12a0e18a6df038a9b3837fca0b",
+  "real_orders": 0,
+  "source": "Source: ECB statistics; DF-FR-derived calculations, original data and metadata unmodified",
+  "status": "SCOPED_ECB_NUMERAIRE_DESCRIPTION"
+}

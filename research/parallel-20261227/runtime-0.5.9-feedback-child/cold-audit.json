@@ -1,0 +1,37 @@
+{
+  "status": "PASS_SCOPED_FIXED_SYNTHETIC_CHILD_ENGINEERING",
+  "result_sha256": "4871e6e67b3176f53ad142bcf5449466a759c5996263451fd4b29a2fed220bba",
+  "canonical_result_sha256": "b13d8d9fd8f4f254eab7625be95e1d868a9554ba74377ca41d25dbed252e03d5",
+  "review": "Independent review of fixed source, actual result, installed wheel files, tests, and read-only immutable copied synthetic database. No original worker/DGP rerun.",
+  "checks": {
+    "prior_and_old_state": "exact",
+    "old_mature_identities": 6,
+    "old_reapplied": 0,
+    "new_synthetic_panel": 1,
+    "common_candidate_error_counts_equal": 5,
+    "new_mature_scores": 12,
+    "candidate_dev_rows": 864,
+    "new_unscored_proposals": 12,
+    "pending_or_missing_preserved": 4,
+    "decimal_posterior": "exact",
+    "child_and_parent_whole_receipts_and_spec_digests": "match",
+    "db_counts": {
+      "tasks": 5,
+      "receipts": 5,
+      "claims": 5,
+      "registry": 0
+    },
+    "repeat_worker_attempted": 0,
+    "readonly_db_hash_unchanged": true,
+    "tests": 7,
+    "tests_failed": 0,
+    "installed_wheel_source_file_count": 44,
+    "family_component_count": 9
+  },
+  "limitations": [
+    "one fixed parent and child only",
+    "logical synthetic clock not external availability",
+    "real financial feedback/production host/real execution remain HOLD",
+    "no Stage A data or asset qualification"
+  ]
+}

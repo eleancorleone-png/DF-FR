@@ -1,0 +1,26 @@
+{
+  "status": "PASS_SCOPED_HISTORICAL_DESCRIPTION",
+  "protocol_commit": "99f2cc1bbdce6585715586488e69c370f70f2c38",
+  "protocol_blob": "b450387ee8d85b821a1a87ae27a2c8cbc26616d7",
+  "execution": {
+    "exit": 0,
+    "wall_seconds": 4.257629624,
+    "source_sha256": "3a4c4989e1b07b9cc8023021c887d5560589c9d51d5b904b0cfb8d246833fb48",
+    "stdout_sha256": "960c3819f898320a160235400bead0dc4079f799a5f6c0212c4c730a11da5cc9",
+    "stdout_bytes": 7983
+  },
+  "cold": {
+    "groups": 10,
+    "checks": 140,
+    "max_abs_error": 8.409939411535561e-15,
+    "independent_method": "CSV parser, log ratios and statistics correlation/covariance",
+    "result_sha256": "afe5d7dc6cc0a98298ec463f7f0ece71dab1cffdefdd9d38a9f6c508b4915a2e"
+  },
+  "conclusion": "Measurement dependence on numeraire is material in the latter fixed historical period, not in the earlier primary period under the predeclared 0.20 descriptive flag. Preserve quote-basis provenance; do not treat common-base reference series as independent evidence.",
+  "limits": [
+    "historical description, not causal/independent prediction or market test",
+    "no executable quote or strategy",
+    "Source: ECB statistics, original retained privately",
+    "no frozen Stage A access"
+  ]
+}

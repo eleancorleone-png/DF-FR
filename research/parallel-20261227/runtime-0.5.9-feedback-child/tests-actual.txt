@@ -1,0 +1,12 @@
+test_actual_result_and_prior_retained (test_child_controls.Child.test_actual_result_and_prior_retained) ... ok
+test_common_candidate_and_new_proposal_not_evaluated (test_child_controls.Child.test_common_candidate_and_new_proposal_not_evaluated) ... ok
+test_duplicate_or_replayed_feedback_rejected (test_child_controls.Child.test_duplicate_or_replayed_feedback_rejected) ... ok
+test_old_store_rows_and_prior_receipt_hashes (test_child_controls.Child.test_old_store_rows_and_prior_receipt_hashes) ... ok
+test_same_db_read_reopen_no_calculation (test_child_controls.Child.test_same_db_read_reopen_no_calculation) ... ok
+test_wrong_fixed_capture_rejected (test_child_controls.Child.test_wrong_fixed_capture_rejected) ... ok
+test_wrong_parent_actual_db_reopen_rejected (test_child_controls.Child.test_wrong_parent_actual_db_reopen_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.260s
+
+OK
