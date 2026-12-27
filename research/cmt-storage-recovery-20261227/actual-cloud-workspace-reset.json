@@ -1,0 +1,22 @@
+{
+  "status": "HOLD_PERSISTENCE_LOST_SCOPE_ACTUAL_PRECAPTURE",
+  "observed_at_utc": "2026-12-27T15:30:26Z",
+  "prior_actual_disk_ref": "590b99c1307884628410803fed5493ca2bb7d7f6",
+  "prior_scheduled_artificial_read_ref": "c0a01cb6478c2b9a867e1fb35372842ca1f709c4",
+  "same_registered_cloud_environment_reattached": true,
+  "actual_disk_observation": {
+    "filesystem_total": "20G",
+    "used": "56K",
+    "workspace_root_entry_count": 4,
+    "precapture_parser": "MISSING",
+    "precapture_source": "MISSING",
+    "synthetic_preflight_db": "MISSING",
+    "future_actual_observation_db": "MISSING_EXPECTED_NO_FUTURE_COLLECTION"
+  },
+  "independent_C5_report": "Original two previously verified synthetic closed accounting DBs and installed local working directories absent in authorized scope; C5 original DB-to-structured-feedback path HOLD. No original DB recreation or replay.",
+  "prospective_capture_and_final_score_tasks": "Both explicitly paused, readback verified. First prospective target date still future; actual collection count 0, no actual forward observation lost. Do not resume until local persistent source/SQLite/ownership/time and recovery evidence is qualified.",
+  "fixed_git_artifacts": "Prior GitHub source and permitted aggregate evidence remain fixed; absence of local original means no future claims of raw/cloud DB custody until specific hash confirmed. Does not establish that all private storage or original machine files were lost.",
+  "cause": "UNKNOWN; observed reset/missing sources on reattached same registered cloud, no inference about provider root cause or unrelated files.",
+  "recovery": "Verify already authorized ordinary original-machine isolated durable location and independent process/reconnect digest with synthetic only. Archive actual source restoration separately; do not recreate old experimental DB/real data or use backup without verified authority/hash.",
+  "scope": "No fee, external share, real data/transaction/credentials, frozen input read or historic artifact rewrite; unrelated authorized research and scheduled frozen A tasks remain separate."
+}
