@@ -1,0 +1,165 @@
+{
+  "absolute_monthly_occupancy_drift": {
+    "mark_high_occupancy": 0.10723886328725041,
+    "trade_high_occupancy": 0.11189516129032262
+  },
+  "archive_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+  "calibration_hours": 742,
+  "entry_sha256": "d18d45617194db134b884918bdb22c27812804f2062ea3b5492b877f4e5478b7",
+  "esa_granted": false,
+  "freeze_sha256": "f467a6251fbd80b51ff7f7836ad7e2cbccec87c5bc07063c5c62d83fcdfd1425",
+  "future_proxy_is_not_return_or_profit": true,
+  "historical_first_availability": "UNKNOWN",
+  "limits": [
+    "only previously exposed Jan\u2013Mar 2026; not independent sample",
+    "observed label from historical archive nominal clock, not verified contemporaneous availability",
+    "trade/mark prices from single market; proxy is realized sum of minute squared log changes, not latent truth",
+    "common dev threshold used without publication; conditional group medians descriptive, no significance or causal inference",
+    "no actual or simulated trading, forecast validation, strategy or qualification"
+  ],
+  "loader_sha256": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+  "model_fitting": false,
+  "monthly": {
+    "2026-02": {
+      "cross_counts_trade_rows_mark_cols_normal_high": [
+        [
+          221,
+          10
+        ],
+        [
+          5,
+          436
+        ]
+      ],
+      "disagreement_fraction": 0.022321428571428572,
+      "future_proxy_by_mark_tag": {
+        "high": {
+          "median_future_trade_vol_proxy_bps": 63.24013843097798,
+          "n": 446,
+          "status": "DESCRIPTIVE"
+        },
+        "normal": {
+          "median_future_trade_vol_proxy_bps": 39.333245289149176,
+          "n": 226,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "future_proxy_by_trade_tag": {
+        "high": {
+          "median_future_trade_vol_proxy_bps": 62.820099297863436,
+          "n": 441,
+          "status": "DESCRIPTIVE"
+        },
+        "normal": {
+          "median_future_trade_vol_proxy_bps": 39.65571975676585,
+          "n": 231,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "jaccard_high": 0.9667405764966741,
+      "mark_high_occupancy": 0.6636904761904762,
+      "n": 672,
+      "price_view_sensitive_ge_0_05": false,
+      "trade_high_occupancy": 0.65625,
+      "within_month_mark_transitions": 136,
+      "within_month_trade_transitions": 140
+    },
+    "2026-03": {
+      "cross_counts_trade_rows_mark_cols_normal_high": [
+        [
+          322,
+          17
+        ],
+        [
+          8,
+          397
+        ]
+      ],
+      "disagreement_fraction": 0.033602150537634407,
+      "future_proxy_by_mark_tag": {
+        "high": {
+          "median_future_trade_vol_proxy_bps": 53.43383597746236,
+          "n": 414,
+          "status": "DESCRIPTIVE"
+        },
+        "normal": {
+          "median_future_trade_vol_proxy_bps": 35.80113305255276,
+          "n": 330,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "future_proxy_by_trade_tag": {
+        "high": {
+          "median_future_trade_vol_proxy_bps": 53.62111797340974,
+          "n": 405,
+          "status": "DESCRIPTIVE"
+        },
+        "normal": {
+          "median_future_trade_vol_proxy_bps": 35.719639877800425,
+          "n": 339,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "jaccard_high": 0.9407582938388626,
+      "mark_high_occupancy": 0.5564516129032258,
+      "n": 744,
+      "price_view_sensitive_ge_0_05": false,
+      "trade_high_occupancy": 0.5443548387096774,
+      "within_month_mark_transitions": 181,
+      "within_month_trade_transitions": 182
+    }
+  },
+  "new_market_requests": 0,
+  "no_OOS_read": true,
+  "occupancy_drift_ge_0_10": {
+    "mark_high_occupancy": true,
+    "trade_high_occupancy": true
+  },
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "seconds": 2.325552401999971,
+  "source": "Binance Vision historical development closes, CC BY-NC-SA 4.0, modified aggregate only",
+  "source_members": [
+    {
+      "archive_sha256": "58e9c620a6acda209d25766b3cf4262f3104649f5c26f247d933e0da8bb7946f",
+      "kind": "klines",
+      "month": "2026-01",
+      "rows": 44640
+    },
+    {
+      "archive_sha256": "aa48fc9892158909320230708e8d04d8750b1b7b97c936bc926144ad28ec9021",
+      "kind": "markPriceKlines",
+      "month": "2026-01",
+      "rows": 44640
+    },
+    {
+      "archive_sha256": "805626ad2dc5b704d52c211996d12e9e4b1be234998f3dba4b3d34ff79be0337",
+      "kind": "klines",
+      "month": "2026-02",
+      "rows": 40320
+    },
+    {
+      "archive_sha256": "2205f17c1d774577a2aeeb1015787d9f966437eaf27090d477f16ae1bdddc4d1",
+      "kind": "markPriceKlines",
+      "month": "2026-02",
+      "rows": 40320
+    },
+    {
+      "archive_sha256": "c472a865f230bf1b5b17e124770a83c083144e3e11a115733288fb8f3e3b8baa",
+      "kind": "klines",
+      "month": "2026-03",
+      "rows": 44640
+    },
+    {
+      "archive_sha256": "7731b4b15be1e59eb80422e7eee0067af124c42804c5e575e4cf5ed508d94687",
+      "kind": "markPriceKlines",
+      "month": "2026-03",
+      "rows": 44640
+    }
+  ],
+  "source_same_market_not_independent": true,
+  "status": "SCOPED_EXPOSED_HISTORICAL_STATE_MEASUREMENT",
+  "strategy_generation": false,
+  "summary_sha256": "39677fd9eea5d774e39d64263bdd525817c07dd8f77c42f4c604d83bb5db23c1",
+  "threshold_public": false
+}
