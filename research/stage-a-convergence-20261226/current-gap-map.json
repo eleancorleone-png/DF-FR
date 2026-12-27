@@ -7,13 +7,15 @@
   "dimensions": [
     {
       "id": "M0",
-      "status": "SCOPED",
-      "observed": "4h fixed two policies use prior close only in 64 actual proxy cases; prior native minute/5s feed and latency controls retained.",
-      "remaining": "Independent complete generator frequency and L3 check.",
+      "status": "SCOPED_PRIOR_MINUTE_ADMISSION_SUBMINUTE_REJECTION_REUSED",
+      "observed": "4h fixed two policies use prior close only in 64 actual proxy cases; prior native minute/5s feed and latency controls retained. Original P0 actual frozen cash strategy 60 sec ALLOW_CASH, declared59 sec FREQUENCY and actual rapid CADENCE rejected, independent prior 29-vector review; actual frozen 4h candidates remain in range.",
+      "remaining": "Full product integration/qualification separate, no new subminute candidate or expansion.",
       "refs": [
         "deaf0877632eaf6cec97c2adedd2aed26d6220f8",
         "a6b6f47d47813d94b8d89bc24ed6ae64fd981d2e",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "37558eb29da09331ecf1580885f7510af0a5f03e",
+        "c513e51b8d85629b70f14a08af9019db17d74ca3"
       ]
     },
     {
@@ -24,13 +26,14 @@
       "refs": [
         "e44c9aac07caad2422234a3dd20c553b4e9b0170",
         "f99d7d3c1970acc36dfee168b8d08143a9709d23",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "ddd78e33ec9230c82de41c72e90ce4ff54c14fb4"
       ]
     },
     {
       "id": "M2",
       "status": "PARTIAL_ACTUAL_SIZE_COST_CALIBRATION",
-      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill. Continued original ten-second historical public orders slice using documented opaque cursor: 6977 unique order events (5977 additional), terminal token absent; 30 actual executions within covered interval, 20 strict prior maker placement links, 24 unique prior maker state side/limit matches. Actual new unified derivatives L2 public stream: two depth-100 opening snapshots, 24,963 total book states exact against server top-10 CRC and two independently implemented local states; 1,178 equal timestamp updates, no explicit sequence field. Both top-ten mutation controls detected, both tail mutations missed by CRC. Actual Nautilus rc11 L2 native adapter independently replayed all 24,963 states and 26,815 deltas including 487 derived depth-trim deletes; exact second run. Tardis public metadata confirmed two symbols, documented free-sample query returned 429, ceased without retry; no sample. 1248 original proxy orders matched actual official same-hour aggregate, 1157 within own-mid envelope, 633 within modeled price proxy relative to hourly open, 570 inside depth yet outside aggregate-open. Temporal aggregates are not actual arrival; no reinterpretation as real fill.",
+      "observed": "Official historical time-bucket best quotes/VWAP for four sizes, 1344 observed buckets, 10752 independent decompositions, 11/16 later coverage targets met; ETH higher size coverage failure; 30 actual public executions and truncated historical order page. Fresh same-market native IOC 16/16 independently checked, 97 virtual fills, one partial; observed-envelope counterexamples still retained. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 24/48 arrival-envelope failures, of which 23/48 still within later own-mid envelope. Separate price drift from depth costs; no generalization to historical executable fill. Continued original ten-second historical public orders slice using documented opaque cursor: 6977 unique order events (5977 additional), terminal token absent; 30 actual executions within covered interval, 20 strict prior maker placement links, 24 unique prior maker state side/limit matches. Actual new unified derivatives L2 public stream: two depth-100 opening snapshots, 24,963 total book states exact against server top-10 CRC and two independently implemented local states; 1,178 equal timestamp updates, no explicit sequence field. Both top-ten mutation controls detected, both tail mutations missed by CRC. Actual Nautilus rc11 L2 native adapter independently replayed all 24,963 states and 26,815 deltas including 487 derived depth-trim deletes; exact second run. Tardis public metadata confirmed two symbols, documented free-sample query returned 429, ceased without retry; no sample. 1248 original proxy orders matched actual official same-hour aggregate, 1157 within own-mid envelope, 633 within modeled price proxy relative to hourly open, 570 inside depth yet outside aggregate-open. Temporal aggregates are not actual arrival; no reinterpretation as real fill.",
       "remaining": "PRD requires conservative execution/cost proxy with independent calibration in declared supported historical scope, not true counterfactual exchange fills or historical matching-engine queue. The full initial book/queue/impact facts not supplied are UNKNOWN; supported partial/no-fill and comparable cost treatment still must be tested. Additional deep-history coverage and precision beyond required scoped evidence are Stage B candidates.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
@@ -43,7 +46,8 @@
         "dd244969142ef23bedeb982c1a8262adaa2635bc",
         "1955cc9d7a96ce6110139a66f37d5bee4c3f9b5e",
         "5ade3f3e97d342d6d366503333e0ddd2237dcce9",
-        "3d0304864bf4bf75cb63463f78a8bc1a89cca782"
+        "3d0304864bf4bf75cb63463f78a8bc1a89cca782",
+        "ddd78e33ec9230c82de41c72e90ce4ff54c14fb4"
       ]
     },
     {
@@ -56,7 +60,8 @@
         "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
         "b506fd269632174bf8c15305cdb22c3c3e09579b",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "3d0304864bf4bf75cb63463f78a8bc1a89cca782"
+        "3d0304864bf4bf75cb63463f78a8bc1a89cca782",
+        "ddd78e33ec9230c82de41c72e90ce4ff54c14fb4"
       ]
     },
     {
@@ -71,20 +76,22 @@
         "c2a55ea77604c97ec46a68aa40167e467e7cf0da",
         "281150d9d24adb98c8f43b31f4c1d24a7aee3bdf",
         "b45549fd4fea5f780f02869b26ae4429bd2415f1",
-        "3d0304864bf4bf75cb63463f78a8bc1a89cca782"
+        "3d0304864bf4bf75cb63463f78a8bc1a89cca782",
+        "ddd78e33ec9230c82de41c72e90ce4ff54c14fb4"
       ]
     },
     {
       "id": "M5",
-      "status": "HOLD_FULL_NARROWED_SOURCE_GAP",
-      "observed": "Direct absolute funding, dated fee notice, official year mark/spot/trade and actual historical quote-cost calibration, failure retained. Prior dated fee binding narrowed and modeled conservative margin nonbinding; retrospective cost proxy boundary quantified on original orders. Does not establish full historical true rule and execution.",
-      "remaining": "Mandatory: at least one declared lawful perpetual market archive with historical prices, mark/settlement reference and rate, applicable dated fee/margin regime and independent real liquidity/cost calibration with frozen validation; avoid treating unverifiable counterfactual fills as a PRD gate. Unknown necessary source/rule evidence remains HOLD.",
+      "status": "OBJECTIVE_DECLARED_MARKET_HOLD_NO_KNOWN_FINITE_NON_TIME_TASK",
+      "observed": "Direct absolute funding, dated fee notice, official year mark/spot/trade and actual historical quote-cost calibration, failure retained. Prior dated fee binding narrowed and modeled conservative margin nonbinding; retrospective cost proxy boundary quantified on original orders. Does not establish full historical true rule and execution. Independently reviewed existing strongest Kraken BTC conditional scope; 8/8 depth arms do not establish arrival cost, dated fee/IM evidence not complete historical MM or rule continuity.",
+      "remaining": "Actual necessary historical rule evidence and independent time-appropriate conservative cost within declared market remain HOLD. Independent future frozen cost/strategy sample only after target; no automatic pass from results. Objective counterfactual execution facts not gates.",
       "refs": [
         "c158980483f63c2a3faacc64fb8cd1c344942f45",
         "3aaf8ec9e9e1c63b1dbd3eeceb5378cd6fe8e2d0",
         "f59aece61785a2fead842b164ddfe5169165fd26",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "3d0304864bf4bf75cb63463f78a8bc1a89cca782"
+        "3d0304864bf4bf75cb63463f78a8bc1a89cca782",
+        "ddd78e33ec9230c82de41c72e90ce4ff54c14fb4"
       ]
     },
     {
@@ -96,7 +103,8 @@
         "865cebe7b69f053cc55e4634df1af073909f5766",
         "23107161ada9bdc7d75c700c2bc626c63e62c694",
         "6af84cc931eb44bef98b0f21a21cd692b1a93753",
-        "3acb2a67209ef7cb540de9a0c5119ea081d778e8"
+        "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
+        "ddd78e33ec9230c82de41c72e90ce4ff54c14fb4"
       ]
     },
     {
@@ -142,8 +150,8 @@
     {
       "id": "M9",
       "status": "SCOPED_ACTUAL_PROGRAMMATIC_BACKEND_AND_INTEGRATED_NEGATIVE_PANEL_COLD_REVIEW_PASS_FORMAL_HOLD",
-      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore. New unified public depth-100 actual opening snapshot/delta stream, independently replayed 24,963 states, three identical runs; no full research execution chain yet. Actual native L2 dataflow applies 26,815 local delta operations with 24,963 full-depth exact states, two exact runs; no strategy orders. Two bounded actual asset jobs execute existing frozen input→64 cases→22,752 new ledger events→64,704 independent accounting/stat checks→atomic structured output→actual backend HTTP. Two actual end-to-end runs identical logical hash, pause at checkpoint and resume, exact reopen, negative control functions reused and tested. Actual owner-authenticated web UI now receives real backend statistics and requests actual case worker controls, exact results after live bridge run. Cold independent read-only SQLite recomputation verified two backend DBs, 64 records, 22,752 events, 64,704 reference checks, bidirectional SQL EXCEPT difference zero. Integrated seven same-controller controls: missing funding HOLD_DATA, duplicate/funding/fee mutation REJECTED, prior cash zero undefined metrics preserved, actual native nonmarketable virtual IOC canceled zero fills (no fees; exact balance), reused ten statistical controls, separate actual intentional FAILED job 0 committed. Exact reopen and 0 new business ledger effects for controls.",
-      "remaining": "Full declared real market-semantic L3 integrated product, applicable comprehensive independent validation, full metrics/resource/attempt outputs and matched M7/M8 workload formal verification. Existing scoped integrations should be reused, not rerun.",
+      "observed": "64 actual two-asset four-capital price proxy cases, 22752 unique events, 44256 inline Fraction checks, 48448 separate direct reconstruction, exact reopen; existing native program panel retained. Program-generated 128 case-variant statistic records, 832 values, 64 explicitly NOT_APPLICABLE and 256 UNKNOWN fill/rule fields; exact reopen/private restore. New unified public depth-100 actual opening snapshot/delta stream, independently replayed 24,963 states, three identical runs; no full research execution chain yet. Actual native L2 dataflow applies 26,815 local delta operations with 24,963 full-depth exact states, two exact runs; no strategy orders. Two bounded actual asset jobs execute existing frozen input→64 cases→22,752 new ledger events→64,704 independent accounting/stat checks→atomic structured output→actual backend HTTP. Two actual end-to-end runs identical logical hash, pause at checkpoint and resume, exact reopen, negative control functions reused and tested. Actual owner-authenticated web UI now receives real backend statistics and requests actual case worker controls, exact results after live bridge run. Cold independent read-only SQLite recomputation verified two backend DBs, 64 records, 22,752 events, 64,704 reference checks, bidirectional SQL EXCEPT difference zero. Integrated seven same-controller controls: missing funding HOLD_DATA, duplicate/funding/fee mutation REJECTED, prior cash zero undefined metrics preserved, actual native nonmarketable virtual IOC canceled zero fills (no fees; exact balance), reused ten statistical controls, separate actual intentional FAILED job 0 committed. Exact reopen and 0 new business ledger effects for controls. 34 arithmetic checks over fixed attempts/resources: 800 precision completions, 12 interrupted plus 100 preflight failures retained, 6000 repeated fast path executions, 64 backend actual results and 7 expected controls plus one intentional failure. Original development 1000 points/943 paths/zero candidates, historical synthetic inventory separate. No fabricated fees or independent count.",
+      "remaining": "Original full market-semantic and complete independent final acceptance; validated programmatic path, output, separate controls and current resource records reused.",
       "refs": [
         "b8db95a7f91f0a67a649710f5b7e080c2e2a374c",
         "f99d7d3c1970acc36dfee168b8d08143a9709d23",
@@ -154,20 +162,24 @@
         "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
         "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
         "76d7287585fc6f7ed9d35b1db692b3fde762bacf",
-        "8ab0beedeb6ffdf1ac1e26c75b42ab9525800a5f"
+        "8ab0beedeb6ffdf1ac1e26c75b42ab9525800a5f",
+        "c513e51b8d85629b70f14a08af9019db17d74ca3",
+        "8d3737812c91baac04c84ebabb7f607c9461f1c0",
+        "be73c0212dcc602a603d8818779ae25fa9f3bb37"
       ]
     },
     {
       "id": "M10",
       "status": "PARTIAL_NEW_REAL_SIZE_COST_EVIDENCE",
-      "observed": "Real official four size buckets, matched fixed absolute path across four caps, relative paths cost differences and actual high-size envelope counterexamples. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 23/48 total arrival envelope failures despite later own-mid depth envelope inside. Separate price drift from depth costs; no generalization to historical executable fill.",
+      "observed": "Real official four size buckets, matched fixed absolute path across four caps, relative paths cost differences and actual high-size envelope counterexamples. Six actual same-market snapshot pairs 69.217–71.178s apart, 48 fixed earlier-size comparisons and 48/48 later native virtual IOC, 284 virtual fills; 24/48 arrival-envelope failures, of which 23/48 still within later own-mid envelope. Separate price drift from depth costs; no generalization to historical executable fill.",
       "remaining": "Historical exact fees/tier, book/queue and capacity truth, formal independent M10-A/B qualification.",
       "refs": [
         "5f4b2018ecbe123ed0219ce0ef55277c939ae24f",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
         "cf987be6e6ecf52b3c3c70737b405084aee4dcf5",
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-        "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0"
+        "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0",
+        "ddd78e33ec9230c82de41c72e90ce4ff54c14fb4"
       ]
     },
     {
@@ -208,7 +220,7 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Native/fast-screen numeric suites and Owner v5 seven-domain + handset physical display/detail complete scoped. Continue actual declared market applicability/coverage and one comprehensive final audit after non-time-dependent work, preserve independent OOS Jan3.",
+  "next_independent_work": "Non-time-dependent convergence of known engineering scope done: original M0 scoped admission/cadence, native and fast numeric, programmatic controls/resources, seven-domain v5 handset/desktop. Declared market genuine historical rule and time cost gap persists with no known finite immediate closure from fixed sources. Complete one independent comprehensive pre-OOS audit; score untouched OOS only after Jan3, and forecast targets after Dec28.",
   "convergence_classification": {
     "required_delivery": [
       "Original M9/M11 formal comprehensive review (bounded real program backend, integrated negatives, private robotically controlled owner console and dynamic arena verified)",
