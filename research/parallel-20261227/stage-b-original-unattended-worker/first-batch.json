@@ -1,0 +1,19 @@
+{
+  "additional_candidates_not_scanned": true,
+  "attempted": 1,
+  "max_tasks": 1,
+  "next_cursor": "81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453",
+  "outcomes": [
+    {
+      "generation": 1,
+      "result_sha256": "fe78a15ce6be9aab75f53d6f8e0c530b43d4861af5cf525524b4a6741d1d2a4a",
+      "status": "COMMITTED",
+      "task_key": "81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453"
+    }
+  ],
+  "real_market_requests": 0,
+  "real_orders": 0,
+  "scanned": 1,
+  "status": "BOUNDED_SYNTHETIC_DRAIN_COMPLETE",
+  "worker_id": "bounded-fixture-one"
+}
