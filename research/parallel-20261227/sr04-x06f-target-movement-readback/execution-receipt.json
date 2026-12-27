@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SCOPED_READBACK",
+  "exit_code": 0,
+  "wall_seconds": 0.235532279,
+  "compute_seconds": 0.0677177800000095,
+  "source_sha256": "a5052e08e0bcc625bf0a1e2810a89eaacd71acc72f019e528d2e9d1b5c0f063e",
+  "protocol_commit": "0301ed7ee8db928bef0e44e54cadf1a383161a70",
+  "actual_result": {
+    "raw_bytes": 92478,
+    "raw_sha256": "349095f05d3a377217a833852f2f7afe8f994c55db1d5c9b4d8f780963cf6b39",
+    "gzip_bytes": 5436,
+    "gzip_sha256": "f436efb0f11f1d4cbb6d2d31ffea0f02e11fbdf99740fa0f74afea8bb6fa733f",
+    "part_bytes": 7248,
+    "part_sha256": "68ad2030a898f5c0995c5c9b154544e988c9b515bdc895fd41b0ac52267d8430"
+  },
+  "original_inputs": {
+    "native": "b25a350164d9f45df24c4d8df9eadc9e81b08eb4ef52b74c6cef1258bc5ed3a5",
+    "prepared": "50c7e4d9123531fd912a6367ebd9a96613107ea5a0e7907f877271125659b983"
+  },
+  "execution": "Exact pinned source in Python -B -c process against connector-read exact public prior synthetic part text (in memory); run() once, no files written. Initial shell heredoc failed before Python started (read-only temp creation); second invocation was first and sole actual calculation. No engine, GP, SR04 or market access.",
+  "cold_review": "PENDING"
+}

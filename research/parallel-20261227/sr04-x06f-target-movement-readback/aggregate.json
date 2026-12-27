@@ -1,0 +1,439 @@
+{
+  "independent_ledger_summary": {
+    "ALIGNED/EXPIRING": {
+      "actual_fill_lot_sum": 12000,
+      "actual_fills": 6,
+      "actual_orders": 6,
+      "actual_remaining_lot_sum": 23801,
+      "actual_request_lot_sum": 35801,
+      "actual_terminal_cash8": 10002128600000,
+      "actual_terminal_held_lot": 0,
+      "case_id": "12ae638866c6cf0657958ee6ebad0ef2fc91697c5a820672fdba553030321098",
+      "intent_final": false,
+      "rows_sha": "e7874affb963c176157443db334bb36d741d7bed82c5bcfa0f1f1993839a50e7",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "73beed346ad74affe2270ac5626d28eaee200cd5e2b7d443a53c07e0c512272f",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "ALIGNED/LATCH": {
+      "actual_fill_lot_sum": 8000,
+      "actual_fills": 4,
+      "actual_orders": 4,
+      "actual_remaining_lot_sum": 15909,
+      "actual_request_lot_sum": 23909,
+      "actual_terminal_cash8": 10002952600000,
+      "actual_terminal_held_lot": 0,
+      "case_id": "98b3c073a1eadc85ea3a9599044f8be2cff9d2f6f8db1662d750218b029b66d5",
+      "intent_final": false,
+      "rows_sha": "e7874affb963c176157443db334bb36d741d7bed82c5bcfa0f1f1993839a50e7",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "033e837b8a1a0f96c6190e62da261489678659d9d8df129f43da723455dbe159",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "ALIGNED/MEMORYLESS": {
+      "actual_fill_lot_sum": 10000,
+      "actual_fills": 5,
+      "actual_orders": 13,
+      "actual_remaining_lot_sum": 95998,
+      "actual_request_lot_sum": 105998,
+      "actual_terminal_cash8": 9802346590000,
+      "actual_terminal_held_lot": 2000,
+      "case_id": "e7a194d9866b845c96769709d41312a078a8023617287be9ba920b1cb58116c9",
+      "intent_final": false,
+      "rows_sha": "e7874affb963c176157443db334bb36d741d7bed82c5bcfa0f1f1993839a50e7",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "a1c099a3e78d53867706356e5b4588604e663538044390c259c625cc84ebac32",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "NULL_MARKER/EXPIRING": {
+      "actual_fill_lot_sum": 12000,
+      "actual_fills": 6,
+      "actual_orders": 6,
+      "actual_remaining_lot_sum": 23800,
+      "actual_request_lot_sum": 35800,
+      "actual_terminal_cash8": 10001529200000,
+      "actual_terminal_held_lot": 0,
+      "case_id": "ec7da587dd2aa563086421fee93022e5d5eba02cde4024830c4bd0dbe3a622fc",
+      "intent_final": false,
+      "rows_sha": "7bbd0a56f8d167f2d462c293328947956a243257938ddc9f9b92a9382bbd693a",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "1dea15156ac9b1d826eec711b7d7973ff393598d7312f17d62cac0461cc1f0e3",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "NULL_MARKER/LATCH": {
+      "actual_fill_lot_sum": 8000,
+      "actual_fills": 4,
+      "actual_orders": 4,
+      "actual_remaining_lot_sum": 15909,
+      "actual_request_lot_sum": 23909,
+      "actual_terminal_cash8": 10002353200000,
+      "actual_terminal_held_lot": 0,
+      "case_id": "1b95832a57fb3d5c614d1a8b3aab63e161140f1604d4711647294dbb56b6176e",
+      "intent_final": false,
+      "rows_sha": "7bbd0a56f8d167f2d462c293328947956a243257938ddc9f9b92a9382bbd693a",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "57f1bbfb4af648da7e09eabf5e4a458b798dcde3a5bd72f4967bae4b3585ef6d",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "NULL_MARKER/MEMORYLESS": {
+      "actual_fill_lot_sum": 10000,
+      "actual_fills": 5,
+      "actual_orders": 13,
+      "actual_remaining_lot_sum": 95998,
+      "actual_request_lot_sum": 105998,
+      "actual_terminal_cash8": 9802346590000,
+      "actual_terminal_held_lot": 2000,
+      "case_id": "fd7cf51994817e662bd4009edda899a923f6ae0d2e4b0eeef8ae2c0900a08edb",
+      "intent_final": false,
+      "rows_sha": "7bbd0a56f8d167f2d462c293328947956a243257938ddc9f9b92a9382bbd693a",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "a1c099a3e78d53867706356e5b4588604e663538044390c259c625cc84ebac32",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "PERSISTENT_MISMATCH/EXPIRING": {
+      "actual_fill_lot_sum": 12000,
+      "actual_fills": 6,
+      "actual_orders": 6,
+      "actual_remaining_lot_sum": 23803,
+      "actual_request_lot_sum": 35803,
+      "actual_terminal_cash8": 10004925800000,
+      "actual_terminal_held_lot": 0,
+      "case_id": "a6b98326e81a9d1ec31e10aee5d20443f5af855ade4ea3e7448abf27bdbee6e8",
+      "intent_final": false,
+      "rows_sha": "a753b56adfd0b465951ab6b4b6f0e6996470c07ca13d63c3afe36946cc61e1c8",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "f3328449507c24f034601c7babe6f615dc17d58a1f1741d3d1f80d793a70f34b",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "PERSISTENT_MISMATCH/LATCH": {
+      "actual_fill_lot_sum": 8000,
+      "actual_fills": 4,
+      "actual_orders": 4,
+      "actual_remaining_lot_sum": 15911,
+      "actual_request_lot_sum": 23911,
+      "actual_terminal_cash8": 10006549000000,
+      "actual_terminal_held_lot": 0,
+      "case_id": "737e0d02830c8c98b90c04215b529e50562fa937ad5ca1cf4c72464294aaa0db",
+      "intent_final": false,
+      "rows_sha": "a753b56adfd0b465951ab6b4b6f0e6996470c07ca13d63c3afe36946cc61e1c8",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "b709b8323c426a11634b7d8a2ca748b1d35e37d02f63984c2ea484805d516c8a",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    },
+    "PERSISTENT_MISMATCH/MEMORYLESS": {
+      "actual_fill_lot_sum": 10000,
+      "actual_fills": 5,
+      "actual_orders": 13,
+      "actual_remaining_lot_sum": 95883,
+      "actual_request_lot_sum": 105883,
+      "actual_terminal_cash8": 9801942190000,
+      "actual_terminal_held_lot": 2000,
+      "case_id": "5403837bb7ab0dc9191e0cfbe42d349d844fa6eb6ae9673ad38a3c0a3b9ee5a8",
+      "intent_final": false,
+      "rows_sha": "a753b56adfd0b465951ab6b4b6f0e6996470c07ca13d63c3afe36946cc61e1c8",
+      "scope": "independent original ledger only; no cross-sleeve arithmetic on fills",
+      "signal_sha": "4268686872d9eb57780aa6fc848024f15110f7591bdac1492f6029f403afd2fd",
+      "trace_columns": [
+        "t",
+        "intent",
+        "held_before_lot",
+        "held_after_lot",
+        "order_side",
+        "requested_lot",
+        "filled_lot",
+        "remaining_lot",
+        "cash_after8"
+      ]
+    }
+  },
+  "input_raw_sha256": {
+    "native": "b25a350164d9f45df24c4d8df9eadc9e81b08eb4ef52b74c6cef1258bc5ed3a5",
+    "prepared": "50c7e4d9123531fd912a6367ebd9a96613107ea5a0e7907f877271125659b983"
+  },
+  "native_fields_bound": 15120,
+  "new_engine_runs": 0,
+  "new_gp_runs": 0,
+  "new_market_get": 0,
+  "pair_world_matrix": [
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "6",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "6",
+      "opposite_movement_count": 0,
+      "pair": [
+        "MEMORYLESS",
+        "LATCH"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 1,
+        "-1,0": 3,
+        "0,-1": 1,
+        "0,0": 104,
+        "0,1": 2,
+        "1,0": 4
+      },
+      "valid_bars": 115,
+      "world": "ALIGNED"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "7",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "7",
+      "opposite_movement_count": 0,
+      "pair": [
+        "MEMORYLESS",
+        "EXPIRING"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 1,
+        "-1,0": 3,
+        "0,-1": 2,
+        "0,0": 102,
+        "0,1": 3,
+        "1,0": 4
+      },
+      "valid_bars": 115,
+      "world": "ALIGNED"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "5",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "5",
+      "opposite_movement_count": 0,
+      "pair": [
+        "LATCH",
+        "EXPIRING"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 2,
+        "0,-1": 1,
+        "0,0": 109,
+        "0,1": 1,
+        "1,1": 2
+      },
+      "valid_bars": 115,
+      "world": "ALIGNED"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "6",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "6",
+      "opposite_movement_count": 0,
+      "pair": [
+        "MEMORYLESS",
+        "LATCH"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 1,
+        "-1,0": 3,
+        "0,-1": 1,
+        "0,0": 104,
+        "0,1": 2,
+        "1,0": 4
+      },
+      "valid_bars": 115,
+      "world": "PERSISTENT_MISMATCH"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "7",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "7",
+      "opposite_movement_count": 0,
+      "pair": [
+        "MEMORYLESS",
+        "EXPIRING"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 1,
+        "-1,0": 3,
+        "0,-1": 2,
+        "0,0": 102,
+        "0,1": 3,
+        "1,0": 4
+      },
+      "valid_bars": 115,
+      "world": "PERSISTENT_MISMATCH"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "5",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "5",
+      "opposite_movement_count": 0,
+      "pair": [
+        "LATCH",
+        "EXPIRING"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 1,
+        "-1,0": 1,
+        "0,-1": 2,
+        "0,0": 108,
+        "0,1": 1,
+        "1,1": 2
+      },
+      "valid_bars": 115,
+      "world": "PERSISTENT_MISMATCH"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "6",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "6",
+      "opposite_movement_count": 0,
+      "pair": [
+        "MEMORYLESS",
+        "LATCH"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 1,
+        "-1,0": 3,
+        "0,-1": 1,
+        "0,0": 104,
+        "0,1": 2,
+        "1,0": 4
+      },
+      "valid_bars": 115,
+      "world": "NULL_MARKER"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "7",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "7",
+      "opposite_movement_count": 0,
+      "pair": [
+        "MEMORYLESS",
+        "EXPIRING"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 1,
+        "-1,0": 3,
+        "0,-1": 2,
+        "0,0": 102,
+        "0,1": 3,
+        "1,0": 4
+      },
+      "valid_bars": 115,
+      "world": "NULL_MARKER"
+    },
+    {
+      "cancellation_opportunity": "0",
+      "gross_target_movement": "5",
+      "half_unit_scale": "1 stored delta integer = 1/2 abstract unit, not actual lot",
+      "net_target_movement": "5",
+      "opposite_movement_count": 0,
+      "pair": [
+        "LATCH",
+        "EXPIRING"
+      ],
+      "target_inventory_end": "0",
+      "transition_counts": {
+        "-1,-1": 2,
+        "0,-1": 1,
+        "0,0": 109,
+        "0,1": 1,
+        "1,1": 2
+      },
+      "valid_bars": 115,
+      "world": "NULL_MARKER"
+    }
+  ],
+  "real_orders": 0,
+  "scope": "retrospective artificial normalized target geometry only; no shared-account fills, fees, net returns or strategy efficacy; 3 worlds and pair arms dependent",
+  "seed": 202612279000,
+  "status": "PASS_SCOPED_ARCHIVE_TARGET_MOVEMENT_DIAGNOSTIC"
+}
