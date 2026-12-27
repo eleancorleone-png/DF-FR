@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-27T00:23:38.885Z",
+  "updated_utc": "2026-12-27T00:24:42.163Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -668,6 +668,12 @@
       "ref": "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
       "path": "research/stage-a-convergence-20261227/matched-native-benchmark-start-receipt.json",
       "scope": "Recovered original source book, mark, funding hashes; exact hourly/sparse/dense/catalog and 100 baseline outputs; private recovery verified. Matched 1/2/4 and three 4 cold/warm pairs actually started 00:21:40UTC, 2/100 first pass observed. No benchmark result claimed."
+    },
+    {
+      "name": "Independent strategy sample custody cold review",
+      "ref": "7c9b0c239e3721f7ee086380d36f8bfbf2c0d925",
+      "path": "research/stage-a-convergence-20261227/independent-strategy-oos-custody-review.json",
+      "scope": "Independent review confirmed full annual arrays entered memory in original development-only evaluator; no proof of independent custodian despite no scoring. Zero candidate stop preserved; new prospective fixed plan, existing hypothesis forecasts distinct."
     }
   ],
   "active": [
@@ -735,7 +741,7 @@
       "name": "Stage A convergence",
       "status": "ACTUAL_SCOPED_PROGRESS_FULL_HOLD",
       "result_ref": "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
-      "remaining_ref": "e96cb7449205f6f7d7f45a57591283389060ceba"
+      "remaining_ref": "c8df76bc3d3bcb5710170ca24edb5ddaa41693bf"
     },
     {
       "name": "Official current funding-rate timestamp boundary observation",
