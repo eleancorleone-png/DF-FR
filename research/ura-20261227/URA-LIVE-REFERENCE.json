@@ -16,6 +16,13 @@
       "evidence_file": "experiments/x05-dependency-peeking-20261227/evidence-delta.json",
       "evidence_sha256": "57acc390e194d992a348c47e4f8e5f733d87508642740da79388fd5f8d738cfa",
       "result_commit": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd"
+    },
+    {
+      "asset_file": "experiments/x05-actual-development-description-20261227/asset-delta.jsonl",
+      "asset_sha256": "c5818aaf9b198084917445d1355feee7caf97f64c31bd5a053a6ffc557aeff4d",
+      "evidence_file": "experiments/x05-actual-development-description-20261227/evidence-delta.json",
+      "evidence_sha256": "c421ee7837a97f0e12a15fd8409a99eae86155420307f88ab55625710c0ffd83",
+      "result_commit": "90747bfb745eef143cfc57d68590fc837eadc46c"
     }
   ],
   "limits": [
