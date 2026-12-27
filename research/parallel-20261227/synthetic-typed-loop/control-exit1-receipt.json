@@ -1,0 +1,14 @@
+{
+  "actual_control_receipt_sha256": "2b32746d520c61ab4f462cfaf5b89faf7f001c1556ebc1fde20e66382582014c",
+  "actual_exit": 1,
+  "actual_failure_location": "final print native_count, control output file already written and read",
+  "actual_stderr_final": "TypeError: object of type 'int' has no len()",
+  "change": "Only output summary native_count for integer or list; all scientific code/inputs/protocol unchanged. No old receipt overwritten. New control file required before main.",
+  "fixed_candidate_source_sha256": "ed7149d0c45b04d6c2daf362e6419e5c9036f94c2af3d182a45a9cd621981b12",
+  "generated_candidates": 0,
+  "native_cases": 0,
+  "original_source_sha256": "3d89d1ffc1332a1f46ebce5a895a70a6b008796251bbbb4f52b7985934c5fcd7",
+  "patch_sha256": "882f87722efcf15921858c066f0d9375b68fe78a36a4592fbb6f2dc21fe70111",
+  "source_commit": "0da3ccb7a16ffda0444649d566dac38ac582d4ce",
+  "status": "PRE_CONTROL_EXIT1_SUMMARY_AFTER_DURABLE_CONTROL_PASS"
+}

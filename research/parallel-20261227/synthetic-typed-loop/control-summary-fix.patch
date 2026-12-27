@@ -1,0 +1,11 @@
+--- a/typed_loop.py
++++ b/typed_loop_v2.py
+@@ -155,6 +155,7 @@
+         try:out=prepare(F,G,scenes)
+         except Exception as e:out={'status':'HOLD_SYNTHETIC_FAST_RUN','reason':type(e).__name__+':'+str(e)[:250],'source_pins':PINS,'native_status':'NOT_RUN','real_orders':0,'real_market_data':False}
+     save(a.output,out)
+-    print(json.dumps({'status':out['status'],'sha256':sha(a.output.read_bytes()),'native_count':len(out.get('native_cases',[]))},sort_keys=True))
++    n=out.get('native_cases',[]);count=n if type(n) is int else len(n)
++    print(json.dumps({'status':out['status'],'sha256':sha(a.output.read_bytes()),'native_count':count},sort_keys=True))
+     return 0 if out['status'].startswith(('PASS_','SCOPED_')) else 2
+ if __name__=='__main__':raise SystemExit(main())
