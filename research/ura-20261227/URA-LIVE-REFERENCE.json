@@ -191,6 +191,13 @@
       "evidence_file": "experiments/x06f-bounded-event-memory-20261227/evidence-delta.json",
       "evidence_sha256": "1b19b9bec825a24535076d9490a50447f24b61cf252ec995115f46fc8536826d",
       "result_commit": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3"
+    },
+    {
+      "asset_file": "experiments/x08a-scenario-budget-replay-20261227/asset-delta.jsonl",
+      "asset_sha256": "b6508e6212d03489af6b092c31fa5c097369bdbdfcd67f669a540662dd9291a1",
+      "evidence_file": "experiments/x08a-scenario-budget-replay-20261227/evidence-delta.json",
+      "evidence_sha256": "6b23b63282125a4e23908c929f2bad6e31f13d40447e78f14feab5604acd0406",
+      "result_commit": "27593ad9e82722a4e60ef77495c90df6fb596197"
     }
   ],
   "limits": [

@@ -1,0 +1,38 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_POSTHOC_STORED_SCENARIO_BUDGET_REPLAY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "8714d2222c5b3d81c713713c89358c0e73fa9ebd",
+  "experiment_id": "X08",
+  "base_assets": [
+    "URA-R16-1",
+    "URA-R17-1",
+    "URA-R33-1",
+    "URA-R33-2",
+    "URA-FSR09-1",
+    "URA-FSR09-2"
+  ],
+  "new_asset_id": "URA-X08A-RECORDED-SCENARIO-BUDGET-20261227-1",
+  "new_source_result_ref": "git:blob:72e3fe5ee33b700bde198c25cb824b25725f94fc",
+  "raw_result_sha256": "a39f549541b9571ad49bd7de3b74c46cff343260dd3597cdae5a392a1f04ff8b",
+  "new_evidence_role": "posthoc_stored_synthetic_scenario_budget_descriptive_research_only",
+  "result_commit": "27593ad9e82722a4e60ef77495c90df6fb596197",
+  "disposition": "X08a对X06F既有2304纯合成开发摘要实际只读一次预算回放，144唯一候选身份×首4已见路径=576、12续评身份×余12=144，各方法720逻辑槽。全16路径oracle原探索资格11（MEMORYLESS/LATCH/EXPIRING 5/4/2），风险拒绝0。TOP12/机制quota4每族/TOP9+随机审计3/随机12捕获3/4/2/0，漏8/7/9/11；续评分配(0,2,10)/(4,4,4)/(1,3,8)/(4,3,5)。前三均同一LATCH oracle winner 5071793/16000000000、regret0，随机一次cash、regret同oracle值；机制quota多捕获1仅描述，不代表普遍优越。首4路径37独特意图向量、17重复组124成员，剩12路径0组分叉，仅此面板的反证边界；未用于淘汰。独立冷核精确验证2304原摘要、144原stats及disposition、完整path binding、48续评ID/角色/pi/seed及720槽、clone成员和全部聚合。",
+  "retained_gaps": [
+    "原X06F开发16种子全已暴露，固定单一split与两个抽查seed仅一次；候选、路径与政策共享，不是真正独立OOS或统计推断",
+    "720是不同候选身份×场景逻辑查询预算，非实际独立场景数量或CPU/墙钟节约；原引擎语义未变，未测试独立精验/不同保真度",
+    "全量oracle仅固定合成开发原探索mean>0/DD≤.02规则，11个为研究判据，不是正式资格；零风险失败不能推断风险筛选普适",
+    "机制作quota捕获4/11较3/11、2/11为有限描述；前三终局winner相同零regret，不能据此证明配额更优；单次随机0非随机方法必然无效",
+    "early clone同摘要向量17组124成员在余12无分叉，只是有限ALIGNED人工路径，不证明未来、其他场景或AST等价；未用clone淘汰",
+    "独立冷核读6固定文件、逐字源协议、重建压缩结果及原两part、核抽样映射/全部聚合；没有重跑主脚本、DGP、生成/fast/native；作者实际一次逻辑回放非独立新实验",
+    "无真实数据、冻结窗口、账户交易、费用、正式资格或PRD/策略池变化"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent cold review scoped PASS: six fixed files, frozen protocol/source byte-exact, compressed replay output and original X06F two parts reconstructed and hashed, 2304 source summaries, 144 exact stats, path bindings, 48 selected IDs/roles/pi/seeds, all four 720-slot counts, full oracle/regret, clone groups/membership and remaining-path digest vectors reproduced without main script/DGP/engine rerun. Single fixed retrospective split and two random seeds, not independent evidence or compute-savings measurement.",
+  "new_asset_content_hash": "370be84e120140f0aa2256c2a26830020c9342241cd31e6ea85066b2dc311afa"
+}
