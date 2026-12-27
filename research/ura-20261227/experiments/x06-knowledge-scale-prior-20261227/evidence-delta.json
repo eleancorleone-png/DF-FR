@@ -1,0 +1,34 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_ACTUAL_SYNTHETIC_KNOWLEDGE_PRIOR_NO_JOINT_SUPPORT",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "20786eebc7ad10c05a52df8bcb902c80c0a87726",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-R13-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-BSR07-4",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-KNOWLEDGE-20261227-1",
+  "new_asset_content_hash": "6c2ce76cf20d32252ba18f11e83b406e20a30da6f69d36f020dc352ce6f3f9d5",
+  "new_source_result_ref": "git:blob:2e41a5ccf6d4f3910b6f9c03cd928fe5134a3931",
+  "raw_result_sha256": "dec4574612344ccb753cc1681bc8bdc0cb5069350708283fa532fb485ae9bcc5",
+  "new_evidence_role": "synthetic_fixed_research_worker_observation_research_only",
+  "disposition": "Equal-budget same candidate space proposal prior. Aligned improvement point uncertain; mismatched prior harms heldout synthetic Brier at predeclared threshold; no joint support and no actual market efficacy. Programmatic worker execution scope passed independently.",
+  "retained_gaps": [
+    "actual observable market state/scale and feature relevance",
+    "independent real-market validation and strategy qualification",
+    "more general knowledge operator/feature discovery under fixed budgets and appropriate negative controls"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent read-only source/freeze/result aggregate and recorded integer choices, cross-arm candidate errors, full paired CI arithmetic, exact once worker and query sentinel receipts verified; no experiment rerun."
+}
