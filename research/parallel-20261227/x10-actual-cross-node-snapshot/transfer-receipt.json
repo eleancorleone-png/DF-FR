@@ -1,0 +1,25 @@
+{
+  "status": "PASS_SCOPED_ACTUAL_TWO_PHYSICAL_HOSTS_MANUAL_TRANSFER_READ_ONLY_STATE",
+  "method": "Cloud W4 CLI0.4.0 existing synthetic fixtures initiated one completed and one pending; existing snapshot-create and verify; source then completed second task. Root mediated actual compressed exact bytes via authorized local tool invocations to the previously approved fresh Windows test subfolder (CreateNew, no overwrite), decompressed in memory, checked sizes and SHA before writing. Independent Windows read only Node24.24.0 builtin SQLite3.54.1, readOnly:true, allowExtension:false; unchanged digest and zero sidecars.",
+  "source_snapshot_sha256": "0f51ec85bf47b46452ad73302d9b185958a8bf7b8e74f8cb005c904b0d3d3e23",
+  "manifest_sha256": "4791cdaa8a476f058be96e816cd791347b272ee1a9752bff574b070149932cf3",
+  "windows_cold_receipt_sha256": "ccbfbc5f2117b540367e978374939715042f1b2b7d8fdd2cf5299ac5a83d2b7f",
+  "windows_role": "VERIFICATION_ONLY",
+  "windows_task_states": {
+    "COMPLETED": 1,
+    "PENDING": 1
+  },
+  "cloud_source_after_b": "COMPLETED",
+  "actual_disk_write": true,
+  "actual_disk_readback": true,
+  "automated_replication": false,
+  "worker_on_copy": false,
+  "production_failover": false,
+  "real_orders": 0,
+  "frozen_oos_read": false,
+  "limits": [
+    "No automatic synchronization, actual disconnect/failover, RPO/RTO or dual-writer guarantees",
+    "No real market or credential data; snapshot DB not uploaded to public archive",
+    "Owner-approved isolated synthetic test and direct environment capability; scoped normal sandbox remains unverified"
+  ]
+}

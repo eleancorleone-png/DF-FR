@@ -1,0 +1,52 @@
+{
+  "status": "SCOPED_WINDOWS_NODE_SQLITE_READONLY_VERIFIED",
+  "node": "v24.24.0",
+  "sqlite": "3.54.1",
+  "readOnly": true,
+  "allowExtension": false,
+  "journal_header": [
+    1,
+    1
+  ],
+  "counts": {
+    "fixture_snapshot_role": 1,
+    "receipts": 1,
+    "tasks": 2
+  },
+  "integrity": [
+    "ok"
+  ],
+  "foreign_key_errors": 0,
+  "roles": [
+    "VERIFICATION_ONLY"
+  ],
+  "task_states": [
+    [
+      "COMPLETED",
+      1
+    ],
+    [
+      "PENDING",
+      1
+    ]
+  ],
+  "application_id": 1145459249,
+  "user_version": 1,
+  "real_orders": 0,
+  "files": [
+    {
+      "filename": "manifest.json",
+      "bytes": 368,
+      "sha256": "4791cdaa8a476f058be96e816cd791347b272ee1a9752bff574b070149932cf3"
+    },
+    {
+      "filename": "snapshot.sqlite",
+      "bytes": 28672,
+      "sha256": "0f51ec85bf47b46452ad73302d9b185958a8bf7b8e74f8cb005c904b0d3d3e23"
+    }
+  ],
+  "sidecar_count_before": 0,
+  "sidecar_count_after": 0,
+  "after_read_same_hash": true,
+  "no_runtime_write": true
+}

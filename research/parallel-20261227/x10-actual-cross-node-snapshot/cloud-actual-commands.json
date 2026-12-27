@@ -1,0 +1,277 @@
+[
+  {
+    "exit": 0,
+    "operation": "task-init",
+    "result": {
+      "real_orders": 0,
+      "scope": "SYNTHETIC_W1",
+      "status": "STORE_CREATED"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "task-submit",
+    "result": {
+      "real_orders": 0,
+      "spec_sha256": "0fdeb1a686ef7d1bc104abfb95c7e4025949ef882cbcd0ebea4563e9c05d6633",
+      "state": "PENDING",
+      "status": "ADMITTED",
+      "task_key": "a0aee0a466beeb1aeca6247d146f0b71e0acd12cc603757a5432a3a22d9993f0"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "task-submit",
+    "result": {
+      "real_orders": 0,
+      "spec_sha256": "684d75b23c5b9a4c086d75c55c55421aface7f6d6654e6a586427e914d549c97",
+      "state": "PENDING",
+      "status": "ADMITTED",
+      "task_key": "81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "task-run",
+    "result": {
+      "real_orders": 0,
+      "receipt": {
+        "accounting_policy": "NOT_APPLICABLE",
+        "adapter": "synthetic_receipt_v1",
+        "branch": "A",
+        "capital_minor_units": 0,
+        "currency": "NONE",
+        "decision_at": "2000-01-01T00:10:00Z",
+        "experiment_id": "W0-fixture-acceptance",
+        "feature_version": "NOT_APPLICABLE",
+        "market_id": "SYNTHETIC.ONE",
+        "max_rows": 10,
+        "max_workers": 1,
+        "model_version": "NOT_APPLICABLE",
+        "qualification": "NOT_EVALUATED",
+        "real_orders": 0,
+        "result": {
+          "fixture_count": 3,
+          "fixture_max": 9,
+          "fixture_min": -3,
+          "fixture_sum": 13
+        },
+        "result_sha256": "121134e4c709e0668d3d80a091170f2471ceec644ab08106a78a8a08cdcee855",
+        "row_count": 3,
+        "rule_version": "fixture-v1",
+        "run_id": "alpha",
+        "schema": "df-fr/run-plan/v0.1",
+        "scope": "SYNTHETIC_W0",
+        "seed": 21,
+        "source_effective_at": "1999-12-31T23:00:00Z",
+        "source_id": "fixture-alpha",
+        "source_sha256": "0efc2f86de2f0f41e9219bb55140c77957e8c1efecab954c50261f3eb37223d8",
+        "spec_sha256": "0fdeb1a686ef7d1bc104abfb95c7e4025949ef882cbcd0ebea4563e9c05d6633",
+        "state_version": "NOT_APPLICABLE",
+        "status": "COMPLETED_SYNTHETIC_FIXTURE",
+        "strategy_version": "NOT_APPLICABLE",
+        "timeframe_seconds": 60,
+        "window_end": "2000-01-01T00:09:00Z",
+        "window_start": "2000-01-01T00:00:00Z"
+      },
+      "status": "COMMITTED",
+      "task_key": "a0aee0a466beeb1aeca6247d146f0b71e0acd12cc603757a5432a3a22d9993f0"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "snapshot-create",
+    "result": {
+      "manifest": {
+        "application_id": 1145459249,
+        "bytes": 28672,
+        "created_at": "2026-12-27T08:15:00.253193Z",
+        "file": "snapshot.sqlite",
+        "real_orders": 0,
+        "role": "VERIFICATION_ONLY",
+        "schema": "df-fr/synthetic-verification-snapshot/v0.1",
+        "sha256": "0f51ec85bf47b46452ad73302d9b185958a8bf7b8e74f8cb005c904b0d3d3e23",
+        "table_counts": {
+          "fixture_snapshot_role": 1,
+          "receipts": 1,
+          "tasks": 2
+        },
+        "user_version": 1
+      },
+      "real_orders": 0,
+      "status": "VERIFICATION_SNAPSHOT_CREATED"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "snapshot-verify",
+    "result": {
+      "manifest": {
+        "application_id": 1145459249,
+        "bytes": 28672,
+        "created_at": "2026-12-27T08:15:00.253193Z",
+        "file": "snapshot.sqlite",
+        "real_orders": 0,
+        "role": "VERIFICATION_ONLY",
+        "schema": "df-fr/synthetic-verification-snapshot/v0.1",
+        "sha256": "0f51ec85bf47b46452ad73302d9b185958a8bf7b8e74f8cb005c904b0d3d3e23",
+        "table_counts": {
+          "fixture_snapshot_role": 1,
+          "receipts": 1,
+          "tasks": 2
+        },
+        "user_version": 1
+      },
+      "real_orders": 0,
+      "status": "VERIFICATION_SNAPSHOT_VERIFIED"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "task-run",
+    "result": {
+      "real_orders": 0,
+      "receipt": {
+        "accounting_policy": "NOT_APPLICABLE",
+        "adapter": "synthetic_receipt_v1",
+        "branch": "B",
+        "capital_minor_units": 0,
+        "currency": "NONE",
+        "decision_at": "2000-01-01T00:10:00Z",
+        "experiment_id": "W0-fixture-acceptance",
+        "feature_version": "NOT_APPLICABLE",
+        "market_id": "SYNTHETIC.TWO",
+        "max_rows": 10,
+        "max_workers": 1,
+        "model_version": "NOT_APPLICABLE",
+        "qualification": "NOT_EVALUATED",
+        "real_orders": 0,
+        "result": {
+          "fixture_count": 2,
+          "fixture_max": 12,
+          "fixture_min": -8,
+          "fixture_sum": 4
+        },
+        "result_sha256": "fe78a15ce6be9aab75f53d6f8e0c530b43d4861af5cf525524b4a6741d1d2a4a",
+        "row_count": 2,
+        "rule_version": "fixture-v1",
+        "run_id": "beta",
+        "schema": "df-fr/run-plan/v0.1",
+        "scope": "SYNTHETIC_W0",
+        "seed": 21,
+        "source_effective_at": "1999-12-31T23:00:00Z",
+        "source_id": "fixture-beta",
+        "source_sha256": "2c29a83bcdafd8fe979f61e79b169f8adad30b179544bcf3fc329f89938bd270",
+        "spec_sha256": "684d75b23c5b9a4c086d75c55c55421aface7f6d6654e6a586427e914d549c97",
+        "state_version": "NOT_APPLICABLE",
+        "status": "COMPLETED_SYNTHETIC_FIXTURE",
+        "strategy_version": "NOT_APPLICABLE",
+        "timeframe_seconds": 300,
+        "window_end": "2000-01-01T00:09:00Z",
+        "window_start": "2000-01-01T00:00:00Z"
+      },
+      "status": "COMMITTED",
+      "task_key": "81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "task-status",
+    "result": {
+      "real_orders": 0,
+      "receipt": {
+        "accounting_policy": "NOT_APPLICABLE",
+        "adapter": "synthetic_receipt_v1",
+        "branch": "A",
+        "capital_minor_units": 0,
+        "currency": "NONE",
+        "decision_at": "2000-01-01T00:10:00Z",
+        "experiment_id": "W0-fixture-acceptance",
+        "feature_version": "NOT_APPLICABLE",
+        "market_id": "SYNTHETIC.ONE",
+        "max_rows": 10,
+        "max_workers": 1,
+        "model_version": "NOT_APPLICABLE",
+        "qualification": "NOT_EVALUATED",
+        "real_orders": 0,
+        "result": {
+          "fixture_count": 3,
+          "fixture_max": 9,
+          "fixture_min": -3,
+          "fixture_sum": 13
+        },
+        "result_sha256": "121134e4c709e0668d3d80a091170f2471ceec644ab08106a78a8a08cdcee855",
+        "row_count": 3,
+        "rule_version": "fixture-v1",
+        "run_id": "alpha",
+        "schema": "df-fr/run-plan/v0.1",
+        "scope": "SYNTHETIC_W0",
+        "seed": 21,
+        "source_effective_at": "1999-12-31T23:00:00Z",
+        "source_id": "fixture-alpha",
+        "source_sha256": "0efc2f86de2f0f41e9219bb55140c77957e8c1efecab954c50261f3eb37223d8",
+        "spec_sha256": "0fdeb1a686ef7d1bc104abfb95c7e4025949ef882cbcd0ebea4563e9c05d6633",
+        "state_version": "NOT_APPLICABLE",
+        "status": "COMPLETED_SYNTHETIC_FIXTURE",
+        "strategy_version": "NOT_APPLICABLE",
+        "timeframe_seconds": 60,
+        "window_end": "2000-01-01T00:09:00Z",
+        "window_start": "2000-01-01T00:00:00Z"
+      },
+      "spec_sha256": "0fdeb1a686ef7d1bc104abfb95c7e4025949ef882cbcd0ebea4563e9c05d6633",
+      "state": "COMPLETED",
+      "status": "FOUND",
+      "task_key": "a0aee0a466beeb1aeca6247d146f0b71e0acd12cc603757a5432a3a22d9993f0"
+    }
+  },
+  {
+    "exit": 0,
+    "operation": "task-status",
+    "result": {
+      "real_orders": 0,
+      "receipt": {
+        "accounting_policy": "NOT_APPLICABLE",
+        "adapter": "synthetic_receipt_v1",
+        "branch": "B",
+        "capital_minor_units": 0,
+        "currency": "NONE",
+        "decision_at": "2000-01-01T00:10:00Z",
+        "experiment_id": "W0-fixture-acceptance",
+        "feature_version": "NOT_APPLICABLE",
+        "market_id": "SYNTHETIC.TWO",
+        "max_rows": 10,
+        "max_workers": 1,
+        "model_version": "NOT_APPLICABLE",
+        "qualification": "NOT_EVALUATED",
+        "real_orders": 0,
+        "result": {
+          "fixture_count": 2,
+          "fixture_max": 12,
+          "fixture_min": -8,
+          "fixture_sum": 4
+        },
+        "result_sha256": "fe78a15ce6be9aab75f53d6f8e0c530b43d4861af5cf525524b4a6741d1d2a4a",
+        "row_count": 2,
+        "rule_version": "fixture-v1",
+        "run_id": "beta",
+        "schema": "df-fr/run-plan/v0.1",
+        "scope": "SYNTHETIC_W0",
+        "seed": 21,
+        "source_effective_at": "1999-12-31T23:00:00Z",
+        "source_id": "fixture-beta",
+        "source_sha256": "2c29a83bcdafd8fe979f61e79b169f8adad30b179544bcf3fc329f89938bd270",
+        "spec_sha256": "684d75b23c5b9a4c086d75c55c55421aface7f6d6654e6a586427e914d549c97",
+        "state_version": "NOT_APPLICABLE",
+        "status": "COMPLETED_SYNTHETIC_FIXTURE",
+        "strategy_version": "NOT_APPLICABLE",
+        "timeframe_seconds": 300,
+        "window_end": "2000-01-01T00:09:00Z",
+        "window_start": "2000-01-01T00:00:00Z"
+      },
+      "spec_sha256": "684d75b23c5b9a4c086d75c55c55421aface7f6d6654e6a586427e914d549c97",
+      "state": "COMPLETED",
+      "status": "FOUND",
+      "task_key": "81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453"
+    }
+  }
+]

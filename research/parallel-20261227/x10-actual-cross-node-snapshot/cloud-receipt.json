@@ -1,0 +1,30 @@
+{
+  "frozen_oos_read": false,
+  "manifest_sha256": "4791cdaa8a476f058be96e816cd791347b272ee1a9752bff574b070149932cf3",
+  "manifest_size": 368,
+  "qualification": false,
+  "real_orders": 0,
+  "scope": "SYNTHETIC_PHYSICAL_CROSS_NODE_PROBE_NOT_FAILOVER",
+  "snapshot_before_and_after": {
+    "foreign_keys": [],
+    "integrity": "ok",
+    "receipts": 1,
+    "states": {
+      "COMPLETED": 1,
+      "PENDING": 1
+    },
+    "tables": [
+      "fixture_snapshot_role",
+      "receipts",
+      "tasks"
+    ]
+  },
+  "snapshot_sha256": "0f51ec85bf47b46452ad73302d9b185958a8bf7b8e74f8cb005c904b0d3d3e23",
+  "snapshot_size": 28672,
+  "source_after_b": "COMPLETED",
+  "source_cli_version": "0.4.0",
+  "source_snapshot_role": "VERIFICATION_ONLY",
+  "task_a": "a0aee0a466beeb1aeca6247d146f0b71e0acd12cc603757a5432a3a22d9993f0",
+  "task_b": "81af7e0822df20da3c80a7703a29455479fe2133ba0020ed879802c6eb070453",
+  "transfer": "PENDING"
+}
