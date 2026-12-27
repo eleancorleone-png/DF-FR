@@ -1,0 +1,154 @@
+--- a/sync_contract.py
++++ b/sync_contract.py
+@@ -10,6 +10,18 @@
+ RUNTIME_VERSION = '0.5.6'
+ SOURCE_COMPONENTS = ('76f437453c0817db9e0f2e7c523c7de1ba801991155607d2d64f066572c6d18c','d20aed149746d095b21bac53314c13706a1055dd2d3bb02821a4a82e85d5747a')
+ SOURCE_PIN = hashlib.sha256(':'.join(SOURCE_COMPONENTS).encode()).hexdigest()
++# A separate, fixed archived 0.5.9 projection contract, not a live producer.
++VERSION_059='df-fr/owner-research-display-sync/v0.2'
++RUNTIME_VERSION_059='0.5.9'
++ARCHIVE_REF_059='0d63be3131612a20e2106933b7131406edbcc89c'
++ARCHIVE_BLOB_059='1e9dd4f5c274db1a2657df970b3fc0bd6737318c'
++SOURCE_COMPONENTS_059=('a5963dc634a3707039eae9432987d62ecc1b54bb6120a8575379355508f2b7d3','4189beaa2921bbe1441509b973fc2418681650c97774baac9a591db215517b66')
++PROJECTION_SHA_059='215dfc347ab33c9a94318296a901afeaf0b990e2b90a3009d3a50d4387c608db'
++ENGINEERING_RECEIPT_SHA_059='e25314667538d6539b391b1e24f3d3803ec409662075051642eb52db776e57c9'
++SOURCE_READ_AT_059='2026-12-27T07:36:23.060521Z'
++SOURCE_PIN_059=hashlib.sha256(':'.join((*SOURCE_COMPONENTS_059,PROJECTION_SHA_059,ENGINEERING_RECEIPT_SHA_059,ARCHIVE_REF_059,ARCHIVE_BLOB_059)).encode()).hexdigest()
++CONTENT_SHA_059='e1540007e05b0e270a1bb1344f7921f52f63a7a94d9a70d98dcce63586ce6e26'
++
+ DOMAINS = {
+  'arena': {'qualified','arena-status'},
+  'attention': {'authorization','registry-state','catalog-state','worker-state','ura-execution','research-receipt-qualification'},
+@@ -30,6 +42,9 @@
+ }
+ SCOPE_PREFIX = 'LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_'
+ SCOPES = {SCOPE_PREFIX+s+'_PLUS_SEPARATE_URA_REFERENCE_STATUS' for s in ('FIXED_RESEARCH_EVIDENCE','FIXED_SYNTHETIC_RESEARCH_EXPERIMENT','FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE')}
++DOMAINS_059={**DOMAINS,'research':DOMAINS['research']|{'catalog-mature-feedback-engineering-receipts','catalog-mature-feedback-child-engineering-receipts'}}
++KINDS_059={**KINDS,'SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY':'FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK','SYNTHETIC_MATURE_FEEDBACK_CHILD_ENGINEERING_ONLY':'FIXED_DECLARATIVE_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK'}
++SCOPE_059=SCOPE_PREFIX+'FIXED_CATALOG_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE_PLUS_SEPARATE_URA_REFERENCE_STATUS'
+ TASK_STATES = {'COMPLETED','PENDING'}  # exact current task_store schema
+ ORIGINS = {'ARCHIVE_ONLY','LOCAL_FIXTURE_ONLY'}
+ # Claims and task/receipt state in current runtime are separate, with explicit unknown / absent claims.
+@@ -55,10 +70,15 @@
+     return int(t.timestamp()*1000)
+ def exact(x,keys): return isinstance(x,dict) and set(x)==set(keys)
+ 
+-def validate_content(c):
+-    require(exact(c,{'scope','domains','receipts'}) and c['scope'] in SCOPES and exact(c['domains'],DOMAINS))
++def validate_content(c,runtime_version=RUNTIME_VERSION):
++    require(runtime_version in (RUNTIME_VERSION,RUNTIME_VERSION_059))
++    new=runtime_version==RUNTIME_VERSION_059
++    domains=DOMAINS_059 if new else DOMAINS
++    kinds=KINDS_059 if new else KINDS
++    scopes={SCOPE_059} if new else SCOPES
++    require(exact(c,{'scope','domains','receipts','child_evidence'} if new else {'scope','domains','receipts'}) and c['scope'] in scopes and exact(c['domains'],domains))
+     for k,rows in c['domains'].items():
+-        require(isinstance(rows,dict) and set(rows)<=DOMAINS[k] and 0<len(rows)<=16)
++        require(isinstance(rows,dict) and set(rows)<=domains[k] and 0<len(rows)<=16)
+         for key,row in rows.items():
+             require(exact(row,{'status','value'}) and row['status'] in STATUSES)
+             v=row['value']; require(v is None or integer(v,0,10**9) or isinstance(v,str) and v in STRINGS)
+@@ -69,7 +89,7 @@
+         require(exact(r,{'task_key','spec_sha256','result_sha256','source_sha256','classification','scope','state','receipt_status','worker_state','generation','ura_asset_id','ura_manifest_sha256','ura_asset_content_sha256'}))
+         require(hex64(r['task_key']) and r['task_key'] not in seen and hex64(r['spec_sha256']))
+         seen.add(r['task_key'])
+-        require(r['classification'] in KINDS and KINDS[r['classification']]==r['scope'] and r['state'] in TASK_STATES)
++        require(r['classification'] in kinds and kinds[r['classification']]==r['scope'] and r['state'] in TASK_STATES)
+         with_generation,without_generation=WORKER_BY_TASK[r['state']]
+         require((r['worker_state'] in with_generation and integer(r['generation'],1,10**9)) or
+                 (r['worker_state'] in without_generation and r['generation'] is None))
+@@ -84,14 +104,30 @@
+     require([r['task_key'] for r in c['receipts']]==sorted(seen))
+     require(c['domains']['research'].get('current-page-research-details',{}).get('value')==len(c['receipts']))
+     require(c['domains']['research'].get('current-page-exact-ura-links',{}).get('value')==sum(r['ura_asset_id'] is not None for r in c['receipts']))
++    if new:
++        child=c['child_evidence']
++        require(exact(child,{'task_key','parent','resource_counters','clock_scope','scientific_result','financial_inference','state_fingerprint_sha256','unobserved_status'}))
++        require(child['clock_scope']=='LOGICAL_SYNTHETIC_STEPS_ONLY' and child['scientific_result'] is False and child['financial_inference'] is False and child['unobserved_status']=='UNKNOWN_NOT_OBSERVED')
++        require(hex64(child['task_key']) and hex64(child['state_fingerprint_sha256']))
++        par=child['parent'];require(exact(par,{'task_key','result_sha256','spec_sha256','receipt_sha256','profile_sha256','implementation_sha256','worker_generation','worker_state'}))
++        require(all(hex64(par[k]) for k in ('task_key','result_sha256','spec_sha256','receipt_sha256','profile_sha256','implementation_sha256')))
++        related={r['task_key']:r for r in c['receipts']}
++        require(child['task_key'] in related and par['task_key'] in related and child['task_key']!=par['task_key'])
++        require(related[child['task_key']]['classification']=='SYNTHETIC_MATURE_FEEDBACK_CHILD_ENGINEERING_ONLY' and related[par['task_key']]['classification']=='SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY')
++        require(all(related[par['task_key']][k]==par[k] for k in ('task_key','result_sha256','spec_sha256','worker_state')) and related[par['task_key']]['generation']==par['worker_generation'])
++        counts=child['resource_counters']
++        require(exact(counts,{'arm_count','candidate_scoring_calls','dev_rows_scored_candidates','logical_step','mature_feedback_events','mature_parent_origin','new_proposal_scoring_calls','new_proposal_slots','prior_feedback_reapplied','remaining_unobserved_events','unique_new_synthetic_dev_panels'}))
++        require(all(integer(v,0,10**9) for v in counts.values()))
+     return c
+ 
+ def from_projection(raw,lineage,epoch,revision):
+     """Extract a deliberately small, read-only display slice; no new statistics."""
+     require(isinstance(raw,bytes) and len(raw)<=250000)
+     p=json.loads(raw)
+-    require(p['version']==SOURCE_VERSION and p['runtime_version']==RUNTIME_VERSION and p['scope'] in SCOPES and p['next_cursor'] is None)
+-    require(exact(p['domains'],DOMAINS) and len(p['task_history'])==len(p['research_task_details'])<=16)
++    runtime=p['runtime_version'];new=runtime==RUNTIME_VERSION_059
++    require(runtime in (RUNTIME_VERSION,RUNTIME_VERSION_059) and p['version']==SOURCE_VERSION and p['scope'] in ({SCOPE_059} if new else SCOPES) and p['next_cursor'] is None)
++    if new:require(sha(raw)==PROJECTION_SHA_059)
++    require(exact(p['domains'],DOMAINS_059 if new else DOMAINS) and len(p['task_history'])==len(p['research_task_details'])<=16)
+     history={}
+     history_keys={'task_key','spec_sha256','result_sha256','scope','state','branch','experiment_id','run_id'}
+     for h in p['task_history']:
+@@ -116,10 +152,16 @@
+         if a: require(b.get('manifest_sha256')==p['sources']['ura-reference']['manifest_sha256'])
+         receipts.append({k:d[k] for k in ('task_key','spec_sha256','result_sha256','source_sha256','classification','scope','state','receipt_status')} | {'worker_state':d['worker']['state'],'generation':d['worker']['generation'],'ura_asset_id':a,'ura_manifest_sha256':b.get('manifest_sha256') if a else None,'ura_asset_content_sha256':b.get('asset_content_hash') if a else None})
+     require(not history)
+-    content=validate_content({'scope':p['scope'],'domains':rows,'receipts':sorted(receipts,key=lambda x:x['task_key'])})
++    content={'scope':p['scope'],'domains':rows,'receipts':sorted(receipts,key=lambda x:x['task_key'])}
++    if new:
++        children=[x for x in p['research_task_details'] if x['classification']=='SYNTHETIC_MATURE_FEEDBACK_CHILD_ENGINEERING_ONLY']
++        require(len(children)==1)
++        child=children[0];summary=child['result_summary']
++        content['child_evidence']={'task_key':child['task_key'],**{k:summary[k] for k in ('parent','resource_counters','clock_scope','scientific_result','financial_inference','state_fingerprint_sha256')},'unobserved_status':'UNKNOWN_NOT_OBSERVED'}
++    content=validate_content(content,runtime)
+     # Earliest observed source timestamp, not latest receipt processing time, not market event time.
+     source_at=min([p['read_at']]+[x['read_at'] for x in p['sources'].values()],key=stamp)
+-    return {'contract':VERSION,'source_version':SOURCE_VERSION,'runtime_version':RUNTIME_VERSION,'source_pin':SOURCE_PIN,'lineage':lineage,'epoch':epoch,'revision':revision,'source_read_at':source_at,'projection_sha256':sha(raw),'content_sha256':digest(content),'content':content}
++    return {'contract':VERSION_059 if new else VERSION,'source_version':SOURCE_VERSION,'runtime_version':runtime,'source_pin':SOURCE_PIN_059 if new else SOURCE_PIN,'lineage':lineage,'epoch':epoch,'revision':revision,'source_read_at':source_at,'projection_sha256':sha(raw),'content_sha256':digest(content),'content':content}
+ 
+ def initialize(db,lineage,epoch,origin='ARCHIVE_ONLY'):
+     # One expected lineage+epoch per display store. Config is external to envelope, not authentication.
+@@ -130,17 +172,28 @@
+         db.execute('INSERT OR IGNORE INTO display_binding VALUES(1,?,?,?)',(lineage,epoch,origin))
+         require(db.execute('SELECT lineage,epoch,origin FROM display_binding').fetchone()==(lineage,epoch,origin))
+ 
++def _check_envelope(e):
++    require(exact(e,{'contract','source_version','runtime_version','source_pin','lineage','epoch','revision','source_read_at','projection_sha256','content_sha256','content'}))
++    runtime=e['runtime_version'];new=runtime==RUNTIME_VERSION_059
++    require(runtime in (RUNTIME_VERSION,RUNTIME_VERSION_059) and
++            e['contract']==(VERSION_059 if new else VERSION) and e['source_version']==SOURCE_VERSION and
++            e['source_pin']==(SOURCE_PIN_059 if new else SOURCE_PIN) and hex64(e['lineage']) and integer(e['epoch'],1,10**6) and integer(e['revision'],1,10**9))
++    require(hex64(e['projection_sha256']) and e['content_sha256']==digest(validate_content(e['content'],runtime)))
++    if new:require(e['projection_sha256']==PROJECTION_SHA_059 and e['content_sha256']==CONTENT_SHA_059 and e['source_read_at']==SOURCE_READ_AT_059)
++    return runtime
++
+ def put(db,e,received_ms):
+     """Insert-only sequential receiver; test caller-supplied timestamp is not a production clock."""
+-    require(exact(e,{'contract','source_version','runtime_version','source_pin','lineage','epoch','revision','source_read_at','projection_sha256','content_sha256','content'}))
+-    require(e['contract']==VERSION and e['source_version']==SOURCE_VERSION and e['runtime_version']==RUNTIME_VERSION and e['source_pin']==SOURCE_PIN and hex64(e['lineage']) and integer(e['epoch'],1,10**6) and integer(e['revision'],1,10**9))
+-    require(hex64(e['projection_sha256']) and e['content_sha256']==digest(validate_content(e['content'])))
++    runtime=_check_envelope(e)
+     source_ms=stamp(e['source_read_at']); require(integer(received_ms,0,10**14) and 0<=source_ms<=received_ms)
+     body=json.dumps(e,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False); h=digest(e)
+     db.execute('BEGIN IMMEDIATE')
+     try:
+         lineage,epoch,origin=db.execute('SELECT lineage,epoch,origin FROM display_binding').fetchone()
+         require(origin in ORIGINS and (e['lineage'],e['epoch'])==(lineage,epoch))
++        if runtime==RUNTIME_VERSION_059:require(origin=='ARCHIVE_ONLY')
++        prior_runtime=db.execute('SELECT envelope FROM display_snapshots ORDER BY revision DESC LIMIT 1').fetchone()
++        if prior_runtime:require(json.loads(prior_runtime[0])['runtime_version']==runtime)
+         prior=db.execute('SELECT envelope_sha,received_ms FROM display_snapshots WHERE revision=?',(e['revision'],)).fetchone()
+         if prior: return 'ALREADY_RECORDED' if prior[0]==h else 'VERSION_CONFLICT_NO_CHANGE'
+         if db.execute('SELECT 1 FROM display_snapshots WHERE content_sha=?',(e['content_sha256'],)).fetchone(): return 'REPLAY_CONTENT_NO_CHANGE'
+@@ -161,7 +214,9 @@
+         r=db.execute('SELECT envelope,envelope_sha,source_ms,received_ms FROM display_snapshots ORDER BY revision DESC LIMIT 1').fetchone()
+         if not r: return unknown('NOT_RECORDED')
+         body,h,source,received=r; e=json.loads(body)
+-        require(digest(e)==h and digest(validate_content(e['content']))==e['content_sha256'] and e['lineage']==lineage and e['epoch']==epoch and stamp(e['source_read_at'])==source and 0<=source<=received)
++        runtime=_check_envelope(e)
++        if runtime==RUNTIME_VERSION_059:require(origin=='ARCHIVE_ONLY')
++        require(digest(e)==h and e['lineage']==lineage and e['epoch']==epoch and stamp(e['source_read_at'])==source and 0<=source<=received)
+         if not integer(displayed_ms,0,10**14) or displayed_ms<received: return unknown('CLOCK_UNKNOWN')
+         if origin=='ARCHIVE_ONLY': status='ARCHIVED_OBSERVATION_NOT_CURRENT'
+         elif displayed_ms-source>TTL_MS or displayed_ms-received>TTL_MS: return unknown('EXPIRED')

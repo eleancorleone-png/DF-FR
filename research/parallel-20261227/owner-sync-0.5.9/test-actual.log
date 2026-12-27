@@ -1,0 +1,21 @@
+test_actual_local_runtime_no_research_execution (test_sync_contract.Contract.test_actual_local_runtime_no_research_execution) ... skipped 'requires explicitly supplied existing runtime, copied DB and source roots'
+test_archived_real_existing_projections (test_sync_contract.Contract.test_archived_real_existing_projections) ... ok
+test_cold_review_projection_history_exact_correspondence (test_sync_contract.Contract.test_cold_review_projection_history_exact_correspondence) ... ok
+test_cold_review_state_receipt_worker_matrix (test_sync_contract.Contract.test_cold_review_state_receipt_worker_matrix) ... ok
+test_cold_review_unknown_origin_fail_closed (test_sync_contract.Contract.test_cold_review_unknown_origin_fail_closed) ... ok
+test_empty_and_untrusted_binding (test_sync_contract.Contract.test_empty_and_untrusted_binding) ... ok
+test_errors_and_safe_schema (test_sync_contract.Contract.test_errors_and_safe_schema) ... ok
+test_gap_conflict_and_older_read (test_sync_contract.Contract.test_gap_conflict_and_older_read) ... ok
+test_lineage_epoch_and_version_rejected (test_sync_contract.Contract.test_lineage_epoch_and_version_rejected) ... ok
+test_one_finite_changed_fixture_and_reopen (test_sync_contract.Contract.test_one_finite_changed_fixture_and_reopen) ... ok
+test_replay_does_not_refresh (test_sync_contract.Contract.test_replay_does_not_refresh) ... ok
+test_actual_archive_ingest_parent_unknown_reopen (test_sync_059.Cases.test_actual_archive_ingest_parent_unknown_reopen) ... ok
+test_replay_and_disconnection (test_sync_059.Cases.test_replay_and_disconnection) ... ok
+test_separate_runtime_and_origin (test_sync_059.Cases.test_separate_runtime_and_origin) ... ok
+test_stored_tamper_and_unknown_origin (test_sync_059.Cases.test_stored_tamper_and_unknown_origin) ... ok
+test_wrong_exact_source_or_content_fail_closed (test_sync_059.Cases.test_wrong_exact_source_or_content_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.010s
+
+OK (skipped=1)

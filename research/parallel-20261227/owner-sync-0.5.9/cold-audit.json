@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SCOPED_ARCHIVE_COMPAT_SYNC",
+  "receipt_sha256": "b5212bf84b7edce20bb1a837edc2e50c63ebbce76e0bcf32d5be4751e4e92d20",
+  "actual_view_sha256": "c33835c54d087d4f8f82305f1a929d8cb2faa3fb58196b3b9e223b78c5c2f720",
+  "original_default_v01_unchanged": true,
+  "new_v02_archive_only": true,
+  "actual_source_fixed_sha256": "215dfc347ab33c9a94318296a901afeaf0b990e2b90a3009d3a50d4387c608db",
+  "content_sha256": "e1540007e05b0e270a1bb1344f7921f52f63a7a94d9a70d98dcce63586ce6e26",
+  "actual_source_read_at": "2026-12-27T07:36:23.060521Z",
+  "five_completed_receipts": true,
+  "parent_binding_exact": true,
+  "unobserved_remaining_unknown": 4,
+  "actual_tests": {
+    "old_transport_pass": 10,
+    "new_pass": 5,
+    "known_old_producer_skipped": 1,
+    "failed": 0
+  },
+  "limits": "Local fixed archive only, source time separate from synthetic observation/receipt test times; no production identity/auth, remote live sync or new producer, no schema migration or Site deployment. Independent fixed content and tests readback, no old experiment rerun."
+}
