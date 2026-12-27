@@ -1,0 +1,63 @@
+{
+  "actual_assertions": 37,
+  "actual_results": [
+    {
+      "actual_first_view_ms": 1798361779304,
+      "actual_received_ms": 1798361779070,
+      "actual_record_status": "RECORDED_READ_ONLY",
+      "actual_second_view_ms": 1798361779472,
+      "assertions": 26,
+      "disconnect_clears": true,
+      "existing_v7_scripts_unchanged": true,
+      "formal_live_sync": "HOLD",
+      "frozen_samples_read": false,
+      "missing_no_creation": true,
+      "old_fixed_source_unchanged": true,
+      "original_archive_unchanged": true,
+      "reader_process_calls": 7,
+      "real_orders": 0,
+      "receiver_db_sha256_before_after": "3c05e08138859e79cd42bfe24fd4bbce6428674e27a0d633a5f92df0e33549ed",
+      "research_worker_rerun": false,
+      "site_deployed": false,
+      "source_read_ms": 1798356983060,
+      "status": "PASS_SCOPED_EXISTING_V7_PERSISTENT_ARCHIVE_RECEIVER_ONLY",
+      "wrong_lineage_refused": true
+    },
+    {
+      "assertions": 4,
+      "existing_empty_db_read": true,
+      "status": "PASS_EMPTY_PERSISTENT_RECEIVER_NO_STATIC_FALLBACK"
+    },
+    {
+      "actual_receiver_read_only": true,
+      "assertions": 7,
+      "status": "PASS_SCOPED_EXISTING_V7_RECEIVER_SOURCE_PINS",
+      "wrong_metadata_controls_refused": 3
+    }
+  ],
+  "artifacts_sha256": {
+    "README.md": "6d471998dd33f611601493ccda20ebf77c4370f6c6c810a3376e0542d8cfbc11",
+    "receiver_cli.py": "67358193dc7fa0cb89beb5f05d36d1d15c7051ac4ef46d3d02b30f1be0dbbd20",
+    "receiver_owner_bridge.mjs": "d5a83393985bb6d7cb385cef486c0547b9bddd3e7622ab7d78a9d1c157a07a83",
+    "test-actual.json": "99eaea697f721b752d07bde78a63750cfc5c0ccd85734b36aba5e47079ea1672",
+    "test-client-actual.json": "793454fb7c0d3c279f09ab8d5c525ad73ab89afffe115be758abf627922f8d98",
+    "test-empty-actual.json": "998c39773774c1c9ea4def0a420f239ecedfc9db44f8c1c18370a9d09ad121bb",
+    "test_client_source.mjs": "f6a9f50ad8838fd8af1bfc189d30e217dbe230b63cec9aaa396bf0f1e39cb978",
+    "test_empty_receiver.mjs": "94d9b0de1b88db1867431fa3f9a0221a58766ec9d156191a6326967089e607fb",
+    "test_persistent_route.mjs": "501487b14db989a87375f79b390dce5d845e775b9f4ca08b79f23a912c4fdfcb"
+  },
+  "base_sync_commit": "acbfc34d",
+  "base_sync_source_sha256": "a2047151cdc1594af57d64863e471d3851ed9ff4d545b76d845b82c9eb5822c1",
+  "base_v7_commit": "0d63be3131612a20e2106933b7131406edbcc89c",
+  "earlier_bridge_sha256": "8bea7a01a02273d6a440681a0924df23b783d8b5fa3c843b64950c641127e971",
+  "final_bridge_change": "client fixed archive commit/blob/content/time metadata checks only",
+  "formal_live_sync": "HOLD",
+  "frozen_samples_read": false,
+  "new_fees": false,
+  "new_service": false,
+  "original_task_db_opened": false,
+  "real_orders": 0,
+  "research_worker_rerun": false,
+  "site_deployed": false,
+  "status": "PASS_SCOPED_PERSISTED_ARCHIVE_TO_EXISTING_V7_LOCAL_READ_VIEW"
+}

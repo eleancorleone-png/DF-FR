@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import {execFileSync} from 'node:child_process';
+import {webcrypto} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {readThroughReceiver} from './receiver_owner_bridge.mjs';
+const root=path.dirname(new URL(import.meta.url).pathname),parent=path.dirname(root),db=path.join(root,'empty-receiver.sqlite');
+await assert.rejects(fs.stat(db));
+execFileSync('python',['-c','import sqlite3,sys; from receiver_cli import LINEAGE,EPOCH; import sync_contract as c; db=sqlite3.connect(sys.argv[1]); c.initialize(db,LINEAGE,EPOCH,"ARCHIVE_ONLY"); db.close()',db],{cwd:root});
+const src=await fs.readFile(path.join(parent,'stage-b-feedback-child-owner-projection-20261227/candidate/dist/server/index.js'),'utf8');
+const actual=vm.runInNewContext(src.replace('export default {','const workerEntry={')+'\n({bcReadRoute})',{Response,Request,URL,TextEncoder,crypto:webcrypto,console,Date,setTimeout});
+const req=new Request('https://local-projection-test.invalid/api/b-observation?source=feedback_child');
+const readSyncView=async()=>JSON.parse(execFileSync('python',[path.join(root,'receiver_cli.py'),'view',db],{encoding:'utf8'}));
+const r=await readThroughReceiver(req,'synthetic-internal-test-subject',{existingRoute:actual.bcReadRoute,readSyncView});
+const x=await r.json();assert.equal(x.status,'HOLD');assert.equal(x.reason,'SYNC_NOT_RECORDED');assert.equal(x.details.length,0);assert.deepEqual(x.domains,{});
+console.log(JSON.stringify({status:'PASS_EMPTY_PERSISTENT_RECEIVER_NO_STATIC_FALLBACK',assertions:4,existing_empty_db_read:true}));

@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SCOPED_EXISTING_V7_PERSISTENT_ARCHIVE_RECEIVER_ONLY",
+  "assertions": 26,
+  "reader_process_calls": 7,
+  "receiver_db_sha256_before_after": "3c05e08138859e79cd42bfe24fd4bbce6428674e27a0d633a5f92df0e33549ed",
+  "actual_record_status": "RECORDED_READ_ONLY",
+  "source_read_ms": 1798356983060,
+  "actual_received_ms": 1798361779070,
+  "actual_first_view_ms": 1798361779304,
+  "actual_second_view_ms": 1798361779472,
+  "original_archive_unchanged": true,
+  "wrong_lineage_refused": true,
+  "disconnect_clears": true,
+  "missing_no_creation": true,
+  "old_fixed_source_unchanged": true,
+  "existing_v7_scripts_unchanged": true,
+  "formal_live_sync": "HOLD",
+  "site_deployed": false,
+  "research_worker_rerun": false,
+  "frozen_samples_read": false,
+  "real_orders": 0
+}
