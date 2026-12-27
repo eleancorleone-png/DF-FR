@@ -1,0 +1,116 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPLORATORY_SYNTHETIC_AE01_TRANSFER",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": null,
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R13-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-BSR07-4",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-AE01-DORMANCY-FORGETTING-TRANSFER-20261227-1",
+  "new_source_result_ref": "git:blob:f5f52991a8c9c5d662b877fe9051b17cab504dd2",
+  "raw_result_sha256": "9c12f77fa0cc6d984ddb502bd43a42f52870d9703f258659ddd679e58766296c",
+  "new_evidence_role": "external_existing_exploratory_synthetic_research_only",
+  "result_commit": "c60635ce1d5bc8aecfef78d3e4c086baa15b1418",
+  "original_sources": [
+    {
+      "file": "README.md",
+      "blob": "42f11cf8893018cea48ded210b4baa4f8c0928f4",
+      "sha256": "6601d0126f1a14f1549addde3861df11a26494fd0761594ae9ad347fd22b6188",
+      "characters": 8589
+    },
+    {
+      "file": "SHA256SUMS",
+      "blob": "66e9bfd3bef67921a1f7c0eefd13713e0db78817",
+      "sha256": "a4447b6db930a1b729131cfc55f6f4ad0afce2185e3a26ab8e0d8ceda470772a",
+      "characters": 703
+    },
+    {
+      "file": "dormancy.csv",
+      "blob": "0b5c1c878bec66be8f38a528cbfb262d5b71b032",
+      "sha256": "b260e7811ed80c851d384548c14acb34f8d382c1e4dd86ffca8c59d13a243be8",
+      "characters": 80968
+    },
+    {
+      "file": "extension.py",
+      "blob": "033cb40807487f5f77249d0f0677dd99f2e37354",
+      "sha256": "5846319eaa39f4de6b5c4a675040315802142369c1d02325410d1e28bb1a03fb",
+      "characters": 4590
+    },
+    {
+      "file": "extension_summary.csv",
+      "blob": "f5f52991a8c9c5d662b877fe9051b17cab504dd2",
+      "sha256": "9c12f77fa0cc6d984ddb502bd43a42f52870d9703f258659ddd679e58766296c",
+      "characters": 2035
+    },
+    {
+      "file": "factor.csv",
+      "blob": "257c260e1370eedc970cfacfa9ace8f64b3db3a2",
+      "sha256": "5ef1d734b389f645d649fe70f5a5443c82ee9d745343cb2d056dcb5791cbd513",
+      "characters": 158812
+    },
+    {
+      "file": "factor.py",
+      "blob": "03b5ac5ea334125e3abf8c7cf181bbba58a6e2db",
+      "sha256": "6da5376921811d1e1ac8b0cd0405d2048ec5f8bc8ed99b2968997379b3e47182",
+      "characters": 1978
+    },
+    {
+      "file": "forgetting.csv",
+      "blob": "aefd828a0e385a554fad28cb957014642f964b9c",
+      "sha256": "e3e68135abd367d53d97a36996ace129649ade5607245b7c95be0f49ffe25e65",
+      "characters": 96048
+    },
+    {
+      "file": "raw.csv",
+      "blob": "5b8ca1ad0afd13c0502cf605cfdfbee8316ce9db",
+      "sha256": "2ce05ddd85560ee9f0c873a147495acfc74428870072c53a5619732ae99f4ddf",
+      "characters": 64889
+    },
+    {
+      "file": "run.py",
+      "blob": "a0c4a4903689cd5b310efc26618bc3b3d2f1d21e",
+      "sha256": "8c632ad019b3792308a2d92633ea74f6dd3147c3ef298a9e92902901b528b5df",
+      "characters": 2298
+    }
+  ],
+  "independent_readback": {
+    "fixed_files": 10,
+    "manifest_sha256_matches": 9,
+    "rows": {
+      "raw": 1280,
+      "factor": 2048,
+      "forgetting": 1920,
+      "dormancy": 1536,
+      "combined_arm_paths": 6784
+    },
+    "all_seed_within_arm_world_cells_unique": true,
+    "summary_rows_recomputed": 31,
+    "summary_rows_matching": 31,
+    "history_cell_means_matching": true,
+    "method": "Read-only V8 grouping and paired arithmetic on retained CSV; no execution of original scripts, replay or raw data."
+  },
+  "disposition": "AE01 单一去重资产：候选身份保留、证据时效和当前资格分离。条件模型 V=(γpG−c)/(1−γ(1−p))，仅在平稳常数hazard、相对于替补的增量回收G、非重计机会成本c等假设下，γpG>c才支持保留；有限前缀无法保证区别永久漂移与长期休眠。实际归档原件10个，清单9/9匹配；1280+2048既有路径、1920遗忘+1536休眠路径，共6784 arm-path而非独立世界。独立复算全部历史格均值、31行摘要及配对95%描述区间一致。遗忘三臂固定反馈、先决策再观测：渐变adaptive−slow +.642 [.082,1.202]；稳定−.075 [−.223,.072]、异常−.033 [−.098,.032]，平均adaptive alarms1.43/4.336；周期/永久fast比分别+65.857/+12.056而adaptive+29.369/+7.918，非普适。休眠同40期、5次新验证和40期决策，retain-reset−delete-new return +38.614 [38.311,38.918]、永久−39.626 [−41.336,−37.916]、弱−34.314 [−35.471,−33.157]、昂贵+4.614 [4.311,4.918]；retain-prior−retain-reset在正常/昂贵均0，永久−1.297 [−1.654,−.940]、弱+4.345 [3.266,5.423]，身份保留价值不等于旧分数有用。既有生态位批次高费全负/永久漂移条件旧记忆劣势，拒绝普遍保留或恢复。均为合成净代理，不是实际经济收益。",
+  "retained_gaps": [
+    "不公开预登记或独立外部留出；跨世界复用随机seed，区间描述未校正多重比较，旧factor.py为重建非原始源码字节，visible/noisy随机流不相同。",
+    "影子收益包括未激活候选，现实成熟反馈未必可观察。旧archive用最大值更新并非条件后验；固定reset非ADWIN，已知状态/注噪标签不等于真实后验或市场漂移识别。",
+    "实际三个遗忘臂均维护24点window，仅adaptive使用，未测CPU/RSS、存储和真实资源节省；标量EWMA可理论节省内存不代表本代码实际节省。异常奖励计入net、MSE针对未注入异常的潜在均值，不能混同。",
+    "休眠旧候选新均值外生固定、替补免费外生、共用加性冲击，retain-reset和delete-new隔离的是身份保留+人工持有成本整个包，不隔离身份价值纯效应；prior-reset仅比较五个旧先验伪观测。没有隐藏状态推断、真实生命周期、容量、融资、再生延迟、真实费用或外部经济绩效。",
+    "外部River/pyribs及文献只是原作者调查，不固定安装或运行验证；未重跑历史或新增原实验，未读私有行情/Stage A冻结样本，无正式资格、ESA、实际订单、资金或规则变化。"
+  ],
+  "engineering_next": "与现有X06F固定信号事件记忆区分（不重复），交叉引用SR04 c7057eb111f65b75a5287db6e00d41c5256acd65成本与SR05 868024f26bd57dfd8f69d394fb1690a7d18ebeb0替补归因/SR06 ab63cf28369659bc024e90674a3fadbb7b078a2b组合预算；复用现有不可变候选版本、registry和成熟反馈引用，将身份保留和研究证据/再验证状态分列，不改变资格或订单权限。无需新增调度器、默认栈组件或原位旧数据重跑；未来仅在相同实际反馈、预算及独立新授权数据确实可得时再评估条件复苏、不活跃影子反馈缺失及成本。",
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Independent scoped readback PASS, not a reproduction of source generation or formal qualification.",
+  "new_asset_content_hash": "cfc642838e9877e8ad3fee6f3888d347cdb93365221498db057356084a1eabfb"
+}

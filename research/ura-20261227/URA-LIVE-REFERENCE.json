@@ -233,6 +233,13 @@
       "evidence_file": "experiments/x06-sr06-bounded-population-20261227/evidence-delta.json",
       "evidence_sha256": "085fc3b0d98e7d9158e56508292f32c6af4721a9442b9774393389a6e69fb149",
       "result_commit": "ab63cf28369659bc024e90674a3fadbb7b078a2b"
+    },
+    {
+      "asset_file": "experiments/x06-ae01-dormancy-forgetting-20261227/asset-delta.jsonl",
+      "asset_sha256": "6178ebcaabff598aec741157e1efecacda4bde91790c2adfd53bb34027250b7f",
+      "evidence_file": "experiments/x06-ae01-dormancy-forgetting-20261227/evidence-delta.json",
+      "evidence_sha256": "d687ef3f4278d61507ed5564c4f9d366a4846932d36a038b310e48ef6600734f",
+      "result_commit": "c60635ce1d5bc8aecfef78d3e4c086baa15b1418"
     }
   ],
   "limits": [
