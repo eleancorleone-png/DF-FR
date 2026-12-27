@@ -1,0 +1,21 @@
+{
+  "get_receipts": [
+    {
+      "bytes": 102861,
+      "content_type": "text/csv; charset=UTF-8",
+      "ended_utc": "2026-12-27T16:59:58.697765+00:00",
+      "response_url": "https://publicreportinghub.cftc.gov/resource/72hh-3qpy.csv?%24select=report_date_as_yyyy_mm_dd%2Ccftc_contract_market_code%2Cmarket_and_exchange_names%2Ccontract_market_name%2Cfutonly_or_combined%2Copen_interest_all%2Cm_money_positions_long_all%2Cm_money_positions_short_all&%24where=cftc_contract_market_code%3D%27067651%27+AND+report_date_as_yyyy_mm_dd+%3E%3D+%272012-01-01T00%3A00%3A00%27+AND+report_date_as_yyyy_mm_dd+%3C+%272026-01-01T00%3A00%3A00%27&%24order=report_date_as_yyyy_mm_dd+ASC&%24limit=1000",
+      "sha256": "58489c13d40e5e14d10c9b198fa8f2bc5f7fb90afcded364b9082a9e48e01aa6",
+      "source": "cot",
+      "started_utc": "2026-12-27T16:59:56.782336+00:00",
+      "status": 200,
+      "url": "https://publicreportinghub.cftc.gov/resource/72hh-3qpy.csv?%24select=report_date_as_yyyy_mm_dd%2Ccftc_contract_market_code%2Cmarket_and_exchange_names%2Ccontract_market_name%2Cfutonly_or_combined%2Copen_interest_all%2Cm_money_positions_long_all%2Cm_money_positions_short_all&%24where=cftc_contract_market_code%3D%27067651%27+AND+report_date_as_yyyy_mm_dd+%3E%3D+%272012-01-01T00%3A00%3A00%27+AND+report_date_as_yyyy_mm_dd+%3C+%272026-01-01T00%3A00%3A00%27&%24order=report_date_as_yyyy_mm_dd+ASC&%24limit=1000"
+    }
+  ],
+  "historical_availability": "UNKNOWN",
+  "metadata_sha256": "07a6fc2b48e46a1f3470e7f490ee7341c9b5fd1698f4410459641078a83d498f",
+  "price_route": "HOLD_NOT_ACQUIRED",
+  "reason": "COT_IDENTITY",
+  "source_sha256": "dbb15ca4159635e7e257dd2e2032ea33adfde936539e841baa7ef00543deecaa",
+  "verdict": "HOLD"
+}

@@ -1,0 +1,19 @@
+{
+  "protocol_commit": "660a84f64d8ddbed7a3d48897d2ce31d5584c201",
+  "pre_acquisition_commit": "d3ca3f619beef2c8f0e62ca84f71d6b68270158b",
+  "actual_exit": 0,
+  "actual_data_gets": {
+    "cot": 1,
+    "inventory": 0
+  },
+  "actual_scoring_started": false,
+  "verdict": "HOLD",
+  "reason": "COT_IDENTITY",
+  "identity_note": "HTTP 200 does not establish verified returned row identity under the predeclared predicates; no alternative parsing, retry, or inventory GET.",
+  "private_readback": "cot.raw 102861 58489c13d40e5e14d10c9b198fa8f2bc5f7fb90afcded364b9082a9e48e01aa6 0o600\naggregate.json 1713 b8f3a3b552ff26fc1db46305816b4d88dde73cdd794a147d1ad7f848ef928d1f 0o600\ndir_mode 0o700 inventory_present False\n",
+  "aggregate_sha256": "b8f3a3b552ff26fc1db46305816b4d88dde73cdd794a147d1ad7f848ef928d1f",
+  "original_aggregate_bytes": 1713,
+  "source_values_exported": false,
+  "refinitiv_price_get": 0,
+  "source_no_change": true
+}
