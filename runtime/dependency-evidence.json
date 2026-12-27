@@ -91,5 +91,17 @@
     "installed_offline": true,
     "new_dependencies": [],
     "status": "SCOPED_SYNTHETIC_ONLY"
+  },
+  "w1_2_actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "isolated_runtime_distribution": "df-fr-runtime==0.1.2",
+    "installed_offline": true,
+    "new_dependencies": [],
+    "status": "SCOPED_SYNTHETIC_LOGICAL_EPOCHS",
+    "reference_schema_blob": "012f1188bc3aadd678b99bee7fa14713403fef1c",
+    "P0_probe_blob": "1208dc86c95fe70ba7cb821b81e1c46836c50c63",
+    "P3B_replay_blob": "047e7a25e7878c7d078011502d1a2aaa584c2ca6",
+    "P3C_run_blob": "ea64053589fbb2ea9d8f94d4419e595909df77d6"
   }
 }

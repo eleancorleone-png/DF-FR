@@ -1,0 +1,48 @@
+{
+  "schema": "DF_FR_STAGE_B_W1_2_RECEIPT",
+  "status": "PASS_SCOPED_SYNTHETIC_RESEARCH_REGISTRY",
+  "base_commit": "0033459b8a345fa4886a6a260d003c05f6c3583b",
+  "prior_w1_commit": "c7068aa0d7f30c7e0b6181ccaef8a406c75be47d",
+  "fixed_reused_contract": {
+    "schema": "012f1188bc3aadd678b99bee7fa14713403fef1c",
+    "p0": "1208dc86c95fe70ba7cb821b81e1c46836c50c63",
+    "p3b": "047e7a25e7878c7d078011502d1a2aaa584c2ca6",
+    "p3c": "ea64053589fbb2ea9d8f94d4419e595909df77d6"
+  },
+  "actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "wheel": "df-fr-runtime==0.1.2",
+    "offline_wheel_sha256": "af30d3e2220010fda4876747af3882f6dedd1e50445e06ad2b40af0d2669a54b",
+    "new_tests": 17,
+    "failed": 0,
+    "seconds": 9.609,
+    "new_runtime_dependencies": 0
+  },
+  "evidence": [
+    "same local SQLite store additive initialization, no overwrite",
+    "completed W1 fixture receipt, source and spec hash binding",
+    "immutable version plus exact idempotence",
+    "logical known/effective and expiration",
+    "late-known and future-effective revocation leaves earlier query output unchanged",
+    "corrupt evidence/asset/revocation refused",
+    "ESA always refused across all sampled states; zero eligible"
+  ],
+  "limits": [
+    "caller-provided synthetic logical epoch is not true time or actual availability",
+    "known ID existence not hidden before available epoch; no content hash shown",
+    "hashes not authentication of registry or writable DB; corrupted entries can refuse queries",
+    "not full source schema validator or real RKA/ESA authority",
+    "no long worker, actual market, strategy qualification, live orders or HA"
+  ],
+  "independent_cold_review": "PASS_SCOPED_SYNTHETIC_RESEARCH_REGISTRY; actual source and result read, not independent execution; no material blocker",
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "eligible_strategies": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}
