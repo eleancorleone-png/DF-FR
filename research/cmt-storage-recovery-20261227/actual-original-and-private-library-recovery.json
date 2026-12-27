@@ -1,0 +1,44 @@
+{
+  "scope": "New isolated synthetic custody test; no real market data, no frozen data, no trading, no original-machine restart, no new fees.",
+  "incident": "4630f5e03873f737443e947f1c06862d624ad41e",
+  "date_utc": "2026-12-27",
+  "original_host": {
+    "platform": "WSL2/ext4, Python 3.12.3, ordinary user",
+    "directory_mode": "0700",
+    "source": {
+      "bytes": 30,
+      "sha256": "c89b15435d21d2ec8dcb08ede0020e764072644dbe7c84d71e04c04c0bd9dc6f"
+    },
+    "sqlite": {
+      "bytes": 8192,
+      "sha256": "5a082307d8549c2a6f038154df54540f6ddb12fc823d14c51611dae1c4e728ab",
+      "rows": 3,
+      "sum": 14,
+      "integrity": "ok"
+    },
+    "separate_writer_and_reader": true,
+    "separate_environment_reattach_read": true,
+    "original_hashes_unchanged": true
+  },
+  "private_checkpoint": {
+    "destination": "Owner-private Library; identifiers omitted from the public archive",
+    "uploads": 1,
+    "independent_materializations": 1,
+    "archive_bytes": 928,
+    "archive_sha256": "2a7f394f95dfea500f28514566a1a54e7cd998f20c045f46f7a15bf8647e7050",
+    "zip_bytes_identical": true,
+    "member_hashes_verified": 3,
+    "sqlite_integrity": "ok",
+    "sqlite_rows": 3,
+    "sqlite_sum": 14,
+    "originals_unchanged": true,
+    "library_identity_version_attributes_verified": true
+  },
+  "status": "PASS_SCOPED_SYNTHETIC_RECOVERY",
+  "limits": [
+    "No recovered old cloud private data; no recreation of lost facts.",
+    "No proof of original host restart resilience, long-duration availability, or automatic market checkpointing.",
+    "X01b source deployment and independent physical-store qualification separately pending; collection and scoring remain paused until that result.",
+    "No inference of Stage A/B acceptance or real execution."
+  ]
+}
