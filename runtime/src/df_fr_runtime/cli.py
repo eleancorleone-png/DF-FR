@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection, snapshot
+from . import task_store, registry, worker, catalog, projection, snapshot, native_observe
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -32,6 +32,7 @@ def main(argv=None):
     p=sub.add_parser('snapshot-create');p.add_argument('database',type=Path);p.add_argument('bundle',type=Path)
     sub.add_parser('snapshot-verify').add_argument('bundle',type=Path)
     p=sub.add_parser('snapshot-restore');p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path)
+    p=sub.add_parser('native-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -76,6 +77,8 @@ def main(argv=None):
             out=snapshot.verify(ns.bundle)
         elif ns.action == 'snapshot-restore':
             out=snapshot.restore(ns.bundle,ns.destination)
+        elif ns.action == 'native-observe':
+            out=native_observe.observe(ns.database,ns.series,ns.decision_us)
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
@@ -88,7 +91,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:

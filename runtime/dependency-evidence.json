@@ -143,5 +143,17 @@
     "new_dependencies": [],
     "status": "SCOPED_SAME_HOST_SYNTHETIC_VERIFICATION_COPY",
     "cross_node_failover": "NOT_RUN"
+  },
+  "w2_2_actual": {
+    "python": "3.13.5",
+    "isolated_distributions": [
+      "df-fr-runtime==0.4.1",
+      "nautilus-trader==2.0.0rc11"
+    ],
+    "native_lock_sha256": "a6e74e29538e0954ddefcd303b3db33201c686df9751adedc517ea56f6dda3da",
+    "new_paid_resources": 0,
+    "status": "SCOPED_ACTUAL_NATIVE_SYNTHETIC_OBSERVATION",
+    "source_blob": "2a12e7386ab575b5ab00c5d32de714071412fbf2",
+    "full_simulation": "NOT_RUN"
   }
 }

@@ -114,3 +114,19 @@ DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s 
 ```
 
 This is not a full semantic integrity audit of each record, authentication, encryption or data privacy guarantee. Only synthetic stores, same underlying host, no network transfer, no syncing live SQLite/WAL. Actual tests show original DB unchanged by snapshot, source continuation *after* snapshot, copy retains old state, no overwrite, corrupted hashes and extra tables refused and supported write APIs refuse copy. No actual concurrent writes during backup, interrupted snapshot publication, physical power loss, real cross-node synchronization, long-running worker takeover, distributed authority or failover/RPO/RTO validation. User device access, data-license terms/permissions and actual storage resources remain separate prerequisites. Do not use `snapshot-restore` to activate a real trading or authoritative worker node. Stage A data and pending OOS have not been touched.
+
+## W2-2 actual native engine observation adapter (0.4.1)
+
+A verified connection from the new normalized catalog to actual NautilusTrader, reusing the existing D4-N observation pattern at fixed blob `2a12e7386ab575b5ab00c5d32de714071412fbf2`, not re-running the frozen historical fixture. `environment-locks/native-cp313.lock` is the exact existing hash-lock from `research/df-fr-r25-d4-native-runtime-20261226/requirements.lock` (SHA-256 `a6e74e29538e0954ddefcd303b3db33201c686df9751adedc517ea56f6dda3da`). Actual independent Python 3.13.5 environment installed official `nautilus-trader==2.0.0rc11` with hashes, then local runtime wheel. Standard runtime stays dependency-free; native is lazy optional import, separate process/environment, no new finance logic. No paid API/resource. This RC is not appropriate for any actual capital.
+
+```
+# In authorized isolated scratch, prepare the exact existing native environment.
+uv venv --python /usr/bin/python3.13 native-venv
+uv pip install --python native-venv/bin/python --require-hashes --no-build -r environment-locks/native-cp313.lock
+uv pip install --python native-venv/bin/python --offline --no-deps local-wheelhouse/df_fr_runtime-0.4.1-py3-none-any.whl
+# DB is the current synthetic catalog and SERIES is its canonical series digest.
+native-venv/bin/df-fr native-observe scratch-tasks.sqlite SERIES SYNTHETIC_DECISION_US
+DF_FR_TEST_CLI="$PWD/native-venv/bin/df-fr" python -B -m unittest discover -s tests -p test_native_observe.py -v
+```
+
+Fresh fixture tests exercise actual BacktestEngine callbacks for 1m and 5m separate series, exact OHLCV and close event time vs observed availability arrival/callback clock. Deduplicated bars can carry two source observations; earliest known eligible observation used. Unknown/future only rejected; partial available prefix correctly observed; incompatible precision and arrival reordering refused. Explicit testkit BTCUSDT.BINANCE *fixture proxy* in each isolated run, not real venue mapping or combined multi-asset execution. Trade/bar execution both disabled; no order hooks, asserts zero orders/fills/positions and unchanged virtual starting wallet; `qualification=NOT_EVALUATED`. No real-data/strategy search/API/trading; frozen OOS not accessed. Broader native numeric ranges/constructors, interval/market adapters, actual availability, private source rights, persistent native-worker integration and financial simulation remain unverified. Existing W0-W4 synthetic foundation retained; actual native binding is observation only, not a formal Stage B run.

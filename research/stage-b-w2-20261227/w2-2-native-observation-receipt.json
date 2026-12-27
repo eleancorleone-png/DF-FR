@@ -1,0 +1,47 @@
+{
+  "schema": "DF_FR_STAGE_B_W2_2_NATIVE_OBSERVATION_RECEIPT",
+  "status": "PASS_SCOPED_ACTUAL_NATIVE_SYNTHETIC_OBSERVATION",
+  "base_commit": "4f455af02a23df334f0060851cb0496886b641fc",
+  "prior_w4_1": "4f455af02a23df334f0060851cb0496886b641fc",
+  "reused_fixed_D4N_source": "2a12e7386ab575b5ab00c5d32de714071412fbf2",
+  "actual": {
+    "python": "3.13.5",
+    "native_version": "2.0.0rc11",
+    "existing_native_lock_sha256": "a6e74e29538e0954ddefcd303b3db33201c686df9751adedc517ea56f6dda3da",
+    "actual_isolated_distributions": [
+      "df-fr-runtime==0.4.1",
+      "nautilus-trader==2.0.0rc11"
+    ],
+    "official_hashed_install": true,
+    "package_download_mb": 80.3,
+    "runtime_wheel_sha256": "c3d8cdc0761bad3c57b179538e824d7583bb462c2281939004d9a272c0bbb97d",
+    "tests": 6,
+    "failed": 0,
+    "seconds": 4.955
+  },
+  "actual_controls": [
+    "actual native 1m and 5m separated series callbacks using new catalog",
+    "1m two source observation references deduplicated",
+    "actual close event vs earliest eligible availability ts_init and native callback clock exact",
+    "future/unknown no native bars; eligible partial prefix observed",
+    "incompatible price precision and late arrival order refused",
+    "order/fill/position cache empty, virtual quote wallet 10000 base 0; trade/bar execution both disabled"
+  ],
+  "review": "PASS_SCOPED_ACTUAL_NATIVE_SYNTHETIC_OBSERVATION, source/result cold review; independent rerun NOT_RUN",
+  "limits": [
+    "fixture proxy BTCUSDT.BINANCE is testkit proxy not a true venue adapter or combined asset execution",
+    "observation only, no financial simulator/order strategy/real qualification",
+    "native compute not yet persistent worker result",
+    "actual source authority, market integration, long-running backend, broader native value/constructor ranges/intervals not proven"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "qualification": "NOT_EVALUATED",
+  "real_orders": 0,
+  "real_market_requests": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}
