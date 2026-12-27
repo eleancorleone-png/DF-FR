@@ -87,3 +87,16 @@ DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s 
 ```
 
 This is **not** an active B shadow service. The shape represents a fixture, not an exchange schema or legal data access proof; caller-supplied timestamps and labels are not authenticated. It does a full same-store source/observation audit and simple in-memory view, bounded per source only; not acceptable for unbounded real streaming volume without measured selective/incremental validation and retention. Catalog view filter is not independent OOS custody (the synthetic audit reads all supplied records internally). No actual feed/network or raw-data acquisition, price prediction, execution/strategy adapter, order, financial ledger, or continuous service. D4-N/native evidence remains retained but not run or integrated this round. Future W2 real adapter must preserve market-rule semantics, actual observed availability, privacy/source rights and independent OOS separation; W3 projection and W4 HA pending. Stage A remains HOLD and its independent tasks continue unchanged.
+
+## W3-1 live local seven-domain projection (0.3.0)
+
+This is a read-model adapter for the *existing* seven-domain Owner Console shape (`project-seven-domain-read-model.py` fixed blob `126f56790cdaf3997041d3cacdcc54c27b5a074c`; existing virtual ledger projection `7b27206d92c7ab44d43d4b083311530dd67d1946`). It emits the same domain names and row fields, with new typed local-runtime source records, version and read timestamp, not the old static aggregates. It does **not** replace or publish a private Site. The old Stage A actual aggregate and virtual account evidence must remain separate from the new synthetic run status. No new Site, browser/Android test, authenticated Owner access or actual account/order drilldown in this iteration.
+
+```
+.fixture-venv/bin/df-fr runtime-status scratch-tasks.sqlite --limit 20
+# Optional next_cursor from prior read; cursor is only for the local fixture task table.
+.fixture-venv/bin/df-fr runtime-status scratch-tasks.sqlite --limit 20 --after CURSOR
+DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s tests -p test_projection.py -v
+```
+
+Projection opens read-only SQLite and transactionally reads current counts for task state, claim state, research references and observations. Task receipt/state relational consistency and paginated task metadata checked; no raw payloads. Counts are table counts, not as-of eligible counts or proof of a live process, nor authenticated market/financial facts; full independent source re-audit of optional tables is not performed by the view. Partial schema returns INCONSISTENT; uninitialized/missing fields return null, clearly different from observed zero. Query timestamp is local read time, not independently verified event freshness; actual CPU/billing unknown. No write, no control actions, no server/network, no authorization feature in this function. Pagination uses task-key hash order, not chronology or a global snapshot across calls; exact content verification applies to the selected page only. Owner UI integration still requires separately verified binding to this adapter and correct A/B data scopes/permissions on the existing Site. Stage A original console and frozen tasks unchanged.

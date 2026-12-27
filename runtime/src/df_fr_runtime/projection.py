@@ -1,0 +1,83 @@
+"""W3-1 seven-domain local synthetic runtime read projection.
+Adapts existing Owner read-model domain/row shape (same seven domains), not a
+new site or an authentication/control plane. Uses actual current SQLite reads,
+not old receipt constants. No raw observation payloads or financial results.
+"""
+from datetime import datetime,timezone
+import re
+from . import __version__
+from .task_store import _open,_load,TaskError
+
+class ProjectionError(ValueError):pass
+
+DOMAIN_KEYS=('overview','arena','market','research','resources','attention','controls')
+
+def row(key,label,value,source,unit='',status='OBSERVED_SCOPED'):
+    return {'key':key,'label':label,'value':value,'unit':unit,'status':status,'source':source}
+
+def _feature(db,all_tables,required,meta=None):
+    found=all_tables&set(required)
+    if not found:return 'NOT_INITIALIZED'
+    if found!=set(required):return 'INCONSISTENT'
+    if meta is not None and db.execute(f'SELECT version FROM {meta}').fetchall()!=[(1,)]:return 'INCONSISTENT'
+    return 'PRESENT'
+
+def _count(db,table,where='',params=()):
+    return db.execute('SELECT COUNT(*) FROM '+table+(' WHERE '+where if where else ''),params).fetchone()[0]
+
+def project(path,limit=20,after=None):
+    if type(limit) is not int or not 1<=limit<=100:raise ProjectionError('INVALID_PAGE_LIMIT')
+    if after is not None and (type(after) is not str or re.fullmatch('[a-f0-9]{64}',after) is None):raise ProjectionError('INVALID_CURSOR')
+    with _open(path,'ro') as db:
+        db.execute('BEGIN')
+        tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if not {'tasks','receipts'}<=tables:raise ProjectionError('TASK_STORE_INCOMPLETE')
+        errors=db.execute('''SELECT COUNT(*) FROM tasks t LEFT JOIN receipts r ON r.task_key=t.task_key
+           WHERE (t.state='PENDING' AND r.task_key IS NOT NULL) OR (t.state='COMPLETED' AND r.task_key IS NULL)''').fetchone()[0]
+        orphans=db.execute('SELECT COUNT(*) FROM receipts r LEFT JOIN tasks t ON r.task_key=t.task_key WHERE t.task_key IS NULL').fetchone()[0]
+        if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+        tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+        if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+        reg=_feature(db,tables,{'research_registry_meta','research_assets','research_revocations'},'research_registry_meta')
+        cat=_feature(db,tables,{'fixture_catalog_meta','fixture_sources','fixture_bars','fixture_observations'},'fixture_catalog_meta')
+        worker=_feature(db,tables,{'fixture_worker_claims'})
+        regs=_count(db,'research_assets') if reg=='PRESENT' else None
+        revs=_count(db,'research_revocations') if reg=='PRESENT' else None
+        bars=_count(db,'fixture_bars') if cat=='PRESENT' else None
+        sources=_count(db,'fixture_sources') if cat=='PRESENT' else None
+        observations=_count(db,'fixture_observations') if cat=='PRESENT' else None
+        claimed=_count(db,'fixture_worker_claims',"claim_state='CLAIMED'") if worker=='PRESENT' else None
+        fenced=_count(db,'fixture_worker_claims',"claim_state='FENCED'") if worker=='PRESENT' else None
+        managed=_count(db,'fixture_worker_claims',"claim_state='COMMITTED'") if worker=='PRESENT' else None
+        if worker=='PRESENT':
+            inconsistent=db.execute('''SELECT COUNT(*) FROM fixture_worker_claims c LEFT JOIN tasks t ON t.task_key=c.task_key
+               WHERE t.task_key IS NULL OR (c.claim_state='COMMITTED' AND t.state!='COMPLETED') OR
+               (c.claim_state IN ('CLAIMED','FENCED') AND t.state!='PENDING')''').fetchone()[0]
+            if inconsistent:raise ProjectionError('CLAIM_STATE_CONFLICT')
+        selected=db.execute('SELECT task_key FROM tasks WHERE task_key>? ORDER BY task_key LIMIT ?', (after or '',limit+1)).fetchall()
+        history=[]
+        for (key,) in selected[:limit]:
+            spec,state,result=_load(db,key)
+            history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
+                  'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
+                  'result_sha256':None if result is None else result['result_sha256'],
+                  'scope':'SYNTHETIC_FIXTURE'})
+        stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+    source_types={
+       'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},
+       'registry':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'research_assets/research_revocations','read_at':stamp,'state':reg},
+       'catalog':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'fixture_sources/fixture_bars/fixture_observations','read_at':stamp,'state':cat},
+       'worker':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'fixture_worker_claims','read_at':stamp,'state':worker},
+       'scope':{'source_type':'RUNTIME_CAPABILITY','runtime_version':__version__,'read_at':stamp}}
+    def scoped_status(state):return 'OBSERVED_SCOPED' if state=='PRESENT' else state
+    domains={
+      'overview':[row('run-scope','当前运行范围','SYNTHETIC_ENGINEERING_ONLY','scope',status='SCOPED'),row('task-count','任务数量',tasks,'tasks','项'),row('completed','已提交合成结果',completed,'tasks','项'),row('pending','等待任务',pending,'tasks','项')],
+      'arena':[row('qualified','合格策略',0,'scope','项',status='NOT_ENABLED'),row('arena-status','金融竞技','NOT_ENABLED','scope',status='NOT_ENABLED')],
+      'market':[row('bars','规范化合成行情',bars,'catalog','条',scoped_status(cat)),row('observation-count','合成来源观测',observations,'catalog','条',scoped_status(cat)),row('real-orders','真实订单',0,'scope','项',status='NOT_ENABLED'),row('virtual-ledger','正式虚拟账本','NOT_INTEGRATED','scope',status='NOT_INTEGRATED')],
+      'research':[row('rka','合成研究资产引用',regs,'registry','项',scoped_status(reg)),row('revocations','合成撤销记录',revs,'registry','项',scoped_status(reg)),row('receipt-count','任务结果凭证',receipts,'tasks','项')],
+      'resources':[row('source-count','合成来源',sources,'catalog','项',scoped_status(cat)),row('cpu','实际计算资源',None,'scope',status='UNKNOWN'),row('fees','实际账单',None,'scope',status='UNKNOWN')],
+      'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
+      'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+    return {'version':'df-fr/runtime-seven-domain/v0.1','runtime_version':__version__,
+            'read_at':stamp,'scope':'LOCAL_SYNTHETIC_RUNTIME_READ_MODEL', 'domains':domains,'sources':source_types,
+            'task_history':history,'next_cursor':history[-1]['task_key'] if len(selected)>limit else None}

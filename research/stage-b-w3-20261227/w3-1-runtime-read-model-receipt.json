@@ -1,0 +1,42 @@
+{
+  "schema": "DF_FR_STAGE_B_W3_1_RECEIPT",
+  "status": "PASS_SCOPED_LOCAL_SYNTHETIC_READ_MODEL",
+  "base_commit": "c968a6e3b497b1f5fd4858b63aa39c9bb1775e37",
+  "prior_w2_1": "c968a6e3b497b1f5fd4858b63aa39c9bb1775e37",
+  "previous_actual_projection_blob": "126f56790cdaf3997041d3cacdcc54c27b5a074c",
+  "previous_virtual_case_ledger_projection_blob": "7b27206d92c7ab44d43d4b083311530dd67d1946",
+  "actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "wheel": "df-fr-runtime==0.3.0",
+    "offline_wheel_sha256": "4d342d29af1604fa6756bcd70139b7cbb53a73e0226a100f03433cde62b77709",
+    "tests": 9,
+    "failed": 0,
+    "seconds": 4.194
+  },
+  "controls": [
+    "seven existing domain keys and source resolution with timestamp/version",
+    "actual dynamic pending/completed and history",
+    "optional missing null vs observed zero and partial inconsistent",
+    "actual worker, registry, catalog, receipts counts",
+    "bounded key cursor paging without raw payloads",
+    "state/receipt conflict refused",
+    "actual DB file SHA unchanged after read"
+  ],
+  "independent_review": "PASS_SCOPED_LOCAL_SYNTHETIC_READ_MODEL; source/result read, no independent rerun",
+  "limits": [
+    "only local read-model adapter, existing Site/Android/Owner auth/publish NOT_RUN",
+    "table counts not full integrity/audited economic facts or actual process liveness",
+    "selected page exact receipt check, not all; cursor not chronological or global snapshot",
+    "read time not actual event time or freshness",
+    "real financial data, actual account/orders/controls not integrated"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

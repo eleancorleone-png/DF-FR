@@ -123,5 +123,16 @@
     "D3_store_blob": "e2ec58c439c812912f6227cab1b343a86d0b1016",
     "D4_native_blob": "2a12e7386ab575b5ab00c5d32de714071412fbf2",
     "native_integration": "NOT_RUN"
+  },
+  "w3_1_actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "isolated_runtime_distribution": "df-fr-runtime==0.3.0",
+    "installed_offline": true,
+    "new_dependencies": [],
+    "status": "SCOPED_LOCAL_SYNTHETIC_SEVEN_DOMAIN_PROJECTION",
+    "existing_projection_blob": "126f56790cdaf3997041d3cacdcc54c27b5a074c",
+    "existing_ledger_projection_blob": "7b27206d92c7ab44d43d4b083311530dd67d1946",
+    "actual_site_binding": "NOT_RUN"
   }
 }
