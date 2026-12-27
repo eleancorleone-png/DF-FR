@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "df-fr-runtime"
-version = "0.1.0"
-description = "DF-FR bounded research runtime preparation (synthetic W0 only)"
+version = "0.1.1"
+description = "DF-FR bounded research runtime preparation (synthetic W0/W1 only)"
 requires-python = ">=3.12,<3.14"
 dependencies = []
 

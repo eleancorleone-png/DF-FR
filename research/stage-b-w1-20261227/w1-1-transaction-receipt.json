@@ -1,0 +1,52 @@
+{
+  "schema": "DF_FR_STAGE_B_W1_1_R1_RECEIPT",
+  "status": "PASS_SCOPED_SYNTHETIC_SINGLE_HOST_PERSISTENCE_REPLAY",
+  "w0_commit": "480906bcc32447e6f72e11839a2dc0803677cb54",
+  "base_commit": "4b58a24986efdd8217e53e09f012a4d7b23f8cab",
+  "source_prior": "research/df-fr-r25-p1-20261226/p1c-r1/shared_recovery.py blob 0678819373ce3479a199acbeb04b368b6fa40b31",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "installed_runtime": "df-fr-runtime==0.1.1",
+  "r0": {
+    "tests": 13,
+    "failures": 0,
+    "seconds": 5.583,
+    "wheel_sha256": "82bbfa9f1c4e7cec8ae81efa49e0951de41babecbfe99b5fe66caa1501a910b8"
+  },
+  "r1": {
+    "tests": 14,
+    "failures": 0,
+    "seconds": 5.821,
+    "wheel_sha256": "53f0221630f18db9e2a9d4c9c1398b2adae2d8ce21bd9b989f82cd33af0e0244",
+    "coherent_wrong_result_refused": true
+  },
+  "prior_W0_stdout_digests_exact": true,
+  "actual_controls": [
+    "duplicate init no overwrite",
+    "different spec same task identity refused",
+    "two same-host workers commit+replay",
+    "child exit76 before commit PENDING rollback",
+    "child exit77 after commit COMPLETED replay",
+    "two independent branch fixtures",
+    "stored spec/receipt digest mismatch",
+    "coherently rehashed wrong result refused by independent integer oracle",
+    "scope/unknown store/task refusal"
+  ],
+  "independent_review": "W1-1 cold source/result audit found two corrections (README, independent exact oracle), R1 actual source and 14/14 receipt review passed scoped; reviewer did not rerun commands",
+  "stage_A": "HOLD_NOT_FORMALLY_ACCEPTED",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "G2": "HOLD",
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0,
+  "real_orders": 0,
+  "remaining": [
+    "authoritative RKA/ESA registry",
+    "long worker/task identity and interruption recovery",
+    "production log/virtual ledger/dynamic adapter",
+    "actual continuous read-only market and HA",
+    "Windows/3.13 environment verification"
+  ]
+}

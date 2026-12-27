@@ -3,17 +3,93 @@
   "fixed_input_revision": "027538412b76330fb19f76606f45f55a43b39f24",
   "w0_actual": {
     "python": "3.12.16",
-    "build": {"setuptools": "84.2.1", "wheel": "0.48.0", "pip": "26.3"},
-    "runtime_distributions_in_isolated_venv": ["df-fr-runtime==0.1.0"],
+    "build": {
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0",
+      "pip": "26.3"
+    },
+    "runtime_distributions_in_isolated_venv": [
+      "df-fr-runtime==0.1.0"
+    ],
     "environment_install": "no-index, no-deps, local existing build tools; no third-party runtime packages",
     "python_3_13_and_windows": "NOT_TESTED"
   },
   "existing_arms": [
-    {"id":"fixed_backend","status":"NOT_INTEGRATED","source":"research/stage-a-convergence-20261227/programmatic-backend.py","blob_prefix":"2e3d702","direct_dependencies":["Python stdlib SQLite Decimal Fraction HTTPServer", "kraken-cost-funded-integration.py dcd7c8b", "funding-timestamp-statistics-export.py 8353080", "checkpoint-audit-controller-v2.py 06cedd8", "local-owner-console.py 864c85e"],"constraint":"fixed manifest, prior result and private inputs, not a portable runtime"},
-    {"id":"fast","status":"NOT_INTEGRATED","source":"research/l1-real-minute-fast-load-20261226/minute-fast-load-arrow.py","blob_prefix":"dcc9cb1","observed_environment":{"python":"3.12.16","numpy":"2.3.5","pyarrow":"25.0.1"},"license_notes":"NumPy BSD-3 + bundled notices; Arrow Apache-2.0; historical data rights separate"},
-    {"id":"native","status":"NOT_INTEGRATED","source":"research/l1-native-catalog-20261226/native-week-5s-catalog-probe.py","blob_prefix":"79bd8e5","observed_environment":{"python":"3.13.5","nautilus-trader":"2.0.0rc11"},"license_notes":"LGPL-3.0-only per fixed release; RC not appropriate for real capital; keep independent process and private catalog boundary"},
-    {"id":"P0_P3C","status":"NOT_INTEGRATED","sources":["research/df-fr-r25-p0-20261226/probe.py 1208dc8","research/df-fr-r25-p3c-20261226/run.py ea64053"],"observed_environment":{"python":"3.12.16","sqlite":"3.55.0","jsonschema":"4.26.0","attrs":"26.1.0","jsonschema-specifications":"2025.9.1","referencing":"0.37.0","rpds-py":"2026.6.3","typing-extensions":"4.16.0"},"constraint":"old fixed evidence only; preserve JSON Schema validation as separate future adapter, no authority inferred"},
-    {"id":"P1_C_recovery_and_P3A_B","status":"TO_REUSE_W1","source_refs":["shared_recovery.py 0678819","registry.py 858965a","research/df-fr-r25-p3a-20261226/queue.py 7c6011b","research/df-fr-r25-p3b-20261226/replay.py 047e7a2"],"dependencies":"Python stdlib including SQLite; fixed synthetic inputs and logical clocks"}
+    {
+      "id": "fixed_backend",
+      "status": "NOT_INTEGRATED",
+      "source": "research/stage-a-convergence-20261227/programmatic-backend.py",
+      "blob_prefix": "2e3d702",
+      "direct_dependencies": [
+        "Python stdlib SQLite Decimal Fraction HTTPServer",
+        "kraken-cost-funded-integration.py dcd7c8b",
+        "funding-timestamp-statistics-export.py 8353080",
+        "checkpoint-audit-controller-v2.py 06cedd8",
+        "local-owner-console.py 864c85e"
+      ],
+      "constraint": "fixed manifest, prior result and private inputs, not a portable runtime"
+    },
+    {
+      "id": "fast",
+      "status": "NOT_INTEGRATED",
+      "source": "research/l1-real-minute-fast-load-20261226/minute-fast-load-arrow.py",
+      "blob_prefix": "dcc9cb1",
+      "observed_environment": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pyarrow": "25.0.1"
+      },
+      "license_notes": "NumPy BSD-3 + bundled notices; Arrow Apache-2.0; historical data rights separate"
+    },
+    {
+      "id": "native",
+      "status": "NOT_INTEGRATED",
+      "source": "research/l1-native-catalog-20261226/native-week-5s-catalog-probe.py",
+      "blob_prefix": "79bd8e5",
+      "observed_environment": {
+        "python": "3.13.5",
+        "nautilus-trader": "2.0.0rc11"
+      },
+      "license_notes": "LGPL-3.0-only per fixed release; RC not appropriate for real capital; keep independent process and private catalog boundary"
+    },
+    {
+      "id": "P0_P3C",
+      "status": "NOT_INTEGRATED",
+      "sources": [
+        "research/df-fr-r25-p0-20261226/probe.py 1208dc8",
+        "research/df-fr-r25-p3c-20261226/run.py ea64053"
+      ],
+      "observed_environment": {
+        "python": "3.12.16",
+        "sqlite": "3.55.0",
+        "jsonschema": "4.26.0",
+        "attrs": "26.1.0",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.6.3",
+        "typing-extensions": "4.16.0"
+      },
+      "constraint": "old fixed evidence only; preserve JSON Schema validation as separate future adapter, no authority inferred"
+    },
+    {
+      "id": "P1_C_recovery_and_P3A_B",
+      "status": "TO_REUSE_W1",
+      "source_refs": [
+        "shared_recovery.py 0678819",
+        "registry.py 858965a",
+        "research/df-fr-r25-p3a-20261226/queue.py 7c6011b",
+        "research/df-fr-r25-p3b-20261226/replay.py 047e7a2"
+      ],
+      "dependencies": "Python stdlib including SQLite; fixed synthetic inputs and logical clocks"
+    }
   ],
-  "source_license_boundary": "Migration README: North Star original files Apache-2.0; prior DistillFlow artifacts lack a uniform license. No blanket relicensing or dependency installation; no release."
+  "source_license_boundary": "Migration README: North Star original files Apache-2.0; prior DistillFlow artifacts lack a uniform license. No blanket relicensing or dependency installation; no release.",
+  "w1_1_actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "isolated_runtime_distribution": "df-fr-runtime==0.1.1",
+    "installed_offline": true,
+    "new_dependencies": [],
+    "status": "SCOPED_SYNTHETIC_ONLY"
+  }
 }
