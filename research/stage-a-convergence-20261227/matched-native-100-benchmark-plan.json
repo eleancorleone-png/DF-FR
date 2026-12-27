@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_M7_M8_MATCHED_FULL_NATIVE_BENCHMARK_PLAN",
+  "status": "FROZEN_BEFORE_MATCHED_RUN",
+  "prior_plan_ref": "b98f0cc212531f5e2f55f3f5471439c834f3a79d",
+  "prior_sequential_ref": "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
+  "prior_catalog_ref": "2e387fe26abbe88d93dc0f4ca323307a70d823e8",
+  "source_feed_gzip_sha256": "f3be9bcf8225c5a6f509e320f16c69c5b4e17fc9fe64b6ec2b8c7aac8f074c03",
+  "canonical_native_book_sha256": "311b086b2d97a50c9fe98c7c0a6cea51cf09c0c2c2b1eca06b17d82a1377507a",
+  "runner_pin": "d926fff72ef9d306ee6cacb3588a6858e3aefac3c1ac72f8c379faae1b962308",
+  "original_plan_sha256": "6a77278374bf4b6f11c088492609713f09906b8484d29b9c4e303167a52b406b",
+  "tasks_per_pass": 100,
+  "actual_book_events_per_task": 120804,
+  "run_order": [
+    "1-cold",
+    "2-cold",
+    "4-cold-1",
+    "4-warm-1",
+    "4-cold-2",
+    "4-warm-2",
+    "4-cold-3",
+    "4-warm-3"
+  ],
+  "cold_definition": "New spawn pool, per-file authorized POSIX_FADV_DONTNEED advisory for fixed catalog, actual OS page residency measured via mincore if available; distinguish OS unknown/partial. No privileged clearing.",
+  "warm_definition": "Reuse same four worker processes/module input state after cold pass; recompute all native jobs with new independent engines, same streaming read and output. Actual catalog page residency measured, no result cache.",
+  "same_quality": "All expected 100 native complete original full result records compare exactly; full independent accounting and sampled metric aggregation run on freshly saved outputs for each pass; record errors, actual tasks, book/rate/order/fill counts, wall time including independent audit, task P50/P95, resource sample RSS; source recovery/build separate. Same existing cloud and affinity; no extra fees.",
+  "limits": "Use original existing 8GiB sampled RSS guard; per-pass timeout 30m as resource guard, report actual time vs original 15m target, preserve incomplete outcomes. Do not stop for numerical 15m miss if processes continue safely. Stop on source mismatch or memory guard, no hidden retries.",
+  "formal": "PRD M7/M8 matched native performance scope; original Hyperliquid historical fee/funding proxies and M9 full semantics limit formal market acceptance. Not a new strategy search or OOS; no real orders."
+}
