@@ -1,0 +1,46 @@
+{
+  "schema": "DF_FR_STAGE_B_W3_3_RECEIPT",
+  "status": "PASS_SCOPED_PRIVATE_PINNED_HISTORICAL_STATUS_OVERLAY",
+  "base_commit": "98ed788a876f72b8d770d9797256d0d337013169",
+  "prior_real_archive": "98ed788a876f72b8d770d9797256d0d337013169",
+  "actual": {
+    "runtime": "0.4.9",
+    "core_python": "3.12.16",
+    "wheel_sha256": "2a0a7d5f70b40580d2bc552e9583510810cbdb8f9335c2e86d89e9934eeb476b",
+    "probe": {
+      "absent_pin_refused": true,
+      "actual_read_seconds": 0.3890738430000056,
+      "actual_site_binding": false,
+      "both_read_only_db_hashes_unchanged": true,
+      "domains": 7,
+      "historical_availability": "UNKNOWN",
+      "historical_decision_status": "REFUSED_UNKNOWN_AVAILABILITY",
+      "historical_mark_rows": 44640,
+      "historical_trade_rows": 44640,
+      "raw_rows_public": 0,
+      "real_market_requests": 0,
+      "real_orders": 0,
+      "source_pin_verified": true,
+      "status": "PASS_SCOPED_ACTUAL_HISTORICAL_ARCHIVE_SEVEN_DOMAIN_OVERLAY",
+      "synthetic_scope_unchanged": true,
+      "synthetic_task_count": 0,
+      "wrong_pin_refused": true
+    }
+  },
+  "review": "independent cold source and aggregate result review, no material blocker; no raw prices, OOS, own rerun",
+  "limits": [
+    "two separately read-only DB transactions, not atomic joint state",
+    "pin of earlier audited exact historical catalog, bounded status not complete per-query raw audit",
+    "no new source rights claim, real time availability, live financial order or actual Site binding; existing synthetic tasks remain separate"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "data_scope": "previously acquired Jan2026 historical DEVELOPMENT only",
+  "raw_rows_public": 0,
+  "real_market_requests": 0,
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

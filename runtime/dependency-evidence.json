@@ -225,5 +225,14 @@
     "source_receipt": "be73c0212dcc602a603d8818779ae25fa9f3bb37",
     "historical_available": "UNKNOWN",
     "raw_rows_public": 0
+  },
+  "w3_3_actual": {
+    "runtime": "0.4.9",
+    "core_python": "3.12.16",
+    "dependency_count_added": 0,
+    "status": "SCOPED_ACTUAL_HISTORICAL_ARCHIVE_SEVEN_DOMAIN_OVERLAY",
+    "historical_availability": "UNKNOWN",
+    "site_binding": "NOT_RUN",
+    "scope": "separate private historical data and synthetic task read-only catalogs"
   }
 }

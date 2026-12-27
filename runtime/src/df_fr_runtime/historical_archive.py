@@ -159,3 +159,23 @@ def decision_view(path):
     # Presence of archive data is explicitly not proof of historical visibility.
     with _open(path) as db:_metadata(db)
     raise HistoricalError('UNKNOWN_HISTORICAL_AVAILABILITY')
+
+
+def read_status(path,expected_db_sha256):
+    """Bounded read-model query of known immutable private development catalog.
+    External pin must come from prior complete source/row audit. Do not redo full
+    archive audit per polling request, never expose source prices or assume live time.
+    """
+    from datetime import datetime,timezone
+    _pin(path,expected_db_sha256)
+    with _open(path) as db:
+        db.execute('BEGIN');m=_metadata(db)
+        sources=[]
+        for kind,n,archive_sha,member_sha,received,digest_,authority in db.execute('SELECT kind,row_count,archive_sha,member_sha,received_utc,rows_digest,available_authority FROM historical_sources ORDER BY kind'):
+            _need(kind in PROFILES and n==ROWS and archive_sha==PROFILES[kind]['sha256'] and member_sha==PROFILES[kind]['member_sha256'] and digest_==PROFILES[kind]['row_sequence_sha256'] and received==PROFILES[kind]['received_utc'] and authority=='UNKNOWN_HISTORICAL_AVAILABILITY','STORED_SOURCE_MISMATCH')
+            count,first,last,available=db.execute('SELECT COUNT(*),MIN(open_ms),MAX(close_ms),COUNT(historical_available_us) FROM historical_bars WHERE kind=?',(kind,)).fetchone()
+            _need((count,first,last,available)==(ROWS,START,END-1,0),'STORED_STATUS_MISMATCH')
+            sources.append({'kind':kind,'rows':count,'archive_sha256':archive_sha,'received_utc':received,'known_historical_available_rows':available})
+        _need(len(sources)==2,'STORED_SOURCE_COUNT_MISMATCH')
+    _pin(path,expected_db_sha256)
+    return {'scope':'PRIVATE_PINNED_DEVELOPMENT_ARCHIVE_ONLY','database_sha256':expected_db_sha256,'window_utc':'2026-01-01/2026-02-01 half-open','instrument':'BTCUSDT_USD_M','venue':'BINANCE_VISION','historical_availability':'UNKNOWN','decision_eligible':False,'sources':sources,'source_receipt':m['source_receipt'],'read_at':datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),'raw_rows_public':0,'real_orders':0}

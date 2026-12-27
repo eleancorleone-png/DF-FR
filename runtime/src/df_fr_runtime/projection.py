@@ -28,7 +28,8 @@ def _feature(db,all_tables,required,meta=None):
 def _count(db,table,where='',params=()):
     return db.execute('SELECT COUNT(*) FROM '+table+(' WHERE '+where if where else ''),params).fetchone()[0]
 
-def project(path,limit=20,after=None):
+def project(path,limit=20,after=None,historical_path=None,historical_pin=None):
+    if (historical_path is None)!=(historical_pin is None):raise ProjectionError('HISTORICAL_CATALOG_PIN_REQUIRED')
     if type(limit) is not int or not 1<=limit<=100:raise ProjectionError('INVALID_PAGE_LIMIT')
     if after is not None and (type(after) is not str or re.fullmatch('[a-f0-9]{64}',after) is None):raise ProjectionError('INVALID_CURSOR')
     with _open(path,'ro') as db:
@@ -82,6 +83,16 @@ def project(path,limit=20,after=None):
       'resources':[row('source-count','合成来源',sources,'catalog','项',scoped_status(cat)),row('cpu','实际计算资源',None,'scope',status='UNKNOWN'),row('fees','实际账单',None,'scope',status='UNKNOWN')],
       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+    scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
+    if historical_path is not None:
+        from .historical_archive import read_status
+        historic=read_status(historical_path,historical_pin)
+        t={r['kind']:r for r in historic['sources']}
+        source_types['historical-development']={'source_type':'PRIVATE_HISTORICAL_DEVELOPMENT_ARCHIVE','schema_version':'1','scope':historic['scope'],'database_sha256':historic['database_sha256'],'source_receipt':historic['source_receipt'],'read_at':historic['read_at'],'availability':'UNKNOWN','decision_eligible':False}
+        domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+        domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+        domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+        scope='LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
     return {'version':'df-fr/runtime-seven-domain/v0.1','runtime_version':__version__,
-            'read_at':stamp,'scope':'LOCAL_SYNTHETIC_RUNTIME_READ_MODEL', 'domains':domains,'sources':source_types,
+            'read_at':stamp,'scope':scope, 'domains':domains,'sources':source_types,
             'task_history':history,'next_cursor':history[-1]['task_key'] if len(selected)>limit else None}
