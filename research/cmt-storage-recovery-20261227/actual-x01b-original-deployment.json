@@ -1,0 +1,61 @@
+{
+  "date_utc": "2026-12-27",
+  "scope": "Actual independent, new synthetic-only physical disk and source deployment on the authorized original ordinary WSL2 host. No real capture, frozen data, new fees, trade, credential, or other task intervention.",
+  "recovery": "fa8b7ba1f5de97d832c3902ecd60a9085aa2de72",
+  "host": {
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "timezone_available": "America/New_York",
+    "platform": "WSL2 ext4 ordinary uid1000",
+    "private_directory_mode": "0700",
+    "files_mode": "0600"
+  },
+  "window_utc": [
+    "2026-12-27T15:41:21Z",
+    "2026-12-27T15:41:56Z"
+  ],
+  "sources": [
+    {
+      "commit": "fe19cab52d502a8a1bff4c0905125f0ee9925649",
+      "name": "cmt_curve.py",
+      "sha256": "41575449ac7a6011a318435f8bce214c2ced7cea131b7a4544ee61b3d335e747"
+    },
+    {
+      "commit": "eb8eaf96f9d260abf8973dcef3edd91bbd7ab68e",
+      "name": "prospective.py",
+      "sha256": "695bcd63c3f87821333861b6448f531916db9b56b6c1bafb5a638293ec8fdc3e"
+    },
+    {
+      "commit": "590b99c1307884628410803fed5493ca2bb7d7f6",
+      "name": "disk_probe.py (fixed JSON source)",
+      "sha256": "23cf982027a98f070660bb94b5debdc12d4ea21605b9a1f164e8cfd0d4fd4cef"
+    }
+  ],
+  "synthetic_probe": {
+    "distinct_writer_and_reader": true,
+    "attempts": 22,
+    "observations": 22,
+    "forecast_lineages": 2,
+    "revisions": 0,
+    "forecast_digests_match_prior": true,
+    "common_n": 1,
+    "score": "HOLD_INSUFFICIENT_COVERAGE",
+    "sqlite_bytes": 77824,
+    "sqlite_mode": "0600",
+    "sqlite_sha256": "1aed23a29d234a0752b95f0c2440867c684ea9d89ee8f03f82ae9a1f96775370",
+    "read_only_write_refused": true,
+    "sha_unchanged_after_reader": true,
+    "invalid_day_exit": 2,
+    "invalid_day_reason": "SLOT_REQUIRED"
+  },
+  "actual_future_database_exists_before": false,
+  "actual_future_database_exists_after": false,
+  "network_get_attempts": 0,
+  "qualification": "PASS_SCOPED_ORIGINAL_HOST_DEPLOYMENT",
+  "limits": [
+    "Original cloud private artifacts not restored.",
+    "No proof of original-machine availability or persistent backup on actual future data.",
+    "Restore test on synthetic archive was separate; no live data acquired or backed up.",
+    "Original preregistered protocol and target dates unchanged."
+  ]
+}
