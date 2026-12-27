@@ -40,6 +40,7 @@ def project(path,limit=20,after=None):
         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+        virtual_controls=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_VIRTUAL_CONTROL'").fetchone()[0]
         reg=_feature(db,tables,{'research_registry_meta','research_assets','research_revocations'},'research_registry_meta')
         cat=_feature(db,tables,{'fixture_catalog_meta','fixture_sources','fixture_bars','fixture_observations'},'fixture_catalog_meta')
         worker=_feature(db,tables,{'fixture_worker_claims'})
@@ -75,7 +76,7 @@ def project(path,limit=20,after=None):
     domains={
       'overview':[row('run-scope','当前运行范围','SYNTHETIC_ENGINEERING_ONLY','scope',status='SCOPED'),row('task-count','任务数量',tasks,'tasks','项'),row('completed','已提交合成结果',completed,'tasks','项'),row('pending','等待任务',pending,'tasks','项')],
       'arena':[row('qualified','合格策略',0,'scope','项',status='NOT_ENABLED'),row('arena-status','金融竞技','NOT_ENABLED','scope',status='NOT_ENABLED')],
-      'market':[row('bars','规范化合成行情',bars,'catalog','条',scoped_status(cat)),row('observation-count','合成来源观测',observations,'catalog','条',scoped_status(cat)),row('real-orders','真实订单',0,'scope','项',status='NOT_ENABLED'),row('virtual-ledger','正式虚拟账本','NOT_INTEGRATED','scope',status='NOT_INTEGRATED')],
+      'market':[row('bars','规范化合成行情',bars,'catalog','条',scoped_status(cat)),row('observation-count','合成来源观测',observations,'catalog','条',scoped_status(cat)),row('real-orders','真实订单',0,'scope','项',status='NOT_ENABLED'),row('virtual-control-receipts','合成虚拟执行结果凭证',virtual_controls,'tasks','项'),row('virtual-ledger','正式市场虚拟账本','NOT_INTEGRATED','scope',status='NOT_INTEGRATED')],
       'research':[row('rka','合成研究资产引用',regs,'registry','项',scoped_status(reg)),row('revocations','合成撤销记录',revs,'registry','项',scoped_status(reg)),row('receipt-count','任务结果凭证',receipts,'tasks','项')],
       'resources':[row('source-count','合成来源',sources,'catalog','项',scoped_status(cat)),row('cpu','实际计算资源',None,'scope',status='UNKNOWN'),row('fees','实际账单',None,'scope',status='UNKNOWN')],
       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],

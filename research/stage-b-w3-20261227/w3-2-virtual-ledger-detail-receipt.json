@@ -1,0 +1,51 @@
+{
+  "schema": "DF_FR_STAGE_B_W3_2_RECEIPT",
+  "status": "PASS_SCOPED_VERIFIED_SYNTHETIC_LEDGER_READ_MODEL",
+  "base_commit": "c6c0ac34a7bb114154229ec29aa1b16e6738388f",
+  "prior_w2_5": "c6c0ac34a7bb114154229ec29aa1b16e6738388f",
+  "actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "runtime": "0.4.5",
+    "native_version": "2.0.0rc11",
+    "wheel_sha256": "ad3dc673c48955b868326d936ad7ee478ef47b792f2aee922228da8fdd8b68bf",
+    "targeted_tests": 5,
+    "failures": 0,
+    "seconds": 4.768,
+    "integrated_new_engineering_tests": 130,
+    "integrated_failures": 0,
+    "integrated_seconds": 92.163
+  },
+  "actual_controls": [
+    "same stored native synthetic ledger verified using prior exact oracle, no native import in core read",
+    "10 virtual order IDs,8 simulated fills,2 partial,2 zero fill cancel, exact account cash99937.36150000 fees61.972,120 oracle rows",
+    "explicit nested field projection and bounded pagination same receipt digest",
+    "pending/nonvirtual/corrupted results refused, invalid limit",
+    "seven-domain count actual synthetic virtual control receipt, formal market virtual ledger NOT_INTEGRATED",
+    "source DB file unchanged by read"
+  ],
+  "independent_review": "PASS_SCOPED_VERIFIED_SYNTHETIC_LEDGER_READ_MODEL; actual source/result review, no rerun",
+  "actual_site_metadata_read_only": {
+    "version": 6,
+    "status": "active",
+    "ownerRole": "owner",
+    "access": "custom",
+    "allowlist_count": 1,
+    "external": 0,
+    "changed": false
+  },
+  "limits": [
+    "actual Owner remote binding and mobile UI NOT_RUN, no publication or changes",
+    "no real market order/qualified strategy, actual_market_fills NOT_APPLICABLE",
+    "counts are tagged receipt cardinality, not full content audit of all receipts; detail verifies selected receipt",
+    "actual OOS, source authority, continuous financial runtime and cross-node HA remain pending"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

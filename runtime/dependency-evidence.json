@@ -187,5 +187,14 @@
     "exact_FR032_source_sha256": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
     "status": "SCOPED_FIXED_SYNTHETIC_NATIVE_VIRTUAL_CONTROL_SHARED_PERSISTENCE",
     "new_dependencies": []
+  },
+  "w3_2_actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "runtime": "0.4.5",
+    "native_version": "2.0.0rc11",
+    "status": "SCOPED_READ_ONLY_VERIFIED_VIRTUAL_CONTROL_DRILLDOWN",
+    "new_dependencies": [],
+    "actual_Site_binding": "NOT_RUN"
   }
 }

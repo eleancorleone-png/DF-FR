@@ -169,3 +169,14 @@ core-venv/bin/df-fr task-status scratch-tasks.sqlite TASK_KEY
 ```
 
 Actual FR032 output now persisted as full synthetic virtual ledger, original independently computed integer oracle and metrics. The same pinned legacy verifier recomputes the expected oracle from immutable artificial control input and checks the stored native ledger, including orders/fills/events/fees/balances and exact aggregate. It does not invoke BacktestEngine during verification/replay and needs no installed native dependency on the read path. Rehashed wrong cash/receipt and stale generation cannot commit; missing native dependency yields no success; one committed receipt on the scoped pure worker. Existing registry remains research-only, ESA refused; projection distinguishes synthetic virtual control vs native observation and integer fixture; local verified snapshots read back the result without native. No authenticated record authority or blanket nested-field allowlist; the old verifier checks documented financial/event semantics and exact outer envelope, not all novel inner fields or whole-DB forgery. No actual base order, funding/real market guarantee or real transaction. This is still a fixed engineering control, not an actual market strategy, generalized native simulation or fully qualified financial ledger. No prior data/strategies/Stage A OOS are replayed.
+
+## W3-2 verified fixed synthetic virtual account and order drill-down (0.4.5)
+
+The existing Site's v6 virtual ledger field intent is reused for the new shared runtime, not replaced with a new site or a second ledger. `virtual-ledger` obtains the committed `VIRTUAL_CONTROL` receipt with exact old native integer-oracle semantics checked by `_load`, returns explicit exact account balance strings, virtual fees/spread, synthetic mark, order/fill page, decision reasons, source digest and local read time. The seven-domain market projection reports actual number of synthetic virtual-control receipts; formal market virtual ledger still `NOT_INTEGRATED`.
+
+```
+core-venv/bin/df-fr virtual-ledger scratch-tasks.sqlite TASK_KEY --offset 0 --limit 20
+DF_FR_TEST_CLI="$PWD/native-venv/bin/df-fr" DF_FR_CORE_CLI="$PWD/core-venv/bin/df-fr" python -B -m unittest discover -s tests -p test_ledger_projection.py -v
+```
+
+Only local read-only backend contract verified. Exact prior fixed-control result (120 synthetic oracle rows) reused and new drill-down read verified in a dependency-free core. No actual Site publication, Owner identity, real fills, actual positions or remote control; separate from existing Stage A console. Paging exposes explicitly selected synthetic ledger/order fields, no private/raw market data. Missing pending or wrong-scope results rejected, corrupt receipt rejects; read file unchanged. No complete authenticated production ledger or live authority claim. Actual Owner Site v6 remains unchanged; future binding must preserve current private access and A/B separation.
