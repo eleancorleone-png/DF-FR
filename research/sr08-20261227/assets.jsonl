@@ -1,0 +1,6 @@
+{"id":"SR08-A","type":"method","claim":"exchangeable posterior count DP","scope":"shared binary proxy direction, one verification per candidate, bounded integer budget","source":"THEORY.md"}
+{"id":"SR08-B","type":"model","budget":12,"net":2.7402154967,"spent":9.1047311224,"scope":"assumed model only","source":"exact.csv"}
+{"id":"SR08-C","type":"contrast","pair":"optimal-fixed","world":"calibrated","delta":1.0162402344,"source":"contrasts.csv"}
+{"id":"SR08-D","type":"negative","pair":"optimal-noC","world":"badcal","delta":-0.6692285156,"source":"contrasts.csv"}
+{"id":"SR08-E","type":"posthoc","frozen_policy_crossover":0.8048009807641868,"scope":"two particular frozen policies only","source":"sensitivity.csv"}
+{"id":"SR08-F","type":"posthoc","full":2.7402154967,"local":2.6970956063,"quit_negative":1.9321960195,"scope":"matched model, budget 12","source":"spillover.csv"}
