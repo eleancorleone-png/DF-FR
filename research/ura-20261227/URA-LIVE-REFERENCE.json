@@ -121,6 +121,13 @@
       "evidence_file": "experiments/x02b-historical-run-continuity-20261227/evidence-delta.json",
       "evidence_sha256": "2cc9450b0de5a68fac6e4f29a8e5aca36e90a066037e27dda63550e2b1c76bb5",
       "result_commit": "5e3f569ecadb5b6d8adbc0f13014f51971ff3b58"
+    },
+    {
+      "asset_file": "experiments/x02c-rv-sampling-sensitivity-20261227/asset-delta.jsonl",
+      "asset_sha256": "63196e6a703c8f68a660390e02f219bd55f8a6008ead35d6430498e50bb453ce",
+      "evidence_file": "experiments/x02c-rv-sampling-sensitivity-20261227/evidence-delta.json",
+      "evidence_sha256": "55110fb7362cd640a3288c27a661bd9acba044b990ad34cde6d6eaef47bce0df",
+      "result_commit": "54c170213e979b84fb6135f28b2736e2f1e61fb1"
     }
   ],
   "limits": [
