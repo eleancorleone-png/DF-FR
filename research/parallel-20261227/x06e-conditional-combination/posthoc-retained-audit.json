@@ -1,0 +1,63 @@
+{
+  "four_method_dev_eligible_counts": {
+    "MATCHED": 25,
+    "RANDOM": 28,
+    "STATIC": 20,
+    "SWAPPED": 25
+  },
+  "mean_delta": 0.028244585938039177,
+  "overall_dd_difference": 0.14041609265660734,
+  "paired_comparison_25bps": [
+    {
+      "asset": "BTC",
+      "high_days": 0,
+      "low_days": 365,
+      "max_dd_proxy_delta": 0.0359856619968806,
+      "net_proxy_delta": 0.17056128299701961,
+      "year": 2023
+    },
+    {
+      "asset": "BTC",
+      "high_days": 4,
+      "low_days": 362,
+      "max_dd_proxy_delta": 0.107562082817029,
+      "net_proxy_delta": -0.03842111079186607,
+      "year": 2024
+    },
+    {
+      "asset": "BTC",
+      "high_days": 0,
+      "low_days": 365,
+      "max_dd_proxy_delta": 0.0998453006710652,
+      "net_proxy_delta": -0.10716498999530438,
+      "year": 2025
+    },
+    {
+      "asset": "ETH",
+      "high_days": 0,
+      "low_days": 365,
+      "max_dd_proxy_delta": 0.12929800398338503,
+      "net_proxy_delta": 0.04059829597784505,
+      "year": 2023
+    },
+    {
+      "asset": "ETH",
+      "high_days": 0,
+      "low_days": 366,
+      "max_dd_proxy_delta": 0.12674955235282245,
+      "net_proxy_delta": 0.1938178431030269,
+      "year": 2024
+    },
+    {
+      "asset": "ETH",
+      "high_days": 7,
+      "low_days": 358,
+      "max_dd_proxy_delta": 0.14041609265660734,
+      "net_proxy_delta": -0.08992380566248603,
+      "year": 2025
+    }
+  ],
+  "scope": "posthoc independent arithmetic on retained private per-asset/year aggregate results only; no new science main or raw source re-read; no causal or formal qualification",
+  "status": "PASS_SCOPED_RETAINED_AGGREGATE_CHECK",
+  "year_cost_checks": 17394
+}
