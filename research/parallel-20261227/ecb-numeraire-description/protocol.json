@@ -1,0 +1,44 @@
+{
+  "protocol": "DF-FR-NUMERAIRE-DESCRIPTION-20261227-v1",
+  "freeze_state": "FROZEN_BEFORE_NEW_COMPUTATION",
+  "scope": "historical descriptive reference-rate measurement; no execution or statistical inference",
+  "source": {
+    "attribution": "Source: ECB statistics",
+    "receipt": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+    "sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+    "reader_sha256": "d3caea6148d666bed7fcd47484834f6893b91e12a0e18a6df038a9b3837fca0b",
+    "license": [
+      "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+    ],
+    "limits": "reference rates not executable quotes; prior exposure and first availability/vintage unknown; raw remains private"
+  },
+  "expected_observations_per_series": 1537,
+  "method": {
+    "input": "GBP,JPY,USD per EUR, strict common ordered dates and identical interval endpoints",
+    "returns": "X=delta log GBP/EUR, Y=delta log JPY/EUR, Z=delta log USD/EUR; X-Z and Y-Z are algebraic derived reference returns, not independent source observations",
+    "primary": "Pearson correlation corr(X,Y) vs corr(X-Z,Y-Z), delta latter minus former; absolute delta >=0.20 descriptive flag",
+    "periods": [
+      "2017–2019",
+      "2020–2022"
+    ],
+    "membership": "by ending observation date; no gap-filling; explicitly report each sample count and cross-year intervals if present",
+    "secondary": [
+      "by ending calendar year",
+      "only intervals with exactly one calendar day in each primary period"
+    ],
+    "identity": "sample covariance Cov(X-Z,Y-Z)=Cov(X,Y)-Cov(X,Z)-Cov(Y,Z)+Var(Z); report aggregate terms and residual; each row (X-Y)-((X-Z)-(Y-Z)) abs<=1e-12 engineering control",
+    "zero_variance": "UNKNOWN, no imputation",
+    "output": "aggregates only; counts, correlations, delta, flags, covariance residual, max identity error; no raw series"
+  },
+  "references": [
+    "https://www.sciencedirect.com/science/article/pii/S0378437119303887",
+    "https://doi.org/10.1103/PhysRevE.72.046106",
+    "https://www.imf.org/external/pubs/ft/wp/2016/wp16130.pdf"
+  ],
+  "limits": [
+    "no fit, strategy, financial performance, causal claim, independent OOS status, fee, trading",
+    "periods not independent, EUR basis shared, algebraic invariance not empirical causality",
+    "no Stage A frozen sample access"
+  ]
+}
