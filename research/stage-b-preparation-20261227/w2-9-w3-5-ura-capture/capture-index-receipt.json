@@ -1,0 +1,60 @@
+{
+  "asof_scope": "inclusive recorded local receive_ns, ties kept in ordinal/item order; before capture returns no observations, after capture no new facts and not live; caller index SHA256 required and checked before/after query; scope refused at or after frozen UTC cutoff",
+  "asset_counts": {
+    "PF_ETHUSD": 8018,
+    "PF_XBTUSD": 16945
+  },
+  "checked_book_records": 24963,
+  "checked_messages": 25000,
+  "code_sha256": "34c1f856e1aa203a7cadcc53fc6c85cc01652faa06661196828528bf79cffe49",
+  "frozen_OOS_read": false,
+  "index_contents": "message ordinal, recorded local receive_ns, message kind, raw-message SHA256; book record ordinal/item, asset, type, source_ns, descriptive source order; no prices, quantities, raw payload or reconstructed order book",
+  "legacy_resolution_counterexample": "Earlier replay's datetime.fromisoformat represents microseconds; loss of sub-microsecond information creates 301 additional ties. Existing book-state replay not repeated. Exact 9-digit integer parser counts only identical source ns. The original same-timestamp report remains scoped to historical microsecond implementation.",
+  "limits": "Observed fixed bounded historical capture; local clock is recorded clock, not proven cross-host UTC; cannot infer latency, live freshness, historical first-availability outside capture, sequence completeness, full-depth CRC truth or fills. No strategy, new network market, OOS access, order creation, L2 replay or modification of frozen evidence.",
+  "message_counts": {
+    "book_snapshot": 2,
+    "book_update": 24961,
+    "heartbeat": 34,
+    "status_update": 1,
+    "subscribe_ack": 2
+  },
+  "new_strategy_search": false,
+  "official_sources": [
+    "https://docs.kraken.com/exchange/api-reference/unified-ws/book",
+    "https://docs-legacy.kraken.com/api/docs/guides/global-intro/"
+  ],
+  "private_index_permissions_octal": "0o600",
+  "private_index_sha256": "e1b1fc3da3e4cb5a05c302a25dc2f582784483eaa58b6fb9a04ad8e494e44f99",
+  "raw_market_rows_public": 0,
+  "real_orders": 0,
+  "receive_backward": 0,
+  "receive_equal": 0,
+  "source_archive_sha256": "a86ea4b8998e46bbe73ffbeba21e8581d13170af09de9b25f83be26228d1f4fd",
+  "source_exact_nanosecond_adjacent_equal": {
+    "PF_ETHUSD": 383,
+    "PF_XBTUSD": 494,
+    "total": 877
+  },
+  "source_legacy_microsecond_adjacent_equal": {
+    "PF_ETHUSD": 491,
+    "PF_XBTUSD": 687,
+    "total": 1178
+  },
+  "source_member_sha256": "cc3affc41c6fdb956ba3d842af8103ab5368f7028a32836af34bf151206cd960",
+  "source_terms": "Personal research only; private capture/index; public report metadata aggregates and integrity hashes only.",
+  "status": "SCOPED_ACTUAL_PRE_FREEZE_CAPTURE_METADATA_INDEX_PASS",
+  "tests_sha256": "624153e0343984fab853e6113cb702e163f12a164221bf02bc4a87686d702c3d",
+  "validation": {
+    "actual_cli_build_and_reopen": true,
+    "actual_source_receive_timestamp_inversions": 0,
+    "archive_and_index_unchanged_across_tests": true,
+    "cli_errors": "fixed CAPTURE_INDEX_REJECTED; no real rows or exception private paths emitted",
+    "controls": "before/start/end/after boundary; freeze boundary; wrong/missing index pin; missing archive/member/index; wrong archive/member pins; no overwrite source/index; same-receive time and multi-record synthetic parse; exact ns; local backward/out-of-order and malformed time/duplicate JSON rejection; sqlite integrity; no temp residual on rejection",
+    "explicit_fixture_environment": "DF_FR_TEST_CAPTURE_ARCHIVE and DF_FR_TEST_CAPTURE_INDEX required for actual fixture tests; absent fixtures skip only actual fixture class; synthetic controls independently pass",
+    "independent_stream_comparison": "25,000 message rows + 24,963 book metadata rows exact, previous microsecond aggregate reconfirmed without book replay",
+    "local_clock_synchronization": "UNKNOWN",
+    "nine_test_cases_passed": true,
+    "venue_source_clock_synchronization": "UNKNOWN"
+  },
+  "venue_backward_by_asset": 0
+}

@@ -28,7 +28,8 @@ def _feature(db,all_tables,required,meta=None):
 def _count(db,table,where='',params=()):
     return db.execute('SELECT COUNT(*) FROM '+table+(' WHERE '+where if where else ''),params).fetchone()[0]
 
-def project(path,limit=20,after=None,historical_path=None,historical_pin=None):
+def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ura_root=None,ura_pin=None):
+    if (ura_root is None)!=(ura_pin is None):raise ProjectionError('URA_MANIFEST_PIN_REQUIRED')
     if (historical_path is None)!=(historical_pin is None):raise ProjectionError('HISTORICAL_CATALOG_PIN_REQUIRED')
     if type(limit) is not int or not 1<=limit<=100:raise ProjectionError('INVALID_PAGE_LIMIT')
     if after is not None and (type(after) is not str or re.fullmatch('[a-f0-9]{64}',after) is None):raise ProjectionError('INVALID_CURSOR')
@@ -93,6 +94,13 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None):
         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
         scope='LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+    if ura_root is not None:
+        from .ura_reference import summary
+        ura=summary(ura_root,ura_pin)
+        source_types['ura-reference']={'source_type':'FIXED_PUBLIC_URA_RESEARCH_REFERENCE','manifest_sha256':ura['manifest_sha256'],'delivery_commit':ura['delivery_commit'],'read_at':datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),'scope':ura['scope'],'esa_granted':False,'registry_admission':False}
+        domains['research'] += [row('ura-base-assets','URA固定科研引用',ura['base_asset_count'],'ura-reference','项','READ_ONLY'),row('ura-additive-assets','URA增量科研引用',ura['additive_asset_count'],'ura-reference','项','READ_ONLY'),row('ura-experiments','URA固定实验条目',ura['experiment_count'],'ura-reference','项','READ_ONLY')]
+        domains['attention'] += [row('ura-execution','URA执行资格','RESEARCH_ONLY_NO_ESA','ura-reference',status='NOT_ENABLED')]
+        scope += '_PLUS_SEPARATE_URA_REFERENCE_STATUS'
     return {'version':'df-fr/runtime-seven-domain/v0.1','runtime_version':__version__,
             'read_at':stamp,'scope':scope, 'domains':domains,'sources':source_types,
             'task_history':history,'next_cursor':history[-1]['task_key'] if len(selected)>limit else None}

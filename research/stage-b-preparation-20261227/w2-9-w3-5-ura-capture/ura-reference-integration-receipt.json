@@ -1,0 +1,86 @@
+{
+  "base_delivery_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "changed_files": [
+    {
+      "base_sha256": "a418dc7b8fadbe1c8b90d3dd83922a8d6d29d44746ae8fcf53d769547657a3dd",
+      "path": "runtime/README.md",
+      "sha256": "8aaf861f942bb684d96365167812779184bf284b364c14c7b723170a452c0ba5"
+    },
+    {
+      "base_sha256": "643267e3a1e4646d8358085715e120e48911bf2711d260639084bbf83e80fce5",
+      "path": "runtime/pyproject.toml",
+      "sha256": "9d741806a1a52f2c8b9fb065e748f00ecdabaaadbc7dce1f691b509529ec1b58"
+    },
+    {
+      "base_sha256": "cb6217beafb36e02a926424de3a27d6c72c399ef0518355f36533f9264554245",
+      "path": "runtime/src/df_fr_runtime/__init__.py",
+      "sha256": "00312503af1abc67eb5aa5f113a4004c7e9ffe390522270fe580de234cde2c44"
+    },
+    {
+      "base_sha256": "7f47fa571cb7ed6220ca01c2ba9a4c636fde43f9b201951e3336e85ed40db3b8",
+      "path": "runtime/src/df_fr_runtime/cli.py",
+      "sha256": "625dfa84a25f1c96251ee526051eb2b7e0d2d996addddeae5d610c2f998a1cc5"
+    },
+    {
+      "base_sha256": "73e7971a422317a5b71a1bf44f55e1d3dbeab096309e5779826443ec29b9db19",
+      "path": "runtime/src/df_fr_runtime/projection.py",
+      "sha256": "60d29a1d0f0808ebe0d9f690bf1e4fe4f36035cce799746d56fbafadb9f6264b"
+    },
+    {
+      "base_sha256": null,
+      "path": "runtime/src/df_fr_runtime/ura_reference.py",
+      "sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b"
+    },
+    {
+      "base_sha256": "fc3b773b5ea35d73d7d0b7c231d3780c8c6afe8bc069abadf4a589f5a0cbb221",
+      "path": "runtime/tests/test_projection.py",
+      "sha256": "0bbed59d88cf2ad4182aafaf1997ac01b83dde28cca48056afa672f89f75989e"
+    },
+    {
+      "base_sha256": null,
+      "path": "runtime/tests/test_ura_reference.py",
+      "sha256": "193213c306ea397eaf4606c7aceec3a8ff3d84bda0312891877ce4c0f3f0ba16"
+    }
+  ],
+  "esa_granted": false,
+  "limitations": [
+    "Reference contents and hashes are consistency-checked, not producer authenticity or authority.",
+    "URA is a mounted external fixed research reference; original archival lookup preserved.",
+    "No formal Stage A or B acceptance."
+  ],
+  "manifest_limits": {
+    "asset_count_each_delta": 1,
+    "base_hashes_and_commit_immutable": true,
+    "caller_explicit_pin": true,
+    "max_additive_deltas": 32,
+    "max_manifest_bytes": 65536,
+    "max_reference_bytes_each": 1048576
+  },
+  "network_requested": false,
+  "no_new_dependency": true,
+  "original_lookup_sha256": "db0d5b5fc00d4e4e76d535733bf9b00cad9c38b93c3566c1292a95275694ec94",
+  "other_base_python_modules_unchanged": 19,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "registry_or_task_admission": false,
+  "reviewed_manifest_sha256": "d65003a8fe9f47f1d9b10e90997c7695f9c0bdb10edd65dc5a016fcecd318024",
+  "runtime_version": "0.5.1",
+  "status": "PASS_SCOPED_FIXED_URA_READ_ONLY_RUNTIME_REFERENCE",
+  "strategy_search": false,
+  "tests": {
+    "actual_assets_individually_queried": 120,
+    "actual_ura_suite_pass": 6,
+    "additive_assets": 2,
+    "base_assets": 118,
+    "existing_projection_regression_pass": 9,
+    "explicit_additive_new_pin_synthetic_control": true,
+    "joint_aggregate_receipt_sha256": "fd578f5e4d359354de879f0f2d59e3b8c6ab98fcbc4edd72442efb5195e20c7d",
+    "legacy_x05_exact_semantic_parity": true,
+    "optional_fixture_unmounted_skips": 6,
+    "rehashed_esa_claim_refused": true,
+    "source_hashes_before_after_unchanged": true,
+    "tampered_files_and_base_anchor_refused": true,
+    "wrong_missing_pin_and_unknown_selector_refused": true
+  },
+  "wheel_sha256": "aa256266dacde7fc2acd7727644ffccd51b7cc88275d44fa89ea76eb133426b4"
+}

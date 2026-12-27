@@ -1,0 +1,29 @@
+{
+  "database_and_manifest_hashes_unchanged": true,
+  "domains": [
+    "arena",
+    "attention",
+    "controls",
+    "market",
+    "overview",
+    "research",
+    "resources"
+  ],
+  "historical_archive_source_sha256": "73c1baf21c7eb69ffaa441952edfc21dea1534d1aba6698071a8ce9609c5b13e",
+  "historical_availability": "UNKNOWN",
+  "historical_decision": "REFUSED_UNKNOWN_AVAILABILITY",
+  "mark_rows": 44640,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "runtime_version": "0.5.1",
+  "scope": "Current installed CLI aggregate only; no actual market or strategy operation",
+  "status": "PASS_SCOPED_HISTORICAL_AND_URA_SEPARATE_READ_ONLY_STATUS",
+  "synthetic_registry_count_unchanged": 0,
+  "trade_rows": 44640,
+  "ura_additive": 2,
+  "ura_base": 118,
+  "ura_execution": "RESEARCH_ONLY_NO_ESA",
+  "ura_experiment_entries": 10,
+  "ura_manifest_sha256": "d65003a8fe9f47f1d9b10e90997c7695f9c0bdb10edd65dc5a016fcecd318024"
+}

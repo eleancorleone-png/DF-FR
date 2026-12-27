@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check
+from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check, ura_reference, capture_index
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -28,7 +28,7 @@ def main(argv=None):
     sub.add_parser('catalog-init').add_argument('database',type=Path)
     p=sub.add_parser('catalog-ingest');p.add_argument('database',type=Path);p.add_argument('source_file',type=Path)
     p=sub.add_parser('catalog-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
-    p=sub.add_parser('runtime-status');p.add_argument('database',type=Path);p.add_argument('--limit',type=int,default=20);p.add_argument('--after');p.add_argument('--historical-db',type=Path);p.add_argument('--historical-db-sha256')
+    p=sub.add_parser('runtime-status');p.add_argument('database',type=Path);p.add_argument('--limit',type=int,default=20);p.add_argument('--after');p.add_argument('--historical-db',type=Path);p.add_argument('--historical-db-sha256');p.add_argument('--ura-root',type=Path);p.add_argument('--ura-manifest-sha256')
     p=sub.add_parser('snapshot-create');p.add_argument('database',type=Path);p.add_argument('bundle',type=Path)
     sub.add_parser('snapshot-verify').add_argument('bundle',type=Path)
     p=sub.add_parser('snapshot-restore');p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path)
@@ -44,6 +44,9 @@ def main(argv=None):
     sub.add_parser('historical-inventory').add_argument('database',type=Path)
     sub.add_parser('historical-decision-view').add_argument('database',type=Path)
     sub.add_parser('historical-fast-check').add_argument('archive',type=Path)
+    p=sub.add_parser('ura-reference');p.add_argument('root',type=Path);p.add_argument('selector');p.add_argument('--manifest-sha256',required=True)
+    p=sub.add_parser('capture-index-build');p.add_argument('archive',type=Path);p.add_argument('output',type=Path)
+    p=sub.add_parser('capture-index-asof');p.add_argument('index',type=Path);p.add_argument('cutoff_ns',type=int);p.add_argument('--index-sha256',required=True)
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -81,7 +84,16 @@ def main(argv=None):
         elif ns.action == 'catalog-observe':
             out=catalog.observe(ns.database,ns.series,ns.decision_us)
         elif ns.action == 'runtime-status':
-            out=projection.project(ns.database,ns.limit,ns.after,ns.historical_db,ns.historical_db_sha256)
+            out=projection.project(ns.database,ns.limit,ns.after,ns.historical_db,ns.historical_db_sha256,ns.ura_root,ns.ura_manifest_sha256)
+        elif ns.action == 'ura-reference':
+            out=ura_reference.lookup(ns.root,ns.selector,ns.manifest_sha256)
+        elif ns.action in ('capture-index-build','capture-index-asof'):
+            try:
+                out=capture_index.build(ns.archive,ns.output) if ns.action=='capture-index-build' else capture_index.asof(ns.index,ns.cutoff_ns,ns.index_sha256)
+            except Exception:
+                # Consistent with the fixed standalone source: do not expose
+                # private paths, raw fields or source exception messages.
+                raise ContractError('CAPTURE_INDEX_REJECTED') from None
         elif ns.action == 'snapshot-create':
             out=snapshot.create(ns.database,ns.bundle)
         elif ns.action == 'snapshot-verify':
@@ -133,7 +145,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:

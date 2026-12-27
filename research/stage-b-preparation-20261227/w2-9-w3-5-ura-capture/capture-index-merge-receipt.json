@@ -1,0 +1,83 @@
+{
+  "capture_cli_tests": {
+    "actual_index_tests_passed": 3,
+    "after_capture_not_fresh": true,
+    "before_capture_messages": 0,
+    "end_book_records": 24963,
+    "end_by_asset": {
+      "PF_ETHUSD": 8018,
+      "PF_XBTUSD": 16945
+    },
+    "end_capture_messages": 25000,
+    "existing_output_no_overwrite_no_source_open": true,
+    "index_unchanged": true,
+    "native_source_code_unchanged": true,
+    "prior_independent_capture_tests_passed": 9,
+    "unmounted_skips": 3,
+    "ura_x05_post_merge_smoke_passed": true,
+    "wrong_missing_pin_and_freeze_boundary_refused": true
+  },
+  "capture_source_code_sha256": "34c1f856e1aa203a7cadcc53fc6c85cc01652faa06661196828528bf79cffe49",
+  "capture_source_receipt_sha256": "60c5c0768b3e9f84433ef50be9c3620fcfe5df7704d02cd262849e3b6f41a3c5",
+  "esa_granted": false,
+  "files": [
+    {
+      "path": "runtime/README.md",
+      "sha256": "b76f5f89e9208e01a44649bebfef31306bfb85ded9a996f6a2fa9c0e1ac85369"
+    },
+    {
+      "path": "runtime/pyproject.toml",
+      "sha256": "01e8587a6e3b1adda63e87c6ca206a1c00e253f8cf9bb8c9529fa1e597ceec6f"
+    },
+    {
+      "path": "runtime/src/df_fr_runtime/__init__.py",
+      "sha256": "00312503af1abc67eb5aa5f113a4004c7e9ffe390522270fe580de234cde2c44"
+    },
+    {
+      "path": "runtime/src/df_fr_runtime/cli.py",
+      "sha256": "69267e7d7da24434531735325ea0463a97d3ee2d9c575191b2e538e47c9c491e"
+    },
+    {
+      "path": "runtime/src/df_fr_runtime/projection.py",
+      "sha256": "60d29a1d0f0808ebe0d9f690bf1e4fe4f36035cce799746d56fbafadb9f6264b"
+    },
+    {
+      "path": "runtime/src/df_fr_runtime/ura_reference.py",
+      "sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b"
+    },
+    {
+      "path": "runtime/tests/test_projection.py",
+      "sha256": "0bbed59d88cf2ad4182aafaf1997ac01b83dde28cca48056afa672f89f75989e"
+    },
+    {
+      "path": "runtime/tests/test_ura_reference.py",
+      "sha256": "193213c306ea397eaf4606c7aceec3a8ff3d84bda0312891877ce4c0f3f0ba16"
+    },
+    {
+      "path": "runtime/src/df_fr_runtime/capture_index.py",
+      "sha256": "34c1f856e1aa203a7cadcc53fc6c85cc01652faa06661196828528bf79cffe49"
+    },
+    {
+      "path": "runtime/tests/test_capture_index_cli.py",
+      "sha256": "a8d6d7f90ac211561dcdee317ddcda5d98e6f26bc1636cf4b3dee1a1d3cfe94b"
+    }
+  ],
+  "joint_historical_ura_receipt_sha256": "fd578f5e4d359354de879f0f2d59e3b8c6ab98fcbc4edd72442efb5195e20c7d",
+  "limitations": [
+    "Capture time is recorded local clock, not verified UTC/latency/freshness.",
+    "URA is fixed research-only reference, not registry/task/ESA admission.",
+    "No new formal Stage A/B acceptance."
+  ],
+  "new_capture_build_run": false,
+  "new_dependencies": 0,
+  "new_market_requests": 0,
+  "private_capture_index_sha256": "e1b1fc3da3e4cb5a05c302a25dc2f582784483eaa58b6fb9a04ad8e494e44f99",
+  "raw_rows_public": 0,
+  "raw_source_opened_or_scanned": false,
+  "real_orders": 0,
+  "runtime_version": "0.5.1",
+  "status": "PASS_SCOPED_INSTALLED_URA_AND_CAPTURE_REFERENCE_MERGE",
+  "ura_module_unchanged": true,
+  "ura_prior_integration_receipt_sha256": "b7a302d1931109f0a677da869b2dfb4081052eb244b712d76df636e41cd4afd8",
+  "wheel_sha256": "520ccbd66e7f2fe657b8edd9155ff01fd8dfa4a2c44a7924563368b45aa538ce"
+}

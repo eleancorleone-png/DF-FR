@@ -1,6 +1,6 @@
 # DF-FR runtime W0 + W1-1 (preparation only)
 
-This directory is the first installable, standard-library-only entry point for DF-FR, created under the approved **non-frozen Stage B engineering preparation**. It is not a financial simulator, an executable strategy registry, Stage A acceptance or Stage B activation. `branch=A/B` on a synthetic fixture denotes an isolated fixture label, not a formal running stage. C, real-market, strategy execution, native/fast arms and external data access are unsupported and refused. `real_orders=0`, qualification NOT_EVALUATED. Original historical code and frozen results are untouched.
+This directory is the first installable, standard-library-only entry point for DF-FR, created under the approved **non-frozen Stage B engineering preparation**. It is not a financial simulator, an executable strategy registry, Stage A acceptance or Stage B activation. `branch=A/B` on a synthetic fixture denotes an isolated fixture label, not a formal running stage. Stage C, real trading, executable strategy qualification and remote market acquisition are unsupported and refused. Scoped native/fast synthetic controls and fixed historical development-only reads are documented below; none constitutes formal Stage A or B acceptance. `real_orders=0`, qualification NOT_EVALUATED. Original historical code and frozen results are untouched.
 
 ## Reproduce the new fixture tests (Python 3.12.16 measured; 3.13 unverified)
 
@@ -240,3 +240,29 @@ fast-venv/bin/df-fr historical-fast-check exact-private-development.zip
 ```
 
 Actual 129,600 minute price pairs +270 funding events =129,870 events per fee arm; two fixed fee arms; 2,078 virtual quantity changes, exact counts and both max return/drawdown differences 0 compared to original stored candidate. The archive receipt contains comparison errors and counts only, not private prices, signals or actual candidate return values. Old `minute-load-oracle` full verification is not rerun; this is not a new independent oracle validation. Historical availability remains UNKNOWN, the prior proxy assumed timing is retrospective engineering only, no current causal/economic validity, true fills, actual execution or ESA. Separate from synthetic worker/adapters and historical data inventory. No new strategy search, paid resource, raw data publication, or frozen sample access.
+
+
+## W1/W3 URA fixed research-reference integration (0.5.1)
+
+The canonical installed application module `df_fr_runtime.ura_reference` adapts the original public URA read-only lookup (source file SHA-256 `db0d5b5fc00d4e4e76d535733bf9b00cad9c38b93c3566c1292a95275694ec94`). The historical standalone script remains intact as evidence, not a second installed runtime. The URA delivery and two additive deltas remain external original files; they are not bundled into the wheel. No extra dependencies, database, service, task admission, strategy admission, remote fetch or real trading were added.
+
+```sh
+df-fr ura-reference /path/to/verified-ura X05 --manifest-sha256 d65003a8fe9f47f1d9b10e90997c7695f9c0bdb10edd65dc5a016fcecd318024
+df-fr runtime-status /path/to/local-runtime.sqlite --ura-root /path/to/verified-ura --ura-manifest-sha256 d65003a8fe9f47f1d9b10e90997c7695f9c0bdb10edd65dc5a016fcecd318024
+```
+
+Both mounted-root and exact pin are explicit. The reviewed current manifest SHA above is a fixed receipt; a later manifest may be explicitly pinned without a runtime upgrade, but the original delivery commit and five base file hashes are immutable anchors. The full manifest and every bounded referenced file are checked before and after constructing each bounded read; the original asset content hash, evidence/experiment references, scope and 118 base and current additive count are validated (maximum 32 one-asset deltas). The reviewed current reference contains 118+2 entries. A query selects one asset or one existing experiment with its referenced assets, never a strategy-search task. Pin mismatch, missing source, invalid reference or modified bytes fail closed. Hash checking is consistency verification, not a signature or trusted authority.
+
+The optional seven-domain projection adds only three counts (118 base assets, two additive assets, ten experiment entries) and a separate research-only/no-ESA field, all attributed to the exact URA manifest and base delivery commit. Existing synthetic RKA registry, counts, task state and formal acceptance remain separate; without URA options the previous projection remains unchanged except the package version. No underlying sources/database are modified by either query. The previously existing historical-development archive overlay remains research-only and UNKNOWN availability; it is not a real-time market or live strategy service. The URA reference is not an ESA or an authority to execute any experiment.
+
+
+## W2 fixed historical Kraken receive-time capture metadata
+
+`df_fr_runtime.capture_index` is the byte-exact existing independent capture index implementation (SHA-256 `34c1f856e1aa203a7cadcc53fc6c85cc01652faa06661196828528bf79cffe49`). No second implementation, L2 replay, strategy, real network or dependency is introduced. The source is the fixed pre-freeze Stage A Kraken capture, not the current prospective or OOS data. Build is restricted to the already-known source ZIP and member hashes; it never overwrites an existing destination and produces a private metadata-only SQLite index.
+
+```sh
+df-fr capture-index-build /path/to/authorized-fixed-capture.zip /path/to/new-private-index.sqlite
+df-fr capture-index-asof /path/to/private-index.sqlite CUTOFF_NS --index-sha256 EXACT_PRIVATE_INDEX_SHA256
+```
+
+The query uses **recorded local receive nanoseconds** inclusively, keeping source ordinal for tied observations. Venue timestamps are descriptive exact nanosecond metadata, not a substitute for local observed availability. Neither clock synchronization, exchange latency, future freshness, matching queue nor a true fill is proven. The fixed pre-freeze boundary rejects queries at or after 2026-12-27 01:00 UTC. Reading beyond the recorded last message but before that boundary returns the retained prefix with AFTER_CAPTURE, never new data. The explicit index SHA is checked before and after query; it is a consistency pin, not an authenticity or authorization assertion. The source archive/index and row-level metadata remain private; only permitted counts and integrity hashes may be reported. The canonical installed CLI suppresses path-bearing error details. This is not a live Stage B service and does not modify formal acceptance.
