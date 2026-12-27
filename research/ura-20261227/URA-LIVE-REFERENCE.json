@@ -163,6 +163,20 @@
       "evidence_file": "experiments/x06-synthetic-typed-fast-native-loop-20261227/evidence-delta.json",
       "evidence_sha256": "96fc3ae693f998178fee2f5264663b6e46f9b19356cbb15eb812cf563bcb9a78",
       "result_commit": "70ff2a554fa0e146b1fda19c2efeb06083ee8706"
+    },
+    {
+      "asset_file": "experiments/x06-synthetic-pressure-rank-worker-20261227/asset-delta.jsonl",
+      "asset_sha256": "a0b18c9302a3e646da9e2d19eb248014d116a2113b826d38d2aaabf24ef5feb7",
+      "evidence_file": "experiments/x06-synthetic-pressure-rank-worker-20261227/evidence-delta.json",
+      "evidence_sha256": "3f528d5cee149df03dc971e372e14d5e503b776e1738e942413ce5c43ee9821d",
+      "result_commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40"
+    },
+    {
+      "asset_file": "experiments/x06e-conditional-combination-20261227/asset-delta.jsonl",
+      "asset_sha256": "69026238c59e7c4f53e8220169cfd9496e50561d2e648f2ffdf5c0fea6c8f5bb",
+      "evidence_file": "experiments/x06e-conditional-combination-20261227/evidence-delta.json",
+      "evidence_sha256": "a115fc58acbd5cf443ed84a53b4716ac79362d28cdc17c4f172b92e2d4b9c5d3",
+      "result_commit": "585e0065685f9a7eec30d5416da264c787a3805f"
     }
   ],
   "limits": [

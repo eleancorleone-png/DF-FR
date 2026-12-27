@@ -1,0 +1,34 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_SYNTHETIC_RANK_INCREMENT_NOT_IDENTIFIABLE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "e52794f4651d11a61a9ec9d7fbe4ea51bbcdb73f",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-SYNTHETIC-PRESSURE-RANK-WORKER-20261227-1",
+  "new_source_result_ref": "git:blob:e5e5b432a932120b21a9f7d27146fb71338b9c52",
+  "raw_result_sha256": "8698f1e961043f24af05391ed728afee383c21199abb50c22130beab449b7719",
+  "new_evidence_role": "scoped_synthetic_rank_increment_not_identifiable_research_only",
+  "result_commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+  "disposition": "0.5.12实际本地两解释器同一隔离TaskStore：CP312父prepare、CP313原生rc11子均generation1 COMMITTED，50174B固定子spec（≤131072），重新打开两完成任务/两回执，错误父回执和错误解释器拒绝。48次生成28结构接受、20重复、0拒；21行为重复、2非动态、5独特动态。D/P同一共同资格集仅1候选，同选，无独立可识别排名增益；D−P=0仅同性策略。校准−529/12500000，独立跳−1037/25000000，独立PCG64 +122139/1e9且2000人工lot残仓按mark估值；零正式。原生3×120×14=5040 exact、0 mismatch。独立冷审2公开合成part及6层SHA、5289公开验证/5040配对/496实际native核验，非主重算。",
+  "retained_gaps": [
+    "唯一共同eligible不产生策略排名竞争；零差不证明D/P等价或压力感知增益。合成校准和两个独立合成路径不是真实金融证据；正mark残仓并非实际平仓",
+    "作者实际同库父/子运行、commit/reopen；冷审只读公开记录和oracle算术、未重复生成或物理原生计算；不是跨host或崩溃故障下恰一次证据",
+    "原生固定三case合成一致性不证明真实成交、费用、收益、市场机制或生产运行；现有原库未公开，未做生产持续/调度验收",
+    "实际选定校准ledger为捕捉完整案例在父prepare内有限重算；保留首次batch错误参数exit2、修正后attempted0；已存回执读回仍重算有限记录oracle",
+    "无真实数据/账户/订单、冻结访问、正式资格或新增费用"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent cold review decoded two public synthetic parts, verified six SHA layers, 5289 public checks including reported 5040 paired and 496 actual native checks (counts may overlap), no physical main recomputation.",
+  "new_asset_content_hash": "4bcebfd08cf524c38daabafdec73ef88abef73fc26a14fcd5eeb45a5dc330bac"
+}

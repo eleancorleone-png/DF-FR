@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPLORATORY_NOT_SUPPORTED_RISK",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "f8aa66b0537d030489e90ec5080f4f94670cb507",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06E-CONDITIONAL-COMBINATION-20261227-1",
+  "new_source_result_ref": "git:blob:999f2e1c9e592a3b26f69fbdfefcec3a1fbd515f",
+  "raw_result_sha256": "c3c0d1d1ce7ca46cb4c5d9c83443da1870343bdf2d8c780357199b91e2f7ba80",
+  "new_evidence_role": "scoped_exploratory_not_supported_risk_research_only",
+  "result_commit": "585e0065685f9a7eec30d5416da264c787a3805f",
+  "disposition": "原机一次实际只读既有X06d私有候选及Coin Metrics参考历史。22/34/36代表来源合并同AST后共63候选含cash（62 AST+cash），64无序pair×2方向×4方法=512槽。25bps：MATCHED−STATIC平均年度净参考log代理+.028244585938≥.01，但最大年度DD差+.140416092657>.05，主结论NOT_SUPPORTED；非全局筛死，风险不满足。开发高波BTC388/ETH394天，各1826；已见比较期仅BTC4/ETH7天，各1096，4/6资产年无高态。SWAPPED为MATCHED固定反向、开发NONPOSITIVE故部署cash，非部署反向比较−.016456998137；RANDOM/单策略净均负。独立冷审3241/3241公开算术，作者17394私有聚合检查非独立冷审。",
+  "retained_gaps": [
+    "STATIC双方向同态重复，名义128不等有效搜索空间；MATCHED/STATIC独立选pair，暴露及切换费用不同，不可将差异归因纯路由",
+    "RANDOM固定块频率基于2017而非匹配实际比较期状态频率，且有效搜索空间不同；不能作为纯路由因果对照。SWAPPED不另择优、固定反向，非正拒绝时cash并保留诊断",
+    "2023–25已见，6资产年共享时间与市场且4年无高态，条件覆盖骤降，不能独立推断或声称真实条件/机制有效；历史first availability UNKNOWN",
+    "旧文件全字节先pin于内存，随后分段解析、写入选择再比较；不构成独立数据隔离或OOS；净参考log代理不是可执行收益/成本或真实风险",
+    "3241公开算术独立冷审，17394为作者利用留存私有汇总复核，不等于独立原始历史或主计算重算。Coin Metrics, Inc. CC BY-NC 4.0，修改为参考log代理与假设成本，非商业研究",
+    "不生成新AST或复活正式候选，不改变Stage A冻结、PRD、ESA/资格，无新增行情/费用、真实订单"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent cold review passed scoped negative, 3241/3241 public arithmetic. Author retained 17394 private aggregate checks not independently rerun. No new historical read or main rerun for this transfer.",
+  "new_asset_content_hash": "0738d51b393f14aa69820db390ee38fe24d3b48b9a8b21b2fcb6e9787e470415"
+}
