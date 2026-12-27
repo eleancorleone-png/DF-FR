@@ -29,7 +29,7 @@ def main(argv=None):
     sub.add_parser('catalog-init').add_argument('database',type=Path)
     p=sub.add_parser('catalog-ingest');p.add_argument('database',type=Path);p.add_argument('source_file',type=Path)
     p=sub.add_parser('catalog-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
-    p=sub.add_parser('runtime-status');p.add_argument('database',type=Path);p.add_argument('--limit',type=int,default=20);p.add_argument('--after');p.add_argument('--historical-db',type=Path);p.add_argument('--historical-db-sha256');p.add_argument('--ura-root',type=Path);p.add_argument('--ura-manifest-sha256')
+    p=sub.add_parser('runtime-status');p.add_argument('database',type=Path);p.add_argument('--limit',type=int,default=20);p.add_argument('--after');p.add_argument('--historical-db',type=Path);p.add_argument('--historical-db-sha256');p.add_argument('--ura-root',type=Path);p.add_argument('--ura-manifest-sha256');p.add_argument('--ecb-reference-root',type=Path);p.add_argument('--ecb-reference-result-sha256')
     p=sub.add_parser('snapshot-create');p.add_argument('database',type=Path);p.add_argument('bundle',type=Path)
     sub.add_parser('snapshot-verify').add_argument('bundle',type=Path)
     p=sub.add_parser('snapshot-restore');p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path)
@@ -89,7 +89,7 @@ def main(argv=None):
         elif ns.action == 'catalog-observe':
             out=catalog.observe(ns.database,ns.series,ns.decision_us)
         elif ns.action == 'runtime-status':
-            out=projection.project(ns.database,ns.limit,ns.after,ns.historical_db,ns.historical_db_sha256,ns.ura_root,ns.ura_manifest_sha256)
+            out=projection.project(ns.database,ns.limit,ns.after,ns.historical_db,ns.historical_db_sha256,ns.ura_root,ns.ura_manifest_sha256,ns.ecb_reference_root,ns.ecb_reference_result_sha256)
         elif ns.action == 'ura-reference':
             out=ura_reference.lookup(ns.root,ns.selector,ns.manifest_sha256)
         elif ns.action in ('capture-index-build','capture-index-asof'):

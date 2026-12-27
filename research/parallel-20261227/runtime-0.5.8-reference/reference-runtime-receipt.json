@@ -1,0 +1,64 @@
+{
+  "actual_aggregate_reference_observations": 4611,
+  "actual_db_copy_sha256_unchanged": "e0688c2781487f17d8b68a9c19cad0514b6c8132c9b1d23e5433ec3171ec67ae",
+  "actual_installed_tests_passed": 4,
+  "actual_row_count_increment": 9,
+  "actual_source_count_increment": 3,
+  "actual_test_seconds": 37.39,
+  "artifact_sha256": {
+    "build-redacted.log": "049a744e30c26e7ac197a236b9e398a169a7b3d7810725e5d14a4d479d74e66d",
+    "install-redacted.log": "40e7ca66c93b2b5bb4963eefab63613a18e22925052a68709496b6f6bac52f9c",
+    "reference-owner-projection-actual.json": "2ed6cfd9b2292d2977150d9288786d88ef5c6be9eb3d9ee9aef808e6d03bf867",
+    "runtime-migration.patch": "b017f50535b21eacd1f18bb3f8262a36413e34c008db7c7826a28a2771dd65aa",
+    "test-actual.log": "bab35f30246b64ef4be025bfdb2c55c94509a8843eb1dfd95b4efb1b140a089d",
+    "test_reference_projection.py": "e0a32859ddedea154adea5c2001db38e0ce112c1dcae8f053bbbcb2dca35799b"
+  },
+  "base_research_runtime_commit": "4b4443ec96b3631dd73d91b1bd3f8bf32e18fe4a",
+  "candidate_runtime_version": "0.5.8",
+  "candidate_source_sha256": {
+    "README.md": "ecc857fea5e6a405f17192da0d7d54b2450259e9a1adc1486ab0578a8fbcf37d",
+    "pyproject.toml": "70b09a861868e283132dc38b3bb2076ad0582fd476e9a166612a8f59e99962f4",
+    "src/df_fr_runtime/__init__.py": "b0c5d89e7c2ec9698cb4d31c3388cd5de852a96c40d210a97ce16a384169c4a3",
+    "src/df_fr_runtime/cli.py": "7dc2d78af8fe97cad7e518f70c1cbeecfc709663b8515d1f1d9d76d2f2c5ccbe",
+    "src/df_fr_runtime/projection.py": "0b903fef26782fb5a2a45751097feeddd3f69e705b098d83a4a8c3746ebce67f",
+    "src/df_fr_runtime/reference_status.py": "3b4468a69e3ab6125d232d566441ae5fea09b699d0913af8d6136598a2a2a17d"
+  },
+  "changed_runtime_paths": [
+    "README.md",
+    "pyproject.toml",
+    "src/df_fr_runtime/__init__.py",
+    "src/df_fr_runtime/cli.py",
+    "src/df_fr_runtime/projection.py",
+    "src/df_fr_runtime/reference_status.py"
+  ],
+  "database_writes": 0,
+  "ecb_fixed_commit": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+  "esa_granted": false,
+  "existing_7_domain_schema_preserved": true,
+  "formal_stage_B_acceptance": false,
+  "frozen_oos_read": false,
+  "hosted_site_changed": false,
+  "local_unpublished_log_sha256": {
+    "build.log": "d2ad3331f72aff13814f91b7f163a55ec153cd46c57d4b11c04eab025f4457ac",
+    "install.log": "39f6c45919932e24df5b3ecd7fb7a894fed9a5266713f11959ceb6d43a10b2ab"
+  },
+  "new_fees": false,
+  "old_0_5_7_no_options_and_ura_options_normalized_bytes_equal_only_version_read_at": true,
+  "old_db_sha256_unchanged": "e0688c2781487f17d8b68a9c19cad0514b6c8132c9b1d23e5433ec3171ec67ae",
+  "old_full_experiment_reexecuted": false,
+  "prior_source_sha256": {
+    "README.md": "ceb469c1c51ffe2e52bd8094ea66f6bbcd765fa8bd3aa1d7ccce67365d44350d",
+    "pyproject.toml": "f48d643a588b2186f3d04bb00e4960fb65333b27d5c952e04f99ee90a812fcff",
+    "src/df_fr_runtime/__init__.py": "74dbdefa43633d5c0ca57ecba79a3f5cddcdcefea900a3b00398053a66bf5dd5",
+    "src/df_fr_runtime/cli.py": "e714b325ca5b1de1c3a989bda53e3e127584af48a1db1c3d0dd3832ef6f9b491",
+    "src/df_fr_runtime/projection.py": "79f1aa592d44524e798fa24284b8dd9f975e0b5ca364ccaac946d20eb9e3ff78"
+  },
+  "real_orders": 0,
+  "reference_adapter_commit": "74651e19dc3ad1ad4b6dbdf11731758aedb067a1",
+  "source_and_row_collision_refused_without_mutation": true,
+  "source_raw_read": false,
+  "stage_A_changed": false,
+  "status": "PASS_SCOPED_INSTALLED_0_5_8_OPTIONAL_REFERENCE_OVERLAY",
+  "wheel_sha256": "e04554ac15e331f87691aea7a98152c4c659dc7748266e0136ef94a2dfbd2764",
+  "wrong_pair_pin_or_metadata_refused": true
+}

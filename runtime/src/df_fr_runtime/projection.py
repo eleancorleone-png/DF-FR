@@ -32,7 +32,23 @@ def _feature(db,all_tables,required,meta=None):
 def _count(db,table,where='',params=()):
     return db.execute('SELECT COUNT(*) FROM '+table+(' WHERE '+where if where else ''),params).fetchone()[0]
 
-def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ura_root=None,ura_pin=None):
+def _merge_reference(domains,source_types,reference):
+    """Merge only the fixed reference overlay; source or row collision fails closed."""
+    if set(reference['sources']) & set(source_types):
+        raise ProjectionError('REFERENCE_SOURCE_KEY_CONFLICT')
+    old_keys={r['key'] for rows in domains.values() for r in rows}
+    new_rows=[r for rows in reference['domains'].values() for r in rows]
+    new_keys=[r['key'] for r in new_rows]
+    if old_keys & set(new_keys) or len(new_keys)!=len(set(new_keys)):
+        raise ProjectionError('REFERENCE_ROW_KEY_CONFLICT')
+    if (not set(reference['domains'])<=set(domains) or
+        any(r['source'] not in reference['sources'] for r in new_rows)):
+        raise ProjectionError('REFERENCE_OVERLAY_INVALID')
+    source_types.update(reference['sources'])
+    for domain,rows in reference['domains'].items():domains[domain].extend(rows)
+
+def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ura_root=None,ura_pin=None,ecb_reference_root=None,ecb_reference_result_pin=None):
+    if (ecb_reference_root is None)!=(ecb_reference_result_pin is None):raise ProjectionError('REFERENCE_RESULT_PIN_REQUIRED')
     if (ura_root is None)!=(ura_pin is None):raise ProjectionError('URA_MANIFEST_PIN_REQUIRED')
     if (historical_path is None)!=(historical_pin is None):raise ProjectionError('HISTORICAL_CATALOG_PIN_REQUIRED')
     if type(limit) is not int or not 1<=limit<=100:raise ProjectionError('INVALID_PAGE_LIMIT')
@@ -168,6 +184,14 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
             row("current-page-exact-ura-links","本页精确科研资产引用",sum(x["ura_binding"]["status"]=="EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE" for x in research_details),
                 "ura-reference" if ura_root is not None else "tasks","项","READ_ONLY" if ura_root is not None else "NOT_INITIALIZED")]
         domains["attention"].append(row("research-receipt-qualification","科研凭证不构成执行资格","RESEARCH_ONLY_NO_ESA","scope",status="NOT_ENABLED"))
+    if ecb_reference_root is not None:
+        from .reference_status import inventory,ReferenceError
+        try:
+            reference=inventory(ecb_reference_root,ecb_reference_result_pin)
+        except ReferenceError as exc:raise ProjectionError(str(exc)) from None
+        except (OSError,ValueError,TypeError,KeyError):raise ProjectionError('REFERENCE_METADATA_REJECTED') from None
+        _merge_reference(domains,source_types,reference)
+        scope += '_PLUS_SEPARATE_ECB_REFERENCE_METADATA_STATUS'
     model={'version':'df-fr/runtime-seven-domain/v0.1','runtime_version':__version__,
             'read_at':stamp,'scope':scope, 'domains':domains,'sources':source_types,
             'task_history':history,'next_cursor':history[-1]['task_key'] if len(selected)>limit else None}
