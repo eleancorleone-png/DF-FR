@@ -20,9 +20,9 @@ class Projection(unittest.TestCase):
     def setup_two(self):
         a=self.ok('task-submit',self.db,ROOT/'fixtures/alpha.json')['task_key'];b=self.ok('task-submit',self.db,ROOT/'fixtures/beta.json')['task_key'];return a,b
     def test_seven_domain_contract(self):
-        v=self.view();self.assertEqual(set(v['domains']),{'overview','arena','market','research','resources','attention','controls'});self.assertEqual(v['runtime_version'],'0.5.1')
+        v=self.view();self.assertEqual(set(v['domains']),{'overview','arena','market','research','resources','attention','controls'});self.assertEqual(v['runtime_version'],'0.5.2')
         for r in rows(v).values():self.assertIn(r['source'],v['sources']);self.assertEqual(v['sources'][r['source']]['read_at'],v['read_at'])
-        self.assertEqual(rows(v)['qualified']['status'],'NOT_ENABLED');self.assertEqual(rows(v)['control-interface']['status'],'READ_ONLY')
+        self.assertEqual(rows(v)['claimed']['label'],'已领取合成任务');self.assertEqual(rows(v)['qualified']['status'],'NOT_ENABLED');self.assertEqual(rows(v)['control-interface']['status'],'READ_ONLY')
     def test_distinguish_not_initialized_zero(self):
         v=rows(self.view());self.assertEqual(v['bars']['status'],'NOT_INITIALIZED');self.assertIsNone(v['bars']['value']);self.ok('catalog-init',self.db);w=rows(self.view());self.assertEqual(w['bars']['value'],0);self.assertEqual(w['bars']['status'],'OBSERVED_SCOPED')
     def test_dynamic_task_counts_and_history(self):

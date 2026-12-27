@@ -266,3 +266,18 @@ df-fr capture-index-asof /path/to/private-index.sqlite CUTOFF_NS --index-sha256 
 ```
 
 The query uses **recorded local receive nanoseconds** inclusively, keeping source ordinal for tied observations. Venue timestamps are descriptive exact nanosecond metadata, not a substitute for local observed availability. Neither clock synchronization, exchange latency, future freshness, matching queue nor a true fill is proven. The fixed pre-freeze boundary rejects queries at or after 2026-12-27 01:00 UTC. Reading beyond the recorded last message but before that boundary returns the retained prefix with AFTER_CAPTURE, never new data. The explicit index SHA is checked before and after query; it is a consistency pin, not an authenticity or authorization assertion. The source archive/index and row-level metadata remain private; only permitted counts and integrity hashes may be reported. The canonical installed CLI suppresses path-bearing error details. This is not a live Stage B service and does not modify formal acceptance.
+
+
+## Independent research branch: fixed archived-evidence task adapter (0.5.2 candidate)
+
+This local installable candidate for the independent research branch extends the same persistent task store, worker claim/receipt machinery, bounded worker-batch and seven-domain projection; no new task pool or dependency is introduced. This is **archived evidence recomputation only**. It cannot initiate independent research, search strategies, open market inputs, execute archived Python source, access accounts, request live data or admit an ESA. It is not a change to main, Stage A, formal Stage B acceptance, or a deployment.
+
+Only two explicit selectors are supported, `X06a` and `X01a`. The caller supplies the directory of the respective fixed **public evidence files**, not private raw research data. The source code, freeze and published evidence are byte-pinned before and after capture into an immutable task spec; source code is held as reference text, never imported, evaluated or executed. The X06a check recalculates bounded aggregate contrasts from 32 archived EDGE replica summaries and 128 arm summaries; it does not rerun 61,440 archived attempts. X01a only verifies published arithmetic/interval/disposition on 744 archived historical targets; first historical availability remains UNKNOWN. No new historical reads, market requests or search attempts. The independent expected receipt is derived from immutable previously published totals, not a new independent experiment.
+
+```sh
+df-fr research-check-submit /path/to/isolated-research.sqlite /path/to/fixed-public-x06a-evidence X06a fixed-check
+df-fr worker-batch /path/to/isolated-research.sqlite research-checker --max-tasks 2
+df-fr task-status /path/to/isolated-research.sqlite TASK_KEY
+```
+
+Direct freeform task submission/run and research registry admission are refused for this adapter. Claims and results remain scoped to fixed evidence checks; evidence does not set research/prediction/financial qualification and is not automatic URA registration, ESA or authority. Mixed evidence databases label generic task counts/claims rather than pretending every task is synthetic; no-evidence calls retain the old projection scope and labels. Release verification uses the installed offline wheel and only the fixed public evidence packet and already-completed demonstration DB. Optional explicit fixture paths are required in integration tests; no automatic source fetch. Existing A/B/C, model, and account boundaries remain unchanged.

@@ -1,0 +1,247 @@
+{
+  "actual_commands": [
+    "task-init new DB",
+    "worker-init same DB",
+    "research-check-submit X06a fixed-evidence",
+    "research-check-submit X01a fixed-evidence",
+    "worker-batch max-tasks=2",
+    "worker-batch max-tasks=2"
+  ],
+  "actual_projection": {
+    "fixed_research_evidence_check_count": 2,
+    "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_RESEARCH_EVIDENCE",
+    "task_history_scopes": [
+      "FIXED_RESEARCH_EVIDENCE_CHECK_ONLY",
+      "FIXED_RESEARCH_EVIDENCE_CHECK_ONLY"
+    ]
+  },
+  "actual_reopened_receipts": [
+    {
+      "real_orders": 0,
+      "receipt": {
+        "adapter": "fixed_archived_evidence_check_v1",
+        "archived_experiment_rerun": false,
+        "branch": "B",
+        "esa_granted": false,
+        "experiment_id": "X06a",
+        "market_id": "RESEARCH_EVIDENCE_ONLY",
+        "new_market_requests": 0,
+        "qualification": "NOT_EVALUATED",
+        "real_execution_authorized": false,
+        "real_orders": 0,
+        "result": {
+          "archived_attempt_count": 61440,
+          "archived_valid_scores": 61440,
+          "checked_arm_summary_rows": 128,
+          "checked_edge_replicas": 32,
+          "new_historical_reads": 0,
+          "new_search_attempts": 0,
+          "retention_recovery_ci97_5": [
+            0.03661138385,
+            0.43213861615
+          ],
+          "retention_recovery_mean": 0.234375,
+          "retention_static_ci97_5": [
+            -0.074587449112,
+            0.028961351833
+          ],
+          "retention_static_mean": -0.022813048639,
+          "selector": "X06a",
+          "supports_joint_increment": false
+        },
+        "result_sha256": "c7e29995eb49a8a3188b6522b003371c8aa3349045d7cd84a68607d7a8841005",
+        "run_id": "fixed-evidence",
+        "schema": "df-fr/fixed-research-evidence-plan/v0.1",
+        "scope": "FIXED_RESEARCH_EVIDENCE_CHECK_ONLY",
+        "source_class": "SYNTHETIC_ARCHIVED_AGGREGATES",
+        "source_sha256": "5be559301bf5e0f211957c81b0edab1a7e42cacab4b37e3dc25347fcf0036012",
+        "spec_sha256": "6671e51479eefa08a3d251d431b05937dd855a9be35dc70e251587d74df64de7",
+        "status": "COMPLETED_FIXED_RESEARCH_EVIDENCE_CHECK"
+      },
+      "spec_sha256": "6671e51479eefa08a3d251d431b05937dd855a9be35dc70e251587d74df64de7",
+      "state": "COMPLETED",
+      "status": "FOUND",
+      "task_key": "684bbc736def7c91b985c49c6bcaeebb18e03cf5b6d7265de52016d267bbba16"
+    },
+    {
+      "real_orders": 0,
+      "receipt": {
+        "adapter": "fixed_archived_evidence_check_v1",
+        "archived_experiment_rerun": false,
+        "branch": "B",
+        "esa_granted": false,
+        "experiment_id": "X01a",
+        "market_id": "RESEARCH_EVIDENCE_ONLY",
+        "new_market_requests": 0,
+        "qualification": "NOT_EVALUATED",
+        "real_execution_authorized": false,
+        "real_orders": 0,
+        "result": {
+          "archived_ci72": [
+            -0.768786103092,
+            0.049128391103
+          ],
+          "archived_target_count": 744,
+          "baseline_mae_bps": 24.453298686788,
+          "challenger_mae_bps": 24.78674375583,
+          "disposition": "UNRESOLVED",
+          "historical_first_availability": "UNKNOWN",
+          "new_historical_reads": 0,
+          "new_search_attempts": 0,
+          "paired_delta_bps": -0.333445069043,
+          "relative_delta_fraction": -0.013635995426,
+          "selector": "X01a",
+          "sensitivity_intervals_exclude_zero_same_direction": false
+        },
+        "result_sha256": "4cee58a17ff3217b5926d6e4823a4a4f2563cb0756e4665af0108326b08e5755",
+        "run_id": "fixed-evidence",
+        "schema": "df-fr/fixed-research-evidence-plan/v0.1",
+        "scope": "FIXED_RESEARCH_EVIDENCE_CHECK_ONLY",
+        "source_class": "EXPOSED_HISTORICAL_ARCHIVED_AGGREGATES",
+        "source_sha256": "c35da70f9fb7b40e555f9ff6791a758b6dd779b5f66131a8f558b94b8297763e",
+        "spec_sha256": "009332f286fd925048f1d004d0c62bb007f70c27c6af6ec18ee55491555b8486",
+        "status": "COMPLETED_FIXED_RESEARCH_EVIDENCE_CHECK"
+      },
+      "spec_sha256": "009332f286fd925048f1d004d0c62bb007f70c27c6af6ec18ee55491555b8486",
+      "state": "COMPLETED",
+      "status": "FOUND",
+      "task_key": "82394a1bd15eb8918d091e1eb2699ad6aaccd97789a4c6d387f98756a5f6019b"
+    }
+  ],
+  "actual_worker_outcome": {
+    "claims": 2,
+    "evidence_tasks": 2,
+    "first_batch_attempted": 2,
+    "first_batch_committed": 2,
+    "receipts": 2,
+    "second_batch_attempted": 0,
+    "tables": [
+      "fixture_worker_claims",
+      "receipts",
+      "tasks"
+    ],
+    "worker_generation_each": 1
+  },
+  "base_runtime_ref": "e3e6189cb576e7911f56f1284d20f56cdc0faa82",
+  "changed_source": {
+    "batch_worker.py": {
+      "after_sha256": "433a00550666762fcc257907f85adbc3baa9fe567bdd097dbf552df99fe8e363",
+      "before_sha256": "ae8629808c291e544953ced1f270fe014c0d0d33027840b6afdef4d7717a79e8"
+    },
+    "cli.py": {
+      "after_sha256": "aecabfbf349417dff05010026c76f9a66b54ec144ed433ca2af7455c8c9c5818",
+      "before_sha256": "69267e7d7da24434531735325ea0463a97d3ee2d9c575191b2e538e47c9c491e"
+    },
+    "contract.py": {
+      "after_sha256": "dd5ccaaeb2ef53d2d4ed95621c010b4c71968c285263e889ecb4873b29e69350",
+      "before_sha256": "303d38fdf5004237c3f14a06055decb37dc2010d38f6323840eefcba6935d54a"
+    },
+    "engine.py": {
+      "after_sha256": "e71415f2ead1ba34e7ea24c96199bfe0828415fdec90655a9741ce3e83d88506",
+      "before_sha256": "39e3da7c4e4b085141dcc98261b5bb08626dc47c8082a1a1b97a5843fc55c80e"
+    },
+    "projection.py": {
+      "after_sha256": "5cf9b6324bd9068f530056428ab87e998ace2150aeeeb065fa3b648ef3a293ee",
+      "before_sha256": "60d29a1d0f0808ebe0d9f690bf1e4fe4f36035cce799746d56fbafadb9f6264b"
+    },
+    "registry.py": {
+      "after_sha256": "3152c0bf7131555fdfc687089f7e57707bcc4fb87c5d40299a183ecc4e5cb8aa",
+      "before_sha256": "dbfeba28e13d60dbf5eb63df8c55f010532dbda52dc249e157b2bf6952cc9aad"
+    },
+    "research_evidence.py": {
+      "after_sha256": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d",
+      "before_sha256": null
+    },
+    "task_store.py": {
+      "after_sha256": "cd2fc84412c2db058183bee0872376bad009ea34b1df60a1d6133df416454d4b",
+      "before_sha256": "f9e3ee461ba47742a50794c1b8e662a98201abc8480a17ecfaf03499f3ee8549"
+    }
+  },
+  "esa_granted": false,
+  "existing_experiment_rerun": false,
+  "frozen_OOS_read": false,
+  "new_historical_raw_data_reads": 0,
+  "new_market_requests": 0,
+  "new_paid_resources": false,
+  "new_search_attempts": 0,
+  "patch_sha256": "b0c0eb5c43a143d9ca3a0079f8997be568d7924c84348c8fe512c35249418eb2",
+  "real_execution_authorized": false,
+  "real_orders": 0,
+  "remaining": {
+    "automatic_ura_registration": "NOT_ENABLED; fixed evidence check may be referenced, cannot autonomously promote ESA or mutate URA",
+    "cross_node": "HOLD; no second eligible original machine or deployment; current worker pure local only",
+    "new_research_job": "Each new study still requires approved bounded adapter, frozen inputs/output contract, independently checked result; do not treat old receipt as new experiment or auto-run arbitrary scripts",
+    "package_release": "NOT_DONE; isolated module CLI executed via PYTHONPATH; no canonical runtime upgrade, deployment or wheel publication",
+    "persistent_host": "HOLD: cloud scratch loss previously observed, actual resident process/operating host not qualified"
+  },
+  "scope": "fixed archived evidence-check programs only; not autonomous hypothesis generation, real-time shadow operation or stage acceptance",
+  "source_file_sha256": {
+    "stage-b-parallel-x01a-20261227": {
+      "experiment.py": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+      "freeze.json": "063bf4e20b92cc60370f43c4b5f0b1edadde0ba7c856a745c9d90aefd2347e88",
+      "result.json": "c35da70f9fb7b40e555f9ff6791a758b6dd779b5f66131a8f558b94b8297763e"
+    },
+    "stage-b-parallel-x06a-20261227": {
+      "aggregate-receipt.json": "5be559301bf5e0f211957c81b0edab1a7e42cacab4b37e3dc25347fcf0036012",
+      "experiment.py": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
+      "freeze.json": "2a8ddd45fd7dd449b06787f456b09dcee33f896d5d89644ff1651c7d073c1a5d",
+      "replica-edge.jsonl": "1cf61e1efc8d32426290f8a92e9a0be6a2a752bdcedd1988737409c4a8499c76"
+    }
+  },
+  "status": "SCOPED_ACTUAL_RESEARCH_EVIDENCE_TASK_ENTRY_PASS",
+  "test_sha256": "cd7b15ccd2803cee9fdbf3a38fd34c82088fa9f69be441cfe3ef994657dc2ea8",
+  "tests": {
+    "corrected_attempt": "7/7 OK, unittest-reported 4.511s",
+    "final_after_legacy_scope_compatibility": "7/7 OK, unittest-reported 11.278s, exit 0",
+    "first_attempt": "6 passed, 1 test assertion error: existing field task_history queried as history; computation/DB unaffected",
+    "observed_cases": [
+      "X06 reopened",
+      "X01 reopened",
+      "projection scope and count",
+      "direct submission/task-run/wrong fixed source denied; one pending control unchanged",
+      "registry admission denied",
+      "same completed task no repeat",
+      "legacy W0 alpha output byte-identical"
+    ],
+    "sources_and_demo_db_unchanged_across_tests": true,
+    "test_execution": "Separately executed small test suite; duration from observed unittest output, not an archived raw stdout file."
+  },
+  "unchanged_core": {
+    "snapshot.py": {
+      "candidate_sha256": "dbebc9d4c4d94bc98f2f80c1a1d33eea61931acda9d5fe7765168245d54e9d25",
+      "identical": true,
+      "old_sha256": "dbebc9d4c4d94bc98f2f80c1a1d33eea61931acda9d5fe7765168245d54e9d25"
+    },
+    "ura_reference.py": {
+      "candidate_sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b",
+      "identical": true,
+      "old_sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b"
+    },
+    "virtual_control.py": {
+      "candidate_sha256": "9d3c9e3c4200fcfb582d5cb13904ed02b8986d7120d1daeec5aa5263ef9e700b",
+      "identical": true,
+      "old_sha256": "9d3c9e3c4200fcfb582d5cb13904ed02b8986d7120d1daeec5aa5263ef9e700b"
+    },
+    "worker.py": {
+      "candidate_sha256": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5",
+      "identical": true,
+      "old_sha256": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5"
+    }
+  },
+  "ura_readonly": {
+    "X01": {
+      "additive": 1,
+      "base_linked_assets": 12,
+      "esa_granted": false,
+      "manifest_sha256": "83d9849e18dc883573b6abe4fa970412207ff37141d8343e085423ccd79a48e0",
+      "task_admission": false
+    },
+    "X06": {
+      "additive": 1,
+      "base_linked_assets": 7,
+      "esa_granted": false,
+      "manifest_sha256": "f3caa44d0fd2bce29206e2b41eca6e43272cd75bfbba9021db819423b1bb4953",
+      "task_admission": false
+    }
+  }
+}

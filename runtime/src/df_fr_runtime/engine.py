@@ -21,6 +21,8 @@ def expected_fixture_receipt(spec: RunSpec):
 
 
 def run_adapter(spec):
+    from .research_evidence import EvidenceSpec,run as run_research_check
+    if isinstance(spec,EvidenceSpec):return run_research_check(spec)
     from .fast_contract import FastSpec,wrap as wrap_fast
     if isinstance(spec,FastSpec):
         from .fast_proxy import run
@@ -38,6 +40,8 @@ def run_adapter(spec):
 
 
 def expected_receipt(spec):
+    from .research_evidence import EvidenceSpec,expected as expected_research_check
+    if isinstance(spec,EvidenceSpec):return expected_research_check(spec)
     from .native_contract import NativeSpec,expected_native_result,wrap
     if isinstance(spec,NativeSpec):return wrap(spec,expected_native_result(spec))
     return expected_fixture_receipt(spec)

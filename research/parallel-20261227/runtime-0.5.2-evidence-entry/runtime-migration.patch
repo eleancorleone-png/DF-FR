@@ -1,0 +1,344 @@
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/research_evidence.py
+@@ -0,0 +1,141 @@
++"""Bounded research-evidence computation on two immutable published packets.
++Never executes archived code, reruns a search, opens market data, or admits ESA.
++Only fixed X06a EDGE aggregate recomputation and X01a result arithmetic.
++"""
++from dataclasses import dataclass
++from hashlib import sha256
++from pathlib import Path
++import json
++import math
++import statistics
++from .contract import canonical,digest,_fields,_id,ContractError
++
++SCHEMA="df-fr/fixed-research-evidence-spec/v0.1"
++SCOPE="FIXED_RESEARCH_EVIDENCE_CHECK_ONLY"
++PINS={
++ "X06a":{
++  "experiment.py":"a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
++  "freeze.json":"2a8ddd45fd7dd449b06787f456b09dcee33f896d5d89644ff1651c7d073c1a5d",
++  "aggregate-receipt.json":"5be559301bf5e0f211957c81b0edab1a7e42cacab4b37e3dc25347fcf0036012",
++  "replica-edge.jsonl":"1cf61e1efc8d32426290f8a92e9a0be6a2a752bdcedd1988737409c4a8499c76"},
++ "X01a":{
++  "experiment.py":"45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
++  "freeze.json":"063bf4e20b92cc60370f43c4b5f0b1edadde0ba7c856a745c9d90aefd2347e88",
++  "result.json":"c35da70f9fb7b40e555f9ff6791a758b6dd779b5f66131a8f558b94b8297763e"}
++}
++RESULT={"X06a":"aggregate-receipt.json","X01a":"result.json"}
++CLASS={"X06a":"SYNTHETIC_ARCHIVED_AGGREGATES","X01a":"EXPOSED_HISTORICAL_ARCHIVED_AGGREGATES"}
++class ResearchEvidenceError(ValueError):pass
++def need(x,why):
++    if not x:raise ResearchEvidenceError(why)
++def read(root,name,pin):
++    path=(root/name).resolve()
++    need(root in path.parents and path.is_file(),"FIXED_EVIDENCE_PATH")
++    with path.open("rb") as f:raw=f.read(65537)
++    need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"FIXED_EVIDENCE_PIN")
++    return raw.decode("utf-8")
++
++@dataclass(frozen=True)
++class EvidenceSpec:
++    experiment_id:str;run_id:str;branch:str;packet:bytes;source_sha256:str;spec_sha256:str
++    @property
++    def market_id(self):return "RESEARCH_EVIDENCE_ONLY"
++    def inputs(self):return json.loads(self.packet)
++    def plan(self):
++        return {"schema":"df-fr/fixed-research-evidence-plan/v0.1","experiment_id":self.experiment_id,
++          "run_id":self.run_id,"branch":self.branch,"spec_sha256":self.spec_sha256,
++          "source_sha256":self.source_sha256,"source_class":CLASS[self.experiment_id],"scope":SCOPE,
++          "adapter":"fixed_archived_evidence_check_v1","market_id":self.market_id,
++          "qualification":"NOT_EVALUATED","esa_granted":False,"real_execution_authorized":False,"real_orders":0,
++          "archived_experiment_rerun":False,"new_market_requests":0}
++
++def parse_obj(o):
++    _fields(o,("schema","experiment_id","run_id","branch","scope","adapter","files"),"RESEARCH_EVIDENCE_FIELDS")
++    selector=o["experiment_id"];run=_id(o["run_id"],"INVALID_RUN_ID")
++    if type(selector) is not str or selector not in PINS or o["branch"]!="B" or o["scope"]!=SCOPE or o["adapter"]!="fixed_archived_evidence_check_v1":
++        raise ContractError("RESEARCH_EVIDENCE_SCOPE")
++    files=o["files"]
++    if type(files) is not dict or set(files)!=set(PINS[selector]):
++        raise ContractError("FIXED_EVIDENCE_FILES")
++    if any(type(files[n]) is not str or sha256(files[n].encode("utf-8")).hexdigest()!=h for n,h in PINS[selector].items()):
++        raise ContractError("FIXED_EVIDENCE_PIN")
++    return EvidenceSpec(selector,run,"B",canonical(files),PINS[selector][RESULT[selector]],digest(o))
++
++def freeze(root,selector,run_id):
++    need(type(selector) is str and selector in PINS,"FIXED_EVIDENCE_SELECTOR")
++    root=Path(root).resolve(); files={n:read(root,n,h) for n,h in PINS[selector].items()}
++    need(all(read(root,n,h)==files[n] for n,h in PINS[selector].items()),"FIXED_EVIDENCE_CHANGED")
++    o={"schema":SCHEMA,"experiment_id":selector,"run_id":run_id,"branch":"B","scope":SCOPE,
++       "adapter":"fixed_archived_evidence_check_v1","files":files}
++    parse_obj(o);return canonical(o)
++
++def n12(x):
++    need(type(x) in (float,int) and math.isfinite(x),"EVIDENCE_NONFINITE")
++    return round(x,12)
++def interval(x):return [n12(v) for v in x]
++def docs(spec):
++    files=spec.inputs();f=json.loads(files["freeze.json"]);r=json.loads(files[RESULT[spec.experiment_id]])
++    need(f["code_sha256"]==PINS[spec.experiment_id]["experiment.py"] and r["code_sha256"]==f["code_sha256"]
++         and r["freeze_sha256"]==PINS[spec.experiment_id]["freeze.json"] and r["esa_granted"] is False and r["real_orders"]==0,
++         "EVIDENCE_PROVENANCE")
++    return files,f,r
++def summary(spec,result):
++    return {"status":"COMPLETED_FIXED_RESEARCH_EVIDENCE_CHECK",**spec.plan(),"result":result,"result_sha256":digest(result)}
++
++def expected(spec):
++    """Independent expected result: derive solely from the frozen published totals."""
++    files,f,r=docs(spec)
++    if spec.experiment_id=="X06a":
++        p=r["primary_and_secondary"]
++        rec=p["edge_retention_recovery_effect"];util=p["edge_retention_static_utility_effect"]
++        out={"selector":"X06a","checked_edge_replicas":rec["n"],"checked_arm_summary_rows":rec["n"]*r["arms"],
++            "retention_recovery_mean":n12(rec["mean"]),"retention_recovery_ci97_5":interval(rec["ci97_5_paired_t"]),
++            "retention_static_mean":n12(util["mean"]),"retention_static_ci97_5":interval(util["ci97_5_paired_t"]),
++            "supports_joint_increment":p["supports_joint_increment"],"archived_attempt_count":r["total_attempts"],
++            "archived_valid_scores":r["valid_scores"],"new_search_attempts":0,"new_historical_reads":0}
++    else:
++        out={"selector":"X01a","archived_target_count":r["target_count"],"historical_first_availability":r["historical_first_availability"],
++             "baseline_mae_bps":n12(r["mae_baseline_bps"]),"challenger_mae_bps":n12(r["mae_challenger_bps"]),
++             "paired_delta_bps":n12(r["paired_delta_bps"]),"relative_delta_fraction":n12(r["relative_delta_fraction"]),
++             "archived_ci72":interval(r["block_sensitivity"]["72"]["delta_mae_ci95_descriptive"]),
++             "disposition":r["disposition"],"sensitivity_intervals_exclude_zero_same_direction":r["sensitivity_intervals_exclude_zero_same_direction"],
++             "new_search_attempts":0,"new_historical_reads":0}
++    return summary(spec,out)
++
++def run(spec):
++    """Small deterministic differential computation, no original experiment functions."""
++    files,f,r=docs(spec)
++    if spec.experiment_id=="X06a":
++        need(r["status"]=="SCOPED_ACTUAL_SYNTHETIC_NEGATIVE_JOINT_CRITERION" and f["scope"]=="PURE_SYNTHETIC_NOT_STAGE_A"
++             and r["no_frozen_oos_read"] is True and r["new_market_requests"]==0,"X06A_SCOPE")
++        rows=[json.loads(line) for line in files["replica-edge.jsonl"].splitlines()]
++        need(len(rows)==32 and [x["replica"] for x in rows]==list(range(32)) and all(x["world"]=="EDGE" for x in rows),"X06A_EDGE_SCOPE")
++        arms=("random:niche","random:topK","perturb:niche","perturb:topK")
++        def contrast(key):
++            vals=[]
++            for x in rows:
++                a=x["arms"];need(set(a)==set(arms),"X06A_ARM_SCOPE")
++                vals.append(math.fsum([a[arms[0]][key],-a[arms[1]][key],a[arms[2]][key],-a[arms[3]][key]])/2)
++            mean=statistics.mean(vals);margin=2.3555682821599135*statistics.stdev(vals)/math.sqrt(len(vals))
++            return n12(mean),interval([mean-margin,mean+margin])
++        rec,rc=contrast("recovered");util,uc=contrast("static")
++        attempts=sum(x["attempts"] for x in r["group_summary"].values())
++        valid=sum(x["status_counts"]["ACCEPTED"]+x["status_counts"]["DUPLICATE_DEV_BEHAVIOR"] for x in r["group_summary"].values())
++        need(attempts==61440 and valid==attempts and r["total_attempts"]==attempts,"X06A_ARCHIVE_COUNT")
++        out={"selector":"X06a","checked_edge_replicas":len(rows),"checked_arm_summary_rows":len(rows)*len(arms),
++             "retention_recovery_mean":rec,"retention_recovery_ci97_5":rc,"retention_static_mean":util,"retention_static_ci97_5":uc,
++             "supports_joint_increment":rc[0]>.25 and uc[0]>.2,"archived_attempt_count":attempts,"archived_valid_scores":valid,
++             "new_search_attempts":0,"new_historical_reads":0}
++    else:
++        need(r["status"]=="SCOPED_EXPOSED_HISTORICAL_DESCRIPTION" and r["no_OOS_read"] is True and r["new_market_requests"]==0
++             and r["new_search"] is False and r["historical_first_availability"]=="UNKNOWN","X01A_SCOPE")
++        baseline,challenger=r["mae_baseline_bps"],r["mae_challenger_bps"]; delta=baseline-challenger
++        need(baseline>0 and r["calibration_hour_count"]==1415 and r["target_count"]==744,"X01A_ARCHIVE_COUNT")
++        c=r["block_sensitivity"];q=c["72"]["delta_mae_ci95_descriptive"];other=[c[k]["delta_mae_ci95_descriptive"] for k in ("24","168")]
++        disposition="FIXED_COMPARISON_SUPPORTED" if q[0]>.1 else "FIXED_COMPARISON_REVERSED" if q[1]<-.1 else "UNRESOLVED"
++        out={"selector":"X01a","archived_target_count":r["target_count"],"historical_first_availability":"UNKNOWN",
++             "baseline_mae_bps":n12(baseline),"challenger_mae_bps":n12(challenger),"paired_delta_bps":n12(delta),
++             "relative_delta_fraction":n12(delta/baseline),"archived_ci72":interval(q),"disposition":disposition,
++             "sensitivity_intervals_exclude_zero_same_direction":bool((q[0]>0 and all(v[0]>0 for v in other)) or (q[1]<0 and all(v[1]<0 for v in other))),
++             "new_search_attempts":0,"new_historical_reads":0}
++    return summary(spec,out)
+--- a/runtime/src/df_fr_runtime/contract.py
++++ b/runtime/src/df_fr_runtime/contract.py
+@@ -107,6 +107,9 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
++    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-research-evidence-spec/v0.1':
++        from .research_evidence import parse_obj
++        return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-fast-proxy-spec/v0.1':
+         from .fast_contract import parse_obj
+         return parse_obj(obj)
+--- a/runtime/src/df_fr_runtime/engine.py
++++ b/runtime/src/df_fr_runtime/engine.py
+@@ -21,6 +21,8 @@
+ 
+ 
+ def run_adapter(spec):
++    from .research_evidence import EvidenceSpec,run as run_research_check
++    if isinstance(spec,EvidenceSpec):return run_research_check(spec)
+     from .fast_contract import FastSpec,wrap as wrap_fast
+     if isinstance(spec,FastSpec):
+         from .fast_proxy import run
+@@ -38,6 +40,8 @@
+ 
+ 
+ def expected_receipt(spec):
++    from .research_evidence import EvidenceSpec,expected as expected_research_check
++    if isinstance(spec,EvidenceSpec):return expected_research_check(spec)
+     from .native_contract import NativeSpec,expected_native_result,wrap
+     if isinstance(spec,NativeSpec):return wrap(spec,expected_native_result(spec))
+     return expected_fixture_receipt(spec)
+--- a/runtime/src/df_fr_runtime/task_store.py
++++ b/runtime/src/df_fr_runtime/task_store.py
+@@ -16,6 +16,7 @@
+ from .native_contract import NativeSpec
+ from .virtual_contract import VirtualSpec
+ from .fast_contract import FastSpec
++from .research_evidence import EvidenceSpec
+ 
+ APP_ID = 0x44465231
+ VERSION = 1
+@@ -110,8 +111,9 @@
+             raise TaskError('RECEIPT_MISMATCH') from exc
+     return spec,state,result
+ 
+-def submit(path, payload, *, _captured_native=False, _captured_virtual=False, _captured_fast=False):
++def submit(path, payload, *, _captured_native=False, _captured_virtual=False, _captured_fast=False, _captured_research=False):
+     spec=parse(payload)
++    if isinstance(spec,EvidenceSpec) and not _captured_research:raise TaskError("FIXED_RESEARCH_CAPTURE_REQUIRED")
+     if isinstance(spec,NativeSpec) and not _captured_native:raise TaskError('NATIVE_CATALOG_CAPTURE_REQUIRED')
+     if isinstance(spec,VirtualSpec) and not _captured_virtual:raise TaskError('VIRTUAL_FIXED_CAPTURE_REQUIRED')
+     if isinstance(spec,FastSpec) and not _captured_fast:raise TaskError('FAST_FIXED_CAPTURE_REQUIRED')
+@@ -136,6 +138,7 @@
+         spec,state,result=_load(db,key)
+         if state=='PENDING' and isinstance(spec,(NativeSpec,VirtualSpec)):raise TaskError('NATIVE_WORKER_REQUIRED')
+         if state=='PENDING' and isinstance(spec,FastSpec):raise TaskError('FAST_WORKER_REQUIRED')
++        if state=='PENDING' and isinstance(spec,EvidenceSpec):raise TaskError('RESEARCH_WORKER_REQUIRED')
+         if state=='PENDING' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fixture_worker_claims'").fetchone() is not None:
+             if db.execute('SELECT 1 FROM fixture_worker_claims WHERE task_key=?',(key,)).fetchone() is not None:
+                 raise TaskError('TASK_MANAGED_BY_WORKER')
+--- a/runtime/src/df_fr_runtime/registry.py
++++ b/runtime/src/df_fr_runtime/registry.py
+@@ -46,6 +46,8 @@
+     return {'status':status,'scope':'SYNTHETIC_LOGICAL_EPOCHS','real_orders':0}
+ 
+ def _data(asset_id,version,task_key,spec,receipt,known,effective,until):
++    from .research_evidence import EvidenceSpec
++    if isinstance(spec,EvidenceSpec):raise RegistryError("RESEARCH_CHECK_NOT_ASSET_ADMISSION")
+     return {'schema':'df-fr/synthetic-rka-reference/v0.1','contract_ref':CONTRACT_REF,
+             'asset_id':asset_id,'asset_version':version,'asset_type':'experiment_result',
+             'project_scope':'DF-FR','epistemic_status':'observation','lifecycle_status':'evidenced',
+--- a/runtime/src/df_fr_runtime/cli.py
++++ b/runtime/src/df_fr_runtime/cli.py
+@@ -5,6 +5,7 @@
+ import sys
+ from .contract import ContractError, LIMIT_BYTES, canonical, parse
+ from .engine import run_fixture
++from . import research_evidence
+ from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check, ura_reference, capture_index
+ 
+ def main(argv=None):
+@@ -39,6 +40,7 @@
+     p=sub.add_parser('virtual-ledger');p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('--offset',type=int,default=0);p.add_argument('--limit',type=int,default=20)
+     sub.add_parser('fast-proxy-control')
+     p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
++    p=sub.add_parser('research-check-submit');p.add_argument('database',type=Path);p.add_argument('root',type=Path);p.add_argument('selector',choices=('X06a','X01a'));p.add_argument('run_id')
+     p=sub.add_parser('worker-batch');p.add_argument('database',type=Path);p.add_argument('worker_id');p.add_argument('--max-tasks',type=int,default=8);p.add_argument('--after')
+     p=sub.add_parser('historical-import-dev');p.add_argument('archive',type=Path);p.add_argument('database',type=Path)
+     sub.add_parser('historical-inventory').add_argument('database',type=Path)
+@@ -117,6 +119,9 @@
+         elif ns.action == 'fast-submit':
+             payload=fast_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
+             out=task_store.submit(ns.database,payload,_captured_fast=True)
++        elif ns.action == 'research-check-submit':
++            payload=research_evidence.freeze(ns.root,ns.selector,ns.run_id)
++            out=task_store.submit(ns.database,payload,_captured_research=True)
+         elif ns.action == 'worker-batch':
+             out=batch_worker.run(ns.database,ns.worker_id,ns.max_tasks,ns.after)
+         elif ns.action == 'historical-import-dev':
+@@ -130,6 +135,8 @@
+         else:
+             with ns.runspec.open("rb") as stream:
+                 spec = parse(stream.read(LIMIT_BYTES + 1))
++            if isinstance(spec,research_evidence.EvidenceSpec):
++                raise ContractError("FIXED_RESEARCH_CAPTURE_REQUIRED")
+             if isinstance(spec,native_contract.NativeSpec):
+                 raise ContractError('NATIVE_CATALOG_CAPTURE_REQUIRED')
+             if isinstance(spec,virtual_contract.VirtualSpec):
+@@ -145,7 +152,7 @@
+                 out = run_fixture(spec)
+         sys.stdout.buffer.write(canonical(out) + b"\n")
+         return 0
+-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError) as exc:
++    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError,research_evidence.ResearchEvidenceError) as exc:
+         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
+         return 2
+     except OSError:
+--- a/runtime/src/df_fr_runtime/batch_worker.py
++++ b/runtime/src/df_fr_runtime/batch_worker.py
+@@ -10,6 +10,7 @@
+ from .native_contract import NativeSpec
+ from .virtual_contract import VirtualSpec
+ from .fast_contract import FastSpec
++from .research_evidence import EvidenceSpec
+ 
+ class BatchError(ValueError):pass
+ 
+@@ -32,13 +33,14 @@
+         # Avoid searching the entire history; deterministic bounded page.
+         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
+                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
+-    outcomes=[];attempted=0;last=None
++    outcomes=[];attempted=0;last=None;research_seen=False
+     for (key,) in rows[:64]:
+         if attempted>=max_tasks:break
+         last=key
+         try:
+             with _open(path,'ro') as db:
+                 db.execute('BEGIN');spec,state,_=_load(db,key)
++            if isinstance(spec,EvidenceSpec):research_seen=True
+             if state!='PENDING':outcomes.append({'task_key':key,'status':'NO_LONGER_PENDING'});continue
+             blocker=dependency(spec)
+             if blocker:outcomes.append({'task_key':key,'status':'BLOCKED_DEPENDENCY','reason':blocker});continue
+@@ -54,5 +56,5 @@
+             # Unknown or failed compute is not a success, and a claimed task is
+             # never blindly reclaimed. Retain only structured type, not raw traceback.
+             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
+-    return {'status':'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
++    return {'status':'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}
+--- a/runtime/src/df_fr_runtime/projection.py
++++ b/runtime/src/df_fr_runtime/projection.py
+@@ -10,6 +10,7 @@
+ from .native_contract import NativeSpec
+ from .virtual_contract import VirtualSpec
+ from .fast_contract import FastSpec
++from .research_evidence import EvidenceSpec,SCOPE as EVIDENCE_SCOPE
+ 
+ class ProjectionError(ValueError):pass
+ 
+@@ -43,6 +44,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        evidence_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-research-evidence-spec/v0.1'").fetchone()[0]
++        evidence_checks=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_RESEARCH_EVIDENCE_CHECK_ONLY'").fetchone()[0]
+         virtual_controls=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_VIRTUAL_CONTROL'").fetchone()[0]
+         reg=_feature(db,tables,{'research_registry_meta','research_assets','research_revocations'},'research_registry_meta')
+         cat=_feature(db,tables,{'fixture_catalog_meta','fixture_sources','fixture_bars','fixture_observations'},'fixture_catalog_meta')
+@@ -67,7 +70,7 @@
+             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
+                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
+                   'result_sha256':None if result is None else result['result_sha256'],
+-                  'scope':'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
++                  'scope':EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+     source_types={
+        'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},
+@@ -85,6 +88,11 @@
+       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
+       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
++    if evidence_tasks:
++        scope += '_PLUS_FIXED_RESEARCH_EVIDENCE'
++        domains['overview'][0]['value']='ENGINEERING_AND_FIXED_RESEARCH_EVIDENCE_ONLY'
++        domains['overview'][2]['label']='已提交任务结果'
++        domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
+     if historical_path is not None:
+         from .historical_archive import read_status
+         historic=read_status(historical_path,historical_pin)
+@@ -93,7 +101,7 @@
+         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+-        scope='LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
++        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+     if ura_root is not None:
+         from .ura_reference import summary
+         ura=summary(ura_root,ura_pin)

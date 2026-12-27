@@ -1,0 +1,27 @@
+{
+  "actual_exit_code": 0,
+  "actual_installed_cli_core_regression_passed": 51,
+  "formal_deployment": false,
+  "new_fees": false,
+  "new_market_requests": 0,
+  "new_strategy_search": false,
+  "previous_0_5_1_140_count_reused_as_new": false,
+  "prior_installed_evidence_tests_passed": 7,
+  "prior_installed_legacy_projection_tests_passed": 1,
+  "real_orders": 0,
+  "release_receipt_sha256": "644e82260b5c18394392f7614b3488ee8ee52609bb4c939cb9098d9c60f2b1c8",
+  "scope": "Old deterministic synthetic task, registry, worker and snapshot controls in new temporary stores; no full market/science experiment, private market data or OOS read.",
+  "source_and_release_artifacts_unchanged": true,
+  "status": "PASS_SCOPED_INSTALLED_OLD_DETERMINISTIC_CORE_REGRESSION",
+  "test_counts": {
+    "test_registry": 17,
+    "test_snapshot": 10,
+    "test_tasks": 14,
+    "test_worker": 10
+  },
+  "test_log_sha256": "07611ab5fa7c75921957a3198e837c19da4c46a49bf471e75f73419ea00ef721",
+  "total_current_candidate_tests_passed": 59,
+  "unittest_reported_seconds": 78.54,
+  "version": "0.5.2",
+  "wheel_sha256": "c47d4a2d2b5d07009151c24c09a2b533dc438dea24e3ec75972f1fc77e524d38"
+}

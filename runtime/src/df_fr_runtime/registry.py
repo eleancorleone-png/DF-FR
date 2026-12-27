@@ -46,6 +46,8 @@ def init(path):
     return {'status':status,'scope':'SYNTHETIC_LOGICAL_EPOCHS','real_orders':0}
 
 def _data(asset_id,version,task_key,spec,receipt,known,effective,until):
+    from .research_evidence import EvidenceSpec
+    if isinstance(spec,EvidenceSpec):raise RegistryError("RESEARCH_CHECK_NOT_ASSET_ADMISSION")
     return {'schema':'df-fr/synthetic-rka-reference/v0.1','contract_ref':CONTRACT_REF,
             'asset_id':asset_id,'asset_version':version,'asset_type':'experiment_result',
             'project_scope':'DF-FR','epistemic_status':'observation','lifecycle_status':'evidenced',

@@ -10,6 +10,7 @@ from . import worker
 from .native_contract import NativeSpec
 from .virtual_contract import VirtualSpec
 from .fast_contract import FastSpec
+from .research_evidence import EvidenceSpec
 
 class BatchError(ValueError):pass
 
@@ -32,13 +33,14 @@ def run(path,worker_id,max_tasks,after=None):
         # Avoid searching the entire history; deterministic bounded page.
         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
-    outcomes=[];attempted=0;last=None
+    outcomes=[];attempted=0;last=None;research_seen=False
     for (key,) in rows[:64]:
         if attempted>=max_tasks:break
         last=key
         try:
             with _open(path,'ro') as db:
                 db.execute('BEGIN');spec,state,_=_load(db,key)
+            if isinstance(spec,EvidenceSpec):research_seen=True
             if state!='PENDING':outcomes.append({'task_key':key,'status':'NO_LONGER_PENDING'});continue
             blocker=dependency(spec)
             if blocker:outcomes.append({'task_key':key,'status':'BLOCKED_DEPENDENCY','reason':blocker});continue
@@ -54,5 +56,5 @@ def run(path,worker_id,max_tasks,after=None):
             # Unknown or failed compute is not a success, and a claimed task is
             # never blindly reclaimed. Retain only structured type, not raw traceback.
             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
-    return {'status':'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+    return {'status':'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}

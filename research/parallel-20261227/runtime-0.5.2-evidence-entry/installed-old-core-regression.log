@@ -1,0 +1,56 @@
+test_admission_idempotent_conflict (test_tasks.Store.test_admission_idempotent_conflict) ... ok
+test_child_crash_after_commit (test_tasks.Store.test_child_crash_after_commit) ... ok
+test_child_crash_before_commit (test_tasks.Store.test_child_crash_before_commit) ... ok
+test_coherent_wrong_fixture_receipt_refused (test_tasks.Store.test_coherent_wrong_fixture_receipt_refused) ... ok
+test_concurrent_same_task (test_tasks.Store.test_concurrent_same_task) ... ok
+test_corrupt_receipt_refused (test_tasks.Store.test_corrupt_receipt_refused) ... ok
+test_corrupt_spec_refused (test_tasks.Store.test_corrupt_spec_refused) ... ok
+test_duplicate_initializers (test_tasks.Store.test_duplicate_initializers) ... ok
+test_init_no_overwrite (test_tasks.Store.test_init_no_overwrite) ... ok
+test_missing_task (test_tasks.Store.test_missing_task) ... ok
+test_persist_and_replay (test_tasks.Store.test_persist_and_replay) ... ok
+test_refused_config_never_admitted (test_tasks.Store.test_refused_config_never_admitted) ... ok
+test_two_branches_distinct (test_tasks.Store.test_two_branches_distinct) ... ok
+test_unknown_store (test_tasks.Store.test_unknown_store) ... ok
+test_corrupt_asset (test_registry.Registry.test_corrupt_asset) ... ok
+test_corrupt_evidence (test_registry.Registry.test_corrupt_evidence) ... ok
+test_corrupt_revocation (test_registry.Registry.test_corrupt_revocation) ... ok
+test_duplicate_and_conflict (test_registry.Registry.test_duplicate_and_conflict) ... ok
+test_evidence_binding (test_registry.Registry.test_evidence_binding) ... ok
+test_future_effective_revocation (test_registry.Registry.test_future_effective_revocation) ... ok
+test_incomplete_evidence (test_registry.Registry.test_incomplete_evidence) ... ok
+test_invalid_revocation_before_evidence (test_registry.Registry.test_invalid_revocation_before_evidence) ... ok
+test_invalid_window (test_registry.Registry.test_invalid_window) ... ok
+test_known_effective_expiry (test_registry.Registry.test_known_effective_expiry) ... ok
+test_late_known_revocation_no_hindsight (test_registry.Registry.test_late_known_revocation_no_hindsight) ... ok
+test_partial_registry_refused (test_registry.Registry.test_partial_registry_refused) ... ok
+test_refuse_esa_at_all_states (test_registry.Registry.test_refuse_esa_at_all_states) ... ok
+test_registry_additive (test_registry.Registry.test_registry_additive) ... ok
+test_require_registry (test_registry.Registry.test_require_registry) ... ok
+test_revocation_idempotence_and_conflict (test_registry.Registry.test_revocation_idempotence_and_conflict) ... ok
+test_wrong_identity (test_registry.Registry.test_wrong_identity) ... ok
+test_coherent_wrong_result (test_worker.Worker.test_coherent_wrong_result) ... ok
+test_concurrent_claim (test_worker.Worker.test_concurrent_claim) ... ok
+test_direct_completed_no_new_claim (test_worker.Worker.test_direct_completed_no_new_claim) ... ok
+test_inflight_sibling_and_stale_result (test_worker.Worker.test_inflight_sibling_and_stale_result) ... ok
+test_no_automatic_reclaim (test_worker.Worker.test_no_automatic_reclaim) ... ok
+test_no_direct_bypass (test_worker.Worker.test_no_direct_bypass) ... ok
+test_process_exits_after_claim_then_explicit_pure_recovery (test_worker.Worker.test_process_exits_after_claim_then_explicit_pure_recovery) ... ok
+test_registered_evidence_from_worker_receipt (test_worker.Worker.test_registered_evidence_from_worker_receipt) ... ok
+test_reopen_and_ack_replay (test_worker.Worker.test_reopen_and_ack_replay) ... ok
+test_wrong_worker_and_generation (test_worker.Worker.test_wrong_worker_and_generation) ... ok
+test_backup_refuses_copy_authority (test_snapshot.Snapshot.test_backup_refuses_copy_authority) ... ok
+test_backup_verify_restore (test_snapshot.Snapshot.test_backup_verify_restore) ... ok
+test_extra_table_not_copied (test_snapshot.Snapshot.test_extra_table_not_copied) ... ok
+test_missing_manifest_refused (test_snapshot.Snapshot.test_missing_manifest_refused) ... ok
+test_no_overwrite (test_snapshot.Snapshot.test_no_overwrite) ... ok
+test_original_continues_copy_remains_snapshot (test_snapshot.Snapshot.test_original_continues_copy_remains_snapshot) ... ok
+test_restore_refuses_runtime_writes (test_snapshot.Snapshot.test_restore_refuses_runtime_writes) ... ok
+test_source_file_unchanged (test_snapshot.Snapshot.test_source_file_unchanged) ... ok
+test_tampered_manifest (test_snapshot.Snapshot.test_tampered_manifest) ... ok
+test_tampered_snapshot (test_snapshot.Snapshot.test_tampered_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 78.540s
+
+OK

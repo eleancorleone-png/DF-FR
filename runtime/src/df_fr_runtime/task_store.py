@@ -16,6 +16,7 @@ from .engine import run_fixture, receipt_matches
 from .native_contract import NativeSpec
 from .virtual_contract import VirtualSpec
 from .fast_contract import FastSpec
+from .research_evidence import EvidenceSpec
 
 APP_ID = 0x44465231
 VERSION = 1
@@ -110,8 +111,9 @@ def _load(db, key):
             raise TaskError('RECEIPT_MISMATCH') from exc
     return spec,state,result
 
-def submit(path, payload, *, _captured_native=False, _captured_virtual=False, _captured_fast=False):
+def submit(path, payload, *, _captured_native=False, _captured_virtual=False, _captured_fast=False, _captured_research=False):
     spec=parse(payload)
+    if isinstance(spec,EvidenceSpec) and not _captured_research:raise TaskError("FIXED_RESEARCH_CAPTURE_REQUIRED")
     if isinstance(spec,NativeSpec) and not _captured_native:raise TaskError('NATIVE_CATALOG_CAPTURE_REQUIRED')
     if isinstance(spec,VirtualSpec) and not _captured_virtual:raise TaskError('VIRTUAL_FIXED_CAPTURE_REQUIRED')
     if isinstance(spec,FastSpec) and not _captured_fast:raise TaskError('FAST_FIXED_CAPTURE_REQUIRED')
@@ -136,6 +138,7 @@ def execute(path,key,*,_test_hook=None):
         spec,state,result=_load(db,key)
         if state=='PENDING' and isinstance(spec,(NativeSpec,VirtualSpec)):raise TaskError('NATIVE_WORKER_REQUIRED')
         if state=='PENDING' and isinstance(spec,FastSpec):raise TaskError('FAST_WORKER_REQUIRED')
+        if state=='PENDING' and isinstance(spec,EvidenceSpec):raise TaskError('RESEARCH_WORKER_REQUIRED')
         if state=='PENDING' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fixture_worker_claims'").fetchone() is not None:
             if db.execute('SELECT 1 FROM fixture_worker_claims WHERE task_key=?',(key,)).fetchone() is not None:
                 raise TaskError('TASK_MANAGED_BY_WORKER')
