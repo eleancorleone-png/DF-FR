@@ -1,0 +1,103 @@
+{
+  "scope": "SR02_SYNTHETIC_ONLY",
+  "seed": 2026122702,
+  "replicas": 384,
+  "steps": 18,
+  "width": 12,
+  "dev": 72,
+  "hold": 128,
+  "noise": 0.32,
+  "cost": 0.04,
+  "reset": 0.15,
+  "floor": 0.2,
+  "budgets": [
+    6,
+    12
+  ],
+  "operators": [
+    [
+      "sign_x",
+      "URA-FSR01-1",
+      [
+        "read",
+        "x"
+      ]
+    ],
+    [
+      "joint_xy",
+      "URA-FSR02-3",
+      [
+        "product",
+        "x",
+        "y"
+      ]
+    ],
+    [
+      "sign_z",
+      "URA-FSR01-1",
+      [
+        "read",
+        "z"
+      ]
+    ],
+    [
+      "placebo_xw",
+      "negative_control",
+      [
+        "product",
+        "x",
+        "w"
+      ]
+    ]
+  ],
+  "policy_assets": [
+    "URA-FSR08-1",
+    "URA-ER07-1",
+    "URA-BSR07-3"
+  ],
+  "worlds": {
+    "aligned": [
+      1,
+      1,
+      1
+    ],
+    "mismatch": [
+      0,
+      0,
+      0
+    ],
+    "returning": [
+      1,
+      0,
+      1
+    ],
+    "alternating": [
+      0,
+      1
+    ],
+    "null": [
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "arms": [
+    "uniform",
+    "correct",
+    "wrong",
+    "static_xy",
+    "adaptive",
+    "flat_adapt",
+    "no_reset",
+    "compact",
+    "placebo",
+    "switch"
+  ],
+  "assets": {
+    "URA-FSR01-1": "f2504c9744c868b3e65cd656ee6fbe3111d633987ba9e77dfaa18a23ba18aa50",
+    "URA-FSR02-3": "0e627424bc6626a9beabba9c6b6d563da22f93bccc80b6b9e3baf0a42c7925c5",
+    "URA-FSR08-1": "893457701f81e181ec4414242eb509ee2c7f09aca7d7eaf6744118468c02fa03",
+    "URA-ER07-1": "410eacf3556d1b283d12e1c61813bd4037d06393489f885a35334bbb709dd9bc",
+    "URA-BSR07-3": "f45afe5dd254d780e574fb76797e516544b395a87dad4647323330955b940e10"
+  }
+}
