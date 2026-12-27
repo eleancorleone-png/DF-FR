@@ -1,0 +1,198 @@
+{
+  "actual_cli": {
+    "blind_reissue_refusal": {
+      "event_id": "u04",
+      "external_dispatches": 0,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "REFUSED_BLIND_REISSUE"
+    },
+    "cancel_duplicate_no_effect": true,
+    "conflict_state": {
+      "available_mock_cash": 922,
+      "conservative_cash_reserve": 78,
+      "events": 3,
+      "external_dispatches": 0,
+      "ledger_effects": 0,
+      "mock_cash_units": 1000,
+      "mock_holding_units": 0,
+      "phase": "UNKNOWN",
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "MOCK_UNKNOWN_HOLD",
+      "synthetic_fee_units": 0,
+      "unknown": true,
+      "unresolved_quantity": 3
+    },
+    "final": {
+      "available_mock_cash": 949,
+      "conservative_cash_reserve": 0,
+      "events": 8,
+      "external_dispatches": 0,
+      "ledger_effects": 1,
+      "mock_cash_units": 949,
+      "mock_holding_units": 2,
+      "phase": "CONFIRMED_CANCELLED_REMAINDER",
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "MOCK_RECONCILED_SCOPED",
+      "synthetic_fee_units": 1,
+      "unknown": false,
+      "unresolved_quantity": 0
+    },
+    "late_mock_partial_reopened": {
+      "available_mock_cash": 923,
+      "conservative_cash_reserve": 26,
+      "events": 7,
+      "external_dispatches": 0,
+      "ledger_effects": 1,
+      "mock_cash_units": 949,
+      "mock_holding_units": 2,
+      "phase": "PARTIAL_UNKNOWN_REMAINDER",
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "MOCK_UNKNOWN_HOLD",
+      "synthetic_fee_units": 1,
+      "unknown": true,
+      "unresolved_quantity": 1
+    },
+    "local_ack_duplicate_no_effect": true,
+    "missing_state": {
+      "available_mock_cash": 922,
+      "conservative_cash_reserve": 78,
+      "events": 2,
+      "external_dispatches": 0,
+      "ledger_effects": 0,
+      "mock_cash_units": 1000,
+      "mock_holding_units": 0,
+      "phase": "UNKNOWN",
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "MOCK_UNKNOWN_HOLD",
+      "synthetic_fee_units": 0,
+      "unknown": true,
+      "unresolved_quantity": 3
+    },
+    "new_risk_refusal": {
+      "capacity_control": {
+        "quantity_1": "ACCEPTED_MOCK",
+        "quantity_4": "REFUSED_FIXTURE_EXPOSURE"
+      },
+      "event_id": "u05",
+      "external_dispatches": 0,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "REFUSED_NEW_RISK_UNKNOWN"
+    },
+    "observed_conflict_mock_evidence": {
+      "event_id": "u03",
+      "external_dispatches": 0,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "HOLD_CONFLICTING_EVIDENCE"
+    },
+    "observed_missing_mock_evidence": {
+      "event_id": "u02",
+      "external_dispatches": 0,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "HOLD_MISSING_EVIDENCE"
+    },
+    "postcommit_local_ack_exit": {
+      "exit_code": 71
+    },
+    "precommit_exit": {
+      "exit_code": 72
+    },
+    "precommit_state_unchanged": true,
+    "same_id_changed_fact": {
+      "exit_code": 2
+    },
+    "unknown_cancel_ack": {
+      "event_id": "u06",
+      "external_dispatches": 0,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "HOLD_CANCEL_ACK_UNKNOWN"
+    },
+    "unknown_cancel_state": {
+      "available_mock_cash": 922,
+      "conservative_cash_reserve": 78,
+      "events": 6,
+      "external_dispatches": 0,
+      "ledger_effects": 0,
+      "mock_cash_units": 1000,
+      "mock_holding_units": 0,
+      "phase": "UNKNOWN_CANCEL",
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "MOCK_UNKNOWN_HOLD",
+      "synthetic_fee_units": 0,
+      "unknown": true,
+      "unresolved_quantity": 3
+    },
+    "unknown_initial_reopened": {
+      "available_mock_cash": 922,
+      "conservative_cash_reserve": 78,
+      "events": 1,
+      "external_dispatches": 0,
+      "ledger_effects": 0,
+      "mock_cash_units": 1000,
+      "mock_holding_units": 0,
+      "phase": "UNKNOWN",
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "status": "MOCK_UNKNOWN_HOLD",
+      "synthetic_fee_units": 0,
+      "unknown": true,
+      "unresolved_quantity": 3
+    }
+  },
+  "base_ref": "425da138",
+  "base_source_sha256": "4ca5ce8fb8112dfebe53bd5b2f4da03e376c1dbb3ee54a68440fefa9c15c876e",
+  "base_unchanged": true,
+  "code_sha256": "d3b05d15094bb16a8b11b6966c1b677ce09bf3638c79aa8afc31b04d85fabc46",
+  "demo_sha256": "db968d059f1ce585e45eb3ccab0e80cb58eea946293900061e5536e0e65ce5dd",
+  "external_dispatches": 0,
+  "frozen_OOS_read": false,
+  "limits": [
+    "Unknown from a predetermined synthetic observation, not from an actual externally submitted request",
+    "No dispatch or authenticated authority, no real network/venue/fills/cancel proof, no timeout-based release",
+    "Known late partial and cancellation are fixed fixture truth; actual external conflicting corrections and identity matching remain unverified",
+    "Local SQLite process pre/postcommit controls are not actual external ACK loss, power loss, distributed authority or real accounting guarantees",
+    "Only one bounded artificial fixture. No production execution readiness, no stage acceptance or real authorization."
+  ],
+  "local_synthetic_db_permissions": "0o600",
+  "local_synthetic_db_sha256": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+  "new_paid_resource": false,
+  "new_strategy_search": false,
+  "real_account_access": false,
+  "real_funds": false,
+  "real_orders": 0,
+  "scope": "One predefined artificial fixture, no external execution. Actual evidence is local process/SQLite only.",
+  "stage_C_real_execution_authorized": false,
+  "status": "SCOPED_ACTUAL_SYNTHETIC_UNKNOWN_RECEIPT_PASS",
+  "test_sha256": "94546425efce45fe357419db41c616c743e8a90e1122d66d4bd0c01a273cc1db",
+  "tests": {
+    "actual_measured_wall_seconds": 22.609,
+    "actual_tests_passed": 11,
+    "corrupted_reserve": "HOLD no repair",
+    "duplicate_two_process": "one confirmed fixed local effect, one replay",
+    "independent_sql_effects": [
+      -51,
+      2,
+      1,
+      1
+    ],
+    "no_arbitrary_router": "invalid fixed step refused",
+    "out_of_order_and_conflicting_id": "denied unchanged",
+    "wrong_DB_identity": "denied unchanged",
+    "wrong_base_pin": "denied before running code or creating DB"
+  }
+}

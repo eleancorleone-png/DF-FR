@@ -1,0 +1,40 @@
+{
+  "command_workdir_relative": "stage-c-mock-unknown-20261227",
+  "demo_independent_of_suite": true,
+  "limits": "Transcribed observed output; not a cryptographically authenticated original stdout file or independent rerun. The unittest-reported duration is not host/total workflow or cost metering. Existing mock status and real execution prohibition unchanged.",
+  "observation": "The suite was actually run separately before the demo. The original command result was retained in this execution conversation, not saved to a standalone stdout file. The lines below are transcribed from the previously observed combined command output, not a newly created raw stdout log. unittest progress/summary is normally stderr.",
+  "observed_combined_output": [
+    "test_01_unknown_persists_no_ledger (__main__.TestUnknown.test_01_unknown_persists_no_ledger) ... ok",
+    "test_02_absence_conflict_not_authority (__main__.TestUnknown.test_02_absence_conflict_not_authority) ... ok",
+    "test_03_late_fact_and_cancel_only_confirmed (__main__.TestUnknown.test_03_late_fact_and_cancel_only_confirmed) ... ok",
+    "test_04_precommit_crash (__main__.TestUnknown.test_04_precommit_crash) ... ok",
+    "test_05_postcommit_local_ack_loss (__main__.TestUnknown.test_05_postcommit_local_ack_loss) ... ok",
+    "test_06_conflicting_id_and_out_of_order (__main__.TestUnknown.test_06_conflicting_id_and_out_of_order) ... ok",
+    "test_07_concurrent_confirmation (__main__.TestUnknown.test_07_concurrent_confirmation) ... ok",
+    "test_08_independent_sql (__main__.TestUnknown.test_08_independent_sql) ... ok",
+    "test_09_tamper_holds (__main__.TestUnknown.test_09_tamper_holds) ... ok",
+    "test_10_base_pin_and_store_identity (__main__.TestUnknown.test_10_base_pin_and_store_identity) ... ok",
+    "test_11_no_freeform_router (__main__.TestUnknown.test_11_no_freeform_router) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 11 tests in 22.609s",
+    "",
+    "OK"
+  ],
+  "observed_command": "DF_FR_C_MOCK_BASE=\"$PWD/../stage-c-mock-20261227/c_mock.py\" python -B test_unknown_mock.py",
+  "observed_exit_code": 0,
+  "observed_outcome": "OK",
+  "observed_tests": 11,
+  "observed_unittest_reported_seconds": 22.609,
+  "previous_receipt_or_source_modified": false,
+  "prior_actual_receipt_sha256": "36860fe6d9bf624861abf506ca55b578fa8b12bd1ea6eeff57b3001c0d71dec1",
+  "rerun_performed": false,
+  "scope": "fixed synthetic UNKNOWN fixture only; add provenance for separate suite execution referenced by prior actual receipt",
+  "source_sha256_readback": {
+    "original_c_mock.py": "4ca5ce8fb8112dfebe53bd5b2f4da03e376c1dbb3ee54a68440fefa9c15c876e",
+    "test_unknown_mock.py": "94546425efce45fe357419db41c616c743e8a90e1122d66d4bd0c01a273cc1db",
+    "unknown_mock.py": "d3b05d15094bb16a8b11b6966c1b677ce09bf3638c79aa8afc31b04d85fabc46"
+  },
+  "standalone_original_stdout_file_available": false,
+  "status": "ADDITIVE_ACTUAL_TEST_EXECUTION_RECEIPT_NO_RERUN"
+}
