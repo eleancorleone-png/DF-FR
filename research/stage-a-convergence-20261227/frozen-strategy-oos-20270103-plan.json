@@ -1,0 +1,43 @@
+{
+  "schema": "DF_FR_FROZEN_NEW_INDEPENDENT_STRATEGY_OOS",
+  "status": "FROZEN_BEFORE_TARGET_NOT_RUN",
+  "freeze_utc": "2026-12-27T00:08:07.789Z",
+  "target_start_utc": "2026-12-27T01:00:00Z",
+  "target_end_utc": "2027-01-03T01:00:00Z",
+  "not_before_scoring_utc": "2027-01-03T03:00:00Z",
+  "prior_development_stop": "1b4f325027f42860216e52c81bb210ceac91bb21",
+  "prior_kraken_fixed_path_ref": "ab66299e4f7e756b2336c9213f6c932ca16e383d",
+  "engine_file_sha256": "f0b4e43a5ba23db658308cb85c573decb990864a7017ca4c4374fae83bc13f7f",
+  "independent_stats_file_sha256": "8603d6e9e6736539c127f0d1749d004f8bc9e33a2146e8d951a365b1a0cf6b6e",
+  "cost_envelope_sha256": "9e1cab3b2a128573f9cfcf40e6888cbf148051b24e8e7681d44a3d72a84c33f2",
+  "assets": [
+    "PF_XBTUSD",
+    "PF_ETHUSD"
+  ],
+  "caps_usd": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "modes": [
+    "relative",
+    "absolute"
+  ],
+  "unchanged_policies": [
+    "trend",
+    "reversion",
+    "static",
+    "cash"
+  ],
+  "decision_cycle_hours": 4,
+  "prior_two_completed_close_warmup_hours": 2,
+  "max_virtual_exposure_ratio": 1,
+  "fee_scenario": "Uniform declared standard fee 0.0005, no account/VIP claim; low capital hypothetical base; upper conservative scenario for larger capital; historical applicable account tier remains UNKNOWN. Dated July9 source and exact current terms must be checked without reading target outcomes.",
+  "funding": "Official absolute hourly rate, row_t period-start interpretation as previously observed; historical timing limitations preserved, no imputation.",
+  "price_proxy": "Unchanged prior adverse price-to-mid envelope applied to trade-open proxy with tick/lot rounding; not actual fill. Stress arm frozen 2× prior envelope, same candidates and time. Separate observed official historical analytics (withdraw only after target) evaluate actual cost-envelope coverage, not strategy sample tuning.",
+  "risk": "Existing risk check, retain all refusals, sampled risk and explicit adverse mark scenario if data supports; no added strategy qualification threshold.",
+  "scope": "Seven-day new time block matches existing week-level observation, 42 fixed four-hour checkpoints per asset; not a new hard duration gate or strong inference. All 64 base and 64 cost stress cases reported; correlated assets and short window, no forced positive winner. Original development no eligible candidate stays so; this evaluates independent fixed policies/baselines without search.",
+  "custody": "Do not access target trade/mark/spot/funding/analytics data or generate target strategy outcomes before the full target end. At scoring, use an independent worker with no development history, fixed code/plan/material only, save exact private raw input, no raw rows public. No selection or tuning after outcome; negative result/coverage gaps preserved. New frozen target excludes previously observed retrospective data. Prior three separate future hypothesis checks remain unchanged.",
+  "formal": "HOLD pending actual result and original independent market/rule/performance/acceptance gates; no real trading."
+}
