@@ -1,0 +1,64 @@
+{
+  "schema": "DF_FR_PARALLEL_RESEARCH_X06A_FREEZE_V1",
+  "scope": "PURE_SYNTHETIC_NOT_STAGE_A",
+  "project_branch": "research/parallel-20261227",
+  "owner_scope_commit": "763d4737853167642a4d5d64ab8e8132c7de6831",
+  "code_sha256": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
+  "numpy_version": "2.3.5",
+  "seed": 2026122706,
+  "replicas_per_world": 32,
+  "worlds": [
+    "NULL",
+    "EDGE"
+  ],
+  "T_each_dev_test_shift": 360,
+  "attempts_per_arm": 240,
+  "capacity": 3,
+  "mechanism_generation": [
+    "random",
+    "perturb"
+  ],
+  "retention": [
+    "topK",
+    "niche"
+  ],
+  "shared_seed_initial_attempts": 30,
+  "rng": "NumPy SeedSequence root spawn 64 then 4 independent substreams; Python random(seed+i*100003) shared proposal random streams",
+  "input_grid": "three integer features uniformly -2..2, exact 125-point comparator grid",
+  "state_transition_probability": 0.1,
+  "state_observation_noise_probability": 0.15,
+  "mechanisms": [
+    "body>0",
+    "delta1>0 AND delta5<0",
+    "abs(delta5)>1"
+  ],
+  "reward": "NULL Gaussian(0,8^2); EDGE 4*(2*b-1)+Gaussian(0,8^2); synthetic units, not financial returns",
+  "shift": "new independent dataset with state->mechanism cyclic one-step permutation, not fed to search",
+  "action": "boolean 0/1 synthetic exposure; cash action=0; score mean exposure*y minus 1 per switch including entry and exit",
+  "ast": "FR015 typed Bool root compatibility subset; bounded depth 4 edges, 31 nodes; explicit integer interpreter, no eval or external packages; no claim DEAP/Pyribs algorithm equivalence",
+  "retention_definition": "common dev-behavior deduplicated immutable evidence pool; active parent and final capacity 3 max; topK by dev mean, niche one per fixed exposure bins [0,1/3), [1/3,2/3), [2/3,1]; empty bins no fill; both arms retain all attempts for evidence; duplicates scored and counted",
+  "primary": "EDGE paired niche-minus-topK averaged across generation factors: exact number of planted truth tables recovered on finite 125-point grid; static deployment mean abstract utility after cost. Co-primary thresholds joint lower bounds >0.25 mechanisms and >0.2 abstract units; 97.5% each paired t intervals (df31, critical 2.3555682821599135; approximate, Bonferroni for 2 primaries); otherwise no joint support. No real-world inference.",
+  "secondary": "generation main effect, retention×generation interaction, dynamic minus static (same frozen pool and observable development conditional scores, recomputed switching costs), shift, null (chance recovery descriptive only). Secondary intervals descriptive; not confirmatory or evidence of market efficacy.",
+  "fixed_endpoint_only": true,
+  "no_esa": true,
+  "no_network": true,
+  "no_market_data": true,
+  "no_frozen_oos_read": true,
+  "real_orders": 0,
+  "source_refs": [
+    "FR015 M12_S0_TYPED_BOOL_V1 at e3f2f8a81adae4eb4a8749d716f9d26f72fa4651/research/financial-lab/DF-FR-015-receipt.json embedded source; no old runpy",
+    "URA X06 e9d8e498, W5 preflight 027538412b76330fb19f76606f45f55a43b39f24",
+    "https://deap.readthedocs.io/en/stable/tutorials/advanced/gp.html",
+    "https://arxiv.org/abs/1504.04909",
+    "https://docs.pyribs.org/en/latest/index.html"
+  ],
+  "limits": [
+    "No implementation comparison to DEAP or pyribs; NumPy bounded pure-integer interpreter compatible with mathematical subset, not legacy data contract byte-for-byte",
+    "Synthetic DGP constructed; truth equality only finite grid, no real mechanism inference; data timestamps abstract 15m decision labels",
+    "Attempts equal, unique evaluations/CPU reported, never equate candidate counts with independent discoveries",
+    "Shared dev trajectory dedup may discard future-distinct ASTs; reported, not claimed equivalence outside development",
+    "Static random arms share exact proposals, topK and niche both contain global best by dev score, hence identical fixed deployment barring ties; perturb interaction may differ",
+    "No license or private data accessed; no result inspection before freeze"
+  ],
+  "status": "FROZEN_BEFORE_EXECUTION"
+}
