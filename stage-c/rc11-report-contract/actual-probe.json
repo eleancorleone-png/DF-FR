@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "name": "CP313.5",
+      "pass": true
+    },
+    {
+      "name": "existing rc11 only",
+      "pass": true
+    },
+    {
+      "name": "pinned METADATA",
+      "pass": true
+    },
+    {
+      "name": "pinned __init__.pyi",
+      "pass": true
+    },
+    {
+      "name": "pinned _libnautilus.cpython-313-x86_64-linux-gnu.so",
+      "pass": true
+    },
+    {
+      "name": "same economics different report and receive not object equal",
+      "pass": true
+    },
+    {
+      "name": "same report identity changed economic fields not equal",
+      "pass": true
+    },
+    {
+      "name": "same raw roundtrip equal",
+      "pass": true
+    },
+    {
+      "name": "explicit economic comparator separates identity from delivery and conflict",
+      "pass": true
+    },
+    {
+      "name": "exact decimal quantity/price/fee",
+      "pass": true
+    },
+    {
+      "name": "external attribution unmapped",
+      "pass": true
+    },
+    {
+      "name": "zero typed fee does not prove known fee",
+      "pass": true
+    },
+    {
+      "name": "missing coverage hold",
+      "pass": true
+    },
+    {
+      "name": "explicit fixed synthetic packet only",
+      "pass": true
+    },
+    {
+      "name": "empty default true, no coverage window",
+      "pass": true
+    },
+    {
+      "name": "missing serialized coverage fields default true/none",
+      "pass": true
+    },
+    {
+      "name": "explicit incomplete report survives conversion",
+      "pass": true
+    },
+    {
+      "name": "mass aggregation retains repeated and conflicting reports",
+      "pass": true
+    },
+    {
+      "name": "aggregate order quantity no individual trade identity",
+      "pass": true
+    },
+    {
+      "name": "generated reconciliation event can lack commission",
+      "pass": true
+    },
+    {
+      "name": "reconciliation event is not a source fill report",
+      "pass": true
+    },
+    {
+      "name": "reconciliation event roundtrip retains null commission",
+      "pass": true
+    },
+    {
+      "name": "account reported flag distinct from calculated",
+      "pass": true
+    },
+    {
+      "name": "account snapshot exact times and balance",
+      "pass": true
+    }
+  ],
+  "external_client_instances": 0,
+  "observations": {
+    "account_reported_flags": [
+      true,
+      false
+    ],
+    "comparison": {
+      "changed_economics_object_equal": false,
+      "changed_economics_tuple_equal": false,
+      "identical_roundtrip_object_equal": true,
+      "same_economics_object_equal": false,
+      "same_economics_tuple_equal": true
+    },
+    "economic_first": [
+      "MOCK-001",
+      "COUPON.MOCK",
+      "O1",
+      "T1",
+      101,
+      "BUY",
+      "2.125",
+      "12.345",
+      "0.07",
+      "USD"
+    ],
+    "generated_commission": null,
+    "generated_reconciliation": true,
+    "mass": {
+      "actual_coverage": "UNKNOWN",
+      "default_lookback": null,
+      "default_reports_complete": true,
+      "explicit_incomplete": true,
+      "legacy_lookback": null,
+      "legacy_reports_complete": true,
+      "retained_reports": 3
+    }
+  },
+  "production_compatibility": "NOT_PROVEN",
+  "real_data": false,
+  "real_funds": false,
+  "real_orders": 0,
+  "scope": "ARTIFICIAL_EXISTING_RESEARCH_RC11_ONLY",
+  "status": "PASS_SCOPED_RC11_ARTIFICIAL_TYPES_ONLY",
+  "v1_compatibility": "NOT_RUN"
+}

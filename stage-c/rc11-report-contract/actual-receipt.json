@@ -1,0 +1,25 @@
+{
+  "status": "PASS_SCOPED_RC11_ARTIFICIAL_TYPES_ONLY",
+  "source_commit": "b836e659ad693a064d96042cc3ca6757ffd0a418",
+  "main_runs": 1,
+  "actual_exit": 0,
+  "actual_stderr_bytes": 0,
+  "actual_sha256": "4e602fae97d5140b8914c40f495e6467d734de5870cdec3fdcdaaffa453fd30b",
+  "actual_size_bytes": 3316,
+  "checks": 24,
+  "checks_passed": 24,
+  "existing_runtime": "2.0.0rc11 CP3.13.5",
+  "new_installs": 0,
+  "external_client_instances": 0,
+  "real_data": false,
+  "real_orders": 0,
+  "real_funds": false,
+  "v1_compatibility": "NOT_RUN",
+  "production_compatibility": "NOT_PROVEN",
+  "actual_venue_report_coverage": "UNKNOWN",
+  "limits": [
+    "Fixed artificial type construction and explicit comparator; no live client or economic journal.",
+    "No claims of production idempotence, actual external source facts, or real order/exception handling.",
+    "Same economic values and delivery identity differ; compare confirmed source semantics, not object equality."
+  ]
+}
