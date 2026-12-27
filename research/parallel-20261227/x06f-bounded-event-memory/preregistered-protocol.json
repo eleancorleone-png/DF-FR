@@ -1,0 +1,63 @@
+{
+  "schema": "DF_FR_X06F_BOUNDED_EVENT_MEMORY_V1",
+  "status": "PREREGISTERED_NO_MAIN",
+  "question": "Does a bounded expiry on event-triggered intent, versus same-gate unbounded latch, improve selected net synthetic marked return on an independent short-lived mechanism without materially increasing drawdown? Expanded representability is not economic efficacy.",
+  "sources": {
+    "prior_commit": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+    "prior_prepared_part_blob": "4177cb3563ef14662536737909fc53432cf06b01",
+    "prior_prepared_part_sha256": "d185db4ee0ad83fdf3b8e12b12df56fe2181020d4f51d152d65ce297d4dea795",
+    "prior_prepared_gzip_sha256": "c505e304e74a705a5cecda09ae4ae40fe4efeca93079261016c79aa73c46ee85",
+    "prior_prepared_raw_sha256": "e792760addd2d3b667ce49bbb0dceb11e25a108c4c517646645176f0da870c61",
+    "prior_prepared_raw_bytes": 143741,
+    "typed_generator_sha256": "d42eefe3f81c12aa11217011296ee11f71ef05f08d3ec74f8cb7762c5c79e168",
+    "fast_sha256": "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+    "native_sha256": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+    "native_ref": "9509af9f5bc81c282e65b7a85913d199cae3653a/runtime/src/df_fr_runtime/legacy/fr032_native.py",
+    "deps": {
+      "numpy": "2.3.5",
+      "deap": "1.4.3",
+      "nautilus_trader": "2.0.0rc11"
+    }
+  },
+  "candidate": {
+    "cohort": "Prior synthetic generation 48 attempts, 30 ACCEPTED, 18 DUPLICATE, 0 rejected. Read only accepted AST/id/lineage validated under unchanged grammar; do not use old returns, scores, outcomes, or regenerate GP.",
+    "pairs": "All 30×29=870 distinct ordered pairs; sort by SHA256 UTF8 'X06F-PAIR-20261227|'+entryId+'|'+exitId, then entryId,exitId. First48; identical pair order each method, no refills, no score-based pair creation.",
+    "arms": {
+      "MEMORYLESS": "At every valid bar target E and not X; no temporal state.",
+      "LATCH": "On flat intent, E rising edge can enter; X overrides at any time; hold until X; no re-entry same exit bar.",
+      "EXPIRING": "Same as LATCH except active intent expires at t_entry+12, entry active t_entry through t_entry+11. No re-entry on expiry bar, next entry requires newly observed rising E; no age reset on repeated E; X overrides expiry and entry."
+    },
+    "state": "Per path reset flat with previous E=False; first 5 signals None and both gates None, no state updates; after warmup both exact bool. State is target intent only; actual fills/cash/positions separate in unchanged engine. Native output bool, warmup None only. No arbitrary code, no account-dependent state. LATCH only one Boolean memory; EXPIRE bounded age 0..11."
+  },
+  "mechanisms": {
+    "path": "120 minute bars, 3 blocks of40. START=1735862400000. All blocks reset close at 1000 at local t=0; open previous global close (first open 1000), H=max(O,C)+1, L=min(O,C)-1, volume3125, exact original clocks. At each block choose using independent deterministic Python Random seeded by path seed: local event e=7+randrange(3); sign from {−1,+1}; amplitude 8+randrange(3); delay 7+randrange(3); short_len 3+randrange(3); long_len 10+randrange(3); speed 1+randrange(2); nullsign independent fair ±1. All variables drawn in all worlds, no reroll. c=1000 through t<e; at e c+=sign*amp, remains until drift start e+delay. Drift begins at e+delay, increments speed*driftsign for duration L, then increments opposite for L short or min(4,L) persistent, capped by local t<39; local t=39 reset exactly 1000. All close/open guaranteed 900..1100 without clip; hard refuse on violation. No latent variables exposed; event and reset constructed artificial. Reset jump may trade, included. Paths share random draws across worlds for matched contrasts; not independent across worlds.",
+    "worlds": {
+      "ALIGNED": "short_len, marker sign drift, mean-reversing following drift; expiring may benefit by construction, not assured.",
+      "PERSISTENT_MISMATCH": "long_len, marker sign drift, only four reversal increments before reset and potentially shortened by t39; expiry can miss gains.",
+      "NULL_MARKER": "short_len, drift from independent nullsign, event independent of direction; not claim absence of every price predictability."
+    },
+    "seeds": {
+      "dev_aligned": "202612278000..202612278015",
+      "test_all_worlds": "202612279000..202612279015"
+    },
+    "no_new_data": true
+  },
+  "evaluation": {
+    "cost": "Unmodified FR040 state/step and FR032 native original fee/spread/sizing/depth, price consumption/persistent limits, marked residual inventory. No forced terminal fill/liquidation. Same 14 integer fields. No pressure profitability gate.",
+    "budget": "3 arms×48 pair×16 dev aligned×120=276480 candidate bar evaluations; cash 16×120 separately. Each gate shared and dual validated for each path. Dev all slots scored, even duplicates, no effective-slot refills; report structural/intent behavior unique and no mixed-intent. Test only selected one/cash per arm each 3 worlds×16×120=17280 candidate bar evaluations, plus cash 5760 separately. Native selected/cash fixed test replicate index0 each world, <=9 dedup by equal path & signal hash (arm mappings retained), no rerank. Include full native-captured fast ledgers from existing test computation, no repeated main calc.",
+    "dev_select": "Eligible mean net marked return >0 and maximum path drawdown <=0.02, no each path profitable rule. Exact fractions, rank by larger mean return then smaller max DD then lower total orders then lexicographic pair ID; cash if none. Report risk fail/nonpositive separately. Freeze selection write once before test path construction.",
+    "primary": "ALIGNED test EXPIRING minus LATCH on 16 paired independent seed paths. Mean and approximate paired t95 (df15 critical2.131449545559323); lower >=0.00001 and max DD(EXPIRING)−max DD(LATCH)<=0.0005; if both cash NO_ACTIVE_COMPARISON else SUPPORTED_SCOPED if both thresholds and native verification pass, otherwise NOT_SUPPORTED or HOLD_NATIVE; report exact mean, interval and risk. MEMORYLESS and mismatched/null diagnostics, no inferential claims for latter. No reranking/threshold adjustment.",
+    "retention": "Dev per-slot per-path summaries and intent/ledger digests, unique counts, no full unselected ledgers; selected test per-path summaries, full ledgers for fixed native cases only. Distinguish actual execution vs target, fee/order/fill/zero/partial, residual inventory, net mark and DD; independent native verifies only <=9 fixed cases and cannot establish actual finance."
+  },
+  "controls": [
+    "Strict gate Boolean/warmup rejection; entry rising edge/exit precedence, expiry exactly 12 bars and no same-bar re-entry, no age reset; no entry on sustained E after expiry; same present E/X different history yields different LATCH/EXPIRING intent; future suffix cannot alter prior prefix.",
+    "FR040/FR015 same valid gate sequence across selected fixed synthetic toy OHLC; kernel warmup and cash identity, no change to actual ledger state; artificial path domain/clock no clipping. Main candidate/scene seeds untouched by toy controls."
+  ],
+  "limits": [
+    "No new market data, real trade, account, fee or frozen sample, no changes to formal DSL/PRD/ESA/strategy pool.",
+    "Temporal contract extends research-only target intent, not actual held position or stop/exit guarantee.",
+    "Existing R42/MSC03/D0 switching or hysteresis not rerun; finite age expiry tests new expressiveness.",
+    "Sutton et al temporal options DOI:10.1016/S0004-3702(99)00052-1; Garleanu-Pedersen NBER w15205 signal decay; not implementing RL or proving market effect.",
+    "Standalone split prepare/native reuse original fixed engine, not new persistent worker qualification; future integration only if evidence warrants."
+  ]
+}

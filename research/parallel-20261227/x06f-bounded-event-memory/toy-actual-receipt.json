@@ -1,0 +1,29 @@
+{
+  "status": "PASS_ACTUAL_FULL_NO_MARKET_TOY_IN_MEMORY",
+  "source_sha256": "8b9b23c4a472f09397b19d568b4c16919294b78dde1382d495cf62eab786b75e",
+  "protocol_sha256": "1b719358fbec2e6ec12e67225f6dfc77f6463aef7f5712e7d0782e669606eb37",
+  "numpy_version": "2.3.5",
+  "deap_version": "1.4.3",
+  "pinned_prior_sources": [
+    "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+    "d42eefe3f81c12aa11217011296ee11f71ef05f08d3ec74f8cb7762c5c79e168"
+  ],
+  "exit_code": 0,
+  "actual_stdout": {
+    "actual_main_runs": 0,
+    "exit_precedence": true,
+    "expiry_active_bars": 12,
+    "expiry_same_bar_edge_rejected": true,
+    "future_prefix": true,
+    "native_cases": 0,
+    "new_edge": true,
+    "no_reentry_without_rise": true,
+    "old_kernel_cash": true,
+    "path_domain_cases": 3,
+    "representability": true,
+    "status": "PASS_SCOPED_NO_MARKET_EVENT_MEMORY_CONTROLS",
+    "typed_and_warmup_refusal": true,
+    "typed_gate_differential": true
+  },
+  "scope": "Actual in-memory full toy control using pinned existing installed originals; no generation or dev/test candidate/main/native, no market data. An earlier scoped pure + fast test lacked DEAP; intact known venv provided exact DEAP without install."
+}
