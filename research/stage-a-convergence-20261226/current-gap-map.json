@@ -101,9 +101,9 @@
     },
     {
       "id": "M7",
-      "status": "SCOPED_1_2_COLD_COMPLETE_4_PAIR_RUNNING_FORMAL_HOLD",
-      "observed": "Actual prior 100×120804 native runs; no repeat just for speed. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet. First matched cold pass actually completed 100/100 in 624.59s incl 53,218 independent checks, 0/8,743 cache pages resident before run. Second pass 12/100 exact; execution transport disconnected, final summary absent; private results recovered and verified. Isolated two-worker cold complete 100/100, 359.27s including 53218 checks, zero resident pages before pass, prior results exact; observed 1.74x ratio across sessions, not controlled causal speedup.",
-      "remaining": "Three actual complete four-worker cold/warm pairs, numeric evaluation and original independent formal market acceptance separate.",
+      "status": "SCOPED_1_2_COLD_AND_4_PAIR_1_COMPLETE_PAIR_2_RUNNING_FORMAL_HOLD",
+      "observed": "Actual prior 100×120804 native runs; no repeat just for speed. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet. First matched cold pass actually completed 100/100 in 624.59s incl 53,218 independent checks, 0/8,743 cache pages resident before run. Second pass 12/100 exact; execution transport disconnected, final summary absent; private results recovered and verified. Isolated two-worker cold complete 100/100, 359.27s including 53218 checks, zero resident pages before pass, prior results exact; observed 1.74x ratio across sessions, not controlled causal speedup. First four-worker cold 213.27s and warm 277.63s, 100/100 each, exact fixed outputs, same 53218 checks, cold 0 and warm 8743 actual resident pages. Warm slowdown preserved.",
+      "remaining": "Two actual four-worker cold/warm pairs and original independent formal market acceptance separate.",
       "refs": [
         "f6450db1bbe530d4aab4890c4f83ce6c8c7866f6",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
@@ -111,14 +111,15 @@
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
         "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
         "dfe283e148f494e669a9539c1cabafbe45926c66",
-        "97442fc10ca98806705ee0735922b3b4876f8f01"
+        "97442fc10ca98806705ee0735922b3b4876f8f01",
+        "481735ef77208be6f9441a795d1ce91bbad89964"
       ]
     },
     {
       "id": "M8",
-      "status": "SCOPED_1_2_COLD_COMPLETE_4_PAIR_RUNNING_FORMAL_HOLD",
-      "observed": "Prior 1/2/4 native exact, four catalog 100 workloads exact; actual local checkpoint recovery and no dup. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet. First matched cold pass actually completed 100/100 in 624.59s incl 53,218 independent checks, 0/8,743 cache pages resident before run. Second pass 12/100 exact; execution transport disconnected, final summary absent; private results recovered and verified. Isolated two-worker cold complete 100/100, 359.27s including 53218 checks, zero resident pages before pass, prior results exact; observed 1.74x ratio across sessions, not controlled causal speedup.",
-      "remaining": "Three actual complete four-worker cold/warm pairs, numeric evaluation and original independent formal market acceptance separate.",
+      "status": "SCOPED_1_2_COLD_AND_4_PAIR_1_COMPLETE_PAIR_2_RUNNING_FORMAL_HOLD",
+      "observed": "Prior 1/2/4 native exact, four catalog 100 workloads exact; actual local checkpoint recovery and no dup. Exact original historical provider source from fixed revision recovered, generated hourly inputs, sparse native baseline, 120804 dense gzip, native Parquet catalog manifest and canonical digest all identical; original 100 outputs privately recovered. Same-loader full matched actual run started, first pass confirmed output. Eight planned actual passes: 1/2 cold, 4 cold/warm three pairs, per-file non-privileged advisory plus actual mincore residency, same full independent audit and result preservation. No numerical performance result yet. First matched cold pass actually completed 100/100 in 624.59s incl 53,218 independent checks, 0/8,743 cache pages resident before run. Second pass 12/100 exact; execution transport disconnected, final summary absent; private results recovered and verified. Isolated two-worker cold complete 100/100, 359.27s including 53218 checks, zero resident pages before pass, prior results exact; observed 1.74x ratio across sessions, not controlled causal speedup. First four-worker cold 213.27s and warm 277.63s, 100/100 each, exact fixed outputs, same 53218 checks, cold 0 and warm 8743 actual resident pages. Warm slowdown preserved.",
+      "remaining": "Two actual four-worker cold/warm pairs and original independent formal market acceptance separate.",
       "refs": [
         "b1e8ec4fe9517a601b01e06639c663f4fcf1d613",
         "8b37e200eadff5d067ec4ffe69b9d384da036d0e",
@@ -126,7 +127,8 @@
         "3acb2a67209ef7cb540de9a0c5119ea081d778e8",
         "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
         "dfe283e148f494e669a9539c1cabafbe45926c66",
-        "97442fc10ca98806705ee0735922b3b4876f8f01"
+        "97442fc10ca98806705ee0735922b3b4876f8f01",
+        "481735ef77208be6f9441a795d1ce91bbad89964"
       ]
     },
     {
@@ -195,7 +197,7 @@
   "qualified_strategies": 0,
   "real_orders": 0,
   "raw_rows_public": 0,
-  "next_independent_work": "Two-worker matched cold completed, four-worker pair1 started, preserve original scope and existing single-cold evidence. Independent OOS only after Jan3; prediction target observations after Dec28. Remaining seven-domain console integration and declared market contract.",
+  "next_independent_work": "First four-worker pair complete, second genuinely started. Preserve retained 1/2 cold group and independent future OOS freeze; remaining two original pairs, console integration and market scope, no strategy expansion.",
   "convergence_classification": {
     "required_delivery": [
       "Original M9/M11 formal comprehensive review (bounded real program backend, integrated negatives, private robotically controlled owner console and dynamic arena verified)",
