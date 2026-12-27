@@ -1,0 +1,20 @@
+{
+  "actual_capture_read_at": "2026-12-27T10:53:31.519439Z",
+  "actual_read_at": "2026-12-27T10:53:31.446842Z",
+  "base_projection_commit": "eaa80b726caa03fe68f91d69496bbf5c2f5a2434",
+  "base_projection_sha256": "a8c6ae7125d2fea4a93f1c0f37f7eb5b017d331b5639b74a941c3c7569786ec1",
+  "capture_checkpoint_sha256": "f472940bdfa6e7b6902719de29801d50dee12325781b409609d755b38eff1941",
+  "capture_source_rows": 9,
+  "five_task_details": 5,
+  "formal_B": "HOLD",
+  "new_market_requests": 0,
+  "no_worker_or_consume": true,
+  "old_projection_equal_except_version_read_at": true,
+  "post1_projection_bytes": 24816,
+  "post1_projection_sha256": "db452c30ebbeff00593f32386376ea02a5cb0aa3083a96e6e22790b98aaef138",
+  "real_orders": 0,
+  "repaired_runtime_commit": "068d84867c85236e844427370e843b2d33d9061d",
+  "runtime_version": "0.5.11.post1",
+  "source_task_checkpoint_bytes_unchanged": true,
+  "status": "PASS_SCOPED_REPAIRED_POST1_ACTUAL_OWNER_PROJECTION"
+}
