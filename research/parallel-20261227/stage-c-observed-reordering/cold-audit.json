@@ -1,0 +1,45 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_REORDER_RECOVERY",
+  "actual_receipt_sha256": "d6394b6f9c4c0b44b78b5ddeebefd435cc2a595a6ac5168545bd9a95f7f9d075",
+  "actual_result_sha256": "fd2bb508c7073f09e18c8be8340a6b29dc4f8fd90d765fa51d7b0844cef3fd61",
+  "review": "Independent fixed-source pin and artifact checks plus immutable read-only of copied synthetic database, not original DB or worker reexecution",
+  "observed_order": [
+    "u08",
+    "u07"
+  ],
+  "applied_order": [
+    "u07",
+    "u08"
+  ],
+  "same_database": true,
+  "separate_transactions": true,
+  "observation_append_only": true,
+  "application_status_derived_from_committed_event_and_hash": true,
+  "actual_original_source_pins_match": true,
+  "original_db_claim": "author before-after hash matches; cold review did not read original DB",
+  "ledger": {
+    "rows": 1,
+    "event_id": "u07",
+    "cash_delta": -51,
+    "holding_delta": 2,
+    "fee": 1
+  },
+  "final": {
+    "cash": 949,
+    "holding": 2,
+    "remainder": 0,
+    "reserve": 0
+  },
+  "fault_exit_codes": [
+    82,
+    81,
+    72,
+    71
+  ],
+  "actual_commands": 21,
+  "actual_tests_passed": 6,
+  "actual_tests_failed": 0,
+  "scope": "bounded fixed synthetic two-fact observation/application; no multiple writer concurrency, external causality, authenticated venue, real orders or production claims",
+  "frozen_oos_read": false,
+  "real_orders": 0
+}

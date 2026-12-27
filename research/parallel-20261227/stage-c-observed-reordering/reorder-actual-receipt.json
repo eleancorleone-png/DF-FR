@@ -1,0 +1,297 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_OBSERVATION_REORDER_RECOVERY__REAL_EXTERNAL_HOLD",
+  "fixed_review_commit": "0d63be3131612a20e2106933b7131406edbcc89c",
+  "source_readback": {
+    "stage-c/DF-FR-STAGE-C-PRD-DRAFT.md": {
+      "git_blob": "22dfc48a37310156177cb144687911cb65a2b8c8"
+    },
+    "stage-c/mock/c_mock.py": {
+      "git_blob": "3514f1608d18a918efe7354a266bc2c6e29f1c10",
+      "sha256": "4ca5ce8fb8112dfebe53bd5b2f4da03e376c1dbb3ee54a68440fefa9c15c876e"
+    },
+    "stage-c/mock-unknown/unknown_mock.py": {
+      "git_blob": "65e3041866ba438d25e744fdc4c4f473efbf18cf",
+      "sha256": "d3b05d15094bb16a8b11b6966c1b677ce09bf3638c79aa8afc31b04d85fabc46"
+    },
+    "stage-c/ledger-binding/bound_ledger.py": {
+      "git_blob": "1604055f239570997ca529e04ac35a44b3409329",
+      "sha256": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7"
+    },
+    "stage-c/ledger-contract/ledger_mock.py": {
+      "git_blob": "242a853dda04a4adca4098af1b263cfa44b1caf9",
+      "sha256": "82135d92e8257dae48a5e2d10b336a5dd954472da5d930de2b008f6ce727c837"
+    },
+    "stage-c/common-contract/mock_contract.py": {
+      "git_blob": "be44c6320ae87864a2c5b6874dd218726b2aba06",
+      "sha256": "d3b7a5f14273b1dd7354c4310cbd7c2b2c2708bd3555c001f53fb19ca86fc552"
+    },
+    "stage-c/observability/mock_observation.py": {
+      "git_blob": "dd3d57fe46d7ed2410011b663254d72b76254dee",
+      "sha256": "c6897a855dbe159c60aee1affefc9db9fbbf7b2c46d22e0482ac5b177e25ac74"
+    }
+  },
+  "original_engine_bytes_unchanged": true,
+  "actual": {
+    "status": "PASS_SCOPED_OBSERVATION_REORDER_RECOVERY",
+    "original_unknown_db_sha256_before_after": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+    "new_fixture_sha256": "f09c5adaf021126949c6baf2296f11a2266b14367f629a49a6a8b220f63ad794",
+    "before": {
+      "applied_count": 0,
+      "external_dispatches": 0,
+      "next_ready": null,
+      "observation_order": "LOGICAL_LOCAL_ARRIVAL_SEQUENCE_ONLY",
+      "observations": [],
+      "observed_count": 0,
+      "original_state": {
+        "available_mock_cash": 922,
+        "conservative_cash_reserve": 78,
+        "events": 6,
+        "external_dispatches": 0,
+        "ledger_effects": 0,
+        "mock_cash_units": 1000,
+        "mock_holding_units": 0,
+        "phase": "UNKNOWN_CANCEL",
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+        "status": "MOCK_UNKNOWN_HOLD",
+        "synthetic_fee_units": 0,
+        "unknown": true,
+        "unresolved_quantity": 3
+      },
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_SYNTHETIC_OBSERVATION_RECOVERY_ONLY",
+      "status": "HOLD_UNRESOLVED_MOCK"
+    },
+    "out_of_order_waiting": {
+      "applied_count": 0,
+      "external_dispatches": 0,
+      "next_ready": null,
+      "observation_order": "LOGICAL_LOCAL_ARRIVAL_SEQUENCE_ONLY",
+      "observations": [
+        {
+          "arrival_seq": 1,
+          "body_sha": "99da42a23059f0c12bf8c99ed4e8e4b2491cde0eb3e8d595a7fc1c302cfee012",
+          "disposition": "OBSERVED_WAITING_PREDECESSOR",
+          "event_id": "u08",
+          "fixed_application_seq": 8
+        }
+      ],
+      "observed_count": 1,
+      "original_state": {
+        "available_mock_cash": 922,
+        "conservative_cash_reserve": 78,
+        "events": 6,
+        "external_dispatches": 0,
+        "ledger_effects": 0,
+        "mock_cash_units": 1000,
+        "mock_holding_units": 0,
+        "phase": "UNKNOWN_CANCEL",
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+        "status": "MOCK_UNKNOWN_HOLD",
+        "synthetic_fee_units": 0,
+        "unknown": true,
+        "unresolved_quantity": 3
+      },
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_SYNTHETIC_OBSERVATION_RECOVERY_ONLY",
+      "status": "HOLD_UNRESOLVED_MOCK"
+    },
+    "both_observed_before_apply": {
+      "applied_count": 0,
+      "external_dispatches": 0,
+      "next_ready": "u07",
+      "observation_order": "LOGICAL_LOCAL_ARRIVAL_SEQUENCE_ONLY",
+      "observations": [
+        {
+          "arrival_seq": 1,
+          "body_sha": "99da42a23059f0c12bf8c99ed4e8e4b2491cde0eb3e8d595a7fc1c302cfee012",
+          "disposition": "OBSERVED_WAITING_PREDECESSOR",
+          "event_id": "u08",
+          "fixed_application_seq": 8
+        },
+        {
+          "arrival_seq": 2,
+          "body_sha": "dd29c69f7947d444c9958dec74a70f0e641e28ea2ee3acd0a5bceb9152ba5cfb",
+          "disposition": "OBSERVED_READY",
+          "event_id": "u07",
+          "fixed_application_seq": 7
+        }
+      ],
+      "observed_count": 2,
+      "original_state": {
+        "available_mock_cash": 922,
+        "conservative_cash_reserve": 78,
+        "events": 6,
+        "external_dispatches": 0,
+        "ledger_effects": 0,
+        "mock_cash_units": 1000,
+        "mock_holding_units": 0,
+        "phase": "UNKNOWN_CANCEL",
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+        "status": "MOCK_UNKNOWN_HOLD",
+        "synthetic_fee_units": 0,
+        "unknown": true,
+        "unresolved_quantity": 3
+      },
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_SYNTHETIC_OBSERVATION_RECOVERY_ONLY",
+      "status": "HOLD_UNRESOLVED_MOCK"
+    },
+    "postcommit_reopen": {
+      "applied_count": 1,
+      "external_dispatches": 0,
+      "next_ready": "u08",
+      "observation_order": "LOGICAL_LOCAL_ARRIVAL_SEQUENCE_ONLY",
+      "observations": [
+        {
+          "arrival_seq": 1,
+          "body_sha": "99da42a23059f0c12bf8c99ed4e8e4b2491cde0eb3e8d595a7fc1c302cfee012",
+          "disposition": "OBSERVED_READY",
+          "event_id": "u08",
+          "fixed_application_seq": 8
+        },
+        {
+          "arrival_seq": 2,
+          "body_sha": "dd29c69f7947d444c9958dec74a70f0e641e28ea2ee3acd0a5bceb9152ba5cfb",
+          "disposition": "APPLIED_FROM_ORIGINAL_COMMIT",
+          "event_id": "u07",
+          "fixed_application_seq": 7
+        }
+      ],
+      "observed_count": 2,
+      "original_state": {
+        "available_mock_cash": 923,
+        "conservative_cash_reserve": 26,
+        "events": 7,
+        "external_dispatches": 0,
+        "ledger_effects": 1,
+        "mock_cash_units": 949,
+        "mock_holding_units": 2,
+        "phase": "PARTIAL_UNKNOWN_REMAINDER",
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+        "status": "MOCK_UNKNOWN_HOLD",
+        "synthetic_fee_units": 1,
+        "unknown": true,
+        "unresolved_quantity": 1
+      },
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_SYNTHETIC_OBSERVATION_RECOVERY_ONLY",
+      "status": "HOLD_UNRESOLVED_MOCK"
+    },
+    "final": {
+      "applied_count": 2,
+      "external_dispatches": 0,
+      "next_ready": null,
+      "observation_order": "LOGICAL_LOCAL_ARRIVAL_SEQUENCE_ONLY",
+      "observations": [
+        {
+          "arrival_seq": 1,
+          "body_sha": "99da42a23059f0c12bf8c99ed4e8e4b2491cde0eb3e8d595a7fc1c302cfee012",
+          "disposition": "APPLIED_FROM_ORIGINAL_COMMIT",
+          "event_id": "u08",
+          "fixed_application_seq": 8
+        },
+        {
+          "arrival_seq": 2,
+          "body_sha": "dd29c69f7947d444c9958dec74a70f0e641e28ea2ee3acd0a5bceb9152ba5cfb",
+          "disposition": "APPLIED_FROM_ORIGINAL_COMMIT",
+          "event_id": "u07",
+          "fixed_application_seq": 7
+        }
+      ],
+      "observed_count": 2,
+      "original_state": {
+        "available_mock_cash": 949,
+        "conservative_cash_reserve": 0,
+        "events": 8,
+        "external_dispatches": 0,
+        "ledger_effects": 1,
+        "mock_cash_units": 949,
+        "mock_holding_units": 2,
+        "phase": "CONFIRMED_CANCELLED_REMAINDER",
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+        "status": "MOCK_RECONCILED_SCOPED",
+        "synthetic_fee_units": 1,
+        "unknown": false,
+        "unresolved_quantity": 0
+      },
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_SYNTHETIC_OBSERVATION_RECOVERY_ONLY",
+      "status": "RECONCILED_FIXED_MOCK_ONLY"
+    },
+    "independent_sql": {
+      "observation_order": [
+        [
+          "u08"
+        ],
+        [
+          "u07"
+        ]
+      ],
+      "application_order": [
+        [
+          "u07"
+        ],
+        [
+          "u08"
+        ]
+      ],
+      "ledger": [
+        [
+          "u07",
+          -51,
+          2,
+          1
+        ]
+      ],
+      "state": [
+        949,
+        2,
+        0,
+        0
+      ]
+    },
+    "observation_precommit_exit": 82,
+    "observation_postcommit_exit": 81,
+    "ledger_precommit_exit": 72,
+    "ledger_postcommit_exit": 71,
+    "duplicate_and_conflict_no_effect": true,
+    "zero_actual_external_dispatch": true
+  },
+  "actual_cli_command_count": 21,
+  "actual_tests": {
+    "methods": 6,
+    "passed": 6,
+    "failed": 0,
+    "wall_seconds_unittest": 2.258
+  },
+  "artifact_sha256": {
+    "README.md": "df9d951514060962460b26ff386825836fc443feef0eec1299bfb067078c4aae",
+    "reorder_adapter.py": "544c5632760cffbc1839edb6df891f02d029c0461fa6700b491048844637d356",
+    "run_demo.py": "6904d55b6332d22300a2519a7ed8f9929abd79300c757088b535187ed1a3e4cc",
+    "test_reorder.py": "0f1d0acbd0b32bdf34a203695d0688b7a51389f6dd081c9887c83a0500b39749",
+    "actual-result.json": "fd2bb508c7073f09e18c8be8340a6b29dc4f8fd90d765fa51d7b0844cef3fd61",
+    "actual-commands.jsonl": "15b361a9a044e03936e347e821024598bdf326332d348ccc83b37eb1521e91d7",
+    "tests-actual.txt": "bf2556c54a9489f7ddc9ae1bd14883a0f67a9cd0df0671c83f638a061f1a2da8"
+  },
+  "boundary": [
+    "Fixed dummy facts only; one local synthetic DB augmented with an append-only observation table. Original unknown mock single writer retains exact previous ledger logic, no separate state machine or transport.",
+    "Observed cancel ahead of partial is stored but not applied; original verified reserve stays until dependencies recognized. On postcommit loss resume from exact committed original row, not an extra acknowledgement.",
+    "Source observation ordering is a logical arrival sequence only. This is confined single-process/subprocess synthetic trajectory; not concurrent-writer isolation, actual venue truth or distributed execution authority. Old fixture prefix six events reused solely setup.",
+    "Original prior source and DB unchanged; no new service, real account, actual API/credentials/orders/fees, no original PC, frozen OOS, real data, live Site or PRD changes. No GitHub write."
+  ]
+}
