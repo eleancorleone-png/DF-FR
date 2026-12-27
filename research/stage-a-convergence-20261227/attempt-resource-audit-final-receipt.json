@@ -1,0 +1,161 @@
+{
+  "fast_fixed_engineering_load": {
+    "actual_pass_wall_s": 57.058885476999876,
+    "billing": "UNKNOWN",
+    "candidate individual latency": "NOT_MEASURED_VECTOR_BATCH",
+    "candidate_events": 779220000,
+    "complete_repeated_path_executions": 6000,
+    "completed_passes": 6,
+    "distinct_paths_per_pass": 1000,
+    "fee_arm_computations": 1558440000,
+    "sampled_peak_rss_kib": 155216
+  },
+  "historical_development": {
+    "actual_parameter_points": 1000,
+    "both_cost_negative_points": 903,
+    "distinct_paths": 943,
+    "economic_independent_test_count": "UNKNOWN",
+    "eligible": 0,
+    "high_cost_positive": 0,
+    "hysteresis_positive_both": 0,
+    "low_cost_only_positive_points": 97,
+    "matched_hysteresis_points": 1000,
+    "old_full_file_loading_prevents_proven_custody": true,
+    "old_outer_test_scored_events": 0,
+    "old_outer_validation_scored_events": 0
+  },
+  "independent_arithmetic_checks": 34,
+  "integrated_backend": {
+    "complete_job_receipts": 2,
+    "control_financial_effects": 0,
+    "events": 22752,
+    "expected_controls": 7,
+    "independent_checks": 64704,
+    "intentional_failed_job_committed": 0,
+    "market_fee_conditional_records": 336,
+    "market_fee_unknown_or_outside_scope_records": 912,
+    "prior_two_actual_run_wall_s": [
+      7.529820801999961,
+      9.171513978000007
+    ],
+    "unique_actual_sized_cases": 64
+  },
+  "m0_existing_evidence": {
+    "minute_cash": "ALLOW_CASH",
+    "scope": "prior synthetic admission/rejection + actual frozen 4h strategies; no new generation or live activation",
+    "subminute_actual": "CADENCE",
+    "subminute_declared": "FREQUENCY"
+  },
+  "native_fixed_engineering_load": {
+    "actual_pass_wall_s": 2395.9535963339995,
+    "billing": "UNKNOWN",
+    "callbacks": 96643200,
+    "checks": 425744,
+    "complete_executions": 800,
+    "completed_passes": 8,
+    "distinct_configurations": 100,
+    "interrupted_partial_executions": 12,
+    "order_proxies": 64696,
+    "preflight_failed_jobs": 100,
+    "preflight_native_completed": 0,
+    "sampled_peak_rss_kib": 3766320,
+    "virtual_fills": 156944
+  },
+  "prior_synthetic_registry": {
+    "duplicate_generation_events": 24,
+    "generation_events": 80,
+    "ledger_occurrences": 111,
+    "not_financial_independent_trials": true,
+    "reused_initial": 31,
+    "unique_structures": 56
+  },
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "receipt_sources": [
+    {
+      "blob": "10a3c723c99b16e98571982b4d071b99f0ad6ac8",
+      "key": "backend",
+      "path": "research/stage-a-convergence-20261227/programmatic-backend-integration-receipt.json",
+      "ref": "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613"
+    },
+    {
+      "blob": "e045eb35edff11cf3d1fda4d6627b1016f9845fe",
+      "key": "historical",
+      "path": "research/stage-a-convergence-20261227/historical-declared-scope-final-audit.json",
+      "ref": "3d0304864bf4bf75cb63463f78a8bc1a89cca782"
+    },
+    {
+      "blob": "02edd13b45aa2fa9482806d4358347448de97199",
+      "key": "perf",
+      "path": "research/stage-a-convergence-20261227/matched-native-full-eight-pass-final-receipt.json",
+      "ref": "8d3737812c91baac04c84ebabb7f607c9461f1c0"
+    },
+    {
+      "blob": "699801800710421b6fcfe305f7f4e76511cf87b4",
+      "key": "fast",
+      "path": "research/stage-a-convergence-20261227/matched-fast-cold-warm-final-receipt.json",
+      "ref": "be73c0212dcc602a603d8818779ae25fa9f3bb37"
+    },
+    {
+      "blob": "dd2ba929e704abefcd31e99174bd0070545d2d9d",
+      "key": "gap",
+      "path": "research/stage-a-convergence-20261226/current-gap-map.json",
+      "ref": "d6b2bc7089a6a7440669c5ee84e108c91f5d8f27"
+    },
+    {
+      "blob": "79b816817f4107a4ad572718a9a4428e01838b60",
+      "key": "controls",
+      "path": "research/stage-a-convergence-20261227/programmatic-negative-control-actual-receipt.json",
+      "ref": "8ab0beedeb6ffdf1ac1e26c75b42ab9525800a5f"
+    },
+    {
+      "blob": "ced55ca202d368d3b2ddaa101f854f273d6edf76",
+      "key": "oos",
+      "path": "research/stage-a-convergence-20261227/frozen-strategy-oos-20270103-plan.json",
+      "ref": "e154cd3d86ff79d0166f7c0147ee256591e33322"
+    },
+    {
+      "blob": "1443332a4668318fb13fa92e41b4be8fe442f383",
+      "key": "dev",
+      "path": "research/l1-year-fast-screen-20261226/fast-screen-year-summary.json",
+      "ref": "1b4f325027f42860216e52c81bb210ceac91bb21"
+    },
+    {
+      "blob": "a52de9738c0c2b087e0ebdf02482f192474c632c",
+      "key": "failure",
+      "path": "research/l1-year-fast-screen-20261226/fast-screen-failure-summary.json",
+      "ref": "1b4f325027f42860216e52c81bb210ceac91bb21"
+    },
+    {
+      "blob": "c8cc90c6612ecbb8aff4d683fc79c89577eac96d",
+      "key": "s2",
+      "path": "research/df-fr-r25-s2-20261226/audit.json",
+      "ref": "37558eb29da09331ecf1580885f7510af0a5f03e"
+    },
+    {
+      "blob": "1e86598c2462cd156822a56289282667cef70ede",
+      "key": "recovery",
+      "path": "research/df-fr-r25-p1-20261226/p1c-r1/receipt-r1.json",
+      "ref": "37558eb29da09331ecf1580885f7510af0a5f03e"
+    },
+    {
+      "blob": "0e0aa633555dce3ba64173937916e73bf7bb312a",
+      "key": "hysteresis",
+      "path": "research/l1-year-fast-screen-20261226/hysteresis-development-summary.json",
+      "ref": "2c04d0a261201de7b90d0f817d2e7002a999662a"
+    },
+    {
+      "blob": "18929d44aea52b7e8987644a963af72d071ac26a",
+      "key": "p0",
+      "path": "research/df-fr-r25-p0-20261226/receipt.json",
+      "ref": "37558eb29da09331ecf1580885f7510af0a5f03e"
+    }
+  ],
+  "remaining": "Full historical applicable rule/cost market scope and independent untouched OOS remain HOLD; no repeat fixed performance or console usability evidence; cumulative all project costs/hardware history not inferred.",
+  "resource_boundary": "Known measured wall/RSS/attempt results for frozen suites; no aggregate bill or model token metering available; cost UNKNOWN, no new fees authorized. Do not sum heterogeneous candidate counts as independent financial trials. DistillFlow reuse limited to verified source navigation, pinned evidence/recovery; original raw private market records not in public archives; no claim G2.",
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "status": "ACTUAL_PINNED_ATTEMPT_RESOURCE_AUDIT_SCOPED"
+}
