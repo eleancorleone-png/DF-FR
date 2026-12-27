@@ -1,0 +1,5 @@
+{"id":"SR09-A","kind":"bound","claim":"max regret >= 1.52*(1-TV) in specified paired worlds","source":"THEORY.md","scope":"no access to realized true payoff"}
+{"id":"SR09-B","kind":"counterexample","pooled_regret":7.52,"classwise_regret":0.535726562,"scope":"balanced synthetic, deterministic ties","source":"summary.csv"}
+{"id":"SR09-C","kind":"negative","detected":0.998046875,"pick7":0.002514648,"scope":"blind alarm, distinct denominators","source":"summary.csv"}
+{"id":"SR09-D","kind":"posthoc","world":"blind","mixture_regret":0.687391336,"strong_regret":3.029510531,"limit":"worse transient and reversal","source":"follow.csv"}
+{"id":"SR09-E","kind":"posthoc","world":"counterfeit","mixture_regret":3.057807989,"clean_regret":1.186429328,"scope":"hypothetical double-cost trusted label","source":"follow.csv"}
