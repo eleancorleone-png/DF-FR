@@ -1,0 +1,36 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_SYNTHETIC_EVENT_MEMORY_NOT_SUPPORTED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "70243dc76877916c3bf74d5b1a4079fa7e757fd2",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1",
+    "URA-R42-1"
+  ],
+  "new_asset_id": "URA-X06F-BOUNDED-EVENT-MEMORY-20261227-1",
+  "new_source_result_ref": "git:blob:e75d73b7671902129183e3537138b079f702c428",
+  "raw_result_sha256": "41de2a7385922903f17ab6f2d8245da0ffc74bcbca8df72f7a4af325999eb3fb",
+  "new_evidence_role": "synthetic_bounded_event_memory_negative_research_only",
+  "result_commit": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+  "disposition": "已实际独立合成X06F：原30 accepted AST→870不同有序pair固定SHA排序首48；相同48 entry/exit pair、3臂、16开发种子，276480开发candidate bar、17280选中独立人工测试bar，cash另计。MEMORYLESS/LATCH/EXPIRING eligible 5/4/2，皆选非现金；LATCH/EXPIRING同gate而意图状态不同。主ALIGNED EXPIRING−LATCH净标记均差−976059/16000000000，近似配对95%区间[−.0001378913986206423,.000015884023620642293]低于预定下界+.00001；maxDD差0，通过风险增量但主结论NOT_SUPPORTED。Aligned intent/actual-held mismatch与zero-fill分别99 vs69（不是意图直接成交）；人工persistent、null结果仅描述。原生9 case、1080×14=15120字段exact、0 mismatch，独立核45合成fills、fee/cash/dd/残仓。零正式资格，不因执行一致性改变科学结论。",
+  "retained_gaps": [
+    "人工aligned有利构造、persistent mismatch与null独立方向，不是市场预测、策略资格或实证真实经济机制；主失败不否定有限状态表达力或所有期限机制",
+    "有限事件记忆严格12 bar target intent，可拒绝/到期，实际持仓由未修改的FR040/FR032执行引擎决定，零成交、部分成交及残余按mark留存，非保证退出或实际交易收益",
+    "独立冷审17固定文件、4压缩part解压原dev1055640B SHA4f28954e1b741f9eb8430168d9653f07f7709ccebb3fac34f12bb4ad51803495；prepared235664B SHA50c7e4d9123531fd912a6367ebd9a96613107ea5a0e7907f877271125659b983；native550357B SHAb25a350164d9f45df24c4d8df9eadc9e81b08eb4ef52b74c6cef1258bc5ed3a5",
+    "独立核固定30 AST/870pair选首48、2304开发路径摘要资格排序、12×16完整聚合、15120匹配字段及45合成fills等算术；未重新生成DGP或物理运行主计算，原始未选逐bar完整账本未保留",
+    "CP312/CP313单次独立进程为作者实际过程证据，独立冷审不重执行作者资源计量；standalone非worker或生产持续运行，未证明跨机、故障恢复或真实执行",
+    "不读取实际或冻结市场数据，不新增行情/费用、执行真实交易、改变正式策略池/PRD/ESA/Stage B或C资格"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent cold review read 17 fixed files, reconstructed all three original synthetic JSON streams from four parts, verified fixed cohort 30 AST and first48 of 870 ordered pairs, 2304 development path summaries and ranking, 12×16 test aggregate, primary exact paired estimate/interval and DD, 15120 native matched fields and 45 synthetic fills with fees/cash/DD/residual checks. No regenerated DGP or rerun of main/native; author resources not independently timed.",
+  "new_asset_content_hash": "5db58e0fdd36bb1643e73a380ce743c0d0af68dbe25e6de4dc9021e8c6375948"
+}

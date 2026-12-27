@@ -184,6 +184,13 @@
       "evidence_file": "experiments/x06-synthetic-pressure-rank-batch16-20261227/evidence-delta.json",
       "evidence_sha256": "06e04dcd24d7b43ae91d898b7b0ae5b643c427d41045a4603a10b8828063a652",
       "result_commit": "aa210ee22d018bae69c1175f102f02fd586353c7"
+    },
+    {
+      "asset_file": "experiments/x06f-bounded-event-memory-20261227/asset-delta.jsonl",
+      "asset_sha256": "dabba05adefda7e2ec6b09a17eda3bd5c8c45b4a5a5b21435819dd11d2db72a3",
+      "evidence_file": "experiments/x06f-bounded-event-memory-20261227/evidence-delta.json",
+      "evidence_sha256": "1b19b9bec825a24535076d9490a50447f24b61cf252ec995115f46fc8536826d",
+      "result_commit": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3"
     }
   ],
   "limits": [
