@@ -1,0 +1,131 @@
+{
+  "annual": {
+    "2020": {
+      "mae": {
+        "augmented": 1741.2504580090065,
+        "baseline": 1729.4669324584434,
+        "persistence": 2550,
+        "zero": 1542.5961538461538
+      },
+      "n": 52
+    },
+    "2021": {
+      "mae": {
+        "augmented": 1315.5684567464605,
+        "baseline": 1299.4694925854972,
+        "persistence": 1603.8867924528302,
+        "zero": 1301.132075471698
+      },
+      "n": 53
+    },
+    "2022": {
+      "mae": {
+        "augmented": 1004.7853713975952,
+        "baseline": 997.1026542884242,
+        "persistence": 1449.1538461538462,
+        "zero": 922.75
+      },
+      "n": 52
+    },
+    "2023": {
+      "mae": {
+        "augmented": 1409.247869428186,
+        "baseline": 1421.1362042228063,
+        "persistence": 1708.5405405405406,
+        "zero": 1491.4864864864865
+      },
+      "n": 37
+    },
+    "2024": {
+      "mae": {
+        "augmented": 953.710392032555,
+        "baseline": 955.0512149127215,
+        "persistence": 1344.7307692307693,
+        "zero": 879.5576923076923
+      },
+      "n": 52
+    },
+    "2025": {
+      "mae": {
+        "augmented": 724.5504928411917,
+        "baseline": 721.822043814261,
+        "persistence": 961.2894736842105,
+        "zero": 685.2368421052631
+      },
+      "n": 38
+    }
+  },
+  "block_counts": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    4,
+    7,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    0,
+    0
+  ],
+  "ci": [
+    -15.524765303669449,
+    4.55393925031528
+  ],
+  "cot_count": 731,
+  "cot_reuse": {
+    "bytes": 102861,
+    "get": 0,
+    "mode": "0600",
+    "sha256": "58489c13d40e5e14d10c9b198fa8f2bc5f7fb90afcded364b9082a9e48e01aa6"
+  },
+  "delta": -5.1393648052498975,
+  "draws": 2000,
+  "excluded": {
+    "BOUNDARY": 6,
+    "EXCLUSION": 63
+  },
+  "get_receipts": [
+    {
+      "bytes": 126443,
+      "content_type": "text/html; charset=utf-8",
+      "ended_utc": "2026-12-27T17:23:49.013353+00:00",
+      "response_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPC0_SAX_YCUOK_MBBL",
+      "sha256": "2a8ffd653903090d5630b06e259c40a4003417f88ef75e42dabb962f99c2ee09",
+      "source": "inventory",
+      "started_utc": "2026-12-27T17:23:47.764048+00:00",
+      "status": 200,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPC0_SAX_YCUOK_MBBL"
+    }
+  ],
+  "historical_availability": "UNKNOWN",
+  "inventory_count": 730,
+  "inventory_outside_months": 105,
+  "mae": {
+    "augmented": 1203.4754282366434,
+    "baseline": 1198.3360634313935,
+    "persistence": 1628.9894366197184,
+    "zero": 1141.2640845070423
+  },
+  "metadata_sha256": "07a6fc2b48e46a1f3470e7f490ee7341c9b5fd1698f4410459641078a83d498f",
+  "n": 284,
+  "price_route": "HOLD_NOT_ACQUIRED",
+  "relative": -0.004288750845512824,
+  "source_sha256": "09c381d7ca5054969801d56932bf520ae813f1d28a70b67aecf650b96ac02377",
+  "train_n": 376,
+  "verdict": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE"
+}

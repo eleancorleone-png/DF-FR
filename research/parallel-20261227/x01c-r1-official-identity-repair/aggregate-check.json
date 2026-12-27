@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "label": "annual sum",
+      "ok": true
+    },
+    {
+      "label": "block sum",
+      "ok": true
+    },
+    {
+      "label": "coverage",
+      "ok": true
+    },
+    {
+      "label": "weighted annual augmented",
+      "ok": true
+    },
+    {
+      "label": "weighted annual baseline",
+      "ok": true
+    },
+    {
+      "label": "weighted annual persistence",
+      "ok": true
+    },
+    {
+      "label": "weighted annual zero",
+      "ok": true
+    },
+    {
+      "label": "delta",
+      "ok": true
+    },
+    {
+      "label": "relative",
+      "ok": true
+    },
+    {
+      "label": "verdict",
+      "ok": true
+    },
+    {
+      "label": "draws",
+      "ok": true
+    },
+    {
+      "label": "cohort",
+      "ok": true
+    },
+    {
+      "label": "scope",
+      "ok": true
+    }
+  ],
+  "not_recomputed": [
+    "raw labels or values",
+    "OLS fit",
+    "bootstrap draws"
+  ],
+  "calendar_blocks": 25,
+  "nonempty_blocks": 23,
+  "materiality_threshold": 59.91680317156968
+}

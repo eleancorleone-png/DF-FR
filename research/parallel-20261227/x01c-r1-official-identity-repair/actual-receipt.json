@@ -1,0 +1,19 @@
+{
+  "protocol_commit": "4dcc69a04dece5d0d65a326c632dee06c987f9b4",
+  "pre_acquisition_commit": "53fcd3bf6bbaca6d6c8d26440aaeec3caf8d9a7f",
+  "actual_exit": 0,
+  "actual_data_gets": {
+    "cot": 0,
+    "inventory": 1
+  },
+  "first_scientific_run": 1,
+  "verdict": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE",
+  "original_hold_unchanged": true,
+  "private_readback": "inventory.raw 126443 2a8ffd653903090d5630b06e259c40a4003417f88ef75e42dabb962f99c2ee09 0o600\naggregate.json 3017 19bd8f046881be1ab04f16d1b0b4dfbedab8c24c031e2bbcfdcaae3f02e74df5 0o600\ndir_mode 0o700 cot_copy False\n",
+  "aggregate_sha256": "19bd8f046881be1ab04f16d1b0b4dfbedab8c24c031e2bbcfdcaae3f02e74df5",
+  "original_aggregate_bytes": 3017,
+  "source_values_exported": false,
+  "refinitiv_price_get": 0,
+  "actual_history": "revised historical archive; actual availability UNKNOWN; not prospective OOS or executable price/returns",
+  "no_raw_export": true
+}
