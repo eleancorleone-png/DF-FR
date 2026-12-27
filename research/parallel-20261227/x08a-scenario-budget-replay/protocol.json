@@ -1,0 +1,69 @@
+{
+  "schema": "DF_FR_X08A_RECORDED_SCENARIO_BUDGET_REPLAY_V1",
+  "status": "FROZEN_BEFORE_NEW_DIAGNOSTIC",
+  "question": "Does mechanism coverage or reserved random audit change finite full-development candidate retention and selected full-development regret when early scenario-based screen has only four of sixteen already observed paths?",
+  "scope": "Posthoc logical query replay on fixed previously exposed purely synthetic X06F development summaries. New diagnostic only; not new scientific DGP, native, historical or OOS; no real eligibility or resource speed inference.",
+  "input": {
+    "result_commit": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+    "directory": "research/parallel-20261227/x06f-bounded-event-memory/",
+    "parts": [
+      {
+        "file": "development-actual.json.gzip-base64-01.part",
+        "blob": "7f208f3d0f4914e3609aa773f27bad981d46edca",
+        "bytes": 80000,
+        "sha256": "817ebd9cc6ac8a330f2901fb4e3faeaaf38f3bed7e4bf20f6ab5431fed1d2923"
+      },
+      {
+        "file": "development-actual.json.gzip-base64-02.part",
+        "blob": "eb6449b3bb626af539a48397e11a2eae52dfaae2",
+        "bytes": 57924,
+        "sha256": "0693b065d67d1f7f4c4ddd13760965437a4dd9f955f2d4c5a1744f177859b6cc"
+      }
+    ],
+    "gzip_bytes": 103441,
+    "gzip_sha256": "43d57361e62212c4c4e0f8cdd93e858da0c1a72f9e97d1b7f933f36aee9645d8",
+    "raw_bytes": 1055640,
+    "raw_sha256": "4f28954e1b741f9eb8430168d9653f07f7709ccebb3fac34f12bb4ad51803495",
+    "original_source_sha256": "8b9b23c4a472f09397b19d568b4c16919294b78dde1382d495cf62eab786b75e",
+    "original_protocol_sha256": "1b719358fbec2e6ec12e67225f6dfc77f6463aef7f5712e7d0782e669606eb37",
+    "original_full_eligible_counts": {
+      "MEMORYLESS": 5,
+      "LATCH": 4,
+      "EXPIRING": 2
+    }
+  },
+  "cohort": {
+    "families": [
+      "MEMORYLESS",
+      "LATCH",
+      "EXPIRING"
+    ],
+    "pairs_each": 48,
+    "unique_key": "(wrapper,entry AST ID,exit AST ID); 144 candidate identity keys. Same current signal/path digests not permanent identity; clone analysis diagnostic only. No candidate replacement/refill.",
+    "path_seeds": "202612278000 through 202612278015: exact original fixed ALIGNED dev paths. Early first4 8000..8003; remaining12 8004..8015. No later X06F test or native file access."
+  },
+  "budget": {
+    "early": 576,
+    "continuation": 144,
+    "total_each_policy": 720,
+    "unique": "Distinct candidate identity×path seed slots; paths shared across candidates, wrappers and replay methods, so neither statistical independence nor distinct market paths. All policies receive same 144×4 early. Exactly twelve distinct identities each then receive remaining12; no extra input. Full 2304 rows accessed by offline audit/oracle, not policy selection. Exact duplicates count as distinct identities, no compute cache assertion.",
+    "oracle": 2304
+  },
+  "rank": {
+    "stats": "Original exact Fraction path return mean, max DD, sum order_count (field orders), tie identity tuple. Same final guard mean>0 and maxDD<=1/50; cash if no eligible. Full-dev exact identity tie sorted (wrapper,entry,exit); within wrapper identical original tie.",
+    "early": "Order all144 by early risk flag (maxDD>1/50 last), negative mean, maxDD, orders, identity lex. Mean<=0 not permanent rejection; all 12 continuation slots filled, risk-fail may be sampled or backfill last. At final apply original guard/mean to complete 16 paths. No late use for early ranking.",
+    "policies": {
+      "TOP12": "first12 early",
+      "MECHANISM_QUOTA": "first4 per fixed family, same early order, concatenate in fixed family order; no cross-family backfill needed (48 per family)",
+      "TOP9_AUDIT3": "first9 early, then uniform without replacement3 from remaining135 (lex identity sorted input, Python random.Random(202612278611).sample); first9 pi=1, all others pi=3/135",
+      "RANDOM12": "uniform without replacement12 from lex sorted144 (Python random.Random(202612278613).sample), pi=12/144 for every identity"
+    },
+    "ties": "No randomized ties except explicitly random policies; exact Fraction, lex tuple."
+  },
+  "reports": {
+    "full_oracle": "All 144 original 16-path summaries recompute stats and original disposition; report fixed eligible denominator11 and by family 5/4/2; best global full oracle/cash with same exact ranking.",
+    "policy": "IDs, role, inclusion probability where randomized, early and full eligibility/risk/nonpositive counts, full-eligible captured and missed overall/by family, final best observed full-dev/cash, full oracle regret exact, unique slot counts. Early clone groups same sequence of four path intent digests, across all identities; remaining12 digest vectors determine split, report group sizes and number distinct later patterns, no elimination or imputation.",
+    "limits": "One fixed retrospective partition and seeds, no statistical estimates or significance, no true precision/native coverage, no new market/DGP, no CPU or wall savings claim. Selection-only contrast; original X06F all dev risk guard pass. Shared exposure; finite oracle is only this already-seen full dev criterion. Do not reinterpret as qualification."
+  },
+  "outputs": "Stdlib only. Print canonical aggregate JSON via stdout; no raw source modifications. All candidate identity and aggregate values synthetic and already public. No main re-run, only verified stored read."
+}

@@ -1,0 +1,3 @@
+# X08a stored scenario budget diagnostic
+
+FROZEN before new calculation. No DGP, native or prior main replay. Four policies each 720 distinct candidate×scenario logical slots, same original 144 identities and first four path summaries. Full oracle is already exposed synthetic development only. The method consumes fixed two X06F development parts and checks exact encoded/gzip/raw pins; no future/test/native parts. Stdlib command `python replay.py --protocol protocol.json --parts <part01> <part02>`; stdout aggregate; no writes. Preserve all candidate path digest bindings and exact source stats, no clone elimination. Logical replay, not CPU/resource savings or independent viability.
