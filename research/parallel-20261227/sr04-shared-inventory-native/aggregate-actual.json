@@ -1,0 +1,113 @@
+{
+  "bars": 20,
+  "books": 20,
+  "cancels": 5,
+  "cases": 10,
+  "checks": 176,
+  "fills": 10,
+  "formal_qualification": false,
+  "main_stdout_bytes": 12815,
+  "main_stdout_sha256": "5e98226b408857c63c5e0058d14543cb34bbbdb235be6164a8565183be74618b",
+  "orders": 10,
+  "pairs": [
+    {
+      "net_minus_sleeve": {
+        "cost": "-2.1",
+        "gross": "0",
+        "net": "2.1"
+      },
+      "real_orders": 0,
+      "same_mark_inventory": true,
+      "scene": "full",
+      "scope": "COST_ONLY_AT_COMMON_MARKS_NOT_INTRAEVENT_RISK",
+      "status": "PAIR",
+      "transient_inventory": [
+        [
+          "4",
+          "3",
+          "4"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "net_minus_sleeve": {
+        "cost": "-4.2",
+        "gross": "0",
+        "net": "4.2"
+      },
+      "real_orders": 0,
+      "same_mark_inventory": true,
+      "scene": "partial",
+      "scope": "COST_ONLY_AT_COMMON_MARKS_NOT_INTRAEVENT_RISK",
+      "status": "PAIR",
+      "transient_inventory": [
+        [
+          "4",
+          "2",
+          "4"
+        ],
+        [
+          "4"
+        ]
+      ]
+    },
+    {
+      "net_minus_sleeve": {
+        "cost": "-3.14995",
+        "gross": "10",
+        "net": "13.14995"
+      },
+      "real_orders": 0,
+      "same_mark_inventory": false,
+      "scene": "disagreement",
+      "scope": "GROSS_AND_COST_SEPARATE",
+      "status": "PAIR",
+      "transient_inventory": [
+        [
+          "4",
+          "2",
+          "4"
+        ],
+        [
+          "4",
+          "5"
+        ]
+      ]
+    },
+    {
+      "net_minus_sleeve": {
+        "cost": "0.00000",
+        "gross": "0",
+        "net": "0.00000"
+      },
+      "real_orders": 0,
+      "same_mark_inventory": true,
+      "scene": "r0",
+      "scope": "COST_ONLY_AT_COMMON_MARKS_NOT_INTRAEVENT_RISK",
+      "status": "PAIR",
+      "transient_inventory": [
+        [
+          "4",
+          "5"
+        ],
+        [
+          "4",
+          "5"
+        ]
+      ]
+    }
+  ],
+  "real_orders": 0,
+  "resource": {
+    "exit": 0,
+    "peak_child_rss_kib": 115960,
+    "system_seconds": 0.27162,
+    "user_seconds": 0.438223,
+    "wall_seconds": 0.7452029840000023
+  },
+  "scope": "post-run original output only; no simulator imports or reexecution; independent cold review pending",
+  "status": "PASS_SCOPED_EXISTING_OUTPUT_RECOMPUTATION"
+}
