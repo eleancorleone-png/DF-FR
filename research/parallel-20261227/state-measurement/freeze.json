@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_X02A_STATE_DESCRIPTION_FREEZE_V1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "summary_sha256": "39677fd9eea5d774e39d64263bdd525817c07dd8f77c42f4c604d83bb5db23c1",
+  "entry_sha256": "d18d45617194db134b884918bdb22c27812804f2062ea3b5492b877f4e5478b7",
+  "loader_sha256": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+  "archive_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+  "numpy_version": "2.3.5",
+  "source_refs": {
+    "prior_x01a": "db5f099100f64c3c6f0ba46ba906974a898d4cd4",
+    "latest_parallel_index": "408354555dd88165b596d9a95348d319fa4e6bfe"
+  },
+  "scope": "previously exposed Jan-Mar 2026 BTCUSDT USD-M historical trade/mark minute closes only; same pinned private archive previously used in X01a and six source members; non-commercial personal descriptive research; no new market requests, model fitting, strategy development, real trade, frozen OOS or qualification",
+  "protocol": {
+    "proxy": "10000*sqrt(sum 60 squared consecutive minute close log changes per UTC hour); initial incomplete hour excluded, no imputation",
+    "calibration": "742 Jan trade proxy hours ending before Feb1 00Z, threshold 75th percentile linear, same absolute threshold for both views and months; only aggregate published",
+    "decision": "high if observed proxy ending t-1h >= threshold; source first availability UNKNOWN; t Feb1\u2013Mar1 (672) and Mar1\u2013Apr1 (744) half-open",
+    "target": "historical trade realized proxy of hour t\u2192t+1; per tag conditional median only if n>=30; no predictive validation",
+    "primary": "per-month two-by-two matrix trade rows/mark columns normal/high, disagreement >=.05 description of sensitivity, Jaccard high with empty union unknown, occupancy; abs Feb-Mar difference >=.10 descriptive drift",
+    "secondary": "within-month switch counts, median future proxy per label/source group, no statistical significance; all matched times not independent",
+    "publication": "only aggregate, no raw rows, per-time tags, thresholds, predictions, strategy parameters or trading outputs; CC BY-NC-SA 4.0 Binance Vision attribution"
+  },
+  "method_links": [
+    "https://www.nber.org/papers/w8160",
+    "https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0262.2006.00718.x",
+    "https://journals.sagepub.com/doi/full/10.1177/001316446002000104",
+    "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md"
+  ]
+}
