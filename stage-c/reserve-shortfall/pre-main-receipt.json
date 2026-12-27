@@ -1,0 +1,16 @@
+{
+  "base": "0cf1eefb3ce0d5548279c6056309cbd6527cab61",
+  "candidate_sha256": {
+    "README.md": "4aae46d9c0af2a77d081dc5a304b7753af28d9c7bd4c03bf326e4b9e88c6e743",
+    "df_fr_c/__init__.py": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea",
+    "df_fr_c/ledger_mock.py": "594ad2dfe678455d6146df33e91f66fda2f906a8f334e6de2e9fc9354acb8278",
+    "df_fr_c/ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "df_fr_c/mock_contract.py": "7c297c7accac7f70d0e963220d3c46703c8765bba712b4f3a8c3e0f18abeb36d",
+    "df_fr_c/shortfall.py": "cac1b1e84f378e425b6e8ce4e42ad887156834465338f2d3c6d9a414280f28fd",
+    "df_fr_c/shortfall_oracle.py": "505d4be9eb4edd61947aaff0f229d5989b0601ae897c44b476584651c7d6815d",
+    "identity-only.patch": "54d50a515cd69868e701bbc552b8b44259816a58c24ab2546109d3076af8bc4c",
+    "test_actual.py": "c2701adbcb0d27b2dcb2d7a360303a1c5ad3e498c07ab76dffd49c4c1696a134"
+  },
+  "main_runs": 0,
+  "scope": "FIXED_ARTIFICIAL_NO_FUNDS"
+}
