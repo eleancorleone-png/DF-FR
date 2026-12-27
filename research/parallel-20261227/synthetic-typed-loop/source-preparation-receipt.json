@@ -1,0 +1,42 @@
+{
+  "FR015_adaptation_scope": "remove old fixture IO/import and old main, substitute fixed new seed and exact same clock origin, record new generation row digest; preserve original typed grammar, features, DEAP generation/lineage and audit functions",
+  "FR015_original_source_sha256": "d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a",
+  "FR032_native_original_sha256": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+  "FR040_source_restoration": {
+    "decoded_sha256": "fd5cccd91a6ef8ee9ceff6f908e721e9cff1e399603b42c55ef0e4c18db20f6f",
+    "encoded_sha256": "48a4096da798d7a68c88c55e18aaa6849d228ea10d85dce75e0d30b5a7bb1710",
+    "extracted_member": "fast.py",
+    "member_bytes": 7402,
+    "member_sha256": "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+    "other_members_written": 0
+  },
+  "artifacts_sha256": {
+    "deap.lock": "949a681663a38ea141261733312b68dfa34a6d373985a79e5ac237d3de3c19a8",
+    "native_arm.py": "4f3f3d2f0ccc2a42cf5d3a245aad0b36bc5e0b8b7358e78a89d616ae46a4261f",
+    "pre-outcome-revision.json": "629233aba66d39decfa1bb712f10cb4e92c40bdac8c6f44c2604e4449e17fc14",
+    "prior-fr015-ids.json": "d6f2de3424bc7bc0f13d78c2348701a27ef6dfc36a2556b798f37a199ef8672d",
+    "source/fast.py": "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+    "source/typed_generator.py": "d42eefe3f81c12aa11217011296ee11f71ef05f08d3ec74f8cb7762c5c79e168",
+    "typed_loop.py": "3d89d1ffc1332a1f46ebce5a895a70a6b008796251bbbb4f52b7985934c5fcd7"
+  },
+  "dependencies": {
+    "deap": "1.4.3",
+    "deap_actual_isolated_install": true,
+    "deap_source": "https://pypi.org/project/deap/1.4.3/",
+    "deap_wheel_bytes": 135963,
+    "deap_wheel_sha256": "c34f5d132ac23f7554c3a71b6e9c0c402505c0e0b3bcacabd211ddc6283043b8",
+    "generation_python": "3.12.16",
+    "native_program_run": "NOT_RUN",
+    "native_python": "3.13.5",
+    "native_version": "2.0.0rc11",
+    "numpy": "2.3.5"
+  },
+  "generated_candidates": 0,
+  "native_cases": 0,
+  "native_ref": "runtime/src/df_fr_runtime/legacy/fr032_native.py at 9509af9f5bc81c282e65b7a85913d199cae3653a",
+  "outcomes_read": false,
+  "pre_outcome_revision_sha256": "629233aba66d39decfa1bb712f10cb4e92c40bdac8c6f44c2604e4449e17fc14",
+  "protocol_ref": "b8f4a2a5fd73a59e8398d7de72d5ef647d3ae269",
+  "protocol_sha256": "7260c8fb62cbe40eb5f987b95c6f1cbc5f3b81ac26ca04f60859efd2e1fa2b04",
+  "scope": "FIXED_SYNTHETIC_SOURCE_PREPARATION_ONLY"
+}

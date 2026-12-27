@@ -1,0 +1,15 @@
+{
+  "schema": "DF_FR_EXPLORATORY_TYPED_SYNTHETIC_LOOP_V1_PRE_OUTCOME_REVISION",
+  "protocol_ref": "b8f4a2a5fd73a59e8398d7de72d5ef647d3ae269",
+  "protocol_blob": "8773bb28752dfc479ca1dd0006f43b6aa48e460e",
+  "status": "APPROVED_BEFORE_GENERATION_OR_OUTCOME",
+  "only_change": {
+    "generation_offset": {
+      "from": 7,
+      "to": 0
+    }
+  },
+  "reason": "Recovered exact FR040 fast.py SHA 9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3 has fixed 900..1100 open/close domain for signals and step and 201 price-consumption indexes; PCG64 source permits both endpoints. Additional offset risks an unsupported domain. The new seed remains 50103; no clipping, no reroll, no changing kernel or any other scenario.",
+  "other_protocol_fields": "unchanged",
+  "outcomes_read_or_candidates_generated": false
+}
