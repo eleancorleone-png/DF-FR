@@ -156,6 +156,13 @@
       "evidence_file": "experiments/x06d-exposed-reference-candidate-screen-20261227/evidence-delta.json",
       "evidence_sha256": "43503f28a369100815414df3a7581a5c08281f611b757b4704ea74bee0b450c5",
       "result_commit": "3641011ded9cba95b1c470cc42c50550dd77edfd"
+    },
+    {
+      "asset_file": "experiments/x06-synthetic-typed-fast-native-loop-20261227/asset-delta.jsonl",
+      "asset_sha256": "ac2c4e9956cf386e5446208712dadfd95e01089025ddb0502aabefbc5663d063",
+      "evidence_file": "experiments/x06-synthetic-typed-fast-native-loop-20261227/evidence-delta.json",
+      "evidence_sha256": "96fc3ae693f998178fee2f5264663b6e46f9b19356cbb15eb812cf563bcb9a78",
+      "result_commit": "70ff2a554fa0e146b1fda19c2efeb06083ee8706"
     }
   ],
   "limits": [

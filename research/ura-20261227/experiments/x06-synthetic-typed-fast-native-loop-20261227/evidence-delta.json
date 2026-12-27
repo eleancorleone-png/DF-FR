@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_SYNTHETIC_MATCHED_ENGINE_NEGATIVE_PRESSURE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "b8f4a2a5fd73a59e8398d7de72d5ef647d3ae269",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-SYNTHETIC-TYPED-FAST-NATIVE-LOOP-20261227-1",
+  "new_source_result_ref": "git:blob:76074d6be3be54ff13b97b9cf949f5d4d4789fc4",
+  "raw_result_sha256": "d40290d300bcbb9b2a5442d83e858e726dd0ca64a9a8c17e93998dbd48d3d264",
+  "new_evidence_role": "synthetic_typed_matched_native_stress_negative_research_only",
+  "result_commit": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+  "disposition": "实际单次受限合成typed generation→FR040 fast→FR032 NautilusTrader rc11 native matched，复用FR015 grammar/DEAP与既有内核。48 attempts、30 accepted AST、18结构重复、0拒绝；21行为重复、2非动态、7 distinct dynamic scored。1开发候选满足固定筛选，最差开发净标记收益299659/1e9=0.0299659%，但压力−519/12500000=−0.004152%；独立audit候选最差开发−93123/5e7=−0.186246%、压力−261981/1e9=−0.0261981%。6 case×120 rows×14字段=10080 exact，0 mismatch。冷审独立反解两个公开合成part、核对SHA及现金/费用/状态；精验匹配不能证明真实市场效力，保留压力负面，不提名或授予正式资格。",
+  "retained_gaps": [
+    "有限固定合成场景与固定内核，开发/压力并非真实市场或独立金融推断；净标记收益含残仓按合成mark计值，不是实际平仓收益",
+    "未入选5 distinct dynamic仅保留汇总/排序，未保存完整ledger；行为去重独立冷审依据存储digest而非重新生成",
+    "首次pre-control实际写出通过回执但末尾打印TypeError exit1；修补仅纯摘要打印，控制重跑exit0，回执字节完全相同；正式main单次，不宣称从无失败",
+    "预结果offset7→0仅为已有固定内核价格域适配，发生于生成前，固定新seed不变，无clip、reroll或修改内核",
+    "standalone独占创建/fsync准备及单独native读取固定摘要；未集成TaskStore/worker、调度器，非持续运行恢复或系统验收",
+    "无真实行情、账户/订单、费用、冻结样本、正式策略池/PRD/ESA变化；四个结构与旧FR015重合明确标记"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent cold review decoded the two public synthetic parts and verified exact hashes, checked cash/fee/state arithmetic and 10080 matched integer field comparisons. Five unselected candidates have no full ledger; no regeneration performed; behavior deduplication review uses stored digests. Main was not rerun.",
+  "new_asset_content_hash": "2ab7b178c225a49adfa7b4130a2a3b5e04515fc0335ff286f658a8cbd1e6274b"
+}
