@@ -1,0 +1,12 @@
+{"id":"U01","topic":"信息预测","source":"FSR01–03; BSR01–02","status":"部分证实","evidence":"MRL BTC/ETH MAE改善区间跨零","experiment":"新许可时间块配对预测评分与基线","qualification":"NONE","scope":"advisory research only"}
+{"id":"U02","topic":"状态与适应","source":"FSR04–05; ER03; BSR01/03/04","status":"未证实","evidence":"合成延迟反例；真实状态不可直接观测","experiment":"原六臂前瞻比较，含成本及成熟反馈","qualification":"NONE","scope":"advisory research only"}
+{"id":"U03","topic":"执行与容量","source":"R25 P2I; ER01/05; BSR02/05","status":"部分证实","evidence":"96合成单订单配置；946860观察回调","experiment":"同场所共享流动性及成本敏感性，不宣称真实成交","qualification":"NONE","scope":"advisory research only"}
+{"id":"U04","topic":"风险与结算","source":"FSR06; ER06","status":"部分证实","evidence":"720资金费虚拟记账；1472效果重放","experiment":"对齐联合损失、完整虚拟结算边界","qualification":"NONE","scope":"advisory research only"}
+{"id":"U05","topic":"统计证据","source":"R32; ER04; BSR06","status":"部分证实","evidence":"93记录31候选零非现金准入","experiment":"新独立时间块、选择历史、序贯有效性","qualification":"NONE","scope":"advisory research only"}
+{"id":"U06","topic":"多样性搜索","source":"ER07; BSR07","status":"未证实","evidence":"ER07随机数混杂","experiment":"冻结解除后原2×2等预算及随机基线","qualification":"NONE","scope":"advisory research only"}
+{"id":"U07","topic":"跨域迁移","source":"FSR08; BSR08","status":"未证实","evidence":"不同场所数据不能拼接","experiment":"许可目标域独立前瞻与局部基线","qualification":"NONE","scope":"advisory research only"}
+{"id":"U08","topic":"科研效率","source":"FSR09–10; BSR09","status":"未证实","evidence":"已有闭环方案及合成对照","experiment":"等预算实验选择、误淘汰与负结果复用","qualification":"NONE","scope":"advisory research only"}
+{"id":"U09","topic":"内生市场","source":"FSR07; ER08","status":"未证实","evidence":"合成代理非真实因果证据","experiment":"可选合成异质主体研究，不阻塞B","qualification":"NONE","scope":"advisory research only"}
+{"id":"U10","topic":"运行与证据注册","source":"R25 P1C; BSR10","status":"部分证实","evidence":"W0/W1-3合成集成66/66","experiment":"实际长任务及许可行情适配；不重跑合成已通过项","qualification":"NONE","scope":"advisory research only"}
+{"id":"U11","topic":"无条件迁移命题","source":"BSR08 T01","status":"已否证（数学反例）","evidence":"相同X边际、相反Y条件","experiment":"无须重复反例；仅验证限定迁移假设","qualification":"NONE","scope":"advisory research only"}
+{"id":"U12","topic":"独立账户即独立证据命题","source":"BSR05/06","status":"已否证（数学反例）","evidence":"共同流动性及完全相关反例","experiment":"无须重复反例；实际相关性另测","qualification":"NONE","scope":"advisory research only"}
