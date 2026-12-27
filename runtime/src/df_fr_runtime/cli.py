@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker
+from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -40,6 +40,9 @@ def main(argv=None):
     sub.add_parser('fast-proxy-control')
     p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
     p=sub.add_parser('worker-batch');p.add_argument('database',type=Path);p.add_argument('worker_id');p.add_argument('--max-tasks',type=int,default=8);p.add_argument('--after')
+    p=sub.add_parser('historical-import-dev');p.add_argument('archive',type=Path);p.add_argument('database',type=Path)
+    sub.add_parser('historical-inventory').add_argument('database',type=Path)
+    sub.add_parser('historical-decision-view').add_argument('database',type=Path)
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -103,6 +106,12 @@ def main(argv=None):
             out=task_store.submit(ns.database,payload,_captured_fast=True)
         elif ns.action == 'worker-batch':
             out=batch_worker.run(ns.database,ns.worker_id,ns.max_tasks,ns.after)
+        elif ns.action == 'historical-import-dev':
+            out=historical_archive.import_dev(ns.archive,ns.database)
+        elif ns.action == 'historical-inventory':
+            out=historical_archive.inventory(ns.database)
+        elif ns.action == 'historical-decision-view':
+            out=historical_archive.decision_view(ns.database)
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
@@ -121,7 +130,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:

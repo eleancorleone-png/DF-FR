@@ -1,0 +1,21 @@
+{
+  "archive_hash_negative_refused": true,
+  "bounded_end_block_rows_verified": 256,
+  "combined_checks": 89536,
+  "database_bytes": 29589504,
+  "database_sha256": "73c1baf21c7eb69ffaa441952edfc21dea1534d1aba6698071a8ce9609c5b13e",
+  "decision_view_refusal": true,
+  "independent_source_rows_compared": {
+    "MARK_PRICE_KLINES": 44640,
+    "TRADE_KLINES": 44640
+  },
+  "inventory_reopen_exact": true,
+  "new_strategy_search": false,
+  "no_overwrite": true,
+  "outside_pinned_window_refused": true,
+  "raw_rows_public": 0,
+  "real_market_requests": 0,
+  "real_orders": 0,
+  "status": "PASS_SCOPED_PRIVATE_ACTUAL_DEVELOPMENT_ARCHIVE_READBACK",
+  "total_exact_source_to_stored_rows": 89280
+}
