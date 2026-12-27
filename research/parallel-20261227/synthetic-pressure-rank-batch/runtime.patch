@@ -1,0 +1,152 @@
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -107,6 +107,9 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
++    if type(obj) is dict and obj.get('schema') in ('df-fr/typed-pressure-rank-batch-prepare-spec/v0.2','df-fr/typed-pressure-rank-batch-child-spec/v0.2'):
++        from .typed_rank_batch_contract import parse_obj
++        return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema') in ('df-fr/typed-pressure-rank-prepare-spec/v0.1','df-fr/typed-pressure-rank-native-child-spec/v0.1'):
+         from .typed_rank_contract import parse_obj
+         return parse_obj(obj)
+--- a/src/df_fr_runtime/engine.py
++++ b/src/df_fr_runtime/engine.py
+@@ -21,6 +21,8 @@
+ 
+ 
+ def run_adapter(spec):
++    from .typed_rank_batch_contract import BatchRankSpec,run as run_batch_rank
++    if isinstance(spec,BatchRankSpec):return run_batch_rank(spec)
+     from .typed_rank_contract import TypedRankSpec,run as run_typed_rank
+     if isinstance(spec,TypedRankSpec):return run_typed_rank(spec)
+     from .research_experiment import ExperimentSpec,run as run_research_experiment
+@@ -52,6 +54,8 @@
+ 
+ 
+ def receipt_matches(spec,receipt):
++    from .typed_rank_batch_contract import BatchRankSpec,verified_receipt as verify_batch_rank
++    if isinstance(spec,BatchRankSpec):return verify_batch_rank(spec,receipt)
+     from .typed_rank_contract import TypedRankSpec,verified_receipt as verify_typed_rank
+     if isinstance(spec,TypedRankSpec):return verify_typed_rank(spec,receipt)
+     from .research_experiment import ExperimentSpec,verified_receipt as verify_experiment
+--- a/src/df_fr_runtime/task_store.py
++++ b/src/df_fr_runtime/task_store.py
+@@ -92,6 +92,8 @@
+         raise TaskError('STORED_SPEC_MISMATCH')
+     from .typed_rank_contract import TypedRankSpec,verify_parent as verify_typed_parent
+     if isinstance(spec,TypedRankSpec):verify_typed_parent(db,spec)
++    from .typed_rank_batch_contract import BatchRankSpec,verify_parent as verify_batch_rank_parent
++    if isinstance(spec,BatchRankSpec):verify_batch_rank_parent(db,spec)
+     if isinstance(spec,CatalogSpec) and spec.captured_profile()["family"]==FEEDBACK_CHILD_FAMILY:
+         from .research_catalog import verify_family
+         verify_family(FEEDBACK_CHILD_FAMILY)
+@@ -135,6 +137,8 @@
+         db.execute('BEGIN IMMEDIATE')
+         from .typed_rank_contract import TypedRankSpec,verify_parent as verify_typed_parent
+         if isinstance(spec,TypedRankSpec):verify_typed_parent(db,spec)
++        from .typed_rank_batch_contract import BatchRankSpec,verify_parent as verify_batch_rank_parent
++        if isinstance(spec,BatchRankSpec):verify_batch_rank_parent(db,spec)
+         if isinstance(spec,CatalogSpec) and spec.captured_profile()["family"]==FEEDBACK_CHILD_FAMILY:
+             from .research_catalog import verify_family
+             verify_family(FEEDBACK_CHILD_FAMILY)
+--- a/src/df_fr_runtime/worker.py
++++ b/src/df_fr_runtime/worker.py
+@@ -37,6 +37,10 @@
+         if state=='COMPLETED':
+             if r and r[2]!='COMMITTED':raise WorkerError('CLAIM_STATE_CONFLICT')
+             db.commit();return {'status':'ALREADY_COMPLETED','task_key':key,'receipt':result,'real_orders':0}
++        from .typed_rank_batch_contract import BatchRankSpec,dependency as batch_rank_dependency
++        if isinstance(spec,BatchRankSpec):
++            blocked=batch_rank_dependency(spec)
++            if blocked:raise WorkerError(blocked)
+         from .typed_rank_contract import TypedRankSpec,dependency as typed_dependency
+         if isinstance(spec,TypedRankSpec):
+             blocked=typed_dependency(spec)
+--- a/src/df_fr_runtime/batch_worker.py
++++ b/src/df_fr_runtime/batch_worker.py
+@@ -19,6 +19,8 @@
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    from .typed_rank_batch_contract import BatchRankSpec,dependency as batch_rank_dependency
++    if isinstance(spec,BatchRankSpec):return batch_rank_dependency(spec)
+     from .typed_rank_contract import TypedRankSpec,dependency as typed_dependency
+     if isinstance(spec,TypedRankSpec):return typed_dependency(spec)
+     if isinstance(spec,CatalogSpec) and spec.captured_profile()["family"]==CATALOG_FIXTURE_FAMILY:return None
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -28,6 +28,8 @@
+ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
+ 
+ def kind(spec):
++    from .typed_rank_batch_contract import BatchRankSpec
++    if isinstance(spec,BatchRankSpec):return "SYNTHETIC_TYPED_RANK_BATCH_"+spec.role.upper()+"_RESEARCH_ONLY"
+     from .typed_rank_contract import TypedRankSpec
+     if isinstance(spec,TypedRankSpec):return "SYNTHETIC_TYPED_RANK_"+spec.role.upper()+"_RESEARCH_ONLY"
+     if isinstance(spec,CatalogSpec):
+@@ -51,6 +53,9 @@
+ def summary(spec,receipt):
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
++    from .typed_rank_batch_contract import BatchRankSpec
++    if isinstance(spec,BatchRankSpec):
++        return {"status":r["status"],"slot":spec.slot,"nominations":r.get("nominations",spec.nominations),"case_count":len(r.get("cases",r.get("panel",[]))),"attempts":len(r.get("outcomes",[])),"real_orders":0}
+     from .typed_rank_contract import TypedRankSpec
+     if isinstance(spec,TypedRankSpec):
+         return {"status":r["status"],"nominations":r.get("nominations",spec.nominations),"case_count":len(r.get("cases",r.get("panel",[]))),"attempts":len(r.get("outcomes",[])),"real_orders":0}
+--- a/src/df_fr_runtime/cli.py
++++ b/src/df_fr_runtime/cli.py
+@@ -40,6 +40,10 @@
+     p=sub.add_parser('virtual-ledger');p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('--offset',type=int,default=0);p.add_argument('--limit',type=int,default=20)
+     sub.add_parser('fast-proxy-control')
+     p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
++    sub.add_parser('typed-batch-control')
++    p=sub.add_parser('typed-batch-prepare-admit');p.add_argument('database',type=Path);p.add_argument('--controls-sha256',required=True)
++    sub.add_parser('typed-batch-native-admit').add_argument('database',type=Path)
++    sub.add_parser('typed-batch-summary').add_argument('database',type=Path)
+     sub.add_parser('typed-rank-control')
+     p=sub.add_parser('typed-prepare-submit');p.add_argument('database',type=Path);p.add_argument('--control-sha256',required=True)
+     p=sub.add_parser('typed-native-child-submit');p.add_argument('database',type=Path);p.add_argument('parent_task_key');p.add_argument('--parent-receipt-sha256',required=True)
+@@ -129,6 +133,18 @@
+         elif ns.action == 'fast-submit':
+             payload=fast_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
+             out=task_store.submit(ns.database,payload,_captured_fast=True)
++        elif ns.action == 'typed-batch-control':
++            from . import typed_rank_batch_entry as E
++            out=E.control_readout()
++        elif ns.action == 'typed-batch-prepare-admit':
++            from . import typed_rank_batch_entry as E
++            out=E.admit_prepare(ns.database,ns.controls_sha256)
++        elif ns.action == 'typed-batch-native-admit':
++            from . import typed_rank_batch_entry as E
++            out=E.admit_native(ns.database)
++        elif ns.action == 'typed-batch-summary':
++            from . import typed_rank_batch_entry as E
++            out=E.summary(ns.database)
+         elif ns.action == 'typed-rank-control':
+             from .typed_rank_compute import controls
+             from .contract import digest
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.12"
++__version__ = "0.5.13"
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.12"
++version = "0.5.13"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+@@ -20,4 +20,4 @@
+ where = ["src"]
+ 
+ [tool.setuptools.package-data]
+-df_fr_runtime = ["knowledge_scale_prior_freeze.json", "typed_rank_protocol.json"]
++df_fr_runtime = ["knowledge_scale_prior_freeze.json", "typed_rank_protocol.json", "typed_rank_batch_protocol.json"]
