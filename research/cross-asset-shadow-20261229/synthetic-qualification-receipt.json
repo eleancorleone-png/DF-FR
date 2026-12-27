@@ -1,0 +1,165 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_ONLY",
+  "execution": "V8 Function evaluated the exact archived file body before its final console.log; no Node process or original host execution claimed.",
+  "protocol": {
+    "blob": "20c7ccf85eb7a5ddba532613f5c670ca9dba5fab",
+    "sha256": "11a712ebfd884d1ea863a3c0fd35d758e7c79d8d4aa9170b329c9a2ef8bab6d5",
+    "exact": true
+  },
+  "control_source": {
+    "blob": "1676384992ef18f5fb7c40ea8683c7c49d52dbca",
+    "sha256": "173b2550f46532081770c966d612a4446c57911e58f0d3bb35e76349501edd07",
+    "exact": true
+  },
+  "actual": {
+    "scope": "Pure synthetic contract gate; no provider schema, file fetching, historical data, account or actual observation validation",
+    "cases": [
+      {
+        "test": "synthetic valid pre",
+        "expected": "SCOPED_DELAYED_OBSERVATION_ONLY",
+        "observed": "SCOPED_DELAYED_OBSERVATION_ONLY"
+      },
+      {
+        "test": "synthetic deferred post",
+        "expected": "SCOPED_DELAYED_OBSERVATION_ONLY",
+        "observed": "SCOPED_DELAYED_OBSERVATION_ONLY"
+      },
+      {
+        "test": "missing publication",
+        "expected": "HOLD_UNKNOWN_TIME",
+        "observed": "HOLD_UNKNOWN_TIME"
+      },
+      {
+        "test": "missing event",
+        "expected": "HOLD_UNKNOWN_TIME",
+        "observed": "HOLD_UNKNOWN_TIME"
+      },
+      {
+        "test": "wrong instrument",
+        "expected": "SCOPE_REJECT",
+        "observed": "SCOPE_REJECT"
+      },
+      {
+        "test": "wrong MIC",
+        "expected": "SCOPE_REJECT",
+        "observed": "SCOPE_REJECT"
+      },
+      {
+        "test": "wrong currency",
+        "expected": "SCOPE_REJECT",
+        "observed": "SCOPE_REJECT"
+      },
+      {
+        "test": "wrong lane",
+        "expected": "SCOPE_REJECT",
+        "observed": "SCOPE_REJECT"
+      },
+      {
+        "test": "wrong minute",
+        "expected": "SCOPE_REJECT",
+        "observed": "SCOPE_REJECT"
+      },
+      {
+        "test": "no permission",
+        "expected": "HOLD_SCHEMA_OR_PERMISSION",
+        "observed": "HOLD_SCHEMA_OR_PERMISSION"
+      },
+      {
+        "test": "unknown fields",
+        "expected": "HOLD_SCHEMA_OR_PERMISSION",
+        "observed": "HOLD_SCHEMA_OR_PERMISSION"
+      },
+      {
+        "test": "unbound filename",
+        "expected": "HOLD_SCHEMA_OR_PERMISSION",
+        "observed": "HOLD_SCHEMA_OR_PERMISSION"
+      },
+      {
+        "test": "event after publication",
+        "expected": "TIME_REJECT",
+        "observed": "TIME_REJECT"
+      },
+      {
+        "test": "wrong publication minute",
+        "expected": "TIME_REJECT",
+        "observed": "TIME_REJECT"
+      },
+      {
+        "test": "early listing",
+        "expected": "TIME_REJECT",
+        "observed": "TIME_REJECT"
+      },
+      {
+        "test": "request before observed listing",
+        "expected": "TIME_REJECT",
+        "observed": "TIME_REJECT"
+      },
+      {
+        "test": "received before request",
+        "expected": "TIME_REJECT",
+        "observed": "TIME_REJECT"
+      },
+      {
+        "test": "late completion",
+        "expected": "TIME_REJECT",
+        "observed": "TIME_REJECT"
+      },
+      {
+        "test": "parsed before receipt",
+        "expected": "TIME_REJECT",
+        "observed": "TIME_REJECT"
+      },
+      {
+        "test": "clock discrepancy",
+        "expected": "HOLD_CLOCK",
+        "observed": "HOLD_CLOCK"
+      },
+      {
+        "test": "duplicate",
+        "expected": "DUPLICATE_NO_UPDATE",
+        "observed": "DUPLICATE_NO_UPDATE"
+      },
+      {
+        "test": "conflict",
+        "expected": "HOLD_CONFLICT_OR_CORRECTION",
+        "observed": "HOLD_CONFLICT_OR_CORRECTION"
+      },
+      {
+        "test": "correction",
+        "expected": "HOLD_CONFLICT_OR_CORRECTION",
+        "observed": "HOLD_CONFLICT_OR_CORRECTION"
+      },
+      {
+        "test": "crossed",
+        "expected": "HOLD_INVALID_BBO",
+        "observed": "HOLD_INVALID_BBO"
+      },
+      {
+        "test": "zero depth",
+        "expected": "HOLD_INVALID_BBO",
+        "observed": "HOLD_INVALID_BBO"
+      }
+    ],
+    "passed": 25,
+    "spread_rational": {
+      "numerator": 40000,
+      "denominator": 20002
+    },
+    "ledger": {
+      "initial_cash_minor": 1000000,
+      "final_cash_minor": 1000000,
+      "eligible": 0,
+      "positions": 0,
+      "submitted": 0,
+      "filled": 0,
+      "fees_minor": 0,
+      "real_orders": 0
+    },
+    "real_market_requests": 0,
+    "real_orders": 0
+  },
+  "provider_schema": "UNKNOWN",
+  "provider_access": "NOT_TESTED",
+  "scheduled_actual_observation": "NOT_RUN",
+  "notes": "Full-market data never fetched. Simulation is a synthetic gate rather than real parser. Test fixtures cover independent clock-jump/row-time/identity/consent checks, not URL integration, data correctness, market behavior or custody. In protocol time fields, list observation must precede request for acceptance, never the reverse."
+}
