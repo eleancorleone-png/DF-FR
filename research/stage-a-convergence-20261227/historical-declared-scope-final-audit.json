@@ -1,0 +1,130 @@
+{
+  "schema": "DF_FR_HISTORICAL_DECLARED_SCOPE_FINAL_CONVERGENCE",
+  "status": "SCOPED_BOUNDARY_RECONCILIATION_COMPLETE_FORMAL_M5_HOLD",
+  "prior_fixed_path_ref": "ab66299e4f7e756b2336c9213f6c932ca16e383d",
+  "prior_cost_calibration_ref": "5bf90705e27fcfb1e1a16b3ab71668db88336347",
+  "dated_margin_ref": "281150d9d24adb98c8f43b31f4c1d24a7aee3bdf",
+  "official_fee_source": "https://blog.kraken.com/product/pro/new-kraken-pro-fee-tiers",
+  "runner_refs": {
+    "historical_rule_scope_audit.py": "c326dbfef7742f8b9a1de5e92ec7780030e3e8eb",
+    "historical_cost_binding_audit.py": "694b71c1cbf26c0f7ad93fc93ae192cf233c0e68"
+  },
+  "actual_conditional_rule_audit": {
+    "cases": 64,
+    "fee_matches": 336,
+    "fee_scope_counts": {
+      "CONDITIONAL_DECLARED_TIER1": 12,
+      "NOT_APPLICABLE_NO_ORDERS": 16,
+      "UNKNOWN_HISTORICAL_TIER": 36
+    },
+    "fee_scope_rejections": 912,
+    "hours_per_case": 336,
+    "independent_checks": 64848,
+    "lowest_conservative_100pct_margin_surplus_over_cap": 0.4627382412977574,
+    "nonbinding_100pct_conservative_cases": 64,
+    "qualified_strategies": 0,
+    "raw_rows_public": 0,
+    "real_orders": 0,
+    "scope": "Fixed past price proxy only. Conditional Tier1 uses dated published base rate + declared zero spot/external activity and conservative virtual equity upper proxy, not actual exchange AOP or fees. 100% gross margin envelope uses both pre-order mark-open and post-proxy lower cash+mark-low versus unconditional upper mark-high exposure; only proves no margin constraint material in these particular sampled virtual paths under the modeled timing, not historical venue IM/MM, actual queue, gap path, or liquidation truth. BTC-only declared fee adapter scope; ETH and larger fees remain hypothetical/HOLD. No new executions or strategies.",
+    "status": "SCOPED_EXISTING_HISTORICAL_RULE_APPLICABILITY_ENVELOPE"
+  },
+  "actual_cost_binding": {
+    "aggregates": [
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 37,
+        "asset": "PF_ETHUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 28,
+        "observed_buckets": 72,
+        "own_mid_envelope_inside": 58,
+        "proxy_orders": 72,
+        "size": "100k"
+      },
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 37,
+        "asset": "PF_ETHUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 30,
+        "observed_buckets": 72,
+        "own_mid_envelope_inside": 65,
+        "proxy_orders": 72,
+        "size": "10k"
+      },
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 185,
+        "asset": "PF_ETHUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 165,
+        "observed_buckets": 360,
+        "own_mid_envelope_inside": 335,
+        "proxy_orders": 360,
+        "size": "1k"
+      },
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 37,
+        "asset": "PF_ETHUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 31,
+        "observed_buckets": 72,
+        "own_mid_envelope_inside": 60,
+        "proxy_orders": 72,
+        "size": "1m"
+      },
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 42,
+        "asset": "PF_XBTUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 40,
+        "observed_buckets": 84,
+        "own_mid_envelope_inside": 80,
+        "proxy_orders": 84,
+        "size": "100k"
+      },
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 42,
+        "asset": "PF_XBTUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 41,
+        "observed_buckets": 84,
+        "own_mid_envelope_inside": 81,
+        "proxy_orders": 84,
+        "size": "10k"
+      },
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 210,
+        "asset": "PF_XBTUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 195,
+        "observed_buckets": 420,
+        "own_mid_envelope_inside": 395,
+        "proxy_orders": 420,
+        "size": "1k"
+      },
+      {
+        "aggregate_relative_to_open_inside_modeled_proxy": 43,
+        "asset": "PF_XBTUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 40,
+        "observed_buckets": 84,
+        "own_mid_envelope_inside": 83,
+        "proxy_orders": 84,
+        "size": "1m"
+      }
+    ],
+    "independent_fraction_checks": 2496,
+    "max_abs_aggregate_open_difference_bps": 213.2595335965162,
+    "max_adverse_aggregate_open_minus_modeled_bps": 212.0385820682919,
+    "proxy_orders_total": 1248,
+    "qualified_strategies": 0,
+    "raw_rows_public": 0,
+    "real_orders": 0,
+    "scope": "Same-hour official aggregate best bid/ask/VWAP matched retrospectively to original proxy order and trade-open reference. Aggregate within the hour may be after order; not executable contemporaneous price or new input to strategy. Exact identity separates mid drift and depth. No inference that open vs aggregate is real slippage, no tuning, no historical fill or formal qualification. Existing earlier depth-envelope validation retained.",
+    "status": "SCOPED_FIXED_HISTORICAL_PROXY_ORDER_COST_BINDING_DIAGNOSTIC",
+    "totals": {
+      "actual_orders_with_bucket": 1248,
+      "own_mid_envelope_inside": 1157,
+      "aggregate_open_inside_modeled_proxy": 633,
+      "inside_depth_but_aggregate_open_exceeds_proxy": 570
+    }
+  },
+  "conclusion": "Existing 64 paths have conservative 100% gross-margin sampled bound nonbinding; conditional BTC Tier1 336 fee matches, 912 outside narrow scope; neither proves historical account fee tier. 1248 retrospective same-hour aggregate cost records do not support treating book cost-to-mid as actual arrival execution. Do not keep pursuing unavailable counterfactual queue/true fills; necessary contemporaneous/appropriate proxy evidence and dated applicable regime remain limited. No strategy run, no retuning.",
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "qualified_strategies": 0,
+    "real_orders": 0
+  }
+}
