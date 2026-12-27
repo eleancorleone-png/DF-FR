@@ -73,3 +73,17 @@ DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s 
 ```
 
 Tests prove claim conflicts, reopen, same-generation replay, a synthetic child exiting after claim, explicit fenced recovery, stale computation rejection while an independent sibling finishes, and receipt-to-RKA binding. The pause case is a fixture subprocess waiting after computation; no actual native long-duration work, scheduler, OS-level liveness or physical machine fault is claimed. No new dependencies. Production failure-state logging, long engine adapters and justified recovery authority remain open before general runtime use. Existing Stage A archives and all frozen sample data remain untouched.
+
+## W2-1 normalized synthetic bar source and causal observation catalog (0.2.0)
+
+Reuses exact D2/D3 source-time and provenance principles from fixed source blobs `8d2b47107cea2586f0b06c961eaefb3ee6cc9aed` and `e2ec58c439c812912f6227cab1b343a86d0b1016`. One optional additive catalog in the existing task SQLite store. Accepts only a supplied inline `df-fr/synthetic-bar-source/v0.1` payload with synthetic venue/instrument and source ID; integer raw ms/us encoding, exact inclusive-close→exclusive microsecond conversion, tagged interval ≥60s, bounded decimal OHLCV strings and source rows digest. Canonical bar identity includes venue/instrument/timeframe; multiple raw observations can bind the same bar, with separate raw units and availability. Duplicate source is replay, changed source or conflicting canonical bar rolls back; no gap filling. Null availability is unknown, never inferred. Causal view exposes only bars with at least one known eligible observation as of the given timestamp; not-yet-available contents and counts are omitted. Tests use fresh synthetic times, multiple venues/instruments, two raw timestamp encodings, no actual market access. Existing data-source licenses and real time provenance must be independently verified before actual feed use.
+
+```
+.fixture-venv/bin/df-fr catalog-init scratch-tasks.sqlite
+.fixture-venv/bin/df-fr catalog-ingest scratch-tasks.sqlite supplied-synthetic-source.json
+# Use series digest returned by ingest and a synthetic decision timestamp in microseconds.
+.fixture-venv/bin/df-fr catalog-observe scratch-tasks.sqlite SERIES DECISION_US
+DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s tests -p test_catalog.py -v
+```
+
+This is **not** an active B shadow service. The shape represents a fixture, not an exchange schema or legal data access proof; caller-supplied timestamps and labels are not authenticated. It does a full same-store source/observation audit and simple in-memory view, bounded per source only; not acceptable for unbounded real streaming volume without measured selective/incremental validation and retention. Catalog view filter is not independent OOS custody (the synthetic audit reads all supplied records internally). No actual feed/network or raw-data acquisition, price prediction, execution/strategy adapter, order, financial ledger, or continuous service. D4-N/native evidence remains retained but not run or integrated this round. Future W2 real adapter must preserve market-rule semantics, actual observed availability, privacy/source rights and independent OOS separation; W3 projection and W4 HA pending. Stage A remains HOLD and its independent tasks continue unchanged.

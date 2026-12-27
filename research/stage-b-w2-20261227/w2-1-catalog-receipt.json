@@ -1,0 +1,48 @@
+{
+  "schema": "DF_FR_STAGE_B_W2_1_RECEIPT",
+  "status": "PASS_SCOPED_SYNTHETIC_CATALOG",
+  "base_commit": "06fc25279a8bc34ecf6cc3a196b9ba1938d57093",
+  "prior_w1_3": "ab47506faa9ce707c26647ee57667896d8082ab6",
+  "fixed_reused": {
+    "D2": "8d2b47107cea2586f0b06c961eaefb3ee6cc9aed",
+    "D3": "e2ec58c439c812912f6227cab1b343a86d0b1016",
+    "D4_native": "2a12e7386ab575b5ab00c5d32de714071412fbf2 (not run)"
+  },
+  "actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "wheel": "df-fr-runtime==0.2.0",
+    "offline_wheel_sha256": "96944d930e93af3727de48d8fac8f0e8a58d4557bdf7b9b7bc9f7ef66c62c4e9",
+    "tests": 17,
+    "failures": 0,
+    "seconds": 9.226
+  },
+  "controls": [
+    "ms/us canonical exact inclusive/exclusive conversion",
+    "two sources two bars four distinct observations",
+    "two assets and two venues separately keyed",
+    "unknown/future availability not imputed or returned (no unavailable count)",
+    "duplicate source replay, changed source refused",
+    "canonical bar conflict rolls back whole source",
+    "gap not interpolated",
+    "inconsistent time/decimals/OHLCV/size/scope rejected",
+    "stored bar/observation mismatch refused"
+  ],
+  "independent_review": "PASS_SCOPED_SYNTHETIC_CATALOG, actual source/result read; no independent rerun",
+  "limits": [
+    "whole store reconstruction reads supplied rows internally; not OOS custody or scalable production streaming",
+    "source stored canonical JSON not byte-preserved transport; real market authority/time/permissions not verified",
+    "default Decimal context 28 tested in CLI for bounded 28 significant digits; independent context generalization unknown",
+    "native and actual market adapters not integrated or activated"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "real_market_requests": 0,
+  "eligible_strategies": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

@@ -111,5 +111,17 @@
     "installed_offline": true,
     "new_dependencies": [],
     "status": "SCOPED_SYNTHETIC_PURE_COMPUTE_AND_COMMIT"
+  },
+  "w2_1_actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "isolated_runtime_distribution": "df-fr-runtime==0.2.0",
+    "installed_offline": true,
+    "new_dependencies": [],
+    "status": "SCOPED_SYNTHETIC_NORMALIZED_OBSERVATION_CATALOG",
+    "D2_normalizer_blob": "8d2b47107cea2586f0b06c961eaefb3ee6cc9aed",
+    "D3_store_blob": "e2ec58c439c812912f6227cab1b343a86d0b1016",
+    "D4_native_blob": "2a12e7386ab575b5ab00c5d32de714071412fbf2",
+    "native_integration": "NOT_RUN"
   }
 }

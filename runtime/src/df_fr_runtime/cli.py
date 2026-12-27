@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker
+from . import task_store, registry, worker, catalog
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -25,6 +25,9 @@ def main(argv=None):
     for action in ('worker-run','worker-fence-fixture'):
         p=sub.add_parser(action);p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('worker_id');p.add_argument('generation',type=int)
     p=sub.add_parser('worker-status');p.add_argument('database',type=Path);p.add_argument('task_key')
+    sub.add_parser('catalog-init').add_argument('database',type=Path)
+    p=sub.add_parser('catalog-ingest');p.add_argument('database',type=Path);p.add_argument('source_file',type=Path)
+    p=sub.add_parser('catalog-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -54,6 +57,13 @@ def main(argv=None):
             out=worker.fence_fixture(ns.database,ns.task_key,ns.worker_id,ns.generation)
         elif ns.action == 'worker-status':
             out=worker.status(ns.database,ns.task_key)
+        elif ns.action == 'catalog-init':
+            out=catalog.init(ns.database)
+        elif ns.action == 'catalog-ingest':
+            with ns.source_file.open('rb') as stream:
+                out=catalog.ingest(ns.database,stream.read(LIMIT_BYTES+1))
+        elif ns.action == 'catalog-observe':
+            out=catalog.observe(ns.database,ns.series,ns.decision_us)
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
@@ -66,7 +76,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:
