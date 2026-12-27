@@ -1,0 +1,25 @@
+{
+  "chunks_in_order": {
+    "trace-00.b64": {
+      "bytes": 32001,
+      "sha256": "a0db29a1537c6729aebbf06bd4f22c7af33bdd2d97dae5e7c39095214f7b7eac"
+    },
+    "trace-01.b64": {
+      "bytes": 32001,
+      "sha256": "07db4f04742ca60aa7fde0adda2b40857c2862853932e2ccb757ee87222b0d8f"
+    },
+    "trace-02.b64": {
+      "bytes": 32001,
+      "sha256": "0d7a1465a71a859ebc91334ff4d48e3bd011d9154e1349ae8be849f1aa34db57"
+    },
+    "trace-03.b64": {
+      "bytes": 31801,
+      "sha256": "dd8522517d1451422e077acceb508d575e9dd32cd69915bbf690cf69dd62a989"
+    }
+  },
+  "compressed_sha256": "424ee8ab14f782d6a9b3c0c3bb890dd943514b2d4f72d3388375c39e9630fc5d",
+  "encoding": "concatenate trimmed chunks in listed lexical index order, decode base64, then gzip decompress; entirely synthetic no actual market data",
+  "local_exact_reconstruction_verified": true,
+  "schema": "DF_FR_CONDITIONAL_SCOPE_TRACE_PACK_V1",
+  "uncompressed_sha256": "8fc89648b764b0be33c470af00d34d89210536e83cada76c6acdace081a29d6f"
+}
