@@ -1,0 +1,596 @@
+{
+  "checks": [
+    {
+      "name": "exit 1",
+      "pass": true
+    },
+    {
+      "name": "exit 2",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 0",
+      "pass": true
+    },
+    {
+      "name": "literal state 0",
+      "pass": true
+    },
+    {
+      "name": "exit 3",
+      "pass": true
+    },
+    {
+      "name": "exit 4",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 1",
+      "pass": true
+    },
+    {
+      "name": "literal state 1",
+      "pass": true
+    },
+    {
+      "name": "exit 5",
+      "pass": true
+    },
+    {
+      "name": "exit 6",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 2",
+      "pass": true
+    },
+    {
+      "name": "literal state 2",
+      "pass": true
+    },
+    {
+      "name": "exit 7",
+      "pass": true
+    },
+    {
+      "name": "exit 8",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 3",
+      "pass": true
+    },
+    {
+      "name": "literal state 3",
+      "pass": true
+    },
+    {
+      "name": "fee accounted in shortfall",
+      "pass": true
+    },
+    {
+      "name": "exit 9",
+      "pass": true
+    },
+    {
+      "name": "fee replay",
+      "pass": true
+    },
+    {
+      "name": "exit 10",
+      "pass": true
+    },
+    {
+      "name": "conflict unchanged",
+      "pass": true
+    },
+    {
+      "name": "exit 11",
+      "pass": true
+    },
+    {
+      "name": "premature release refused",
+      "pass": true
+    },
+    {
+      "name": "exit 12",
+      "pass": true
+    },
+    {
+      "name": "exit 13",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 4",
+      "pass": true
+    },
+    {
+      "name": "literal state 4",
+      "pass": true
+    },
+    {
+      "name": "exit 14",
+      "pass": true
+    },
+    {
+      "name": "exit 15",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 5",
+      "pass": true
+    },
+    {
+      "name": "literal state 5",
+      "pass": true
+    },
+    {
+      "name": "exit 16",
+      "pass": true
+    },
+    {
+      "name": "exit 17",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 6",
+      "pass": true
+    },
+    {
+      "name": "literal state 6",
+      "pass": true
+    },
+    {
+      "name": "exit 18",
+      "pass": true
+    },
+    {
+      "name": "cancel replay",
+      "pass": true
+    },
+    {
+      "name": "exit 19",
+      "pass": true
+    },
+    {
+      "name": "exit 20",
+      "pass": true
+    },
+    {
+      "name": "read unchanged 7",
+      "pass": true
+    },
+    {
+      "name": "literal state 7",
+      "pass": true
+    },
+    {
+      "name": "shortfall resolved not authority",
+      "pass": true
+    },
+    {
+      "name": "literal links",
+      "pass": true
+    },
+    {
+      "name": "literal postings",
+      "pass": true
+    },
+    {
+      "name": "integrity and FK",
+      "pass": true
+    },
+    {
+      "name": "direct read unchanged",
+      "pass": true
+    },
+    {
+      "name": "original closed DB unchanged",
+      "pass": true
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "init",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "real_orders": 0,
+        "status": "CREATED_FIXED_ONLY"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": false,
+        "cash": 0,
+        "fee": 0,
+        "ledger_events": 0,
+        "new_risk_authorized": false,
+        "nominal_available": 0,
+        "postings": 0,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 0,
+        "reserve": 0,
+        "reserve_shortfall": 0,
+        "risk_status": "FIXED_ARTIFICIAL_ONLY",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 0
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "opening"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "event_id": "S01",
+        "external_dispatches": 0,
+        "linked_event": "L01",
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "status": "OPENED_FIXED"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": false,
+        "cash": 100,
+        "fee": 0,
+        "ledger_events": 1,
+        "new_risk_authorized": false,
+        "nominal_available": 100,
+        "postings": 2,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 0,
+        "reserve": 0,
+        "reserve_shortfall": 0,
+        "risk_status": "FIXED_ARTIFICIAL_ONLY",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 1
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "unknown-reserve"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "event_id": "S02",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "status": "UNKNOWN_RESERVE_RETAINED"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": false,
+        "cash": 100,
+        "fee": 0,
+        "ledger_events": 1,
+        "new_risk_authorized": false,
+        "nominal_available": 22,
+        "postings": 2,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 3,
+        "reserve": 78,
+        "reserve_shortfall": 0,
+        "risk_status": "HOLD_UNRESOLVED",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 2
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "confirmed-fee"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "event_id": "S03",
+        "external_dispatches": 0,
+        "linked_event": "L02",
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "status": "CONFIRMED_FEE_ACCOUNTED"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": false,
+        "cash": 50,
+        "fee": 50,
+        "ledger_events": 2,
+        "new_risk_authorized": false,
+        "nominal_available": -28,
+        "postings": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 3,
+        "reserve": 78,
+        "reserve_shortfall": 28,
+        "risk_status": "HOLD_SHORTFALL",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 3
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "confirmed-fee"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "real_orders": 0,
+        "status": "REPLAY_NO_NEW_EFFECT"
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "conflict-fee"
+      ],
+      "returncode": 2,
+      "stderr_empty": true,
+      "stdout": {
+        "real_orders": 0,
+        "status": "REFUSED"
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "confirmed-cancel-1"
+      ],
+      "returncode": 2,
+      "stderr_empty": true,
+      "stdout": {
+        "real_orders": 0,
+        "status": "REFUSED"
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "cancel-unknown"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "event_id": "S04",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "status": "CANCEL_UNCONFIRMED"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": true,
+        "cash": 50,
+        "fee": 50,
+        "ledger_events": 2,
+        "new_risk_authorized": false,
+        "nominal_available": -28,
+        "postings": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 3,
+        "reserve": 78,
+        "reserve_shortfall": 28,
+        "risk_status": "HOLD_SHORTFALL",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 4
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "risk-probe"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "event_id": "S05",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "status": "RISK_REFUSED_SHORTFALL"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": true,
+        "cash": 50,
+        "fee": 50,
+        "ledger_events": 2,
+        "new_risk_authorized": false,
+        "nominal_available": -28,
+        "postings": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 3,
+        "reserve": 78,
+        "reserve_shortfall": 28,
+        "risk_status": "HOLD_SHORTFALL",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 5
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "confirmed-cancel-1"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "event_id": "S06",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "status": "CONFIRMED_PARTIAL_CANCEL"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": true,
+        "cash": 50,
+        "fee": 50,
+        "ledger_events": 2,
+        "new_risk_authorized": false,
+        "nominal_available": -2,
+        "postings": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 2,
+        "reserve": 52,
+        "reserve_shortfall": 2,
+        "risk_status": "HOLD_SHORTFALL",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 6
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "confirmed-cancel-1"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "real_orders": 0,
+        "status": "REPLAY_NO_NEW_EFFECT"
+      }
+    },
+    {
+      "args": [
+        "step",
+        "shortfall.sqlite",
+        "confirmed-cancel-2"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "event_id": "S07",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "status": "CONFIRMED_PARTIAL_CANCEL"
+      }
+    },
+    {
+      "args": [
+        "reconcile",
+        "shortfall.sqlite"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout": {
+        "available_for_new_risk": null,
+        "cancel_unknown": true,
+        "cash": 50,
+        "fee": 50,
+        "ledger_events": 2,
+        "new_risk_authorized": false,
+        "nominal_available": 24,
+        "postings": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining": 1,
+        "reserve": 26,
+        "reserve_shortfall": 0,
+        "risk_status": "HOLD_UNRESOLVED",
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_RESERVE_SHORTFALL_ONLY",
+        "source_facts": 7
+      }
+    }
+  ],
+  "db_sha256": "5ccbdcd8b6e3f1620c7478c20b0e453535bd3754ab005388920bf1d68ed1c3d0",
+  "old_db_sha256": "de03da5cc636b913703f2e93f879c4ebe8953e0be9185f7d6642fa42907fe0a9",
+  "scope": "FIXED_ARTIFICIAL_NO_FUNDS",
+  "status": "PASS"
+}
