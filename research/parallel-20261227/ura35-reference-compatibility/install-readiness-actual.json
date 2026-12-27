@@ -1,0 +1,96 @@
+{
+  "schema": "DF_FR_URA35_INSTALL_READINESS_ACTUAL_V1",
+  "status": "HOLD_FIXED_BUILD_TOOLCHAIN_AND_COMPLETE_LATEST_INSTALL_ARTIFACT_NOT_AVAILABLE",
+  "source_copy_evidence": {
+    "commit": "7a8e9202b80df9e390041e7e5b8f34ca8a718dc9",
+    "result_blob": "b5c58701c3ae086f5afcde9b84ffe93865485652",
+    "result_sha256": "f5228abb78f8729dedc9eff2e5343db8e63678e8c2843cbedac65b14f2880541",
+    "new_resolver_sha256": "57a94a3d591f1211a4fa29344bcc2257735adc7213bf10e206cf923aeae38be4",
+    "scope": "PASS actual existing CLI and seven-domain projection in isolated 0.5.11.post1 source copy; no latest-version installed package claim",
+    "asset_count": 153,
+    "experiment_count": 10
+  },
+  "original_host_probe": {
+    "environment": "ordinary authorized NorthStarUbuntu WSL, non-elevated",
+    "python": "3.12.3",
+    "source_metadata": "existing unified isolated portable-runtime source directory present; pyproject.toml absent; prior copy receipt establishes 47 source files, modified unified family dispatch, not pristine current 0.5.14",
+    "metadata_probe_stdout": "[('pip', 0), ('setuptools', 1), ('wheel', 0)]\n",
+    "module_probe_stdout": "68.1.2\n[('pip', False), ('wheel', False), ('build', False), ('ensurepip', False), ('setuptools.command.bdist_wheel', False)]\n",
+    "module_probe_exit": 0,
+    "scope": "system CP312.3 only; no global claim about other uninspected environments or authorized backups; no known fixed build-tool venv path",
+    "required_build_dependencies": [
+      "setuptools==84.2.1",
+      "wheel==0.48.0"
+    ],
+    "required_version_present": false,
+    "build_started": false
+  },
+  "public_fixed_lineage": {
+    "reference_commit": "d4e8689f313d37184c8072520a3bb8e4d43f1789",
+    "pyproject": {
+      "path": "runtime/pyproject.toml",
+      "git_blob": "b5bd7c10e1819938d75e73b272acd9785e4574dc",
+      "metadata_scope": "public 0.5.8 package metadata, setuptools.build_meta fixed toolchain; not latest full package"
+    },
+    "unified": {
+      "path": "research/parallel-20261227/unified-research-runtime/unify_research_runtime.py",
+      "git_blob": "ac5725958e6b8034e306c8f9c22bf0f670f33bb6",
+      "scope": "three narrow added-family dispatch patches on an isolated 0.5.11.post1 source copy; not current base wheel"
+    },
+    "fixed_versions": [
+      {
+        "version": "0.5.12",
+        "commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+        "path": "research/parallel-20261227/synthetic-pressure-rank-worker/",
+        "runtime_patch_blob": "f31384f658a819d5cab4f8a966200e2475ad8fa2",
+        "pre_main_receipt_blob": "0844ba6b868c156eeaece8fcc4cdd37b03a77e59",
+        "wheel_sha256": "69d7c2c9bb6ded930ceef98772ee8e72bc2cc7a46c5dcff5e6b0f65a9e63a0db",
+        "wheel_bytes": 140688
+      },
+      {
+        "version": "0.5.13",
+        "commit": "aa210ee22d018bae69c1175f102f02fd586353c7",
+        "path": "research/parallel-20261227/synthetic-pressure-rank-batch/",
+        "runtime_patch_blob": "fa43b343b408d195fb085a036eb13bf95763cbc3",
+        "pre_main_receipt_blob": "c21698ad89d780c6071b55f47b16f7b8d163ef60",
+        "wheel_sha256": "5eb91abd0e1d94d451a580568d8719580d7156b4200752c73f1bbe795723f1cf",
+        "wheel_bytes": 152279
+      },
+      {
+        "version": "0.5.14",
+        "commit": "a466c200116f5a1b7d3d5dadb718b559cbf257cd",
+        "path": "research/parallel-20261227/synthetic-virtual-match/new-fixed-profile/",
+        "runtime_patch_blob": "4647ca57fa73383cee72444507f4055b88628379",
+        "pre_main_receipt_blob": "dd22aede8e0684c863f29d94740788db1fb5b4c2",
+        "wheel_sha256": "6594e809f4e78024a7c6963ed13ab005bdff185373476cdd9c0d136ea7bf315c",
+        "wheel_bytes": 158117,
+        "actual_final_commit": "344f3fdf3ad0f45088a39a462cdd2571fe57e9fb"
+      }
+    ],
+    "limitations": "public incremental source, protocol, historical build receipts and fixed synthetic output preserved; no verified complete original 0.5.14 working install tree or actual wheel bytes presently available in authorized observed environment. Chain may be recoverable, but not reconstructed because build dependencies absent. Exact earlier wheel SHA is a receipt, not proof current access."
+  },
+  "disposition": {
+    "research_read_only_consumer": "PASS_SCOPED_EXISTING_CLI: latest X06/X01 group and exact asset selectors retrieve evidence and negative outcome limitations, seven-domain counts. No need duplicate query.",
+    "new_installable_research_version": "HOLD",
+    "latest_0_5_14_source_reconstruction": "NOT_EXECUTED",
+    "persistent_research_task_selection_from_URA": "HOLD_NOT_IMPLEMENTED_OR_QUALIFIED; current API read-only, never automatic task/registry/strategy nomination",
+    "hosted_owner_ui": "HOLD_NOT_DEPLOYED_OR_VERIFIED",
+    "production_runtime": "NOT_CHANGED",
+    "next_condition": "If exact authorized fixed .14 source/wheel and fixed validated offline build dependencies become available, verify old pins and build a new isolated candidate; do not install or invent a substitute build path now.",
+    "decision": "STOP_THIS_INSTALL_ROUTE; preserve actual 0.5.11.post1 source-copy capability and original public evidence."
+  },
+  "actual_actions": {
+    "market_gets": 0,
+    "external_dependency_downloads": 0,
+    "private_data_reads": 0,
+    "stage_a_frozen_samples_read": 0,
+    "scientific_runs": 0,
+    "build_runs": 0,
+    "install_runs": 0,
+    "source_changes": 0,
+    "live_replacements": 0,
+    "real_orders": 0,
+    "esa_granted": false,
+    "public_repository_reads": true
+  }
+}
