@@ -1,0 +1,72 @@
+[
+  {
+    "asset": "U01",
+    "proposal": "新许可时间块配对预测评分与基线",
+    "priority": "when authorized and feasible",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U02",
+    "proposal": "原六臂前瞻比较，含成本及成熟反馈",
+    "priority": "when authorized and feasible",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U03",
+    "proposal": "同场所共享流动性及成本敏感性，不宣称真实成交",
+    "priority": "when authorized and feasible",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U04",
+    "proposal": "对齐联合损失、完整虚拟结算边界",
+    "priority": "deferred or conditional",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U05",
+    "proposal": "新独立时间块、选择历史、序贯有效性",
+    "priority": "when authorized and feasible",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U06",
+    "proposal": "冻结解除后原2×2等预算及随机基线",
+    "priority": "deferred or conditional",
+    "state": "candidate",
+    "freeze": "W5 approval required"
+  },
+  {
+    "asset": "U07",
+    "proposal": "许可目标域独立前瞻与局部基线",
+    "priority": "deferred or conditional",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U08",
+    "proposal": "等预算实验选择、误淘汰与负结果复用",
+    "priority": "deferred or conditional",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U09",
+    "proposal": "可选合成异质主体研究，不阻塞B",
+    "priority": "deferred or conditional",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  },
+  {
+    "asset": "U10",
+    "proposal": "实际长任务及许可行情适配；不重跑合成已通过项",
+    "priority": "when authorized and feasible",
+    "state": "candidate",
+    "freeze": "existing scope only"
+  }
+]
