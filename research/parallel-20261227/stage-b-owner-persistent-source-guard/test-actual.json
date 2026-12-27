@@ -1,0 +1,23 @@
+{
+  "assertions": 8,
+  "fixed_projection_sha256": "215dfc347ab33c9a94318296a901afeaf0b990e2b90a3009d3a50d4387c608db",
+  "fixed_runtime": "0.5.9",
+  "frozen_oos_read": false,
+  "generic_old_contract_accepted": true,
+  "new_valid_fixture_db_sha256_before_after": "74d53788f09d795b9a17f976946ea8a20d21a97844a8ae05c9be1627cce03187",
+  "old_existing_db_unchanged": true,
+  "old_existing_rc": 2,
+  "old_missing_db_absent": true,
+  "old_missing_rc": 2,
+  "old_projection_sha256": "135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387",
+  "old_runtime": "0.5.6",
+  "original_db_opened": false,
+  "real_orders": 0,
+  "research_worker_rerun": false,
+  "site_changed": false,
+  "source_files_unchanged": true,
+  "status": "PASS_SCOPED_FIXED_RECEIVER_SOURCE_GUARD",
+  "valid_record_rc": 0,
+  "valid_record_status": "RECORDED_READ_ONLY",
+  "valid_view_status": "ARCHIVED_OBSERVATION_NOT_CURRENT"
+}
