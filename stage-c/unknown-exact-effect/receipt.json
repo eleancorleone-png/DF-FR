@@ -1,0 +1,32 @@
+{
+  "status": "PASS_SCOPED_UNKNOWN_EXACT_EFFECT_COMPOSITION",
+  "source_ref": "dcb84cf889bffda877127a62825a36e154de008d",
+  "actual_test": {
+    "exit": 0,
+    "bytes": 19676,
+    "sha256": "6314dd3b3ef8c3229d9ab52a69b63ed17fd00c07a48900bd57a63a38b1624495",
+    "checks": 36,
+    "processes": 18,
+    "stderr_bytes": 0,
+    "source_unchanged": true
+  },
+  "actual_state": {
+    "source_facts": 7,
+    "ledger_events": 2,
+    "postings": 9,
+    "source_links": 2,
+    "postcommit_exit": 71,
+    "postcommit_db_sha256": "a6356cb212f838578ad30fee3ad9b4865f469babc22fd0d0428f070b16add983",
+    "final_db_sha256": "a9492038d438fce0065fbbb37c90cf1ce845081a3ca1927366138477268e39b3",
+    "integrity": "ok",
+    "foreign_key_errors": 0
+  },
+  "scope": "New single closed artificial profile, identity-only patch in isolated copied modules; no original core or old DB change. Unknown cancel acknowledgment retained full reserve; two numerically eligible new risk probes rejected; actual postcommit process exit and separately reopened exact double-entry state; no duplicate or conflicting effect; only fixed confirmed remainder cancel releases reserve. This is local synthetic source/risk/ledger atomicity/recovery, not venue confirmation, real account, external dispatch, production, formal qualification, multi-node fencing or power-loss proof.",
+  "originals_unchanged": true,
+  "main_profile_runs": 1,
+  "old_lifecycle_runs": 0,
+  "real_orders": 0,
+  "real_funds": false,
+  "external_dispatches": 0,
+  "new_fees": false
+}
