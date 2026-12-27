@@ -234,5 +234,19 @@
     "historical_availability": "UNKNOWN",
     "site_binding": "NOT_RUN",
     "scope": "separate private historical data and synthetic task read-only catalogs"
+  },
+  "w2_8_actual": {
+    "runtime": "0.5.0",
+    "fast_numpy": "2.3.5",
+    "core_python": "3.12.16",
+    "status": "SCOPED_FIXED_DEVELOPMENT_COMPATIBILITY",
+    "fixed_candidate_index": 0,
+    "source_loader_blob": "dcc9cb192104456d12b4a0d0c0ff65990520ffa4",
+    "prior_independent_oracle_source_blob": "93acb7f615d1cb334b7bdaccfc0107c8adb8812f",
+    "prior_independent_oracle_source_path": "research/l1-real-minute-fast-load-20261226/minute-load-oracle.py",
+    "prior_independent_oracle_source_commit": "2706e75733602b3f6896c04ca87e594662a5bf45c",
+    "historical_available": "UNKNOWN",
+    "no_new_strategy_search": true,
+    "new_dependencies": []
   }
 }
