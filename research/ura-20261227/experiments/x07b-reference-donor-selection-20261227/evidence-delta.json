@@ -1,0 +1,36 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_NEGATIVE_EXPOSED_HISTORICAL_DONOR_SELECTION",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "9aba29d5a8e8469e5d23a80f186a64516207edea",
+  "experiment_id": "X07",
+  "base_assets": [
+    "URA-R06-1",
+    "URA-R36-1",
+    "URA-FSR08-1",
+    "URA-BSR08-1"
+  ],
+  "prior_related_asset": "URA-X07A-REAL-REAL-FIDELITY-20261227-1",
+  "new_asset_id": "URA-X07B-REFERENCE-DONOR-SELECTION-20261227-1",
+  "new_source_result_ref": "git:blob:1b5871be89500d2b4cfc6a2f8e2257511ac2a71e",
+  "raw_result_sha256": "c79bd8e84164ecb89deecf337d4db6f3d0f3210c06ded5b0e834574e02f4eede",
+  "new_evidence_role": "historical_reference_donor_selection_negative_existing_worker_research_only",
+  "result_commit": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+  "review_commit": "d61493915fc84e5b572d9c8009dccf196a53a780",
+  "disposition": "在已曝光Coin Metrics BTC/ETH固定日参考价，2018–2025每年每资产第三90日块为可见锚，第四块仅回顾评分，前两块×两资产构成4个候选。16锚、各臂相同64候选曝光/16保留，共用128对距离、256距离值。W1、联合、时序、固定随机臂平均回顾联合rank regret分别1.25、1.4375、2.125、2.25；联合较W1改善−0.1875（要求≥0.5）、W rank退化+0.3125（允许≤0.25）、时序rank差−0.125，胜/平/负3/11/2，预登记联合效应不支持。X07a排序冲突并不证明联合评价优胜。新增固定计算族通过原机既有TaskStore/worker真实完成；私有一次历史预处理及一次主worker提交，存储回执重放匹配，已捕获距离面板有限rank/选择/遗憾算术验证仍会重算，不重复原行情或距离计算。独立冷审限定负面通过。",
+  "retained_gaps": [
+    "independent prospective transfer and financial utility",
+    "market source availability and true execution costs",
+    "independent raw/panel replication",
+    "generalization outside fixed dependent reference anchors",
+    "formal Stage B and ESA qualification"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent reviewer PASS_SCOPED_NEGATIVE_DONOR_RESEARCH_AND_WORKER_INTEGRATION with replay clarification. Actual result SHA and canonical receipt/result/source/budget hashes reverified and aggregate arithmetic checked; no raw or per-anchor replay. Private task store evidence: 1 COMPLETED, 1 receipt, 1 claim; integrity ok, read-only verification unchanged.",
+  "new_asset_content_hash": "2ec449491b05a418ec5218ab7b84ea5c4b017659d35ce205a9af68f1b152acf1"
+}
