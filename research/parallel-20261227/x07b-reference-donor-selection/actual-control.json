@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "shape",
+    "ties",
+    "review_isolation",
+    "receipt_tamper",
+    "panel_pin",
+    "generic_admission_refused",
+    "worker_commit",
+    "worker_replay"
+  ],
+  "raw_read": false,
+  "real_orders": 0,
+  "status": "SYNTHETIC_CONTROLS_PASS"
+}
