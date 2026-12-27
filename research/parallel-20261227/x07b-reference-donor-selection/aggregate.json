@@ -1,0 +1,108 @@
+{
+  "actual_historical_execution_count": 1,
+  "generation": 1,
+  "private_panel_sha256": "0fc8ef2ca32c3d0bc495d438957c7ff47b982c69ee752a4482e0afcd83178650",
+  "raw_rows_exported": 0,
+  "real_orders": 0,
+  "receipt": {
+    "adapter": "fixed_reference_donor_selection_v1",
+    "branch": "B",
+    "budget_sha256": "1486072c7cac29867bbe40e22e820480ba48755485ca0267039dad548cc52267",
+    "budget_version": "x07b-fixed-16x4-v1",
+    "captured_aggregate_only": true,
+    "esa_granted": false,
+    "experiment_id": "X07B_REFERENCE_DONOR_SELECTION",
+    "historical_data_access": true,
+    "implementation_sha256": "e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4",
+    "market_id": "REFERENCE.COIN_METRICS.RESEARCH_ONLY",
+    "new_market_requests": 0,
+    "panel_sha256": "0fc8ef2ca32c3d0bc495d438957c7ff47b982c69ee752a4482e0afcd83178650",
+    "protocol_sha256": "b1e6ef84c6e9163a1a83dbd39a7d2d8670bc707debd58c83e847afb6eb7a7307",
+    "qualification": "NOT_EVALUATED",
+    "raw_historical_data_access": false,
+    "real_execution_authorized": false,
+    "real_orders": 0,
+    "result": {
+      "anchors": 16,
+      "arms": {
+        "JOINT_RANK": {
+          "evaluated_candidates": 64,
+          "mean_review_joint_regret": 1.4375,
+          "mean_review_t_rank": 2.5625,
+          "mean_review_w_rank": 2.0,
+          "retained_candidates": 16
+        },
+        "RANDOM_NEGATIVE": {
+          "evaluated_candidates": 64,
+          "mean_review_joint_regret": 2.25,
+          "mean_review_t_rank": 2.625,
+          "mean_review_w_rank": 2.75,
+          "retained_candidates": 16
+        },
+        "TEMPORAL_ONLY": {
+          "evaluated_candidates": 64,
+          "mean_review_joint_regret": 2.125,
+          "mean_review_t_rank": 2.6875,
+          "mean_review_w_rank": 2.5625,
+          "retained_candidates": 16
+        },
+        "W1_ONLY": {
+          "evaluated_candidates": 64,
+          "mean_review_joint_regret": 1.25,
+          "mean_review_t_rank": 2.6875,
+          "mean_review_w_rank": 1.6875,
+          "retained_candidates": 16
+        }
+      },
+      "attribution": "Coin Metrics, Inc., CC BY-NC 4.0; modified dates, scaled log returns, empirical distances and aggregate ranks. No endorsement.",
+      "budget": {
+        "actual_distance_values": 256,
+        "actual_pair_comparisons": 128,
+        "anchors": 16,
+        "arms": [
+          "W1_ONLY",
+          "TEMPORAL_ONLY",
+          "JOINT_RANK",
+          "RANDOM_NEGATIVE"
+        ],
+        "candidates_each": 4,
+        "retained_each": 1
+      },
+      "esa_granted": false,
+      "joint_vs_w1": {
+        "losses": 2,
+        "mean_joint_regret_improvement": -0.1875,
+        "mean_temporal_rank_deterioration": -0.125,
+        "mean_w_rank_deterioration": 0.3125,
+        "ties": 11,
+        "wins": 3
+      },
+      "public_anchor_rows": 0,
+      "raw_rows_exported": 0,
+      "real_orders": 0,
+      "review_used_for_selection": false,
+      "scope": "Old exposed fixed reference history, dependent anchors; no independent OOS, p-value, market or strategy efficacy.",
+      "status": "NO_SUPPORT_SCOPED_DONOR_RANK_TRANSFER"
+    },
+    "result_sha256": "4b1be87334e71251ecd9c164bed726f8b0a616f6acb73d755c81ec1f7e3da88b",
+    "run_id": "x07b-reference-donor-001",
+    "schema": "df-fr/fixed-reference-donor-selection-plan/v0.1",
+    "scientific_result": true,
+    "scope": "FIXED_EXPOSED_REFERENCE_DONOR_SELECTION_RESEARCH_ONLY",
+    "seed": 2026122707,
+    "seed_version": "sha256-first8-mod4-v1",
+    "source_pins": {
+      "BTC": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+      "ETH": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+      "commit": "f1a36afb962731c387bb03982758ab0103063da5",
+      "reader_sha256": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc"
+    },
+    "source_sha256": "f7487537436d5b9b0f09f8c391374aa748a08a8c8bdb9e2269cd289e9499ff77",
+    "spec_sha256": "58d4be22405a06859815f8663e6aa81e2837f7398af8fd75a618e70f8a56976c",
+    "status": "COMPLETED_FIXED_EXPOSED_REFERENCE_DONOR_EXPERIMENT"
+  },
+  "receipt_sha256": "67b3c93950f46b6550261bd0642018a71f74f0278c8398019a937f78c3a2ccde",
+  "replay": "PASS_NO_RECOMPUTE",
+  "status": "ACTUAL_X07B_WORKER_COMMITTED",
+  "task_key": "9966ae5f1defc0e3d8d63ec7ab36b556c009be1ac411f7c8cc36975fd228809d"
+}
