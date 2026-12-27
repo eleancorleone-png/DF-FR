@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-27T01:16:01.435Z",
+  "updated_utc": "2026-12-27T01:24:59.664Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -698,6 +698,12 @@
       "ref": "481735ef77208be6f9441a795d1ce91bbad89964",
       "path": "research/stage-a-convergence-20261227/matched-native-4-pair-1-isolated-receipt.json",
       "scope": "100/100 cold 213.27s, warm 277.63s, exact original results and 53,218 independent checks each; measured 0/8743 then 8743/8743 file pages resident. Observed 2.93x cold ratio vs single; warm slower retained."
+    },
+    {
+      "name": "Matched four-worker cold/warm pair 2",
+      "ref": "99d7a8ceea8e908c78977ba009c8204b7e905028",
+      "path": "research/stage-a-convergence-20261227/matched-native-4-pair-2-isolated-receipt.json",
+      "scope": "100/100 cold 229.77s, warm 253.92s, exact original results and 53,218 checks each; measured 0/8743 then 8743/8743 pages resident. Warm slowdown repeated; third pair actual started."
     }
   ],
   "active": [
@@ -784,21 +790,22 @@
     },
     {
       "name": "Matched native 100 task full 1/2/4 cold/warm",
-      "status": "ACTUAL_4_PAIR_1_COMPLETE_PAIR_2_STARTED",
+      "status": "ACTUAL_4_PAIR_2_COMPLETE_PAIR_3_STARTED",
       "freeze_ref": "4afc72de526de889e86cdd24a080cdf42375afea",
       "runner_ref": "cfc3432bac776e8bd52ae05f4a64a58ff5a5cb8e",
       "start_ref": "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
       "partial_ref": "dfe283e148f494e669a9539c1cabafbe45926c66",
       "isolated_runner_ref": "fd0273802b57f88c7dbc815e85e747a2d9515a22",
       "two_cold_ref": "97442fc10ca98806705ee0735922b3b4876f8f01",
-      "four_pair_1_ref": "481735ef77208be6f9441a795d1ce91bbad89964"
+      "four_pair_1_ref": "481735ef77208be6f9441a795d1ce91bbad89964",
+      "four_pair_2_ref": "99d7a8ceea8e908c78977ba009c8204b7e905028"
     }
   ],
   "formal": {
     "full_stage_A": "HOLD",
     "stage_B": "NOT_RUN",
     "stage_C": "NOT_AUTHORIZED",
-    "M7_M8": "Scoped actual native single cold 624.59s, dual 359.27s, first four-worker cold 213.27s and warm 277.63s, identical 100 complete results each. Cross-session descriptive ratio 2.93x, warm slower, second and third pairs required; formal HOLD.",
+    "M7_M8": "Scoped actual native matched six passes complete: 1/2 cold 624.59s/359.27s; 4 cold pair1/2 213.27s/229.77s, warm 277.63s/253.92s. All 100 exact each; third pair actual started. Formal HOLD.",
     "strategy_eligible": 0,
     "real_orders": 0,
     "remaining_specific": {
