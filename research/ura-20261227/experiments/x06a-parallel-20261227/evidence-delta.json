@@ -1,0 +1,36 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_SYNTHETIC_NO_JOINT_SUPPORT",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "ebcd5291b725ea637593a83132374ccb9cebcfe1",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-R13-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-BSR07-4",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06A-20261227-1",
+  "new_asset_content_hash": "86886be4b4318e9f76310c4abb3dca8fc05fc74a16072d5ff175466af6cecfb6",
+  "new_source_result_ref": "git:blob:e1521e5466da5ffab29fda88d0bded773eb081e3",
+  "raw_result_sha256": "5be559301bf5e0f211957c81b0edab1a7e42cacab4b37e3dc25347fcf0036012",
+  "new_evidence_role": "synthetic_negative_joint_result_research_only",
+  "disposition": "Joint topK/niche predeclared criterion not met; mechanism recovery modest positive, abstract static utility not practically improved, dynamic secondary fails shifted controls; no market conclusion.",
+  "retained_gaps": [
+    "actual independent-market mechanism discovery and applicability",
+    "real costs and risk exposure",
+    "mature feedback dynamic matching with qualified ESA",
+    "full production strategy generation and evolution capability"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "new_actual_strategy_search": false,
+  "no_new_fees": true,
+  "review": "Independent source/freeze and aggregate result hash; all attempt counts, proposal pairing, primary/secondary arithmetic and scope verified; no rerun."
+}
