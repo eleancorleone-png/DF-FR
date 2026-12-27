@@ -1,0 +1,98 @@
+{
+  "block_sensitivity": {
+    "168": {
+      "block_hours": 168,
+      "delta_mae_ci95_descriptive": [
+        -0.717165988275124,
+        0.026220233166358672
+      ],
+      "replicates": 2000
+    },
+    "24": {
+      "block_hours": 24,
+      "delta_mae_ci95_descriptive": [
+        -0.8051587750353097,
+        0.05363857928168607
+      ],
+      "replicates": 2000
+    },
+    "72": {
+      "block_hours": 72,
+      "delta_mae_ci95_descriptive": [
+        -0.7687861030920462,
+        0.04912839110284435
+      ],
+      "replicates": 2000
+    }
+  },
+  "calibration_hour_count": 1415,
+  "code_sha256": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+  "coverage_missing_or_imputed": 0,
+  "disposition": "UNRESOLVED",
+  "esa_granted": false,
+  "freeze_sha256": "063bf4e20b92cc60370f43c4b5f0b1edadde0ba7c856a745c9d90aefd2347e88",
+  "historical_first_availability": "UNKNOWN",
+  "limits": [
+    "all data previously exposed; March historical research evaluation not independent sample",
+    "no model fitting; one fixed deterministic rule, calibration descriptive feature median only, not reportable threshold",
+    "same product two source views not two independent markets",
+    "circular block intervals descriptive and dependent on approximate stationary assumption; 168h block has very few effective blocks",
+    "no causal or real predictive validity or execution implication"
+  ],
+  "mae_baseline_bps": 24.453298686787576,
+  "mae_challenger_bps": 24.786743755830244,
+  "model_fitting": false,
+  "model_training": false,
+  "new_market_requests": 0,
+  "new_search": false,
+  "no_OOS_read": true,
+  "outer_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+  "paired_delta_bps": -0.3334450690426707,
+  "practical_tolerance_bps": 0.1,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "relative_delta_fraction": -0.013635995425960066,
+  "seconds": 5.780185005000021,
+  "sensitivity_intervals_exclude_zero_same_direction": false,
+  "source": "Binance Vision CC BY-NC-SA 4.0 attribution; existing private authorized historical development archive",
+  "source_members": [
+    {
+      "archive_sha256": "58e9c620a6acda209d25766b3cf4262f3104649f5c26f247d933e0da8bb7946f",
+      "kind": "klines",
+      "month": "2026-01",
+      "rows": 44640
+    },
+    {
+      "archive_sha256": "aa48fc9892158909320230708e8d04d8750b1b7b97c936bc926144ad28ec9021",
+      "kind": "markPriceKlines",
+      "month": "2026-01",
+      "rows": 44640
+    },
+    {
+      "archive_sha256": "805626ad2dc5b704d52c211996d12e9e4b1be234998f3dba4b3d34ff79be0337",
+      "kind": "klines",
+      "month": "2026-02",
+      "rows": 40320
+    },
+    {
+      "archive_sha256": "2205f17c1d774577a2aeeb1015787d9f966437eaf27090d477f16ae1bdddc4d1",
+      "kind": "markPriceKlines",
+      "month": "2026-02",
+      "rows": 40320
+    },
+    {
+      "archive_sha256": "c472a865f230bf1b5b17e124770a83c083144e3e11a115733288fb8f3e3b8baa",
+      "kind": "klines",
+      "month": "2026-03",
+      "rows": 44640
+    },
+    {
+      "archive_sha256": "7731b4b15be1e59eb80422e7eee0067af124c42804c5e575e4cf5ed508d94687",
+      "kind": "markPriceKlines",
+      "month": "2026-03",
+      "rows": 44640
+    }
+  ],
+  "status": "SCOPED_EXPOSED_HISTORICAL_DESCRIPTION",
+  "target_count": 744
+}
