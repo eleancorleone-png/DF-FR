@@ -1,0 +1,36 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_ARCHIVE_TARGET_MOVEMENT_DIAGNOSTIC",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "0301ed7ee8db928bef0e44e54cadf1a383161a70",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1",
+    "URA-R42-1"
+  ],
+  "new_asset_id": "URA-X06-SR04-X06F-TARGET-MOVEMENT-20261227-1",
+  "new_source_result_ref": "git:blob:fe0a31e287bb322996faaa707ce9b86e80eabde3",
+  "raw_result_sha256": "2d150816bd0019085384172ac3767f9f0ade5cd16b718a85d024503a08aeee82",
+  "new_evidence_role": "posthoc_retained_synthetic_target_movement_research_only",
+  "result_commit": "9e43e4377bd0abba014bca2d24c5dac4feb2a0cc",
+  "disposition": "SR04→X06F限定接线：按事前固定全部三无序臂对×三人工世界、seed202612279000、各115有效bar（暖机5排除、共同0起点）实际只读一次既有人工轨迹。9独立原账本1080行，1035配对/bar目标delta；原native 15120字段和实际订单/成交/取消/事件绑定通过。每世界MEMORYLESS/LATCH、MEMORYLESS/EXPIRING、LATCH/EXPIRING分别G=N=6/7/5抽象单位，全部九格R=G−N=0、反向移动次数0、末目标0。三条MEMORYLESS各原独立实际末残仓2000 lot，另外六条0，不能用目标替代实际库存。相同AST的LATCH/EXPIRING由entry rising/exit优先/共同0起点有E≤L且对向同时变化不可能，作为结构负控；另两对不同已选AST、世界和臂共享，非独立观察。新回放的条件事实不能支持这一固定人工路径的共享瞬时净额增益。独立冷核六固定文件、92478B精确解码和全配对/库存读回通过；没有重跑原引擎、GP、SR04或本回放主脚本。",
+  "retained_gaps": [
+    "归一化每袖0/.5虚拟目标不是actual lot、NAV占比、风险或真实持仓；FR032 Boolean LONG/FLAT在空仓时按独立NAV/mark sizing，不是持续目标再平衡。独立账本的fill/cash/holding不合并，不推共享实际成交、容量、节费或收益。",
+    "三个已见人工world/same seed和三个臂配对互依，原迹线已暴露；不是独立OOS、统计推断或普遍市场规律。LATCH/EXPIRING的R≡0仅同AST、固定wrapper契约和同起点；其他两对R0仅此面板，不证明一般净额无效。",
+    "作者首次shell here-document因只读temp创建失败，Python未启动；后一次Python stdlib内存只读实际执行一次，exit0。独立冷核是读回/算术，不是重复主算或原引擎运行。",
+    "只有明确非零目标抵消且真实同账户、同一可抵工具、同时间、共同实际库存/资金/未成交及风险约束的独立预登记试验才能研究经济转化；不从此旧面板挑样追正结果。",
+    "零正式资格/ESA、无策略池/PRD变更、无冻结窗口读取、无新市场请求、真实账户/交易或新增费用。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Independent cold review scoped PASS: all six fixed files, exact decoded 92478B output SHA349095f05d3a377217a833852f2f7afe8f994c55db1d5c9b4d8f780963cf6b39 and original independent nine ledgers, 1080 rows, 1035 paired deltas, totals 6/7/5 in each world, zero R and opposite counts, zero target termination, three MEMORYLESS independent terminal 2000 lot and six others zero. No main rerun; not shared execution or new OOS.",
+  "new_asset_content_hash": "8ad7ff24bd583ee9dc44163b074483978211d152de1af7ca6749e02950dee28c"
+}
