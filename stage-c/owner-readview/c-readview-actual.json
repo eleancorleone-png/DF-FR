@@ -1,0 +1,121 @@
+{
+  "scope": "C_FIXED_ARCHIVE_READ_VIEW_ONLY",
+  "status": "OBSERVED_SCOPED",
+  "version": "0ef08fa8b2ee6e0538e18ed4dbab8af11c189c1f",
+  "read_at": "2026-12-27T06:08:11.707Z",
+  "observation_at": "UNKNOWN",
+  "snapshot_sha256": "6ad2f79fb94848568e9a384fa5b12d99bf07998c21024091017849029b546289",
+  "sources": {
+    "c-fixed-observation": {
+      "commit": "0ef08fa8b2ee6e0538e18ed4dbab8af11c189c1f",
+      "path": "stage-c/observability/observation-actual.json",
+      "blob": "547e8ed6e2549f648c7fb0b0ad36df4a306cd1aa"
+    }
+  },
+  "rows": [
+    {
+      "key": "c-mode",
+      "label": "Stage C 运行模式",
+      "value": "固定人工隔离证据",
+      "unit": "",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-execution-events",
+      "label": "独立 normal mock 事件",
+      "value": 9,
+      "unit": "项",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-execution-effects",
+      "label": "独立 normal mock 账本影响",
+      "value": 3,
+      "unit": "项",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-execution-stop",
+      "label": "独立 normal mock 停止状态",
+      "value": "已停止",
+      "unit": "",
+      "status": "HOLD",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-unknown-events",
+      "label": "独立 UNKNOWN mock 事件",
+      "value": 8,
+      "unit": "项",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-unknown-status",
+      "label": "独立 UNKNOWN mock 未决",
+      "value": "无",
+      "unit": "",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-unknown-reserve",
+      "label": "独立 UNKNOWN mock 保留",
+      "value": 0,
+      "unit": "人工单位",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-ledger-sources",
+      "label": "独立绑定账本来源事实",
+      "value": 3,
+      "unit": "项",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-ledger-links",
+      "label": "独立绑定账本确认关联",
+      "value": 2,
+      "unit": "项",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-ledger-postings",
+      "label": "独立绑定账本分录",
+      "value": 12,
+      "unit": "项",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-ledger-unknown",
+      "label": "独立绑定账本历史/未决 UNKNOWN",
+      "value": "1 / 0",
+      "unit": "项",
+      "status": "OBSERVED_SCOPED",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-observation-time",
+      "label": "原始观察时间",
+      "value": "未在报告记录",
+      "unit": "",
+      "status": "UNKNOWN",
+      "source": "c-fixed-observation"
+    },
+    {
+      "key": "c-recovery",
+      "label": "真实执行及恢复授权",
+      "value": "无",
+      "unit": "",
+      "status": "HOLD",
+      "source": "c-fixed-observation"
+    }
+  ]
+}

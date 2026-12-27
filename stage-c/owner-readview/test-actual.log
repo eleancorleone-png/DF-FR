@@ -1,0 +1,15 @@
+✔ fixed source and row contract (6.815726ms)
+✔ missing and modified source deny; no old values (0.80636ms)
+✔ actual archived seven-domain page and original UI composition (15.900259ms)
+✔ actual client script initial render, refresh, HOLD, recovery of read view (36.381634ms)
+✔ out-of-order and malformed provenance cannot restore previous values (8.863034ms)
+✔ actual local preview Request/Response boundary, no control or writes (34.310687ms)
+✔ well-formed wrong fixed source, blob or report hash is rejected (9.328895ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.982189
