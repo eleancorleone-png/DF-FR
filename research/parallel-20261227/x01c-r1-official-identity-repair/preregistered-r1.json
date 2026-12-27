@@ -1,0 +1,60 @@
+{
+  "id": "X01c-R1-official-identity-repair",
+  "original_protocol": "660a84f64d8ddbed7a3d48897d2ce31d5584c201",
+  "original_source": "d3ca3f619beef2c8f0e62ca84f71d6b68270158b",
+  "original_actual_holding": "39518c0474566c0d84bc8a2cf624e86b4b9e6c34",
+  "original_identity_diagnostic": "9a327b8417c67dd231b43f7ab831387161f511c8",
+  "original_custody": "4ecbf99bdddd2429d3e640fe7211586b7c3fefef",
+  "original_status": "HOLD_COT_IDENTITY unchanged; no scientific scoring ever took place; original artifacts and constraints unchanged.",
+  "reason": "Independent official historical CFTC printed Futures Only report identity independently confirmed by root plus reviewer, actual same NYMEX market code and unit; prior descriptive-name predicate wrong for actual source nomenclature. This is a separately fixed new admission and first science computation, not retry or alteration of prior experiment, not changes to any scientific criterion.",
+  "identity_evidence": [
+    {
+      "date": "2015-08-25",
+      "url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2015/futures/petroleum_sf082515.htm",
+      "label": "CRUDE OIL, LIGHT SWEET - NEW YORK MERCANTILE EXCHANGE",
+      "code": "067651",
+      "type": "Futures Only",
+      "unit": "1,000 barrels"
+    },
+    {
+      "date": "2024-12-03",
+      "url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2024/futures/petroleum_sf120324.htm",
+      "label": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+      "code": "067651",
+      "type": "Futures Only",
+      "unit": "1,000 barrels"
+    },
+    {
+      "date": "2025-05-20",
+      "url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2025/futures/petroleum_sf052025.htm",
+      "label": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+      "code": "067651",
+      "type": "Futures Only",
+      "unit": "1,000 barrels"
+    }
+  ],
+  "exact_admission": {
+    "market_code": "067651",
+    "market_and_exchange_names": [
+      "CRUDE OIL, LIGHT SWEET - NEW YORK MERCANTILE EXCHANGE",
+      "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE"
+    ],
+    "contract_market_name": "WTI-PHYSICAL",
+    "futonly_or_combined": "FutOnly",
+    "scope": "normalize exact upper-case and surrounding whitespace only; reject any others, mixed code/category/exchange, duplicates, outside dates or noninteger positions/OI, unknown additional labels. No claim contract terms/composition or economic regimes constant over years. Official archive metadata only; positions included in search snippets were not used or selected on."
+  },
+  "reuse": {
+    "cot": {
+      "source": "same exact private previously acquired raw bytes, no re-GET",
+      "bytes": 102861,
+      "sha256": "58489c13d40e5e14d10c9b198fa8f2bc5f7fb90afcded364b9082a9e48e01aa6",
+      "mode": "0600"
+    },
+    "inventory": "one newly authorized previously uncalled EIA-803 government survey official weekly inventory HTML request with original identical URL/strict source and private date handling; max one, no retry or reformat/other source after failure. No data model transfer. No Refinitiv price data."
+  },
+  "scientific_protocol": "Inherit all original X01c fixed date ranges, 24-31 label lag, exclusions, exact four S dates, OLS fixed fit and comparison, bootstrap count/seed/coverage thresholds, primary criteria and diagnostics verbatim. Use old x01c source for inventory parser/panel/OLS/aggregate unchanged, only explicit identity alias admission and offline local original input path/start receipt. No retuning, no parameter/logic changes, no post-hoc choices. First actual scientific calculation only if exact complete source and identity controls pass. Preflight toy new aliases + negative wrong code/category/exchange/unknown alias incl original tests, no history during preflight. New private research directory only and separate fixed source/receipt; old files read-only.",
+  "limits": [
+    "COT report label and EIA week end are not historical actual release times or revisions; historical actual availability UNKNOWN. No price, strategy returns, NAV, OOS, ESA, trading, actual accounts or fees. No frozen data.",
+    "Old standalone implementation/guard HOLD stays and R1 only captures first allowed distinct evaluation. Any R1 new guard fail or data denial ends R1 with HOLD, no retry or elastic threshold. No further fixes/replays under current R1."
+  ]
+}
