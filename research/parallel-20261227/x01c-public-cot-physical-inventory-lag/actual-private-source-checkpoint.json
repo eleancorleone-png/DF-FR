@@ -1,0 +1,41 @@
+{
+  "scope": "Exact original ordinary WSL private government public CFTC source custody, not scientific or economic identity qualification. No raw values in public artifact; no new data fetch, no EIA/Refinitiv, no real trading/frozen sample, no change in original HOLD.",
+  "original_result": "39518c0474566c0d84bc8a2cf624e86b4b9e6c34",
+  "identity_diagnostic": "9a327b8417c67dd231b43f7ab831387161f511c8",
+  "source": {
+    "bytes": 102861,
+    "sha256": "58489c13d40e5e14d10c9b198fa8f2bc5f7fb90afcded364b9082a9e48e01aa6",
+    "mode": "0600",
+    "parent": "0700",
+    "unchanged": true
+  },
+  "checkpoint": {
+    "format": "ZIP",
+    "bytes": 13034,
+    "sha256": "8c3cc3850ad28ea22b6335bea2ec8c508e47caa690cc1d806106fb57e55fbd47",
+    "members": 2,
+    "member_byte_hash_checks": 2,
+    "owner_private_library": true,
+    "create_count": 1,
+    "prepare_count": 1,
+    "independent_materialization_count": 1,
+    "materialization_exit": 0,
+    "zip_byte_exact": true,
+    "member_hashes_match": true,
+    "library_identity_version_xattrs_verified": true,
+    "external_connector_accessed": false,
+    "private_identifiers_omitted": true
+  },
+  "metadata_response": {
+    "known_sha256": "07a6fc2b48e46a1f3470e7f490ee7341c9b5fd1698f4410459641078a83d498f",
+    "status": "NOT_BACKED_UP_ORIGINAL_BYTES_NOT_PERSISTED",
+    "new_request": false
+  },
+  "verdict": "PASS_SCOPED_EXACT_GOVERNMENT_SOURCE_CUSTODY",
+  "study_status": "HOLD_COT_IDENTITY_UNCHANGED",
+  "limits": [
+    "One observed private recovery, not automatic backup/long-duration or future live data proof.",
+    "No economic identity confirmation; no inventory GET, scoring, or qualification.",
+    "No metadata reconstruct or new external fetch."
+  ]
+}
