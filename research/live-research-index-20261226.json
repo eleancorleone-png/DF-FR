@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-27T01:34:34.742Z",
+  "updated_utc": "2026-12-27T01:41:53.668Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -716,6 +716,12 @@
       "ref": "8d3737812c91baac04c84ebabb7f607c9461f1c0",
       "path": "research/stage-a-convergence-20261227/matched-native-full-eight-pass-final-receipt.json",
       "scope": "800 full task executions, 100 distinct configurations repeated eight times, 96,643,200 callbacks and 425,744 independent checks. 4 cold median 213.27s, worst229.77, warm median253.92 worst277.63, observed 4/1 worst cold2.718x. Full precision performance gap closed scoped; formal market and old fast screen cold/warm still separate."
+    },
+    {
+      "name": "Original fast-screen three cold/three warm full matched measurements",
+      "ref": "be73c0212dcc602a603d8818779ae25fa9f3bb37",
+      "path": "research/stage-a-convergence-20261227/matched-fast-cold-warm-final-receipt.json",
+      "scope": "Actual original development source recovered, 6 minute and 4 hourly archive exact, 270 funding matches, six original identical output digests; each 1000 distinct signal paths and 129870 steps; cold median9.01s worst11.54, warm median9.63s worst10.77, measured pages0/2154 vs2154/2154. Independent fixed readback confirmed numeric gap closed; proxy scope remains."
     }
   ],
   "active": [
@@ -818,7 +824,7 @@
     "full_stage_A": "HOLD",
     "stage_B": "NOT_RUN",
     "stage_C": "NOT_AUTHORIZED",
-    "M7_M8": "All eight matched native original measurement passes complete, 800 task executions and exact results, 425744 independent checks, observed numeric targets met, full precision gap closed scoped. All warm slower; cross-session ratios descriptive. Remaining fast-screen measured cold/warm and original market rule/complete scope; formal HOLD.",
+    "M7_M8": "Both original full precision and fast-screen measured cold/warm numeric gaps closed scoped. Fast six actual original runs each 1000 distinct paths ×129870 steps, cold/warm 9.01/9.63s median, same original digest. Native eight actual matched passes 800 exact, 425744 checks. Formal market/risk/output and full product qualification HOLD; no repeat same workloads.",
     "strategy_eligible": 0,
     "real_orders": 0,
     "remaining_specific": {
