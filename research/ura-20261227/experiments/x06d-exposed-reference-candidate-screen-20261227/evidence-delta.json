@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_EXPLORATORY_NEGATIVE_NO_NOMINEE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "b484d1228c2f2a5affac49d826bb884c921adde3",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06D-EXPOSED-REFERENCE-CANDIDATE-SCREEN-20261227-1",
+  "new_source_result_ref": "git:blob:2f2492e8e67f0f77331a6d426bda9737ac6719cf",
+  "raw_result_sha256": "dabcc53c3d933432010ebef5c1a7e7778aa7c65bbb0895be337c142717b9ee3d",
+  "new_evidence_role": "exposed_reference_exploratory_candidate_screen_negative_research_only",
+  "result_commit": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+  "disposition": "一次实际原机独立研究CLI复用X06a受限AST；同64 attempts/arm，三臂UNIFORM/KNOWLEDGE/FEATURE_PERMUTED各64有效，独特开发行为22/34/36，所有独特行为在预登记25bps、10开发资产年最差净参考log代理>0条件均不通过，三臂0 nominee、现金可空仓。主结论NO_NOMINEE，限定探索性负面，不是正式资格。事后汇总最优活跃最差资产年−0.15506/−0.06738/−0.03612，特征置换优于知识；活跃中位最差−1.46464/−0.35169/−0.52702，知识较 uniform 行为覆盖更宽、其中位失败较轻但非普遍效力。2023–25仅cash/HOLD基线、无活跃比较，且已见，非独立OOS。Coin Metrics, Inc. CC BY-NC 4.0，修改日期、log变化、尺度、假设费用/风险。",
+  "retained_gaps": [
+    "2017校准，2018–22开发，2023–25曾见比较；Coin Metrics PriceUSD为参考聚合，实际历史first availability UNKNOWN，不是可执行收益、成交或市场因果预测",
+    "整原源文件先pin在内存；闭开发/selection文件后才进入比较逻辑，未证明fsync/断电持久性或数据隔离；比较期只cash/HOLD",
+    "重复AST metric103与behavior metric133检查包括同臂重复，不是纯跨臂计数",
+    "作者留存私有资产年汇总复核5760候选×成本×资产年检查；独立冷审6哈希、50/50公开算术、283B空selection精确SHA重算，不宣称冷审重做5760或原始数据重算",
+    "单一已见历史开发面板/固定种子与预算，负结果仅限该候选族/成本规则，不证明知识先验普遍无效或有利；事后排序无推断效力",
+    "不读取正式独立冻结样本，不扩正式策略池，零真实交易、新行情请求/费用，研究-only无ESA或Stage B验收"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent operations cold review PASS_SCOPED_EXPLORATORY_NEGATIVE / NO_NOMINEE, 6 hash checks, 50/50 public arithmetic, 283B empty selection exact SHA reconstruction. 5760 private retained arithmetic checks were author-side, not cold-review recomputation. No main rerun.",
+  "new_asset_content_hash": "64a11ac131c3c5dd49a207bd27546af88ed297a0a3dc38b08d6e6cd62a6edf93"
+}
