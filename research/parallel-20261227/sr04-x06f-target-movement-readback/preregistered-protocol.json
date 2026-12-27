@@ -1,0 +1,47 @@
+{
+  "schema": "DF_FR_SR04_X06F_TARGET_MOVEMENT_READBACK_V1",
+  "status": "PREREGISTERED_NOT_RUN",
+  "question": "Can existing actual synthetic retained intent/ledger paths supply a well-bound target movement geometry diagnostic, distinct from shared-account execution?",
+  "inputs": {
+    "ref": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+    "directory": "research/parallel-20261227/x06f-bounded-event-memory/",
+    "source_ref": "70243dc76877916c3bf74d5b1a4079fa7e757fd2",
+    "protocol_blob": "179fc34fb16dfe2fb1b0c3727d1458ae03f1575d",
+    "aggregate_blob": "e75d73b7671902129183e3537138b079f702c428",
+    "selection_blob": "615655df3a1292e63792337ef166ace9a6d4487f",
+    "prepared": {
+      "part": "prepared-actual.json.gzip-base64-01.part",
+      "part_sha256": "58baeb7b76557427d3ebefbc056d765f477ba1f0a0b95f8412600e44789723e2",
+      "raw_sha256": "50c7e4d9123531fd912a6367ebd9a96613107ea5a0e7907f877271125659b983"
+    },
+    "native": {
+      "part": "native-actual.json.gzip-base64-01.part",
+      "part_sha256": "2867905a6bbba701c88f595608d6d67b0a27f67575db27e2c604d5a7d30500ba",
+      "raw_sha256": "b25a350164d9f45df24c4d8df9eadc9e81b08eb4ef52b74c6cef1258bc5ed3a5"
+    },
+    "sr04_ref": "c7057eb111f65b75a5287db6e00d41c5256acd65"
+  },
+  "matrix": {
+    "worlds": [
+      "ALIGNED",
+      "PERSISTENT_MISMATCH",
+      "NULL_MARKER"
+    ],
+    "arms": [
+      "MEMORYLESS",
+      "LATCH",
+      "EXPIRING"
+    ],
+    "pairs": "all three unordered pairs in declared arm order, all three worlds, same fixed seed 202612279000, 120 bars each; first five warmup None excluded and common initial target 0; no replacement or best-pair choice"
+  },
+  "target": {
+    "scope": "arbitrary normalized half-unit per sleeve, not actual base lots or capital exposure; independent FR032 Boolean LONG/FLAT uses direct conditional order sizing, not target rebalance",
+    "per_bar": "q_i=0 or 1/2, delta from prior q; G=sum abs(delta), N=abs(sum delta), R=G-N=2min(sum positive, sum negative)",
+    "end": "terminal target sum and separate independent actual terminal lots; no forced liquidation",
+    "check": "independent signed-transition table recomputes totals; telescope individual and R≥0; LATCH/EXPIRING must have nested states E<=L and R=0 for same entry/exit AST and X precedence; no positives required elsewhere"
+  },
+  "binding": "exact archive part/gzip/raw hashes, seed0 per-arm intent and ledger digests, nine native case identities, common rows hash and exact row timestamps within world, exact warmup and signals, recorded native oracle matched all 14 fields per bar, actual decision rows/order/fill/cancel/timestamps/monotonic path and held vs fill conservation; independent original ledgers remain separate",
+  "output": "Nine pair/world results exact rational movement, opposite counts, transition table, compact per-bar delta; independent nine original trace/summary outputs with actual synthetic ledger facts; no cross-sleeve sums of fills or cash",
+  "limits": "Three worlds/arms nonindependent and previously seen. No shared account simulation, economic cost, actual fee savings, net return, efficacy, strategy pool, risk qualification, market data, engine/GP/SR04 rerun or formal change. If all R=0 retain zeros. If any binding/method invariant fails HOLD, do not repair/tune or rerun. No market requests.",
+  "source_sha256": "a5052e08e0bcc625bf0a1e2810a89eaacd71acc72f019e528d2e9d1b5c0f063e"
+}
