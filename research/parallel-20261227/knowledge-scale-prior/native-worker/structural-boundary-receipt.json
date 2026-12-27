@@ -1,0 +1,24 @@
+{
+  "actual_experiment_functions_called": 0,
+  "actual_scores_executed": 0,
+  "approval": "APPROVED_NONE_HARD_DISABLED",
+  "base_runtime": "0.5.2",
+  "frozen_data_read": false,
+  "new_market_requests": 0,
+  "notes": "This preapproval module was deliberately hard disabled; later authorized fixed implementation will be a separate phase. No dynamic source or arbitrary research code executed.",
+  "observed_cases": [
+    "unknown experiment refusal/no task",
+    "exact fields, Stage A/refused historical/script/path/hash/seed/run_id",
+    "unapproved inline spec/refused",
+    "empty worker attempted zero",
+    "existing fixture validation only"
+  ],
+  "observed_test_exit": 0,
+  "observed_tests_passed": 5,
+  "observed_unittest_reported_seconds": 4.019,
+  "phase_source_hash": "fd42d901e443e9acc4f71bb9814f9d47817756d94679f786c5f01505986af48e",
+  "real_orders": 0,
+  "status": "STRUCTURAL_ADAPTER_BOUNDARY_PASS_MAIN_RESEARCH_NOT_RUN",
+  "structural_tests_hash": "3e74c18b436b72d5279da086bf642de4e898684684e72911190df189b2ad56c1",
+  "test_command": "python -B test_research_experiment_boundary.py"
+}

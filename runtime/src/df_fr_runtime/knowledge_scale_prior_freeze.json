@@ -1,0 +1,69 @@
+{
+  "schema": "DF_FR_KNOWLEDGE_PRIOR_SCALE_FREEZE_V1",
+  "status": "FROZEN_BEFORE_RUNTIME_EXECUTION",
+  "code_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+  "numpy_version": "2.3.5",
+  "scope": "pure synthetic independent research only; no Stage A changes, OOS, true market, account, orders or ESA; no external I/O",
+  "parameters": {
+    "replicas_per_world": 64,
+    "worlds": [
+      "ALIGNED_SCALE_INVARIANT",
+      "MISMATCH_ABSOLUTE",
+      "NULL"
+    ],
+    "seed": 2026122704,
+    "dev_rows": 256,
+    "test_rows": 256,
+    "dev_scale_uniform": [
+      1,
+      2
+    ],
+    "test_scale_uniform": [
+      4,
+      8
+    ],
+    "causal_input": "4 independent normal coordinates x, observed positive scale s prior to outcome, raw=s*x; both raw and raw/s available to all arms",
+    "plant": "world selects causal family, independently random coordinate, sign, threshold uniform over ±.4/±.6, binary truth with independent .15 flip; NULL fair independent binary event; same plant persists dev/test",
+    "candidate_space": "64 fixed (2 families x 4 features x 4 thresholds[-1,-.5,.5,1] x 2 directions); equal expressive access all arms, plant coordinate/sign not provided to selector",
+    "prediction_values": [
+      0.15,
+      0.85
+    ],
+    "constant_reject_value": 0.5,
+    "search_arms": {
+      "uniform": [
+        1,
+        1
+      ],
+      "knowledge": [
+        4,
+        1
+      ],
+      "reversed": [
+        1,
+        4
+      ]
+    },
+    "sampling": "common exponential random priority keys for 64 candidate IDs divided by strictly positive weights, first 12 unique IDs each evaluated exactly once; arms shared dev/test, independent SeedSequence for plant/dev/test/priority per world/replica",
+    "selection": "exact integer model: Brier=.0225+.7*n_error/256 for .15/.85 prediction; minimum development error count, deterministic ID tie-break, select only if 7000*n_error<2275*T (strictly below constant .25); otherwise reject",
+    "primary": "paired uniform-minus-knowledge heldout Brier gain in aligned and mismatch worlds, independent replica; approximate normal two-sided97.5% Bonferroni intervals for two comparisons",
+    "conditional_pattern": "aligned lower>.005 AND mismatch upper<-.005, otherwise no joint support; report each interval, no post hoc tune",
+    "secondary": "reversed comparator, family/feature/sign match not exact, null rejection/selection, coverage, isolated abstract utility a*(2*y-1-.1) with a=1 for positive prediction else cash0, proposal composition and budget counters",
+    "result_contract": "each replica arm array fields proposal_ids,dev_error_counts,selected_id,test_error_count_or_minus1_cash,selected_positive_count,true_positive_count,family_feature_sign_agreement; output world/rep and synthetic plant or null; independent arithmetic audit derive selection, Brier, utility, coverage, aggregate; no wall time or host metadata in deterministic result",
+    "determinism": "NumPy2.3.5 only (existing, no new dependency); worker meters separately"
+  },
+  "sources": [
+    "R06 e3f2f8a81adae4eb4a8749d716f9d26f72fa4651/research/df-fr-r06-synthetic-real-validation-20261225.md blob947f7060fcd2fd7c6383caac579c2590ef66e0d9",
+    "R35 ce48adc0d0f63724ef053e5c0a833849b50fe156/research/df-fr-r35-market-realism-20261226.md blob8ce18491e44650ebc3fba08a0f3b024fe01c220a",
+    "FSR01 1f7700cc79f76cfefb08178e6c6c13beb663098a/research/df-fr-fsr01-predictability-boundaries-20261226.md blob3157c22a132811bc81532c5737ea936422ce01ca",
+    "BSR08 baacb63394a852a7ec4710b2d2ca2052d933d2ee/research/stage-b-external/BSR08.md blob7b76ba3a1f6f995833dea2c145e2ee34e9a05d86"
+  ],
+  "limits": [
+    "general prior from scale transformation/RKA counterexamples, not planted coordinate or threshold knowledge; DGP worlds deliberately constructed",
+    "no true financial strategy, no native DEAP/pyribs comparison, no changed qualification",
+    "same candidate-expression space, evaluation count, not measured equal CPU. Proposal priors not excluding any candidates",
+    "conditional transfer and abstract costs are synthetic; null occasional selections not real qualification",
+    "fixed primary protocol, no re-score or tune after result"
+  ],
+  "execution": "existing worker only calls exact fixed run_experiment after public freeze/code SHA pin and approval; module import itself does not execute test"
+}

@@ -1,0 +1,636 @@
+--- a/runtime/pyproject.toml
++++ b/runtime/pyproject.toml
+@@ -4,8 +4,8 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.2"
+-description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, read-only URA and capture metadata)"
++version = "0.5.3"
++description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, read-only URA and capture metadata)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+ 
+@@ -18,3 +18,6 @@
+ 
+ [tool.setuptools.packages.find]
+ where = ["src"]
++
++[tool.setuptools.package-data]
++df_fr_runtime = ["knowledge_scale_prior_freeze.json"]
+--- a/runtime/src/df_fr_runtime/__init__.py
++++ b/runtime/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.2"
++__version__ = "0.5.3"
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/research_experiment.py
+@@ -0,0 +1,125 @@
++"""Single fixed, allowlisted synthetic research experiment admission boundary.
++
++No script loader, caller source paths, network, venue or market/account input.
++The only approved fixed source/protocol are hash-bound below. Receipt checking must never rerun
++the complete research experiment.
++"""
++from dataclasses import dataclass
++import json
++import re
++from hashlib import sha256
++from pathlib import Path
++from importlib.metadata import version,PackageNotFoundError
++from .contract import canonical,digest,_fields,_id,_integer,ContractError
++
++SCHEMA="df-fr/fixed-synthetic-research-experiment-spec/v0.1"
++SCOPE="FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY"
++ADAPTER="fixed_synthetic_research_experiment_v1"
++# Independently reviewed and explicitly approved fixed artifacts at 20786eebc7ad10c05a52df8bcb902c80c0a87726.
++# A compiled allowlist, not a runtime option, environment switch or generic launcher.
++RUN_ID="knowledge-prior-scale-001"
++PROTOCOL_SHA="923f2bc5d0e509676d94e6879d5ecfda74a578ca34fcdda7904b5cf83bdb9026"
++IMPLEMENTATION_SHA="6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17"
++BUDGET={"replicas_per_world":64,"worlds":["ALIGNED_SCALE_INVARIANT","MISMATCH_ABSOLUTE","NULL"],
++        "arms":["uniform","knowledge","reversed"],"proposal_budget_each_arm":12,
++        "dev_rows":256,"test_rows":256,"candidate_space":64,"candidate_scoring_calls":6912}
++BUDGET_SHA="c0e90801356482388d30edb110635386bf85f9a1f0d98f01abe9c043f2f6e89e"
++APPROVED={"schema":SCHEMA,"experiment_id":"KNOWLEDGE_PRIOR_SCALE","run_id":RUN_ID,
++          "branch":"B","scope":SCOPE,"adapter":ADAPTER,"protocol_sha256":PROTOCOL_SHA,
++          "implementation_sha256":IMPLEMENTATION_SHA,"seed":2026122704,
++          "seed_version":"numpy-seedsequence-v1","budget_version":"knowledge-prior-scale-budget-v1",
++          "budget_sha256":BUDGET_SHA}
++class ResearchExperimentError(ValueError):pass
++
++def need(ok,reason):
++    if not ok:raise ResearchExperimentError(reason)
++def checked_hash(x):
++    need(type(x) is str and re.fullmatch("[a-f0-9]{64}",x) is not None,"RESEARCH_HASH_FORMAT")
++    return x
++
++@dataclass(frozen=True)
++class ExperimentSpec:
++    experiment_id:str
++    run_id:str
++    branch:str
++    protocol_sha256:str
++    implementation_sha256:str
++    seed:int
++    seed_version:str
++    budget_version:str
++    budget_sha256:str
++    spec_sha256:str
++    @property
++    def source_sha256(self):return self.protocol_sha256
++    @property
++    def market_id(self):return "SYNTHETIC.RESEARCH_ONLY"
++    def plan(self):
++        return {"schema":"df-fr/fixed-synthetic-research-experiment-plan/v0.1",
++          "experiment_id":self.experiment_id,"run_id":self.run_id,"branch":self.branch,
++          "spec_sha256":self.spec_sha256,"source_sha256":self.protocol_sha256,
++          "protocol_sha256":self.protocol_sha256,"implementation_sha256":self.implementation_sha256,
++          "seed":self.seed,"seed_version":self.seed_version,"budget_version":self.budget_version,"budget_sha256":self.budget_sha256,
++          "scope":SCOPE,"adapter":ADAPTER,"market_id":self.market_id,
++          "qualification":"NOT_EVALUATED","esa_granted":False,"real_execution_authorized":False,
++          "real_orders":0,"new_market_requests":0,"historical_data_access":False}
++
++def parse_obj(o):
++    _fields(o,("schema","experiment_id","run_id","branch","scope","adapter","protocol_sha256",
++               "implementation_sha256","seed","seed_version","budget_version","budget_sha256"),"RESEARCH_EXPERIMENT_FIELDS")
++    if o["schema"]!=SCHEMA or o["branch"]!="B" or o["scope"]!=SCOPE or o["adapter"]!=ADAPTER:
++        raise ContractError("RESEARCH_EXPERIMENT_SCOPE")
++    experiment_id=_id(o["experiment_id"],"INVALID_EXPERIMENT_ID")
++    protocol=checked_hash(o["protocol_sha256"]);implementation=checked_hash(o["implementation_sha256"]);budget=checked_hash(o["budget_sha256"])
++    seed=_integer(o["seed"],0,2**64-1,"INVALID_RESEARCH_SEED")
++    seed_version=_id(o["seed_version"],"INVALID_SEED_VERSION");budget_version=_id(o["budget_version"],"INVALID_BUDGET_VERSION")
++    run_id=_id(o["run_id"],"INVALID_RUN_ID")
++    need(run_id==RUN_ID,"FIXED_RESEARCH_RUN_ID")
++    need(APPROVED is not None,"RESEARCH_EXPERIMENT_NOT_APPROVED")
++    need(o==APPROVED,"FIXED_RESEARCH_PROTOCOL_NOT_APPROVED")
++    return ExperimentSpec(experiment_id,run_id,"B",protocol,implementation,seed,seed_version,budget_version,budget,digest(o))
++
++def freeze(experiment_id,protocol_sha256,implementation_sha256,seed,seed_version,budget_version,budget_sha256):
++    protocol=checked_hash(protocol_sha256)
++    o={"schema":SCHEMA,"experiment_id":experiment_id,"run_id":RUN_ID,
++       "branch":"B","scope":SCOPE,"adapter":ADAPTER,"protocol_sha256":protocol,
++       "implementation_sha256":implementation_sha256,"seed":seed,"seed_version":seed_version,
++       "budget_version":budget_version,"budget_sha256":budget_sha256}
++    spec=parse_obj(o)
++    verify_fixed_artifacts(spec)
++    return canonical(o)
++
++def wrap(spec,result):
++    return {"status":"COMPLETED_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT",**spec.plan(),
++            "result":result,"result_sha256":digest(result)}
++
++def verify_fixed_artifacts(spec):
++    need(spec==parse_obj(APPROVED),"FIXED_RESEARCH_SPEC_MISMATCH")
++    root=Path(__file__).resolve().parent
++    for filename,pin in (("knowledge_scale_prior.py",IMPLEMENTATION_SHA),("knowledge_scale_prior_freeze.json",PROTOCOL_SHA)):
++        with (root/filename).open("rb") as f:
++            raw=f.read(65537)
++        need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"FIXED_RESEARCH_ARTIFACT_PIN")
++    need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
++
++def run(spec):
++    verify_fixed_artifacts(spec)
++    try:actual=version("numpy")
++    except PackageNotFoundError:raise ResearchExperimentError("NUMPY_NOT_INSTALLED") from None
++    need(actual=="2.3.5","NUMPY_PIN")
++    # The only fixed module import on this path. Neither read nor replay imports it.
++    from . import knowledge_scale_prior
++    result=knowledge_scale_prior.run_experiment()
++    verify_fixed_artifacts(spec)
++    from .research_result_contract import validate_result
++    need(validate_result(result),"RESEARCH_RESULT_CONTRACT")
++    return wrap(spec,result)
++
++def verified_receipt(spec,receipt):
++    # Independent bounded arithmetic validation, NOT an execution or DGP rerun.
++    try:
++        verify_fixed_artifacts(spec)
++        from .research_result_contract import validate_result
++        result=receipt["result"]
++        return validate_result(result) and canonical(receipt)==canonical(wrap(spec,result))
++    except (ValueError,TypeError,KeyError,OSError,RecursionError,OverflowError):
++        return False
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/research_result_contract.py
+@@ -0,0 +1,123 @@
++"""Independent bounded arithmetic checks on the fixed compact research result.
++
++No NumPy, RNG, data generation, search evaluation or import of the experiment.
++Checks internal consistency and exact fixed protocol, not author authentication,
++synthetic data truth, independent re-performance or market efficacy.
++"""
++import math
++import statistics
++from fractions import Fraction
++from .contract import canonical
++
++WORLDS=("ALIGNED_SCALE_INVARIANT","MISMATCH_ABSOLUTE","NULL")
++ARMS=("uniform","knowledge","reversed")
++ROW_FIELDS=["proposal_ids","dev_error_counts","selected_id","test_error_count_or_minus1_cash",
++  "selected_positive_count","true_positive_count","family_feature_sign_agreement"]
++METRICS=("test_brier","constant_test_brier","abstract_cost_after_utility","coverage",
++ "family_feature_sign_agreement","dimensionless_proposals","rejected_to_constant","score_evaluations")
++PARAMETERS={"seed":2026122704,"replicas_per_world":64,"dev_rows":256,"test_rows":256,
++ "candidate_space":64,"proposal_budget_each_arm":12,"margin_brier":.005,
++ "weights":{"uniform":[1,1],"knowledge":[4,1],"reversed":[1,4]},
++ "thresholds":[-1.,-.5,.5,1.],"numpy_version":"2.3.5"}
++COUNTERS={"candidate_scoring_calls":6912,"dev_rows_scored_candidates":1769472,
++ "heldout_selected_forecast_rows":147456,"unique_generated_dev_test_rows":98304,"priority_keys_per_replica":64}
++TOP=("status","parameters","arm_row_fields","joint_conditional_pattern","worlds","replicas","resource_counters","limits",
++     "real_market_data","real_orders","esa_granted","no_frozen_oos_read")
++Q=2.241402727604947
++def need(x):
++    if not x:raise ValueError("RESULT_CONTRACT_MISMATCH")
++def int_in(x,lo,hi):
++    need(type(x) is int and lo<=x<=hi)
++def fields(x,keys):
++    need(type(x) is dict and set(x)==set(keys))
++def close(actual,expected):
++    need(type(actual) in (int,float) and math.isfinite(actual)
++         and math.isclose(actual,float(expected),rel_tol=1e-12,abs_tol=1e-12))
++def mean(x):return sum(x,Fraction(0))/len(x)
++def paired(records,key,left,right):
++    d=[r[left][key]-r[right][key] for r in records];m=mean(d)
++    se=statistics.stdev([float(x) for x in d])/math.sqrt(64)
++    return float(m),[float(m)-Q*se,float(m)+Q*se]
++def check_pair(actual,expected):
++    fields(actual,("n","mean","ci97_5_normal_approx"));need(type(actual["n"]) is int and actual["n"]==64)
++    close(actual["mean"],expected[0]);ci=actual["ci97_5_normal_approx"]
++    need(type(ci) is list and len(ci)==2)
++    for a,b in zip(ci,expected[1]):close(a,b)
++def check_row(r,world,i):
++    fields(r,("world","replica","plant","arms"));need(r["world"]==world and type(r["replica"]) is int and r["replica"]==i)
++    plant=r["plant"]
++    if world=="NULL":need(plant is None)
++    else:
++        need(type(plant) is list and len(plant)==4)
++        fam,j,t,d=plant
++        int_in(fam,0,1);need(fam==(1 if world=="MISMATCH_ABSOLUTE" else 0))
++        int_in(j,0,3);need(type(t) is float and t in (-.6,-.4,.4,.6))
++        need(type(d) is int and d in (-1,1))
++    fields(r["arms"],ARMS)
++    dev_shared={};test_shared={};known_test_positives=None;metrics={}
++    for arm in ARMS:
++        row=r["arms"][arm];need(type(row) is list and len(row)==7)
++        ids,errors,cid,te,positive,tp,agree=row
++        need(type(ids) is list and type(errors) is list and len(ids)==len(errors)==12)
++        for q,e in zip(ids,errors):
++            int_in(q,0,63);int_in(e,0,256)
++            if q in dev_shared:need(dev_shared[q]==e)
++            else:dev_shared[q]=e
++        need(len(set(ids))==12)
++        # Independent exact integer minimum + deterministic tie-break + strict cash threshold.
++        best_error,best_id=min(zip(errors,ids))
++        selected=best_id if 7000*best_error<2275*256 else -1
++        int_in(cid,-1,63);need(cid==selected)
++        int_in(positive,0,256);int_in(tp,0,positive);need(type(agree) is bool)
++        if cid==-1:
++            need(type(te) is int and te==-1 and positive==tp==0 and not agree)
++            brier=Fraction(1,4)
++        else:
++            int_in(te,0,256)
++            # The observed integer row implies FN and total test positives; shared test
++            # across arms must agree whenever a noncash prediction provides them.
++            fn=te-(positive-tp);int_in(fn,0,256-positive)
++            total=fn+tp
++            if known_test_positives is None:known_test_positives=total
++            else:need(total==known_test_positives)
++            if cid in test_shared:need(test_shared[cid]==(te,positive,tp,agree))
++            else:test_shared[cid]=(te,positive,tp,agree)
++            decoded=(cid//32,(cid%32)//8,-1 if cid%2==0 else 1)
++            expected=plant is not None and decoded==(plant[0],plant[1],plant[3])
++            need(agree==expected)
++            brier=Fraction(9,400)+Fraction(7,10)*Fraction(te,256)
++        metrics[arm]={"test_brier":brier,"constant_test_brier":Fraction(1,4),
++           "abstract_cost_after_utility":Fraction(20*tp-11*positive,2560),"coverage":Fraction(positive,256),
++           "family_feature_sign_agreement":Fraction(int(agree)),"dimensionless_proposals":Fraction(sum(q<32 for q in ids)),
++           "rejected_to_constant":Fraction(int(cid==-1)),"score_evaluations":Fraction(len(errors))}
++    return metrics
++def validate_result(r):
++    try:
++        fields(r,TOP)
++        need(len(canonical(r))<=524288)
++        need(r["status"]=="SCOPED_SYNTHETIC_KNOWLEDGE_PRIOR_SCALE")
++        need(canonical(r["parameters"])==canonical(PARAMETERS) and r["arm_row_fields"]==ROW_FIELDS)
++        need(canonical(r["resource_counters"])==canonical(COUNTERS))
++        need(r["real_market_data"] is False and type(r["real_orders"]) is int and r["real_orders"]==0
++             and r["esa_granted"] is False and r["no_frozen_oos_read"] is True)
++        need(type(r["limits"]) is list and len(r["limits"])==6 and all(type(x) is str and 0<len(x)<=500 for x in r["limits"]))
++        need(type(r["joint_conditional_pattern"]) is bool)
++        rows=r["replicas"];need(type(rows) is list and len(rows)==192)
++        fields(r["worlds"],WORLDS);primary={}
++        for wi,world in enumerate(WORLDS):
++            metrics=[check_row(rows[wi*64+i],world,i) for i in range(64)]
++            out=r["worlds"][world]
++            fields(out,("arm_means","uniform_minus_knowledge_brier","uniform_minus_reversed_brier","knowledge_minus_uniform_abstract_utility"))
++            fields(out["arm_means"],ARMS)
++            for arm in ARMS:
++                fields(out["arm_means"][arm],METRICS)
++                for k in METRICS:close(out["arm_means"][arm][k],mean([x[arm][k] for x in metrics]))
++            p=paired(metrics,"test_brier","uniform","knowledge")
++            check_pair(out["uniform_minus_knowledge_brier"],p);primary[world]=p[1]
++            check_pair(out["uniform_minus_reversed_brier"],paired(metrics,"test_brier","uniform","reversed"))
++            check_pair(out["knowledge_minus_uniform_abstract_utility"],paired(metrics,"abstract_cost_after_utility","knowledge","uniform"))
++        decision=primary[WORLDS[0]][0]>.005 and primary[WORLDS[1]][1]<-.005
++        need(r["joint_conditional_pattern"]==decision)
++        return True
++    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,RecursionError):
++        return False
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/knowledge_scale_prior.py
+@@ -0,0 +1,69 @@
++"""Scoped synthetic study of search-prior/domain alignment; no financial truth.
++All arms search identical finite expression space; only proposal priority differs.
++Pure fixed function. No file, command, network, market, or account input.
++"""
++import math
++import numpy as np
++N=64;T=256;B=12;SEED=2026122704;MARGIN=.005;Q=2.241402727604947
++WORLDS=('ALIGNED_SCALE_INVARIANT','MISMATCH_ABSOLUTE','NULL')
++ARMS=('uniform','knowledge','reversed')
++THRESH=(-1.,-.5,.5,1.)
++CANDIDATES=tuple((fam,j,t,sgn) for fam in (0,1) for j in range(4) for t in THRESH for sgn in (-1,1))
++ARM_FIELDS=('proposal_ids','dev_error_counts','selected_id','test_error_count_or_minus1_cash','selected_positive_count','true_positive_count','family_feature_sign_agreement')
++def _need(q,m):
++ if not q:raise ValueError(m)
++def _data(seed,world,plant,test):
++ r=np.random.default_rng(seed);scale=r.uniform(4.,8.,(T,1)) if test else r.uniform(1.,2.,(T,1));latent=r.normal(0.,1.,(T,4));raw=latent*scale;features=np.stack([raw/scale,raw])
++ fam,j,threshold,direction=plant
++ if world=='NULL':y=r.integers(0,2,T)
++ else:
++  true=direction*(features[fam,:,j]-threshold)>0;y=np.logical_xor(true,r.random(T)<.15).astype(int)
++ return features,y
++def _signal(features,candidate):
++ fam,j,t,sgn=candidate;return sgn*(features[fam,:,j]-t)>0
++def _brier_from_errors(n):
++ # For p=.15/.85 vs y in {0,1}: exact error ordering via integers.
++ return .25 if n==-1 else .0225+.7*n/T
++def _paired(v):
++ a=np.asarray(v,dtype=float);m=float(a.mean());se=float(a.std(ddof=1)/math.sqrt(len(a)));return {'n':len(a),'mean':m,'ci97_5_normal_approx':[m-Q*se,m+Q*se]}
++def _search(arm,priorities,dev):
++ f,y=dev;weights=np.ones(len(CANDIDATES))
++ if arm=='knowledge':weights[:32]=4.
++ elif arm=='reversed':weights[32:]=4.
++ order=np.argsort(priorities/weights,kind='stable')[:B];ids=[int(i) for i in order]
++ errors=[int(np.count_nonzero(_signal(f,CANDIDATES[i])!=y)) for i in ids]
++ _need(len(ids)==B and len(set(ids))==B and len(errors)==B,'FIXED_BUDGET')
++ best=min(range(B),key=lambda j:(errors[j],ids[j]))
++ selected=ids[best] if 7000*errors[best]<2275*T else -1
++ return selected,ids,errors
++def row_metrics(row):
++ ids,errors,cid,te,positive,tp,agree=row
++ return {'test_brier':_brier_from_errors(te),'constant_test_brier':.25,'abstract_cost_after_utility':(20*tp-11*positive)/(10*T),'coverage':positive/T,'family_feature_sign_agreement':agree,'dimensionless_proposals':sum(k<32 for k in ids),'rejected_to_constant':cid<0,'score_evaluations':len(errors)}
++def summarize(rows):
++ byworld={}
++ for world in WORLDS:
++  group=[{a:row_metrics(r['arms'][a]) for a in ARMS} for r in rows if r['world']==world]
++  _need(len(group)==N,'WORLD_REPLICA_COUNT')
++  metrics=('test_brier','constant_test_brier','abstract_cost_after_utility','coverage','family_feature_sign_agreement','dimensionless_proposals','rejected_to_constant','score_evaluations')
++  byworld[world]={'arm_means':{arm:{k:float(np.mean([x[arm][k] for x in group])) for k in metrics} for arm in ARMS},'uniform_minus_knowledge_brier':_paired([x['uniform']['test_brier']-x['knowledge']['test_brier'] for x in group]),'uniform_minus_reversed_brier':_paired([x['uniform']['test_brier']-x['reversed']['test_brier'] for x in group]),'knowledge_minus_uniform_abstract_utility':_paired([x['knowledge']['abstract_cost_after_utility']-x['uniform']['abstract_cost_after_utility'] for x in group])}
++ aligned=byworld[WORLDS[0]]['uniform_minus_knowledge_brier']['ci97_5_normal_approx'];mismatch=byworld[WORLDS[1]]['uniform_minus_knowledge_brier']['ci97_5_normal_approx']
++ return byworld,bool(aligned[0]>MARGIN and mismatch[1]<-MARGIN)
++def run_experiment():
++ _need(np.__version__=='2.3.5','NUMPY_PIN')
++ _need(len(CANDIDATES)==64 and B<=64 and len(set(CANDIDATES))==64,'SPACE');seeds=np.random.SeedSequence(SEED).spawn(len(WORLDS)*N);rows=[]
++ for wi,world in enumerate(WORLDS):
++  for i in range(N):
++   pseed,dseed,tseed,sseed=seeds[wi*N+i].spawn(4);prng=np.random.default_rng(pseed);plant=(0 if world!='MISMATCH_ABSOLUTE' else 1,int(prng.integers(4)),float(prng.choice([-.6,-.4,.4,.6])),int(prng.choice([-1,1])))
++   dev=_data(dseed,world,plant,False);test=_data(tseed,world,plant,True);srng=np.random.default_rng(sseed);priorities=-np.log(np.maximum(srng.random(64),np.finfo(float).tiny));selected={}
++   for arm in ARMS:selected[arm]=_search(arm,priorities,dev)
++   rec={}
++   for arm in ARMS:
++    cid,ids,errors=selected[arm];tf,ty=test
++    if cid<0:te=-1;positive=tp=0
++    else:
++     signal=_signal(tf,CANDIDATES[cid]);te=int(np.count_nonzero(signal!=ty));positive=int(np.count_nonzero(signal));tp=int(np.count_nonzero(signal & (ty==1)))
++    agree=bool(cid>=0 and world!='NULL' and (CANDIDATES[cid][0],CANDIDATES[cid][1],CANDIDATES[cid][3])==(plant[0],plant[1],plant[3]))
++    rec[arm]=[ids,errors,cid,te,positive,tp,agree]
++   rows.append({'world':world,'replica':i,'plant':list(plant) if world!='NULL' else None,'arms':rec})
++ byworld,pattern=summarize(rows)
++ return {'status':'SCOPED_SYNTHETIC_KNOWLEDGE_PRIOR_SCALE','parameters':{'seed':SEED,'replicas_per_world':N,'dev_rows':T,'test_rows':T,'candidate_space':len(CANDIDATES),'proposal_budget_each_arm':B,'margin_brier':MARGIN,'weights':{'uniform':[1,1],'knowledge':[4,1],'reversed':[1,4]},'thresholds':list(THRESH),'numpy_version':np.__version__},'arm_row_fields':list(ARM_FIELDS),'joint_conditional_pattern':pattern,'worlds':byworld,'replicas':rows,'resource_counters':{'candidate_scoring_calls':len(WORLDS)*N*len(ARMS)*B,'dev_rows_scored_candidates':len(WORLDS)*N*len(ARMS)*B*T,'heldout_selected_forecast_rows':len(WORLDS)*N*len(ARMS)*T,'unique_generated_dev_test_rows':len(WORLDS)*N*T*2,'priority_keys_per_replica':64},'limits':['knowledge only biases proposal order; all candidates possible in every arm; same evaluation count, not measured CPU equality','fixed truth regimes and scale perturbations chosen by researcher; conditional effect limited to these synthetic constructions','family/coordinate/direction agreement not exact mechanism recovery or market truth; NULL has no planted mechanism','heldout synthetic Brier and isolated abstract utility are different estimands; no financial efficacy, source fit, or qualification','paired replica normal intervals approximate; two planned primary contrasts only, Bonferroni; other diagnostics descriptive','no files, external commands, network, actual market data or frozen OOS'], 'real_market_data':False,'real_orders':0,'esa_granted':False,'no_frozen_oos_read':True}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/knowledge_scale_prior_freeze.json
+@@ -0,0 +1,69 @@
++{
++  "schema": "DF_FR_KNOWLEDGE_PRIOR_SCALE_FREEZE_V1",
++  "status": "FROZEN_BEFORE_RUNTIME_EXECUTION",
++  "code_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
++  "numpy_version": "2.3.5",
++  "scope": "pure synthetic independent research only; no Stage A changes, OOS, true market, account, orders or ESA; no external I/O",
++  "parameters": {
++    "replicas_per_world": 64,
++    "worlds": [
++      "ALIGNED_SCALE_INVARIANT",
++      "MISMATCH_ABSOLUTE",
++      "NULL"
++    ],
++    "seed": 2026122704,
++    "dev_rows": 256,
++    "test_rows": 256,
++    "dev_scale_uniform": [
++      1,
++      2
++    ],
++    "test_scale_uniform": [
++      4,
++      8
++    ],
++    "causal_input": "4 independent normal coordinates x, observed positive scale s prior to outcome, raw=s*x; both raw and raw/s available to all arms",
++    "plant": "world selects causal family, independently random coordinate, sign, threshold uniform over ±.4/±.6, binary truth with independent .15 flip; NULL fair independent binary event; same plant persists dev/test",
++    "candidate_space": "64 fixed (2 families x 4 features x 4 thresholds[-1,-.5,.5,1] x 2 directions); equal expressive access all arms, plant coordinate/sign not provided to selector",
++    "prediction_values": [
++      0.15,
++      0.85
++    ],
++    "constant_reject_value": 0.5,
++    "search_arms": {
++      "uniform": [
++        1,
++        1
++      ],
++      "knowledge": [
++        4,
++        1
++      ],
++      "reversed": [
++        1,
++        4
++      ]
++    },
++    "sampling": "common exponential random priority keys for 64 candidate IDs divided by strictly positive weights, first 12 unique IDs each evaluated exactly once; arms shared dev/test, independent SeedSequence for plant/dev/test/priority per world/replica",
++    "selection": "exact integer model: Brier=.0225+.7*n_error/256 for .15/.85 prediction; minimum development error count, deterministic ID tie-break, select only if 7000*n_error<2275*T (strictly below constant .25); otherwise reject",
++    "primary": "paired uniform-minus-knowledge heldout Brier gain in aligned and mismatch worlds, independent replica; approximate normal two-sided97.5% Bonferroni intervals for two comparisons",
++    "conditional_pattern": "aligned lower>.005 AND mismatch upper<-.005, otherwise no joint support; report each interval, no post hoc tune",
++    "secondary": "reversed comparator, family/feature/sign match not exact, null rejection/selection, coverage, isolated abstract utility a*(2*y-1-.1) with a=1 for positive prediction else cash0, proposal composition and budget counters",
++    "result_contract": "each replica arm array fields proposal_ids,dev_error_counts,selected_id,test_error_count_or_minus1_cash,selected_positive_count,true_positive_count,family_feature_sign_agreement; output world/rep and synthetic plant or null; independent arithmetic audit derive selection, Brier, utility, coverage, aggregate; no wall time or host metadata in deterministic result",
++    "determinism": "NumPy2.3.5 only (existing, no new dependency); worker meters separately"
++  },
++  "sources": [
++    "R06 e3f2f8a81adae4eb4a8749d716f9d26f72fa4651/research/df-fr-r06-synthetic-real-validation-20261225.md blob947f7060fcd2fd7c6383caac579c2590ef66e0d9",
++    "R35 ce48adc0d0f63724ef053e5c0a833849b50fe156/research/df-fr-r35-market-realism-20261226.md blob8ce18491e44650ebc3fba08a0f3b024fe01c220a",
++    "FSR01 1f7700cc79f76cfefb08178e6c6c13beb663098a/research/df-fr-fsr01-predictability-boundaries-20261226.md blob3157c22a132811bc81532c5737ea936422ce01ca",
++    "BSR08 baacb63394a852a7ec4710b2d2ca2052d933d2ee/research/stage-b-external/BSR08.md blob7b76ba3a1f6f995833dea2c145e2ee34e9a05d86"
++  ],
++  "limits": [
++    "general prior from scale transformation/RKA counterexamples, not planted coordinate or threshold knowledge; DGP worlds deliberately constructed",
++    "no true financial strategy, no native DEAP/pyribs comparison, no changed qualification",
++    "same candidate-expression space, evaluation count, not measured equal CPU. Proposal priors not excluding any candidates",
++    "conditional transfer and abstract costs are synthetic; null occasional selections not real qualification",
++    "fixed primary protocol, no re-score or tune after result"
++  ],
++  "execution": "existing worker only calls exact fixed run_experiment after public freeze/code SHA pin and approval; module import itself does not execute test"
++}
+--- a/runtime/src/df_fr_runtime/contract.py
++++ b/runtime/src/df_fr_runtime/contract.py
+@@ -107,6 +107,9 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
++    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-research-experiment-spec/v0.1':
++        from .research_experiment import parse_obj
++        return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-research-evidence-spec/v0.1':
+         from .research_evidence import parse_obj
+         return parse_obj(obj)
+--- a/runtime/src/df_fr_runtime/engine.py
++++ b/runtime/src/df_fr_runtime/engine.py
+@@ -21,6 +21,8 @@
+ 
+ 
+ def run_adapter(spec):
++    from .research_experiment import ExperimentSpec,run as run_research_experiment
++    if isinstance(spec,ExperimentSpec):return run_research_experiment(spec)
+     from .research_evidence import EvidenceSpec,run as run_research_check
+     if isinstance(spec,EvidenceSpec):return run_research_check(spec)
+     from .fast_contract import FastSpec,wrap as wrap_fast
+@@ -48,6 +50,8 @@
+ 
+ 
+ def receipt_matches(spec,receipt):
++    from .research_experiment import ExperimentSpec,verified_receipt as verify_experiment
++    if isinstance(spec,ExperimentSpec):return verify_experiment(spec,receipt)
+     from .fast_contract import FastSpec,verified_receipt as verify_fast
+     if isinstance(spec,FastSpec):return verify_fast(spec,receipt)
+     from .virtual_contract import VirtualSpec,verified_receipt
+--- a/runtime/src/df_fr_runtime/task_store.py
++++ b/runtime/src/df_fr_runtime/task_store.py
+@@ -17,6 +17,7 @@
+ from .virtual_contract import VirtualSpec
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec
++from .research_experiment import ExperimentSpec
+ 
+ APP_ID = 0x44465231
+ VERSION = 1
+@@ -111,8 +112,9 @@
+             raise TaskError('RECEIPT_MISMATCH') from exc
+     return spec,state,result
+ 
+-def submit(path, payload, *, _captured_native=False, _captured_virtual=False, _captured_fast=False, _captured_research=False):
++def submit(path, payload, *, _captured_native=False, _captured_virtual=False, _captured_fast=False, _captured_research=False, _captured_experiment=False):
+     spec=parse(payload)
++    if isinstance(spec,ExperimentSpec) and not _captured_experiment:raise TaskError("FIXED_EXPERIMENT_ADMISSION_REQUIRED")
+     if isinstance(spec,EvidenceSpec) and not _captured_research:raise TaskError("FIXED_RESEARCH_CAPTURE_REQUIRED")
+     if isinstance(spec,NativeSpec) and not _captured_native:raise TaskError('NATIVE_CATALOG_CAPTURE_REQUIRED')
+     if isinstance(spec,VirtualSpec) and not _captured_virtual:raise TaskError('VIRTUAL_FIXED_CAPTURE_REQUIRED')
+@@ -138,6 +140,7 @@
+         spec,state,result=_load(db,key)
+         if state=='PENDING' and isinstance(spec,(NativeSpec,VirtualSpec)):raise TaskError('NATIVE_WORKER_REQUIRED')
+         if state=='PENDING' and isinstance(spec,FastSpec):raise TaskError('FAST_WORKER_REQUIRED')
++        if state=='PENDING' and isinstance(spec,ExperimentSpec):raise TaskError('RESEARCH_EXPERIMENT_WORKER_REQUIRED')
+         if state=='PENDING' and isinstance(spec,EvidenceSpec):raise TaskError('RESEARCH_WORKER_REQUIRED')
+         if state=='PENDING' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fixture_worker_claims'").fetchone() is not None:
+             if db.execute('SELECT 1 FROM fixture_worker_claims WHERE task_key=?',(key,)).fetchone() is not None:
+--- a/runtime/src/df_fr_runtime/registry.py
++++ b/runtime/src/df_fr_runtime/registry.py
+@@ -47,6 +47,8 @@
+ 
+ def _data(asset_id,version,task_key,spec,receipt,known,effective,until):
+     from .research_evidence import EvidenceSpec
++    from .research_experiment import ExperimentSpec
++    if isinstance(spec,ExperimentSpec):raise RegistryError("RESEARCH_EXPERIMENT_NOT_ASSET_ADMISSION")
+     if isinstance(spec,EvidenceSpec):raise RegistryError("RESEARCH_CHECK_NOT_ASSET_ADMISSION")
+     return {'schema':'df-fr/synthetic-rka-reference/v0.1','contract_ref':CONTRACT_REF,
+             'asset_id':asset_id,'asset_version':version,'asset_type':'experiment_result',
+--- a/runtime/src/df_fr_runtime/cli.py
++++ b/runtime/src/df_fr_runtime/cli.py
+@@ -5,7 +5,7 @@
+ import sys
+ from .contract import ContractError, LIMIT_BYTES, canonical, parse
+ from .engine import run_fixture
+-from . import research_evidence
++from . import research_evidence,research_experiment
+ from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check, ura_reference, capture_index
+ 
+ def main(argv=None):
+@@ -40,6 +40,7 @@
+     p=sub.add_parser('virtual-ledger');p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('--offset',type=int,default=0);p.add_argument('--limit',type=int,default=20)
+     sub.add_parser('fast-proxy-control')
+     p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
++    p=sub.add_parser('research-experiment-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('protocol_sha256');p.add_argument('implementation_sha256');p.add_argument('seed',type=int);p.add_argument('seed_version');p.add_argument('budget_version');p.add_argument('budget_sha256')
+     p=sub.add_parser('research-check-submit');p.add_argument('database',type=Path);p.add_argument('root',type=Path);p.add_argument('selector',choices=('X06a','X01a'));p.add_argument('run_id')
+     p=sub.add_parser('worker-batch');p.add_argument('database',type=Path);p.add_argument('worker_id');p.add_argument('--max-tasks',type=int,default=8);p.add_argument('--after')
+     p=sub.add_parser('historical-import-dev');p.add_argument('archive',type=Path);p.add_argument('database',type=Path)
+@@ -119,6 +120,9 @@
+         elif ns.action == 'fast-submit':
+             payload=fast_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
+             out=task_store.submit(ns.database,payload,_captured_fast=True)
++        elif ns.action == 'research-experiment-submit':
++            payload=research_experiment.freeze(ns.experiment_id,ns.protocol_sha256,ns.implementation_sha256,ns.seed,ns.seed_version,ns.budget_version,ns.budget_sha256)
++            out=task_store.submit(ns.database,payload,_captured_experiment=True)
+         elif ns.action == 'research-check-submit':
+             payload=research_evidence.freeze(ns.root,ns.selector,ns.run_id)
+             out=task_store.submit(ns.database,payload,_captured_research=True)
+@@ -135,6 +139,8 @@
+         else:
+             with ns.runspec.open("rb") as stream:
+                 spec = parse(stream.read(LIMIT_BYTES + 1))
++            if isinstance(spec,research_experiment.ExperimentSpec):
++                raise ContractError("FIXED_EXPERIMENT_ADMISSION_REQUIRED")
+             if isinstance(spec,research_evidence.EvidenceSpec):
+                 raise ContractError("FIXED_RESEARCH_CAPTURE_REQUIRED")
+             if isinstance(spec,native_contract.NativeSpec):
+@@ -152,7 +158,7 @@
+                 out = run_fixture(spec)
+         sys.stdout.buffer.write(canonical(out) + b"\n")
+         return 0
+-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError,research_evidence.ResearchEvidenceError) as exc:
++    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError,research_evidence.ResearchEvidenceError,research_experiment.ResearchExperimentError) as exc:
+         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
+         return 2
+     except OSError:
+--- a/runtime/src/df_fr_runtime/batch_worker.py
++++ b/runtime/src/df_fr_runtime/batch_worker.py
+@@ -11,12 +11,13 @@
+ from .virtual_contract import VirtualSpec
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec
++from .research_experiment import ExperimentSpec
+ 
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
+     if isinstance(spec,(NativeSpec,VirtualSpec)):package,required='nautilus-trader','2.0.0rc11'
+-    elif isinstance(spec,FastSpec):package,required='numpy','2.3.5'
++    elif isinstance(spec,(FastSpec,ExperimentSpec)):package,required='numpy','2.3.5'
+     else:return None
+     try:actual=version(package)
+     except PackageNotFoundError:return f'{package}:NOT_INSTALLED'
+@@ -33,7 +34,7 @@
+         # Avoid searching the entire history; deterministic bounded page.
+         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
+                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
+-    outcomes=[];attempted=0;last=None;research_seen=False
++    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False
+     for (key,) in rows[:64]:
+         if attempted>=max_tasks:break
+         last=key
+@@ -41,6 +42,7 @@
+             with _open(path,'ro') as db:
+                 db.execute('BEGIN');spec,state,_=_load(db,key)
+             if isinstance(spec,EvidenceSpec):research_seen=True
++            if isinstance(spec,ExperimentSpec):experiment_seen=True
+             if state!='PENDING':outcomes.append({'task_key':key,'status':'NO_LONGER_PENDING'});continue
+             blocker=dependency(spec)
+             if blocker:outcomes.append({'task_key':key,'status':'BLOCKED_DEPENDENCY','reason':blocker});continue
+@@ -56,5 +58,5 @@
+             # Unknown or failed compute is not a success, and a claimed task is
+             # never blindly reclaimed. Retain only structured type, not raw traceback.
+             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
+-    return {'status':'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
++    return {'status':'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}
+--- a/runtime/src/df_fr_runtime/projection.py
++++ b/runtime/src/df_fr_runtime/projection.py
+@@ -11,6 +11,7 @@
+ from .virtual_contract import VirtualSpec
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec,SCOPE as EVIDENCE_SCOPE
++from .research_experiment import ExperimentSpec,SCOPE as EXPERIMENT_SCOPE
+ 
+ class ProjectionError(ValueError):pass
+ 
+@@ -44,6 +45,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        experiment_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-research-experiment-spec/v0.1'").fetchone()[0]
++        experiment_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY'").fetchone()[0]
+         evidence_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-research-evidence-spec/v0.1'").fetchone()[0]
+         evidence_checks=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_RESEARCH_EVIDENCE_CHECK_ONLY'").fetchone()[0]
+         virtual_controls=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_VIRTUAL_CONTROL'").fetchone()[0]
+@@ -70,7 +73,7 @@
+             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
+                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
+                   'result_sha256':None if result is None else result['result_sha256'],
+-                  'scope':EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
++                  'scope':EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+     source_types={
+        'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},
+@@ -88,9 +91,13 @@
+       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
+       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
++    if experiment_tasks:
++        scope += "_PLUS_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT"
++        domains["overview"][0]["value"]="ENGINEERING_AND_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY"
++        domains["research"].append(row("fixed-research-experiment-receipts","固定合成科研实验凭证",experiment_receipts,"tasks","项"))
+     if evidence_tasks:
+         scope += '_PLUS_FIXED_RESEARCH_EVIDENCE'
+-        domains['overview'][0]['value']='ENGINEERING_AND_FIXED_RESEARCH_EVIDENCE_ONLY'
++        domains['overview'][0]['value']='ENGINEERING_AND_FIXED_RESEARCH_EXPERIMENT_AND_EVIDENCE_ONLY' if experiment_tasks else 'ENGINEERING_AND_FIXED_RESEARCH_EVIDENCE_ONLY'
+         domains['overview'][2]['label']='已提交任务结果'
+         domains['controls'][0]['label']='已领取任务'
+         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
+@@ -102,7 +109,7 @@
+         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
++        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+     if ura_root is not None:
+         from .ura_reference import summary
+         ura=summary(ura_root,ura_pin)

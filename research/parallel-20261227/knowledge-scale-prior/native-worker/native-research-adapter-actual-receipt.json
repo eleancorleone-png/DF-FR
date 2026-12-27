@@ -1,0 +1,190 @@
+{
+  "actual_command_log_sha256": "104b79307f597809ae78284f2ea21eb305c5835c9a5e58bd88cd6e8583d671f3",
+  "actual_worker": {
+    "attempted": 1,
+    "committed": 1,
+    "main_execution_commands": 1,
+    "repeat_admission": "ALREADY_ADMITTED",
+    "repeat_batch_attempted": 0,
+    "tables_row_counts": {
+      "fixture_worker_claims": 1,
+      "receipts": 1,
+      "tasks": 1
+    },
+    "worker_generation": 1,
+    "worker_wall_seconds": 0.9009474619999764
+  },
+  "aggregate_sha256": "09a58d79d9e82d63553970107c8339a86e4daecb8490022c32257473b4f6c6d5",
+  "approval": "Explicit fixed source/protocol one-time synthetic worker calculation; execution not repeated",
+  "base_refs": [
+    "b1a1784",
+    "0fcfe79"
+  ],
+  "budget_sha256": "c0e90801356482388d30edb110635386bf85f9a1f0d98f01abe9c043f2f6e89e",
+  "budget_version": "knowledge-prior-scale-budget-v1",
+  "execute_once_source_sha256": "ad3d5a3c2808fcc66c289e40a7e6813c1d763b2a0e24efbca1393070eddb9ecf",
+  "experiment_id": "KNOWLEDGE_PRIOR_SCALE",
+  "frozen_research_source_commit": "20786eebc7ad10c05a52df8bcb902c80c0a87726",
+  "implementation_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+  "installed_version": "0.5.3",
+  "limits": [
+    "One frozen synthetic study only, no actual strategy or native engine execution. Joint criterion false, no algorithm promotion.",
+    "Verified internal candidate selection/integers/replica/arm/count/shared row consistency and recomputed summary arithmetic from compact recorded result; cannot prove DGP implementation truth, provenance of a hostile database or actual market efficacy; independent cold review separate.",
+    "Receipt read path checks fixed package code/protocol pins and invariant/aggregate arithmetic, no import or reexecution of main experiment.",
+    "Result bounded to 524288 canonical bytes; exact flags and structural/arithmetical checks do not authenticate author or supply actual raw DGP evidence.",
+    "This is local one-shot installed CLI/worker, not durable always-on host or formal Stage B acceptance. No real execution or OOS authorization."
+  ],
+  "numpy_version": "2.3.5",
+  "patch_sha256": "aca568b88660f14f8900a82304a44a33f28a306b3186fd436469d7d24538a0f1",
+  "post_install_tests_sha256": "e5dfacf50eb465ed37bb3113a82a0c55fc52801271cadbbc91acf21016846743",
+  "protocol_sha256": "923f2bc5d0e509676d94e6879d5ecfda74a578ca34fcdda7904b5cf83bdb9026",
+  "result_bytes": 84545,
+  "result_file_sha256": "35246254de083def0ead5ff62af545a281f392fba9fb1149621611e43841a00d",
+  "result_sha256": "35246254de083def0ead5ff62af545a281f392fba9fb1149621611e43841a00d",
+  "run_id": "knowledge-prior-scale-001",
+  "runtime_base": "0.5.2",
+  "runtime_candidate": "0.5.3",
+  "scientific_disposition": {
+    "heldout_selected_forecast_rows_scope": "Includes constant cash/reject forecasts, not all noncash predictions",
+    "joint_conditional_pattern": false,
+    "primary_by_world": {
+      "ALIGNED_SCALE_INVARIANT": {
+        "ci97_5_normal_approx": [
+          -0.0004949066080267052,
+          0.019122836295526708
+        ],
+        "mean": 0.009313964843750001,
+        "n": 64
+      },
+      "MISMATCH_ABSOLUTE": {
+        "ci97_5_normal_approx": [
+          -0.03456650431642568,
+          -0.007149804277324314
+        ],
+        "mean": -0.020858154296874997,
+        "n": 64
+      },
+      "NULL": {
+        "ci97_5_normal_approx": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 64
+      }
+    },
+    "resource_counters": {
+      "candidate_scoring_calls": 6912,
+      "dev_rows_scored_candidates": 1769472,
+      "heldout_selected_forecast_rows": 147456,
+      "priority_keys_per_replica": 64,
+      "unique_generated_dev_test_rows": 98304
+    }
+  },
+  "seed": 2026122704,
+  "seed_version": "numpy-seedsequence-v1",
+  "source_changes": {
+    "pyproject.toml": {
+      "after_sha256": "8550f2a668784ca351a39b83b8ca02f0e80bf500bb733004c7273ad9df1bcbf6",
+      "before_sha256": "8b02e09c1ea8d562cf99fae71ac8aaac6c18c81fe6d1eea7334c06103867bc90"
+    },
+    "src/df_fr_runtime/__init__.py": {
+      "after_sha256": "e8e4dbdb3f7e1406b2cf90a3321156efb3c43449462b72a108f17702f7ef55f7",
+      "before_sha256": "4e4c29b524d69514605b3fd0c0c67ff237fb5d16c6a5972f4db441f9d93f36dd"
+    },
+    "src/df_fr_runtime/batch_worker.py": {
+      "after_sha256": "62633cffd306bccf0713013760be021f7e2638e957867b5f752789a00ebfe701",
+      "before_sha256": "433a00550666762fcc257907f85adbc3baa9fe567bdd097dbf552df99fe8e363"
+    },
+    "src/df_fr_runtime/cli.py": {
+      "after_sha256": "cfaffd32b668d0d473a2a0858c592bcd7baba1241970eb8596d2cbed1f5e29ad",
+      "before_sha256": "aecabfbf349417dff05010026c76f9a66b54ec144ed433ca2af7455c8c9c5818"
+    },
+    "src/df_fr_runtime/contract.py": {
+      "after_sha256": "f754bf91478b23f6c19dd8a48a7ae8ca91d3d9c021b30657926d7dec254aebe5",
+      "before_sha256": "dd5ccaaeb2ef53d2d4ed95621c010b4c71968c285263e889ecb4873b29e69350"
+    },
+    "src/df_fr_runtime/engine.py": {
+      "after_sha256": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740",
+      "before_sha256": "e71415f2ead1ba34e7ea24c96199bfe0828415fdec90655a9741ce3e83d88506"
+    },
+    "src/df_fr_runtime/knowledge_scale_prior.py": {
+      "after_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/knowledge_scale_prior_freeze.json": {
+      "after_sha256": "923f2bc5d0e509676d94e6879d5ecfda74a578ca34fcdda7904b5cf83bdb9026",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/projection.py": {
+      "after_sha256": "f0be3ed29b34daf1222500c17e1fd777b66e7636bfbbec244b4d33f69da264a4",
+      "before_sha256": "b1d1fe390c3f564b4caa3f19a8047a2763d1b4d550d4a3c09d09d3346e6ad2ee"
+    },
+    "src/df_fr_runtime/registry.py": {
+      "after_sha256": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd",
+      "before_sha256": "3152c0bf7131555fdfc687089f7e57707bcc4fb87c5d40299a183ecc4e5cb8aa"
+    },
+    "src/df_fr_runtime/research_experiment.py": {
+      "after_sha256": "f000fa722e156db4fce01bc7aeb67220aad4eac8667c00d426c598f077343e0f",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/research_result_contract.py": {
+      "after_sha256": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/task_store.py": {
+      "after_sha256": "a8b137db1a25913eeeb39420c05c90b5a153856b2c21a96182e25b01e39babea",
+      "before_sha256": "cd2fc84412c2db058183bee0872376bad009ea34b1df60a1d6133df416454d4b"
+    }
+  },
+  "spec_sha256": "7f4c2d0029edeabf5598d572b95f92045bee638b3f2c2016a000f95fe922ad89",
+  "status": "SCOPED_ACTUAL_FIXED_SYNTHETIC_RESEARCH_WORKER_PASS",
+  "strict_scope": {
+    "esa_granted": false,
+    "new_market_requests": 0,
+    "new_resources_purchased": false,
+    "no_frozen_oos_read": true,
+    "real_execution_authorized": false,
+    "real_market_data": false,
+    "real_orders": 0,
+    "registry_admission": false,
+    "stage_A_unchanged": true
+  },
+  "structural_boundary_receipt_sha256": "58f1b8249d8432500ba6142488dace559d77d9200702347b9480e0cbcf3a37b7",
+  "task_key": "3c00ac094e20c8cbd8a0a18c32012843f00234fbe6aab04ef1b921fcb245df58",
+  "tests": {
+    "actual_DB_and_result_unchanged_during_tests": true,
+    "observed_test_cases": [
+      "exact installed binding",
+      "read replay sentinel",
+      "reject fixed binding mutants",
+      "result contract mutants",
+      "forged consistent hash refused",
+      "no generic submission or registry",
+      "projection and accounting"
+    ],
+    "post_install_read_only_or_copy": "7/7 OK (2.647s observed), no main run",
+    "preapproval_structural": "5/5 OK (4.019s observed), zero scoring",
+    "retained_failure": "Initial pip wheel argument runtime mistaken for package name; offline no-index resolution refused, corrected to ./runtime before any execution",
+    "sentinel": "research_experiment.run and engine.run_adapter patched to raise; repeated inspect and verified_receipt passed; no main module imported"
+  },
+  "unchanged_core_sha256": {
+    "research_evidence.py": {
+      "after": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d",
+      "before": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d"
+    },
+    "snapshot.py": {
+      "after": "dbebc9d4c4d94bc98f2f80c1a1d33eea61931acda9d5fe7765168245d54e9d25",
+      "before": "dbebc9d4c4d94bc98f2f80c1a1d33eea61931acda9d5fe7765168245d54e9d25"
+    },
+    "ura_reference.py": {
+      "after": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b",
+      "before": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b"
+    },
+    "worker.py": {
+      "after": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5",
+      "before": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5"
+    }
+  },
+  "wheel_sha256": "bc54358bc8b2cecab5c0964c08a79f2f8daece32152a7238f4588d881ce52b4b"
+}

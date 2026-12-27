@@ -1,0 +1,37 @@
+[
+  {
+    "exit_code": 0,
+    "label": "old_installed_W0_alpha",
+    "stderr": "",
+    "stdout": "{\"accounting_policy\":\"NOT_APPLICABLE\",\"adapter\":\"synthetic_receipt_v1\",\"branch\":\"A\",\"capital_minor_units\":0,\"currency\":\"NONE\",\"decision_at\":\"2000-01-01T00:10:00Z\",\"experiment_id\":\"W0-fixture-acceptance\",\"feature_version\":\"NOT_APPLICABLE\",\"market_id\":\"SYNTHETIC.ONE\",\"max_rows\":10,\"max_workers\":1,\"model_version\":\"NOT_APPLICABLE\",\"qualification\":\"NOT_EVALUATED\",\"real_orders\":0,\"result\":{\"fixture_count\":3,\"fixture_max\":9,\"fixture_min\":-3,\"fixture_sum\":13},\"result_sha256\":\"121134e4c709e0668d3d80a091170f2471ceec644ab08106a78a8a08cdcee855\",\"row_count\":3,\"rule_version\":\"fixture-v1\",\"run_id\":\"alpha\",\"schema\":\"df-fr/run-plan/v0.1\",\"scope\":\"SYNTHETIC_W0\",\"seed\":21,\"source_effective_at\":\"1999-12-31T23:00:00Z\",\"source_id\":\"fixture-alpha\",\"source_sha256\":\"0efc2f86de2f0f41e9219bb55140c77957e8c1efecab954c50261f3eb37223d8\",\"spec_sha256\":\"0fdeb1a686ef7d1bc104abfb95c7e4025949ef882cbcd0ebea4563e9c05d6633\",\"state_version\":\"NOT_APPLICABLE\",\"status\":\"COMPLETED_SYNTHETIC_FIXTURE\",\"strategy_version\":\"NOT_APPLICABLE\",\"timeframe_seconds\":60,\"window_end\":\"2000-01-01T00:09:00Z\",\"window_start\":\"2000-01-01T00:00:00Z\"}\n",
+    "wall_seconds": 0.6207154360000686
+  },
+  {
+    "exit_code": 0,
+    "label": "new_installed_W0_alpha",
+    "stderr": "",
+    "stdout": "{\"accounting_policy\":\"NOT_APPLICABLE\",\"adapter\":\"synthetic_receipt_v1\",\"branch\":\"A\",\"capital_minor_units\":0,\"currency\":\"NONE\",\"decision_at\":\"2000-01-01T00:10:00Z\",\"experiment_id\":\"W0-fixture-acceptance\",\"feature_version\":\"NOT_APPLICABLE\",\"market_id\":\"SYNTHETIC.ONE\",\"max_rows\":10,\"max_workers\":1,\"model_version\":\"NOT_APPLICABLE\",\"qualification\":\"NOT_EVALUATED\",\"real_orders\":0,\"result\":{\"fixture_count\":3,\"fixture_max\":9,\"fixture_min\":-3,\"fixture_sum\":13},\"result_sha256\":\"121134e4c709e0668d3d80a091170f2471ceec644ab08106a78a8a08cdcee855\",\"row_count\":3,\"rule_version\":\"fixture-v1\",\"run_id\":\"alpha\",\"schema\":\"df-fr/run-plan/v0.1\",\"scope\":\"SYNTHETIC_W0\",\"seed\":21,\"source_effective_at\":\"1999-12-31T23:00:00Z\",\"source_id\":\"fixture-alpha\",\"source_sha256\":\"0efc2f86de2f0f41e9219bb55140c77957e8c1efecab954c50261f3eb37223d8\",\"spec_sha256\":\"0fdeb1a686ef7d1bc104abfb95c7e4025949ef882cbcd0ebea4563e9c05d6633\",\"state_version\":\"NOT_APPLICABLE\",\"status\":\"COMPLETED_SYNTHETIC_FIXTURE\",\"strategy_version\":\"NOT_APPLICABLE\",\"timeframe_seconds\":60,\"window_end\":\"2000-01-01T00:09:00Z\",\"window_start\":\"2000-01-01T00:00:00Z\"}\n",
+    "wall_seconds": 0.5927307880000399
+  },
+  {
+    "exit_code": 0,
+    "label": "old_seven_domain_contract_version_literal_only",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 1.013s\n\nOK\n",
+    "stdout": "",
+    "wall_seconds": 1.3249938479999628
+  },
+  {
+    "exit_code": 0,
+    "label": "old_registry_refuses_ESA_at_all_states",
+    "stderr": "test_refuse_esa_at_all_states (test_registry.Registry.test_refuse_esa_at_all_states) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 3.870s\n\nOK\n",
+    "stdout": "",
+    "wall_seconds": 4.056466726000053
+  },
+  {
+    "exit_code": 0,
+    "label": "old_fixed_archived_evidence_7_tests",
+    "stderr": "test_01_actual_x06_reopened (__main__.TestEvidence.test_01_actual_x06_reopened) ... ok\ntest_02_actual_x01_reopened (__main__.TestEvidence.test_02_actual_x01_reopened) ... ok\ntest_03_projection_correct (__main__.TestEvidence.test_03_projection_correct) ... ok\ntest_04_refuse_direct_pending_and_wrong_source (__main__.TestEvidence.test_04_refuse_direct_pending_and_wrong_source) ... ok\ntest_05_no_registry_promotion (__main__.TestEvidence.test_05_no_registry_promotion) ... ok\ntest_06_same_task_no_repeat (__main__.TestEvidence.test_06_same_task_no_repeat) ... ok\ntest_07_legacy_fixture_unchanged (__main__.TestEvidence.test_07_legacy_fixture_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 5.255s\n\nOK\n",
+    "stdout": "",
+    "wall_seconds": 5.4207507869999745
+  }
+]

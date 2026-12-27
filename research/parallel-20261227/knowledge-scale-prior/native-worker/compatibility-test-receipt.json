@@ -1,0 +1,47 @@
+{
+  "actual_old_W0_alpha_exact_bytes": true,
+  "alpha_output_sha256": "b5f43eee7648a14a996b30c727bea383ac2d3a2bd1c6d4b58a0ea47d8c62e8bb",
+  "body_receipt_unchanged": true,
+  "commands": [
+    {
+      "exit_code": 0,
+      "label": "old_installed_W0_alpha",
+      "wall_seconds": 0.6207154360000686
+    },
+    {
+      "exit_code": 0,
+      "label": "new_installed_W0_alpha",
+      "wall_seconds": 0.5927307880000399
+    },
+    {
+      "exit_code": 0,
+      "label": "old_seven_domain_contract_version_literal_only",
+      "wall_seconds": 1.3249938479999628
+    },
+    {
+      "exit_code": 0,
+      "label": "old_registry_refuses_ESA_at_all_states",
+      "wall_seconds": 4.056466726000053
+    },
+    {
+      "exit_code": 0,
+      "label": "old_fixed_archived_evidence_7_tests",
+      "wall_seconds": 5.4207507869999745
+    }
+  ],
+  "failure": null,
+  "legacy_runtime_installed": "0.5.2",
+  "log_sha256": "5ded1d3372c15bd7d979e3fad0cab77b4c920792d3d22816a50476aab4e48f79",
+  "main_experiment_DB_accessed": false,
+  "main_experiment_function_called": false,
+  "old_ESA_test": "test_refuse_esa_at_all_states: five logical times still zero eligible, when command exit0",
+  "old_archived_evidence": "Existing fixed X06a and X01a aggregate DB, seven old tests only; no historical market archive or candidate search",
+  "old_evidence_DB_unchanged": true,
+  "old_projection_original_sha256": "ad9ccf06e3fcf03c866d72147fa1faa0fbdece79545e3f2e007268fd1944f95b",
+  "projection_adjustment": "Only version expectation 0.5.2 -> 0.5.3 in temporary copy; contract method assertions otherwise unchanged; original source unchanged",
+  "projection_temporary_copy_sha256": "4d983dfa0e8636ac03d8cf4e7c41d873714c6ae73dcb4bb6a5da0c3bc395f2aa",
+  "runtime_installed": "0.5.3",
+  "runtime_limit": "0.5.3 isolated research branch, one local DB idempotence only; no proof of cross-host authority or durable unattended operation; no formal Stage B acceptance, ESA, real orders or live permissions",
+  "scope": "W0 fixture and prior fixed archived aggregate evidence compatibility only; no existing 59-test suite claim, no new or old full research run",
+  "status": "SCOPED_OLD_COMPATIBILITY_PASS"
+}

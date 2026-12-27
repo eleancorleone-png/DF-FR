@@ -1,0 +1,27 @@
+{
+  "aggregate_sha256": "dec4574612344ccb753cc1681bc8bdc0cb5069350708283fa532fb485ae9bcc5",
+  "code_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+  "freeze_commit": "20786eebc7ad10c05a52df8bcb902c80c0a87726",
+  "parts_in_world_order": {
+    "replica-aligned_scale_invariant.jsonl": {
+      "bytes": 27145,
+      "rows": 64,
+      "sha256": "993ca43d156f03e2f791b87d9ba183ad792941f3f478ecb872dd4a4594e95834"
+    },
+    "replica-mismatch_absolute.jsonl": {
+      "bytes": 26840,
+      "rows": 64,
+      "sha256": "b1744849767886a0e7ba8cd570ac647cd2624a6aeaf5936e80daea3e20a99145"
+    },
+    "replica-null.jsonl": {
+      "bytes": 25449,
+      "rows": 64,
+      "sha256": "9edb18a1e646121e90c7b586990ebb88c95aa05482f4cf25eb6d4b9ebc17a342"
+    }
+  },
+  "reconstruct": "load aggregate-result.json, set replicas to concatenated JSONL rows in world order ALIGNED_SCALE_INVARIANT, MISMATCH_ABSOLUTE, NULL (already ascending replica), canonical JSON sorted keys, compact separators, ensure_ascii=True, ASCII bytes, no newline. Exact local reconstruction verified.",
+  "schema": "DF_FR_FIXED_RESEARCH_RESULT_PACK_V1",
+  "scope": "pure synthetic archived actual worker output only; candidate/heldout counts, no real market, no execution qualification",
+  "source_result_bytes": 84545,
+  "source_result_sha256": "35246254de083def0ead5ff62af545a281f392fba9fb1149621611e43841a00d"
+}

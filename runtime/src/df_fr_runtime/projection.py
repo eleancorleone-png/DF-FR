@@ -11,6 +11,7 @@ from .native_contract import NativeSpec
 from .virtual_contract import VirtualSpec
 from .fast_contract import FastSpec
 from .research_evidence import EvidenceSpec,SCOPE as EVIDENCE_SCOPE
+from .research_experiment import ExperimentSpec,SCOPE as EXPERIMENT_SCOPE
 
 class ProjectionError(ValueError):pass
 
@@ -44,6 +45,8 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+        experiment_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-research-experiment-spec/v0.1'").fetchone()[0]
+        experiment_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY'").fetchone()[0]
         evidence_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-research-evidence-spec/v0.1'").fetchone()[0]
         evidence_checks=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_RESEARCH_EVIDENCE_CHECK_ONLY'").fetchone()[0]
         virtual_controls=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_VIRTUAL_CONTROL'").fetchone()[0]
@@ -70,7 +73,7 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
                   'result_sha256':None if result is None else result['result_sha256'],
-                  'scope':EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+                  'scope':EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
     source_types={
        'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},
@@ -88,9 +91,13 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
+    if experiment_tasks:
+        scope += "_PLUS_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT"
+        domains["overview"][0]["value"]="ENGINEERING_AND_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY"
+        domains["research"].append(row("fixed-research-experiment-receipts","固定合成科研实验凭证",experiment_receipts,"tasks","项"))
     if evidence_tasks:
         scope += '_PLUS_FIXED_RESEARCH_EVIDENCE'
-        domains['overview'][0]['value']='ENGINEERING_AND_FIXED_RESEARCH_EVIDENCE_ONLY'
+        domains['overview'][0]['value']='ENGINEERING_AND_FIXED_RESEARCH_EXPERIMENT_AND_EVIDENCE_ONLY' if experiment_tasks else 'ENGINEERING_AND_FIXED_RESEARCH_EVIDENCE_ONLY'
         domains['overview'][2]['label']='已提交任务结果'
         domains['controls'][0]['label']='已领取任务'
         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
@@ -102,7 +109,7 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
     if ura_root is not None:
         from .ura_reference import summary
         ura=summary(ura_root,ura_pin)

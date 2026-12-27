@@ -1,0 +1,243 @@
+{
+  "arm_row_fields": [
+    "proposal_ids",
+    "dev_error_counts",
+    "selected_id",
+    "test_error_count_or_minus1_cash",
+    "selected_positive_count",
+    "true_positive_count",
+    "family_feature_sign_agreement"
+  ],
+  "esa_granted": false,
+  "implementation_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+  "joint_conditional_pattern": false,
+  "limits": [
+    "knowledge only biases proposal order; all candidates possible in every arm; same evaluation count, not measured CPU equality",
+    "fixed truth regimes and scale perturbations chosen by researcher; conditional effect limited to these synthetic constructions",
+    "family/coordinate/direction agreement not exact mechanism recovery or market truth; NULL has no planted mechanism",
+    "heldout synthetic Brier and isolated abstract utility are different estimands; no financial efficacy, source fit, or qualification",
+    "paired replica normal intervals approximate; two planned primary contrasts only, Bonferroni; other diagnostics descriptive",
+    "no files, external commands, network, actual market data or frozen OOS"
+  ],
+  "no_frozen_oos_read": true,
+  "parameters": {
+    "candidate_space": 64,
+    "dev_rows": 256,
+    "margin_brier": 0.005,
+    "numpy_version": "2.3.5",
+    "proposal_budget_each_arm": 12,
+    "replicas_per_world": 64,
+    "seed": 2026122704,
+    "test_rows": 256,
+    "thresholds": [
+      -1.0,
+      -0.5,
+      0.5,
+      1.0
+    ],
+    "weights": {
+      "knowledge": [
+        4,
+        1
+      ],
+      "reversed": [
+        1,
+        4
+      ],
+      "uniform": [
+        1,
+        1
+      ]
+    }
+  },
+  "protocol_sha256": "923f2bc5d0e509676d94e6879d5ecfda74a578ca34fcdda7904b5cf83bdb9026",
+  "real_market_data": false,
+  "real_orders": 0,
+  "receipt_scope": "FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY",
+  "resource_counters": {
+    "candidate_scoring_calls": 6912,
+    "dev_rows_scored_candidates": 1769472,
+    "heldout_selected_forecast_rows": 147456,
+    "priority_keys_per_replica": 64,
+    "unique_generated_dev_test_rows": 98304
+  },
+  "result_sha256": "35246254de083def0ead5ff62af545a281f392fba9fb1149621611e43841a00d",
+  "status": "SCOPED_SYNTHETIC_KNOWLEDGE_PRIOR_SCALE",
+  "task_key": "3c00ac094e20c8cbd8a0a18c32012843f00234fbe6aab04ef1b921fcb245df58",
+  "worlds": {
+    "ALIGNED_SCALE_INVARIANT": {
+      "arm_means": {
+        "knowledge": {
+          "abstract_cost_after_utility": 0.149609375,
+          "constant_test_brier": 0.25,
+          "coverage": 0.345947265625,
+          "dimensionless_proposals": 9.03125,
+          "family_feature_sign_agreement": 0.578125,
+          "rejected_to_constant": 0.375,
+          "score_evaluations": 12.0,
+          "test_brier": 0.204840087890625
+        },
+        "reversed": {
+          "abstract_cost_after_utility": 0.1314208984375,
+          "constant_test_brier": 0.25,
+          "coverage": 0.310546875,
+          "dimensionless_proposals": 2.328125,
+          "family_feature_sign_agreement": 0.171875,
+          "rejected_to_constant": 0.421875,
+          "score_evaluations": 12.0,
+          "test_brier": 0.21494873046875002
+        },
+        "uniform": {
+          "abstract_cost_after_utility": 0.139727783203125,
+          "constant_test_brier": 0.25,
+          "coverage": 0.31964111328125,
+          "dimensionless_proposals": 5.640625,
+          "family_feature_sign_agreement": 0.34375,
+          "rejected_to_constant": 0.453125,
+          "score_evaluations": 12.0,
+          "test_brier": 0.214154052734375
+        }
+      },
+      "knowledge_minus_uniform_abstract_utility": {
+        "ci97_5_normal_approx": [
+          -0.014070854924418036,
+          0.03383403851816804
+        ],
+        "mean": 0.009881591796875002,
+        "n": 64
+      },
+      "uniform_minus_knowledge_brier": {
+        "ci97_5_normal_approx": [
+          -0.0004949066080267052,
+          0.019122836295526708
+        ],
+        "mean": 0.009313964843750001,
+        "n": 64
+      },
+      "uniform_minus_reversed_brier": {
+        "ci97_5_normal_approx": [
+          -0.011440311546980279,
+          0.009850956078230277
+        ],
+        "mean": -0.0007946777343749998,
+        "n": 64
+      }
+    },
+    "MISMATCH_ABSOLUTE": {
+      "arm_means": {
+        "knowledge": {
+          "abstract_cost_after_utility": 0.10887451171875001,
+          "constant_test_brier": 0.25,
+          "coverage": 0.2735595703125,
+          "dimensionless_proposals": 9.25,
+          "family_feature_sign_agreement": 0.1875,
+          "rejected_to_constant": 0.4375,
+          "score_evaluations": 12.0,
+          "test_brier": 0.220767822265625
+        },
+        "reversed": {
+          "abstract_cost_after_utility": 0.17882080078125,
+          "constant_test_brier": 0.25,
+          "coverage": 0.3358154296875,
+          "dimensionless_proposals": 2.671875,
+          "family_feature_sign_agreement": 0.609375,
+          "rejected_to_constant": 0.34375,
+          "score_evaluations": 12.0,
+          "test_brier": 0.18068359374999998
+        },
+        "uniform": {
+          "abstract_cost_after_utility": 0.143896484375,
+          "constant_test_brier": 0.25,
+          "coverage": 0.29443359375,
+          "dimensionless_proposals": 6.015625,
+          "family_feature_sign_agreement": 0.40625,
+          "rejected_to_constant": 0.421875,
+          "score_evaluations": 12.0,
+          "test_brier": 0.19990966796874998
+        }
+      },
+      "knowledge_minus_uniform_abstract_utility": {
+        "ci97_5_normal_approx": [
+          -0.0678053407688888,
+          -0.002238604543611196
+        ],
+        "mean": -0.03502197265625,
+        "n": 64
+      },
+      "uniform_minus_knowledge_brier": {
+        "ci97_5_normal_approx": [
+          -0.03456650431642568,
+          -0.007149804277324314
+        ],
+        "mean": -0.020858154296874997,
+        "n": 64
+      },
+      "uniform_minus_reversed_brier": {
+        "ci97_5_normal_approx": [
+          0.007039956322426589,
+          0.031412192115073415
+        ],
+        "mean": 0.01922607421875,
+        "n": 64
+      }
+    },
+    "NULL": {
+      "arm_means": {
+        "knowledge": {
+          "abstract_cost_after_utility": 0.0,
+          "constant_test_brier": 0.25,
+          "coverage": 0.0,
+          "dimensionless_proposals": 9.109375,
+          "family_feature_sign_agreement": 0.0,
+          "rejected_to_constant": 1.0,
+          "score_evaluations": 12.0,
+          "test_brier": 0.25
+        },
+        "reversed": {
+          "abstract_cost_after_utility": 0.0,
+          "constant_test_brier": 0.25,
+          "coverage": 0.0,
+          "dimensionless_proposals": 2.390625,
+          "family_feature_sign_agreement": 0.0,
+          "rejected_to_constant": 1.0,
+          "score_evaluations": 12.0,
+          "test_brier": 0.25
+        },
+        "uniform": {
+          "abstract_cost_after_utility": 0.0,
+          "constant_test_brier": 0.25,
+          "coverage": 0.0,
+          "dimensionless_proposals": 5.578125,
+          "family_feature_sign_agreement": 0.0,
+          "rejected_to_constant": 1.0,
+          "score_evaluations": 12.0,
+          "test_brier": 0.25
+        }
+      },
+      "knowledge_minus_uniform_abstract_utility": {
+        "ci97_5_normal_approx": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 64
+      },
+      "uniform_minus_knowledge_brier": {
+        "ci97_5_normal_approx": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 64
+      },
+      "uniform_minus_reversed_brier": {
+        "ci97_5_normal_approx": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 64
+      }
+    }
+  }
+}

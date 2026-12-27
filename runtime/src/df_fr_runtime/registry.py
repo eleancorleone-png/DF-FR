@@ -47,6 +47,8 @@ def init(path):
 
 def _data(asset_id,version,task_key,spec,receipt,known,effective,until):
     from .research_evidence import EvidenceSpec
+    from .research_experiment import ExperimentSpec
+    if isinstance(spec,ExperimentSpec):raise RegistryError("RESEARCH_EXPERIMENT_NOT_ASSET_ADMISSION")
     if isinstance(spec,EvidenceSpec):raise RegistryError("RESEARCH_CHECK_NOT_ASSET_ADMISSION")
     return {'schema':'df-fr/synthetic-rka-reference/v0.1','contract_ref':CONTRACT_REF,
             'asset_id':asset_id,'asset_version':version,'asset_type':'experiment_result',

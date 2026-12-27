@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "df-fr-runtime"
-version = "0.5.2"
-description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, read-only URA and capture metadata)"
+version = "0.5.3"
+description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, read-only URA and capture metadata)"
 requires-python = ">=3.12,<3.14"
 dependencies = []
 
@@ -18,3 +18,6 @@ df-fr = "df_fr_runtime.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+df_fr_runtime = ["knowledge_scale_prior_freeze.json"]
