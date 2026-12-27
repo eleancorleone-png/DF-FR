@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPOSED_HISTORICAL_RUN_CONTINUITY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "0cc5ebeb0ac89cd2e7af529735d5321be18b6bad",
+  "experiment_id": "X02",
+  "base_assets": [
+    "URA-R37-1",
+    "URA-BSR03-2",
+    "URA-MSC01-1"
+  ],
+  "new_asset_id": "URA-X02B-HISTORICAL-RUN-CONTINUITY-20261227-1",
+  "new_asset_content_hash": "357c79ef8c037b30baedae8b35436aed470463a0bba8e8a1a9d0f0570d929537",
+  "new_source_result_ref": "git:blob:63f2b90b7f7f043b899ebf1d5980eecb2e8437ec",
+  "raw_result_sha256": "966da7683b3c61ec77c1c76d684c7d8c527b1fee710a8095772ae28aa393ea1e",
+  "new_evidence_role": "exposed_historical_label_continuity_research_only",
+  "disposition": "1416个已曝光历史小时，固定742小时Jan阈值。假定1h→3h迟滞时同高状态区段覆盖率成交视图80.95%→60.12%，标记视图81.61%→61.12%；六个固定月/合并视图均超过10pp描述性下降。普通3h标签重合中114/117例实为跨段；完整高段中长度≤3占100/161、97/158，无法得到3h同段覆盖。仅描述已曝光历史标签的时间结构，不代表实际延迟或经济效果。原始数据和阈值未公开。",
+  "retained_gaps": [
+    "true publication and execution latency",
+    "preavailable state and economic strategy effect",
+    "independent unseen OOS"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Internal independent scalar and vector partition agreed; separate stored aggregate arithmetic 139 checks, not independent raw-data replay."
+}

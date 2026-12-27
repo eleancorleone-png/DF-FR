@@ -114,6 +114,13 @@
       "evidence_file": "experiments/x02-ecb-numeraire-description-20261227/evidence-delta.json",
       "evidence_sha256": "49e4b754a603fe9963b17dbaa1e332cbde1c5c04df4042d47d4896affb59e37b",
       "result_commit": "b995c7c0abbbdad428fe683cc77d4eaab38bb511"
+    },
+    {
+      "asset_file": "experiments/x02b-historical-run-continuity-20261227/asset-delta.jsonl",
+      "asset_sha256": "1874e64fbc6bab377ef5a65239a4a74cb28fbd8ed19505ddf3d834e152be5624",
+      "evidence_file": "experiments/x02b-historical-run-continuity-20261227/evidence-delta.json",
+      "evidence_sha256": "2cc9450b0de5a68fac6e4f29a8e5aca36e90a066037e27dda63550e2b1c76bb5",
+      "result_commit": "5e3f569ecadb5b6d8adbc0f13014f51971ff3b58"
     }
   ],
   "limits": [
