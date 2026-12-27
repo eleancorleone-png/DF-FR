@@ -1,0 +1,406 @@
+{
+  "schema": "DF_FR_URA_DOT_TAKEOVER_V1",
+  "status": "ACCEPTED_RESEARCH_ONLY_INVENTORY_VERIFIED",
+  "owner_authorization_at": "2026-12-27T03:04:45Z",
+  "original_delivery_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "verified_actual_files": {
+    "URA-EXPERIMENT-POOL.json": {
+      "bytes": 13975,
+      "git_blob": "46243a225ae25edc4d2ab081136a37e69e4a7bab",
+      "sha256": "8562862f799c599b29d5e958ffb824213a599271c4cc564cd031e417130f70af"
+    },
+    "URA-ASSETS.jsonl": {
+      "bytes": 197079,
+      "git_blob": "79e65307984e2d294bcfd63c36a7e463d22f3fcd",
+      "sha256": "136f406672e57b3d7943f63782d916b92ce0fc1002d4dcd764c0b8d8d3803b41"
+    },
+    "URA-EVIDENCE-MATRIX.json": {
+      "bytes": 96004,
+      "git_blob": "01b07e8400a79a24ca13bcab7f11245f5dd9c067",
+      "sha256": "0e5940fffa713467e25526a1bc6d0ff04a770b55c0d0acbb4a611d9312739605"
+    },
+    "URA-INDEX.json": {
+      "bytes": 137543,
+      "git_blob": "8980c8c8feae8afcaa34931c6a77586dd74c0256",
+      "sha256": "6bf97fbff7424225dd8d3db0a33b80d782340836a31325bf264cb0fcbfa0031d"
+    },
+    "URA-TRANSFER.md": {
+      "bytes": 4198,
+      "git_blob": "f7d79df610592dcadcba5137f276f897b2791ce9",
+      "sha256": "dde7bc8e5fc402fcf4fae7c3eb4c1566f9af7102062d23e85c0893d58bbde471"
+    }
+  },
+  "asset_validation": {
+    "content_hash": "118/118",
+    "schema_validation": {
+      "version": "4.26.0",
+      "valid": 118,
+      "invalid": []
+    },
+    "unique_asset_ids": 118,
+    "one_to_one_matrix_rows": 118,
+    "all_118_assets_linked_to_pool": 118,
+    "all_real_execution_false": true,
+    "all_lifecycle_draft": true,
+    "engineering_evidence_references": 45,
+    "unresolved_component_links": []
+  },
+  "source_limitations": [
+    "R36 original verbatim unavailable; reconstructed manuscript and later supplementary experiment only; ABIDES not run",
+    "external literature links inherited from original reports, not individually re-reviewed",
+    "45 evidence objects are deduplicated by blob, not 45 independent experiments",
+    "fixed source coverage 74 numbered, 80 docs inclusive of supplements, 20 additional series; unknown unnumbered branches not guaranteed",
+    "raw market data not included; preserve data source licensing and attribution"
+  ],
+  "runtime_reuse": {
+    "w0_to_w4_anchor": "b510cffaef6bae5006e39e9128ca0056c6718837",
+    "native_new_synthetic_virtual_control": "9143ad75eca28d00999c1d5fae5d496427ed35d4",
+    "authority": "URA release provides research references only. No artificial task key, no importing JSONL into synthetic registry as completed tasks, no ESA; actual RKA/ESA qualification not inferred."
+  },
+  "triage": [
+    {
+      "id": "X01",
+      "hypothesis": "信息能改善新块预测评分",
+      "disposition": "HOLD_NEW_LEGAL_INDEPENDENT_WINDOW; share X05 analytical result not datasets",
+      "existing": [
+        "V10",
+        "D1",
+        "D2"
+      ],
+      "reuse": [
+        "V10",
+        "D1",
+        "D2",
+        "P4"
+      ],
+      "assets": [
+        "URA-FSR01-1",
+        "URA-FSR01-2",
+        "URA-FSR01-3",
+        "URA-FSR02-1",
+        "URA-FSR02-2",
+        "URA-FSR02-3",
+        "URA-FSR03-1",
+        "URA-BSR02-1",
+        "URA-FSR02-4",
+        "URA-FSR03-3",
+        "URA-FSR01-4",
+        "URA-FSR02-5"
+      ]
+    },
+    {
+      "id": "X02",
+      "hypothesis": "动态匹配扣切换和延迟后胜静态",
+      "disposition": "HOLD_ZERO_ESA_AND_NEW_RANGE; six-arm design unchanged",
+      "existing": [
+        "D0",
+        "D3",
+        "V11",
+        "V15"
+      ],
+      "reuse": [
+        "D0",
+        "D3",
+        "V11",
+        "G17",
+        "P12",
+        "C8"
+      ],
+      "assets": [
+        "URA-R08-1",
+        "URA-R09-1",
+        "URA-R10-1",
+        "URA-R37-1",
+        "URA-R37-3",
+        "URA-R41-1",
+        "URA-R42-1",
+        "URA-R44-1",
+        "URA-R44-2",
+        "URA-TR01-1",
+        "URA-FSR04-1",
+        "URA-FSR04-2",
+        "URA-FSR05-1",
+        "URA-FSR05-2",
+        "URA-BSR01-1",
+        "URA-BSR03-1",
+        "URA-BSR03-2",
+        "URA-BSR04-2",
+        "URA-MSC01-1",
+        "URA-MSC02-1",
+        "URA-MSC03-1",
+        "URA-MSC04-1"
+      ]
+    },
+    {
+      "id": "X03",
+      "hypothesis": "共享深度和成本区间下排名稳健",
+      "disposition": "MERGE_FUTURE_SHARED_CAPACITY_DELTA; existing FR032 control covers native single-world consumption, not multi-account shared portfolio. New lawful same-place market/time/rules absent; no frozen acquisition.",
+      "existing": [
+        "V0",
+        "V1",
+        "V7",
+        "V8",
+        "V12",
+        "V21",
+        "G33",
+        "N0"
+      ],
+      "reuse": [
+        "C3",
+        "V7",
+        "V8",
+        "V12",
+        "C10",
+        "V1",
+        "P9",
+        "P4"
+      ],
+      "assets": [
+        "URA-R01-1",
+        "URA-R02-1",
+        "URA-R04-1",
+        "URA-R14-1",
+        "URA-R21-1",
+        "URA-R26-1",
+        "URA-R27-1",
+        "URA-R28-1",
+        "URA-R30-2",
+        "URA-R43-1",
+        "URA-TR03-1",
+        "URA-TR04-1",
+        "URA-TR05-1",
+        "URA-TR06-1",
+        "URA-TR09-1",
+        "URA-TR10-1",
+        "URA-ER01-1",
+        "URA-ER02-2",
+        "URA-ER05-2",
+        "URA-ER05-3",
+        "URA-BSR05-1",
+        "URA-BSR05-3"
+      ]
+    },
+    {
+      "id": "X04",
+      "hypothesis": "共同冲击与抵押池会放大组合损失",
+      "disposition": "MERGE_WITH_X03_SHARED_RISK; true rules missing, synthetic only if incremental",
+      "existing": [
+        "V6",
+        "V9",
+        "V22",
+        "G29",
+        "G36"
+      ],
+      "reuse": [
+        "K2",
+        "V6",
+        "V9",
+        "C11",
+        "G36",
+        "G29"
+      ],
+      "assets": [
+        "URA-R03-1",
+        "URA-R15-1",
+        "URA-R20-1",
+        "URA-TR01-2",
+        "URA-TR02-1",
+        "URA-TR07-1",
+        "URA-TR08-1",
+        "URA-PL01-1",
+        "URA-PL02-1",
+        "URA-PL03-1",
+        "URA-PL04-1",
+        "URA-PL05-1",
+        "URA-FSR06-1",
+        "URA-ER06-1",
+        "URA-ER06-2"
+      ]
+    },
+    {
+      "id": "X05",
+      "hypothesis": "保留谱系和依赖结构能抑制自适应误报",
+      "disposition": "EXECUTE_FIRST_FROZEN_NEW_SYNTHETIC_DELTA",
+      "existing": [
+        "V13",
+        "V14",
+        "V4"
+      ],
+      "reuse": [
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "V13",
+        "V14"
+      ],
+      "assets": [
+        "URA-R19-1",
+        "URA-R19-2",
+        "URA-R32-1",
+        "URA-R32-2",
+        "URA-FSR03-2",
+        "URA-BSR06-2",
+        "URA-BSR06-3",
+        "URA-BSR06-4"
+      ]
+    },
+    {
+      "id": "X06",
+      "hypothesis": "相同预算下保留多样性改善独立表现",
+      "disposition": "HOLD_ORIGINAL_W5_SEARCH_FREEZE",
+      "existing": [
+        "G34",
+        "G35",
+        "V14"
+      ],
+      "reuse": [
+        "G34",
+        "G35",
+        "V14",
+        "V4"
+      ],
+      "assets": [
+        "URA-R12-1",
+        "URA-R13-1",
+        "URA-R40-1",
+        "URA-ER07-1",
+        "URA-BSR07-3",
+        "URA-BSR07-4",
+        "URA-MSC05-1"
+      ]
+    },
+    {
+      "id": "X07",
+      "hypothesis": "限定迁移优于目标域本地估计",
+      "disposition": "CONDITIONAL_TRANSFER_ONLY_AFTER_NEW_TARGET; no original missing R36 reconstruction claim",
+      "existing": [
+        "V2",
+        "V3",
+        "D2"
+      ],
+      "reuse": [
+        "V2",
+        "V3",
+        "D2",
+        "P4"
+      ],
+      "assets": [
+        "URA-R05-1",
+        "URA-R06-1",
+        "URA-R36-1",
+        "URA-FSR08-1",
+        "URA-BSR08-1",
+        "URA-BSR08-2",
+        "URA-BSR08-4"
+      ]
+    },
+    {
+      "id": "X08",
+      "hypothesis": "单位资源决策价值可提高终局识别率",
+      "disposition": "DEFER_UNTIL_X05_OR_NEW_RESOURCE_LOGS",
+      "existing": [
+        "V15",
+        "V18",
+        "V19",
+        "G30",
+        "G31"
+      ],
+      "reuse": [
+        "V15",
+        "C9",
+        "V19",
+        "G30",
+        "G31",
+        "P12"
+      ],
+      "assets": [
+        "URA-R16-1",
+        "URA-R17-1",
+        "URA-R33-1",
+        "URA-R33-2",
+        "URA-FSR09-1",
+        "URA-FSR09-2",
+        "URA-FSR10-1"
+      ]
+    },
+    {
+      "id": "X09",
+      "hypothesis": "参与反馈在特定约束下放大尾损",
+      "disposition": "OPTIONAL_SYNTHETIC_IF_CLEAR_MARGINAL_VALUE",
+      "existing": [
+        "G36"
+      ],
+      "reuse": [
+        "G36",
+        "P7"
+      ],
+      "assets": [
+        "URA-R11-1",
+        "URA-R18-1",
+        "URA-R38-1",
+        "URA-R39-1",
+        "URA-FSR06-2",
+        "URA-FSR07-1",
+        "URA-ER02-1",
+        "URA-ER08-1"
+      ]
+    },
+    {
+      "id": "X10",
+      "hypothesis": "跨主机中断后可恢复且保持单一权威",
+      "disposition": "HOLD_ACTUAL_SECOND_AUTHORIZED_TEST_NODE; local verification copy already passed",
+      "existing": [
+        "G0",
+        "G8",
+        "G11",
+        "G16",
+        "G19",
+        "G21",
+        "W40",
+        "P0",
+        "G28",
+        "G32",
+        "V16",
+        "V17",
+        "D4",
+        "D6"
+      ],
+      "reuse": [
+        "W45",
+        "P11",
+        "P12",
+        "G17",
+        "P10",
+        "V20",
+        "G32",
+        "P9",
+        "N0"
+      ],
+      "assets": [
+        "URA-R07-1",
+        "URA-R22-1",
+        "URA-R23-1",
+        "URA-R23-2",
+        "URA-R24-1",
+        "URA-R25-1",
+        "URA-R29-1",
+        "URA-R31-1",
+        "URA-R34-1",
+        "URA-R45-1"
+      ]
+    }
+  ],
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "G2": "HOLD",
+    "real_orders": 0,
+    "qualified_strategies": 0
+  },
+  "no_prd_change": true,
+  "no_oos_read": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "DF_FR_URA_X05_FREEZE_V1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "asset_source_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "code_sha256": "bbf52940ade0a0c348507468fbe526e7c0110fc2abbf75eaca3666fb8137c5fb",
+  "scope": "Only fresh synthetic diagnostic families; no strategy search, market data, frozen OOS or new fee. Prior V13 fixed-size family experiments not rerun. No new acceptance gate.",
+  "reuse": [
+    "V13 fixed family arithmetic/correction evidence",
+    "V14 and C6 trial identity and selection-history concepts",
+    "C4/C5/C7 statistical comparison principles",
+    "URA X05 asset matrix R19/R32/FSR03/BSR06"
+  ],
+  "parameters": {
+    "replicas_per_world": 2000,
+    "K": 20,
+    "T": 80,
+    "looks": [
+      20,
+      40,
+      60,
+      80
+    ],
+    "alpha": 0.05,
+    "cross_correlation_null": 0.5,
+    "AR1": 0.8,
+    "effect_mean": 0.4,
+    "e_lambda": 0.5,
+    "seed": 2026122705,
+    "power_loss_tolerance": 0.1
+  },
+  "arms": [
+    "fixed-endpoint Holm (exact binomial or known Gaussian AR1 covariance)",
+    "repeated Holm at four looks without time adjustment, union of flags; intentionally invalid as time-uniform",
+    "fixed-endpoint BY for FDR diagnostic",
+    "conditional e-process every block, bounded independent blocks only; refuse for AR1"
+  ],
+  "worlds": [
+    "cross-candidate correlated bounded independent time blocks: global null and one fixed injected effect",
+    "Gaussian AR1 across time with known covariance and cross-candidate rho .5: global null and one fixed injected effect"
+  ],
+  "primary": [
+    "true-null false-any per independent replica",
+    "correct first injected effect power",
+    "paired normal approx 95% interval across replicas for error reduction/power loss relative repeated Holm; do not treat looks/candidates as independent",
+    "support scoped joint only if reduction lower >0 and power-loss upper <=0.10 in injected worlds; otherwise uncertainty/tradeoff; null world error-side only"
+  ],
+  "secondary": [
+    "FDR averaged per replica",
+    "counts/resource; analytic E[(1+.5X)^2]=1.25 when X1=X2 fair, not part of simulation sample"
+  ],
+  "conditions": [
+    "Known synthetic DGP exact tail only; no real data benefit, causal or financial inference",
+    "valid e-process requires conditional zero mean under global matured history; AR1 noneligible",
+    "No additional validation requirement imposed on PRD. Negative/inconclusive results retained."
+  ],
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "python": "3.12.16"
+  }
+}
