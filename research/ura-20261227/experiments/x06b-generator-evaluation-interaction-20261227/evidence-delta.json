@@ -1,0 +1,34 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_ACTUAL_SYNTHETIC_INTERACTION_UNRESOLVED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "ec7e31d9b2884cfc752a35d9c9e12c8f0261e21b",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-R13-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-BSR07-4",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06B-INTERACTION-20261227-1",
+  "new_asset_content_hash": "f137ff9059e0d89f0dc25d00a9186003ce367afe1f91ead43843d864b8ce4e21",
+  "new_source_result_ref": "git:blob:46824370b55e95efe044e8b1c0690ded7da6756a",
+  "raw_result_sha256": "b440517a7c2859d15d89ec61709f016f06265eef49353c80bf984c5982f6b04b",
+  "new_evidence_role": "synthetic_observation_research_only",
+  "disposition": "同64候选、两生成先验、两保留评价、同12提案和66 pair，192独立副本，实际4608候选评分、50688 pair criterion。对齐交互−.000978 CI[−.003224,.001267]，错配−.004371 CI[−.007969,−.000773]；预冻±.005实用阈值两者均UNRESOLVED。NULL全恒定；不是正式资格。",
+  "retained_gaps": [
+    "真实事前可识别市场标签、知识先验匹配与金融收益",
+    "真实独立OOS资格",
+    "独立worker运行新算法尚未验证"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Cold audit recalculated paired intervals, pair retention and same mapping from integer records; no DGP rerun."
+}
