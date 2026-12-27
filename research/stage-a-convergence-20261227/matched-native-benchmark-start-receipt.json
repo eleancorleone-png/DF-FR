@@ -1,0 +1,47 @@
+{
+  "schema": "DF_FR_MATCHED_FULL_NATIVE_BENCHMARK_ACTUAL_RECOVERY_AND_START",
+  "status": "ACTUAL_RUNNING_NOT_RESULT",
+  "plan_ref": "4afc72de526de889e86cdd24a080cdf42375afea",
+  "runner_ref": "cfc3432bac776e8bd52ae05f4a64a58ff5a5cb8e",
+  "exact_restore": {
+    "source_revision": "7f633ae3359405da4215c6a9099dc8da8671a53b",
+    "source_license": "CC BY-NC 4.0",
+    "week_book_bytes": 219876458,
+    "week_book_sha256": "27adcb4bf7f61ef955badd1f3b7516c3b600dc4b47a8e1e1aa80179d1dd58cf7",
+    "week_mark_bytes": 368871,
+    "week_mark_sha256": "7463fbeb1fde550733d25487f4adb9922fab2641fccc761e87f0afd6fc5f9b7a",
+    "week_funding_bytes": 14910,
+    "week_funding_sha256": "7fc7654d6d00fd176cb64a7bcb86d9d66d05e65eb41bfca535667e5663c02366",
+    "hourly_inputs_sha256": "9bc95d2e082df40dcfd9f26d31ae32132a78063dc1bf029b06cc8cbf45b80f7d",
+    "dense_feed_sha256": "f3be9bcf8225c5a6f509e320f16c69c5b4e17fc9fe64b6ec2b8c7aac8f074c03",
+    "sparse_baseline_sha256": "a2a9ebf09d1ddb1a99e62b0b2de26f753c7ab6c49c6840ffeb484ef6e0f0d8fd",
+    "native_catalog_manifest_sha256": "b38b69a78cdfbc7a727945006930c7b4ff670072a803a2d17a7cee122fc8f45b",
+    "native_catalog_canonical_sha256": "311b086b2d97a50c9fe98c7c0a6cea51cf09c0c2c2b1eca06b17d82a1377507a",
+    "events_per_task": 120804,
+    "paid_funding_events_per_task": 168,
+    "catalog_exact_roundtrip": true,
+    "baseline_previous_100_results_recovered": true
+  },
+  "private_checkpoint": {
+    "sha256": "a4721151bb8a3bd304293dd179cd5c0e78bf6125e92353f1e619005bff2a9fe8",
+    "bytes": 64874299,
+    "private_materialized_exact": true,
+    "raw_rows_public": 0
+  },
+  "actual_start": {
+    "utc": "2026-12-27T00:21:40Z",
+    "observed_current_pass": "1-cold",
+    "observed_completed_current": 2,
+    "observed_failed_current": 0,
+    "planned_total_passes": 8,
+    "monitor_scheduled": true,
+    "scope": "Actual program running; no performance claim before pass conclusion."
+  },
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "real_orders": 0,
+    "qualified_strategies": 0
+  }
+}
