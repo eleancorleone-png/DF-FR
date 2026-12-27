@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection
+from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -37,6 +37,8 @@ def main(argv=None):
     sub.add_parser('native-virtual-control')
     p=sub.add_parser('virtual-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
     p=sub.add_parser('virtual-ledger');p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('--offset',type=int,default=0);p.add_argument('--limit',type=int,default=20)
+    sub.add_parser('fast-proxy-control')
+    p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -93,6 +95,11 @@ def main(argv=None):
             out=task_store.submit(ns.database,payload,_captured_virtual=True)
         elif ns.action == 'virtual-ledger':
             out=ledger_projection.detail(ns.database,ns.task_key,ns.offset,ns.limit)
+        elif ns.action == 'fast-proxy-control':
+            out=fast_proxy.run()
+        elif ns.action == 'fast-submit':
+            payload=fast_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
+            out=task_store.submit(ns.database,payload,_captured_fast=True)
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
@@ -100,6 +107,8 @@ def main(argv=None):
                 raise ContractError('NATIVE_CATALOG_CAPTURE_REQUIRED')
             if isinstance(spec,virtual_contract.VirtualSpec):
                 raise ContractError('VIRTUAL_FIXED_CAPTURE_REQUIRED')
+            if isinstance(spec,fast_contract.FastSpec):
+                raise ContractError('FAST_FIXED_CAPTURE_REQUIRED')
             plan = spec.plan()
             if ns.action == "validate":
                 out = {"status":"VALID_SYNTHETIC_SPEC", **plan}
@@ -109,7 +118,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:

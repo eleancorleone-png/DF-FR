@@ -107,6 +107,9 @@ def parse(payload: bytes) -> RunSpec:
         raise
     except (ValueError, UnicodeError, RecursionError):
         _fail("INVALID_JSON")
+    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-fast-proxy-spec/v0.1':
+        from .fast_contract import parse_obj
+        return parse_obj(obj)
     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-virtual-control-spec/v0.1':
         from .virtual_contract import parse_obj
         return parse_obj(obj)

@@ -196,5 +196,15 @@
     "status": "SCOPED_READ_ONLY_VERIFIED_VIRTUAL_CONTROL_DRILLDOWN",
     "new_dependencies": [],
     "actual_Site_binding": "NOT_RUN"
+  },
+  "w2_6_actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "runtime": "0.4.6",
+    "fast_numpy": "2.3.5",
+    "fast_env": "existing cloud system packages through separate venv; no new download or install of numpy",
+    "source_blob": "dcc9cb192104456d12b4a0d0c0ff65990520ffa4",
+    "status": "SCOPED_FIXED_SYNTHETIC_FAST_PROXY_SHARED_RUNTIME",
+    "actual_market_precision_comparison": "NOT_RUN"
   }
 }

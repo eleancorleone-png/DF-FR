@@ -21,6 +21,10 @@ def expected_fixture_receipt(spec: RunSpec):
 
 
 def run_adapter(spec):
+    from .fast_contract import FastSpec,wrap as wrap_fast
+    if isinstance(spec,FastSpec):
+        from .fast_proxy import run
+        return wrap_fast(spec,run())
     from .virtual_contract import VirtualSpec,wrap as wrap_virtual
     if isinstance(spec,VirtualSpec):
         from .virtual_control import execute_case
@@ -40,6 +44,8 @@ def expected_receipt(spec):
 
 
 def receipt_matches(spec,receipt):
+    from .fast_contract import FastSpec,verified_receipt as verify_fast
+    if isinstance(spec,FastSpec):return verify_fast(spec,receipt)
     from .virtual_contract import VirtualSpec,verified_receipt
     if isinstance(spec,VirtualSpec):return verified_receipt(spec,receipt)
     from .contract import canonical

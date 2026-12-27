@@ -1,0 +1,91 @@
+{
+  "schema": "DF_FR_STAGE_B_W2_6_RECEIPT",
+  "status": "PASS_SCOPED_FIXED_SYNTHETIC_FAST_PROXY_SHARED_RUNTIME",
+  "base_commit": "402160291bdca1e600360dac80fbd3ade6378971",
+  "prior_w3_2": "25c58f53b4600377fd177440a7f38f7ef0cf34bd",
+  "old_fast_source_blob": "dcc9cb192104456d12b4a0d0c0ff65990520ffa4",
+  "actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "native_version": "2.0.0rc11",
+    "runtime": "0.4.6",
+    "fast_numpy": "2.3.5",
+    "fast_environment": "separate test venv with existing system-site packages, not independently hash-locked full fast env",
+    "wheel_sha256": "d441b1ac18bc41941eae97ce230e5c562de65f946ec504063e3982c6f313f977",
+    "targeted_tests": 5,
+    "failures": 0,
+    "seconds": 5.598,
+    "integrated_new_engineering_tests": 135,
+    "integrated_failures": 0,
+    "integrated_seconds": 91.464,
+    "control_result": {
+      "actual": {
+        "cash_final": [
+          1010.2829764899999,
+          1009.4431670419999
+        ],
+        "drawdown": [
+          0.013076760908580053,
+          0.013084829446764082
+        ],
+        "return": [
+          0.010282976489999873,
+          0.009443167041999878
+        ],
+        "virtual_proxy_order_counts": [
+          5,
+          5
+        ]
+      },
+      "actual_fills": "NOT_APPLICABLE",
+      "fee_arms": 2,
+      "funding_events": 3,
+      "input_sha256": "778d0851872ed083d4d412fe7afaaf72c1419806b7a8f8fe2459c3f42b4669b6",
+      "max_absolute_numeric_error": 1.1368683772161603e-13,
+      "new_strategy_search": false,
+      "numpy_version": "2.3.5",
+      "oracle": [
+        {
+          "cash_final": "101028297649/100000000",
+          "drawdown": "1326530400/101441817991",
+          "return": "1028297649/100000000000",
+          "virtual_proxy_order_counts": 5
+        },
+        {
+          "cash_final": "504721583521/500000000",
+          "drawdown": "390156000/29817431063",
+          "return": "4721583521/500000000000",
+          "virtual_proxy_order_counts": 5
+        }
+      ],
+      "qualified_strategies": 0,
+      "real_market_requests": 0,
+      "real_orders": 0,
+      "rows": 360,
+      "scope": "SYNTHETIC_FIXED_PRICE_PROXY_ONLY",
+      "source_ref": "research/l1-real-minute-fast-load-20261226/minute-fast-load-arrow.py@dcc9cb192104456d12b4a0d0c0ff65990520ffa4",
+      "status": "PASS_SCOPED_FRESH_SYNTHETIC_FAST_PROXY"
+    }
+  },
+  "controls": [
+    "extract old recurrence, no private data loader or grid selection",
+    "360 artificial minute rows, 3 artificial funding events, two fixed fee arms, 5 virtual proxy transitions each",
+    "independent Fraction cash/drawdown/return oracle max abs1.1368683772161603e-13",
+    "immutable fixed control shared task+worker, generic/file/direct bypass refused, core replay without NumPy",
+    "dependency absent no commit; rehashed wrong cash refused"
+  ],
+  "review": "independent source and actual result cold review PASS; archived source actual read; no prior experiment rerun",
+  "limits": [
+    "new synthetic control, no actual fills/strategy qualification or search; price proxy not native execution",
+    "old Arrow load/grid/performance not rerun, native/fast full economic equivalence not claimed",
+    "actual data adapter/production financial ledger/continuous shadow/HA pending"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

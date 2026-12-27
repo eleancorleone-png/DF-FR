@@ -180,3 +180,17 @@ DF_FR_TEST_CLI="$PWD/native-venv/bin/df-fr" DF_FR_CORE_CLI="$PWD/core-venv/bin/d
 ```
 
 Only local read-only backend contract verified. Exact prior fixed-control result (120 synthetic oracle rows) reused and new drill-down read verified in a dependency-free core. No actual Site publication, Owner identity, real fills, actual positions or remote control; separate from existing Stage A console. Paging exposes explicitly selected synthetic ledger/order fields, no private/raw market data. Missing pending or wrong-scope results rejected, corrupt receipt rejects; read file unchanged. No complete authenticated production ledger or live authority claim. Actual Owner Site v6 remains unchanged; future binding must preserve current private access and A/B separation.
+
+## W2-6 fixed NumPy price/fee/funding proxy through shared worker (0.4.6)
+
+Extracts the existing arithmetic pattern from `research/l1-real-minute-fast-load-20261226/minute-fast-load-arrow.py` blob `dcc9cb192104456d12b4a0d0c0ff65990520ffa4`: two fixed fee arms, mark and trade separate, funding settlement before price-event handling, 1000 initial capital, 100 target notional, floor to 1e-6 lot, forced final flat. Original private file loader, 1,960-candidate grid and old results are not run. This is a **new fixed synthetic proxy control**, 360 artificial time rows, predetermined transitions and three artificial funding events, not a candidate search, fill, capacity or actual market experiment. Source algorithm retained in archive; wrapper adaptation only in permitted project source, no relicense or release. Actual NumPy2.3.5 is optional, evaluated from existing cloud installed environment in a separate test venv with system site packages (not a fully isolated fast lock); no new package download or fees. Independent rational oracle verifies cash, return, drawdown and proxy order counts within 1e-9 float tolerance, without NumPy on core replay. No equivalence claim to exact native fills; these are different accounting/matching scopes.
+
+```
+fast-venv/bin/df-fr fast-proxy-control
+core-venv/bin/df-fr fast-submit scratch-tasks.sqlite exp proxy-control A
+core-venv/bin/df-fr worker-claim scratch-tasks.sqlite TASK_KEY fixture-fast
+fast-venv/bin/df-fr worker-run scratch-tasks.sqlite TASK_KEY fixture-fast GENERATION
+core-venv/bin/df-fr task-status scratch-tasks.sqlite TASK_KEY
+```
+
+Fixed input is canonical by value; generic config paths and direct pending task compute refuse fast kind. Same task/worker/receipt, no separate database; stale/forged result rules retained; absent NumPy gives refusal without completion, exact core replay. Actual no market access, actual fills NOT_APPLICABLE, no real orders, no strategy qualification. General real data fast-screen/Arrow adapter and native precision comparison remain separate future engineering; existing old matched fast performance and stats remain unaffected. No OOS or PRD changes.
