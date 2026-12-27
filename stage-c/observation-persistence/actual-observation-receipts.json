@@ -1,0 +1,312 @@
+{
+  "scope": "two recorded synthetic observation envelopes read-only export; no fixture or receiver DB published",
+  "receiver_sha256": "94f9c3459f191daf72c1dfc290d9b210b79ffae02ed1db7cb5473547677c5869",
+  "rows": [
+    {
+      "revision": 1,
+      "envelope": {
+        "content": {
+          "observer_receipt": {
+            "observer_elapsed_ms": 2319,
+            "observer_read_at": "2026-12-27T14:13:34.105633+00:00",
+            "sample_age_seconds": 0.000033
+          },
+          "profile": "C_LOCAL_OBSERVATION_ONLY",
+          "report": {
+            "automatic_repair": false,
+            "combined_account": false,
+            "cross_partition_reconciliation": false,
+            "external_dispatches": 0,
+            "partitions": {
+              "bound_artificial_ledger": {
+                "existing_status": "BOUND_RECONCILED_SYNTHETIC",
+                "observations": {
+                  "balanced_by_unit": {
+                    "COUPON": 0,
+                    "PAPER": 0,
+                    "STAMP": 0
+                  },
+                  "balances": {
+                    "fee-sink": {
+                      "COUPON": 0,
+                      "PAPER": 0,
+                      "STAMP": 1250
+                    },
+                    "origin": {
+                      "COUPON": -1000,
+                      "PAPER": -2000,
+                      "STAMP": -30000
+                    },
+                    "storage": {
+                      "COUPON": 250,
+                      "PAPER": 550,
+                      "STAMP": 0
+                    },
+                    "wallet": {
+                      "COUPON": 750,
+                      "PAPER": 1450,
+                      "STAMP": 28750
+                    }
+                  },
+                  "confirmed_links": 2,
+                  "historical_unknown_facts": 1,
+                  "ledger_events": 2,
+                  "posting_rows": 12,
+                  "source_facts": 3,
+                  "unresolved_unknown_facts": 0
+                },
+                "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING",
+                "snapshot_sha256": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+                "status": "CONSISTENT_SCOPED"
+              },
+              "fixed_c0_effect": {
+                "execution_authorized": false,
+                "execution_state": "UNKNOWN",
+                "external_dispatches": 0,
+                "observations": {
+                  "available_paper_ticks": 949,
+                  "balanced_by_unit": {
+                    "COUPON": 0,
+                    "PAPER": 0,
+                    "STAMP": 0
+                  },
+                  "cash_paper_ticks": 949,
+                  "fee_paper_ticks": 1,
+                  "holding_coupon_ticks": 2,
+                  "ledger_events": 2,
+                  "posting_rows": 9,
+                  "remaining_coupon_ticks": 0,
+                  "reserve_paper_ticks": 0,
+                  "source_facts": 5
+                },
+                "observer_process_alive": "UNKNOWN",
+                "observer_state": "SAMPLE_COMPLETED_ONLY",
+                "real_funds": false,
+                "real_orders": 0,
+                "reconcile_scope": "RECONCILED_FIXED_PROFILE_ONLY",
+                "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+                "snapshot_boundary": "CLOSED_LOCAL_FIXED_SYNTHETIC_DB",
+                "source_archive_ref": "fd912c579a02384c257b7ca369502c7bc147a7a2",
+                "source_currentness": "UNKNOWN",
+                "source_fact_time": "UNKNOWN",
+                "source_sha256": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+                "source_version": "0.1.0",
+                "status": "CONSISTENT_SCOPED"
+              },
+              "fixed_execution": {
+                "existing_status": "MOCK_RECONCILED_SCOPED",
+                "observations": {
+                  "committed_events": 9,
+                  "halted": true,
+                  "ledger_effects": 3,
+                  "mock_cash_units": 872,
+                  "mock_coupon_units": 5,
+                  "open_mock_orders": 0,
+                  "synthetic_fee_units": 3
+                },
+                "scope": "STAGE_C_ISOLATED_FIXED_MOCK_NO_FUNDS",
+                "snapshot_sha256": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+                "status": "CONSISTENT_SCOPED"
+              },
+              "fixed_unknown": {
+                "existing_status": "MOCK_RECONCILED_SCOPED",
+                "observations": {
+                  "available_mock_cash": 949,
+                  "conservative_cash_reserve": 0,
+                  "events": 8,
+                  "ledger_effects": 1,
+                  "mock_cash_units": 949,
+                  "mock_holding_units": 2,
+                  "phase": "CONFIRMED_CANCELLED_REMAINDER",
+                  "synthetic_fee_units": 1,
+                  "unknown": false,
+                  "unresolved_quantity": 0
+                },
+                "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+                "snapshot_sha256": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+                "status": "CONSISTENT_SCOPED"
+              }
+            },
+            "real_funds": false,
+            "real_orders": 0,
+            "recovery_authorized": false,
+            "scope": "STAGE_C_READ_ONLY_FIXED_SYNTHETIC_PARTITIONS_WITH_C0",
+            "snapshot_boundary": "SEQUENTIAL_INDEPENDENT_CLOSED_LOCAL_FIXTURES",
+            "source_archive_ref": "fada80c76b34a74dcd3cdc446c16af185439e31e",
+            "status": "RECONCILED_PARTITIONS_ONLY"
+          },
+          "source_currentness": "UNKNOWN",
+          "source_fact_time": "UNKNOWN",
+          "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a"
+        },
+        "content_sha256": "efdfb786e44cb60ef483b15f7ce13cc9c607fcacf7348f52e620d9eb9199d9bb",
+        "contract": "df-fr/owner-c-closed-observation-sync/v0.1",
+        "epoch": 1,
+        "lineage": "515c106291f4f5273994271b9ff52638f6ed489a5339af737bfdb552473ca38f",
+        "projection_sha256": "a7ae175f350e1d6e9e8e555fc5f70549c8906d70509477c16da10181ab793ad5",
+        "revision": 1,
+        "runtime_version": "0.1.1",
+        "source_pin": "43f00bca10ca67f72c600980f7641e7917b965b3423611be5fa33b7bfc0679a3",
+        "source_read_at": "2026-12-27T14:13:34.105633Z",
+        "source_version": "STAGE_C_READ_ONLY_FIXED_SYNTHETIC_PARTITIONS_WITH_C0"
+      },
+      "envelope_sha256": "7e912eab4fc91a74476321b115dcc3fadec9bad3b0efbec0d6c50fc1a637b624",
+      "content_sha256": "efdfb786e44cb60ef483b15f7ce13cc9c607fcacf7348f52e620d9eb9199d9bb",
+      "observer_read_ms": 1798380814105,
+      "received_ms": 1798380814569
+    },
+    {
+      "revision": 2,
+      "envelope": {
+        "content": {
+          "observer_receipt": {
+            "observer_elapsed_ms": 450,
+            "observer_read_at": "2026-12-27T14:13:39.564592+00:00",
+            "sample_age_seconds": 0.000032
+          },
+          "profile": "C_LOCAL_OBSERVATION_ONLY",
+          "report": {
+            "automatic_repair": false,
+            "combined_account": false,
+            "cross_partition_reconciliation": false,
+            "external_dispatches": 0,
+            "partitions": {
+              "bound_artificial_ledger": {
+                "existing_status": "BOUND_RECONCILED_SYNTHETIC",
+                "observations": {
+                  "balanced_by_unit": {
+                    "COUPON": 0,
+                    "PAPER": 0,
+                    "STAMP": 0
+                  },
+                  "balances": {
+                    "fee-sink": {
+                      "COUPON": 0,
+                      "PAPER": 0,
+                      "STAMP": 1250
+                    },
+                    "origin": {
+                      "COUPON": -1000,
+                      "PAPER": -2000,
+                      "STAMP": -30000
+                    },
+                    "storage": {
+                      "COUPON": 250,
+                      "PAPER": 550,
+                      "STAMP": 0
+                    },
+                    "wallet": {
+                      "COUPON": 750,
+                      "PAPER": 1450,
+                      "STAMP": 28750
+                    }
+                  },
+                  "confirmed_links": 2,
+                  "historical_unknown_facts": 1,
+                  "ledger_events": 2,
+                  "posting_rows": 12,
+                  "source_facts": 3,
+                  "unresolved_unknown_facts": 0
+                },
+                "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING",
+                "snapshot_sha256": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+                "status": "CONSISTENT_SCOPED"
+              },
+              "fixed_c0_effect": {
+                "execution_authorized": false,
+                "execution_state": "UNKNOWN",
+                "external_dispatches": 0,
+                "observations": {
+                  "available_paper_ticks": 949,
+                  "balanced_by_unit": {
+                    "COUPON": 0,
+                    "PAPER": 0,
+                    "STAMP": 0
+                  },
+                  "cash_paper_ticks": 949,
+                  "fee_paper_ticks": 1,
+                  "holding_coupon_ticks": 2,
+                  "ledger_events": 2,
+                  "posting_rows": 9,
+                  "remaining_coupon_ticks": 0,
+                  "reserve_paper_ticks": 0,
+                  "source_facts": 5
+                },
+                "observer_process_alive": "UNKNOWN",
+                "observer_state": "SAMPLE_COMPLETED_ONLY",
+                "real_funds": false,
+                "real_orders": 0,
+                "reconcile_scope": "RECONCILED_FIXED_PROFILE_ONLY",
+                "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+                "snapshot_boundary": "CLOSED_LOCAL_FIXED_SYNTHETIC_DB",
+                "source_archive_ref": "fd912c579a02384c257b7ca369502c7bc147a7a2",
+                "source_currentness": "UNKNOWN",
+                "source_fact_time": "UNKNOWN",
+                "source_sha256": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+                "source_version": "0.1.0",
+                "status": "CONSISTENT_SCOPED"
+              },
+              "fixed_execution": {
+                "existing_status": "MOCK_RECONCILED_SCOPED",
+                "observations": {
+                  "committed_events": 9,
+                  "halted": true,
+                  "ledger_effects": 3,
+                  "mock_cash_units": 872,
+                  "mock_coupon_units": 5,
+                  "open_mock_orders": 0,
+                  "synthetic_fee_units": 3
+                },
+                "scope": "STAGE_C_ISOLATED_FIXED_MOCK_NO_FUNDS",
+                "snapshot_sha256": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+                "status": "CONSISTENT_SCOPED"
+              },
+              "fixed_unknown": {
+                "existing_status": "MOCK_RECONCILED_SCOPED",
+                "observations": {
+                  "available_mock_cash": 949,
+                  "conservative_cash_reserve": 0,
+                  "events": 8,
+                  "ledger_effects": 1,
+                  "mock_cash_units": 949,
+                  "mock_holding_units": 2,
+                  "phase": "CONFIRMED_CANCELLED_REMAINDER",
+                  "synthetic_fee_units": 1,
+                  "unknown": false,
+                  "unresolved_quantity": 0
+                },
+                "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+                "snapshot_sha256": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+                "status": "CONSISTENT_SCOPED"
+              }
+            },
+            "real_funds": false,
+            "real_orders": 0,
+            "recovery_authorized": false,
+            "scope": "STAGE_C_READ_ONLY_FIXED_SYNTHETIC_PARTITIONS_WITH_C0",
+            "snapshot_boundary": "SEQUENTIAL_INDEPENDENT_CLOSED_LOCAL_FIXTURES",
+            "source_archive_ref": "fada80c76b34a74dcd3cdc446c16af185439e31e",
+            "status": "RECONCILED_PARTITIONS_ONLY"
+          },
+          "source_currentness": "UNKNOWN",
+          "source_fact_time": "UNKNOWN",
+          "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a"
+        },
+        "content_sha256": "56fb5258c85b05ff234cb009b96d0f97b464fb4e65b1b058c588df2fa4ff4674",
+        "contract": "df-fr/owner-c-closed-observation-sync/v0.1",
+        "epoch": 1,
+        "lineage": "515c106291f4f5273994271b9ff52638f6ed489a5339af737bfdb552473ca38f",
+        "projection_sha256": "e0ecce1d3ba70c188c08d0daf32b0612df1476f6f7f5726bca7f2adabd2551b1",
+        "revision": 2,
+        "runtime_version": "0.1.1",
+        "source_pin": "43f00bca10ca67f72c600980f7641e7917b965b3423611be5fa33b7bfc0679a3",
+        "source_read_at": "2026-12-27T14:13:39.564592Z",
+        "source_version": "STAGE_C_READ_ONLY_FIXED_SYNTHETIC_PARTITIONS_WITH_C0"
+      },
+      "envelope_sha256": "288005ab4b3d5ef70545dd2c3467d9fa453ee8303633d430c315c173f26f66ce",
+      "content_sha256": "56fb5258c85b05ff234cb009b96d0f97b464fb4e65b1b058c588df2fa4ff4674",
+      "observer_read_ms": 1798380819564,
+      "received_ms": 1798380819594
+    }
+  ]
+}

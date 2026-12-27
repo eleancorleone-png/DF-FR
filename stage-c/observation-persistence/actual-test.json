@@ -1,0 +1,757 @@
+{
+  "actual_producer_samples": [
+    {
+      "content_sha256": "efdfb786e44cb60ef483b15f7ce13cc9c607fcacf7348f52e620d9eb9199d9bb",
+      "observer_read_at": "2026-12-27T14:13:34.105633Z",
+      "projection_sha256": "a7ae175f350e1d6e9e8e555fc5f70549c8906d70509477c16da10181ab793ad5",
+      "real_orders": 0,
+      "revision": 1,
+      "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a",
+      "status": "RECORDED_READ_ONLY"
+    },
+    {
+      "content_sha256": "56fb5258c85b05ff234cb009b96d0f97b464fb4e65b1b058c588df2fa4ff4674",
+      "observer_read_at": "2026-12-27T14:13:39.564592Z",
+      "projection_sha256": "e0ecce1d3ba70c188c08d0daf32b0612df1476f6f7f5726bca7f2adabd2551b1",
+      "real_orders": 0,
+      "revision": 2,
+      "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a",
+      "status": "RECORDED_READ_ONLY"
+    }
+  ],
+  "checks": [
+    "missing not created",
+    "actual producer sample 1",
+    "actual independent view 1",
+    "actual producer sample 2",
+    "actual independent view 2",
+    "producer exits no extra sample",
+    "same source different actual sample",
+    "actual three clocks",
+    "only two existing receiver tables",
+    "exact replay no refresh",
+    "same revision conflict",
+    "wrong source refused",
+    "replay and conflicts bytes unchanged",
+    "reopen preserves latest original times and rows",
+    "disconnect clears",
+    "reconnect non-current",
+    "wrong lineage clears",
+    "real elapsed ttl before wait",
+    "real elapsed ttl clears rows",
+    "all readonly consumer and stale read unchanged",
+    "original closed db unchanged",
+    "existing two receiver tables unchanged"
+  ],
+  "four_original_db_hashes_after": {
+    "bound-demo.sqlite": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+    "c_mock_demo.sqlite": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+    "effect-private.sqlite": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+    "unknown-demo.sqlite": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158"
+  },
+  "four_original_db_hashes_before": {
+    "bound-demo.sqlite": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+    "c_mock_demo.sqlite": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+    "effect-private.sqlite": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+    "unknown-demo.sqlite": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158"
+  },
+  "fresh_source_fact_time": "UNKNOWN",
+  "independent_consumer_calls": [
+    {
+      "exit": 0,
+      "label": "missing",
+      "result": {
+        "execution_authorized": false,
+        "reason": "BACKEND_UNAVAILABLE",
+        "rows": [],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "stdout_sha256": "2763aac9bf7ced38aa62c05bea38b2dbf56a8a2dbdb785fa0cdb5901ddadae5a"
+    },
+    {
+      "exit": 0,
+      "label": "independent_consumer_1",
+      "result": {
+        "displayed_ms": 1798380816553,
+        "execution_authorized": false,
+        "observer_process_alive": "UNKNOWN",
+        "observer_read_ms": 1798380814105,
+        "real_orders": 0,
+        "received_ms": 1798380814569,
+        "revision": 1,
+        "rows": [
+          {
+            "key": "c-mode",
+            "label": "Stage C \u8fd0\u884c\u6a21\u5f0f",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u56fa\u5b9a\u5408\u6210\u95ed\u5e93\u89c2\u5bdf"
+          },
+          {
+            "key": "c-execution-events",
+            "label": "\u72ec\u7acb normal mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c-execution-effects",
+            "label": "\u72ec\u7acb normal mock \u8d26\u672c\u5f71\u54cd",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-execution-stop",
+            "label": "\u72ec\u7acb normal mock \u505c\u6b62\u72b6\u6001",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u5df2\u505c\u6b62"
+          },
+          {
+            "key": "c-unknown-events",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 8
+          },
+          {
+            "key": "c-unknown-status",
+            "label": "\u72ec\u7acb UNKNOWN mock \u672a\u51b3",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u65e0"
+          },
+          {
+            "key": "c-unknown-reserve",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4fdd\u7559",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 0
+          },
+          {
+            "key": "c-ledger-sources",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-ledger-links",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u786e\u8ba4\u5173\u8054",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c-ledger-postings",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 12
+          },
+          {
+            "key": "c-ledger-unknown",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5386\u53f2/\u672a\u51b3 UNKNOWN",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": "1 / 0"
+          },
+          {
+            "key": "c0-facts",
+            "label": "\u72ec\u7acb C0 \u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 5
+          },
+          {
+            "key": "c0-journals",
+            "label": "\u72ec\u7acb C0 \u8d26\u672c\u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c0-postings",
+            "label": "\u72ec\u7acb C0 \u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c0-cash",
+            "label": "\u72ec\u7acb C0 \u4eba\u5de5\u73b0\u91d1",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 949
+          },
+          {
+            "key": "c-observation-time",
+            "label": "\u6e90\u4e8b\u5b9e\u65f6\u95f4",
+            "source": "c-local-closed-observation",
+            "status": "UNKNOWN",
+            "unit": "",
+            "value": "UNKNOWN"
+          },
+          {
+            "key": "c-recovery",
+            "label": "\u771f\u5b9e\u6267\u884c\u53ca\u6062\u590d\u6388\u6743",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u65e0"
+          }
+        ],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a",
+        "status": "RECENT_C_OBSERVATION_NOT_LIVE"
+      },
+      "stdout_sha256": "683644a341cd9fd12303b00db6451ea04befebf165759136bcbaab2df550bb0d"
+    },
+    {
+      "exit": 0,
+      "label": "independent_consumer_2",
+      "result": {
+        "displayed_ms": 1798380820111,
+        "execution_authorized": false,
+        "observer_process_alive": "UNKNOWN",
+        "observer_read_ms": 1798380819564,
+        "real_orders": 0,
+        "received_ms": 1798380819594,
+        "revision": 2,
+        "rows": [
+          {
+            "key": "c-mode",
+            "label": "Stage C \u8fd0\u884c\u6a21\u5f0f",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u56fa\u5b9a\u5408\u6210\u95ed\u5e93\u89c2\u5bdf"
+          },
+          {
+            "key": "c-execution-events",
+            "label": "\u72ec\u7acb normal mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c-execution-effects",
+            "label": "\u72ec\u7acb normal mock \u8d26\u672c\u5f71\u54cd",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-execution-stop",
+            "label": "\u72ec\u7acb normal mock \u505c\u6b62\u72b6\u6001",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u5df2\u505c\u6b62"
+          },
+          {
+            "key": "c-unknown-events",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 8
+          },
+          {
+            "key": "c-unknown-status",
+            "label": "\u72ec\u7acb UNKNOWN mock \u672a\u51b3",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u65e0"
+          },
+          {
+            "key": "c-unknown-reserve",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4fdd\u7559",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 0
+          },
+          {
+            "key": "c-ledger-sources",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-ledger-links",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u786e\u8ba4\u5173\u8054",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c-ledger-postings",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 12
+          },
+          {
+            "key": "c-ledger-unknown",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5386\u53f2/\u672a\u51b3 UNKNOWN",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": "1 / 0"
+          },
+          {
+            "key": "c0-facts",
+            "label": "\u72ec\u7acb C0 \u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 5
+          },
+          {
+            "key": "c0-journals",
+            "label": "\u72ec\u7acb C0 \u8d26\u672c\u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c0-postings",
+            "label": "\u72ec\u7acb C0 \u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c0-cash",
+            "label": "\u72ec\u7acb C0 \u4eba\u5de5\u73b0\u91d1",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 949
+          },
+          {
+            "key": "c-observation-time",
+            "label": "\u6e90\u4e8b\u5b9e\u65f6\u95f4",
+            "source": "c-local-closed-observation",
+            "status": "UNKNOWN",
+            "unit": "",
+            "value": "UNKNOWN"
+          },
+          {
+            "key": "c-recovery",
+            "label": "\u771f\u5b9e\u6267\u884c\u53ca\u6062\u590d\u6388\u6743",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u65e0"
+          }
+        ],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a",
+        "status": "RECENT_C_OBSERVATION_NOT_LIVE"
+      },
+      "stdout_sha256": "a02938653d1da990532be57ea63482e9f1192954d2259e7af941ae26e93c61c4"
+    },
+    {
+      "exit": 0,
+      "label": "reopen",
+      "result": {
+        "displayed_ms": 1798380820599,
+        "execution_authorized": false,
+        "observer_process_alive": "UNKNOWN",
+        "observer_read_ms": 1798380819564,
+        "real_orders": 0,
+        "received_ms": 1798380819594,
+        "revision": 2,
+        "rows": [
+          {
+            "key": "c-mode",
+            "label": "Stage C \u8fd0\u884c\u6a21\u5f0f",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u56fa\u5b9a\u5408\u6210\u95ed\u5e93\u89c2\u5bdf"
+          },
+          {
+            "key": "c-execution-events",
+            "label": "\u72ec\u7acb normal mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c-execution-effects",
+            "label": "\u72ec\u7acb normal mock \u8d26\u672c\u5f71\u54cd",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-execution-stop",
+            "label": "\u72ec\u7acb normal mock \u505c\u6b62\u72b6\u6001",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u5df2\u505c\u6b62"
+          },
+          {
+            "key": "c-unknown-events",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 8
+          },
+          {
+            "key": "c-unknown-status",
+            "label": "\u72ec\u7acb UNKNOWN mock \u672a\u51b3",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u65e0"
+          },
+          {
+            "key": "c-unknown-reserve",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4fdd\u7559",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 0
+          },
+          {
+            "key": "c-ledger-sources",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-ledger-links",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u786e\u8ba4\u5173\u8054",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c-ledger-postings",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 12
+          },
+          {
+            "key": "c-ledger-unknown",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5386\u53f2/\u672a\u51b3 UNKNOWN",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": "1 / 0"
+          },
+          {
+            "key": "c0-facts",
+            "label": "\u72ec\u7acb C0 \u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 5
+          },
+          {
+            "key": "c0-journals",
+            "label": "\u72ec\u7acb C0 \u8d26\u672c\u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c0-postings",
+            "label": "\u72ec\u7acb C0 \u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c0-cash",
+            "label": "\u72ec\u7acb C0 \u4eba\u5de5\u73b0\u91d1",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 949
+          },
+          {
+            "key": "c-observation-time",
+            "label": "\u6e90\u4e8b\u5b9e\u65f6\u95f4",
+            "source": "c-local-closed-observation",
+            "status": "UNKNOWN",
+            "unit": "",
+            "value": "UNKNOWN"
+          },
+          {
+            "key": "c-recovery",
+            "label": "\u771f\u5b9e\u6267\u884c\u53ca\u6062\u590d\u6388\u6743",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u65e0"
+          }
+        ],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a",
+        "status": "RECENT_C_OBSERVATION_NOT_LIVE"
+      },
+      "stdout_sha256": "574176a4833c771fbb5a8e771b0742a2019c9747fb8fdc153163a6825e6f35b5"
+    },
+    {
+      "exit": 0,
+      "label": "disconnect",
+      "result": {
+        "execution_authorized": false,
+        "reason": "DISCONNECTED",
+        "rows": [],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "stdout_sha256": "ee0a6ef320ab1e3c09fc09fdd154b45644448967ee390989bfcc1ee243ffce46"
+    },
+    {
+      "exit": 0,
+      "label": "reconnect",
+      "result": {
+        "displayed_ms": 1798380821205,
+        "execution_authorized": false,
+        "observer_process_alive": "UNKNOWN",
+        "observer_read_ms": 1798380819564,
+        "real_orders": 0,
+        "received_ms": 1798380819594,
+        "revision": 2,
+        "rows": [
+          {
+            "key": "c-mode",
+            "label": "Stage C \u8fd0\u884c\u6a21\u5f0f",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u56fa\u5b9a\u5408\u6210\u95ed\u5e93\u89c2\u5bdf"
+          },
+          {
+            "key": "c-execution-events",
+            "label": "\u72ec\u7acb normal mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c-execution-effects",
+            "label": "\u72ec\u7acb normal mock \u8d26\u672c\u5f71\u54cd",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-execution-stop",
+            "label": "\u72ec\u7acb normal mock \u505c\u6b62\u72b6\u6001",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u5df2\u505c\u6b62"
+          },
+          {
+            "key": "c-unknown-events",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 8
+          },
+          {
+            "key": "c-unknown-status",
+            "label": "\u72ec\u7acb UNKNOWN mock \u672a\u51b3",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "",
+            "value": "\u65e0"
+          },
+          {
+            "key": "c-unknown-reserve",
+            "label": "\u72ec\u7acb UNKNOWN mock \u4fdd\u7559",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 0
+          },
+          {
+            "key": "c-ledger-sources",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 3
+          },
+          {
+            "key": "c-ledger-links",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u786e\u8ba4\u5173\u8054",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c-ledger-postings",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 12
+          },
+          {
+            "key": "c-ledger-unknown",
+            "label": "\u72ec\u7acb\u7ed1\u5b9a\u8d26\u672c\u5386\u53f2/\u672a\u51b3 UNKNOWN",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": "1 / 0"
+          },
+          {
+            "key": "c0-facts",
+            "label": "\u72ec\u7acb C0 \u6765\u6e90\u4e8b\u5b9e",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 5
+          },
+          {
+            "key": "c0-journals",
+            "label": "\u72ec\u7acb C0 \u8d26\u672c\u4e8b\u4ef6",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 2
+          },
+          {
+            "key": "c0-postings",
+            "label": "\u72ec\u7acb C0 \u5206\u5f55",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u9879",
+            "value": 9
+          },
+          {
+            "key": "c0-cash",
+            "label": "\u72ec\u7acb C0 \u4eba\u5de5\u73b0\u91d1",
+            "source": "c-local-closed-observation",
+            "status": "OBSERVED_SCOPED",
+            "unit": "\u4eba\u5de5\u5355\u4f4d",
+            "value": 949
+          },
+          {
+            "key": "c-observation-time",
+            "label": "\u6e90\u4e8b\u5b9e\u65f6\u95f4",
+            "source": "c-local-closed-observation",
+            "status": "UNKNOWN",
+            "unit": "",
+            "value": "UNKNOWN"
+          },
+          {
+            "key": "c-recovery",
+            "label": "\u771f\u5b9e\u6267\u884c\u53ca\u6062\u590d\u6388\u6743",
+            "source": "c-local-closed-observation",
+            "status": "HOLD",
+            "unit": "",
+            "value": "\u65e0"
+          }
+        ],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a",
+        "status": "RECENT_C_OBSERVATION_NOT_LIVE"
+      },
+      "stdout_sha256": "57812b331b81286c829e7c696749d53919bcdcf5afe97e402c509d0b2dea9b3e"
+    },
+    {
+      "exit": 0,
+      "label": "wrong_lineage",
+      "result": {
+        "execution_authorized": false,
+        "reason": "LINEAGE_UNKNOWN",
+        "rows": [],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "stdout_sha256": "d26165e544380057c98465807df8eb65f27b0ad84eb7b9338c45f33ee09c50b4"
+    },
+    {
+      "exit": 0,
+      "label": "expired",
+      "result": {
+        "execution_authorized": false,
+        "reason": "EXPIRED",
+        "rows": [],
+        "scope": "C_LOCAL_CLOSED_OBSERVATION_ONLY",
+        "source_currentness": "UNKNOWN",
+        "source_fact_time": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "stdout_sha256": "d6f4fd60cc325fc601a4e102ed24574149a445de52d62e24a6584ffdc30ec46e"
+    }
+  ],
+  "new_lifecycle_runs": 0,
+  "no_site_or_service": true,
+  "real_funds": false,
+  "real_orders": 0,
+  "receiver_sha256": "94f9c3459f191daf72c1dfc290d9b210b79ffae02ed1db7cb5473547677c5869",
+  "receiver_tables": [
+    "display_binding",
+    "display_snapshots"
+  ],
+  "source_snapshot_sha256": "2c2a58d67738bfe7399ab4d5016cd57ebb2e0f73e4ee149b685caa88fcfcc52a",
+  "status": "PASS_SCOPED_ACTUAL_TWO_CLOSED_OBSERVER_SAMPLES",
+  "ttl_ms": 60000
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS_SCOPED_ACTUAL_TWO_CLOSED_OBSERVER_SAMPLES",
+  "source_ref": "680fdd4918420f0856f62b1539d31d680a8c84fc",
+  "actual_test": {
+    "exit": 0,
+    "sha256": "3c79a55d7cf86c8f64966e86e8d734ad8dda62845d8b70a0dcdb94bcf67b4829",
+    "bytes": 26914,
+    "checks": 22,
+    "consumer_processes": 8,
+    "producer_samples": 2,
+    "source_unchanged": true
+  },
+  "actual_observation_receipt_archive": {
+    "sha256": "f9f44fa3c4fb260ba93c12149c6b4d25f283cbb111b56145fe04a1c7a573de33",
+    "bytes": 13490,
+    "rows": 2
+  },
+  "independent_postrun_expiry": {
+    "actual_postrun_read": {
+      "displayed_ms": 1798380903737,
+      "reason": "EXPIRED",
+      "snapshot": null,
+      "status": "UNKNOWN"
+    },
+    "source_observation_ms": 1798380819564,
+    "received_ms": 1798380819594,
+    "observed_age_ms": 84173,
+    "receiver_sha256": "94f9c3459f191daf72c1dfc290d9b210b79ffae02ed1db7cb5473547677c5869",
+    "scope": "Additive read-only actual expiry timestamp check; no additional producer observation"
+  },
+  "receiver_scope": "new isolated receiver uses existing two SQLite display tables only; original four read-only artificial DBs unchanged; same source snapshot identity, two actual observation receipts, exact replay and conflict no changes; actual disconnect, reopen, foreign-lineage and expiry checks. Independent local Node readview with original C row vocabulary, not Site/gateway/browser/identity or continuous daemon.",
+  "actual_original_db_hashes_unchanged": true,
+  "source_fact_time": "UNKNOWN",
+  "source_currentness": "UNKNOWN",
+  "observer_process_alive": "UNKNOWN",
+  "real_orders": 0,
+  "real_funds": false,
+  "new_fees": false,
+  "new_lifecycle_runs": 0,
+  "no_site_or_service": true
+}
