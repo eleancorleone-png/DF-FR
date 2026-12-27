@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPED_IN_MEMORY_SOURCE_WITH_EXISTING_INSTALLED_C0",
+  "source_ref": "3231394cb3a993a3fdc9a259067e3923f88a7daf",
+  "source_c0_ref": "fd912c579a02384c257b7ca369502c7bc147a7a2",
+  "files_sha256": {
+    "observe_c0.py": "f04d18eb1e69e822a40fd6ea33635c14bcc6c5ed89267850d11c5f38bf8484fc",
+    "test_observer.py": "f3be51556ab055aa9c90229fa90eecef6a1d567d3a3d44c8c128c45b5655695a",
+    "README.md": "b480ec4536ea1d473dce8f47b936feb354bd220d17ec358410809625c24589d2",
+    "actual-in-memory.json": "3e23d687c27ca93811eb36bf07cf5d9a8cd40c6207f89863e844f33e29e8f808"
+  },
+  "actual_report_processes": 7,
+  "actual_effect_observations": 2,
+  "actual_stale_controls": 3,
+  "db_hashes_unchanged": true,
+  "corrupt_copy": "NOT_RUN",
+  "new_install": "NOT_RUN",
+  "actual_new_candidate_source": "IN_MEMORY",
+  "real_orders": 0,
+  "real_funds": false,
+  "new_lifecycle_runs": 0
+}
