@@ -100,6 +100,13 @@
       "evidence_file": "experiments/x06-random-audit-20261227/evidence-delta.json",
       "evidence_sha256": "8ea4860856a3227285e2942171e405951682e66ea8d714c048a449cf45a98513",
       "result_commit": "ed8677c303c9c637ed5cc7f23173cf41b6252aab"
+    },
+    {
+      "asset_file": "experiments/x02-ecb-clock-description-20261227/asset-delta.jsonl",
+      "asset_sha256": "084b6babb43264fa85e76160aa8b0e9416941d52a79141a88329f077948ea8d7",
+      "evidence_file": "experiments/x02-ecb-clock-description-20261227/evidence-delta.json",
+      "evidence_sha256": "67113d86240363389e651b166423d798c1960bb137bd134c393ffe86590f1e89",
+      "result_commit": "ba33ba07574800ae01fe92b8a7938de3bad716b3"
     }
   ],
   "limits": [
