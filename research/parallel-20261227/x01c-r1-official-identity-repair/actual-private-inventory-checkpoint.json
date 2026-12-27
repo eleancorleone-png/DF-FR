@@ -1,0 +1,32 @@
+{
+  "scope": "Single exact EIA government EIA-803 real public research source privately backed up and restored; no new network acquisition or data value read, no price source, no frozen sample or trading.",
+  "result": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+  "original": {
+    "bytes": 126443,
+    "sha256": "2a8ffd653903090d5630b06e259c40a4003417f88ef75e42dabb962f99c2ee09",
+    "mode": "0600",
+    "parent": "0700",
+    "unchanged": true
+  },
+  "zip": {
+    "bytes": 12326,
+    "sha256": "fd7a8115d8e5d3c08228f285734ba41ed43b005fb75de0dd898a0ca3916b1559",
+    "member_count": 2,
+    "exact_member_hashes": 2,
+    "owner_private": true,
+    "upload_count": 1,
+    "prepare_count": 1,
+    "materialization_count": 1,
+    "materialization_exit": 0,
+    "byte_exact": true,
+    "identity_version_xattrs_verified": true,
+    "external_connectors_accessed": false,
+    "private_ids_omitted": true
+  },
+  "status": "PASS_SCOPED_GOVERNMENT_SOURCE_CUSTODY",
+  "study_status": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE_UNCHANGED",
+  "limits": [
+    "Only this EIA-803 raw file and manifest; CFTC previous checkpoint untouched, no Refinitiv/frozen/other data; 2026 values not read.",
+    "No proof of autonomous continuous backup, high availability, real-time availability, strategy or economic effectiveness."
+  ]
+}
