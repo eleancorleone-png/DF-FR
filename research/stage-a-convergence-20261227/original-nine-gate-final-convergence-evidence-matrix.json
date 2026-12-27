@@ -1,0 +1,90 @@
+{
+  "schema": "DF_FR_ORIGINAL_STAGE_A_NINE_GATE_EVIDENCE_MATRIX",
+  "status": "INDEPENDENT_FINAL_CONVERGENCE_READINESS_REVIEW_NOT_FORMAL_ACCEPTANCE",
+  "prd_blob_sha": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
+  "reviewed_current_gap": "c8df76bc3d3bcb5710170ca24edb5ddaa41693bf",
+  "reviewed_live_index": "4abc48aa8adc50d8584e85af1240a5d6392ad503",
+  "nine": [
+    {
+      "id": 1,
+      "scope": "FR-C01–05",
+      "evidence": "Two real annual asset streams, frozen paths and data hash/computation",
+      "status": "SCOPED",
+      "remaining": "Applicable historical market/source scope and independent review."
+    },
+    {
+      "id": 2,
+      "scope": "FR-C06/C08 M1–M5",
+      "evidence": "Native L2/IOC and actual proxy ledger, absolute funding, conditional 336 BTC Tier1 fees; conservative 100% modeled margin nonbinding; 570 observed depth-inside but aggregate-open exceeds proxy",
+      "status": "HOLD",
+      "remaining": "At least one lawful declared perpetual historical applicable necessary rules and conservative time-appropriate real liquidity/cost calibration; no true counterfactual fill requirement."
+    },
+    {
+      "id": 3,
+      "scope": "FR-C07/C10",
+      "evidence": "Trend/reversion/static/cash actual fixed comparison and negative controls; zero candidate valid",
+      "status": "SCOPED",
+      "remaining": "New frozen independent evaluation, no additional searches."
+    },
+    {
+      "id": 4,
+      "scope": "Independent reproduction and custody",
+      "evidence": "64 cold independent SQL exact, 1000 development points / 943 paths / 0 eligible; old sample physically loaded; actual new fixed pretarget plan",
+      "status": "WAITING_TARGET",
+      "remaining": "Score independent new strategy window after 2027-01-03, three forecast checks separately after 2026-12-28. No premature scoring."
+    },
+    {
+      "id": 5,
+      "scope": "Complete attempts and resources",
+      "evidence": "Failure, risk, version, private ledger and recovery receipts; explicit unknown costs",
+      "status": "SCOPED",
+      "remaining": "Original same-contract comprehensive resource and failures audit; do not fabricate fees."
+    },
+    {
+      "id": 6,
+      "scope": "M6–M8",
+      "evidence": "Dual annual 52,560 price/17,512 funding rows, 4 missing per asset; real 100x120804 native prior numeric and exact whole original catalog recovery; actual same-loader full benchmark in progress",
+      "status": "RUNNING_AND_HOLD",
+      "remaining": "Actual matched 1/2/4 cold and selected 4 worker cold/warm repeats, independent scoped market rules/coverage."
+    },
+    {
+      "id": 7,
+      "scope": "M9",
+      "evidence": "64 actual end-to-end cases, 22,752 events, 64,704 independent checks, exact cold review, integrated seven controls plus failed job no output",
+      "status": "SCOPED_ACTUAL_INTEGRATION_PASS",
+      "remaining": "Formal declared market semantics, full output/metrics/resources acceptance; reuse existing pipeline, no replicate proof."
+    },
+    {
+      "id": 8,
+      "scope": "M10",
+      "evidence": "Four sizes and absolute/relative conditions, native/actual proxy tests, cost envelope counterexamples",
+      "status": "HOLD_FORMAL",
+      "remaining": "Declared range actual risk/cost/capacity independent M10-A/B review; partially unsupported sizes remain explicit, no all-market factorial."
+    },
+    {
+      "id": 9,
+      "scope": "M11",
+      "evidence": "Real private Owner identity and bounded actual backend pause at28/resume32, prior synthetic terminate proof, 64 actual metrics and 960 daily NAV samples, browser filters/search/sort/detail",
+      "status": "SCOPED_ACTUAL_OWNER_BINDING_PASS",
+      "remaining": "Current Android actual view and original seven-domain source/version/time/permission/disconnection interaction comprehensive acceptance. Do not invent always-on / another termination gate."
+    }
+  ],
+  "amendment": {
+    "evidence_refs": [
+      "f2a1f790f64604da8d1eab80d24b93510db237a4",
+      "859b4c5bddf3d392630e0b3c2b9223d82a80800d",
+      "f99d7d3c1970acc36dfee168b8d08143a9709d23"
+    ],
+    "status": "SCOPED_ACTUAL_ZERO_CANDIDATE_REFUSAL_FEEDBACK",
+    "assessment": "Actual research asset/evidence to true read-only market context and explicit negative/wrong-scope/eligible set empty refusal; exact reopen. No need to create real or virtual orders from a nonqualified asset. Formal C–F chain source/authority/revocation and independent overall check still required; actual unrun selection/switch remains NOT_RUN."
+  },
+  "objective_unknown": "Counterfactual actual venue queue/fills, exact unsupplied market impact and private real account fee/tier are not additional gates or inferable. Missing necessary data within declared scope remains HOLD. Precision/UX beyond original minimum may move to Stage B.",
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "qualified_strategies": 0,
+    "real_orders": 0,
+    "M12": "LONG_TERM_NO_NEW_GATE"
+  }
+}
