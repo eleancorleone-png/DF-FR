@@ -1,0 +1,61 @@
+{
+  "schema": "DF_FR_OWNER_ACTUAL_DYNAMIC_METRIC_PROJECTION",
+  "status": "SCOPED_ACTUAL_OWNER_DYNAMIC_STATS_VIEW_PASS",
+  "source_ref": "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+  "bridge_ref": "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
+  "runner_ref": "554590687cdbccc4c59f6ca2bfac64b28c50aa12",
+  "actual_projection": {
+    "prior_immutable_backend_source_sha256": "fcd556473ba969d6c58ed142ea41e0c145790f94f988e3f5572ad730faa2b255",
+    "aggregate_sha256": "3639993c5e06e68e91adbf0252ddf7b27aa62693f4d5e14dd72408adb638142c",
+    "actual_cases": 64,
+    "derived_normalized_daily_samples": 960,
+    "exact_curve_terminal_and_return_drawdown_checks": 192,
+    "additional_strategy_runs": 0,
+    "raw_market_rows_uploaded": 0
+  },
+  "actual_private_deployment": {
+    "same_existing_site": true,
+    "version": 4,
+    "owner_only": true,
+    "external_viewers": 0,
+    "worker_sha256": "176d32a024167912ba1dfb548f47d18e97ebfc09c885d290b1e5d21eb03f1e7a",
+    "sync_batch_counts": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ]
+  },
+  "actual_owner_ui": {
+    "owner_identity_verified": true,
+    "initial_actual_results": 64,
+    "asset_capital_size_filter_matched": 4,
+    "search_cash_matched": 1,
+    "actual_cash_display_undefined_metrics": "NOT_APPLICABLE",
+    "actual_cash_daily_final": 1,
+    "ordered_four_cases_by_return": true,
+    "selected_non_cash_detail": true,
+    "visible_daily_curve_svg_count": 1,
+    "case_source_hash_visible": true,
+    "previous_actual_backend_states_retained": true,
+    "qualification_zero": true,
+    "scope": "Historical proxy, hourly ratio not annualized Sharpe; daily samples explicitly not full execution trajectory."
+  },
+  "private_evidence": {
+    "archive_sha256": "678d4420bf93b465d162fbb4c40f28255ffafb9db185f987ebc144c5de9dc1d9",
+    "bytes": 38857,
+    "restored_exact": true
+  },
+  "remaining": "Original M11 comprehensive dynamic linkage/interaction across all seven domains, updated physical handset check, independent declared scope and formal acceptance. No strategy OOS or qualification claimed. Existing private job bridge is bounded while worker runs.",
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED",
+    "qualified_strategies": 0,
+    "real_orders": 0
+  }
+}
