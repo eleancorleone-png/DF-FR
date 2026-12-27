@@ -1,0 +1,28 @@
+{
+  "schema": "df-fr/unified-research-runtime-actual/v0.1",
+  "fixed_source_commit": "c1cbc0025c28cfa692b6ffa6476d063f19c79470",
+  "driver_sha256": "14519eabfecdf37ecacbf521156adb5c9a43883e161a3d191aee86573a66d832",
+  "host": "original ordinary WSL2 Python 3.12",
+  "copy_scope": "new private isolated copy only; no original runtime changes",
+  "actual_processes": [
+    {
+      "action": "prepare",
+      "exit_code": 0,
+      "tool_elapsed_seconds": 0.500582022,
+      "stdout": "{\n  \"fixed_family_sha256\": {\n    \"active_probe.py\": \"8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e\",\n    \"reference_donor.py\": \"e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4\"\n  },\n  \"original_source_sha256\": {\n    \"batch_worker.py\": \"a0b1fbd60277e62899c6935e993e528ce028a772592fd67cf2049c83aaa9205a\",\n    \"contract.py\": \"85c3d3d6a2696156eb79cce3c738a22f210dfaef853a589c85f16bc919b68473\",\n    \"engine.py\": \"5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740\",\n    \"research_experiment.py\": \"c93db6a9addbf95ac87af7a00e68028b4a00781424972ba7f60613541e0324d9\",\n    \"task_store.py\": \"b3551976f8d7c6d551fc1f4a15d7ad3ec09e649200f824e64cfcadcb17cc77c2\",\n    \"worker.py\": \"4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5\"\n  },\n  \"patched_source_sha256\": {\n    \"batch_worker.py\": \"39b5b0628ff67408d99c4d61ab68c4bf1efb84f4c68cfb8a00e6555ac3902c81\",\n    \"contract.py\": \"0b1633b187fb89995fa9f9c8a7064cc76dd50151d0fcccace898009f39097a84\",\n    \"research_experiment.py\": \"99d5aea9d6b1b592802da8b9234dcad27c843e59571bb42d9af073deb3d369e5\"\n  },\n  \"primary_DGP_runs\": 0,\n  \"real_orders\": 0,\n  \"status\": \"PASS_SCOPED_UNIFIED_COPY_PREPARED\"\n}\n"
+    },
+    {
+      "action": "controls",
+      "exit_code": 0,
+      "tool_elapsed_seconds": 0.481325223,
+      "stdout": "{\n  \"duplicate_admission\": \"IDEMPOTENT\",\n  \"legacy_dependency_disposition\": \"numpy:NOT_INSTALLED\",\n  \"legacy_numpy_version\": null,\n  \"negative_checks\": [\n    \"implementation_sha256\",\n    \"protocol_sha256\",\n    \"schema\",\n    \"unapproved_family\",\n    \"generic_submit\",\n    \"generic_submit\"\n  ],\n  \"pending_toy_tasks\": 2,\n  \"primary_DGP_runs\": 0,\n  \"real_orders\": 0,\n  \"status\": \"PASS_SCOPED_TYPED_COEXISTENCE_CONTROLS\",\n  \"stdlib_family_count\": 2,\n  \"toy_claims\": 0,\n  \"toy_receipts\": 0\n}\n"
+    },
+    {
+      "action": "verify",
+      "exit_code": 0,
+      "tool_elapsed_seconds": 0.489271497,
+      "stdout": "{\n  \"esa_granted\": false,\n  \"original_database_writes\": 0,\n  \"primary_DGP_runs\": 0,\n  \"raw_historical_inputs_read\": false,\n  \"raw_rows_exported\": 0,\n  \"real_orders\": 0,\n  \"receipt_checks\": [\n    {\n      \"bounded_receipt_arithmetic_verified\": true,\n      \"committed_claims\": 1,\n      \"completed_tasks\": 1,\n      \"database_sha256\": \"39fb3b8f0f0ef0b4f461a56739f213e20d12feaab647fbd0543e4bb9d3ccf24d\",\n      \"database_unchanged\": true,\n      \"dependency\": \"STDLIB_NO_NUMPY_REQUIREMENT\",\n      \"foreign_key_errors\": 0,\n      \"integrity\": \"ok\",\n      \"label\": \"X06c\",\n      \"primary_DGP_runs\": 0,\n      \"raw_rows_exported\": 0,\n      \"real_orders\": 0,\n      \"receipt_sha256\": \"00064de0a7f70fd14e431c2f4bc26ba2c85c6bc8275c751b725980a2799cd9e1\",\n      \"receipts\": 1,\n      \"result_sha256\": \"68ffe04120ef92b1745b7464963d0470671ede6bd84186d1a6a95d0cf79dd224\",\n      \"task_key\": \"2dd86503c464afdd9955df75fac853df79945e1403b813d1d73106cd3b3a5409\",\n      \"type\": \"ProbeSpec\",\n      \"worker_run_called\": false\n    },\n    {\n      \"bounded_receipt_arithmetic_verified\": true,\n      \"committed_claims\": 1,\n      \"completed_tasks\": 1,\n      \"database_sha256\": \"5be838c2a7e0ff1e7b96fa9b030fbd60a80c54e5c31654f8646cb797cfdc4dda\",\n      \"database_unchanged\": true,\n      \"dependency\": \"STDLIB_NO_NUMPY_REQUIREMENT\",\n      \"foreign_key_errors\": 0,\n      \"integrity\": \"ok\",\n      \"label\": \"X07b\",\n      \"primary_DGP_runs\": 0,\n      \"raw_rows_exported\": 0,\n      \"real_orders\": 0,\n      \"receipt_sha256\": \"67b3c93950f46b6550261bd0642018a71f74f0278c8398019a937f78c3a2ccde\",\n      \"receipts\": 1,\n      \"result_sha256\": \"4b1be87334e71251ecd9c164bed726f8b0a616f6acb73d755c81ec1f7e3da88b\",\n      \"task_key\": \"9966ae5f1defc0e3d8d63ec7ab36b556c009be1ac411f7c8cc36975fd228809d\",\n      \"type\": \"DonorSpec\",\n      \"worker_run_called\": false\n    }\n  ],\n  \"same_runtime_typed_families\": 2,\n  \"status\": \"PASS_SCOPED_UNIFIED_EXISTING_RECEIPT_COMPATIBILITY\"\n}\n"
+    }
+  ],
+  "scope": "One runtime registers both existing typed families and correctly preserves legacy missing-NumPy blocker. Two old private databases separately opened read-only, stored receipts bounded arithmetic checked without invoking worker or reading original dataset, exact database hashes unchanged. Two toy PENDING admissions are isolated, zero actual computation; do not execute these. Not merged, not new experiment, not fresh worker dispatch or production deployment. Prior verifier limitations remain. Neither financial efficacy nor ESA nor formal A/B/C acceptance inferred."
+}
