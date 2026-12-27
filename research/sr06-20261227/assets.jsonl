@@ -1,0 +1,5 @@
+{"id":"SR06-A","type":"bound","claim":"forced membership upper U+min(0,y_i-tau)","scope":"fixed k, equal weights, additive gross, convex net cost","source":"THEORY.md"}
+{"id":"SR06-B","type":"synthetic","pair":"hybrid-swap","dev_loss_bp":-0.50381438,"test_bp":0.11760787,"test_interval":[-1.55841904,1.79363477],"source":"contrasts.csv"}
+{"id":"SR06-C","type":"negative","miss_full":32,"miss_top20pct":116,"n":192,"scope":"synthetic development","source":"edges.csv"}
+{"id":"SR06-D","type":"posthoc","instances":6,"n":10000,"k":10,"global_dev_optima_verified":6,"unique_instances":5,"source":"integer_check.csv"}
+{"id":"SR06-E","type":"counterexample","dev_bp":80.26316907,"test_bp":-15.25945946,"scope":"synthetic sparse 201","source":"ties.csv"}
