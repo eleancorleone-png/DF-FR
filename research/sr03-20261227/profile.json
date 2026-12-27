@@ -1,0 +1,76 @@
+{
+  "scope": "SR03_SYNTHETIC",
+  "seeds": [
+    2026122703,
+    314159
+  ],
+  "chains": 384,
+  "rounds": 32,
+  "worlds": [
+    "complement",
+    "mismatch",
+    "clean",
+    "shift",
+    "null"
+  ],
+  "arms": [
+    "G0E0",
+    "G0E1",
+    "G1E0",
+    "G1E1",
+    "separate",
+    "joint",
+    "online",
+    "proxy",
+    "evolve",
+    "dynamic",
+    "random_split",
+    "explore",
+    "verify",
+    "no_negative"
+  ],
+  "delay": 2,
+  "discount": 0.88,
+  "explore_rate": 0.15,
+  "generator_weights": [
+    1,
+    8,
+    8,
+    1,
+    1,
+    1
+  ],
+  "risk": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "centers_good": [
+    0.14,
+    0.43,
+    -0.16,
+    0.08,
+    0.06,
+    0.01
+  ],
+  "centers_bad": [
+    0.41,
+    0.02,
+    -0.16,
+    0.18,
+    0.06,
+    0.01
+  ],
+  "noise": {
+    "fast": 0.19,
+    "adjust": 0.21,
+    "verify": 0.22,
+    "feedback": 0.22,
+    "audit": 0.22
+  },
+  "bias": 0.88,
+  "charge": 28
+}
