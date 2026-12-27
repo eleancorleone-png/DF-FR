@@ -1,0 +1,27 @@
+{
+  "status": "HTTP_200_BOUND_OFFICIAL_SOURCE",
+  "retrieval_date_utc": "2026-12-27",
+  "request": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP.EUR.SP00.A?startPeriod=2017-01-01&endPeriod=2022-12-31&format=csvdata",
+  "byte_count": 984088,
+  "raw_sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+  "source": "ECB statistics; original bytes kept unmodified",
+  "units_titles": [
+    "EXR.D.GBP.EUR.SP00.A",
+    "EXR.D.JPY.EUR.SP00.A",
+    "EXR.D.USD.EUR.SP00.A"
+  ],
+  "row_count_by_currency": {
+    "USD": 1537,
+    "JPY": 1537,
+    "GBP": 1537
+  },
+  "obs_status": [
+    "A"
+  ],
+  "source_agency": [
+    "4F0"
+  ],
+  "prior_exposure": "UNKNOWN",
+  "first_vintage": "UNKNOWN",
+  "no_frozen_OOS_read": true
+}

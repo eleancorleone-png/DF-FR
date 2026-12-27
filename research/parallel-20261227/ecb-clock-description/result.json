@@ -1,0 +1,374 @@
+{
+  "currency_summaries": {
+    "GBP": {
+      "by_year": {
+        "2020": {
+          "all": {
+            "disagreed": 18,
+            "disagreement_fraction": 0.07003891050583658,
+            "high_rate_diff": 0.007782101167315175,
+            "n": 257,
+            "raw_high": 90,
+            "sqrt_gap_high": 88
+          },
+          "gap_1": {
+            "disagreed": 8,
+            "disagreement_fraction": 0.0392156862745098,
+            "high_rate_diff": -0.0392156862745098,
+            "n": 204,
+            "raw_high": 68,
+            "sqrt_gap_high": 76
+          },
+          "gap_2plus": {
+            "disagreed": 10,
+            "disagreement_fraction": 0.18867924528301888,
+            "high_rate_diff": 0.18867924528301888,
+            "n": 53,
+            "raw_high": 22,
+            "sqrt_gap_high": 12
+          }
+        },
+        "2021": {
+          "all": {
+            "disagreed": 19,
+            "disagreement_fraction": 0.07364341085271318,
+            "high_rate_diff": -0.011627906976744186,
+            "n": 258,
+            "raw_high": 47,
+            "sqrt_gap_high": 50
+          },
+          "gap_1": {
+            "disagreed": 11,
+            "disagreement_fraction": 0.05339805825242718,
+            "high_rate_diff": -0.05339805825242718,
+            "n": 206,
+            "raw_high": 37,
+            "sqrt_gap_high": 48
+          },
+          "gap_2plus": {
+            "disagreed": 8,
+            "disagreement_fraction": 0.15384615384615385,
+            "high_rate_diff": 0.15384615384615385,
+            "n": 52,
+            "raw_high": 10,
+            "sqrt_gap_high": 2
+          }
+        },
+        "2022": {
+          "all": {
+            "disagreed": 10,
+            "disagreement_fraction": 0.038910505836575876,
+            "high_rate_diff": -0.007782101167315175,
+            "n": 257,
+            "raw_high": 79,
+            "sqrt_gap_high": 81
+          },
+          "gap_1": {
+            "disagreed": 6,
+            "disagreement_fraction": 0.02926829268292683,
+            "high_rate_diff": -0.02926829268292683,
+            "n": 205,
+            "raw_high": 68,
+            "sqrt_gap_high": 74
+          },
+          "gap_2plus": {
+            "disagreed": 4,
+            "disagreement_fraction": 0.07692307692307693,
+            "high_rate_diff": 0.07692307692307693,
+            "n": 52,
+            "raw_high": 11,
+            "sqrt_gap_high": 7
+          }
+        }
+      },
+      "calibration_moves": 764,
+      "description_moves": 772,
+      "descriptive_abs_ge_5pp": true,
+      "gap_disagreement_2plus_minus_1": 0.0994769820309668,
+      "max_gap_days": 5,
+      "obs_count": 1537,
+      "old_history": {
+        "all": {
+          "disagreed": 47,
+          "disagreement_fraction": 0.06088082901554404,
+          "high_rate_diff": -0.0038860103626943004,
+          "n": 772,
+          "raw_high": 216,
+          "sqrt_gap_high": 219
+        },
+        "gap_1": {
+          "disagreed": 25,
+          "disagreement_fraction": 0.04065040650406504,
+          "high_rate_diff": -0.04065040650406504,
+          "n": 615,
+          "raw_high": 173,
+          "sqrt_gap_high": 198
+        },
+        "gap_2plus": {
+          "disagreed": 22,
+          "disagreement_fraction": 0.14012738853503184,
+          "high_rate_diff": 0.14012738853503184,
+          "n": 157,
+          "raw_high": 43,
+          "sqrt_gap_high": 21
+        }
+      },
+      "unfilled_calendar_days": 652
+    },
+    "JPY": {
+      "by_year": {
+        "2020": {
+          "all": {
+            "disagreed": 25,
+            "disagreement_fraction": 0.09727626459143969,
+            "high_rate_diff": -0.0038910505836575876,
+            "n": 257,
+            "raw_high": 72,
+            "sqrt_gap_high": 73
+          },
+          "gap_1": {
+            "disagreed": 13,
+            "disagreement_fraction": 0.06372549019607843,
+            "high_rate_diff": -0.06372549019607843,
+            "n": 204,
+            "raw_high": 54,
+            "sqrt_gap_high": 67
+          },
+          "gap_2plus": {
+            "disagreed": 12,
+            "disagreement_fraction": 0.22641509433962265,
+            "high_rate_diff": 0.22641509433962265,
+            "n": 53,
+            "raw_high": 18,
+            "sqrt_gap_high": 6
+          }
+        },
+        "2021": {
+          "all": {
+            "disagreed": 13,
+            "disagreement_fraction": 0.050387596899224806,
+            "high_rate_diff": -0.04263565891472868,
+            "n": 258,
+            "raw_high": 34,
+            "sqrt_gap_high": 45
+          },
+          "gap_1": {
+            "disagreed": 12,
+            "disagreement_fraction": 0.05825242718446602,
+            "high_rate_diff": -0.05825242718446602,
+            "n": 206,
+            "raw_high": 29,
+            "sqrt_gap_high": 41
+          },
+          "gap_2plus": {
+            "disagreed": 1,
+            "disagreement_fraction": 0.019230769230769232,
+            "high_rate_diff": 0.019230769230769232,
+            "n": 52,
+            "raw_high": 5,
+            "sqrt_gap_high": 4
+          }
+        },
+        "2022": {
+          "all": {
+            "disagreed": 21,
+            "disagreement_fraction": 0.08171206225680934,
+            "high_rate_diff": 0.027237354085603113,
+            "n": 257,
+            "raw_high": 108,
+            "sqrt_gap_high": 101
+          },
+          "gap_1": {
+            "disagreed": 7,
+            "disagreement_fraction": 0.03414634146341464,
+            "high_rate_diff": -0.03414634146341464,
+            "n": 205,
+            "raw_high": 79,
+            "sqrt_gap_high": 86
+          },
+          "gap_2plus": {
+            "disagreed": 14,
+            "disagreement_fraction": 0.2692307692307692,
+            "high_rate_diff": 0.2692307692307692,
+            "n": 52,
+            "raw_high": 29,
+            "sqrt_gap_high": 15
+          }
+        }
+      },
+      "calibration_moves": 764,
+      "description_moves": 772,
+      "descriptive_abs_ge_5pp": true,
+      "gap_disagreement_2plus_minus_1": 0.11994200196779037,
+      "max_gap_days": 5,
+      "obs_count": 1537,
+      "old_history": {
+        "all": {
+          "disagreed": 59,
+          "disagreement_fraction": 0.07642487046632124,
+          "high_rate_diff": -0.006476683937823834,
+          "n": 772,
+          "raw_high": 214,
+          "sqrt_gap_high": 219
+        },
+        "gap_1": {
+          "disagreed": 32,
+          "disagreement_fraction": 0.05203252032520325,
+          "high_rate_diff": -0.05203252032520325,
+          "n": 615,
+          "raw_high": 162,
+          "sqrt_gap_high": 194
+        },
+        "gap_2plus": {
+          "disagreed": 27,
+          "disagreement_fraction": 0.17197452229299362,
+          "high_rate_diff": 0.17197452229299362,
+          "n": 157,
+          "raw_high": 52,
+          "sqrt_gap_high": 25
+        }
+      },
+      "unfilled_calendar_days": 652
+    },
+    "USD": {
+      "by_year": {
+        "2020": {
+          "all": {
+            "disagreed": 24,
+            "disagreement_fraction": 0.0933852140077821,
+            "high_rate_diff": -0.007782101167315175,
+            "n": 257,
+            "raw_high": 78,
+            "sqrt_gap_high": 80
+          },
+          "gap_1": {
+            "disagreed": 13,
+            "disagreement_fraction": 0.06372549019607843,
+            "high_rate_diff": -0.06372549019607843,
+            "n": 204,
+            "raw_high": 60,
+            "sqrt_gap_high": 73
+          },
+          "gap_2plus": {
+            "disagreed": 11,
+            "disagreement_fraction": 0.20754716981132076,
+            "high_rate_diff": 0.20754716981132076,
+            "n": 53,
+            "raw_high": 18,
+            "sqrt_gap_high": 7
+          }
+        },
+        "2021": {
+          "all": {
+            "disagreed": 19,
+            "disagreement_fraction": 0.07364341085271318,
+            "high_rate_diff": 0.003875968992248062,
+            "n": 258,
+            "raw_high": 46,
+            "sqrt_gap_high": 45
+          },
+          "gap_1": {
+            "disagreed": 9,
+            "disagreement_fraction": 0.043689320388349516,
+            "high_rate_diff": -0.043689320388349516,
+            "n": 206,
+            "raw_high": 34,
+            "sqrt_gap_high": 43
+          },
+          "gap_2plus": {
+            "disagreed": 10,
+            "disagreement_fraction": 0.19230769230769232,
+            "high_rate_diff": 0.19230769230769232,
+            "n": 52,
+            "raw_high": 12,
+            "sqrt_gap_high": 2
+          }
+        },
+        "2022": {
+          "all": {
+            "disagreed": 14,
+            "disagreement_fraction": 0.054474708171206226,
+            "high_rate_diff": -0.007782101167315175,
+            "n": 257,
+            "raw_high": 96,
+            "sqrt_gap_high": 98
+          },
+          "gap_1": {
+            "disagreed": 8,
+            "disagreement_fraction": 0.03902439024390244,
+            "high_rate_diff": -0.03902439024390244,
+            "n": 205,
+            "raw_high": 77,
+            "sqrt_gap_high": 85
+          },
+          "gap_2plus": {
+            "disagreed": 6,
+            "disagreement_fraction": 0.11538461538461539,
+            "high_rate_diff": 0.11538461538461539,
+            "n": 52,
+            "raw_high": 19,
+            "sqrt_gap_high": 13
+          }
+        }
+      },
+      "calibration_moves": 764,
+      "description_moves": 772,
+      "descriptive_abs_ge_5pp": true,
+      "gap_disagreement_2plus_minus_1": 0.12319403448811557,
+      "max_gap_days": 5,
+      "obs_count": 1537,
+      "old_history": {
+        "all": {
+          "disagreed": 57,
+          "disagreement_fraction": 0.07383419689119171,
+          "high_rate_diff": -0.0038860103626943004,
+          "n": 772,
+          "raw_high": 220,
+          "sqrt_gap_high": 223
+        },
+        "gap_1": {
+          "disagreed": 30,
+          "disagreement_fraction": 0.04878048780487805,
+          "high_rate_diff": -0.04878048780487805,
+          "n": 615,
+          "raw_high": 171,
+          "sqrt_gap_high": 201
+        },
+        "gap_2plus": {
+          "disagreed": 27,
+          "disagreement_fraction": 0.17197452229299362,
+          "high_rate_diff": 0.17197452229299362,
+          "n": 157,
+          "raw_high": 49,
+          "sqrt_gap_high": 22
+        }
+      },
+      "unfilled_calendar_days": 652
+    }
+  },
+  "esa_granted": false,
+  "freeze_sha256": "06b40bb62e95dca8d3ff63966100fb1a31279771b43c34c828d4c782ac5f1185",
+  "historical_first_available_time": "UNKNOWN",
+  "input_sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+  "limits": [
+    "daily information-only reference rates are not market executions, bid/ask, or intraday quotes",
+    "three currencies share EUR benchmark and calendar, not independent markets",
+    "gap adjustment is a counterfactual measurement transformation, not diffusion truth or forecast",
+    "calendar gaps not imputed, not classified as missing observations or market closure without calendar verification",
+    "fixed q75 calibration then historical description, not independent OOS; no predictive effect or qualification"
+  ],
+  "model_training": false,
+  "no_frozen_OOS_read": true,
+  "original_vintage": "UNKNOWN",
+  "prior_exposure": "UNKNOWN",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "shared_dates_same_gap": 772,
+  "shared_description_dates": 772,
+  "source": "ECB statistics; derived calculations performed by DF-FR, original statistics unmodified",
+  "source_scope": "ECB_DAILY_REFERENCE_DESCRIPTIVE_CLOCK_ONLY",
+  "status": "SCOPED_ECB_REFERENCE_CLOCK_DESCRIPTION",
+  "strategy_generation": false,
+  "thresholds_public": false,
+  "union_description_dates": 772
+}
