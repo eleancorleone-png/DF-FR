@@ -1,0 +1,41 @@
+{
+  "arms": {
+    "FEATURE_PERMUTED": {
+      "best_worst_25bps_active": -0.0361173087808232,
+      "best_worst_25bps_including_cash": 0.0,
+      "max_positive_asset_years_25bps": 7,
+      "median_turnover_active": 756,
+      "median_worst_25bps_active": -0.5270223576618884,
+      "nonzero_turnover": 35,
+      "not_admitted": 36,
+      "unique_behavior_candidates": 36
+    },
+    "KNOWLEDGE": {
+      "best_worst_25bps_active": -0.06737950305450668,
+      "best_worst_25bps_including_cash": 0.0,
+      "max_positive_asset_years_25bps": 7,
+      "median_turnover_active": 678,
+      "median_worst_25bps_active": -0.35168585461082424,
+      "nonzero_turnover": 33,
+      "not_admitted": 34,
+      "unique_behavior_candidates": 34
+    },
+    "UNIFORM": {
+      "best_worst_25bps_active": -0.15506204268500978,
+      "best_worst_25bps_including_cash": 0.0,
+      "max_positive_asset_years_25bps": 7,
+      "median_turnover_active": 1238,
+      "median_worst_25bps_active": -1.46463842599282,
+      "nonzero_turnover": 21,
+      "not_admitted": 22,
+      "unique_behavior_candidates": 22
+    }
+  },
+  "comparison_nominees": 0,
+  "mode": "posthoc descriptive diagnostic from retained asset-year aggregates, no raw re-read or DGP",
+  "per_candidate_year_fee_checks": 5760,
+  "private_daily_rows_exported": 0,
+  "private_receipt_hashes_confirmed": 3,
+  "real_orders": 0,
+  "status": "PASS_SCOPED_RETAINED_AGGREGATE_ARITHMETIC"
+}
