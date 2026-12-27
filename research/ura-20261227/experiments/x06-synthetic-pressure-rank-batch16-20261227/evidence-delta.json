@@ -1,0 +1,34 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_SYNTHETIC_BATCH_RANK_INCREMENT_NOT_IDENTIFIABLE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "fa2b135615a630c0724a2343a927a2aa4bc1b3a7",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-SYNTHETIC-PRESSURE-RANK-BATCH16-20261227-1",
+  "new_source_result_ref": "git:blob:9767047609a9e22c57e26588a2799db164c3a23a",
+  "raw_result_sha256": "63c10a636a6d6b606395a6947235248dc50990e59cb8cb4033d38aaa3ba23949",
+  "new_evidence_role": "synthetic_pressure_rank_batch_nonidentifiable_research_only",
+  "result_commit": "aa210ee22d018bae69c1175f102f02fd586353c7",
+  "disposition": "0.5.13独立16槽合成两阶段程序科研一次父drain/一次子drain、同一隔离本地TaskStore，16+16代1提交32回执，768=505结构接受+262重复+1拒；接受中352行为重复、32非动态、121 scored。D/P 12同选（其中4槽有多个eligible）/4共同cash；16对精确独立路径与worst-of-two差0由相同政策决定，无可识别排名增益；不是压力无用或等效检验。12已选独立跳跃压力均负，PCG64 5正7负，零正式资格。36原生精验×120×14=60480字段exact、0 mismatch。独立冷审79 hash、70785聚合+状态、5822 actual记录、43流程控制；不宣称独立读取私库/wheel或物理重跑。",
+  "retained_gaps": [
+    "16槽同选/现金造成对比恒零，无法识别压力感知排序增量，不证明排名等价、压力无用、策略普遍失败或真实经济效力；市场机制与概率均人工",
+    "12独立跳负、PCG64 5正7负仅为固定合成路径；净标记包含残余持仓，不等实际退出或成交收益",
+    "原始公开canonical两流part/gzip/raw及逐槽pin可核；独立冷审基于公开记录，79/70785/5822/43各自核验口径可能重叠，非独立物理主计算或数量为科研质量",
+    "私有SQLite/wheel、父子同库实际过程和只读重开/字节不变属于作者过程证据，不以公开独立记录等同本地物理库复测",
+    "仅单次有限无人干预两阶段本地worker batch，未证实跨host、持续服务、故障恰一次或真实市场/Stage B/C正式验收；无实际订单、冻结样本、费用或资格变更"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent cold review reported 79 hash checks, 70785 aggregate/state checks, 5822 actual-native checks and 43 flow checks on fixed public evidence. Private DB/wheel and physical worker process remain author-side evidence. No prior/main rerun.",
+  "new_asset_content_hash": "1858374cfe3c1b6bd4dfc585e6e727bb0c99c9257b8987f31f5a1e44a082556c"
+}

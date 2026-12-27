@@ -177,6 +177,13 @@
       "evidence_file": "experiments/x06e-conditional-combination-20261227/evidence-delta.json",
       "evidence_sha256": "a115fc58acbd5cf443ed84a53b4716ac79362d28cdc17c4f172b92e2d4b9c5d3",
       "result_commit": "585e0065685f9a7eec30d5416da264c787a3805f"
+    },
+    {
+      "asset_file": "experiments/x06-synthetic-pressure-rank-batch16-20261227/asset-delta.jsonl",
+      "asset_sha256": "98f78a63181f39fb9b59908e9716e232c28a2391bf007bee5448efb652c15ac8",
+      "evidence_file": "experiments/x06-synthetic-pressure-rank-batch16-20261227/evidence-delta.json",
+      "evidence_sha256": "06e04dcd24d7b43ae91d898b7b0ae5b643c427d41045a4603a10b8828063a652",
+      "result_commit": "aa210ee22d018bae69c1175f102f02fd586353c7"
     }
   ],
   "limits": [
