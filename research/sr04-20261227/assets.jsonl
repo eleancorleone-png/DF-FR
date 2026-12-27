@@ -1,0 +1,6 @@
+{"id":"SR04-A","type":"bound","claim":"c*d+eta*d*d/n","conditions":"mandatory L1 displacement d over n execution slots, nonnegative lower cost envelope","evidence":"THEORY.md","scope":"derived"}
+{"id":"SR04-B","type":"rule","claim":"clip((A-K)/(2B),0,u) only when peak beats fixed fee","conditions":"single segment, B>0, same continuation","evidence":"THEORY.md","scope":"derived"}
+{"id":"SR04-C","type":"contrast","pair":"net-hard","bp":119.2817098,"limit":"artificial redundant sleeves; thin changes fills","evidence":"contrasts.csv","scope":"synthetic"}
+{"id":"SR04-D","type":"negative","pair":"duration-hysteresis","bp":-67.1914147,"isolated_age_gain_duration_bp":0,"isolated_age_gain_joint_bp":1.4738282,"limit":"post hoc new seeds for age only","evidence":["contrasts.csv","age_summary.csv"],"scope":"synthetic"}
+{"id":"SR04-E","type":"hypothesis","claim":"joint scoring gain depends on router","evidence":"choice.csv","limit":"one generation, confounded objectives","scope":"synthetic"}
+{"id":"SR04-F","type":"negative","claim":"joint held cash in high and overlap","evidence":"summary.csv","scope":"synthetic"}
