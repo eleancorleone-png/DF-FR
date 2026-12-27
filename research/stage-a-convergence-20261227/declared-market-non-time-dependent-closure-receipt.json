@@ -1,0 +1,97 @@
+{
+  "status": "NON_TIME_DEPENDENT_MARKET_DECLARED_SCOPE_CONVERGENCE_HOLD",
+  "purpose": "Consolidate existing fixed declared market facts, not a new market, model, strategy or gate; independent reviewer found no known finite non-time-dependent experiment that closes remaining historical rule/arrival cost evidence.",
+  "strongest_existing_scope": {
+    "market": "Kraken PF_XBTUSD linear perpetual",
+    "historical_existing_proxy_window": "2026-09-10 to 2026-09-24 UTC, as existing comparison",
+    "order_type": "virtual taker/IOC at existing supported small-size proxy; not actual account, actual fill, maker or all sizes",
+    "fee_scenario": "dated July9 published standard tier conditional virtual isolated scope, not real account tier",
+    "scope_not_acceptance": true
+  },
+  "evidence": {
+    "market_data": {
+      "source_ref": "6573003b58e116e870ecd6420745fba1c1d3ab80",
+      "BTC_actual_chart_rows": {
+        "mark": 8760,
+        "spot": 8760,
+        "trade": 8760
+      },
+      "BTC_funding_rows": 8756,
+      "BTC_funding_missing_hours": 4,
+      "official_requery_ref": "e6c9594732752e347e74a7a7525755c6dbe0c31f",
+      "no_imputation": true
+    },
+    "funding": {
+      "wallet_ref": "0c653cd8099c2e987e4ad1a68b8ca7704f7b1fda",
+      "independent_wallet_checks": 4200,
+      "absolute_per_coin_rate_mechanism": "VERIFIED_SCOPED",
+      "current_period_start_label_ref": "b45549fd4fea5f780f02869b26ae4429bd2415f1",
+      "both_current_assets_agree": true,
+      "historical_effective_rule_and_publication_time": "UNKNOWN"
+    },
+    "fee_margin": {
+      "source_ref": "3d0304864bf4bf75cb63463f78a8bc1a89cca782",
+      "conditional_fee_matches": 336,
+      "fee_outside_conditional_scope": 912,
+      "fee_case_counts": {
+        "CONDITIONAL_DECLARED_TIER1": 12,
+        "NOT_APPLICABLE_NO_ORDERS": 16,
+        "UNKNOWN_HISTORICAL_TIER": 36
+      },
+      "all_sampled_conservative_margin_surplus_nonbinding": 64,
+      "worst_surplus": 0.4627382412977574,
+      "dated_IM_ref": "281150d9d24adb98c8f43b31f4c1d24a7aee3bdf",
+      "current_api_table_matches": 96,
+      "applicable_historical_MM_and_liquidation_rule": "UNKNOWN"
+    },
+    "depth_cost": {
+      "historical_calibration_ref": "5bf90705e27fcfb1e1a16b3ab71668db88336347",
+      "btc_arms_passing_pre_frozen_90pct_proxy": 8,
+      "btc_arms": 8,
+      "eth_arms_passing": 3,
+      "eth_arms": 8,
+      "btc_1k_cost_binding": {
+        "aggregate_relative_to_open_inside_modeled_proxy": 210,
+        "asset": "PF_XBTUSD",
+        "inside_depth_but_aggregate_open_exceeds_proxy": 195,
+        "observed_buckets": 420,
+        "own_mid_envelope_inside": 395,
+        "proxy_orders": 420,
+        "size": "1k"
+      },
+      "actual_latency_ref": "076fd6c3c57b101daa8dc99b50a7b7f3ed0d49c0",
+      "actual_latency_arrival_exceeds": 24,
+      "actual_latency_arrival_exceeds_while_own_mid_inside": 23,
+      "latency_cases": 48,
+      "aggregate_cost_binding_ref": "3d0304864bf4bf75cb63463f78a8bc1a89cca782",
+      "aggregate_totals": {
+        "actual_orders_with_bucket": 1248,
+        "own_mid_envelope_inside": 1157,
+        "aggregate_open_inside_modeled_proxy": 633,
+        "inside_depth_but_aggregate_open_exceeds_proxy": 570
+      },
+      "not_actual_arrival_or_fill": true
+    }
+  },
+  "required_delivery_gap": [
+    "Historically applicable necessary contract rule and settlement/mark timing for a declared lawful perpetual market. Dated IM and fee evidence materially narrower than necessary complete historical regime; prior rules exact MM/liquidation continuity not established.",
+    "Independent time-appropriate conservative liquidity/price-cost applicability at that declared scope; own-mid depth evidence not an arrival price bound. Original frozen future cost and strategy comparison may supply new evidence but cannot auto-fill historical rule gaps.",
+    "M6 declared real source/liquidity layer coverage and M10-B actual supported range remain limited to evidence. Inadequate market scope remains HOLD."
+  ],
+  "objective_unknown_not_added_gate": [
+    "Actual counterfactual fills, matching-engine queue priority and own market impact under orders never sent.",
+    "Unobserved exact account-specific tier/fee and private venue state. Conditional published-standard conservative scenario can be evaluated, not actual account truth.",
+    "Exact first-publication instant and unobserved historical source events beyond record. No imputation."
+  ],
+  "stage_B_precision": [
+    "Broader asset/size/venue production coverage, additional high-resolution books and fine arrival/queue model refinement beyond required conservative declaration, UI formatting."
+  ],
+  "decision": "No new historical replay, fee rounding refinement, strategy search or latest market peek. Preserve existing conservative proxy and freeze. If verified necessary historical rules become available through allowed route, reassess affected market only; otherwise report formal HOLD. The new independent window remains locked; no early outcome read.",
+  "independent_review": "Fixed-read market review confirmed limited finite already-completed rule binding; no current known non-time-dependent full closure, no additional gates.",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "qualified_strategies": 0,
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED"
+}
