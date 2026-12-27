@@ -1,0 +1,19 @@
+{
+  "scope": "fixed-public-reference read-only resolver source copy on ordinary original WSL, no current running package or hosted UI",
+  "reference_commit": "d4e8689f313d37184c8072520a3bb8e4d43f1789",
+  "manifest_sha256": "4f61a4a151603e185777da1d8e6fa6c23e2e60a528304df278734ae9b163cf0e",
+  "manifest_file_count": 76,
+  "counts": [
+    118,
+    35,
+    10
+  ],
+  "original_source_sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b",
+  "change": "MAX_DELTAS=64; base refs nonempty unique strings all known immutable base, primary group membership intersection; primary group full anchors maintained. Other source checks unchanged.",
+  "expected_old": "DELTA_LIMIT",
+  "expected_capacity_only": "DELTA_MISSING_PARENT",
+  "expected_repair": "actual full 153 evidence lookup plus current existing research-domain counts, six legitimate cross-group source links, latest two negative-containing group/asset lookups. No automatic candidate task selection, registry/ESA, no new services.",
+  "tests": "existing CLI via python3 -B -m df_fr_runtime.cli from isolated copies, actual load asset hashes once plus exact group/asset selectors, old no-option shape and actual two-delta subset old/new parity, wrong pin unknown selector, over64 no-primary unknown duplicate empty base forged ESA changed base and path/duplicate negatives. No primary compute, no new package install, standard library only.",
+  "limits": "fixed source-copy CLI qualification only; no wheel/new deployed runtime, no hosted Owner UI, no frozen/private raw/actual market or account, no PRD change.",
+  "transfer": "individual connector fixed public bytes, manifest exact pin; OS error 206 for oversized one base file before write, bounded chunks only"
+}
