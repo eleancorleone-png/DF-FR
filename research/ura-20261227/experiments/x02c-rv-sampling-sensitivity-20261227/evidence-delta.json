@@ -1,0 +1,31 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPOSED_HISTORICAL_RV_SAMPLING_DESCRIPTION",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "261531b8e03186ca779c0741ea734aeb1d6fc19e",
+  "experiment_id": "X02",
+  "base_assets": [
+    "URA-R44-1",
+    "URA-FSR04-2",
+    "URA-FSR05-1"
+  ],
+  "new_asset_id": "URA-X02C-RV-SAMPLING-SENSITIVITY-20261227-1",
+  "new_source_result_ref": "git:blob:2f78dd75168707fc0ee2578fccc072ff2171d153",
+  "raw_result_sha256": "3d2219b5e38ef6c4ed39c3c349eafe606f65fcf2455473591ed243def1a357ac",
+  "new_evidence_role": "historical_rv_sampling_description_research_only",
+  "disposition": "已曝光BTC USD-M两月各672/744小时、成交与标记两种依赖视图，完全相同UTC小时内取1/5/15分钟对数变动平方和。5分钟对1分钟累计RV比率：二月成交0.975028、标记0.992495；三月成交1.014017、标记0.998555。四组均未触发预定|R5−1|≥0.10描述性差异；成交减标记比率差从−0.017467转为+0.015462。15分钟仅辅助，逐小时大小异质性普遍存在，不能由月度接近推断逐小时等价、无噪声或最优频率。19,836项同次算术检查通过，最大恒等式残差2.17e−19；负面结果保留。",
+  "retained_gaps": [
+    "true volatility and market microstructure attribution",
+    "hourly equivalence and optimal frequency",
+    "independent OOS and actual availability",
+    "economic strategy effect and qualified ESA"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Same-run scalar endpoints, NumPy and math.fsum 19,836 checks, no independent raw replay. Four stored aggregate groups cold-reviewed; independently read original stdout and initial JSON at fixed 54c17021, their parsed objects equal, bytes differ; exact original SHA preserved.",
+  "new_asset_content_hash": "867d0358c495e3b602049787ddc4044aa5538348c97b181a7bd51849878034e3"
+}
