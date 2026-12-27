@@ -1,0 +1,42 @@
+{
+  "schema": "DF_FR_SYNTHETIC_VIRTUAL_MATCH_EXISTING_EVIDENCE_AVAILABILITY_V1",
+  "status": "HOLD_ORIGINAL_PERSISTED_EVIDENCE_UNAVAILABLE",
+  "scope": "Read-only actual source and existing dedicated synthetic test archive inspection. No new worker run, candidate admission, matching implementation, registry mutation, synthetic DB reconstruction, real or simulated orders, freeze or account access.",
+  "fixed_refs": {
+    "audit": "a39fd072",
+    "research_read": "c6c08f7497ad746342cd9375ab785a34903fd783",
+    "p0_probe_blob": "1208dc86c95fe70ba7cb821b81e1c46836c50c63",
+    "w1_2_receipt": "research/stage-b-w1-20261227/w1-2-research-registry-receipt.json",
+    "w2_5_receipt_blob": "fb069f69a20a23c23ba9ba3d336fc98f07706e3b",
+    "w3_2_receipt_blob": "53eee1b5feef3f8019992f7713ed9760789dff44",
+    "registry_blob": "8960008e7e7b84af394df90437c9ae1d2148578c",
+    "virtual_contract_blob": "9273abeac007bf59aa13cb75f059b72d1410710c"
+  },
+  "actual": {
+    "w2_5": {
+      "source_git_blob": "c79b05a52c7fde32866e8d778ab9e7ddb8755774",
+      "source_sha256": "62911f4d66e8ad3d2e13a06fb21dab7bbcdeffcc6e4b1c554cf6b6d63654e253",
+      "test_output_sha256": "b1f80f3c968511b52f1853e0475db4b4f77e41f7195af26ea60596f372198df5",
+      "tests_passed": 6,
+      "wheel_sha256": "80c23d9ff4dbdac6572dc0efc5eb22aa8b48f941c6786bb2468dce0ad526dbc2",
+      "source_lifecycle": "test uses TemporaryDirectory; registers virtual-control-rka v1 in registry projection test, epochs known2/effective1/until5; snapshot directory and restored copy under same temp root; addCleanup invokes temp cleanup. Original test output retained."
+    },
+    "w3_2": {
+      "source_git_blob": "ac9dae9c760878b4fcb449861af7a64537634fb6",
+      "source_sha256": "3e63618e403633abb27f2ee6df5b9869faf584ae31581b321c418a54148e54dd",
+      "test_output_sha256": "4c6a58733e1f6a4e6ad765742202ddaa7d36fa19d9708ea160009a8f45394ccd",
+      "tests_passed": 5,
+      "wheel_sha256": "ad3dc673c48955b868326d936ad7ee478ef47b792f2aee922228da8fbd8b68bf",
+      "source_lifecycle": "class TemporaryDirectory; tearDownClass cleanup; old ledger read test does not register RKA."
+    },
+    "scoped_recursive_db_or_snapshot_archive_candidates_found": 0,
+    "limitation": "Exact dedicated W2-5/W3-2 preserved directories only, no claim that every other storage location was searched. Source and completed test receipt show intended temp cleanup; no accessible original committed database established.",
+    "positive_bridge_test": "NOT_RUN",
+    "new_worker_tasks": 0,
+    "new_virtual_orders": 0,
+    "real_orders": 0,
+    "formal_eligible_strategies": 0
+  },
+  "next_dependency": "Recover a legitimately retained exact original synthetic W2-5 registry test database or its exact original snapshot containing verified task, receipt, worker claim, RKA row. Preserve original bytes; no reconstruction from summary, no rerun of existing tests, no substitute candidate. If restored snapshot is read-only, only perform original read-only matching there; revocation negative control in separately designated compatible synthetic copy subject to actual authorization. Until then HOLD.",
+  "qualification_boundary": "Artificial scoped matching only, no ESA grant, no production qualification. Unchanged registry ESA refusal; true authority, independent A/B evidence, data availability and actual activation still separate."
+}
