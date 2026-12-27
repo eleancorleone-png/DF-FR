@@ -1,0 +1,56 @@
+{
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "code_sha256": "3dfa59d59a0051c5a0e130976bef8d1b92f17ab2c18abb73025482ed1b09580b",
+  "numpy": "2.3.5",
+  "seed": 2026122705,
+  "scope": "isolated synthetic independent research; no actual markets, costs, credentials, trading, ESA or original frozen sample",
+  "source_refs": {
+    "prior": "e3aa617c719fc25f047dd6c830c0b8c18ccd4db3",
+    "conditional": "fc420128527d22621cfe23fb041cebd69f3621b3",
+    "evaluation_audit": "ef39abad2e6a126b5d5411dc743d26541ff0d182"
+  },
+  "design": {
+    "worlds": [
+      "ALIGNED_RARE_DIMENSIONLESS",
+      "MISMATCH_RARE_ABSOLUTE",
+      "NULL"
+    ],
+    "replicas_per_world": 64,
+    "dev_tags": [
+      410,
+      102
+    ],
+    "test_tags": [
+      256,
+      256
+    ],
+    "scale_dev": [
+      1,
+      2
+    ],
+    "scale_test": [
+      4,
+      8
+    ],
+    "hidden_matches_observed_probability": 0.9,
+    "latent_flip_probabilities": [
+      0.35,
+      0.15
+    ],
+    "aligned_families": [
+      1,
+      0
+    ],
+    "mismatch_families": [
+      0,
+      1
+    ],
+    "features": "4 independent standard normal coords times observed positive scale; raw or normalized. Same finite space 64=2 families x4 coords x4 thresholds x2 directions. Planted threshold randomly selected from -0.6,-0.4,0.4,0.6; coordinates/directions separately sampled. NULL fair random outcome. Hidden tag never passed to selectors.",
+    "proposals": "same exponential random priority keys, uniform weights 1:1 vs knowledge 4:1 dimensionless:raw, 12 distinct IDs each",
+    "criteria": "both exact integer pair objectives each compute 66 combinations per generator; global sum pooled Brier of two candidates; conditional equal tag mean of min(candidate A, B, constant .25 Brier). Distinct IDs, deterministic lexicographic tie.",
+    "deployment": "same for both, each observed pre-outcome tag selects retained candidate or constant .5 with lowest dev tag Brier; tie cash then smallest ID; no test use.",
+    "primary": "interaction=(knowledge global Brier−knowledge conditional Brier)−(uniform global Brier−uniform conditional Brier), separately aligned and mismatch, balanced heldout Brier. Paired independent replicas, approximate 97.5% normal intervals Bonferroni two contrasts. Completely above +.005 complementary; below −.005 substitution/interference; otherwise unresolved. NULL descriptive only.",
+    "secondary": "heldout per-tag/worst Brier, constant rejection and abstract utility (20TP−11active)/10T, coverage, partial family/coordinate/sign match can be reconstructed from IDs and plants. Fixed counters are not CPU equivalence."
+  },
+  "execution": "isolated fixed source once after commit; results independently recomputed from per-replica integer counts; not formal qualification"
+}
