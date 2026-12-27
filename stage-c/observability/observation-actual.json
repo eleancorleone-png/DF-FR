@@ -1,0 +1,89 @@
+{
+  "automatic_repair": false,
+  "combined_account": false,
+  "cross_partition_reconciliation": false,
+  "external_dispatches": 0,
+  "partitions": {
+    "bound_artificial_ledger": {
+      "existing_status": "BOUND_RECONCILED_SYNTHETIC",
+      "observations": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "balances": {
+          "fee-sink": {
+            "COUPON": 0,
+            "PAPER": 0,
+            "STAMP": 1250
+          },
+          "origin": {
+            "COUPON": -1000,
+            "PAPER": -2000,
+            "STAMP": -30000
+          },
+          "storage": {
+            "COUPON": 250,
+            "PAPER": 550,
+            "STAMP": 0
+          },
+          "wallet": {
+            "COUPON": 750,
+            "PAPER": 1450,
+            "STAMP": 28750
+          }
+        },
+        "confirmed_links": 2,
+        "historical_unknown_facts": 1,
+        "ledger_events": 2,
+        "posting_rows": 12,
+        "source_facts": 3,
+        "unresolved_unknown_facts": 0
+      },
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING",
+      "snapshot_sha256": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+      "status": "CONSISTENT_SCOPED"
+    },
+    "fixed_execution": {
+      "existing_status": "MOCK_RECONCILED_SCOPED",
+      "observations": {
+        "committed_events": 9,
+        "halted": true,
+        "ledger_effects": 3,
+        "mock_cash_units": 872,
+        "mock_coupon_units": 5,
+        "open_mock_orders": 0,
+        "synthetic_fee_units": 3
+      },
+      "scope": "STAGE_C_ISOLATED_FIXED_MOCK_NO_FUNDS",
+      "snapshot_sha256": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+      "status": "CONSISTENT_SCOPED"
+    },
+    "fixed_unknown": {
+      "existing_status": "MOCK_RECONCILED_SCOPED",
+      "observations": {
+        "available_mock_cash": 949,
+        "conservative_cash_reserve": 0,
+        "events": 8,
+        "ledger_effects": 1,
+        "mock_cash_units": 949,
+        "mock_holding_units": 2,
+        "phase": "CONFIRMED_CANCELLED_REMAINDER",
+        "synthetic_fee_units": 1,
+        "unknown": false,
+        "unresolved_quantity": 0
+      },
+      "scope": "STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION",
+      "snapshot_sha256": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+      "status": "CONSISTENT_SCOPED"
+    }
+  },
+  "real_funds": false,
+  "real_orders": 0,
+  "recovery_authorized": false,
+  "scope": "STAGE_C_READ_ONLY_FIXED_SYNTHETIC_PARTITIONS",
+  "snapshot_boundary": "SEQUENTIAL_INDEPENDENT_CLOSED_LOCAL_FIXTURES",
+  "source_archive_ref": "fada80c76b34a74dcd3cdc446c16af185439e31e",
+  "status": "RECONCILED_PARTITIONS_ONLY"
+}

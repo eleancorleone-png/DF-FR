@@ -1,0 +1,42 @@
+{
+  "actual_cli_exit": 0,
+  "actual_new_tests_passed": 6,
+  "actual_report_status": "RECONCILED_PARTITIONS_ONLY",
+  "actual_test_seconds": 2.602,
+  "artifact_sha256": {
+    "README.md": "06942d2327640b85f672cc1ae60ee463da6c6588f6cd0a72eeaed9acfeec54c9",
+    "mock_observation.py": "c6897a855dbe159c60aee1affefc9db9fbbf7b2c46d22e0482ac5b177e25ac74",
+    "observation-actual.json": "6ad2f79fb94848568e9a384fa5b12d99bf07998c21024091017849029b546289",
+    "test-actual.log": "ad859965d3e6c906a782b15560765d04c86ff989ffb2d643ad6823d0804e94b6",
+    "test_observation.py": "a93143d8d5af7d072438d551cff2a4e3f4b4c15ec338609b3c192cbabd1b5436"
+  },
+  "automatic_repair": false,
+  "cross_partition_reconciliation": false,
+  "external_dispatches": 0,
+  "fixed_archive_commit": "fada80c76b34a74dcd3cdc446c16af185439e31e",
+  "fresh_unknown_prefix_only": true,
+  "frozen_oos_read": false,
+  "missing_wrong_identity_tamper_closed_source_pin_fail_hold": true,
+  "network_access": false,
+  "new_fees": false,
+  "new_strategy_search": false,
+  "old_full_trajectory_rerun": false,
+  "one_valid_unknown_holds": true,
+  "prior_source_and_artificial_database_sha256_unchanged": {
+    "bound-demo.sqlite": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+    "bound_ledger.py": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "c_mock.py": "4ca5ce8fb8112dfebe53bd5b2f4da03e376c1dbb3ee54a68440fefa9c15c876e",
+    "c_mock_demo.sqlite": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+    "ledger_mock.py": "9e88537649792af8b210432e23c29a23bc62a803d20102b6e4c1b5492ca5992d",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "3c2fd7bc7daff9433052d0eac07c876fcf4d07f8bda07fe55d4b9c2e25489af0",
+    "unknown-demo.sqlite": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+    "unknown_mock.py": "d3b05d15094bb16a8b11b6966c1b677ce09bf3638c79aa8afc31b04d85fabc46"
+  },
+  "read_only": true,
+  "real_account_access": false,
+  "real_funds": false,
+  "real_orders": 0,
+  "recovery_authorized": false,
+  "status": "PASS_SCOPED_C_READ_ONLY_INDEPENDENT_PARTITIONS"
+}

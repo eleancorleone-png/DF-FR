@@ -1,0 +1,11 @@
+test_corruption_no_repair (__main__.ObservationTests.test_corruption_no_repair) ... ok
+test_existing_three_completed (__main__.ObservationTests.test_existing_three_completed) ... ok
+test_missing_and_wrong_identity (__main__.ObservationTests.test_missing_and_wrong_identity) ... ok
+test_open_snapshot_refused (__main__.ObservationTests.test_open_snapshot_refused) ... ok
+test_source_pin_failure (__main__.ObservationTests.test_source_pin_failure) ... ok
+test_unresolved_is_consistent_hold_not_recovery (__main__.ObservationTests.test_unresolved_is_consistent_hold_not_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.602s
+
+OK
