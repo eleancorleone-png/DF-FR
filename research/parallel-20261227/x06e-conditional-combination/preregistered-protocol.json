@@ -1,0 +1,68 @@
+{
+  "schema": "DF_FR_X06E_CONDITIONAL_COMBINATION_EXPLORATORY_V1",
+  "status": "PREREGISTERED_NO_MAIN_EXECUTION",
+  "question": "Can fixed previously rejected X06d candidate pairs deliver materially better retrospective conditional net reference-log proxy than static equal weighting, without disproportionate drawdown? Not a strategy qualification or search for new ASTs.",
+  "inputs": {
+    "prior_x06d_result_commit": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+    "private_development_ledger_bytes": 3109861,
+    "private_development_ledger_sha256": "fe8229bed795a3c652245df41c477178ace1bcae0a2528dbcccfa847525208a0",
+    "old_driver_sha256": "534b3bdc89deb9a6ccc85c48484fbd9008fa4f38e480887cb288bc15bc524975",
+    "typed_sha256": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
+    "reader_sha256": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc",
+    "source_commit": "f1a36afb962731c387bb03982758ab0103063da5",
+    "source_sha256": {
+      "BTC": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+      "ETH": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc"
+    },
+    "license": "Coin Metrics, Inc. CC BY-NC 4.0; private already exposed reference prices, not execution or first-publication data",
+    "numpy": "2.3.5"
+  },
+  "cohort": {
+    "rows": "192 existing attempts, exactly 64 each; all valid; select UNIQUE_SCREENED rows with WORST_NONPOSITIVE, expected 22/34/36; merge identical validated AST IDs across arms only, preserve every original occurrence of retained IDs; no generation, no refills, no rank-based pair filtering",
+    "cash": "fixed zero-exposure pseudo-candidate CASH; not a typed AST",
+    "pair_rule": "all unordered distinct candidate ID pairs including CASH; SHA256 of UTF-8 'X06E-PAIR-20261227|'+a+'|'+b where a<b lexicographic, sort (hash,a,b); first64; score both directions, exact128 ordered slots, no refill",
+    "single_baseline": "select one candidate/CASH by same dev criterion separately from four main arms, report separate N scores; not part of equal-budget main comparison",
+    "hold_baseline": "constant one, descriptive only"
+  },
+  "calendar": {
+    "feature_scale": "2017 median absolute return (364), old feature() unchanged",
+    "state": "mean absolute log return t−21 through t−2 inclusive, 20 returns, high if >= per-asset median of 2017 Jan23..Dec31 (343 observations); LOW otherwise; threshold and high fraction from calibration only",
+    "random": "SHA256 UTF-8 'X06E-RANDOM-20261227|'+year+'|'+floor((date-Jan1)/20) integer /2^256 < per-asset 2017 high fraction; shared random U across assets, fixed across candidate slots; no outcome use",
+    "coverage": "Each asset, each state >=100 dev days AND >=10% of all dev days; if fail HOLD before selection. Comparison coverage report only; <1 observed day a state yields null conditional contribution, no posthoc repair.",
+    "dev": "2018–22 calendar years",
+    "comparison": "2023–25 previously exposed, not independent OOS; first numeric parse only after dev/selection files created and fsync. Earlier exact source bytes pinned in memory; not data isolation. No target frozen 2026–27 window.",
+    "timing": "historical first publication unknown; reference return labels only, conservative lag is not proof of actionable availability"
+  },
+  "arms": {
+    "STATIC": "(a+b)/2",
+    "MATCHED": "HIGH selects first ID a, LOW b (both ordered directions searched)",
+    "SWAPPED": "HIGH selects b, LOW a; score all128 same-slot assignments, but fixed deployment is reversal of MATCHED winner, never independently re-rank because both directions imply identical policy family. Apply common guard and positive mean: if failed deploy CASH, retain fixed reversal diagnostic with risk/mean failure and comparison aggregate separately; when MATCHED cash, reversal also cash.",
+    "RANDOM": "fixed calibration-probability random 20-day block selects a when true, b otherwise; both directions searched, no state outcomes used"
+  },
+  "budget": {
+    "each_arm_pair_slots": 128,
+    "each_slot_dev_asset_years": 10,
+    "each_slot_costs": 3,
+    "mode": "same shared candidate exposures, state, paths and pair list; count duplicate evaluations, no extra effective static slots. Separate single benchmark N, cash/hold descriptive. Comparison only selected policy per arm plus single/cash/hold; no re-ranking with comparison. SWAPPED guard rejection may retain one nondeployment reversal diagnostic compared separately; it is not a new selection or main method."
+  },
+  "score": {
+    "exposure": "integer half-units h in {0,1,2}; actual proxy a=h/2. Each asset-year reset to cash; gross a*y, cost c*abs(delta a), exit cost on last day. Cost assigned to actual day including exit; no independent account return addition. DD=1−exp(min(cumulative net log−running max)), peak includes start0. Risk is proxy, not realized drawdown.",
+    "costs": [
+      0.0005,
+      0.001,
+      0.0025
+    ],
+    "selection": "25bps: max annual DD <=0.50, mean dev annual net log proxy >0 else CASH; rank by higher mean, lower max DD, lower total turnover, lexicographic ordered pair ID; strict cash rejection. No worst-year profitability requirement. Exact ties use numeric sort, no near-tie tolerance. SWAPPED follows fixed reversal rule, does not optimize; its guard/rejection is same.",
+    "diagnostics": "Annual gross/net/turnover/exposure/DD/min day/worst year; state day counts and net contribution incl actual costs by observed state; report risk guard fail separately from net nonpositive and eligible, plus pair repeated behavior count optional; no claim of independent tests.",
+    "primary": "At 25bps, mean paired comparison-year net log proxy MATCHED−STATIC >=0.01 and max annual DD MATCHED−STATIC <=0.05. If MATCHED and STATIC both cash label NO_ACTIVE_COMPARISON; otherwise descriptive SUPPORTED_SCOPED only if both thresholds, else NOT_SUPPORTED. Do not infer formal or trading efficacy, no p-values.",
+    "negative": "RANDOM contrast descriptive. SWAPPED development score for (a,b) must equal MATCHED(b,a) exactly; report this structural identity. SWAPPED fixed reversal of matched winner is a mismatch diagnostic, no independent rank, risk failure retained; if guard/mean rejects it, deployed SWAPPED is CASH, fixed nondeployed reversal comparison is descriptive only. Single/hold benchmark, relative gross/net costs, drawdown and risk guard failures. No claim all time blocks independent."
+  },
+  "outputs": "Private exclusive 0700 directory, development ledger + selection + comparison ledger, fsync each, only aggregate stdout without raw prices, daily labels/positions or candidate ASTs; no raw transfer; source pins and selection receipt. No system/worker change.",
+  "limits": [
+    "one historical exploratory main only after fixed source and toy controls",
+    "no original X06d source changes, no generation or frozen pool changes",
+    "2023–25 already seen, 6 asset-years share market/time, no independent inference",
+    "cash permissible, pressure/risk failure is not proof of no conditional edge",
+    "no actual trade, accounts, qualifications, new market requests or fees"
+  ]
+}

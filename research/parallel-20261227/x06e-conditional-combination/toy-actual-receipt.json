@@ -1,0 +1,20 @@
+{
+  "status": "PASS_ACTUAL_NO_MARKET_TOY_CONTROL_IN_MEMORY",
+  "driver_sha256": "408f86495302baead59246d6207f0e4c2acbafec1af8fc58ebc64d892c10f467",
+  "protocol_sha256": "83f3b950e2fa25f7d6f253b06c503e5272db15033da5b5ccb2f836297ad90f93",
+  "numpy_version": "2.3.5",
+  "exit_code": 0,
+  "actual_stdout": {
+    "cash_hold": true,
+    "causal_prefix": true,
+    "fixed_random": true,
+    "half_turnover": 4,
+    "historical_input_read": false,
+    "pair_slots": 128,
+    "scalar_cost": true,
+    "state_partition": true,
+    "status": "PASS_SCOPED_NO_MARKET_TOY",
+    "swap_identity": true
+  },
+  "source_execution": "In-memory Python source compile and controls(np), no historical or private ledger read; no file writes or main execution. Actual original CLI control required prior to main."
+}
