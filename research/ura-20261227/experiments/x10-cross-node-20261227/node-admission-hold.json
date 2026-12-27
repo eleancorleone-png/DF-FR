@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_URA_X10_ISOLATED_NODE_ADMISSION_CHECK",
+  "status": "HOLD_NO_QUALIFIED_SECOND_NODE",
+  "owner_approved_scope": "One isolated synthetic cross-node test using previously approved ordinary research account plus cloud; no main account, no Stage A interference, no fee",
+  "actual_checks": {
+    "designated_old_connection": "OFFLINE_NOT_WOKEN",
+    "same_machine_online_candidates": 2,
+    "candidate_1": "ATTACH_METADATA_ADMINISTRATOR_WORKSPACE_STOP_NO_COMMAND",
+    "candidate_2": "READ_ONLY_IDENTITY_CHECK_ACTUAL_RESTRICTED_SANDBOX_IDENTITY_NOT_AUTHORIZED_ORDINARY_RESEARCH_ACCOUNT; read-only filesystem and no directly discovered Python",
+    "writes": 0,
+    "transfers": 0,
+    "remote_tests": 0,
+    "privilege_changes": 0,
+    "other_account_or_personal_files_accessed": false
+  },
+  "verified_existing_cloud_snapshot_ref": "4f455af02a23df334f0060851cb0496886b641fc",
+  "status_limit": "No cross-node/HA evidence obtained. Ordinary identity/writable isolated directory not established, do not equate workspace directory with actual account. Stop route rather than changing identity or bypassing permission; later resume only with correct authorized ordinary test environment",
+  "no_A_interruption": true,
+  "no_OOS_read": true,
+  "real_orders": 0,
+  "new_fees": 0,
+  "additional_research_priority": {
+    "X03": "read exact existing C3 finite-depth native source and new W2-4 control; original sequential IOC same-world shared consumption already covered, do not repeat with arbitrary new sizes. Multi-account shared-capital interaction and true same-place/time/necessary rules still absent.",
+    "X05": "completed scoped synthetic increment only; no repeat now"
+  }
+}
