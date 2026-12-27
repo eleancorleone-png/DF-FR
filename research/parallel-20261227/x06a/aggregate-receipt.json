@@ -1,0 +1,258 @@
+{
+  "schema": "DF_FR_X06A_AGGREGATE_RECEIPT_V1",
+  "status": "SCOPED_ACTUAL_SYNTHETIC_NEGATIVE_JOINT_CRITERION",
+  "fixed_protocol_commit": "ebcd5291b725ea637593a83132374ccb9cebcfe1",
+  "freeze_sha256": "2a8ddd45fd7dd449b06787f456b09dcee33f896d5d89644ff1651c7d073c1a5d",
+  "code_sha256": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
+  "actual_result_sha256": "c6bff4764b7ce9246c2b634706be9aa3bfaf06f16125497a7773b4f3fdd49386",
+  "full_trace": {
+    "name": "DF-FR-X06a-synthetic-full-trace.json.gz",
+    "compressed_bytes": 4188065,
+    "compressed_sha256": "50f4797d28058c0dc7983a220d08c91cd16fb5278cc05d685126a05182d686eb",
+    "private_owner_library_saved_and_exact_readback": true,
+    "uncompressed_bytes": 27887125
+  },
+  "world_replicas": 64,
+  "replicas_per_world": 32,
+  "arms": 4,
+  "total_attempts": 61440,
+  "valid_scores": 61440,
+  "attempt_status_totals": {
+    "ACCEPTED": 21820,
+    "DUPLICATE_DEV_BEHAVIOR": 39620
+  },
+  "seconds": 40.86973931,
+  "peak_rss_kib": 108160,
+  "primary_and_secondary": {
+    "edge_dynamic_secondary": {
+      "perturb:niche": {
+        "ci97_5_paired_t": [
+          0.06167540016278407,
+          0.26112257129875494
+        ],
+        "mean": 0.1613989857307695,
+        "n": 32
+      },
+      "perturb:topK": {
+        "ci97_5_paired_t": [
+          0.012169487621387504,
+          0.162258502892505
+        ],
+        "mean": 0.08721399525694626,
+        "n": 32
+      },
+      "random:niche": {
+        "ci97_5_paired_t": [
+          0.0587601813813623,
+          0.32498928416484146
+        ],
+        "mean": 0.19187473277310188,
+        "n": 32
+      },
+      "random:topK": {
+        "ci97_5_paired_t": [
+          0.12631312649398324,
+          0.34613694568795855
+        ],
+        "mean": 0.2362250360909709,
+        "n": 32
+      }
+    },
+    "edge_factor_interaction_recovered": {
+      "ci97_5_paired_t": [
+        -0.41732747658779623,
+        0.22982747658779623
+      ],
+      "mean": -0.09375,
+      "n": 32
+    },
+    "edge_perturb_recovery_effect": {
+      "ci97_5_paired_t": [
+        -0.2836894989587026,
+        0.1274394989587026
+      ],
+      "mean": -0.078125,
+      "n": 32
+    },
+    "edge_retention_recovery_effect": {
+      "ci97_5_paired_t": [
+        0.036611383850410906,
+        0.4321386161495891
+      ],
+      "mean": 0.234375,
+      "n": 32
+    },
+    "edge_retention_static_utility_effect": {
+      "ci97_5_paired_t": [
+        -0.07458744911184852,
+        0.02896135183341604
+      ],
+      "mean": -0.022813048639216238,
+      "n": 32
+    },
+    "null_retention_static_utility_effect": {
+      "ci97_5_paired_t": [
+        -0.025668090488180507,
+        0.06638683784040769
+      ],
+      "mean": 0.020359373676113596,
+      "n": 32
+    },
+    "supports_joint_increment": false
+  },
+  "group_summary": {
+    "NULL:perturb:niche": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 2802,
+        "DUPLICATE_DEV_BEHAVIOR": 4878
+      },
+      "unique_dev_behavior_total_per_run_sum": 2802,
+      "mean_recovered": 0.03125,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.10336230217674032,
+      "mean_dynamic": -0.2654108143207199,
+      "mean_shift_static": -0.0707417099369925,
+      "mean_shift_dynamic": -0.23024061836236018,
+      "seconds": 4.407662931999994
+    },
+    "NULL:perturb:topK": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 2954,
+        "DUPLICATE_DEV_BEHAVIOR": 4726
+      },
+      "unique_dev_behavior_total_per_run_sum": 2954,
+      "mean_recovered": 0,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.1440810495289675,
+      "mean_dynamic": -0.14882442093079068,
+      "mean_shift_static": -0.09728303764298767,
+      "mean_shift_dynamic": -0.12259382417783432,
+      "seconds": 3.715508048999993
+    },
+    "NULL:random:niche": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 2457,
+        "DUPLICATE_DEV_BEHAVIOR": 5223
+      },
+      "unique_dev_behavior_total_per_run_sum": 2457,
+      "mean_recovered": 0.03125,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.05056028459138528,
+      "mean_dynamic": -0.28830064786323034,
+      "mean_shift_static": -0.05251988100531215,
+      "mean_shift_dynamic": -0.21182464718822216,
+      "seconds": 3.7738608669999394
+    },
+    "NULL:random:topK": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 2457,
+        "DUPLICATE_DEV_BEHAVIOR": 5223
+      },
+      "unique_dev_behavior_total_per_run_sum": 2457,
+      "mean_recovered": 0,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.05056028459138528,
+      "mean_dynamic": -0.17247514002087844,
+      "mean_shift_static": -0.05251988100531215,
+      "mean_shift_dynamic": -0.15259903976605843,
+      "seconds": 3.5510343029999376
+    },
+    "EDGE:perturb:niche": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 3034,
+        "DUPLICATE_DEV_BEHAVIOR": 4646
+      },
+      "unique_dev_behavior_total_per_run_sum": 3034,
+      "mean_recovered": 0.3125,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.17384668579978294,
+      "mean_dynamic": -0.01244770006901345,
+      "mean_shift_static": -0.14872757232721365,
+      "mean_shift_dynamic": -0.31043779395339777,
+      "seconds": 7.824489514000049
+    },
+    "EDGE:perturb:topK": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 3104,
+        "DUPLICATE_DEV_BEHAVIOR": 4576
+      },
+      "unique_dev_behavior_total_per_run_sum": 3104,
+      "mean_recovered": 0.125,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.12822058852135046,
+      "mean_dynamic": -0.04100659326440421,
+      "mean_shift_static": -0.14468206470144418,
+      "mean_shift_dynamic": -0.21274803436806813,
+      "seconds": 5.857865840000102
+    },
+    "EDGE:random:niche": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 2506,
+        "DUPLICATE_DEV_BEHAVIOR": 5174
+      },
+      "unique_dev_behavior_total_per_run_sum": 2506,
+      "mean_recovered": 0.4375,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.19190659406870872,
+      "mean_dynamic": -3.186129560682909e-05,
+      "mean_shift_static": -0.1676592003222921,
+      "mean_shift_dynamic": -0.41247110245191615,
+      "seconds": 5.668021834000058
+    },
+    "EDGE:random:topK": {
+      "attempts": 7680,
+      "status_counts": {
+        "ACCEPTED": 2506,
+        "DUPLICATE_DEV_BEHAVIOR": 5174
+      },
+      "unique_dev_behavior_total_per_run_sum": 2506,
+      "mean_recovered": 0.15625,
+      "mean_distinct_truth_classes": 3,
+      "mean_retained": 3,
+      "mean_static": -0.19190659406870872,
+      "mean_dynamic": 0.04431844202226216,
+      "mean_shift_static": -0.1676592003222921,
+      "mean_shift_dynamic": -0.2419044439634774,
+      "seconds": 5.658966803999988
+    }
+  },
+  "disposition": {
+    "primary_joint_support": false,
+    "recovery": "+0.234375 count; lower CI 0.036611... fails required >0.25",
+    "static_net_utility": "-0.0228130 synthetic units/step; upper 0.028961... below predeclared +0.2 target; no practical joint improvement in this designed sample",
+    "dynamic": "secondary relative to static; negative or near-zero against cash except random:topK modest positive mean in EDGE; shifted dynamic all means negative. No real financial validation.",
+    "selection": "do not promote a strategy or prefer an algorithm based on this result; retain negative/inconclusive aspects and avoid retuning same test."
+  },
+  "real_market_data": false,
+  "new_market_requests": 0,
+  "real_orders": 0,
+  "esa_granted": false,
+  "no_frozen_oos_read": true,
+  "no_new_fees": true,
+  "replica_detail_files": {
+    "replica-null.jsonl": {
+      "sha256": "06ce9f491da7f1c0d7541206a1153436787df68dfec17a848fe72c242143c95d",
+      "rows": 32,
+      "bytes": 37967
+    },
+    "replica-edge.jsonl": {
+      "sha256": "1cf61e1efc8d32426290f8a92e9a0be6a2a752bdcedd1988737409c4a8499c76",
+      "rows": 32,
+      "bytes": 37679
+    }
+  }
+}
