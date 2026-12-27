@@ -167,5 +167,16 @@
     ],
     "status": "SCOPED_PERSISTENT_NATIVE_OBSERVATION",
     "new_dependencies": []
+  },
+  "w2_4_actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "runtime": "0.4.3",
+    "native_version": "2.0.0rc11",
+    "exact_existing_source_blob": "09da21a01417e8384320dfe7d28e7e1cb7d1242c",
+    "exact_source_sha256": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+    "status": "SCOPED_FRESH_SYNTHETIC_NATIVE_VIRTUAL_CONTROL",
+    "new_strategy_search": false,
+    "new_dependencies": []
   }
 }

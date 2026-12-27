@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract
+from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -34,6 +34,7 @@ def main(argv=None):
     p=sub.add_parser('snapshot-restore');p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path)
     p=sub.add_parser('native-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
     p=sub.add_parser('native-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'));p.add_argument('series');p.add_argument('decision_us',type=int)
+    sub.add_parser('native-virtual-control')
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -83,6 +84,8 @@ def main(argv=None):
         elif ns.action == 'native-submit':
             payload=native_contract.freeze(ns.database,ns.experiment_id,ns.run_id,ns.branch,ns.series,ns.decision_us)
             out=task_store.submit(ns.database,payload,_captured_native=True)
+        elif ns.action == 'native-virtual-control':
+            out=virtual_control.run()
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
@@ -97,7 +100,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:
