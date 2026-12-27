@@ -1,0 +1,273 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPLORATORY_REVISED_HISTORICAL_PHYSICAL_INVENTORY_NEGATIVE_MATERIALITY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "4dcc69a04dece5d0d65a326c632dee06c987f9b4",
+  "source_commit": "53fcd3bf6bbaca6d6c8d26440aaeec3caf8d9a7f",
+  "experiment_id": "X01",
+  "base_assets": [
+    "URA-FSR01-1",
+    "URA-FSR02-1",
+    "URA-FSR03-1",
+    "URA-BSR02-1"
+  ],
+  "new_asset_id": "URA-X01C-R1-PHYSICAL-INVENTORY-LAG-20261227-1",
+  "new_source_result_ref": "git:blob:ebc2767d13663e8c25949f76f3cc4c8d5db209cb",
+  "raw_result_sha256": "19bd8f046881be1ab04f16d1b0b4dfbedab8c24c031e2bbcfdcaae3f02e74df5",
+  "new_evidence_role": "existing_revised_historical_exploratory_physical_inventory_research_only",
+  "result_commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+  "original_sources": [
+    {
+      "file": "research/parallel-20261227/x01c-r1-official-identity-repair/actual-receipt.json",
+      "commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "a4ffdc55a46a73212ab51057b0440b4912a309eb",
+      "sha256": "4046812dcb37e5c952edce26d85319f0f75263c271b345870b8d0f3797363390",
+      "characters": 921
+    },
+    {
+      "file": "research/parallel-20261227/x01c-r1-official-identity-repair/aggregate-check.json",
+      "commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "ad7967c496ccfd0d67fc3745903dc40cb674779f",
+      "sha256": "828fd05acb37d0482ec40f105d5be770677010ab14a5dcc240977b8f668ffd53",
+      "characters": 1025
+    },
+    {
+      "file": "research/parallel-20261227/x01c-r1-official-identity-repair/aggregate.json",
+      "commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "ebc2767d13663e8c25949f76f3cc4c8d5db209cb",
+      "sha256": "19bd8f046881be1ab04f16d1b0b4dfbedab8c24c031e2bbcfdcaae3f02e74df5",
+      "characters": 3017
+    },
+    {
+      "file": "research/parallel-20261227/x01c-r1-official-identity-repair/preregistered-r1.json",
+      "commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "26ba1b2c2b8556da70f66820e49b1d9b49b939fa",
+      "sha256": "9a7e92bcf560a9e873ae8de2883ab83cec3418be3045d500f84c9a4dc44c6908",
+      "characters": 4373
+    },
+    {
+      "file": "research/parallel-20261227/x01c-r1-official-identity-repair/toy-control.json",
+      "commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "26da50f3aabfa237841656a2cc3092fb05acc83c",
+      "sha256": "ca44bd131775c3abfc1bbc3ab41f88ae3a4b3e31718539b3b9500802456e6c15",
+      "characters": 459
+    },
+    {
+      "file": "research/parallel-20261227/x01c-r1-official-identity-repair/x01c_r1.py",
+      "commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "90abffa5be170762bcb69070a5d905e01ffd7ff2",
+      "sha256": "09c381d7ca5054969801d56932bf520ae813f1d28a70b67aecf650b96ac02377",
+      "characters": 13171
+    },
+    {
+      "file": "research/parallel-20261227/x01c-public-cot-physical-inventory-lag/preregistered-protocol.json",
+      "commit": "660a84f64d8ddbed7a3d48897d2ce31d5584c201",
+      "blob": "0a5724038d3bf75ba3eee20586e2c23db869ecd2",
+      "sha256": "c50ac2603c04a81bdaa3e4c7204a678ba3a24a520e5ac954fad4ee9979ce0b32",
+      "characters": 6812
+    },
+    {
+      "file": "research/parallel-20261227/x01c-public-cot-physical-inventory-lag/toy-control.json",
+      "commit": "d3ca3f619beef2c8f0e62ca84f71d6b68270158b",
+      "blob": "306b1aea7fe66507020fd6c67b5f21f4bb951243",
+      "sha256": "256030431e344888855add0d8a5268ae96732e6fbd43f0596c4ce7a56aae62a1",
+      "characters": 362
+    },
+    {
+      "file": "research/parallel-20261227/x01c-public-cot-physical-inventory-lag/x01c.py",
+      "commit": "d3ca3f619beef2c8f0e62ca84f71d6b68270158b",
+      "blob": "c8b8380e68372791dbcacdc13da2df15571e342d",
+      "sha256": "dbb15ca4159635e7e257dd2e2032ea33adfde936539e841baa7ef00543deecaa",
+      "characters": 12212
+    },
+    {
+      "file": "research/parallel-20261227/x01c-public-cot-physical-inventory-lag/actual-receipt.json",
+      "commit": "39518c0474566c0d84bc8a2cf624e86b4b9e6c34",
+      "blob": "3a58a35b2cb6b16d1018cf711123079c5ba96a8b",
+      "sha256": "769aaf0feb22098a47ddd54fff746e6f982bca0a5913a2450feedbe7c76e0b5e",
+      "characters": 932
+    },
+    {
+      "file": "research/parallel-20261227/x01c-public-cot-physical-inventory-lag/aggregate.json",
+      "commit": "39518c0474566c0d84bc8a2cf624e86b4b9e6c34",
+      "blob": "f8bb45a8f3eabe5f426e623c2a4f69a1fa514573",
+      "sha256": "b8f3a3b552ff26fc1db46305816b4d88dde73cdd794a147d1ad7f848ef928d1f",
+      "characters": 1713
+    },
+    {
+      "file": "research/parallel-20261227/x01c-public-cot-physical-inventory-lag/identity-only-diagnostic.json",
+      "commit": "9a327b8417c67dd231b43f7ab831387161f511c8",
+      "blob": "c6ff8efc64331ea4df93b0d9ba77e24e3bb71e6c",
+      "sha256": "cceb4ab91ee8932af6aace605e52472324f772e5b6476e7f361b63d6c1cb33f8",
+      "characters": 1839
+    },
+    {
+      "file": "research/parallel-20261227/x01c-public-cot-physical-inventory-lag/actual-private-source-checkpoint.json",
+      "commit": "4ecbf99bdddd2429d3e640fe7211586b7c3fefef",
+      "blob": "29fffb7c7d782ecdb1cc09a603680498ec0891a7",
+      "sha256": "e71d9d3091d8bb72a430e7ca863f61f9cee6c0ca240eba1b59f8fca5e3b7b282",
+      "characters": 1716
+    }
+  ],
+  "source_pins": {
+    "metadata_sha256": "07a6fc2b48e46a1f3470e7f490ee7341c9b5fd1698f4410459641078a83d498f",
+    "cot_reuse": {
+      "bytes": 102861,
+      "get": 0,
+      "mode": "0600",
+      "sha256": "58489c13d40e5e14d10c9b198fa8f2bc5f7fb90afcded364b9082a9e48e01aa6"
+    },
+    "eia_actual": [
+      {
+        "bytes": 126443,
+        "content_type": "text/html; charset=utf-8",
+        "ended_utc": "2026-12-27T17:23:49.013353+00:00",
+        "response_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPC0_SAX_YCUOK_MBBL",
+        "sha256": "2a8ffd653903090d5630b06e259c40a4003417f88ef75e42dabb962f99c2ee09",
+        "source": "inventory",
+        "started_utc": "2026-12-27T17:23:47.764048+00:00",
+        "status": 200,
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPC0_SAX_YCUOK_MBBL"
+      }
+    ],
+    "official_alias_metadata": [
+      {
+        "date": "2015-08-25",
+        "url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2015/futures/petroleum_sf082515.htm",
+        "label": "CRUDE OIL, LIGHT SWEET - NEW YORK MERCANTILE EXCHANGE",
+        "code": "067651",
+        "type": "Futures Only",
+        "unit": "1,000 barrels"
+      },
+      {
+        "date": "2024-12-03",
+        "url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2024/futures/petroleum_sf120324.htm",
+        "label": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+        "code": "067651",
+        "type": "Futures Only",
+        "unit": "1,000 barrels"
+      },
+      {
+        "date": "2025-05-20",
+        "url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2025/futures/petroleum_sf052025.htm",
+        "label": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+        "code": "067651",
+        "type": "Futures Only",
+        "unit": "1,000 barrels"
+      }
+    ],
+    "prior_hold_commit": "39518c0474566c0d84bc8a2cf624e86b4b9e6c34",
+    "prior_identity_diagnostic": "9a327b8417c67dd231b43f7ab831387161f511c8",
+    "prior_custody": "4ecbf99bdddd2429d3e640fe7211586b7c3fefef"
+  },
+  "independent_readback": {
+    "fixed_r1_files": 6,
+    "fixed_old_files": 7,
+    "pre_result_exact": 3,
+    "scientific_source_functions_exact": [
+      "Tables",
+      "inventory",
+      "days",
+      "panel",
+      "fit",
+      "aggregate",
+      "NoRedirect"
+    ],
+    "aggregate_bytes": 3017,
+    "calendar_and_aggregate": {
+      "n": 729,
+      "drop": {
+        "BOUNDARY": 6,
+        "EXCLUSION": 63
+      },
+      "annual": {
+        "2012": 47,
+        "2013": 38,
+        "2014": 51,
+        "2015": 52,
+        "2016": 53,
+        "2017": 52,
+        "2018": 50,
+        "2019": 33,
+        "2020": 52,
+        "2021": 53,
+        "2022": 52,
+        "2023": 37,
+        "2024": 52,
+        "2025": 38
+      },
+      "blocks": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        4,
+        7,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        0,
+        0
+      ],
+      "training": 376,
+      "mae": {
+        "augmented": 1203.4754282366432,
+        "baseline": 1198.3360634313938,
+        "persistence": 1628.9894366197184,
+        "zero": 1141.2640845070423
+      },
+      "delta": -5.139364805249443,
+      "relative": -0.004288750845512443,
+      "threshold": 59.91680317156969,
+      "verdict": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE",
+      "ci": [
+        -15.524765303669449,
+        4.55393925031528
+      ],
+      "block_match": true,
+      "years_match": true
+    },
+    "author_bootstrap_draws": 2000,
+    "author_bootstrap_ci": [
+      -15.524765303669449,
+      4.55393925031528
+    ],
+    "not_recomputed": [
+      "private source numerical values or labels",
+      "OLS fit",
+      "individual bootstrap draws"
+    ],
+    "method": "Fixed GitHub artifact readback and independent calendar/exclusion/block reconstruction, annual-size weighted summary and original materiality criterion arithmetic; no new calls to CFTC/EIA, original scripts or private data."
+  },
+  "disposition": "X01c-R1：政府公开物理库存变化探索，不是价格。旧原X01c固定guard拒COT_IDENTITY，实际CFTC1/EIA0，未评分；独立身份诊断731个唯一历史报告标签同067651/FutOnly/WTI-PHYSICAL，旧/新NYMEX描述名527/204，基于三期官方打印报告同代码、单位1,000 barrels、Futures Only窄别名修复，非不同市场合并或恒定经济身份。R1新事前固定、原Tables/inventory/days/panel/fit/aggregate/NoRedirect逐字不变，13个作者toy控制、实际原COT102861B固定SHA、COT0GET/EIA1GET官方HTML126443B、原失败不覆盖。2012–2019固定训练376，2020–2025评价284，729周五日历锚点减边界6/排除63，25块23非空，逐年52/53/52/37/52/38；独立只读重新计算日历与留存聚合全部一致。四库存日期F−35,F−28,F,F+7；最晚COT标签≤F−24且年龄≤31；各排除窗全跨度检查，无填充。固定OLS baseline MAE1198.33606343，augmented1203.47542824，zero change1141.26408451（优于两OLS），persistence1628.98943662；MAE(B)−MAE(A)−5.13936481，relative−.00428875085，作者2000块bootstrap 95%区间[−15.52476530,4.55393925]跨0且上界<原5%材料阈值59.91680317，原NOT_SUPPORTED_MATERIAL_DESCRIPTIVE成立；不是统计确定的负效应或因果结论。首次实际科学计算而非恢复旧实验评分，不重跑。",
+  "retained_gaps": [
+    "原身份guard的HOLD是来源验证失败，不是第二组科研数据或金融反例，继续保留原CFTC1/EIA0与原始记录。R1只变来源窄身份匹配和精确COT复用/EIA单GET；未改科学阈值或方法。官方历史打印报告证据为已归档的独立读回，不为本次另发GET；名称与代码匹配不保证合约构成或经济机制恒定。",
+    "源CFTC报告日期与EIA周标签不是真实首次发布时间，历史发布与修订vintage未知；24–31天lag和广泛排除不能证明准时可用。当前修订历史按日期切分只作探索，后段非独立前瞻，不能称正式OOS，原冻结窗未接触。",
+    "独立核验固定源与证据哈希、日历和年度/块覆盖、MAE加权、差额及材料阈值；没有私有输入数值、逐条目标、OLS系数/残差或bootstrap draws，OLS/区间仅原作者实际计算，不声称独立复算。区间含0，单一模型/实体/时期；没有统计全称或因果结论。",
+    "仅CFTC及EIA自有政府调查源，Refinitiv价格路由仍HOLD，无重新获取、二次数据传输、价格收益、策略、交易/账户、真实成本、NAV或正式资格。EIA全系列私有HTML有2026等窗外月份（105），源数字解析前跳过，不能把完整响应包含记录说成科研读取。"
+  ],
+  "engineering_next": "复用既有源入录精确身份、已知/有效时点和成熟标签边界，保持参考/物理统计与交易价格不同角色。原HOLD保留，既有R1负例不复跑、不重搜；如以后有合法独立新数据和真实发布版本证据，才在相同研究问题另固定比较。当前结果不纳入策略资格，不新增治理或交易路径。",
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Independent scoped cold PASS for artifact, source equivalence, calendar and summary arithmetic; actual OLS/bootstrap and source parsing author evidence only; original negative materiality correct.",
+  "new_asset_content_hash": "352e0b1831bc44ae3810862a144b60accc5f00ef5d3525fb83b966c82b70273e"
+}

@@ -247,6 +247,13 @@
       "evidence_file": "experiments/x06g-relative-reference-allocation-20261227/evidence-delta.json",
       "evidence_sha256": "8821a4b1339c49ae722039b02cc1be9fb3be2f42724a693d1c86de1c9f1a6a35",
       "result_commit": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7"
+    },
+    {
+      "asset_file": "experiments/x01c-r1-physical-inventory-lag-20261227/asset-delta.jsonl",
+      "asset_sha256": "6f48856314747630414227b653233740019effc74b1269c8d434db13e3a93454",
+      "evidence_file": "experiments/x01c-r1-physical-inventory-lag-20261227/evidence-delta.json",
+      "evidence_sha256": "2a1687a4d66045eeddfcd310bb18d2a4d6eaf10b3fcbeaca604b40325f148748",
+      "result_commit": "5c3d16016ba7f849001a68644f386f1da0549dcc"
     }
   ],
   "limits": [
