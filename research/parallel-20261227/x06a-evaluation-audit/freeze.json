@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_X06A_POSTHOC_TRACE_AUDIT_FREEZE",
+  "status": "FROZEN_BEFORE_AUDIT",
+  "code_sha256": "91ed73bc3d12905048d7b23643709b83465f41f2b731c277091428361ac22180",
+  "numpy_version": "2.3.5",
+  "source_sha256": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
+  "result_sha256": "c6bff4764b7ce9246c2b634706be9aa3bfaf06f16125497a7773b4f3fdd49386",
+  "original_freeze_commit": "ebcd5291b725ea637593a83132374ccb9cebcfe1",
+  "original_result_commit": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+  "scope": "post hoc descriptive audit of existing pure synthetic trace only; all 64 world-replicas×4 arms, source original unchanged; original X06a joint hypothesis not supported, cannot reinterpret or tune primary",
+  "truth_definition": "existing experiment.py exact validated AST interpretation on fixed 125 point integer grid, packed-bit identity; known oracle tables; cache each canonical validated AST once",
+  "stage_metrics": [
+    "all valid proposed unique truth classes P",
+    "accepted first representative per recorded development behavior hash D",
+    "final retained classes R",
+    "P/D/R exact oracle intersections, separate class losses P−D and D−R",
+    "duplicate development behavior whose grid truth differs from first accepted representative: attempts, distinct hash×truth pairs, groups, oracle group×truth pairs",
+    "replica metrics and means per world/arm; no independent-arm inference"
+  ],
+  "negative_boundaries": [
+    "NULL matches coincidental not planted economic mechanism",
+    "finite exact truth table not utility, independent mechanism, profitable strategy, or qualification",
+    "dedup lost class only if not elsewhere accepted; retention loss conditional on historical accepted pool, not counterfactual economic value",
+    "same recorded hash versus different grid truth not proof of SHA collision or reconstruction of original trajectory",
+    "no new DGP, data, search, score, deployment, costs or OOS; no forced outcome"
+  ],
+  "execution": "default structure only; after exact fixed commit/readback explicit --execute, --source pinned X06a code, --result exact trace, --freeze + --freeze-sha256 PIN, --output fresh file; output aggregate counts and replica counts only"
+}
