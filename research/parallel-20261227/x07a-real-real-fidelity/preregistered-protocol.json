@@ -1,0 +1,73 @@
+{
+  "schema": "DF_FR_X07A_REAL_REAL_FIDELITY_PROTOCOL_V1",
+  "id": "X07a",
+  "status": "PREREGISTERED_BEFORE_RESTORATION_OR_NEW_COMPUTATION",
+  "scope": "Private noncommercial historical descriptive comparison only; no strategy, predictor fit, economic efficacy, qualification, OOS, model training or portfolio execution. Independent Stage B research-only, no ESA; no Stage A frozen rows.",
+  "source_basis": {
+    "owner_scope_blob": "d084ee6abaaf11f8cc765bd6fea9640fbbb0f6c4",
+    "research_parent": "d7cd20ffb143b2d7b4fd18e68a71d5ab74982e58",
+    "original_receipt": "research/mrl-01c-20261226/freeze.json",
+    "original_freeze_blob": "c570cf113f9f84db0f77adb40b62b5a96150cb93",
+    "provider": "Coin Metrics, Inc.",
+    "commit": "f1a36afb962731c387bb03982758ab0103063da5",
+    "license": "CC BY-NC 4.0",
+    "license_blob": "f8f2af023ec95cb746dd08ec624c4c147b375af9",
+    "assets": [
+      {
+        "id": "BTC",
+        "source": "csv/btc.csv",
+        "bytes": 2482497,
+        "git_blob": "5e50f336d268e1f3a38e9885b5aaef36de529700",
+        "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+      },
+      {
+        "id": "ETH",
+        "source": "csv/eth.csv",
+        "bytes": 2121732,
+        "git_blob": "d8e4f389b37626f432a923805e5cc5fa2ad5490b",
+        "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc"
+      }
+    ],
+    "restoration": "Only exact prior official bytes from pinned source if missing; isolated private files, verify byte length, Git blob and SHA256 before any CSV parse. No latest/other source, no additional assets/windows, no raw output.",
+    "source_semantics": "PriceUSD daily composite reference close; not executable exchange price. Original date label d is day-ending reference, vintage fixed, actual first availability/published-time UNKNOWN. No timing or prediction claim."
+  },
+  "scientific_question": "Can ranking two actual historical reference comparison blocks by normalized marginal-return fidelity disagree materially with ranking by temporal dependence fidelity? This is an observable real-real reference for future synthetic-generator evaluation, not a generator calibration or acceptance.",
+  "prior_evidence": [
+    "R06 E03 real-real reference and fixed scale; R35 disjoint-block variability and separate marginal/temporal dimensions; R36 synthetic marginal-dependence failure; X07 existing V2/history and FSR08 transfer limits; X06/SR03 already evaluate synthetic generation/selection and must not be repeated.",
+    "MRL01A/B/C measured rolling vs expanding forecast losses; this uses neither forecasting nor those scores, and does not repeat X02a/b/c or ECB reference analyses."
+  ],
+  "data_design": {
+    "columns": [
+      "time",
+      "PriceUSD"
+    ],
+    "date_bounds": "Read only matched previous/current closes from 2017-01-01 through 2025-12-31 inclusive; ignore all other rows without numeric price parsing. Require exact daily continuous unique dates, finite positive PriceUSD, no imputation.",
+    "returns": "r[d]=log(P[d])-log(P[d-1]), indexed by close date d; Jan1 2017 has no earlier ETH value in the declared range, so each asset scale uses common Jan2–Dec31 2017 (364 returns).",
+    "scale": "m_asset = median(abs(r[d])) in fixed 2017 calibration dates. Require finite positive m; no refitting or per-block normalization. Compute x=r/m. Do not disclose m.",
+    "evaluation_blocks": "For years 2018..2025 inclusive, take 4 disjoint consecutive 90-return blocks starting Jan1 anchored by date, i.e. day indices [0,89], [90,179], [180,269], [270,359]; remainder 5 or 6 dates unused. Jan1 return uses prior Dec31 close. Each block exactly 90 nonmissing returns.",
+    "anchor_comparators": "48 anchors = 8 years x 2 assets x 3 first blocks. A = same asset next 90-return block in same calendar year; B = other asset same 90-return calendar start. Both exactly 90 values; matched 2x48 comparisons per metric, no tuning, search, or repeated scoring. A/B may be dependent due shared markets and overlapping use across anchors; no independence claim."
+  },
+  "metrics": {
+    "marginal": "W1 empirical = sum(abs(sorted(anchor)[i]-sorted(comparator)[i]))/90.",
+    "temporal": "For each x, Pearson lag1 correlation of abs(x[:-1]), abs(x[1:]); each vector length89. Distance = abs(rho_anchor-rho_comparator). Zero variance makes the anchor incomparable, recorded explicitly.",
+    "tie": "Fixed absolute tolerance 1e-12 in each metric (normalized W1 and correlation-distance units); if |A-B|<=tol for either, tie; classify no direction and exclude from comparable count. No tuning.",
+    "direction": "Let signs sW=sign(W_A-W_B), sT=sign(T_A-T_B), with ties removed. Opposite nonzero signs indicate ranking discordance; report 2x2 sign counts, tie/invalid counts, fraction discordant among comparable.",
+    "numeric_checks": "Use Python finite binary64, math.fsum for mean/covariance, Pearson explicitly; exact self-comparison zero for each valid anchor; no re-evaluation on alternative dates. Independent cold audit of aggregate arithmetic; if any missing input, invalid date/duplicate/nonfinite/nonpositive price, or source mismatch, HOLD."
+  },
+  "decision": {
+    "primary": "At least 40/48 comparable anchors AND discordance_fraction >= 1/3 supports descriptively material rank conflict IN THESE fixed historical comparisons. At least40 and fraction <1/3 does not support predeclared conflict frequency. Fewer40 => UNKNOWN. This is predeclared descriptive threshold, not a p-value, population inference, or numerical economic gate.",
+    "secondary": "Report aggregate mean distances A/B for W1 and A/B for temporal each year and asset plus total, counts of comparable/tie/invalid and paired direction cell counts; never publish dates/values of individual returns, price, m, or raw CSV.",
+    "limits": [
+      "Matched size does not imply independent anchors; same-calendar assets correlated, adjacent blocks reused, no inferential interval or p-value.",
+      "Observed comparison ordering may be context-dependent; no standardized generator score, acceptance tolerance, cross-venue calibration, real fill, market causality or strategy recommendation.",
+      "Old exposed development history, not independent OOS, no new market window, cutoff before Stage A frozen 2026-12-27 01Z–2027-01-03 01Z.",
+      "A real-real variability measurement does not prove acceptable realism. Use both dimensions separately as a future benchmark, not aggregate discriminator or selection criterion. Negative or inconclusive result retained without retuning."
+    ]
+  },
+  "outputs": [
+    "preregistered-protocol.json (this fixed source)",
+    "x07a.py (no private paths or raw data)",
+    "aggregate-only result JSON and source/hash receipt; attribution Coin Metrics, Inc, CC BY-NC4.0, modifications and no endorsement; no original raw upload."
+  ],
+  "budget": "One finite CPU read-only pass, stdlib, no external package, no account, no new fee. Only pinned source restoration, no new market requests/other versions. No formal URA change until actual cold audit; existing PRD/strategy pools unchanged."
+}
