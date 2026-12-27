@@ -1,0 +1,53 @@
+{
+  "accounting": {
+    "capital_minor_units": 0,
+    "currency": "NONE",
+    "policy_version": "NOT_APPLICABLE"
+  },
+  "adapter": "synthetic_receipt_v1",
+  "branch": "B",
+  "budget": {
+    "max_rows": 10,
+    "max_workers": 1
+  },
+  "decision_at": "2000-01-01T00:10:00Z",
+  "experiment_id": "W0-fixture-acceptance",
+  "market": {
+    "id": "SYNTHETIC.TWO",
+    "rule_version": "fixture-v1",
+    "timeframe_seconds": 300
+  },
+  "rows": [
+    {
+      "available_time": "2000-01-01T00:00:04Z",
+      "event_time": "2000-01-01T00:00:00Z",
+      "value": 12
+    },
+    {
+      "available_time": "2000-01-01T00:05:03Z",
+      "event_time": "2000-01-01T00:05:00Z",
+      "value": -8
+    }
+  ],
+  "run_id": "beta",
+  "schema": "df-fr/runspec/v0.1",
+  "scope": "synthetic_fixture",
+  "seed": 21,
+  "source": {
+    "classification": "SYNTHETIC_FIXTURE",
+    "effective_at": "1999-12-31T23:00:00Z",
+    "id": "fixture-beta",
+    "sha256": "2c29a83bcdafd8fe979f61e79b169f8adad30b179544bcf3fc329f89938bd270"
+  },
+  "strategy": {
+    "feature_version": "NOT_APPLICABLE",
+    "id": "NOT_APPLICABLE",
+    "model_version": "NOT_APPLICABLE",
+    "state_version": "NOT_APPLICABLE",
+    "version": "NOT_APPLICABLE"
+  },
+  "window": {
+    "end": "2000-01-01T00:09:00Z",
+    "start": "2000-01-01T00:00:00Z"
+  }
+}

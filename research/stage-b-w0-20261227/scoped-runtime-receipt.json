@@ -1,0 +1,57 @@
+{
+  "schema": "DF_FR_STAGE_B_W0_SCOPED_RECEIPT",
+  "status": "PASS_SCOPED_SYNTHETIC_ONLY",
+  "baseline": "027538412b76330fb19f76606f45f55a43b39f24",
+  "stage_A": "HOLD_NOT_FORMALLY_ACCEPTED",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "runtime": "Python 3.12.16",
+  "build_tools": {
+    "pip": "26.3",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "offline_wheel_sha256": "103408dcd6e41b99f42257f54c2f72f8a0afc06d915bc566a6c366576804ce4e",
+  "isolated_install_distributions": [
+    "df-fr-runtime==0.1.0"
+  ],
+  "actual_tests": {
+    "passed": 25,
+    "failed": 0,
+    "seconds": 2.771,
+    "positive_fixtures": [
+      {
+        "id": "alpha",
+        "rows": 3,
+        "sum": 13,
+        "min": -3,
+        "max": 9,
+        "stdout_sha256": "b5f43eee7648a14a996b30c727bea383ac2d3a2bd1c6d4b58a0ea47d8c62e8bb"
+      },
+      {
+        "id": "beta",
+        "rows": 2,
+        "sum": 4,
+        "min": -8,
+        "max": 12,
+        "stdout_sha256": "9fa4a5e9bce54bc7592d0c55978500d7100792748e21561e718c7ea01e6e0b3c"
+      }
+    ],
+    "separate_repeat_stdout_exact": true
+  },
+  "independent_review": {
+    "architecture": "actual fixed prior source/dep/code reviewed; no test reruns",
+    "cold": "actual source CLI run both positives independent hash and seven new refusal controls; scoped PASS; independent wheel build NOT_RUN due read-only environment"
+  },
+  "limits": [
+    "synthetic adapter only; no real market, actual strategy, financial ledger, wall time guarantee, trusted source or authoritative time",
+    "existing fast/native and fixed programmatic backend NOT_INTEGRATED",
+    "3.13 and Windows NOT_TESTED",
+    "W1 durable storage next"
+  ],
+  "no_OOS_read": true,
+  "no_prior_experiment_reruns": true,
+  "no_new_search": true,
+  "real_orders": 0,
+  "new_fees": 0
+}
