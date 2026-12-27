@@ -1,0 +1,37 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_SYNTHETIC_INCREMENT_COMPLETE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "56ef571e06ddac29141280df219121a5b40a79b4",
+  "experiment_id": "X05",
+  "base_assets": [
+    "URA-R19-1",
+    "URA-R19-2",
+    "URA-R32-1",
+    "URA-R32-2",
+    "URA-FSR03-2",
+    "URA-BSR06-2",
+    "URA-BSR06-3",
+    "URA-BSR06-4"
+  ],
+  "new_asset_id": "URA-X05-20261227-1",
+  "new_asset_content_hash": "29bc33cc367ba83a73115bfab0468432f70931cc03b00b5105d1b6300bba4a78",
+  "new_source_result_ref": "git:blob:14efee639e478f473788d6c89f7b531c18ce6d81",
+  "raw_result_sha256": "ae3fcce70449aaedcc6af5e544deacd38e96c4493380944546e9236816ac2bf9",
+  "new_evidence_role": "synthetic_observation_research_only",
+  "disposition": "fixed terminal Holm supported in two bounded comparison worlds relative to repeated unadjusted-time Holm; e-process joint condition not met due power loss; Gaussian AR1 low absolute power, e applicability refused",
+  "retained_gaps": [
+    "real unknown covariance and dependence",
+    "new time block independent inference",
+    "complete adaptive family growth, delayed feedback, stop history",
+    "not a universal strategy efficacy or production governance validation"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "independent fixed source/actual local result hash, mathematical code review, aggregate count and paired interval arithmetic; no fresh rerun or raw flags available"
+}
