@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-27T00:27:18.400Z",
+  "updated_utc": "2026-12-27T00:37:00.307Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -680,6 +680,12 @@
       "ref": "ef28fb61c31908d1f7cddb16cf3050fe030b9142",
       "path": "research/stage-a-convergence-20261227/original-nine-gate-final-convergence-evidence-matrix.json",
       "scope": "Nine existing criteria plus actual minimum zero-candidate Amendment loop read from pinned receipts; no formal accept, identifies actual time/market scope dependencies; reuse completed backend, native and controls."
+    },
+    {
+      "name": "Matched native cold pass; host session interruption",
+      "ref": "dfe283e148f494e669a9539c1cabafbe45926c66",
+      "path": "research/stage-a-convergence-20261227/matched-native-benchmark-interrupted-receipt.json",
+      "scope": "100/100 single-worker cold in 624.59s incl 53,218 independent checks; 12/100 second pass intact, no final summary; full matched speedup and formal M7/M8 HOLD."
     }
   ],
   "active": [
@@ -766,17 +772,18 @@
     },
     {
       "name": "Matched native 100 task full 1/2/4 cold/warm",
-      "status": "ACTUAL_RUNNING_1_COLD",
+      "status": "PARTIAL_HOLD_SESSION_DISCONNECTED",
       "freeze_ref": "4afc72de526de889e86cdd24a080cdf42375afea",
       "runner_ref": "cfc3432bac776e8bd52ae05f4a64a58ff5a5cb8e",
-      "start_ref": "0d0d904c23512a693f29e33ab396c88a14c5d3d3"
+      "start_ref": "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
+      "partial_ref": "dfe283e148f494e669a9539c1cabafbe45926c66"
     }
   ],
   "formal": {
     "full_stage_A": "HOLD",
     "stage_B": "NOT_RUN",
     "stage_C": "NOT_AUTHORIZED",
-    "M7_M8": "NUMERIC_100_TASK_100K_15MIN_SCOPED; SEQUENTIAL_736S_AND_CATALOG_FOUR_PROCESS_544S_EXACT; FORMAL_HOLD_HISTORICAL_RULES_MATCHED_COLD_WARM_PARALLEL; ACTUAL_MATCHED_FULL_PANEL_RUNNING_NOT_RESULT; recovered exact catalog, fixed full independent accounting and actual file cache residency planned.",
+    "M7_M8": "SCOPED single cold matched 100 tasks/12,080,400 callbacks in 624.59s including audit; 12 second-pass records preserved, session disconnected. 4-worker matched repetitions and speedup UNKNOWN; formal HOLD.",
     "strategy_eligible": 0,
     "real_orders": 0,
     "remaining_specific": {
