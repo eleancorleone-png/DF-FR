@@ -1,0 +1,154 @@
+{
+  "status": "ACTUAL_OWNER_SEVEN_DOMAIN_DYNAMIC_READ_MODEL_SCOPED_PASS",
+  "projection_code_ref": "ba7725300ece730bba95f233daaebddbfd0c1160",
+  "prior_actual_bridge_ref": "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
+  "prior_metric_projection_ref": "9a742af8c7c2618c51e9908ebc8213d804b7e532",
+  "source_refs": [
+    {
+      "name": "annual",
+      "commit": "6573003b58e116e870ecd6420745fba1c1d3ab80",
+      "blob": "245928db5d304e072ef7fe6907459eae4646a67d",
+      "path": "research/stage-a-convergence-20261226/kraken-annual-coverage-summary.json"
+    },
+    {
+      "name": "backend",
+      "commit": "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+      "blob": "10a3c723c99b16e98571982b4d071b99f0ad6ac8",
+      "path": "research/stage-a-convergence-20261227/programmatic-backend-integration-receipt.json"
+    },
+    {
+      "name": "metrics",
+      "commit": "9a742af8c7c2618c51e9908ebc8213d804b7e532",
+      "blob": "e3bd8a615375ff3d2d2d55ebb00cea32b4690f43",
+      "path": "research/stage-a-convergence-20261227/owner-dynamic-metric-projection-receipt.json"
+    },
+    {
+      "name": "historical",
+      "commit": "3d0304864bf4bf75cb63463f78a8bc1a89cca782",
+      "blob": "e045eb35edff11cf3d1fda4d6627b1016f9845fe",
+      "path": "research/stage-a-convergence-20261227/historical-declared-scope-final-audit.json"
+    },
+    {
+      "name": "perf",
+      "commit": "8d3737812c91baac04c84ebabb7f607c9461f1c0",
+      "blob": "02edd13b45aa2fa9482806d4358347448de97199",
+      "path": "research/stage-a-convergence-20261227/matched-native-full-eight-pass-final-receipt.json"
+    },
+    {
+      "name": "fast",
+      "commit": "be73c0212dcc602a603d8818779ae25fa9f3bb37",
+      "blob": "699801800710421b6fcfe305f7f4e76511cf87b4",
+      "path": "research/stage-a-convergence-20261227/matched-fast-cold-warm-final-receipt.json"
+    },
+    {
+      "name": "gap",
+      "commit": "d6b2bc7089a6a7440669c5ee84e108c91f5d8f27",
+      "blob": "dd2ba929e704abefcd31e99174bd0070545d2d9d",
+      "path": "research/stage-a-convergence-20261226/current-gap-map.json"
+    },
+    {
+      "name": "controls",
+      "commit": "8ab0beedeb6ffdf1ac1e26c75b42ab9525800a5f",
+      "blob": "79b816817f4107a4ad572718a9a4428e01838b60",
+      "path": "research/stage-a-convergence-20261227/programmatic-negative-control-actual-receipt.json"
+    },
+    {
+      "name": "oos",
+      "commit": "e154cd3d86ff79d0166f7c0147ee256591e33322",
+      "blob": "ced55ca202d368d3b2ddaa101f854f273d6edf76",
+      "path": "research/stage-a-convergence-20261227/frozen-strategy-oos-20270103-plan.json"
+    },
+    {
+      "name": "bridge",
+      "commit": "66f398b3fbf1c54cce34f5ff5e3700caa4a255aa",
+      "blob": "fad47971b3698e243b375a9c0c4343e724027252",
+      "path": "research/stage-a-convergence-20261227/owner-real-backend-bridge-receipt.json"
+    }
+  ],
+  "local_validation": {
+    "actual_sqlite_checks": 23,
+    "expected_revision_digests": [
+      "21d57dd8c75f012931a3da7d43532d3a5a63170c8c7d828c2260d0003fbce5b6",
+      "a4de62cda9f5891bc88ee438cdd541acd935a805bf41139bdf77ef5fc0ed521c"
+    ],
+    "reopen_exact": true,
+    "past_version_exact": true,
+    "visitor_write_denied": true,
+    "missing_identity_read_denied": true,
+    "duplicate_replay_same": true,
+    "conflict_rejected": true,
+    "unavailable_database_503": true,
+    "prior_metric_and_bridge_tests": "PASS"
+  },
+  "deployment": {
+    "same_existing_private_site": true,
+    "version": 5,
+    "owner_only": true,
+    "external_viewers": 0,
+    "worker_sha256": "af70e5666bea07c77f1f3a5ec2c4128381310298addd8881349a47f38a4fe9ba",
+    "raw_market_rows_uploaded": 0
+  },
+  "actual_service_sync": {
+    "first": {
+      "status": "HTTP_200_SYNCED",
+      "rows": 43,
+      "digest": "21d57dd8c75f012931a3da7d43532d3a5a63170c8c7d828c2260d0003fbce5b6",
+      "unauthenticated_get_http": 401
+    },
+    "second": {
+      "status": "HTTP_200_SYNCED",
+      "rows": 56,
+      "digest": "a4de62cda9f5891bc88ee438cdd541acd935a805bf41139bdf77ef5fc0ed521c",
+      "preflight_same_deployment_401_already_verified": true,
+      "two_preflight_get_transport_timeouts_before_post": true,
+      "actual_authorized_post_attempts": 1
+    },
+    "both_server_digests_exact": true
+  },
+  "actual_owner_browser": {
+    "identity_bound": true,
+    "initial_private_toolbar_observed": true,
+    "first_domain_rows": [
+      8,
+      5,
+      7,
+      7,
+      5,
+      6,
+      5
+    ],
+    "second_domain_rows": [
+      10,
+      5,
+      7,
+      9,
+      11,
+      9,
+      5
+    ],
+    "refresh_observed": true,
+    "search_precision_matching_rows": 5,
+    "old_revision_rows": 43,
+    "latest_revision_rows": 56,
+    "reopen_latest_exact": true,
+    "source_links": 56,
+    "prior_metric_rows": 64,
+    "prior_actual_backend_complete_records": 4,
+    "prior_synthetic_complete_cursor": 32,
+    "prior_synthetic_terminate_cursor": 1,
+    "desktop_width": 1363,
+    "desktop_scroll_width": 1348
+  },
+  "private_archive": {
+    "bytes": 71149,
+    "sha256": "c825796ef5a78d93fb626f0f6453e2c295f81a69aceba826c567648173e13193",
+    "restored_exact": true
+  },
+  "remaining": "Physical handset v5 not yet verified; hosted overview actual backend disconnect not forced (actual local SQLite unavailable DB/read 503, prior active backend stale handling). Formal seven-domain full PRD record coverage, declared market and independent OOS remain limited. No new strategy simulation; programmatic read model of pinned aggregate receipts, not hand-filled statistics; output current read vs archive time explicit.",
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "qualified_strategies": 0,
+  "real_orders": 0,
+  "raw_rows_public": 0
+}
