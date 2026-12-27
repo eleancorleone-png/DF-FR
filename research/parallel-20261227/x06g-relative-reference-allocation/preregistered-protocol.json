@@ -1,0 +1,81 @@
+{
+  "id": "X06g-relative-reference-allocation-fixed",
+  "purpose": "New scoped historical explorative test of allocation across two assets under constant total exposure, not a repeat of per-asset timing or market regime gating, and not strategy qualification or actionable investment recommendation.",
+  "source": {
+    "repo": "coinmetrics/data",
+    "commit": "f1a36afb962731c387bb03982758ab0103063da5",
+    "license_blob": "f8f2af023ec95cb746dd08ec624c4c147b375af9",
+    "license": "CC BY-NC 4.0; Coin Metrics, Inc.; personal noncommercial; private input, results aggregated",
+    "files": {
+      "BTC": {
+        "bytes": 2482497,
+        "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+        "blob": "5e50f336d268e1f3a38e9885b5aaef36de529700"
+      },
+      "ETH": {
+        "bytes": 2121732,
+        "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+        "blob": "d8e4f389b37626f432a923805e5cc5fa2ad5490b"
+      }
+    },
+    "parser_pins": {
+      "x06d_driver": "534b3bdc89deb9a6ccc85c48484fbd9008fa4f38e480887cb288bc15bc524975",
+      "x07a": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc"
+    },
+    "source_kind": "daily PriceUSD reference composite; not execution benchmark; original first publication vintage unknown. Same history previously seen; no independent OOS.",
+    "data_range": [
+      "2017-01-01",
+      "2025-12-31"
+    ]
+  },
+  "sample": {
+    "scored_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "development_seen": [
+      2018,
+      2022
+    ],
+    "comparison_seen": [
+      2023,
+      2025
+    ],
+    "strictly_before_A_freeze": true,
+    "one_pass_no_retuning": true
+  },
+  "arms": {
+    "RELATIVE": {
+      "weights": "0.75 to higher cumulative log returns over t-21..t-2 inclusive (20 calendar observations), 0.25 lower; tie .5/.5"
+    },
+    "REVERSE": "opposite weights, tie .5/.5",
+    "EQUAL": "0.5/0.5",
+    "RANDOM_BLOCK": "sha256(UTF-8 'X06g-20261228:'+floor((t-2018-01-01).days/20) decimal) first digest byte parity: even BTC .75 else BTC .25; fixed single random diagnostic",
+    "CASH": "0/0",
+    "BTC_ONLY": "1/0 diagnostic",
+    "ETH_ONLY": "0/1 diagnostic"
+  },
+  "scoring": {
+    "gross": "weighted sum of same-date reference daily log changes; additively accumulated proxy, not self-financing account NAV",
+    "turnover": "sum abs changes in both weights from previous plus cash-to-first and last-to-cash separate each calendar year",
+    "fee_per_unit_turnover": [
+      0.0005,
+      0.001,
+      0.0025
+    ],
+    "primary_fee": 0.0025,
+    "annual_net": "gross minus fee times turnover",
+    "drawdown": "-expm1(min(cumulative net log proxy - running max)), including initial cash and exit costs",
+    "primary": "RELATIVE minus EQUAL mean annual net_log_proxy across all 8 years >=0.01 AND max annual drawdown_proxy(RELATIVE) - max annual drawdown_proxy(EQUAL) <=0.05",
+    "secondary": "paired per-year deltas and positive counts, two previously seen temporal segments, reverse/random/cash/BTC/ETH diagnostics and lower costs; no choose-best, no inference that random baseline distribution is sampled; all results retained."
+  },
+  "limits": [
+    "Old source reference composite no actual fill/liquidity/fees/availability. No financial qualification or live execution. No private raw rows published; no future/frozen data read. No actual external GET. No new search, no model, no fee. Stop if pin, date coverage, source or actual original path cannot be verified. No retries or source replacement."
+  ]
+}
