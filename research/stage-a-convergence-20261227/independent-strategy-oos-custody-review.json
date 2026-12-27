@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_INDEPENDENT_OOS_CUSTODY_COLD_REVIEW",
+  "status": "NO_PROVEN_INDEPENDENT_UNTOUCHED_OLD_STRATEGY_SAMPLE",
+  "reviewed": [
+    "1b4f325027f42860216e52c81bb210ceac91bb21",
+    "2c04d0a261201de7b90d0f817d2e7002a999662a",
+    "ab66299e4f7e756b2336c9213f6c932ca16e383d",
+    "6e821d9d4ec3a6f3cfba0a66805efdf9ed208294",
+    "fecc930c312b1a2001cdbf355ec996482cf6baa2",
+    "911e049812edb41ac4bf4335f8922f46452b77c4"
+  ],
+  "findings": {
+    "old_development_grid_points": 1000,
+    "distinct_paths": 943,
+    "eligible": 0,
+    "validation_and_test_not_scored": true,
+    "original_complete_annual_arrays_read_in_dev_runner": true,
+    "physical_independent_holdout_not_demonstrated": true,
+    "old_kraken_64_previously_observed": true,
+    "three_prior_forecasts_scope": "risk prediction / carry component, not strategy OOS; wait full target end"
+  },
+  "decision": "Retain zero candidate development stop. Freeze unchanged existing policies and cash/static controls on independently new prospective time window, do not open old unproven holdout or create winner. One week is a comparison window matching existing experimental week, not new duration gate.",
+  "new_plan_ref": "e154cd3d86ff79d0166f7c0147ee256591e33322",
+  "new_runner_ref": "55dd4448501967592cbb95ace7ce05607c381e67",
+  "formal": {
+    "stage_A": "HOLD",
+    "stage_B": "NOT_RUN",
+    "stage_C": "NOT_AUTHORIZED"
+  }
+}
