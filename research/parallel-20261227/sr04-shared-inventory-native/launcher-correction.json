@@ -1,0 +1,20 @@
+{
+  "status": "HOLD_LAUNCHER_NO_MAIN_STARTED",
+  "original_launch_exit": 127,
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 60,
+  "stderr_sha256": "3e737f6a9117cec194b02103b357f8668fae9adb86a8a8cd0bf25efab8948548",
+  "exit_bytes": 4,
+  "exit_sha256": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe",
+  "reason": "shell failed to find /usr/bin/time before taskset or Python invoked",
+  "actual_main_invocations": 0,
+  "correction": "only external launcher measurement: stdlib subprocess.run with time.perf_counter and resource.getrusage(RUSAGE_CHILDREN), same taskset CPU0, same interpreter, no native import in launcher, same 4GiB ulimit and thread variables; no changes to experiment inputs or sources; output new names exclusive creation",
+  "preflight": "CPU0 within actual process affinity0–8; CP313.5, resource.RUSAGE_CHILDREN available",
+  "unchanged_source_sha256": {
+    "native_pair": "73586e42af75e3496062b3a58f418845d3e69b47f5a522cfc455bed2921bce54",
+    "literal_oracle": "a05d702966c32a8f472e2c3b2ef3b09196baec8dcb25ca935694d0673244d2ed",
+    "protocol": "bbc9ff233dd11336014c52927d9ad155432bff4ae85a3d6d50879d12a8035f8f"
+  },
+  "authorization": "one outer measurement correction with no actual main attempted; exactly one following native main; actual failure terminal HOLD no re-run"
+}
