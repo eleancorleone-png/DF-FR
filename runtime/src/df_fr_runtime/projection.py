@@ -13,6 +13,7 @@ from .fast_contract import FastSpec
 from .research_evidence import EvidenceSpec,SCOPE as EVIDENCE_SCOPE
 from .research_experiment import ExperimentSpec,SCOPE as EXPERIMENT_SCOPE
 from .research_catalog import CatalogSpec,SCOPE as CATALOG_SCOPE,MINI_SCOPE
+from . import research_projection
 
 class ProjectionError(ValueError):pass
 
@@ -72,13 +73,15 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
                (c.claim_state IN ('CLAIMED','FENCED') AND t.state!='PENDING')''').fetchone()[0]
             if inconsistent:raise ProjectionError('CLAIM_STATE_CONFLICT')
         selected=db.execute('SELECT task_key FROM tasks WHERE task_key>? ORDER BY task_key LIMIT ?', (after or '',limit+1)).fetchall()
-        history=[]
+        history=[];research_details=[]
         for (key,) in selected[:limit]:
             spec,state,result=_load(db,key)
             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
                   'result_sha256':None if result is None else result['result_sha256'],
                   'scope':spec.plan()['scope'] if isinstance(spec,CatalogSpec) else EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+            if research_projection.is_research(spec):
+                research_details.append(research_projection.detail(db,key,spec,state,result,worker))
         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
     source_types={
        'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},
@@ -118,6 +121,9 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
         domains['overview'][2]['label']='已提交任务结果'
         domains['controls'][0]['label']='已领取任务'
         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
+    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks
+    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks))>1:
+        domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
     if historical_path is not None:
         from .historical_archive import read_status
         historic=read_status(historical_path,historical_pin)
@@ -127,13 +133,35 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
         scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+    ura_updates=None
     if ura_root is not None:
-        from .ura_reference import summary
-        ura=summary(ura_root,ura_pin)
+        from .ura_reference import load,_summary
+        m,a,_,p,_,_,d,ura_updates=load(ura_root,ura_pin)
+        ura=_summary(m,a,p,d,ura_pin)
         source_types['ura-reference']={'source_type':'FIXED_PUBLIC_URA_RESEARCH_REFERENCE','manifest_sha256':ura['manifest_sha256'],'delivery_commit':ura['delivery_commit'],'read_at':datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),'scope':ura['scope'],'esa_granted':False,'registry_admission':False}
         domains['research'] += [row('ura-base-assets','URA固定科研引用',ura['base_asset_count'],'ura-reference','项','READ_ONLY'),row('ura-additive-assets','URA增量科研引用',ura['additive_asset_count'],'ura-reference','项','READ_ONLY'),row('ura-experiments','URA固定实验条目',ura['experiment_count'],'ura-reference','项','READ_ONLY')]
         domains['attention'] += [row('ura-execution','URA执行资格','RESEARCH_ONLY_NO_ESA','ura-reference',status='NOT_ENABLED')]
         scope += '_PLUS_SEPARATE_URA_REFERENCE_STATUS'
-    return {'version':'df-fr/runtime-seven-domain/v0.1','runtime_version':__version__,
+    if research_count:
+        for info in research_details:
+            # A separate, bounded current-page reference; not a pinned-Git source or actual trading authority.
+            source_id="rt-"+info["task_key"][:32]
+            if source_id in source_types:raise ProjectionError("RESEARCH_SOURCE_KEY_CONFLICT")
+            info["source"]=source_id
+            info["ura_binding"]=research_projection.bind_ura(info,ura_updates,ura_pin)
+            source_types[source_id]={"source_type":"LOCAL_SQLITE_RESEARCH_TASK","logical_table":"tasks/receipts/fixture_worker_claims",
+                "read_at":stamp,"task_key":info["task_key"],"spec_sha256":info["spec_sha256"],
+                "source_sha256":info["source_sha256"],"result_sha256":info["result_sha256"],"scope":info["scope"],
+                "classification":info["classification"],"receipt_status":info["receipt_status"],
+                "real_execution_authorized":False}
+            if info["ura_binding"]["status"]=="EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE":
+                info["ura_binding"]["source"]="ura-reference"
+        domains["research"] += [row("current-page-research-details","本页科研/工程任务详情",len(research_details),"tasks","项","READ_ONLY"),
+            row("current-page-exact-ura-links","本页精确科研资产引用",sum(x["ura_binding"]["status"]=="EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE" for x in research_details),
+                "ura-reference" if ura_root is not None else "tasks","项","READ_ONLY" if ura_root is not None else "NOT_INITIALIZED")]
+        domains["attention"].append(row("research-receipt-qualification","科研凭证不构成执行资格","RESEARCH_ONLY_NO_ESA","scope",status="NOT_ENABLED"))
+    model={'version':'df-fr/runtime-seven-domain/v0.1','runtime_version':__version__,
             'read_at':stamp,'scope':scope, 'domains':domains,'sources':source_types,
             'task_history':history,'next_cursor':history[-1]['task_key'] if len(selected)>limit else None}
+    if research_count:model["research_task_details"]=research_details
+    return model

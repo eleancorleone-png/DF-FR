@@ -1,0 +1,306 @@
+{
+  "actual_cli_log_sha256": "18f473bb711eb3e0afae7c3049b7c87d4b4d91382effcd18723deedf3bfa2705",
+  "actual_cli_readbacks": [
+    {
+      "db_sha_after": "2167bc064f88db75cc353873b9ddcf7402219493655ce456ef1f2fe1ff6d8e4f",
+      "db_sha_before": "2167bc064f88db75cc353873b9ddcf7402219493655ce456ef1f2fe1ff6d8e4f",
+      "details": [
+        {
+          "classification": "SYNTHETIC_ARCHIVED_AGGREGATES",
+          "experiment_id": "X06a",
+          "result_sha256": "c7e29995eb49a8a3188b6522b003371c8aa3349045d7cd84a68607d7a8841005",
+          "scope": "FIXED_RESEARCH_EVIDENCE_CHECK_ONLY",
+          "state": "COMPLETED",
+          "ura_asset_id": "URA-X06A-20261227-1",
+          "ura_binding_status": "EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE",
+          "worker": {
+            "generation": 1,
+            "state": "COMMITTED"
+          }
+        },
+        {
+          "classification": "EXPOSED_HISTORICAL_ARCHIVED_AGGREGATES",
+          "experiment_id": "X01a",
+          "result_sha256": "4cee58a17ff3217b5926d6e4823a4a4f2563cb0756e4665af0108326b08e5755",
+          "scope": "FIXED_RESEARCH_EVIDENCE_CHECK_ONLY",
+          "state": "COMPLETED",
+          "ura_asset_id": "URA-X01A-20261227-1",
+          "ura_binding_status": "EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE",
+          "worker": {
+            "generation": 1,
+            "state": "COMMITTED"
+          }
+        }
+      ],
+      "exit": 0,
+      "name": "evidence",
+      "output_sha256": "cf393d056ff58a2425c0d61d0e058426ff2f0758012ad7c5475457a808f22aed",
+      "seconds": 0.5008009800000082,
+      "source_count": 8,
+      "stderr": ""
+    },
+    {
+      "db_sha_after": "b9d47a7d37c605e7d1077aa51941e85243c128a33fa4109a8959c481412cd261",
+      "db_sha_before": "b9d47a7d37c605e7d1077aa51941e85243c128a33fa4109a8959c481412cd261",
+      "details": [
+        {
+          "classification": "SYNTHETIC_FIXED_RESEARCH_ONLY",
+          "experiment_id": "KNOWLEDGE_PRIOR_SCALE",
+          "result_sha256": "35246254de083def0ead5ff62af545a281f392fba9fb1149621611e43841a00d",
+          "scope": "FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY",
+          "state": "COMPLETED",
+          "ura_asset_id": "URA-X06-KNOWLEDGE-20261227-1",
+          "ura_binding_status": "EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE",
+          "worker": {
+            "generation": 1,
+            "state": "COMMITTED"
+          }
+        }
+      ],
+      "exit": 0,
+      "name": "experiment",
+      "output_sha256": "a1bb7a2abeba76930f566f5a39b740567a6530593a8b05469314480269b10581",
+      "seconds": 0.5707242180000094,
+      "source_count": 7,
+      "stderr": ""
+    },
+    {
+      "db_sha_after": "c00b23419a8fe53b80293febe462480feafbf579494edca0886d91fce2779b80",
+      "db_sha_before": "c00b23419a8fe53b80293febe462480feafbf579494edca0886d91fce2779b80",
+      "details": [
+        {
+          "classification": "SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY",
+          "experiment_id": "SCALE_PRIOR_CHECK_01",
+          "result_sha256": "f74783bdc3d9c4a91dddc343754e216ea409f86505cb365320836e80aabf5526",
+          "scope": "FIXED_DECLARATIVE_SCALE_PRIOR_ENGINEERING_CHECK",
+          "state": "COMPLETED",
+          "ura_asset_id": null,
+          "ura_binding_status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK",
+          "worker": {
+            "generation": 1,
+            "state": "COMMITTED"
+          }
+        },
+        {
+          "classification": "SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY",
+          "experiment_id": "PROBE_ALPHA",
+          "result_sha256": "885cebbae66d7ff8948341b1339d70bb1bc91ae078d8858cfe27ec5c8832ef13",
+          "scope": "FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE",
+          "state": "COMPLETED",
+          "ura_asset_id": null,
+          "ura_binding_status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK",
+          "worker": {
+            "generation": 1,
+            "state": "COMMITTED"
+          }
+        },
+        {
+          "classification": "SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY",
+          "experiment_id": "PROBE_BETA",
+          "result_sha256": "e44c58ef7e1046e326fa38010eba46cec3f082113e183125480e23a58328bdfe",
+          "scope": "FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE",
+          "state": "COMPLETED",
+          "ura_asset_id": null,
+          "ura_binding_status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK",
+          "worker": {
+            "generation": 1,
+            "state": "COMMITTED"
+          }
+        }
+      ],
+      "exit": 0,
+      "name": "family",
+      "output_sha256": "135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387",
+      "seconds": 0.5112683520000019,
+      "source_count": 9,
+      "stderr": ""
+    }
+  ],
+  "actual_projection_outputs": {
+    "evidence": {
+      "detail_count": 2,
+      "domains": [
+        "arena",
+        "attention",
+        "controls",
+        "market",
+        "overview",
+        "research",
+        "resources"
+      ],
+      "exact_ura_links": 2,
+      "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_RESEARCH_EVIDENCE_PLUS_SEPARATE_URA_REFERENCE_STATUS",
+      "sha256": "cf393d056ff58a2425c0d61d0e058426ff2f0758012ad7c5475457a808f22aed"
+    },
+    "experiment": {
+      "detail_count": 1,
+      "domains": [
+        "arena",
+        "attention",
+        "controls",
+        "market",
+        "overview",
+        "research",
+        "resources"
+      ],
+      "exact_ura_links": 1,
+      "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_PLUS_SEPARATE_URA_REFERENCE_STATUS",
+      "sha256": "a1bb7a2abeba76930f566f5a39b740567a6530593a8b05469314480269b10581"
+    },
+    "family": {
+      "detail_count": 3,
+      "domains": [
+        "arena",
+        "attention",
+        "controls",
+        "market",
+        "overview",
+        "research",
+        "resources"
+      ],
+      "exact_ura_links": 0,
+      "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE_PLUS_SEPARATE_URA_REFERENCE_STATUS",
+      "sha256": "135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387"
+    }
+  },
+  "actual_site_boundary": {
+    "disposition": "No hosted Site change, auth/control expansion, source fabrication, URL exposure, bridge sync or live device test. A separately scoped dynamic read bridge is still required; existing Site remains valid for pinned Stage A snapshots.",
+    "observed_private_v5_overview_validator_sha256": "20dab1e26e0b814416ce08d8cd5e4a5c507803fb52c70bf3201409979d1fe714",
+    "public_old_projection_source": "ba7725300ece730bba95f233daaebddbfd0c1160/research/stage-a-convergence-20261227/project-seven-domain-read-model.py, blob126f56790cdaf3997041d3cacdcc54c27b5a074c",
+    "schema": "Existing hosted overview accepts pinned Git snapshots only: exact top-level scope ACTUAL_PINNED_RESEARCH_READ_MODEL, integer snapshot revision, Git commit/path/blob source records and fixed statuses. Local SQLite details are not valid data for that schema."
+  },
+  "actual_tests": {
+    "actual_cases": [
+      "exact current URA identity and category/source status",
+      "knowledge result pack and engineering separation",
+      "repeated refresh with no-compute sentinels, no original calculation modules imported",
+      "no URA/older actual URA/no exact binding, wrong pin refusal and forged result hash no binding",
+      "pagination same page details",
+      "existing pending/claimed/fenced state on temporary copy only, no new receipt",
+      "legacy seven-domain W0 shape preserved"
+    ],
+    "actual_copies_unchanged": true,
+    "actual_source_DBS_unchanged": true,
+    "installed_tests_passed": 7,
+    "latest_URA_manifest_unchanged": true,
+    "no_compute": true,
+    "observed_tests_note": "Separately executed actual installed CLI tests; 7/7 OK in observed output, duration reported by unittest. No standalone test stdout artifact saved.",
+    "observed_unittest_seconds": 6.797,
+    "tests_sha256": "15ba8a342af2bdda8de835370a93c1edfdde9abbc8f9067fc7e65db2007389c5"
+  },
+  "actual_ura_additive_assets": 10,
+  "actual_ura_base_assets": 118,
+  "base_projection_blob": "7613d56259e749f72ffa03a67c4667a8efa8b9a9",
+  "base_research_head": "a79b625366856117a95c4af3f9426986511b582f",
+  "base_runtime": "0.5.5",
+  "candidate_runtime": "0.5.6",
+  "esa_granted": false,
+  "exact_binding_policy": {
+    "KNOWLEDGE_PRIOR_SCALE": {
+      "aggregate_blob": "2e41a5ccf6d4f3910b6f9c03cd928fe5134a3931",
+      "aggregate_sha256": "dec4574612344ccb753cc1681bc8bdc0cb5069350708283fa532fb485ae9bcc5",
+      "binding": "fixed public result-pack proof 697fff4d867e167dcf630073eb46754393703b39",
+      "proof_blob": "5c83815b907c8ff7f9fdad65897e2a495fc41d97",
+      "result_sha256": "35246254de083def0ead5ff62af545a281f392fba9fb1149621611e43841a00d"
+    },
+    "X01a": "historical exposed aggregate source SHA exact URA identity; first availability UNKNOWN",
+    "X06a": "archived synthetic source SHA exact URA identity",
+    "catalog_engineering": "explicit no research asset binding; no scientific promotion"
+  },
+  "frozen_OOS_read": false,
+  "installed_wheel_sha256": "fa4e3776f2a422d66de55016d11caea9b6eaece1df146209837f9e18be87f15a",
+  "latest_ura_manifest_sha256": "0d90f6684abae8ee4f8e2ecf83ae703c6b0790cdfe81bc1f41bea922490a30f8",
+  "limits": [
+    "Current-page details only; existing task history/pagination, seven domains and control READ_ONLY remain. No raw market rows, strategies, AST traces or stage gate mutation.",
+    "Research receipt and URA link are internally verified local/pinned identities, not authentication against a hostile database or actual market execution.",
+    "No new scientific statistics: copies of existing verified summaries and categorical context only; original receipt oracle may validate stored aggregate arithmetic, not rerun main research.",
+    "Legacy separate historical archive status source preserved, no private market archive opened this round. X01a is previously exposed aggregate description explicitly not independent OOS.",
+    "No new automatic claim execution/control changes, only temporary copied task-state control demonstration using already existing entry points.",
+    "Local installed CLI candidate only. No remote mobile/desktop UI or dynamic production backend proof, no new services or fees, no Stage A/B/C acceptance."
+  ],
+  "new_strategy_search": false,
+  "real_market_requests": 0,
+  "real_orders": 0,
+  "research_reexecuted": false,
+  "retained_packaging_failure": "First receipt-assembly command contained an unterminated local path string; exited before creating patch or receipt. Corrected without repeating research or projection computation.",
+  "runtime_migration_patch_sha256": "94829fdabcb91bae7bb42c654441be8299844695778ee9519c89cc9be3987ed1",
+  "scope": "Existing local seven-domain projection only; typed detail linkage and current pinned URA evidence read side. Not hosted Site deployment or live market/trade/control integration.",
+  "source_changes": {
+    "pyproject.toml": {
+      "after_sha256": "a4ae6a10ef6c212bf18f148646cd009d5c4165f5fd387469ffa33eaecb404edc",
+      "before_sha256": "9789a9ed4279ff1d9191c36ddaa005809f75a2292a636aa1f0dab751cafe4212"
+    },
+    "src/df_fr_runtime/__init__.py": {
+      "after_sha256": "1b9053b8035da69a5b43b6a33cd4a255591be87c1befe848a20f25c047cb1790",
+      "before_sha256": "819020a1cae65e90408ab76f1409ee6f817d2a8e1fbdd40a5e1c8d631c4a3fee"
+    },
+    "src/df_fr_runtime/projection.py": {
+      "after_sha256": "76f437453c0817db9e0f2e7c523c7de1ba801991155607d2d64f066572c6d18c",
+      "before_sha256": "6abc82a3ab5eb9e1c928b38dc24bf8f90ac49db4430eff8da22560e17e137699"
+    },
+    "src/df_fr_runtime/research_projection.py": {
+      "after_sha256": "d20aed149746d095b21bac53314c13706a1055dd2d3bb02821a4a82e85d5747a",
+      "before_sha256": null
+    }
+  },
+  "stage_A_PRD_changed": false,
+  "status": "SCOPED_ACTUAL_READ_ONLY_OWNER_SEVEN_DOMAIN_RESEARCH_PROJECTION_PASS",
+  "unchanged_core": {
+    "catalog_scale_family.py": {
+      "after_sha256": "14817a00d74654ba8cd936a081b30d8bb10fe72693c7e0ef855ad5576bc1b047",
+      "before_sha256": "14817a00d74654ba8cd936a081b30d8bb10fe72693c7e0ef855ad5576bc1b047"
+    },
+    "catalog_scale_family_contract.py": {
+      "after_sha256": "f8d6de44bc03c381823bd8820ca30cb6ac672b737cdd44bec11027f58b0e00fa",
+      "before_sha256": "f8d6de44bc03c381823bd8820ca30cb6ac672b737cdd44bec11027f58b0e00fa"
+    },
+    "cli.py": {
+      "after_sha256": "e714b325ca5b1de1c3a989bda53e3e127584af48a1db1c3d0dd3832ef6f9b491",
+      "before_sha256": "e714b325ca5b1de1c3a989bda53e3e127584af48a1db1c3d0dd3832ef6f9b491"
+    },
+    "engine.py": {
+      "after_sha256": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740",
+      "before_sha256": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740"
+    },
+    "historical_archive.py": {
+      "after_sha256": "b96287d1e949bd0435a78cfd464ac5a1bfc2073176c1738c52c36cf15fa2e1e9",
+      "before_sha256": "b96287d1e949bd0435a78cfd464ac5a1bfc2073176c1738c52c36cf15fa2e1e9"
+    },
+    "knowledge_scale_prior.py": {
+      "after_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+      "before_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17"
+    },
+    "registry.py": {
+      "after_sha256": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd",
+      "before_sha256": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd"
+    },
+    "research_catalog.py": {
+      "after_sha256": "a704c5f4c75c630a4f999ed216bf4df42818951f9e8e9874a65853be13909113",
+      "before_sha256": "a704c5f4c75c630a4f999ed216bf4df42818951f9e8e9874a65853be13909113"
+    },
+    "research_evidence.py": {
+      "after_sha256": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d",
+      "before_sha256": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d"
+    },
+    "research_experiment.py": {
+      "after_sha256": "c93db6a9addbf95ac87af7a00e68028b4a00781424972ba7f60613541e0324d9",
+      "before_sha256": "c93db6a9addbf95ac87af7a00e68028b4a00781424972ba7f60613541e0324d9"
+    },
+    "research_result_contract.py": {
+      "after_sha256": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7",
+      "before_sha256": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7"
+    },
+    "task_store.py": {
+      "after_sha256": "665398bf8f4ea2022853a0c929c535cd15b7551f3ff68e9d2c0417fe5b85c364",
+      "before_sha256": "665398bf8f4ea2022853a0c929c535cd15b7551f3ff68e9d2c0417fe5b85c364"
+    },
+    "ura_reference.py": {
+      "after_sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b",
+      "before_sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b"
+    },
+    "worker.py": {
+      "after_sha256": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5",
+      "before_sha256": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5"
+    }
+  }
+}
