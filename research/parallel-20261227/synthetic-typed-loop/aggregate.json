@@ -1,0 +1,743 @@
+{
+  "actual_main_fast_runs": 1,
+  "actual_native_arm_runs": 1,
+  "actual_native_version": "2.0.0rc11",
+  "actual_result_artifacts": {
+    "native-actual.json": {
+      "encoding": "gzip+base64 fragments concatenated in order",
+      "gzip_bytes": 24233,
+      "gzip_sha256": "b71ae9d45334ed750b695f580dac3b5d97956a0456ff2d5cf62f6057a3e40884",
+      "parts": [
+        {
+          "bytes": 32312,
+          "name": "native-actual.json.gzip-base64-1.part",
+          "sha256": "33b4bdac91a6daca1a5772680b354e7b7ce00f4e55e100ad1997522685d86fd5"
+        }
+      ],
+      "raw_bytes": 387412,
+      "raw_sha256": "7a6692ebb46c2fabf4a1ae689c8213deb1d366643522757fe9d8e9c4a0377bd9"
+    },
+    "prepared-actual.json": {
+      "encoding": "gzip+base64 fragments concatenated in order",
+      "gzip_bytes": 17146,
+      "gzip_sha256": "c505e304e74a705a5cecda09ae4ae40fe4efeca93079261016c79aa73c46ee85",
+      "parts": [
+        {
+          "bytes": 22864,
+          "name": "prepared-actual.json.gzip-base64-1.part",
+          "sha256": "d185db4ee0ad83fdf3b8e12b12df56fe2181020d4f51d152d65ce297d4dea795"
+        }
+      ],
+      "raw_bytes": 143741,
+      "raw_sha256": "e792760addd2d3b667ce49bbb0dceb11e25a108c4c517646645176f0da870c61"
+    }
+  },
+  "attempts": 48,
+  "audit_candidate": "6cba49f75efe514945a880edb4b5bfd24e03dfe7677e7af1803fe38891686385",
+  "champion": "e75ce5c3112f4e8eb6b9b574c8fff8f4c0d012b8b3ed67c5bf222d636267decf",
+  "control_exit0": true,
+  "control_fix_ref": "bc358f3dba58f285032b79113b23bd2a6851339e",
+  "control_receipt_sha256": "2b32746d520c61ab4f462cfaf5b89faf7f001c1556ebc1fde20e66382582014c",
+  "dev_cash": {
+    "dev-alternating": {
+      "fee8": 0,
+      "final_cash8": 10000000000000,
+      "final_marked_equity8": 10000000000000,
+      "ledger_sha256": "179815dcc1f6280b302e357202ce60f93d066fd872a41ba8375b3a55635869c3",
+      "max_drawdown_exact": "0",
+      "order_count": 0,
+      "partial_orders": 0,
+      "positive_fills": 0,
+      "residual_base_lot": 0,
+      "return_exact": "0",
+      "rows": 120,
+      "zero_fill_orders": 0
+    },
+    "dev-reversal": {
+      "fee8": 0,
+      "final_cash8": 10000000000000,
+      "final_marked_equity8": 10000000000000,
+      "ledger_sha256": "179815dcc1f6280b302e357202ce60f93d066fd872a41ba8375b3a55635869c3",
+      "max_drawdown_exact": "0",
+      "order_count": 0,
+      "partial_orders": 0,
+      "positive_fills": 0,
+      "residual_base_lot": 0,
+      "return_exact": "0",
+      "rows": 120,
+      "zero_fill_orders": 0
+    }
+  },
+  "distinct_scored_dynamic": 7,
+  "durable_preparation_hash": "e792760addd2d3b667ce49bbb0dceb11e25a108c4c517646645176f0da870c61",
+  "esa_granted": false,
+  "fast_resource": {
+    "actual_scored_dev_rows": 1680,
+    "cash_rows": 240,
+    "elapsed_seconds": 1.0312407950000306,
+    "peak_RSS_KiB": 31676
+  },
+  "generation_counts": {
+    "ACCEPTED": 30,
+    "DUPLICATE": 18,
+    "REJECTED": 0
+  },
+  "interpretation": "One developmental synthetic candidate passes both fixed development net-mark screens but negative in fixed pressure; no real effect, strategy promotion or unconditional champion claim. This standalone run commits prepared file with exclusive creation and fsync; the separate actual native arm accepts the exact pinned preparation and does not rerank. Not a TaskStore/worker activation or persistent service.",
+  "native_case_count": 6,
+  "native_cases": [
+    {
+      "actual_native_sha256": "4d48625ff95ac44fb9e6b84ac0232aa39c485db1c502eab25febdace0bafc154",
+      "candidate": "e75ce5c3112f4e8eb6b9b574c8fff8f4c0d012b8b3ed67c5bf222d636267decf",
+      "case_id": "8b38c7db048a497c2e6d17aee64d00c2a09f95992e097dd8335334121cbedd7d",
+      "compared_rows": 120,
+      "metrics": {
+        "all_cancels": 1,
+        "end_equity_at_synthetic_mark": "100029.9659",
+        "fee_plus_spread_fraction_initial": "0.000020341",
+        "fee_quote": "1.9341",
+        "fill_count": 1,
+        "partial_count": 1,
+        "spread_cost_quote": "0.1",
+        "submitted_orders": 1,
+        "unfilled_base": "8.341",
+        "zero_fill_cancels": 0
+      },
+      "mismatch_count": 0,
+      "scene": "dev-reversal",
+      "status": "PASS_MATCHED_14_INTEGER_FIELDS"
+    },
+    {
+      "actual_native_sha256": "c9ff119246350355b8133e47de127b63b2a1e38fb5498992d504ae239c358600",
+      "candidate": "e75ce5c3112f4e8eb6b9b574c8fff8f4c0d012b8b3ed67c5bf222d636267decf",
+      "case_id": "ff0fb757b691e79dd51f97d7171a3e8c314e24e07d0c43a7d058f04d4530b223",
+      "compared_rows": 120,
+      "metrics": {
+        "all_cancels": 3,
+        "end_equity_at_synthetic_mark": "100075.64",
+        "fee_plus_spread_fraction_initial": "0.0000836",
+        "fee_quote": "7.96",
+        "fill_count": 4,
+        "partial_count": 2,
+        "spread_cost_quote": "0.4",
+        "submitted_orders": 5,
+        "unfilled_base": "18.321",
+        "zero_fill_cancels": 1
+      },
+      "mismatch_count": 0,
+      "scene": "dev-alternating",
+      "status": "PASS_MATCHED_14_INTEGER_FIELDS"
+    },
+    {
+      "actual_native_sha256": "cbed193a42839bdc2106e2b84d2451c470ba3b35367c8feb009c8c55b3e0eb95",
+      "candidate": "e75ce5c3112f4e8eb6b9b574c8fff8f4c0d012b8b3ed67c5bf222d636267decf",
+      "case_id": "1a5d6145d29e8cf26f91848df07730b79d25858bb73f1e24bc29450594569f92",
+      "compared_rows": 120,
+      "metrics": {
+        "all_cancels": 1,
+        "end_equity_at_synthetic_mark": "99995.848",
+        "fee_plus_spread_fraction_initial": "0.00004152",
+        "fee_quote": "3.952",
+        "fill_count": 2,
+        "partial_count": 1,
+        "spread_cost_quote": "0.2",
+        "submitted_orders": 2,
+        "unfilled_base": "8.121",
+        "zero_fill_cancels": 0
+      },
+      "mismatch_count": 0,
+      "scene": "stress-repeated-jump",
+      "status": "PASS_MATCHED_14_INTEGER_FIELDS"
+    },
+    {
+      "actual_native_sha256": "11118351f10ef1a71b9e8671242bd12026ddeada363215fa563653ec42bd108e",
+      "candidate": "6cba49f75efe514945a880edb4b5bfd24e03dfe7677e7af1803fe38891686385",
+      "case_id": "75b58d42a2ee1a81471a3d3f00d905897a4fa18244c340daee6fa0d993c3b11b",
+      "compared_rows": 120,
+      "metrics": {
+        "all_cancels": 1,
+        "end_equity_at_synthetic_mark": "99813.754",
+        "fee_plus_spread_fraction_initial": "0.00004246",
+        "fee_quote": "4.046",
+        "fill_count": 2,
+        "partial_count": 1,
+        "spread_cost_quote": "0.2",
+        "submitted_orders": 2,
+        "unfilled_base": "7.46",
+        "zero_fill_cancels": 0
+      },
+      "mismatch_count": 0,
+      "scene": "dev-reversal",
+      "status": "PASS_MATCHED_14_INTEGER_FIELDS"
+    },
+    {
+      "actual_native_sha256": "2e7886e2f93d049c8facafefc9dce023d99ca5082925c6ddcc3d8bd917ace112",
+      "candidate": "6cba49f75efe514945a880edb4b5bfd24e03dfe7677e7af1803fe38891686385",
+      "case_id": "3e7d5ce8f41c219f63db11e04f3c27bd6189e4ce6926e2995574375a0fb3d401",
+      "compared_rows": 120,
+      "metrics": {
+        "all_cancels": 58,
+        "end_equity_at_synthetic_mark": "100248.8099",
+        "fee_plus_spread_fraction_initial": "0.000851901",
+        "fee_quote": "81.0901",
+        "fill_count": 41,
+        "partial_count": 21,
+        "spread_cost_quote": "4.1",
+        "submitted_orders": 78,
+        "unfilled_base": "245.438",
+        "zero_fill_cancels": 37
+      },
+      "mismatch_count": 0,
+      "scene": "dev-alternating",
+      "status": "PASS_MATCHED_14_INTEGER_FIELDS"
+    },
+    {
+      "actual_native_sha256": "f3327fe453007081aaddfbf378227e6bd6e71e812946fcc57971402f71fba2db",
+      "candidate": "6cba49f75efe514945a880edb4b5bfd24e03dfe7677e7af1803fe38891686385",
+      "case_id": "c8246ffca7fd1c23b5d589473d39099478fe4320031a31f72adc186954ebe5b5",
+      "compared_rows": 120,
+      "metrics": {
+        "all_cancels": 2,
+        "end_equity_at_synthetic_mark": "99973.8019",
+        "fee_plus_spread_fraction_initial": "0.000061981",
+        "fee_quote": "5.8981",
+        "fill_count": 3,
+        "partial_count": 2,
+        "spread_cost_quote": "0.3",
+        "submitted_orders": 3,
+        "unfilled_base": "16.401",
+        "zero_fill_cancels": 0
+      },
+      "mismatch_count": 0,
+      "scene": "stress-repeated-jump",
+      "status": "PASS_MATCHED_14_INTEGER_FIELDS"
+    }
+  ],
+  "native_compared_integer_fields": 10080,
+  "native_mismatch_count": 0,
+  "native_resource": {
+    "elapsed_seconds": 1.5777081310000085,
+    "peak_RSS_KiB": 115832
+  },
+  "no_frozen_oos_read": true,
+  "outcome_counts": {
+    "BEHAVIOR_DUPLICATE": 21,
+    "GENERATION_DUPLICATE": 18,
+    "NON_DYNAMIC": 2,
+    "SCORED": 7
+  },
+  "prior_FR015_structure_overlap": 4,
+  "prior_full_experiments_rerun": false,
+  "protocol_ref": "b8f4a2a5fd73a59e8398d7de72d5ef647d3ae269",
+  "real_market_data": false,
+  "real_orders": 0,
+  "resource_limits": {
+    "logical_cpus": 1,
+    "threads": 1,
+    "virtual_memory_limit_bytes": 4294967296
+  },
+  "same_as_prior_control_bytes": true,
+  "scored_candidates": [
+    {
+      "ast": [
+        "lt",
+        [
+          "term",
+          "n",
+          "delta5"
+        ],
+        [
+          "term",
+          "n",
+          "1"
+        ]
+      ],
+      "attempt": 9,
+      "behavior_sha256": "2e6acf92d79cb341e625f7279645dce3cb936b25735d32af6a5c991e3256512f",
+      "dev": {
+        "dev-alternating": {
+          "fee8": 8109010000,
+          "final_cash8": 9826480990000,
+          "final_marked_equity8": 10024880990000,
+          "ledger_sha256": "ef249b8f3b1f12970e630acfc56e64776dc819d93fa5d713f5c6f368b02d3df0",
+          "max_drawdown_exact": "60000/111432011",
+          "order_count": 78,
+          "partial_orders": 21,
+          "positive_fills": 41,
+          "residual_base_lot": 2000,
+          "return_exact": "2488099/1000000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 37
+        },
+        "dev-reversal": {
+          "fee8": 404600000,
+          "final_cash8": 9981375400000,
+          "final_marked_equity8": 9981375400000,
+          "ledger_sha256": "e6bc45ab802c4d39f8a40ea5ce29fe5146f44c5f9271c7facc7e76eedc9d0613",
+          "max_drawdown_exact": "1902141/1000000000",
+          "order_count": 2,
+          "partial_orders": 1,
+          "positive_fills": 2,
+          "residual_base_lot": 0,
+          "return_exact": "-93123/50000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 0
+        }
+      },
+      "dynamic": {
+        "dev-alternating": true,
+        "dev-reversal": true
+      },
+      "generation_outcome": "ACCEPTED",
+      "id": "6cba49f75efe514945a880edb4b5bfd24e03dfe7677e7af1803fe38891686385",
+      "max_drawdown_exact": "1902141/1000000000",
+      "nominee_eligible": false,
+      "prior_FR015_structure": false,
+      "score_exact": "-3764601/1000000000",
+      "signal_sha256": {
+        "dev-alternating": "607307122e63afa7ccb60abaf90b546fe9177fb75ba304c6706dcc029c3ea167",
+        "dev-reversal": "829f1c42264ade33ef0ff6294956bce3265f485252c0432f87766c87ef7d8629"
+      },
+      "status": "SCORED",
+      "stress_fast": {
+        "fee8": 589810000,
+        "final_cash8": 9804780190000,
+        "final_marked_equity8": 9997380190000,
+        "ledger_sha256": "94e6f6b21e73471f35f485ec15f354f3f40419a098984c8c7d3198cbc5e9ed1a",
+        "max_drawdown_exact": "520761/1000258780",
+        "order_count": 3,
+        "partial_orders": 2,
+        "positive_fills": 3,
+        "residual_base_lot": 2000,
+        "return_exact": "-261981/1000000000",
+        "rows": 120,
+        "status": "SCOPED_FAST_OK",
+        "zero_fill_orders": 0
+      },
+      "worst_return_exact": "-93123/50000000"
+    },
+    {
+      "ast": [
+        "lt",
+        [
+          "term",
+          "n",
+          "body"
+        ],
+        [
+          "term",
+          "n",
+          "delta5"
+        ]
+      ],
+      "attempt": 15,
+      "behavior_sha256": "832543a49cb2fdfcb8188acd964fae018b3c578bff47c0f5556fa70a40ba3ab7",
+      "dev": {
+        "dev-alternating": {
+          "fee8": 796000000,
+          "final_cash8": 10007564000000,
+          "final_marked_equity8": 10007564000000,
+          "ledger_sha256": "cb21335742f948badfba1c9f2832a36f4586789041fd815315afac9fadf510a2",
+          "max_drawdown_exact": "241019/1000997419",
+          "order_count": 5,
+          "partial_orders": 2,
+          "positive_fills": 4,
+          "residual_base_lot": 0,
+          "return_exact": "1891/2500000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 1
+        },
+        "dev-reversal": {
+          "fee8": 193410000,
+          "final_cash8": 9806396590000,
+          "final_marked_equity8": 10002996590000,
+          "ledger_sha256": "db889fcc7f42d64b2c7e1437c21d332c70fea0ceca0b8372df6213b445d86123",
+          "max_drawdown_exact": "20341/1000000000",
+          "order_count": 1,
+          "partial_orders": 1,
+          "positive_fills": 1,
+          "residual_base_lot": 2000,
+          "return_exact": "299659/1000000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 0
+        }
+      },
+      "dynamic": {
+        "dev-alternating": true,
+        "dev-reversal": true
+      },
+      "generation_outcome": "ACCEPTED",
+      "id": "e75ce5c3112f4e8eb6b9b574c8fff8f4c0d012b8b3ed67c5bf222d636267decf",
+      "max_drawdown_exact": "241019/1000997419",
+      "nominee_eligible": true,
+      "prior_FR015_structure": false,
+      "score_exact": "58938885580121/1000997419000000000",
+      "signal_sha256": {
+        "dev-alternating": "0f1cb1d57194eeb8715840a85f959f426fd21161523029f8f0b2d49514b26cc4",
+        "dev-reversal": "41b19c419d6b3b52cfbd6aa8a18bc71e4967808fb19892433c8e84ac39a099fd"
+      },
+      "status": "SCORED",
+      "stress_fast": {
+        "fee8": 395200000,
+        "final_cash8": 9999584800000,
+        "final_marked_equity8": 9999584800000,
+        "ledger_sha256": "fcd377e887957c05afcf8d283ffcc3bcff967b385455299f80b930389fb6c203",
+        "max_drawdown_exact": "519/12500000",
+        "order_count": 2,
+        "partial_orders": 1,
+        "positive_fills": 2,
+        "residual_base_lot": 0,
+        "return_exact": "-519/12500000",
+        "rows": 120,
+        "status": "SCOPED_FAST_OK",
+        "zero_fill_orders": 0
+      },
+      "worst_return_exact": "299659/1000000000"
+    },
+    {
+      "ast": [
+        "gt",
+        [
+          "term",
+          "n",
+          "body"
+        ],
+        [
+          "abs",
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ]
+      ],
+      "attempt": 19,
+      "behavior_sha256": "a03fb93207232bfe62f264c077ebe6f8491a01fba7f33cf285915c2fd2b41d84",
+      "dev": {
+        "dev-alternating": {
+          "fee8": 7910800000,
+          "final_cash8": 9958489200000,
+          "final_marked_equity8": 9958489200000,
+          "ledger_sha256": "a6a2f748c2e193106a69cb468d0c7005a78de48215570c317ea0130873810aeb",
+          "max_drawdown_exact": "103777/25000000",
+          "order_count": 78,
+          "partial_orders": 20,
+          "positive_fills": 40,
+          "residual_base_lot": 0,
+          "return_exact": "-103777/25000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 38
+        },
+        "dev-reversal": {
+          "fee8": 192810000,
+          "final_cash8": 9806997190000,
+          "final_marked_equity8": 10003597190000,
+          "ledger_sha256": "811251034dec443035ce3b200c345741ed4b42f6597045d16aad70cfd818dbd9",
+          "max_drawdown_exact": "20281/1000000000",
+          "order_count": 1,
+          "partial_orders": 1,
+          "positive_fills": 1,
+          "residual_base_lot": 2000,
+          "return_exact": "359719/1000000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 0
+        }
+      },
+      "dynamic": {
+        "dev-alternating": true,
+        "dev-reversal": true
+      },
+      "generation_outcome": "ACCEPTED",
+      "id": "5562808dac534697a16fed09d1053524906de01aa24abdcde1340714089ca7c9",
+      "max_drawdown_exact": "103777/25000000",
+      "nominee_eligible": false,
+      "prior_FR015_structure": false,
+      "score_exact": "-103777/12500000",
+      "signal_sha256": {
+        "dev-alternating": "ece3fda3cc10f05386aa6bf3c542063afdf5da7461505c1f605342a4038bd0d8",
+        "dev-reversal": "93924c6cb99195375067b702f24f358d23f8cd20b23d47c1e7070abf7c7ab5db"
+      },
+      "status": "SCORED",
+      "worst_return_exact": "-103777/25000000"
+    },
+    {
+      "ast": [
+        "gt",
+        [
+          "term",
+          "n",
+          "delta1"
+        ],
+        [
+          "abs",
+          [
+            "term",
+            "n",
+            "-1"
+          ]
+        ]
+      ],
+      "attempt": 27,
+      "behavior_sha256": "8e34eefb1b1ead9de65f75b8a1c9174defc24688672477f9a146ad2e65ff5ba6",
+      "dev": {
+        "dev-alternating": {
+          "fee8": 7910800000,
+          "final_cash8": 9958489200000,
+          "final_marked_equity8": 9958489200000,
+          "ledger_sha256": "a6a2f748c2e193106a69cb468d0c7005a78de48215570c317ea0130873810aeb",
+          "max_drawdown_exact": "103777/25000000",
+          "order_count": 78,
+          "partial_orders": 20,
+          "positive_fills": 40,
+          "residual_base_lot": 0,
+          "return_exact": "-103777/25000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 38
+        },
+        "dev-reversal": {
+          "fee8": 0,
+          "final_cash8": 10000000000000,
+          "final_marked_equity8": 10000000000000,
+          "ledger_sha256": "179815dcc1f6280b302e357202ce60f93d066fd872a41ba8375b3a55635869c3",
+          "max_drawdown_exact": "0",
+          "order_count": 0,
+          "partial_orders": 0,
+          "positive_fills": 0,
+          "residual_base_lot": 0,
+          "return_exact": "0",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 0
+        }
+      },
+      "dynamic": {
+        "dev-alternating": true,
+        "dev-reversal": false
+      },
+      "generation_outcome": "ACCEPTED",
+      "id": "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+      "max_drawdown_exact": "103777/25000000",
+      "nominee_eligible": false,
+      "prior_FR015_structure": false,
+      "score_exact": "-103777/12500000",
+      "signal_sha256": {
+        "dev-alternating": "ece3fda3cc10f05386aa6bf3c542063afdf5da7461505c1f605342a4038bd0d8",
+        "dev-reversal": "629d60f7956afccbb65e7e6102735e10d44bfb63f165c08c955ffafc7103ed01"
+      },
+      "status": "SCORED",
+      "worst_return_exact": "-103777/25000000"
+    },
+    {
+      "ast": [
+        "lt",
+        [
+          "term",
+          "n",
+          "-1"
+        ],
+        [
+          "term",
+          "n",
+          "delta5"
+        ]
+      ],
+      "attempt": 31,
+      "behavior_sha256": "59b558f661781504b9a257881907cff76b4d65950075a45d933ab563c570cd61",
+      "dev": {
+        "dev-alternating": {
+          "fee8": 7910800000,
+          "final_cash8": 9958489200000,
+          "final_marked_equity8": 9958489200000,
+          "ledger_sha256": "a6a2f748c2e193106a69cb468d0c7005a78de48215570c317ea0130873810aeb",
+          "max_drawdown_exact": "103777/25000000",
+          "order_count": 78,
+          "partial_orders": 20,
+          "positive_fills": 40,
+          "residual_base_lot": 0,
+          "return_exact": "-103777/25000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 38
+        },
+        "dev-reversal": {
+          "fee8": 193210000,
+          "final_cash8": 9806596790000,
+          "final_marked_equity8": 10003196790000,
+          "ledger_sha256": "27abf2f3473d66b761f41bb74cc7a60c339d7b5b173d17bc2ef4fadab4cd0ce4",
+          "max_drawdown_exact": "20321/1000000000",
+          "order_count": 1,
+          "partial_orders": 1,
+          "positive_fills": 1,
+          "residual_base_lot": 2000,
+          "return_exact": "319679/1000000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 0
+        }
+      },
+      "dynamic": {
+        "dev-alternating": true,
+        "dev-reversal": true
+      },
+      "generation_outcome": "ACCEPTED",
+      "id": "5669ec2e8add14a1404563da27a39d60b41edfab7ebbece62006b5ceb7774aa6",
+      "max_drawdown_exact": "103777/25000000",
+      "nominee_eligible": false,
+      "prior_FR015_structure": false,
+      "score_exact": "-103777/12500000",
+      "signal_sha256": {
+        "dev-alternating": "ece3fda3cc10f05386aa6bf3c542063afdf5da7461505c1f605342a4038bd0d8",
+        "dev-reversal": "a2077661207f4e4814022cecc0c7d662a6949c3e3dd38aecc103a3841a50b876"
+      },
+      "status": "SCORED",
+      "worst_return_exact": "-103777/25000000"
+    },
+    {
+      "ast": [
+        "gt",
+        [
+          "term",
+          "n",
+          "1"
+        ],
+        [
+          "term",
+          "n",
+          "body"
+        ]
+      ],
+      "attempt": 35,
+      "behavior_sha256": "3194bdc613762551800b761abda72b34894726fbb5b786ecd040f161b0450f1e",
+      "dev": {
+        "dev-alternating": {
+          "fee8": 8109010000,
+          "final_cash8": 9826480990000,
+          "final_marked_equity8": 10024880990000,
+          "ledger_sha256": "ef249b8f3b1f12970e630acfc56e64776dc819d93fa5d713f5c6f368b02d3df0",
+          "max_drawdown_exact": "60000/111432011",
+          "order_count": 78,
+          "partial_orders": 21,
+          "positive_fills": 41,
+          "residual_base_lot": 2000,
+          "return_exact": "2488099/1000000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 37
+        },
+        "dev-reversal": {
+          "fee8": 404200000,
+          "final_cash8": 9980975800000,
+          "final_marked_equity8": 9980975800000,
+          "ledger_sha256": "91febd46b4ec92bcf8cf8dc399fada53716c332889a6bf8f281a3ec9896b8711",
+          "max_drawdown_exact": "95121/50000000",
+          "order_count": 2,
+          "partial_orders": 1,
+          "positive_fills": 2,
+          "residual_base_lot": 0,
+          "return_exact": "-95121/50000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 0
+        }
+      },
+      "dynamic": {
+        "dev-alternating": true,
+        "dev-reversal": true
+      },
+      "generation_outcome": "ACCEPTED",
+      "id": "29892bc159120ea121dfd5245f0d1ea23d0bc40d180d78ba989b4806dcaf9dde",
+      "max_drawdown_exact": "95121/50000000",
+      "nominee_eligible": false,
+      "prior_FR015_structure": false,
+      "score_exact": "-95121/25000000",
+      "signal_sha256": {
+        "dev-alternating": "607307122e63afa7ccb60abaf90b546fe9177fb75ba304c6706dcc029c3ea167",
+        "dev-reversal": "4b240ebf681cf7d136c18f39b0b4febd089a0997690b3fb390a2bb314a848297"
+      },
+      "status": "SCORED",
+      "worst_return_exact": "-95121/50000000"
+    },
+    {
+      "ast": [
+        "or",
+        [
+          "gt",
+          [
+            "term",
+            "n",
+            "-1"
+          ],
+          [
+            "term",
+            "n",
+            "delta1"
+          ]
+        ],
+        [
+          "term",
+          "b",
+          false
+        ]
+      ],
+      "attempt": 40,
+      "behavior_sha256": "d360ff5c4f241947e56ef507462b368dbdfb128c1e1d8b4a22a394b826d7d6a3",
+      "dev": {
+        "dev-alternating": {
+          "fee8": 8109010000,
+          "final_cash8": 9826480990000,
+          "final_marked_equity8": 10024880990000,
+          "ledger_sha256": "ef249b8f3b1f12970e630acfc56e64776dc819d93fa5d713f5c6f368b02d3df0",
+          "max_drawdown_exact": "60000/111432011",
+          "order_count": 78,
+          "partial_orders": 21,
+          "positive_fills": 41,
+          "residual_base_lot": 2000,
+          "return_exact": "2488099/1000000000",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 37
+        },
+        "dev-reversal": {
+          "fee8": 0,
+          "final_cash8": 10000000000000,
+          "final_marked_equity8": 10000000000000,
+          "ledger_sha256": "179815dcc1f6280b302e357202ce60f93d066fd872a41ba8375b3a55635869c3",
+          "max_drawdown_exact": "0",
+          "order_count": 0,
+          "partial_orders": 0,
+          "positive_fills": 0,
+          "residual_base_lot": 0,
+          "return_exact": "0",
+          "rows": 120,
+          "status": "SCOPED_FAST_OK",
+          "zero_fill_orders": 0
+        }
+      },
+      "dynamic": {
+        "dev-alternating": true,
+        "dev-reversal": false
+      },
+      "generation_outcome": "ACCEPTED",
+      "id": "ba3567f6b20202c242d99325d79efe65d3ae0edc9412da03b8140665386bbef3",
+      "max_drawdown_exact": "60000/111432011",
+      "nominee_eligible": false,
+      "prior_FR015_structure": false,
+      "score_exact": "-60000/111432011",
+      "signal_sha256": {
+        "dev-alternating": "607307122e63afa7ccb60abaf90b546fe9177fb75ba304c6706dcc029c3ea167",
+        "dev-reversal": "629d60f7956afccbb65e7e6102735e10d44bfb63f165c08c955ffafc7103ed01"
+      },
+      "status": "SCORED",
+      "worst_return_exact": "0"
+    }
+  ],
+  "source_ref": "0da3ccb7a16ffda0444649d566dac38ac582d4ce",
+  "status": "PASS_SCOPED_STANDALONE_SYNTHETIC_TYPED_FAST_AND_ACTUAL_NATIVE_ONLY",
+  "worker_integration": "NOT_RUN"
+}
