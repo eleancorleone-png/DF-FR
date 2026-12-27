@@ -1,0 +1,91 @@
+{
+  "schema": "DF_FR_XETRA_DELAYED_SOURCE_OBSERVATION_V1",
+  "status": "PREREGISTERED_SCOPE_ONLY_PROVIDER_FORMAT_HOLD",
+  "purpose": "One prospective delayed-source qualification; no strategy selection, immediate fill, live execution or investment recommendation.",
+  "authority": {
+    "scope": "Owner explicitly approved one private zero-fee noncommercial Xetra delayed observation 2026-12-29 09:00–10:00 UTC; original dedicated ordinary host only; original session accepted provider terms for Xetra PRE by actual UI action per root. POST consent/access must independently be present and same scope; no credential, cookie transfer, auth bypass, guessing URLs or new consent scope.",
+    "sources": {
+      "official_file_documentation": "https://www.mds.deutsche-boerse.com/mds-en/real-time-data/MiFID-II-Disaggregated-Information-Products-delayed--1520116",
+      "license": "https://www.mds.deutsche-boerse.com/mds-en/real-time-data/Delayed-data",
+      "faq": "https://www.mds.deutsche-boerse.com/resource/blob/4028410/8c40e8b49bbbae4adcf9aee2f8193ad6/data/Market%20Data%20Policy%20Guidelines%20and%20FAQ_V2_8.pdf#page=24",
+      "law": "https://eur-lex.europa.eu/eli/reg_del/2025/1156/oj/eng",
+      "calendar": "https://www.cashmarket.deutsche-boerse.com/resource/blob/4580826/3e974decb414d6769cc2bc8e601f6c9a/data/xetra-trading-calendar-2026.pdf#page=1",
+      "issuer": "https://www.ishares.com/de/privatanleger/de/produkte/251464/"
+    },
+    "confirmed": "Issuer Xetra DAXEX EUR DE0005933931; Xetra official distinct pre-/post-trade file service, UTC timestamps, each minute, 15-minute delay, retained through next business-day midnight, gzip JSON. EU regulatory delayed data is machine readable; public download and noncommercial licensing are not proof of unauthenticated scripted API or unrestricted redistribution.",
+    "unknown": "Actual official file naming/filename minute meaning, JSON envelope/field types, row publication/event/flags semantics, actual session consent persistence, exact final URL, actual access and schema validation are UNKNOWN until bounded original-host observation. No current data fetch or sample inspection; no invented endpoint."
+  },
+  "instrument": {
+    "isin": "DE0005933931",
+    "symbol": "DAXEX",
+    "mic": "XETR",
+    "currency": "EUR",
+    "asset_type": "ordinary unleveraged DAX equity ETF",
+    "selection_basis": "Static issuer listing, not price/history, no substitutes; reject other instruments, venues or currencies."
+  },
+  "window": {
+    "market_publication_minute_date": "2026-12-29",
+    "market_start_utc": "2026-12-29T09:00:00Z",
+    "market_end_exclusive_utc": "2026-12-29T10:00:00Z",
+    "slots": [
+      {
+        "publication_minute_utc": "09:00:00",
+        "first_allowed_observation_utc": "09:16:00",
+        "deadline_exclusive_utc": "09:20:00"
+      },
+      {
+        "publication_minute_utc": "09:20:00",
+        "first_allowed_observation_utc": "09:36:00",
+        "deadline_exclusive_utc": "09:40:00"
+      },
+      {
+        "publication_minute_utc": "09:40:00",
+        "first_allowed_observation_utc": "09:56:00",
+        "deadline_exclusive_utc": "10:00:00"
+      },
+      {
+        "publication_minute_utc": "09:59:00",
+        "first_allowed_observation_utc": "10:15:00",
+        "deadline_exclusive_utc": "10:19:00"
+      }
+    ],
+    "slots_local_utc_plus8": [
+      "17:16–17:20",
+      "17:36–17:40",
+      "17:56–18:00",
+      "18:15–18:19"
+    ],
+    "lanes": [
+      "XETRA_PRE",
+      "XETRA_POST"
+    ],
+    "semantics": "Four exact labelled publication minutes, each m through m+1 exclusive; m+16 to m+20 exclusive local observation window. Actual file availability may differ. File label can be used for target selection only if provider documents or unambiguously identifies publication-minute mapping; filename alone is not event, release or observed time. No substitution. Late, absent or unknown is explicitly marked, never backdated.",
+    "budget": "Only official file-service UI links from accepted same session. Per slot/lane at most 3 list observations during allowed window and at most 1 file fetch after qualification; 8 maximum file fetches. No retry after access denied, fee/account/permission request, invalid data, unknown schema, or expired window. No bulk history or deferred backfill. No pre-slot fetch or alternate source/proxy. Scheduled task delay/missed minute => MISSED, not front-dated."
+  },
+  "data_handling": {
+    "scope": "Original dedicated ordinary host, isolated authorized private new run ID/directory, only exact target ISIN local filter. No market data to model/chat/repo/cloud, no private URL/token/cookie logs. Host may read provider-public metadata only for file qualification. Other market records must not enter persisted index, outputs, or model context; full-market file if unavoidable may be handled only transiently on original node and deleted, with no other market rows retained. Prefer in-memory official/supported local response processing; if source/session does not allow authorized bounded isolation/filter, HOLD before fetching. Do not claim secure erasure of filesystem/backup traces.",
+    "row_mapping": "Actual source envelope and official meaning verified before accepting. Interpret exact intended source fields; require positive decimal price and size only for two-sided pretrade cost diagnostic. For posttrade retain scoped counts/identity/timestamp checks locally; event and publication can differ due deferrals. Missing/cancel/correct/ambiguous flags => HOLD for affected record; no inferred trades/fills from quotes. Non-target rows skipped after instrument identity test, do not inspect or store their prices. No reinterpretation of static reference data as trade quotes.",
+    "dedup": "Same lane/source/file content and row identity duplicate no new receipt and no refreshed source/receive time. Same identity with conflicting payload HOLD, no overwrite. Keep bounded file SHA256, actual source identity, time fields and matching-row status/count in private evidence; avoid sharing even per-row time/price. No fabricated zero when file/rows absent."
+  },
+  "time_contract": {
+    "event": "Actual venue row event time, explicit UTC provenance; if absent UNKNOWN.",
+    "publication": "Actual source row publication time with explicit semantics; must fall in exact minute; no inference from path/filesystem/HTTP date. If not supplied/confirmed UNKNOWN and no qualification. Posttrade deferrals allowed: event <= publication, event may be older than target minute.",
+    "availability": "Local actual list observation, request start, receive completion and parsed-record time; store monotonic/UTC observations separately, do not claim trusted clock sync or precise source latency. Received >= publication +15 minutes, observation/request and completion within fixed slot windows. If request precedes or follows first observed file listing, record chronology as observed; require first list observation <= fetch start <= completion. Read availability starts at max(received, publication+15m), never before actual receipt. Every time inferred only from local receipt must remain labelled as such.",
+    "clock_control": "wall clock vs monotonic elapsed tolerance 2 seconds, no reverse time. Absence/mismatch HOLD; this is diagnostic not proof of UTC synchronization. Actual times retained privately."
+  },
+  "virtual_observation": {
+    "cash_eur_minor_units": 1000000,
+    "account": "Separate synthetic 10000 EUR cash, zero strategy candidates or positions, no eligible orders, zero submitted/filled/real orders and fees; cash unchanged, no true funding, margin, broker or API access.",
+    "bbo_cost_proxy": "Only if matching quote uniquely identified and fields valid/positive with ask>=bid, positive both sizes, exact Decimal or rational full relative spread bps=20000*(ask-bid)/(ask+bid). Label historical delayed BBO proxy; no fill, executable price, live NAV or capacity claim. No quote selection by favorable prices; retain all exact-scope valid rows if multiple, count invalid/unknown. No aggregation/strategy feedback to Stage A.",
+    "outcome": "PASS_SCOPED_SOURCE_OBSERVATION only for verified complete actual slot/lane receipts; otherwise individual PASS/HOLD/MISSED/UNKNOWN with explicit reason, no all-pass on missing. No coverage/completeness proof inferred from observed files, no power-loss or durable-service claim."
+  },
+  "isolation": {
+    "formal_oos_plan": "https://github.com/eleancorleone-png/DF-FR/blob/e154cd3d86ff79d0166f7c0147ee256591e33322/research/stage-a-convergence-20261227/frozen-strategy-oos-20270103-plan.json",
+    "formal_oos": "PF_XBTUSD/PF_ETHUSD 2026-12-27 01:00UTC–2027-01-03 01:00UTC; no target access, scoring before 01-03 03:00UTC, or changes to A; separate 12/28 freeze also unchanged.",
+    "forbidden": "No crypto/crypto ETP or unrelated feed reads, no A data/results contamination, strategy search/admission, cross-market research feedback, real orders/credentials, new services/fees, Stage A PRD/registry or formal B launch status change. Do not merge with production or A data."
+  },
+  "receipts": {
+    "public": "Before real run: only protocol and synthetic qualification gate/controls. After: source/lane/window count, valid/unknown/missed, cash-zero invariant, actual approach and limitations; no raw quote, sizes, per-row timestamp, private paths/auth, ore simulated fill. Preserve failures; distinguish incomplete prospectively observed from postponed historical data. Never report actual test pass solely due controls.",
+    "current": "No downloads, no real data inspected, no scheduled run executed yet."
+  }
+}
