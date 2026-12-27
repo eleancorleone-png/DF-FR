@@ -1,0 +1,2128 @@
+{
+ "base": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0264946,
+    0.0015354
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0205912,
+    0.0011578
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.2879513,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1047794
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.0066667,
+   "cells": 3.0,
+   "confirmed": 5.2016667,
+   "diff_families": [
+    0.1666667,
+    0.016115
+   ],
+   "diff_net": [
+    -0.1144469,
+    0.0016152
+   ],
+   "diff_rare_confirm": [
+    0.6133333,
+    0.0198977
+   ],
+   "diff_rare_hit": [
+    0.995,
+    0.0028819
+   ],
+   "diff_utility": [
+    0.0789692,
+    0.00144
+   ],
+   "families": 2.995,
+   "miss_valid": 0.7916667,
+   "net": 0.1470098,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.6133333,
+   "rare_hit": 0.995,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0052191
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.7816667,
+   "confirmed": 5.9516667,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    -0.0266833,
+    0.0019693
+   ],
+   "diff_rare_confirm": [
+    0.065,
+    0.0100728
+   ],
+   "diff_rare_hit": [
+    0.0866667,
+    0.0114955
+   ],
+   "diff_utility": [
+    0.0423278,
+    0.0019529
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0483333,
+   "net": 0.2347734,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.065,
+   "rare_hit": 0.0866667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0418605
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 2.4033333,
+   "confirmed": 5.8766667,
+   "diff_families": [
+    3.16,
+    0.0163979
+   ],
+   "diff_net": [
+    -0.0594469,
+    0.0015916
+   ],
+   "diff_rare_confirm": [
+    0.2866667,
+    0.0184766
+   ],
+   "diff_rare_hit": [
+    0.3916667,
+    0.0199442
+   ],
+   "diff_utility": [
+    0.1707018,
+    0.0013244
+   ],
+   "families": 5.9883333,
+   "miss_valid": 0.1233333,
+   "net": 0.2020099,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.2866667,
+   "rare_hit": 0.3916667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0865135
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.3433333,
+   "confirmed": 5.6233333,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.8283333,
+   "miss_valid": 0.3766667,
+   "net": 0.2614568,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0841883
+  },
+  "portfolio": {
+   "any_false": 0.0,
+   "bad_slots": 0.0033333,
+   "cells": 2.6016667,
+   "confirmed": 5.8066667,
+   "diff_families": [
+    3.1266667,
+    0.0178391
+   ],
+   "diff_net": [
+    -0.0620153,
+    0.0015924
+   ],
+   "diff_rare_confirm": [
+    0.4033333,
+    0.020044
+   ],
+   "diff_rare_hit": [
+    0.56,
+    0.0202818
+   ],
+   "diff_utility": [
+    0.1701129,
+    0.0013109
+   ],
+   "families": 5.955,
+   "miss_valid": 0.19,
+   "net": 0.1994414,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.4033333,
+   "rare_hit": 0.56,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0859246
+  }
+ },
+ "clean": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0285923,
+    0.0016506
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0175536,
+    0.0010135
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.3102628,
+   "nrare": 57.4283333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0810892
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 3.0,
+   "confirmed": 5.9583333,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    -0.1141974,
+    0.0017293
+   ],
+   "diff_rare_confirm": [
+    0.98,
+    0.0057202
+   ],
+   "diff_rare_hit": [
+    1.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0847588,
+    0.001309
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0416667,
+   "net": 0.1674731,
+   "nrare": 57.4283333,
+   "rare_confirm": 0.98,
+   "rare_hit": 1.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0212232
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 2.235,
+   "confirmed": 5.9183333,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    -0.1360525,
+    0.002871
+   ],
+   "diff_rare_confirm": [
+    0.8466667,
+    0.0147218
+   ],
+   "diff_rare_hit": [
+    0.8633333,
+    0.0140348
+   ],
+   "diff_utility": [
+    0.0603397,
+    0.0015813
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0816667,
+   "net": 0.145618,
+   "nrare": 57.4283333,
+   "rare_confirm": 0.8466667,
+   "rare_hit": 0.8633333,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0031959
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 2.965,
+   "confirmed": 5.975,
+   "diff_families": [
+    3.1683333,
+    0.0161723
+   ],
+   "diff_net": [
+    -0.1060972,
+    0.001936
+   ],
+   "diff_rare_confirm": [
+    0.975,
+    0.0063791
+   ],
+   "diff_rare_hit": [
+    0.98,
+    0.0057202
+   ],
+   "diff_utility": [
+    0.1567756,
+    0.0014256
+   ],
+   "families": 5.9966667,
+   "miss_valid": 0.025,
+   "net": 0.1755734,
+   "nrare": 57.4283333,
+   "rare_confirm": 0.975,
+   "rare_hit": 0.98,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0932399
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.3433333,
+   "confirmed": 5.615,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.8283333,
+   "miss_valid": 0.385,
+   "net": 0.2816705,
+   "nrare": 57.4283333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0635356
+  },
+  "portfolio": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 2.4283333,
+   "confirmed": 5.9983333,
+   "diff_families": [
+    3.1683333,
+    0.0161723
+   ],
+   "diff_net": [
+    -0.0590933,
+    0.0016695
+   ],
+   "diff_rare_confirm": [
+    0.4266667,
+    0.0202085
+   ],
+   "diff_rare_hit": [
+    0.4266667,
+    0.0202085
+   ],
+   "diff_utility": [
+    0.1805047,
+    0.0011741
+   ],
+   "families": 5.9966667,
+   "miss_valid": 0.0016667,
+   "net": 0.2225772,
+   "nrare": 57.4283333,
+   "rare_confirm": 0.4266667,
+   "rare_hit": 0.4266667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.1169691
+  }
+ },
+ "cost": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0066667,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0150829,
+    0.0008765
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0236623,
+    0.0012803
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.1572346,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1553591
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.08,
+   "cells": 3.0,
+   "confirmed": 3.9183333,
+   "diff_families": [
+    0.1666667,
+    0.016115
+   ],
+   "diff_net": [
+    -0.0683327,
+    0.0010209
+   ],
+   "diff_rare_confirm": [
+    0.0566667,
+    0.0094468
+   ],
+   "diff_rare_hit": [
+    0.995,
+    0.0028819
+   ],
+   "diff_utility": [
+    0.0695253,
+    0.0015737
+   ],
+   "families": 2.995,
+   "miss_valid": 2.0016667,
+   "net": 0.073819,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0566667,
+   "rare_hit": 0.995,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0621715
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.0016667,
+   "cells": 1.7816667,
+   "confirmed": 5.705,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    -0.0171341,
+    0.0012248
+   ],
+   "diff_rare_confirm": [
+    0.0083333,
+    0.0037143
+   ],
+   "diff_rare_hit": [
+    0.0866667,
+    0.0114955
+   ],
+   "diff_utility": [
+    0.0164399,
+    0.0016818
+   ],
+   "families": 3.0,
+   "miss_valid": 0.2933333,
+   "net": 0.1250176,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0083333,
+   "rare_hit": 0.0866667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1152569
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.015,
+   "cells": 2.405,
+   "confirmed": 5.4783333,
+   "diff_families": [
+    3.1566667,
+    0.0164516
+   ],
+   "diff_net": [
+    -0.036342,
+    0.0009554
+   ],
+   "diff_rare_confirm": [
+    0.0366667,
+    0.0076791
+   ],
+   "diff_rare_hit": [
+    0.39,
+    0.0199289
+   ],
+   "diff_utility": [
+    0.1317549,
+    0.0014474
+   ],
+   "families": 5.985,
+   "miss_valid": 0.5066667,
+   "net": 0.1058097,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0366667,
+   "rare_hit": 0.39,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 5.8e-05
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.585,
+   "cells": 1.3433333,
+   "confirmed": 5.415,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.8283333,
+   "miss_valid": 0.0,
+   "net": 0.1421517,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1316968
+  },
+  "portfolio": {
+   "any_false": 0.0,
+   "bad_slots": 0.2516667,
+   "cells": 2.955,
+   "confirmed": 4.4516667,
+   "diff_families": [
+    2.9166667,
+    0.0232234
+   ],
+   "diff_net": [
+    -0.055584,
+    0.0010328
+   ],
+   "diff_rare_confirm": [
+    0.0933333,
+    0.0118858
+   ],
+   "diff_rare_hit": [
+    0.9216667,
+    0.0109786
+   ],
+   "diff_utility": [
+    0.1334729,
+    0.0014661
+   ],
+   "families": 5.745,
+   "miss_valid": 1.2966667,
+   "net": 0.0865677,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0933333,
+   "rare_hit": 0.9216667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0017761
+  }
+ },
+ "flip": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    -0.0389352,
+    0.0022252
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.1019554,
+    0.0056065
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": -0.3822724,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 6.0,
+   "utility": -0.861949
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.0066667,
+   "cells": 3.0,
+   "confirmed": 5.2016667,
+   "diff_families": [
+    0.1666667,
+    0.016115
+   ],
+   "diff_net": [
+    0.1468679,
+    0.0023243
+   ],
+   "diff_rare_confirm": [
+    0.6133333,
+    0.0198977
+   ],
+   "diff_rare_hit": [
+    0.995,
+    0.0028819
+   ],
+   "diff_utility": [
+    0.4087013,
+    0.0056289
+   ],
+   "families": 2.995,
+   "miss_valid": 0.7916667,
+   "net": -0.1964693,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.6133333,
+   "rare_hit": 0.995,
+   "raw_any": 1.0,
+   "review_bad": 5.1866667,
+   "utility": -0.3512924
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.7816667,
+   "confirmed": 5.9516667,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0308954,
+    0.0026921
+   ],
+   "diff_rare_confirm": [
+    0.065,
+    0.0100728
+   ],
+   "diff_rare_hit": [
+    0.0866667,
+    0.0114955
+   ],
+   "diff_utility": [
+    0.1345259,
+    0.0072052
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0483333,
+   "net": -0.3124419,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.065,
+   "rare_hit": 0.0866667,
+   "raw_any": 1.0,
+   "review_bad": 5.9516667,
+   "utility": -0.6254677
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 2.4033333,
+   "confirmed": 5.8766667,
+   "diff_families": [
+    3.16,
+    0.0163979
+   ],
+   "diff_net": [
+    0.0734937,
+    0.0023019
+   ],
+   "diff_rare_confirm": [
+    0.2866667,
+    0.0184766
+   ],
+   "diff_rare_hit": [
+    0.3916667,
+    0.0199442
+   ],
+   "diff_utility": [
+    0.3672097,
+    0.005575
+   ],
+   "families": 5.9883333,
+   "miss_valid": 0.1233333,
+   "net": -0.2698435,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.2866667,
+   "rare_hit": 0.3916667,
+   "raw_any": 1.0,
+   "review_bad": 5.8733333,
+   "utility": -0.392784
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.3433333,
+   "confirmed": 5.6233333,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.8283333,
+   "miss_valid": 0.3766667,
+   "net": -0.3433372,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 5.415,
+   "utility": -0.7599937
+  },
+  "portfolio": {
+   "any_false": 0.0,
+   "bad_slots": 0.0033333,
+   "cells": 2.6016667,
+   "confirmed": 5.8066667,
+   "diff_families": [
+    3.1266667,
+    0.0178391
+   ],
+   "diff_net": [
+    0.0770433,
+    0.0022817
+   ],
+   "diff_rare_confirm": [
+    0.4033333,
+    0.020044
+   ],
+   "diff_rare_hit": [
+    0.56,
+    0.0202818
+   ],
+   "diff_utility": [
+    0.3725924,
+    0.0055822
+   ],
+   "families": 5.955,
+   "miss_valid": 0.19,
+   "net": -0.2662939,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.4033333,
+   "rare_hit": 0.56,
+   "raw_any": 1.0,
+   "review_bad": 5.7983333,
+   "utility": -0.3874013
+  }
+ },
+ "lag": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.185,
+    0.0167193
+   ],
+   "diff_net": [
+    0.0161311,
+    0.0009563
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0448539,
+    0.0024393
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.1811898,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.2994373
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.9216667,
+   "cells": 3.0,
+   "confirmed": 2.725,
+   "diff_families": [
+    -0.8683333,
+    0.0186195
+   ],
+   "diff_net": [
+    -0.0997331,
+    0.0011049
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.1848554,
+    0.0026307
+   ],
+   "families": 1.9466667,
+   "miss_valid": 2.3533333,
+   "net": 0.0653255,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.069728
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.0333333,
+   "cells": 1.2366667,
+   "confirmed": 5.77,
+   "diff_families": [
+    0.1583333,
+    0.0174914
+   ],
+   "diff_net": [
+    0.0070368,
+    0.0011022
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0192542,
+    0.0028816
+   ],
+   "families": 2.9733333,
+   "miss_valid": 0.1966667,
+   "net": 0.1720954,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.2738376
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.28,
+   "cells": 2.6466667,
+   "confirmed": 3.8716667,
+   "diff_families": [
+    1.32,
+    0.0351703
+   ],
+   "diff_net": [
+    -0.0685758,
+    0.0010379
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.2146745,
+    0.0025244
+   ],
+   "families": 4.135,
+   "miss_valid": 1.8483333,
+   "net": 0.0964829,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0399088
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.34,
+   "confirmed": 5.625,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.815,
+   "miss_valid": 0.375,
+   "net": 0.1650586,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.2545833
+  },
+  "portfolio": {
+   "any_false": 0.0083333,
+   "bad_slots": 2.3933333,
+   "cells": 2.615,
+   "confirmed": 1.6166667,
+   "diff_families": [
+    -1.0383333,
+    0.0327771
+   ],
+   "diff_net": [
+    -0.1244264,
+    0.0011946
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.2505848,
+    0.0025399
+   ],
+   "families": 1.7766667,
+   "miss_valid": 1.9983333,
+   "net": 0.0406323,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0083333,
+   "utility": -0.0039985
+  }
+ },
+ "noisy": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0169621,
+    0.001001
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0297937,
+    0.001611
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.1901384,
+   "nrare": 144.9133333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1853075
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.36,
+   "cells": 3.0,
+   "confirmed": 3.8266667,
+   "diff_families": [
+    -0.8316667,
+    0.0161723
+   ],
+   "diff_net": [
+    -0.0918677,
+    0.0011553
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0966728,
+    0.0019383
+   ],
+   "families": 1.9966667,
+   "miss_valid": 1.8133333,
+   "net": 0.0813086,
+   "nrare": 144.9133333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.058841
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.035,
+   "confirmed": 5.9916667,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0152951,
+    0.0009811
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0276567,
+    0.0015962
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0083333,
+   "net": 0.1884714,
+   "nrare": 144.9133333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1831706
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.015,
+   "cells": 2.36,
+   "confirmed": 5.1933333,
+   "diff_families": [
+    2.305,
+    0.0317012
+   ],
+   "diff_net": [
+    -0.0558342,
+    0.0010924
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.1415954,
+    0.0017705
+   ],
+   "families": 5.1333333,
+   "miss_valid": 0.7916667,
+   "net": 0.117342,
+   "nrare": 144.9133333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0139185
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.3433333,
+   "confirmed": 5.66,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.8283333,
+   "miss_valid": 0.34,
+   "net": 0.1731763,
+   "nrare": 144.9133333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1555138
+  },
+  "portfolio": {
+   "any_false": 0.0,
+   "bad_slots": 0.3233333,
+   "cells": 2.945,
+   "confirmed": 4.02,
+   "diff_families": [
+    0.9983333,
+    0.0315169
+   ],
+   "diff_net": [
+    -0.0812558,
+    0.0012142
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.1530217,
+    0.0017501
+   ],
+   "families": 3.8266667,
+   "miss_valid": 1.6566667,
+   "net": 0.0919205,
+   "nrare": 144.9133333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0024921
+  }
+ },
+ "null": {
+  "calendar": {
+   "any_false": 0.0316667,
+   "bad_slots": 6.0,
+   "cells": 2.3783333,
+   "confirmed": 0.0466667,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    4e-06,
+    3.69e-05
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0001059,
+    0.0003532
+   ],
+   "families": 0.0,
+   "miss_valid": 0.0,
+   "net": 6.97e-05,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 0.1833333,
+   "reuse_any": 0.175,
+   "review_bad": 0.0466667,
+   "utility": -0.0013328
+  },
+  "cells": {
+   "any_false": 0.0466667,
+   "bad_slots": 6.0,
+   "cells": 3.0,
+   "confirmed": 0.0616667,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    1.55e-05,
+    4.06e-05
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0001184,
+    0.0003911
+   ],
+   "families": 0.0,
+   "miss_valid": 0.0,
+   "net": 8.12e-05,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 0.195,
+   "reuse_any": 0.175,
+   "review_bad": 0.0616667,
+   "utility": -0.0013453
+  },
+  "conditional": {
+   "any_false": 0.04,
+   "bad_slots": 6.0,
+   "cells": 2.3633333,
+   "confirmed": 0.055,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    4.59e-05,
+    3.56e-05
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0001838,
+    0.0002895
+   ],
+   "families": 0.0,
+   "miss_valid": 0.0,
+   "net": 0.0001115,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 0.1916667,
+   "reuse_any": 0.1733333,
+   "review_bad": 0.055,
+   "utility": -0.0010431
+  },
+  "dedup": {
+   "any_false": 0.0483333,
+   "bad_slots": 6.0,
+   "cells": 2.62,
+   "confirmed": 0.0483333,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    3.47e-05,
+    3.24e-05
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0006555,
+    0.0003442
+   ],
+   "families": 0.0,
+   "miss_valid": 0.0,
+   "net": 0.0001004,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 0.2383333,
+   "reuse_any": 0.175,
+   "review_bad": 0.0483333,
+   "utility": -0.0005714
+  },
+  "global_raw": {
+   "any_false": 0.0383333,
+   "bad_slots": 6.0,
+   "cells": 2.6033333,
+   "confirmed": 0.0483333,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 0.0,
+   "miss_valid": 0.0,
+   "net": 6.56e-05,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 0.1883333,
+   "reuse_any": 0.13,
+   "review_bad": 0.0483333,
+   "utility": -0.0012269
+  },
+  "portfolio": {
+   "any_false": 0.045,
+   "bad_slots": 6.0,
+   "cells": 1.0383333,
+   "confirmed": 0.045,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    -3.97e-05,
+    4.25e-05
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0010058,
+    0.0003969
+   ],
+   "families": 0.0,
+   "miss_valid": 0.0,
+   "net": 2.59e-05,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 0.2183333,
+   "reuse_any": 0.0783333,
+   "review_bad": 0.045,
+   "utility": -0.0002211
+  }
+ },
+ "rare": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.005,
+    0.0028819
+   ],
+   "diff_net": [
+    0.0024746,
+    0.0004938
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0021348,
+    0.000431
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.321127,
+   "nrare": 28.33,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0910084
+  },
+  "cells": {
+   "any_false": 0.0033333,
+   "bad_slots": 1.0366667,
+   "cells": 3.0,
+   "confirmed": 4.0633333,
+   "diff_families": [
+    -0.995,
+    0.0028819
+   ],
+   "diff_net": [
+    -0.1660379,
+    0.0008066
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0921683,
+    0.0010719
+   ],
+   "families": 2.0,
+   "miss_valid": 0.9033333,
+   "net": 0.1526145,
+   "nrare": 28.33,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0033333,
+   "utility": 0.0032947
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.01,
+   "cells": 1.7783333,
+   "confirmed": 5.95,
+   "diff_families": [
+    0.0016667,
+    0.0037293
+   ],
+   "diff_net": [
+    -0.0553665,
+    0.0017872
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0588206,
+    0.0017161
+   ],
+   "families": 2.9966667,
+   "miss_valid": 0.04,
+   "net": 0.2632859,
+   "nrare": 28.33,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0300531
+  },
+  "dedup": {
+   "any_false": 0.0033333,
+   "bad_slots": 0.0483333,
+   "cells": 2.17,
+   "confirmed": 5.835,
+   "diff_families": [
+    2.8283333,
+    0.0164554
+   ],
+   "diff_net": [
+    -0.0946965,
+    0.0008122
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.1933011,
+    0.0008228
+   ],
+   "families": 5.8233333,
+   "miss_valid": 0.12,
+   "net": 0.2239559,
+   "nrare": 28.33,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0033333,
+   "utility": 0.1044275
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.03,
+   "confirmed": 5.965,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.995,
+   "miss_valid": 0.035,
+   "net": 0.3186524,
+   "nrare": 28.33,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0888736
+  },
+  "portfolio": {
+   "any_false": 0.0016667,
+   "bad_slots": 0.0433333,
+   "cells": 2.1316667,
+   "confirmed": 5.8716667,
+   "diff_families": [
+    2.8616667,
+    0.0146863
+   ],
+   "diff_net": [
+    -0.0937726,
+    0.0007762
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.1935897,
+    0.0008163
+   ],
+   "families": 5.8566667,
+   "miss_valid": 0.0866667,
+   "net": 0.2248798,
+   "nrare": 28.33,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0016667,
+   "utility": 0.1047161
+  }
+ },
+ "rare_clean": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.005,
+    0.0028819
+   ],
+   "diff_net": [
+    0.002694,
+    0.0005362
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.001833,
+    0.0003799
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.3448995,
+   "nrare": 7.0716667,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0661752
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.0433333,
+   "cells": 3.0,
+   "confirmed": 4.305,
+   "diff_families": [
+    -0.0133333,
+    0.0062175
+   ],
+   "diff_net": [
+    -0.1757991,
+    0.0008402
+   ],
+   "diff_rare_confirm": [
+    0.16,
+    0.0149791
+   ],
+   "diff_rare_hit": [
+    0.9816667,
+    0.0054814
+   ],
+   "diff_utility": [
+    0.0851841,
+    0.0010252
+   ],
+   "families": 2.9816667,
+   "miss_valid": 1.6516667,
+   "net": 0.1664065,
+   "nrare": 7.0716667,
+   "rare_confirm": 0.16,
+   "rare_hit": 0.9816667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0208419
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.1916667,
+   "cells": 2.055,
+   "confirmed": 2.8133333,
+   "diff_families": [
+    -0.0683333,
+    0.0115805
+   ],
+   "diff_net": [
+    -0.2402965,
+    0.0033849
+   ],
+   "diff_rare_confirm": [
+    0.095,
+    0.0119804
+   ],
+   "diff_rare_hit": [
+    0.8733333,
+    0.0135896
+   ],
+   "diff_utility": [
+    0.0691409,
+    0.0012591
+   ],
+   "families": 2.9266667,
+   "miss_valid": 2.995,
+   "net": 0.1019091,
+   "nrare": 7.0716667,
+   "rare_confirm": 0.095,
+   "rare_hit": 0.8733333,
+   "raw_any": 0.9133333,
+   "review_bad": 0.0,
+   "utility": 0.0047988
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.305,
+   "cells": 2.8366667,
+   "confirmed": 3.88,
+   "diff_families": [
+    2.3616667,
+    0.0323671
+   ],
+   "diff_net": [
+    -0.1884151,
+    0.0024217
+   ],
+   "diff_rare_confirm": [
+    0.185,
+    0.0158654
+   ],
+   "diff_rare_hit": [
+    0.9066667,
+    0.0118858
+   ],
+   "diff_utility": [
+    0.1461643,
+    0.0016162
+   ],
+   "families": 5.3566667,
+   "miss_valid": 1.815,
+   "net": 0.1537905,
+   "nrare": 7.0716667,
+   "rare_confirm": 0.185,
+   "rare_hit": 0.9066667,
+   "raw_any": 0.9983333,
+   "review_bad": 0.0,
+   "utility": 0.0818221
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.03,
+   "confirmed": 5.9633333,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.995,
+   "miss_valid": 0.0366667,
+   "net": 0.3422056,
+   "nrare": 7.0716667,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0643421
+  },
+  "portfolio": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 2.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    2.9916667,
+    0.0055218
+   ],
+   "diff_net": [
+    -0.0943467,
+    0.0007492
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.2015343,
+    0.0007488
+   ],
+   "families": 5.9866667,
+   "miss_valid": 0.0,
+   "net": 0.2478589,
+   "nrare": 7.0716667,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.1371921
+  }
+ },
+ "shift": {
+  "calendar": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.0,
+   "confirmed": 6.0,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0097214,
+    0.0005751
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    -0.0172957,
+    0.0009502
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0,
+   "net": 0.1106497,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.1057439
+  },
+  "cells": {
+   "any_false": 0.0,
+   "bad_slots": 0.0066667,
+   "cells": 3.0,
+   "confirmed": 5.2016667,
+   "diff_families": [
+    0.1666667,
+    0.016115
+   ],
+   "diff_net": [
+    0.0216263,
+    0.0015395
+   ],
+   "diff_rare_confirm": [
+    0.6133333,
+    0.0198977
+   ],
+   "diff_rare_hit": [
+    0.995,
+    0.0028819
+   ],
+   "diff_utility": [
+    0.0758147,
+    0.0012343
+   ],
+   "families": 2.995,
+   "miss_valid": 0.7916667,
+   "net": 0.1225546,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.6133333,
+   "rare_hit": 0.995,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0126335
+  },
+  "conditional": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.7816667,
+   "confirmed": 5.9516667,
+   "diff_families": [
+    0.1716667,
+    0.0159401
+   ],
+   "diff_net": [
+    0.0179335,
+    0.0008677
+   ],
+   "diff_rare_confirm": [
+    0.065,
+    0.0100728
+   ],
+   "diff_rare_hit": [
+    0.0866667,
+    0.0114955
+   ],
+   "diff_utility": [
+    0.0267634,
+    0.0014261
+   ],
+   "families": 3.0,
+   "miss_valid": 0.0483333,
+   "net": 0.1188619,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.065,
+   "rare_hit": 0.0866667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0616849
+  },
+  "dedup": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 2.4033333,
+   "confirmed": 5.8766667,
+   "diff_families": [
+    3.16,
+    0.0163979
+   ],
+   "diff_net": [
+    0.0226618,
+    0.0008111
+   ],
+   "diff_rare_confirm": [
+    0.2866667,
+    0.0184766
+   ],
+   "diff_rare_hit": [
+    0.3916667,
+    0.0199442
+   ],
+   "diff_utility": [
+    0.1180163,
+    0.0011349
+   ],
+   "families": 5.9883333,
+   "miss_valid": 0.1233333,
+   "net": 0.1235902,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.2866667,
+   "rare_hit": 0.3916667,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0295681
+  },
+  "global_raw": {
+   "any_false": 0.0,
+   "bad_slots": 0.0,
+   "cells": 1.3433333,
+   "confirmed": 5.6233333,
+   "diff_families": [
+    0.0,
+    0.0
+   ],
+   "diff_net": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_confirm": [
+    0.0,
+    0.0
+   ],
+   "diff_rare_hit": [
+    0.0,
+    0.0
+   ],
+   "diff_utility": [
+    0.0,
+    0.0
+   ],
+   "families": 2.8283333,
+   "miss_valid": 0.3766667,
+   "net": 0.1009283,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.0,
+   "rare_hit": 0.0,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": -0.0884482
+  },
+  "portfolio": {
+   "any_false": 0.0,
+   "bad_slots": 0.0033333,
+   "cells": 2.6016667,
+   "confirmed": 5.8066667,
+   "diff_families": [
+    3.1266667,
+    0.0178391
+   ],
+   "diff_net": [
+    0.0217388,
+    0.0008386
+   ],
+   "diff_rare_confirm": [
+    0.4033333,
+    0.020044
+   ],
+   "diff_rare_hit": [
+    0.56,
+    0.0202818
+   ],
+   "diff_utility": [
+    0.1206807,
+    0.0011599
+   ],
+   "families": 5.955,
+   "miss_valid": 0.19,
+   "net": 0.1226672,
+   "nrare": 74.1233333,
+   "rare_confirm": 0.4033333,
+   "rare_hit": 0.56,
+   "raw_any": 1.0,
+   "review_bad": 0.0,
+   "utility": 0.0322325
+  }
+ }
+}
