@@ -1,0 +1,5 @@
+{"id":"SR05-A","type":"identity","claim":"sum deletion minus total equals sum (order-1)*dividend","scope":"empty value zero","source":"THEORY.md"}
+{"id":"SR05-B","type":"contrast","pair":"team-shapley","bp":4.167426,"interval":[-0.228748,8.5636],"scope":"synthetic mutate inconclusive","source":"contrasts.csv"}
+{"id":"SR05-C","type":"negative","pair":"delete-book","bp":-11.226019,"scope":"synthetic mutate equal reallocation","source":"contrasts.csv"}
+{"id":"SR05-D","type":"bound","claim":"triple value minus normalized estimate in [-cR/18,cR/9]","scope":"equal weight, linear returns, linear + quadratic costs","source":"THEORY.md"}
+{"id":"SR05-E","type":"posthoc","pair":"scaled-team","bp":-0.017914,"interval":[-2.278366,2.242538],"scope":"synthetic mutate, not equivalence","source":"scale.csv"}
