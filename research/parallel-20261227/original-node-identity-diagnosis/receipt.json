@@ -1,0 +1,44 @@
+{
+  "status": "HOLD_READ_ONLY_NODE_ACCESS",
+  "scope": "Owner approved one isolated synthetic read/write contrast on confirmed dedicated workstation connection. Original data, accounts and Stage A process untouched.",
+  "sources": [
+    {
+      "ref": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/2251a82e89f7bde60a6479c4ca625247a65c1aec/research/native-windows-observation.md",
+      "finding": "12/24 default Dot Windows connection read-only, constrained language, no inference of interactive identity."
+    },
+    {
+      "ref": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/b41ac43c735c9ccfda333dacfafb4dab41195009/research/native-codex-workspace-pilot.md",
+      "finding": "Prior explicitly approved native independent Codex task persisted 32 bytes; Dot read-back only."
+    },
+    {
+      "ref": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/2d23cea4511468ade091651712808c5391101803/research/model-first-capability-checklist.md",
+      "finding": "12/26 default restricted identity denied criterion; specific platform-approved ordinary Windows read-only and WSL UID1000 path passed."
+    },
+    {
+      "ref": "https://learn.chatgpt.com/docs/windows/windows-sandbox",
+      "finding": "Official distinct Windows sandbox modes; legacy elevated isolation uses dedicated low-privilege account, not interactive user."
+    },
+    {
+      "ref": "https://learn.chatgpt.com/docs/enterprise/cloud-local-access",
+      "finding": "Actual device online/access/appropriate account and workspace separate; local task can retain original settings."
+    }
+  ],
+  "actual": {
+    "initial_prior_designated_connection": "OFFLINE",
+    "same_name_candidates": 2,
+    "first_candidate": "wrong workspace identity, stopped without command",
+    "second_candidate": "dedicated workspace root matched; one read-only identity command succeeded under restricted sandbox execution principal, not proven ordinary user",
+    "owner_confirmed_workspace": true,
+    "additional_owner_approved_single_native_child_task": "COMPLETED_WITHOUT_WRITE_ATTEMPT",
+    "native_child_received_permission": "restricted read-only filesystem, no writable path",
+    "write_attempts": 0,
+    "files_created": 0,
+    "private_files_read": 0,
+    "permissions_changed": 0,
+    "scientific_runs": 0,
+    "cross_node_tests": 0,
+    "stage_A_interference": false
+  },
+  "diagnosis": "Different execution routes were already present in prior evidence. Current actual blocker is the issued read-only permission profile, not missing desktop sign-in or CMD startup. Specific reason for route/profile difference or any client update UNKNOWN; Computer Use GUI availability today not verified.",
+  "limits": "No attempt to change permissions or bypass platform. Authorized isolated native run stopped on actual read-only profile. No claim of actual second-node eligibility or full local control. User can inspect normal UI permissions/status without changes; if official support is needed, use supported diagnostics."
+}
