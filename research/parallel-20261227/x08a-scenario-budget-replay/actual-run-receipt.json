@@ -1,0 +1,21 @@
+{
+  "status": "PASS_ACTUAL_FIXED_PUBLIC_SYNTHETIC_REPLAY",
+  "source_commit": "8714d2222c5b3d81c713713c89358c0e73fa9ebd",
+  "source_sha256": "8496a96a5461295d1053c1efc5d1f902f4db4137846eb97c9230d1d1150e43b4",
+  "protocol_sha256": "ae98c3e8286db46fca23fc98c36d7e8c8b788be524c4f24b4dd8ed961f572183",
+  "exit_code": 0,
+  "actual_runs": 1,
+  "execution": "Cloud existing Python, exact fixed source/protocol readback compiled in memory against two existing exact X06F synthetic archived parts; protocol hash verified before load. Raw/gzip/encoded result verified in actual program. No filesystem write by this program, no new data or engine/native execution.",
+  "raw_bytes": 130183,
+  "raw_sha256": "22962df84fabddedecdf7a55defde7fc0852a1b47827b1cfdfda8254157ff6e0",
+  "gzip_bytes": 9357,
+  "gzip_sha256": "d964449b146350dacd35ed445d23e22bd5004dbb9e935fc089f5b2bf28449ebe",
+  "encoded_bytes": 12476,
+  "encoded_sha256": "01dabbb1f8487dccab59531f6f50a5031f3a41db12d162a24a1db3c546e2e492",
+  "path_summary_count": 2304,
+  "original_stats_checks": 144,
+  "original_disposition_checks": 144,
+  "source_paths_bindings_sha256": "7286811b3a896f20fffe5071ab5caf229401118578c119260c2f105181660d9c",
+  "real_orders": 0,
+  "esa_granted": false
+}

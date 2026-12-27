@@ -1,0 +1,274 @@
+{
+  "schema": "DF_FR_X08A_ACTUAL_REPLAY_AGGREGATE",
+  "fixed_source_commit": "8714d2222c5b3d81c713713c89358c0e73fa9ebd",
+  "protocol_sha256": "ae98c3e8286db46fca23fc98c36d7e8c8b788be524c4f24b4dd8ed961f572183",
+  "source_sha256": "8496a96a5461295d1053c1efc5d1f902f4db4137846eb97c9230d1d1150e43b4",
+  "source_input_sha256": "4f28954e1b741f9eb8430168d9653f07f7709ccebb3fac34f12bb4ad51803495",
+  "archive": {
+    "encoding": "base64 of gzip exact canonical pretty JSON plus LF; no newline in encoded part",
+    "raw_bytes": 130183,
+    "raw_sha256": "22962df84fabddedecdf7a55defde7fc0852a1b47827b1cfdfda8254157ff6e0",
+    "gzip_bytes": 9357,
+    "gzip_sha256": "d964449b146350dacd35ed445d23e22bd5004dbb9e935fc089f5b2bf28449ebe",
+    "part": "actual-replay.json.gzip-base64-1.part",
+    "encoded_bytes": 12476,
+    "encoded_sha256": "01dabbb1f8487dccab59531f6f50a5031f3a41db12d162a24a1db3c546e2e492"
+  },
+  "status": "COMPLETE_SCOPED_POSTHOC_LOGICAL_REPLAY",
+  "oracle": {
+    "winner": [
+      "LATCH",
+      "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+      "694c9eb78943d05c6d153e540c48c027c9256f4be7e0e1418879a70888fa4e9a"
+    ],
+    "mean_exact": "5071793/16000000000",
+    "eligible": 11,
+    "eligible_by_family": {
+      "MEMORYLESS": 5,
+      "LATCH": 4,
+      "EXPIRING": 2
+    },
+    "eligible_ids": [
+      [
+        "EXPIRING",
+        "5562808dac534697a16fed09d1053524906de01aa24abdcde1340714089ca7c9",
+        "679570aad9bc6f280e11176d6b18a5e6f8f8ddeff538a3f7220199d63c02e4fe"
+      ],
+      [
+        "EXPIRING",
+        "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+        "694c9eb78943d05c6d153e540c48c027c9256f4be7e0e1418879a70888fa4e9a"
+      ],
+      [
+        "LATCH",
+        "5562808dac534697a16fed09d1053524906de01aa24abdcde1340714089ca7c9",
+        "679570aad9bc6f280e11176d6b18a5e6f8f8ddeff538a3f7220199d63c02e4fe"
+      ],
+      [
+        "LATCH",
+        "74de6b1c9997c20d479dcaa3e429f15a0378fca7e4039d64e22e2f94b7357c61",
+        "a561ef068b699d3ea19d39941ea028882acf3fbbaa4e4ba4c28245e3560c6538"
+      ],
+      [
+        "LATCH",
+        "ba3567f6b20202c242d99325d79efe65d3ae0edc9412da03b8140665386bbef3",
+        "82b3d7498fba44ec03fc8a69c89306feab7ffc8b0ad25c867da25b7bcb3f81f3"
+      ],
+      [
+        "LATCH",
+        "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+        "694c9eb78943d05c6d153e540c48c027c9256f4be7e0e1418879a70888fa4e9a"
+      ],
+      [
+        "MEMORYLESS",
+        "04ec59254076f56f4f519238a82768fc213afcb8e14a112dd0a36cea7213aca0",
+        "74de6b1c9997c20d479dcaa3e429f15a0378fca7e4039d64e22e2f94b7357c61"
+      ],
+      [
+        "MEMORYLESS",
+        "2ad6bcbd73f0e573660576f160ae22221a3c4f5a423299c4f940b7a69d7c41d8",
+        "29892bc159120ea121dfd5245f0d1ea23d0bc40d180d78ba989b4806dcaf9dde"
+      ],
+      [
+        "MEMORYLESS",
+        "5562808dac534697a16fed09d1053524906de01aa24abdcde1340714089ca7c9",
+        "679570aad9bc6f280e11176d6b18a5e6f8f8ddeff538a3f7220199d63c02e4fe"
+      ],
+      [
+        "MEMORYLESS",
+        "71cca77458f606a5b52c97c4aa05e8a7a450c38253ecc932485ffdd7d83f1a5a",
+        "ba3567f6b20202c242d99325d79efe65d3ae0edc9412da03b8140665386bbef3"
+      ],
+      [
+        "MEMORYLESS",
+        "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+        "694c9eb78943d05c6d153e540c48c027c9256f4be7e0e1418879a70888fa4e9a"
+      ]
+    ]
+  },
+  "policies": {
+    "TOP12": {
+      "captured": 3,
+      "missed": 8,
+      "miss_fraction": "8/11",
+      "by_family": {
+        "MEMORYLESS": {
+          "continued": 0,
+          "eligible_denominator": 5,
+          "captured": 0,
+          "missed": 5
+        },
+        "LATCH": {
+          "continued": 2,
+          "eligible_denominator": 4,
+          "captured": 1,
+          "missed": 3
+        },
+        "EXPIRING": {
+          "continued": 10,
+          "eligible_denominator": 2,
+          "captured": 2,
+          "missed": 0
+        }
+      },
+      "winner": [
+        "LATCH",
+        "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+        "694c9eb78943d05c6d153e540c48c027c9256f4be7e0e1418879a70888fa4e9a"
+      ],
+      "winner_mean_exact": "5071793/16000000000",
+      "cash": false,
+      "full_oracle_regret_exact": "0",
+      "unique_candidate_path_slots": 720,
+      "early_selected_counts": {
+        "ELIGIBLE": 12,
+        "NONPOSITIVE": 0,
+        "RISK_FAIL": 0
+      },
+      "full_selected_counts": {
+        "ELIGIBLE": 3,
+        "NONPOSITIVE": 9,
+        "RISK_FAIL": 0
+      }
+    },
+    "MECHANISM_QUOTA": {
+      "captured": 4,
+      "missed": 7,
+      "miss_fraction": "7/11",
+      "by_family": {
+        "MEMORYLESS": {
+          "continued": 4,
+          "eligible_denominator": 5,
+          "captured": 2,
+          "missed": 3
+        },
+        "LATCH": {
+          "continued": 4,
+          "eligible_denominator": 4,
+          "captured": 1,
+          "missed": 3
+        },
+        "EXPIRING": {
+          "continued": 4,
+          "eligible_denominator": 2,
+          "captured": 1,
+          "missed": 1
+        }
+      },
+      "winner": [
+        "LATCH",
+        "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+        "694c9eb78943d05c6d153e540c48c027c9256f4be7e0e1418879a70888fa4e9a"
+      ],
+      "winner_mean_exact": "5071793/16000000000",
+      "cash": false,
+      "full_oracle_regret_exact": "0",
+      "unique_candidate_path_slots": 720,
+      "early_selected_counts": {
+        "ELIGIBLE": 10,
+        "NONPOSITIVE": 2,
+        "RISK_FAIL": 0
+      },
+      "full_selected_counts": {
+        "ELIGIBLE": 4,
+        "NONPOSITIVE": 8,
+        "RISK_FAIL": 0
+      }
+    },
+    "TOP9_AUDIT3": {
+      "captured": 2,
+      "missed": 9,
+      "miss_fraction": "9/11",
+      "by_family": {
+        "MEMORYLESS": {
+          "continued": 1,
+          "eligible_denominator": 5,
+          "captured": 0,
+          "missed": 5
+        },
+        "LATCH": {
+          "continued": 3,
+          "eligible_denominator": 4,
+          "captured": 1,
+          "missed": 3
+        },
+        "EXPIRING": {
+          "continued": 8,
+          "eligible_denominator": 2,
+          "captured": 1,
+          "missed": 1
+        }
+      },
+      "winner": [
+        "LATCH",
+        "d1b6bf4b51da3ca9ba6c63f7ebcd1edf30562e7e9d8c4e1d6a6d071d0c106d8e",
+        "694c9eb78943d05c6d153e540c48c027c9256f4be7e0e1418879a70888fa4e9a"
+      ],
+      "winner_mean_exact": "5071793/16000000000",
+      "cash": false,
+      "full_oracle_regret_exact": "0",
+      "unique_candidate_path_slots": 720,
+      "early_selected_counts": {
+        "ELIGIBLE": 9,
+        "NONPOSITIVE": 3,
+        "RISK_FAIL": 0
+      },
+      "full_selected_counts": {
+        "ELIGIBLE": 2,
+        "NONPOSITIVE": 10,
+        "RISK_FAIL": 0
+      }
+    },
+    "RANDOM12": {
+      "captured": 0,
+      "missed": 11,
+      "miss_fraction": "1",
+      "by_family": {
+        "MEMORYLESS": {
+          "continued": 4,
+          "eligible_denominator": 5,
+          "captured": 0,
+          "missed": 5
+        },
+        "LATCH": {
+          "continued": 3,
+          "eligible_denominator": 4,
+          "captured": 0,
+          "missed": 4
+        },
+        "EXPIRING": {
+          "continued": 5,
+          "eligible_denominator": 2,
+          "captured": 0,
+          "missed": 2
+        }
+      },
+      "winner": null,
+      "winner_mean_exact": "0",
+      "cash": true,
+      "full_oracle_regret_exact": "5071793/16000000000",
+      "unique_candidate_path_slots": 720,
+      "early_selected_counts": {
+        "ELIGIBLE": 2,
+        "NONPOSITIVE": 10,
+        "RISK_FAIL": 0
+      },
+      "full_selected_counts": {
+        "ELIGIBLE": 0,
+        "NONPOSITIVE": 12,
+        "RISK_FAIL": 0
+      }
+    }
+  },
+  "clone": {
+    "early_unique_intent_vectors": 37,
+    "early_clone_groups": 17,
+    "clone_members": 124,
+    "clone_groups_split_later": 0,
+    "policy": "diagnostic only, no clone suppression"
+  },
+  "path_summary_count": 2304,
+  "path_bindings_sha256": "7286811b3a896f20fffe5071ab5caf229401118578c119260c2f105181660d9c",
+  "scope": "one actual posthoc logical replay of pre-existing X06F synthetic development only, no DGP/engine/native/new real data, no independent OOS, no CPU/time savings or qualification",
+  "interpretation": "Mechanism quota captured4/11 vs top12 3/11, top9+audit3 2/11, random12 0/11. First three contain same full-development winner and zero regret; random12 cash and positive oracle regret. All policies exactly720 logical unique identity×seed observations, no actual execution cost claim. No early clone group splits over remaining12 in this finite ALIGNED panel only. No guarantee about true mechanisms/markets or later unseen paths."
+}
