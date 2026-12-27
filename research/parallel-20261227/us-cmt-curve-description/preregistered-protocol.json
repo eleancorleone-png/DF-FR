@@ -1,0 +1,28 @@
+{
+  "schema":"DF_FR_US_CMT_CURVE_DESCRIPTION_V1",
+  "status":"FROZEN_BEFORE_ACQUISITION_AND_CALCULATION",
+  "question":"Does fixed two-endpoint slope reconstruction improve contemporaneous 5Y nominal CMT change measurement versus a 10Y-only parallel shift by at least 1bp on the prespecified 2023–24 historical blocks? Same-observation description, not forecasting.",
+  "source":{
+    "publisher":"U.S. Department of the Treasury, Office of Debt Management; dataset 015-DO-020",
+    "license":"CC0 1.0, public access; https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates",
+    "official_metadata":["https://home.treasury.gov/treasury-daily-interest-rate-xml-feed","https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology/","https://home.treasury.gov/developer-notice-xml-changes","https://home.treasury.gov/system/files/276/yield-rates-xml.png"],
+    "urls":["https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2022","https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2023","https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024"],
+    "acquisition":"Exactly one official HTTPS GET per listed year in order, maximum three; no retry, redirects, pagination, other year, proxy substitution, API key, account, or fees. Stop on non-200, unexpected content, transport refusal, truncation or unknown schema. Private unmodified response bytes with UTC start/end, SHA256, byte length and available HTTP metadata. Official schema illustration/search metadata contain example historical rows; not research inputs; prior exposure unknown.",
+    "semantics":"Indicative bid quotes near 15:30 ET, usually published by 18:00 ET but possible delay. Date labels and HTTP metadata not historic first availability. First publication timestamp and vintage/revision UNKNOWN. Current retrieved official vintage. Interpolated constant-maturity par yields, not traded bond/futures prices or executable quotes."
+  },
+  "dates":{
+    "scope":"Only 2022, 2023, 2024, before frozen Stage A window. 2022 descriptive reference; 2023–24 prespecified historical comparison, not formal independent OOS.",
+    "method_breaks":"Monotone convex since 2021-12-06, new 17-week benchmark/4-month CMT from 2022-10-19, 2025-02-18 new input outside scope. Report 2022 before/after 2022-10-19 intervals with both endpoints same side, count crossing separately. Do not infer causality.",
+    "parse":"Exact Atom/OData properties NEW_DATE, BC_2YEAR, BC_5YEAR, BC_10YEAR; unique weekday dates within year, midnight label; missing absent/null/empty counted and not filled. Exact finite nonnegative nominal percentages converted to Fraction bp times100. Unexpected/duplicate/out-of-window/malformed data HOLD. Reject pagination. Annual sanity at least200 entries and complete dates, January and December represented; not proof complete holidays/observations.",
+    "pairing":"Within-year sort dates in valid three-tenor intersection, adjacent actual observed rows only; no cross-year pairs, imputation or skipped-day zero. Report source/intersection/missing counts, gap histogram, 1-day versus2+ calendar-day diagnostics. Missing dates need not mean closure."
+  },
+  "metrics":{
+    "unit":"bp, 1 percentage point=100bp; signed changes d2,d5,d10",
+    "parallel":"Contemporaneous reconstruction d5hat=d10, e0=abs(d5-d10)",
+    "slope":"Contemporaneous reconstruction d5hat=(5*d2+3*d10)/8, e1=abs(d5-d5hat); weights fixed by maturities; zero fitting.",
+    "primary":"Mean paired improvement e0-e1 pooled all within-year 2023 and 2024 intervals, equal observation weights. If >=1bp SUPPORTED_SCOPED_DESCRIPTION else NOT_SUPPORTED_AT_MATERIAL_THRESHOLD. 2022 never modifies weights/threshold. Report exact signed/absolute/squared residual sums for both models, counts, means, wins/ties/losses. No p-values, no independence claim. Invalid/insufficient inputs HOLD.",
+    "twist":"abs(d2-d10)>=10bp, change in 2Y–10Y slope magnitude; report count/fraction, direction and both MAEs for twist/non-twist. No further decision threshold.",
+    "recompute":"Fraction arithmetic and aggregate sums/counts, disjoint partition identities. Two input points vs one are explicitly not equal-information forecasting arms; same underlying curve."
+  },
+  "limits":"Three points same fitted par curve, not independent markets. Same-observation reconstruction not tradable signal, prior feature, causality, execution or actual PnL; not a rate futures price proxy. Raw private, only aggregate/source/license/hash/code public. No strategy selection, training, trades, new DGP, fees, PRD, frozen OOS, Stage A/B/C or formal qualification change."
+}
