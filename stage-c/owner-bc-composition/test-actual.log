@@ -1,0 +1,12 @@
+✔ actual three B snapshots remain separate with true row semantics and no total (9.097879ms)
+✔ actual full archived v6 UI keeps seven domains, metrics, ledger and research controls (18.994092ms)
+✔ actual isolated Request/Response separate read paths, source mismatch and all writes refused (22.930454ms)
+✔ actual B/C client scripts coexist, select and independently refresh/disconnect/restore (74.586511ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 880.166573

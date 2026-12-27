@@ -1,0 +1,108 @@
+{
+  "scope": "SCOPED_OFFLINE_B_C_UI_COMPOSITION",
+  "partitions": {
+    "evidence": {
+      "status": "OBSERVED_SCOPED",
+      "read_at": "2026-12-27T06:10:05.188417Z",
+      "preview_read_at": "2026-12-27T06:16:04.189Z",
+      "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_RESEARCH_EVIDENCE_PLUS_SEPARATE_URA_REFERENCE_STATUS",
+      "archive_copy": {
+        "commit": "270688b63406b4daa4f79b289b76a594eea2a5a9",
+        "path": "research/parallel-20261227/runtime-0.5.6-owner-research/evidence-owner-research-projection.json",
+        "blob": "0f3cdfdb96a0467cb5021f70ea46c00c528182d6"
+      },
+      "snapshot_sha256": "cf393d056ff58a2425c0d61d0e058426ff2f0758012ad7c5475457a808f22aed",
+      "domain_count": 7,
+      "task_count": 2,
+      "exact_ura_binding_count": 2,
+      "details": [
+        {
+          "experiment_id": "X06a",
+          "classification": "SYNTHETIC_ARCHIVED_AGGREGATES",
+          "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+          "ura_binding_status": "EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE",
+          "qualification": "NOT_EVALUATED"
+        },
+        {
+          "experiment_id": "X01a",
+          "classification": "EXPOSED_HISTORICAL_ARCHIVED_AGGREGATES",
+          "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+          "ura_binding_status": "EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE",
+          "qualification": "NOT_EVALUATED"
+        }
+      ],
+      "real_orders": 0,
+      "esa_granted": false
+    },
+    "experiment": {
+      "status": "OBSERVED_SCOPED",
+      "read_at": "2026-12-27T06:10:05.820249Z",
+      "preview_read_at": "2026-12-27T06:16:04.216Z",
+      "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_PLUS_SEPARATE_URA_REFERENCE_STATUS",
+      "archive_copy": {
+        "commit": "270688b63406b4daa4f79b289b76a594eea2a5a9",
+        "path": "research/parallel-20261227/runtime-0.5.6-owner-research/experiment-owner-research-projection.json",
+        "blob": "9f511027d291d3ab9f932c44f414adbeb122d26a"
+      },
+      "snapshot_sha256": "a1bb7a2abeba76930f566f5a39b740567a6530593a8b05469314480269b10581",
+      "domain_count": 7,
+      "task_count": 1,
+      "exact_ura_binding_count": 1,
+      "details": [
+        {
+          "experiment_id": "KNOWLEDGE_PRIOR_SCALE",
+          "classification": "SYNTHETIC_FIXED_RESEARCH_ONLY",
+          "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+          "ura_binding_status": "EXACT_RESEARCH_ONLY_EVIDENCE_REFERENCE",
+          "qualification": "NOT_EVALUATED"
+        }
+      ],
+      "real_orders": 0,
+      "esa_granted": false
+    },
+    "family": {
+      "status": "OBSERVED_SCOPED",
+      "read_at": "2026-12-27T06:10:06.315642Z",
+      "preview_read_at": "2026-12-27T06:16:04.226Z",
+      "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE_PLUS_SEPARATE_URA_REFERENCE_STATUS",
+      "archive_copy": {
+        "commit": "270688b63406b4daa4f79b289b76a594eea2a5a9",
+        "path": "research/parallel-20261227/runtime-0.5.6-owner-research/family-owner-research-projection.json",
+        "blob": "e3c44399a70aa5815918c050bac404cbcb95efc6"
+      },
+      "snapshot_sha256": "135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387",
+      "domain_count": 7,
+      "task_count": 3,
+      "exact_ura_binding_count": 0,
+      "details": [
+        {
+          "experiment_id": "SCALE_PRIOR_CHECK_01",
+          "classification": "SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY",
+          "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+          "ura_binding_status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK",
+          "qualification": "NOT_EVALUATED"
+        },
+        {
+          "experiment_id": "PROBE_ALPHA",
+          "classification": "SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY",
+          "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+          "ura_binding_status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK",
+          "qualification": "NOT_EVALUATED"
+        },
+        {
+          "experiment_id": "PROBE_BETA",
+          "classification": "SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY",
+          "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+          "ura_binding_status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK",
+          "qualification": "NOT_EVALUATED"
+        }
+      ],
+      "real_orders": 0,
+      "esa_granted": false
+    }
+  },
+  "c_component_commit": "fbafacfb1b4b028a1bb220757381655bbe26e435",
+  "independent_source_displays": true,
+  "live_runtime": false,
+  "actual_browser": "HOLD_BROWSER_BINARY_UNAVAILABLE"
+}
