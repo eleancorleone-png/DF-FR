@@ -1,0 +1,70 @@
+{
+  "status": "ACTUAL_OWNER_VIRTUAL_CASE_LEDGER_DRILLDOWN_SCOPED_PASS",
+  "source_backend_ref": "1d2a8d70df0a4dc9ea9a688f2edc0b864185c613",
+  "previous_metrics_ref": "9a742af8c7c2618c51e9908ebc8213d804b7e532",
+  "previous_seven_domain_ref": "90064cb8214697ae20b48a4f10e073d39b9e7d91",
+  "previous_physical_handset_ref": "e4c35cb4e8a3715434e6c78d505daba7b3b6a4cf",
+  "projection_code_ref": "94fdeff86190eb8c40d838c3b1be4ba5e5cae730",
+  "existing_completed_cases": 64,
+  "actual_daily_account_rows": 960,
+  "actual_proxy_order_rows": 1248,
+  "actual_source_ledger_events": 22752,
+  "independent_fraction_reconstruction_checks": 64960,
+  "actual_new_strategy_or_business_effects": 0,
+  "projection_sha256": "37a11b32353f405f59faca95001148bf360415c7ca89b4f9d878d6e243df1a2a",
+  "local_SQLite_tests": {
+    "checks": 101,
+    "all_64_case_payloads_exact": true,
+    "source_metric_hash_binding": true,
+    "unauthorized_denied": true,
+    "source_missing_and_conflict_rejected": true,
+    "idempotent_replay": true,
+    "actual_960_daily_and1248_proxy_count": true,
+    "prior_overview_regression_23_checks": true
+  },
+  "actual_private_deployment": {
+    "same_site": true,
+    "version": 6,
+    "owner_only": true,
+    "external_viewers": 0,
+    "worker_sha256": "3d85d6e941d92819399737f56a9fa3f91de9ab781a1c73987f0808b7a21bae85",
+    "batch_sync_counts": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ],
+    "raw_market_rows_uploaded": 0
+  },
+  "actual_owner_authenticated_browser": {
+    "case_options": 64,
+    "existing_overview_revision": 2,
+    "existing_arena_cases": 64,
+    "actual_noncash_selected_day_rows": 15,
+    "actual_noncash_selected_proxy_orders": 40,
+    "holdings_daily_and_orders_expanded": true,
+    "actual_cash_selected_proxy_orders": 0,
+    "actual_cash_nav_over_cap": 1,
+    "actual_noncash_terminal_equity_over_cap": 0.983009,
+    "realized_proxy_pnl_pct": -0.652,
+    "unrealized_pct": 0,
+    "sampled_peak_exposure_pct": 51.017,
+    "actual_fill_truth_UNKNOWN_visible": true,
+    "desktop_width": 1363,
+    "desktop_scroll_width": 1348
+  },
+  "private_archive": {
+    "sha256": "a709946e60a4b59a46c648f8d29fe1ae14703c04d7f88c532b71a01d13f535fb",
+    "bytes": 102095,
+    "restored_exact": true
+  },
+  "limit": "Actual old historical price-proxy virtual account and order records normalized to initial capital, daily holdings/realized/unrealized/exposure sampled, each proxy order quantity/fee/realized change; no raw underlying quote/mark/funding rows, not actual fills, pending commitments not applicable to immediate proxy. No physical handset v6 new ledger interaction observed; previous v5 actual seven domains and NAV detail confirmed; small compact filter styling updated, desktop verified. Original formal market and product acceptance remain separate.",
+  "stage_A": "HOLD",
+  "real_orders": 0,
+  "qualified_strategies": 0,
+  "raw_rows_public": 0
+}
