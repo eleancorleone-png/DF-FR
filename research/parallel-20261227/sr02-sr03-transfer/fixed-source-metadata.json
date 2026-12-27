@@ -1,0 +1,103 @@
+{
+  "sr02": {
+    "commit": "e4f0d576efddec55c43bd33af2ff8946e6060b28",
+    "files": {
+      "README.md": {
+        "path": "research/sr02-20261227/README.md",
+        "sha256": "09a6581afe33b45de9f791dda9fb5da7a13f356b1a901ae13297ba822582abf6",
+        "blob": "03b1fc3811e59ef57789eaa140da20d2319eb67d",
+        "bytes": 16778,
+        "fixed_blob": "03b1fc3811e59ef57789eaa140da20d2319eb67d"
+      },
+      "results.json": {
+        "path": "research/sr02-20261227/results.json",
+        "sha256": "b75d8c9bef0ebf108369cd0455104197fd7ebb789e43fffc4f71b5dd94e110e2",
+        "blob": "4485598692aafa65412fbd491500d3e39aadbeb3",
+        "bytes": 41817,
+        "fixed_blob": "4485598692aafa65412fbd491500d3e39aadbeb3"
+      },
+      "run.py": {
+        "path": "research/sr02-20261227/run.py",
+        "sha256": "61e3b88c113af2ef6a89e656c4e61fbf4f2544abfce15f2138896f8c722aa4f0",
+        "blob": "ab4601f4f85d272970f0c4f90ab3fdcb9f559aa8",
+        "bytes": 5204,
+        "fixed_blob": "ab4601f4f85d272970f0c4f90ab3fdcb9f559aa8"
+      },
+      "profile.json": {
+        "path": "research/sr02-20261227/profile.json",
+        "sha256": "1fbefd68ff6f4b9a8a062d667972c3514c0c3285855f889c98bcb8a99e59c4fe",
+        "blob": "85fb054b2067a95dc8011d31d1500dfcecb85521",
+        "bytes": 1645,
+        "fixed_blob": "85fb054b2067a95dc8011d31d1500dfcecb85521"
+      },
+      "contrasts.json": {
+        "path": "research/sr02-20261227/contrasts.json",
+        "sha256": "0a0a0fa53e50c4b1313ab9cf8fec2ef3435a5e748de41dbd89944d1e61cad0ab",
+        "blob": "7269744298ae332d4df3036d5831f6cdab6555ac",
+        "bytes": 21391,
+        "fixed_blob": "7269744298ae332d4df3036d5831f6cdab6555ac"
+      },
+      "verify.py": {
+        "path": "research/sr02-20261227/verify.py",
+        "sha256": "228765388e1ac4dea319e3a1dfd2ebec69d8922a11084a14a168f2660cbc15e5",
+        "blob": "a8e8b095f402be2dc673acfcebad90499153a378",
+        "bytes": 3690,
+        "fixed_blob": "a8e8b095f402be2dc673acfcebad90499153a378"
+      }
+    }
+  },
+  "sr03": {
+    "commit": "9a8c38048013edb9254bcf777458e05894c934a9",
+    "files": {
+      "README.md": {
+        "path": "research/sr03-20261227/README.md",
+        "sha256": "bb39d60b4d5e8c783dbecbc85abc7986284be8704da25a48734d854adc26283c",
+        "blob": "0fc8fb738f8b02f52e0ddb071cec3bddcb6f0693",
+        "bytes": 18724,
+        "fixed_blob": "0fc8fb738f8b02f52e0ddb071cec3bddcb6f0693"
+      },
+      "results.json": {
+        "path": "research/sr03-20261227/results.json",
+        "sha256": "9947b2ada4d9f82e031868d7a3d92b315289d30e79469e8697e5f55353dc0216",
+        "blob": "5b8cd884b39086a4abbc45c317ca2103d94c2797",
+        "bytes": 42160,
+        "fixed_blob": "5b8cd884b39086a4abbc45c317ca2103d94c2797"
+      },
+      "run.py": {
+        "path": "research/sr03-20261227/run.py",
+        "sha256": "c38e442c4f61c29e69e5ec7599eba36f767e3c469c54c7e8806fcb845326b328",
+        "blob": "e76fe411b6058936631494b22666e7b61bac1b1b",
+        "bytes": 6484,
+        "fixed_blob": "e76fe411b6058936631494b22666e7b61bac1b1b"
+      },
+      "profile.json": {
+        "path": "research/sr03-20261227/profile.json",
+        "sha256": "c78a07a9ba9fd9417518a56fb3c50d6e6f0a7c113c9abe7505dfb2da63253eec",
+        "blob": "de0e9e73387ba6f26a2ea7c12e777d9d7618a921",
+        "bytes": 921,
+        "fixed_blob": "de0e9e73387ba6f26a2ea7c12e777d9d7618a921"
+      },
+      "DESIGN.md": {
+        "path": "research/sr03-20261227/DESIGN.md",
+        "sha256": "4d8aaf3b25b474ee26a725fb85022b2ead78445cf9b6d05f2058ea0e395c2eda",
+        "blob": "bd21c66a2c44fe06475e3555bfacd25f1630fd14",
+        "bytes": 1501,
+        "fixed_blob": "bd21c66a2c44fe06475e3555bfacd25f1630fd14"
+      },
+      "checks.json": {
+        "path": "research/sr03-20261227/checks.json",
+        "sha256": "9041a0734a24041a5f60865fceafb6b10489c341a746c52d42dd818b71ec71b9",
+        "blob": "824a842efd8d4cbec300773b5f65b7b8fd11dfc4",
+        "bytes": 3609,
+        "fixed_blob": "824a842efd8d4cbec300773b5f65b7b8fd11dfc4"
+      },
+      "check.py": {
+        "path": "research/sr03-20261227/check.py",
+        "sha256": "7d8da6979f9008c8f96b6cc029b73ee8c100fa25a899b2f6388cd58f42d02e1c",
+        "blob": "3eb2e8d87c6794a5e6292c952023ead8ce2d902e",
+        "bytes": 2566,
+        "fixed_blob": "3eb2e8d87c6794a5e6292c952023ead8ce2d902e"
+      }
+    }
+  }
+}

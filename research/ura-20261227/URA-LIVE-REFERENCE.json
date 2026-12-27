@@ -79,6 +79,20 @@
       "evidence_file": "experiments/x02-sr01-exploratory-transfer-20261227/evidence-delta.json",
       "evidence_sha256": "e0e77c456576bbd77d85ee647f694fc5152a73399fccd4f46f05a2a10b4e23d4",
       "result_commit": "e1e56d35556a34a4d85fb81e64dd900f40e7c91d"
+    },
+    {
+      "asset_file": "experiments/x06-sr02-exploratory-transfer-20261227/asset-delta.jsonl",
+      "asset_sha256": "e98023d25f33059cd860c98cc11ae6f4d1d5565cc217c75babcc57146115ae6f",
+      "evidence_file": "experiments/x06-sr02-exploratory-transfer-20261227/evidence-delta.json",
+      "evidence_sha256": "e18ca6371a6c8553c7f3749e225e878b8a0d8a2cc702e5ea450f334e7ed78b5d",
+      "result_commit": "e4f0d576efddec55c43bd33af2ff8946e6060b28"
+    },
+    {
+      "asset_file": "experiments/x06-sr03-exploratory-transfer-20261227/asset-delta.jsonl",
+      "asset_sha256": "87ded9a2fcd0343c848fd65a968fc797b9c79425d6ddc4c1e8a1769b86e466eb",
+      "evidence_file": "experiments/x06-sr03-exploratory-transfer-20261227/evidence-delta.json",
+      "evidence_sha256": "f211e73441d63d43648b9f03fd229b8665c045f5a086c8df09e5fd13dd2af89a",
+      "result_commit": "9a8c38048013edb9254bcf777458e05894c934a9"
     }
   ],
   "limits": [

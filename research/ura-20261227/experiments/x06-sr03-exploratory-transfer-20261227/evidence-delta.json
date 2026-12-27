@@ -1,0 +1,33 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPLORATORY_SYNTHETIC_SR03_TRANSFER",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": null,
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-SR03-TRANSFER-20261227-1",
+  "new_asset_content_hash": "37e4eb3609f9c76dc5f61c0d06b221a56362cc736a8cecce2c1c8f42a0bb5b58",
+  "new_source_result_ref": "git:blob:5b8cd884b39086a4abbc45c317ca2103d94c2797",
+  "raw_result_sha256": "9947b2ada4d9f82e031868d7a3d92b315289d30e79469e8697e5f55353dc0216",
+  "new_evidence_role": "external_existing_exploratory_synthetic_research_only",
+  "disposition": "原作者探索性人工机制，两种子、5世界、14臂、384链、32轮，共1,720,320臂轮；每轮28人工成本单位，另同量独立审计。互补世界固定交互主种子+.25616区间[.24393,.26840]、第二+.24916[.23722,.26111]；joint−separate仅+.00794[−.00671,.02260]及+.00136[−.01051,.01323]，固定交互并不证明联合学习收益。代理反馈−成熟反馈−.23292和−.23109，动态资源相对同更新固定分配区间均跨零；错配和切换双更新落后仅更新评价器。后加动态四格与主实验共享端点并非独立证据；成熟时钟隔离仅人工测试。保留单边、固定组合及独立审计对照。",
+  "retained_gaps": [
+    "跨批成熟反馈归因、失败/缺失/未成熟区分和代理误差随机抽查",
+    "新任务族独立配对四格，成本、外生依赖、真实状态变化",
+    "真实独立资格；新增计算族与实际持久Worker未验证"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Fixed original source and result Git blob/SHA256 readback at 9a8c38048013edb9254bcf777458e05894c934a9; separate research seat independently checked 1016 aggregate relationships, zero differences; no independent simulator replication or experiment reexecution. Original exploratory/post-added constraints preserved."
+}

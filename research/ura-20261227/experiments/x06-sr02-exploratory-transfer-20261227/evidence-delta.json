@@ -1,0 +1,33 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPLORATORY_SYNTHETIC_SR02_TRANSFER",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": null,
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-SR02-TRANSFER-20261227-1",
+  "new_asset_content_hash": "ea309d6d18b4e609c8dc82f0e3e8489037ab7ab3cb8d1f5b5a3ab2a9c5bdc492",
+  "new_source_result_ref": "git:blob:4485598692aafa65412fbd491500d3e39aadbeb3",
+  "raw_result_sha256": "b75d8c9bef0ebf108369cd0455104197fd7ebb789e43fffc4f71b5dd94e110e2",
+  "new_evidence_role": "external_existing_exploratory_synthetic_research_only",
+  "disposition": "原作者探索性纯合成，5世界×384链×18任务，10臂，6或12候选同预算，主种子6,220,800次候选评分。预算6，匹配adaptive相对flat_adapt精确恢复+3.40个百分点；稳定错配则−2.05个百分点，尽管相对uniform仍+4.59个百分点；错配Brier相对中性初始化+0.000752（更差）。空模型均匀预算6→12，激活率32.86%→54.90%，Brier .26066→.26793。删真族不能用同空间增加预算弥补；机制回归时不重置也有保留价值。分清表达能力、抽样权重、同类算法中性初始化和选择失败；不主张真实市场有效性。",
+  "retained_gaps": [
+    "真实可得时间、机制漂移和相关候选下的中性更新器对照",
+    "独立任务簇验证负迁移和停用/再激活，避免把本次阈值直接作为工程规则",
+    "真实费用、风险和独立资格；新计算族未接入worker"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Fixed original source and result Git blob/SHA256 readback at e4f0d576efddec55c43bd33af2ff8946e6060b28; separate research seat independently checked 1457 aggregate relationships, zero differences; no independent simulator replication or experiment reexecution. Original exploratory/post-added constraints preserved."
+}

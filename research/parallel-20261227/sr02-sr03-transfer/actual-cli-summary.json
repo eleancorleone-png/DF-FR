@@ -1,0 +1,84 @@
+{
+  "status": "PASS_ACTUAL_INSTALLED_URA_REFERENCE",
+  "runtime": "0.5.6",
+  "pin": "c7ee9e5a11f36c429b7ddd1f8d17377133b264d9694f2113b7d5a3eaa9fb421d",
+  "checks": [
+    {
+      "selector": "X06",
+      "exit_code": 0,
+      "summary": {
+        "scope": "RESEARCH_ONLY_NO_ESA",
+        "base_asset_count": 118,
+        "additive_asset_count": 12,
+        "experiment_count": 10,
+        "esa_granted": false,
+        "real_execution_authorized": false,
+        "registry_admission": false,
+        "task_admission": false,
+        "real_orders": 0
+      },
+      "details": {
+        "URA-X06-SR02-TRANSFER-20261227-1": {
+          "new_asset_content_hash": "ea309d6d18b4e609c8dc82f0e3e8489037ab7ab3cb8d1f5b5a3ab2a9c5bdc492",
+          "new_source_result_ref": "git:blob:4485598692aafa65412fbd491500d3e39aadbeb3",
+          "raw_result_sha256": "b75d8c9bef0ebf108369cd0455104197fd7ebb789e43fffc4f71b5dd94e110e2",
+          "new_evidence_role": "external_existing_exploratory_synthetic_research_only"
+        },
+        "URA-X06-SR03-TRANSFER-20261227-1": {
+          "new_asset_content_hash": "37e4eb3609f9c76dc5f61c0d06b221a56362cc736a8cecce2c1c8f42a0bb5b58",
+          "new_source_result_ref": "git:blob:5b8cd884b39086a4abbc45c317ca2103d94c2797",
+          "raw_result_sha256": "9947b2ada4d9f82e031868d7a3d92b315289d30e79469e8697e5f55353dc0216",
+          "new_evidence_role": "external_existing_exploratory_synthetic_research_only"
+        }
+      }
+    },
+    {
+      "selector": "URA-X06-SR02-TRANSFER-20261227-1",
+      "exit_code": 0,
+      "summary": {
+        "scope": "RESEARCH_ONLY_NO_ESA",
+        "base_asset_count": 118,
+        "additive_asset_count": 12,
+        "experiment_count": 10,
+        "esa_granted": false,
+        "real_execution_authorized": false,
+        "registry_admission": false,
+        "task_admission": false,
+        "real_orders": 0
+      },
+      "details": {
+        "asset_content_hash": "ea309d6d18b4e609c8dc82f0e3e8489037ab7ab3cb8d1f5b5a3ab2a9c5bdc492",
+        "linked_experiments": [
+          "X06"
+        ]
+      }
+    },
+    {
+      "selector": "URA-X06-SR03-TRANSFER-20261227-1",
+      "exit_code": 0,
+      "summary": {
+        "scope": "RESEARCH_ONLY_NO_ESA",
+        "base_asset_count": 118,
+        "additive_asset_count": 12,
+        "experiment_count": 10,
+        "esa_granted": false,
+        "real_execution_authorized": false,
+        "registry_admission": false,
+        "task_admission": false,
+        "real_orders": 0
+      },
+      "details": {
+        "asset_content_hash": "37e4eb3609f9c76dc5f61c0d06b221a56362cc736a8cecce2c1c8f42a0bb5b58",
+        "linked_experiments": [
+          "X06"
+        ]
+      }
+    },
+    {
+      "selector": "X06 with prior manifest SHA",
+      "exit_code": 2,
+      "reason": "MANIFEST_HASH_OR_PATH_MISMATCH"
+    }
+  ],
+  "reference_tree_exact_after": 30
+}
