@@ -1,0 +1,330 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPLORATORY_EXPOSED_HISTORICAL_REFERENCE_RESULT",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "44fae359ae73050b54347e1c3c8303e508847d45",
+  "source_commit": "3338b1b2b0cf516ad472846457209d3b88b86d65",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-MSC02-1",
+    "URA-MSC04-1",
+    "URA-R37-1",
+    "URA-R42-1",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1",
+  "new_source_result_ref": "git:blob:d3ee3f4cb0f834e19a4b15870891579faf16f19f",
+  "raw_result_sha256": "6eeb9bd72be34fc6df1eac994e5572628ac6bc12ba3867e96170e3e38ed4ab2f",
+  "new_evidence_role": "existing_exposed_historical_reference_exploratory_research_only",
+  "result_commit": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+  "original_sources": [
+    {
+      "file": "RESULT.md",
+      "blob": "747669e35c1a5894aab91dad204b82bbf5907eeb",
+      "sha256": "8e0b0838123cad85916835c6678d50e31a90ca526dd69cdecebf450f8ef2b93e",
+      "characters": 2942
+    },
+    {
+      "file": "actual-execution-receipt.json",
+      "blob": "03a1c9ccea1cdfa9d7a62fa1756f0483942b1edd",
+      "sha256": "f58c7a462e7828bd1265cefd05bc214c450c622b46188079c17a7226401ba777",
+      "characters": 1581
+    },
+    {
+      "file": "aggregate-arithmetic-check.json",
+      "blob": "639c03f70aca69bfebcd592b262f60868db4a958",
+      "sha256": "7b683941872e369683c512b9453c6c53a41360c196666d6ba729f19148c55447",
+      "characters": 664
+    },
+    {
+      "file": "aggregate.json",
+      "blob": "d3ee3f4cb0f834e19a4b15870891579faf16f19f",
+      "sha256": "6eeb9bd72be34fc6df1eac994e5572628ac6bc12ba3867e96170e3e38ed4ab2f",
+      "characters": 58747
+    },
+    {
+      "file": "preregistered-protocol.json",
+      "blob": "817850394fe7b4b9a58118ef6dffd26ebb55c094",
+      "sha256": "203ae1a519c57688be7eedeff58ba915bd25483ba9377a97f83194582ad4f8aa",
+      "characters": 3620
+    },
+    {
+      "file": "toy-control-receipt.json",
+      "blob": "911aa0ca29efee9bbf9a3350d1f88ccd3d53f33f",
+      "sha256": "278fa15d62e53d7ed881b11c520fdc49e1090095cd7c35892a9fa437f71437b8",
+      "characters": 660
+    },
+    {
+      "file": "x06g.py",
+      "blob": "8ed78c14739f3cadbb1655185cc72893de8dddba",
+      "sha256": "16f241881c2a0abbd7782e705b2ad6b7a7f48b03bb0ff27266a754396969aa3e",
+      "characters": 9135
+    }
+  ],
+  "source_pins": {
+    "coin_metrics": {
+      "commit": "f1a36afb962731c387bb03982758ab0103063da5",
+      "license": "CC BY-NC 4.0, Coin Metrics, Inc., modified aggregate, no endorsement",
+      "license_blob": "f8f2af023ec95cb746dd08ec624c4c147b375af9",
+      "source_files": {
+        "BTC": {
+          "bytes": 2482497,
+          "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+          "blob": "5e50f336d268e1f3a38e9885b5aaef36de529700"
+        },
+        "ETH": {
+          "bytes": 2121732,
+          "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+          "blob": "d8e4f389b37626f432a923805e5cc5fa2ad5490b"
+        }
+      }
+    },
+    "parser": {
+      "x06d": {
+        "commit": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+        "sha256": "534b3bdc89deb9a6ccc85c48484fbd9008fa4f38e480887cb288bc15bc524975"
+      },
+      "x07a": {
+        "commit": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+        "sha256": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc"
+      }
+    }
+  },
+  "independent_readback": {
+    "fixed_files": 7,
+    "pre_result_files_matching": 3,
+    "parser_pins_matching": 2,
+    "annual_rows": 168,
+    "paired_calendar_dates": 2922,
+    "unique_cells": true,
+    "checks_total": 1477,
+    "failures": 0,
+    "aggregate_bytes": 58747,
+    "paired_deltas": {
+      "0.0005": {
+        "mean_net_delta": 0.13276975466989072,
+        "max_annual_drawdown_delta": -0.04280843520416633,
+        "positive_years": 6,
+        "dev": 0.1711710964732851,
+        "comp": 0.06876751833090007,
+        "years": [
+          {
+            "year": 2018,
+            "net_delta": 0.4235122278925929,
+            "drawdown_delta": -0.04280843520416633
+          },
+          {
+            "year": 2019,
+            "net_delta": 0.09301769224445794,
+            "drawdown_delta": -0.02441333728190509
+          },
+          {
+            "year": 2020,
+            "net_delta": 0.1984376699188084,
+            "drawdown_delta": -0.009849887948796487
+          },
+          {
+            "year": 2021,
+            "net_delta": 0.05130528786593613,
+            "drawdown_delta": 0.04376790318934465
+          },
+          {
+            "year": 2022,
+            "net_delta": 0.08958260444463018,
+            "drawdown_delta": -0.027761354172123776
+          },
+          {
+            "year": 2023,
+            "net_delta": -0.05946260826198646,
+            "drawdown_delta": 0.030997947296926925
+          },
+          {
+            "year": 2024,
+            "net_delta": -0.03600710186394385,
+            "drawdown_delta": -0.007815931925077513
+          },
+          {
+            "year": 2025,
+            "net_delta": 0.30177226511863053,
+            "drawdown_delta": -0.07581420780376968
+          }
+        ]
+      },
+      "0.001": {
+        "mean_net_delta": 0.11745725466989072,
+        "max_annual_drawdown_delta": -0.041465159480362,
+        "positive_years": 6,
+        "dev": 0.15767109647328514,
+        "comp": 0.05043418499756669,
+        "years": [
+          {
+            "year": 2018,
+            "net_delta": 0.414512227892593,
+            "drawdown_delta": -0.041465159480362
+          },
+          {
+            "year": 2019,
+            "net_delta": 0.08151769224445793,
+            "drawdown_delta": -0.022590112227997228
+          },
+          {
+            "year": 2020,
+            "net_delta": 0.1824376699188084,
+            "drawdown_delta": -0.009189748615679116
+          },
+          {
+            "year": 2021,
+            "net_delta": 0.03530528786593612,
+            "drawdown_delta": 0.04613467342240718
+          },
+          {
+            "year": 2022,
+            "net_delta": 0.07458260444463027,
+            "drawdown_delta": -0.023921336161074835
+          },
+          {
+            "year": 2023,
+            "net_delta": -0.08196260826198654,
+            "drawdown_delta": 0.038066273718201565
+          },
+          {
+            "year": 2024,
+            "net_delta": -0.050507101863943915,
+            "drawdown_delta": -0.0033136068448101352
+          },
+          {
+            "year": 2025,
+            "net_delta": 0.2837722651186305,
+            "drawdown_delta": -0.07395062509803996
+          }
+        ]
+      },
+      "0.0025": {
+        "mean_net_delta": 0.07151975466989069,
+        "max_annual_drawdown_delta": -0.03750316493030548,
+        "positive_years": 5,
+        "dev": 0.11717109647328508,
+        "comp": -0.004565815002433304,
+        "years": [
+          {
+            "year": 2018,
+            "net_delta": 0.3875122278925929,
+            "drawdown_delta": -0.03750316493030548
+          },
+          {
+            "year": 2019,
+            "net_delta": 0.047017692244457954,
+            "drawdown_delta": -0.01716399096457899
+          },
+          {
+            "year": 2020,
+            "net_delta": 0.13443766991880834,
+            "drawdown_delta": -0.007215261486484659
+          },
+          {
+            "year": 2021,
+            "net_delta": -0.012694712134063924,
+            "drawdown_delta": 0.05315737951368704
+          },
+          {
+            "year": 2022,
+            "net_delta": 0.029582604444630123,
+            "drawdown_delta": -0.012662723242662932
+          },
+          {
+            "year": 2023,
+            "net_delta": -0.14946260826198654,
+            "drawdown_delta": 0.05887278766382467
+          },
+          {
+            "year": 2024,
+            "net_delta": -0.0940071018639439,
+            "drawdown_delta": 0.010005805818306068
+          },
+          {
+            "year": 2025,
+            "net_delta": 0.22977226511863053,
+            "drawdown_delta": -0.06839330436512858
+          }
+        ]
+      }
+    },
+    "primary_25bp": {
+      "RELATIVE": {
+        "years": 8,
+        "mean_net_log_proxy": 0.2680443203374203,
+        "mean_gross_log_proxy": 0.3496068203374203,
+        "total_turnover": 261,
+        "total_hypothetical_cost": 0.6525,
+        "max_annual_drawdown_proxy": 0.8466002428315138
+      },
+      "REVERSE": {
+        "years": 8,
+        "mean_net_log_proxy": -0.028120189002361184,
+        "mean_gross_log_proxy": 0.053442310997638826,
+        "total_turnover": 261,
+        "total_hypothetical_cost": 0.6525,
+        "max_annual_drawdown_proxy": 0.9241714844347981
+      },
+      "EQUAL": {
+        "years": 8,
+        "mean_net_log_proxy": 0.19652456566752968,
+        "mean_gross_log_proxy": 0.20152456566752958,
+        "total_turnover": 16,
+        "total_hypothetical_cost": 0.04,
+        "max_annual_drawdown_proxy": 0.8841034077618193
+      },
+      "RANDOM_BLOCK": {
+        "years": 8,
+        "mean_net_log_proxy": 0.179254388732506,
+        "mean_gross_log_proxy": 0.206441888732506,
+        "total_turnover": 87,
+        "total_hypothetical_cost": 0.2175,
+        "max_annual_drawdown_proxy": 0.9111206481923495
+      },
+      "CASH": {
+        "years": 8,
+        "mean_net_log_proxy": 0,
+        "mean_gross_log_proxy": 0,
+        "total_turnover": 0,
+        "total_hypothetical_cost": 0,
+        "max_annual_drawdown_proxy": 0
+      },
+      "BTC_ONLY": {
+        "years": 8,
+        "mean_net_log_proxy": 0.22479997401110235,
+        "mean_gross_log_proxy": 0.2297999740111023,
+        "total_turnover": 16,
+        "total_hypothetical_cost": 0.04,
+        "max_annual_drawdown_proxy": 0.8137774480107751
+      },
+      "ETH_ONLY": {
+        "years": 8,
+        "mean_net_log_proxy": 0.16824915732395695,
+        "mean_gross_log_proxy": 0.17324915732395685,
+        "total_turnover": 16,
+        "total_hypothetical_cost": 0.04,
+        "max_annual_drawdown_proxy": 0.9399844090352256
+      }
+    },
+    "method": "Independent V8 grouping on retained annual public aggregate, formula identities/three period summaries/paired arithmetic/threshold and fixed source semantics; no private daily source access or original code execution."
+  },
+  "disposition": "X06g：固定20日相对参考收益排序 t−21..t−2，领先资产75%、另一25%，等权、逆向、固定单随机块、现金、BTC/ETH单资产诊断；8年×7臂×3费168年行，2018–25已见资产日期2922（两资产相关，非独立市场）。25bp全八年相对−等权平均净加性log代理+.0715197547、最大年度回撤代理差−.0375031649、5/8正，满足事前≥.01且DD差≤.05的描述性主判据SUPPORTED_SCOPED。5/10bp净差+.1327697547/+.1174572547；25bp相对/等权/逆向/固定随机/现金/BTC/ETH净均值.26804432/.19652457/−.02812019/.17925439/0/.22479997/.16824916。相对/等权换手261/16，假设费用.6525/.04。2018–22已见比较+.1171710965，2023–25已见比较−.0045658150，2023/24净差−.1494626083/−.0940071019，2025+.2297722651，2021亦负；2021/2023相对与等权年度DD差+.05315738/+.05887279超.05，相对绝对最大年DD.84660024仍极高且BTC单资产DD.81377745更低，非稳健经济收益。固定7原件实际读回，前置协议和源码/toy字节3/3一致，旧解析器哈希2/2一致，独立1477项聚合算术零失败；实际作者同一既有Coin Metrics参考源私有文件、一次运行，非每日信号原始重算。",
+  "retained_gaps": [
+    "全部2018–25历史曾暴露，连较后期2023–25也不是独立OOS；一次事前固定本轮协议不能消除既有暴露。年度块相关、BTC/ETH相关、没有统计显著性推断。",
+    "常量总目标权重仅为加性reference-log代理，非自融资NAV、真实可执行收益或同实际风险；年度每年从现金进出，最大年度DD差不保证各年控制。参考价格非实际订单价或流动性，真实成交、费用、资金成本和首次可见/修订时钟UNKNOWN；两日lag及固定日历无日标前视不等于实时可取得。",
+    "RANDOM_BLOCK单个固定hash抽签序列，不是随机基线分布；无选择最佳臂、不调权重、阈值、时窗或费用。低费结果不能用于更改主25bp失败的后期段。",
+    "独立复核仅留存年度聚合、源代码和固定协议/receipt；原每日价格、rank、逐日DD未重算，不独立验证原宿主实际CPU/RSS统计。既有源byte pin和已发布参考价格归档明确，但数据许可、未来获取和实际金融资格并不因此扩大。",
+    "Coin Metrics, Inc. CC BY-NC4.0，固定源f1a36afb962731c387bb03982758ab0103063da5，私人非商业、修改后聚合、无背书；无原数据公开、无外部GET/策略资格/订单/账户/新费用、Stage A冻结样本未触及。"
+  ],
+  "engineering_next": "仅将本次固定研究的条件支持/后期反例保留作SR04/SR05/SR06和X06e参照；不重选模型、时窗、权重、阈值或成本，不把已见后段当正式独立样本，不追加策略搜索。若以后有独立的新授权参考数据和可确认时钟，再冻结同一比较与风险和成本可行区间，现不授资格。复用既有不可变科研记录；不新增治理、服务或实际执行权限。",
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Independent cold read PASS_SCOPED, 1477 checks; actual one primary process author receipt only, no daily replay or economic claim.",
+  "new_asset_content_hash": "db211534b2b90f6b996d456c44a6da816bf543583874f296cfe0956da633288d"
+}
