@@ -1,0 +1,42 @@
+{
+  "actual_exit_code": 0,
+  "actual_test_result": {
+    "assertions": 8,
+    "fixed_projection_sha256": "215dfc347ab33c9a94318296a901afeaf0b990e2b90a3009d3a50d4387c608db",
+    "fixed_runtime": "0.5.9",
+    "frozen_oos_read": false,
+    "generic_old_contract_accepted": true,
+    "new_valid_fixture_db_sha256_before_after": "74d53788f09d795b9a17f976946ea8a20d21a97844a8ae05c9be1627cce03187",
+    "old_existing_db_unchanged": true,
+    "old_existing_rc": 2,
+    "old_missing_db_absent": true,
+    "old_missing_rc": 2,
+    "old_projection_sha256": "135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387",
+    "old_runtime": "0.5.6",
+    "original_db_opened": false,
+    "real_orders": 0,
+    "research_worker_rerun": false,
+    "site_changed": false,
+    "source_files_unchanged": true,
+    "status": "PASS_SCOPED_FIXED_RECEIVER_SOURCE_GUARD",
+    "valid_record_rc": 0,
+    "valid_record_status": "RECORDED_READ_ONLY",
+    "valid_view_status": "ARCHIVED_OBSERVATION_NOT_CURRENT"
+  },
+  "artifact_sha256": {
+    "README.md": "ed2e43d45e3349080adc90f1c3fd5f8db60baa33d29eb2772b3d045a143ec99e",
+    "receiver-source-guard.patch": "9bc30b24915f9491920cd8dd33c0e8ce5ca6e909d0caad7a04dc836947856031",
+    "receiver_cli.py": "703ed8e8462c542a9803cb0dd7a89986bb3c64c8fcd8bc55eeed0100a113771f",
+    "test-actual.json": "30f1d35b30e02f5a8d82496177db48caedd125e9d798a7e31d801831b00bc47a",
+    "test_source_guard.py": "c301b12c15ad1540c35d55b4bf90e2daaeb887ece4508368d3023df71ef86eab"
+  },
+  "base_commit": "5d50ae87a5a40c12d7c74f5c11a477ac56450c47",
+  "base_receiver_sha256": "67358193dc7fa0cb89beb5f05d36d1d15c7051ac4ef46d3d02b30f1be0dbbd20",
+  "count_note": "Actual stdout preserved; its hardcoded 8 is conservative, not independent counting. Source AST has 9 unconditional assertions, reached on exit 0. No test rerun.",
+  "original_db_opened": false,
+  "prior_37_rerun": false,
+  "status": "PASS_SCOPED_EXACT_ARCHIVE_RECEIVER_ADMISSION",
+  "test_reported_assertions": 8,
+  "unchanged_sync_sha256": "a2047151cdc1594af57d64863e471d3851ed9ff4d545b76d845b82c9eb5822c1",
+  "unconditional_source_assert_statements": 9
+}
