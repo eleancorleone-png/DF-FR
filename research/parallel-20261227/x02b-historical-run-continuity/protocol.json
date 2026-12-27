@@ -1,0 +1,57 @@
+{
+  "protocol": "X02b-fixed-historical-run-continuity-v1",
+  "freeze_state": "FROZEN_BEFORE_NEW_COMPUTATION",
+  "scope": "noncommercial historical description of observation labels only",
+  "source": {
+    "exchange": "Binance Vision",
+    "attribution": "Source: Binance Vision (https://data.binance.vision/); modified descriptive aggregates, CC BY-NC-SA 4.0",
+    "terms": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+    "terms_version": "v1.1 2026-12-21",
+    "prior_x02a_commit": "b1f787af455b5757c6d0f14a1783153fb747eab3",
+    "prior_freeze_blob": "9589693ff3f405853640d022848a7587bc267978",
+    "prior_freeze_sha256": "f467a6251fbd80b51ff7f7836ad7e2cbccec87c5bc07063c5c62d83fcdfd1425",
+    "prior_summarize_sha256": "39677fd9eea5d774e39d64263bdd525817c07dd8f77c42f4c604d83bb5db23c1",
+    "prior_execute_sha256": "d18d45617194db134b884918bdb22c27812804f2062ea3b5492b877f4e5478b7",
+    "existing_reader_sha256": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+    "existing_archive_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+    "numpy": "2.3.5",
+    "members": "six prior 1-minute close archives BTCUSDT USD-M trade and mark, Jan–Mar 2026 only; no new download"
+  },
+  "methods": {
+    "label": "H_t=prior X02a realized proxy at nominal hour end t >= the same original Jan trade q75 threshold, strictly reuse prior recipe, no threshold tuning or disclosure; first incomplete unknown",
+    "groups": [
+      "2026-02-01 <= t < 2026-03-01 (672)",
+      "2026-03-01 <= t < 2026-04-01 (744)",
+      "combined February/March 1416"
+    ],
+    "views": [
+      "trade",
+      "mark"
+    ],
+    "lag_hours": [
+      1,
+      3
+    ],
+    "classification": {
+      "S": "H_t and every H_{t-j} for j=1..d, same continuous run",
+      "B": "H_t and H_{t-d} and not all H_{t-j}, cross-run agreement not continuous",
+      "M": "H_t and not H_{t-d}, missed",
+      "F": "not H_t and H_{t-d}, stale false-high",
+      "N": "not H_t and not H_{t-d}, normal"
+    },
+    "denominators": "S+B+M=sum(H_t), S+B+M+F+N=n; missing inputs and zero denominator UNKNOWN, no imputation",
+    "primary": "C_d=S/sum(H_t), Δ=C3-C1, descriptive flag -Δ>=.10; auxiliary agreement=(S+B)/sum(H_t); d is hypothetical lag, not observed data arrival",
+    "interval_boundary": "membership by current nominal hour end t, prior d endpoints even across months; no H_t at Apr1 in description",
+    "run_duration": "one scan combined 1416 hours, no month cut; first high with prior Jan hour high = left-censored; if prior false start known; last hour high = right-censored, do not inspect Apr1 label to resolve. If same both count both. Complete runs start known and end evidenced by subsequent false within window. Mutually exclusive length1,2-3,>=4; complete runs with length <=d cannot have a same-run delayed high hour. Report high hour total, complete/left/right/both status counts and complete run unavailable fractions; no per-run data. Run count reconcile."
+  },
+  "references": [
+    "https://doi.org/10.3386/w8160",
+    "https://doi.org/10.1016/j.artint.2009.11.011"
+  ],
+  "limits": [
+    "same historical market and views correlated; no independent OOS, no real latency, no live state, no causal or strategy performance",
+    "no thresholds, raw prices, per-hour labels, returns, order book or raw member copies public",
+    "private processing only for authorized noncommercial research, no model training or strategy development, no fees",
+    "no Stage A frozen data or current events"
+  ]
+}
