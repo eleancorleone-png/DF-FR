@@ -1,0 +1,117 @@
+--- a/ledger_mock.py
++++ b/ledger_mock.py
+@@ -2,12 +2,13 @@
+ Only enumerated fixture labels append local, balanced, artificial bookkeeping facts.
+ """
+ from decimal import Decimal
++from dataclasses import dataclass
+ from pathlib import Path
+ import json
+ import os
+ import re
+ import sqlite3
+-from mock_contract import (LEDGER_APP,BOUND_LEDGER_APP,LEDGER_SCOPE,VERSION,MAX_INT,ContractError,need,unit,
++from mock_contract import (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,LEDGER_SCOPE,VERSION,MAX_INT,ContractError,need,unit,
+                            event_row,event_disposition,audit_prefix,transaction,check_integrity)
+ from ledger_oracle import POSTINGS,BALANCES,REVERSE_LINKS
+ 
+@@ -85,17 +86,32 @@
+     need(all(sum(v for (a,unit_),v in b.items() if unit_==u)==0 for u in SCALES),'ARTIFICIAL_BALANCE_NOT_ZERO')
+     return b
+ 
+-def receipt(event):
+-    return {'scope':LEDGER_SCOPE,'event_id':event['id'],'status':'ARTIFICIAL_LEDGER_APPENDED',
++def receipt(event,scope=LEDGER_SCOPE):
++    return {'scope':scope,'event_id':event['id'],'status':'ARTIFICIAL_LEDGER_APPENDED',
+             'reverses':event['reverse_of'],'posting_count':len(event['postings']),
+             'external_dispatches':0,'real_orders':0,'real_funds':False}
+ 
+-EXPECTED=[event_row(i,e,receipt(e),LEDGER_APP) for i,e in enumerate(FIXED,1)]
++@dataclass(frozen=True)
++class FixedProfile:
++    # Internal fixed literals, not a caller-provided configuration or new venue.
++    app: int
++    scope: str
++    fixed: tuple
++    labels: dict
++    postings: tuple
++    balances: tuple
++    reverse_links: tuple
++
++    def expected(self):
++        return [event_row(i,e,receipt(e,self.scope),self.app) for i,e in enumerate(self.fixed,1)]
++
++DEFAULT_PROFILE=FixedProfile(LEDGER_APP,LEDGER_SCOPE,FIXED,LABELS,tuple(POSTINGS),tuple(BALANCES),tuple(REVERSE_LINKS))
++EXPECTED=DEFAULT_PROFILE.expected()
+ 
+ def init(path):return _init_storage(path,LEDGER_APP)
+ 
+ def _init_storage(path,app):
+-    need(app in (LEDGER_APP,BOUND_LEDGER_APP),'FIXED_LEDGER_IDENTITY_REQUIRED')
++    need(app in (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP),'FIXED_LEDGER_IDENTITY_REQUIRED')
+     fd=os.open(Path(path),os.O_CREAT|os.O_EXCL|os.O_RDWR,0o600);os.close(fd)
+     db=sqlite3.connect(path,isolation_level=None)
+     try:
+@@ -110,7 +126,7 @@
+              PRIMARY KEY(event_id,ordinal));
+            CREATE TABLE balances(mock_account TEXT,unit TEXT,amount INTEGER NOT NULL CHECK(typeof(amount)='integer'),
+              PRIMARY KEY(mock_account,unit));""")
+-        if app==BOUND_LEDGER_APP:
++        if app in (BOUND_LEDGER_APP,EFFECT_LEDGER_APP):
+             db.execute('''CREATE TABLE source_facts(seq INTEGER PRIMARY KEY,source_id TEXT UNIQUE NOT NULL,
+              payload TEXT NOT NULL,payload_sha256 TEXT NOT NULL,receipt TEXT NOT NULL,
+              linked_event TEXT UNIQUE REFERENCES events(event_id))''')
+@@ -120,16 +136,19 @@
+ def _read_balances(db):
+     return {(a,u):v for a,u,v in db.execute('SELECT mock_account,unit,amount FROM balances')}
+ 
+-def _audit(db):
++def _audit(db,profile=DEFAULT_PROFILE):
++    app=db.execute("PRAGMA application_id").fetchone()[0]
++    need((profile is DEFAULT_PROFILE and app in (LEDGER_APP,BOUND_LEDGER_APP)) or
++         (profile.app==app==EFFECT_LEDGER_APP),'FIXED_LEDGER_PROFILE_IDENTITY_REQUIRED')
+     rows=db.execute('SELECT seq,event_id,payload,payload_sha256,receipt FROM events ORDER BY seq').fetchall()
+-    n=audit_prefix(rows,EXPECTED)
+-    need(db.execute('SELECT reverse_of FROM events ORDER BY seq').fetchall()==[(v,) for v in REVERSE_LINKS[:n]],
++    n=audit_prefix(rows,profile.expected())
++    need(db.execute('SELECT reverse_of FROM events ORDER BY seq').fetchall()==[(v,) for v in profile.reverse_links[:n]],
+          'MOCK_RECONCILIATION_HOLD')
+-    expect=[(event['id'],i,a,u,d) for event,p in zip(FIXED[:n],POSTINGS[:n]) for i,(a,u,d) in enumerate(p)]
++    expect=[(event['id'],i,a,u,d) for event,p in zip(profile.fixed[:n],profile.postings[:n]) for i,(a,u,d) in enumerate(p)]
+     got=db.execute('SELECT p.event_id,p.ordinal,p.mock_account,p.unit,p.delta FROM postings p JOIN events e USING(event_id) ORDER BY seq,ordinal').fetchall()
+     need(got==expect,'MOCK_RECONCILIATION_HOLD')
+     balance=_read_balances(db)
+-    need(set(balance)==KEYS and {k:v for k,v in balance.items() if v}==BALANCES[n],
++    need(set(balance)==KEYS and {k:v for k,v in balance.items() if v}==profile.balances[n],
+          'MOCK_RECONCILIATION_HOLD')
+     need(all(type(v) is int for v in balance.values()),'MOCK_RECONCILIATION_HOLD')
+     need(all(sum(v for (a,unit_),v in balance.items() if unit_==u)==0 for u in SCALES),'MOCK_RECONCILIATION_HOLD')
+@@ -156,20 +175,20 @@
+     with transaction(path,LEDGER_APP,'rw') as db:
+         return _apply_in_transaction(db,label,abort)
+ 
+-def _apply_in_transaction(db,label,abort=False):
+-    need(type(label) is str and label in LABELS and type(abort) is bool,'FIXED_LEDGER_STEP_REQUIRED')
+-    seq,event=LABELS[label];rec=receipt(event)
+-    prior,b=_audit(db)
++def _apply_in_transaction(db,label,abort=False,profile=DEFAULT_PROFILE):
++    need(type(label) is str and label in profile.labels and type(abort) is bool,'FIXED_LEDGER_STEP_REQUIRED')
++    seq,event=profile.labels[label];rec=receipt(event,profile.scope)
++    prior,b=_audit(db,profile)
+     existing=next((row for row in prior if row[1]==event['id']),None)
+-    if event_disposition(existing,seq,len(prior),event,rec,LEDGER_APP)=='REPLAY_NO_NEW_EFFECT':
++    if event_disposition(existing,seq,len(prior),event,rec,profile.app)=='REPLAY_NO_NEW_EFFECT':
+         return 'REPLAY_NO_NEW_EFFECT'
+     rows=normalize(event)
+     if event['kind']=='reverse':_require_inverse(db,event,rows)
+-    need(seq<=len(EXPECTED) and event==FIXED[seq-1],'FIXED_LEDGER_STEP_REQUIRED')
++    need(seq<=len(profile.fixed) and event==profile.fixed[seq-1],'FIXED_LEDGER_STEP_REQUIRED')
+     balances=project_balances(b,rows)
+-    db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(*event_row(seq,event,rec,LEDGER_APP),event['reverse_of']))
++    db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(*event_row(seq,event,rec,profile.app),event['reverse_of']))
+     db.executemany('INSERT INTO postings VALUES(?,?,?,?,?)',[(event['id'],i,*p) for i,p in enumerate(rows)])
+     db.executemany('UPDATE balances SET amount=? WHERE mock_account=? AND unit=?',[(v,a,u) for (a,u),v in balances.items()])
+-    _audit(db)
++    _audit(db,profile)
+     if abort:raise ContractError('SYNTHETIC_LOCAL_ABORT')
+     return 'ARTIFICIAL_LEDGER_APPENDED'

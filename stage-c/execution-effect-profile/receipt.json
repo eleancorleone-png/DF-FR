@@ -1,0 +1,46 @@
+{
+  "actual_assertions_passed": 35,
+  "actual_independent_cli_processes": 20,
+  "actual_new_profiles": 1,
+  "artifact_sha256": {
+    "README.md": "6be582b4c1b9560ed6e579e8839dea69445f038a350e430f242a312161de343b",
+    "actual-result.json": "d048cb354f8ee9ea9d851ab42e02f6cfd3e7fa063ee6c7a51056b75068a0a5e7",
+    "effect_oracle.py": "df7f154879039cb4922dd20e3715cfc33f73dc485e547a08fa3124658db01ca7",
+    "effect_profile.py": "0ad5914de6dc90acbb18359e1f984064a28950bb1813d3dadfbfaabb738c527f",
+    "ledger-kernel.patch": "37e420b13eeda61d4184d2d92ab260b2fb84f1402855761d58dfca8aa12c6a47",
+    "mock-contract.patch": "67d419b8c712faf53a5c6795bc773c147c38db2093e2901aa6784d4022d64337",
+    "test_effect_profile.py": "2c8dd7422fabc2930ab9e7b528f7800e37dc9f88bbb0776e3250771a553fd3cf"
+  },
+  "base_commit": "a5bf5c06ddc6588d12b7dac25b02a103365ee5e1",
+  "base_source_sha256": {
+    "bound_ledger.py": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "ledger_mock.py": "9e88537649792af8b210432e23c29a23bc62a803d20102b6e4c1b5492ca5992d",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "3c2fd7bc7daff9433052d0eac07c876fcf4d07f8bda07fe55d4b9c2e25489af0"
+  },
+  "database_published": false,
+  "external_dispatches": 0,
+  "fixed_source_blob_sha": {
+    "stage-c/ledger-binding/ledger_mock.py": "3dc12404d06e6a077f18e6db590ab2cc61d5eff7",
+    "stage-c/ledger-binding/ledger_oracle.py": "efc901426df7e1770f515d16b6c3c650836ffff6"
+  },
+  "formal_stage_c_real_authority": false,
+  "frozen_oos_read": false,
+  "limits": "One fixed synthetic profile, local original exact ledger kernel; not generic production execution, account, real risk, external provenance or authority.",
+  "market_requests": 0,
+  "new_costs": false,
+  "new_profile_actions_reads_and_refusals": 16,
+  "old_default_readonly_compatibility_calls": 4,
+  "old_lifecycle_runs": 0,
+  "original_source_and_db_unchanged": true,
+  "private_synthetic_new_db_sha256": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+  "real_funds": false,
+  "real_orders": 0,
+  "reconstructed_candidate_sha256": {
+    "bound_ledger.py": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "ledger_mock.py": "3fa2c2be9ede69bb165e4bc222388eb6590f17aa1ed4f7d71e06c171056cf0ad",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "96b4ee9ef9b5a284a20591924aaf6415f7ef8457633220974cf50f347b2db436"
+  },
+  "status": "PASS_SCOPED_FIXED_SYNTHETIC_RISK_EFFECT_LEDGER_PROFILE"
+}

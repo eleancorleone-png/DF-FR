@@ -1,0 +1,459 @@
+{
+  "assertions": 35,
+  "calls": [
+    {
+      "exit": 0,
+      "label": "new-profile-init",
+      "result": {
+        "real_orders": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "status": "FIXED_EFFECT_PROFILE_CREATED"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "opening-source",
+      "result": {
+        "event_id": "S01",
+        "external_dispatches": 0,
+        "linked_event": "L01",
+        "real_funds": false,
+        "real_orders": 0,
+        "reserve_paper_ticks": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "status": "OPENING_LINKED"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "opening-readback",
+      "result": {
+        "available_paper_ticks": 1000,
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_paper_ticks": 1000,
+        "external_dispatches": 0,
+        "fee_paper_ticks": 0,
+        "holding_coupon_ticks": 0,
+        "ledger_events": 1,
+        "posting_rows": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining_coupon_ticks": 0,
+        "reserve_paper_ticks": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "source_facts": 1,
+        "status": "RECONCILED_FIXED_PROFILE_ONLY"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "risk-admit",
+      "result": {
+        "event_id": "S02",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "reserve_paper_ticks": 78,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "status": "ACCEPTED_MOCK"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "admitted-readback",
+      "result": {
+        "available_paper_ticks": 922,
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_paper_ticks": 1000,
+        "external_dispatches": 0,
+        "fee_paper_ticks": 0,
+        "holding_coupon_ticks": 0,
+        "ledger_events": 1,
+        "posting_rows": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining_coupon_ticks": 3,
+        "reserve_paper_ticks": 78,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "source_facts": 2,
+        "status": "RECONCILED_FIXED_PROFILE_ONLY"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "risk-over-limit",
+      "result": {
+        "event_id": "S03",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "reserve_paper_ticks": 78,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "status": "REFUSED_FIXTURE_EXPOSURE"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "denial-readback",
+      "result": {
+        "available_paper_ticks": 922,
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_paper_ticks": 1000,
+        "external_dispatches": 0,
+        "fee_paper_ticks": 0,
+        "holding_coupon_ticks": 0,
+        "ledger_events": 1,
+        "posting_rows": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining_coupon_ticks": 3,
+        "reserve_paper_ticks": 78,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "source_facts": 3,
+        "status": "RECONCILED_FIXED_PROFILE_ONLY"
+      }
+    },
+    {
+      "exit": 2,
+      "label": "partial-abort-control",
+      "result": {
+        "real_orders": 0,
+        "reason": "FIXED_EFFECT_TEST_ABORT",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "rollback-readback",
+      "result": {
+        "available_paper_ticks": 922,
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_paper_ticks": 1000,
+        "external_dispatches": 0,
+        "fee_paper_ticks": 0,
+        "holding_coupon_ticks": 0,
+        "ledger_events": 1,
+        "posting_rows": 4,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining_coupon_ticks": 3,
+        "reserve_paper_ticks": 78,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "source_facts": 3,
+        "status": "RECONCILED_FIXED_PROFILE_ONLY"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "partial-confirmed",
+      "result": {
+        "event_id": "S04",
+        "external_dispatches": 0,
+        "linked_event": "L02",
+        "real_funds": false,
+        "real_orders": 0,
+        "reserve_paper_ticks": 26,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "status": "CONFIRMED_FIXED_PARTIAL_LINKED"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "partial-readback",
+      "result": {
+        "available_paper_ticks": 923,
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_paper_ticks": 949,
+        "external_dispatches": 0,
+        "fee_paper_ticks": 1,
+        "holding_coupon_ticks": 2,
+        "ledger_events": 2,
+        "posting_rows": 9,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining_coupon_ticks": 1,
+        "reserve_paper_ticks": 26,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "source_facts": 4,
+        "status": "RECONCILED_FIXED_PROFILE_ONLY"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "partial-same-identity",
+      "result": {
+        "real_orders": 0,
+        "status": "REPLAY_NO_NEW_EFFECT"
+      }
+    },
+    {
+      "exit": 2,
+      "label": "partial-conflict",
+      "result": {
+        "real_orders": 0,
+        "reason": "MOCK_EVENT_ID_CONFLICT",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "cancel-confirmed",
+      "result": {
+        "event_id": "S05",
+        "external_dispatches": 0,
+        "linked_event": null,
+        "real_funds": false,
+        "real_orders": 0,
+        "reserve_paper_ticks": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "status": "CONFIRMED_FIXED_CANCEL_NO_EFFECT"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "final-reopen",
+      "result": {
+        "available_paper_ticks": 949,
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_paper_ticks": 949,
+        "external_dispatches": 0,
+        "fee_paper_ticks": 1,
+        "holding_coupon_ticks": 2,
+        "ledger_events": 2,
+        "posting_rows": 9,
+        "real_funds": false,
+        "real_orders": 0,
+        "remaining_coupon_ticks": 0,
+        "reserve_paper_ticks": 0,
+        "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+        "source_facts": 5,
+        "status": "RECONCILED_FIXED_PROFILE_ONLY"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "old-bound-legacy",
+      "stdout_sha256": "16c24a9f77721e13411650e21dcf9c16c422dd6356799e2e7c896fb3e54f95d3"
+    },
+    {
+      "exit": 0,
+      "label": "old-bound-candidate-readonly",
+      "stdout_sha256": "16c24a9f77721e13411650e21dcf9c16c422dd6356799e2e7c896fb3e54f95d3"
+    },
+    {
+      "exit": 0,
+      "label": "old-standalone-legacy",
+      "stdout_sha256": "b0e49019e5db221e06dbbb335a30e6e76485ba9fafb8d2258463916ae0140c92"
+    },
+    {
+      "exit": 0,
+      "label": "old-standalone-candidate-readonly",
+      "stdout_sha256": "b0e49019e5db221e06dbbb335a30e6e76485ba9fafb8d2258463916ae0140c92"
+    },
+    {
+      "exit": 2,
+      "label": "wrong-old-application-identity",
+      "result": {
+        "real_orders": 0,
+        "reason": "MOCK_DATABASE_IDENTITY_MISMATCH",
+        "status": "REFUSED"
+      }
+    }
+  ],
+  "checks": [
+    "new-profile-init: expected response and no real orders",
+    "opening-source: expected response and no real orders",
+    "opening-readback: expected response and no real orders",
+    "opening-readback: exact independent state",
+    "risk-admit: expected response and no real orders",
+    "actual same-unit risk admission and reserve",
+    "admitted-readback: expected response and no real orders",
+    "admitted-readback: exact independent state",
+    "risk-over-limit: expected response and no real orders",
+    "risk denied before any ledger effect",
+    "denial-readback: expected response and no real orders",
+    "denial-readback: exact independent state",
+    "partial-abort-control: expected response and no real orders",
+    "one transaction rolls back source and ledger",
+    "rollback-readback: expected response and no real orders",
+    "rollback-readback: exact independent state",
+    "partial-confirmed: expected response and no real orders",
+    "confirmed fact links exact ledger event",
+    "partial-readback: expected response and no real orders",
+    "partial-readback: exact independent state",
+    "partial-same-identity: expected response and no real orders",
+    "same source receipt replay no write",
+    "partial-conflict: expected response and no real orders",
+    "conflict rejects without posting",
+    "cancel-confirmed: expected response and no real orders",
+    "remaining reserve released without a new ledger event",
+    "final-reopen: expected response and no real orders",
+    "final-reopen: exact independent state",
+    "literal independent SQL links and dimensioned effects",
+    "separate actual reopen leaves final DB unchanged",
+    "old-bound: old default readonly byte parity",
+    "old-standalone: old default readonly byte parity",
+    "wrong-old-application-identity: expected response and no real orders",
+    "explicit new profile cannot open old app identity",
+    "all old DBs and fixed source bytes unchanged"
+  ],
+  "external_dispatches": 0,
+  "final": {
+    "available_paper_ticks": 949,
+    "balanced_by_unit": {
+      "COUPON": 0,
+      "PAPER": 0,
+      "STAMP": 0
+    },
+    "cash_paper_ticks": 949,
+    "external_dispatches": 0,
+    "fee_paper_ticks": 1,
+    "holding_coupon_ticks": 2,
+    "ledger_events": 2,
+    "posting_rows": 9,
+    "real_funds": false,
+    "real_orders": 0,
+    "remaining_coupon_ticks": 0,
+    "reserve_paper_ticks": 0,
+    "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+    "source_facts": 5,
+    "status": "RECONCILED_FIXED_PROFILE_ONLY"
+  },
+  "independent_sql": {
+    "application_id": 1145455429,
+    "integrity": "ok",
+    "links": [
+      [
+        "S01",
+        "L01"
+      ],
+      [
+        "S02",
+        null
+      ],
+      [
+        "S03",
+        null
+      ],
+      [
+        "S04",
+        "L02"
+      ],
+      [
+        "S05",
+        null
+      ]
+    ],
+    "matching_source_hashes": 2,
+    "nonzero_balances": [
+      [
+        "fee-sink",
+        "PAPER",
+        1
+      ],
+      [
+        "origin",
+        "COUPON",
+        -6
+      ],
+      [
+        "origin",
+        "PAPER",
+        -1000
+      ],
+      [
+        "storage",
+        "COUPON",
+        4
+      ],
+      [
+        "storage",
+        "PAPER",
+        50
+      ],
+      [
+        "wallet",
+        "COUPON",
+        2
+      ],
+      [
+        "wallet",
+        "PAPER",
+        949
+      ]
+    ],
+    "partial_effects": [
+      [
+        "storage",
+        "COUPON",
+        -2
+      ],
+      [
+        "wallet",
+        "COUPON",
+        2
+      ],
+      [
+        "wallet",
+        "PAPER",
+        -51
+      ],
+      [
+        "storage",
+        "PAPER",
+        50
+      ],
+      [
+        "fee-sink",
+        "PAPER",
+        1
+      ]
+    ]
+  },
+  "new_profiles_executed": 1,
+  "old_lifecycle_runs": 0,
+  "private_new_fixture_sha256": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+  "real_funds": false,
+  "real_orders": 0,
+  "source_and_old_db_sha256": {
+    "artificial-ledger-demo.sqlite:0": "42f6885902606e54a7039ad996b808fbefe6d8a9f6ab6aaf052834e8f12d1a3c",
+    "bound-demo.sqlite:1": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+    "bound_ledger.py:5": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "bound_ledger.py:9": "2aaf1bb57db7d82322ea7a941d4e6f2f20e544c104687eedba37fbddd3340ee7",
+    "effect_oracle.py:10": "df7f154879039cb4922dd20e3715cfc33f73dc485e547a08fa3124658db01ca7",
+    "effect_profile.py:11": "0ad5914de6dc90acbb18359e1f984064a28950bb1813d3dadfbfaabb738c527f",
+    "ledger_mock.py:3": "9e88537649792af8b210432e23c29a23bc62a803d20102b6e4c1b5492ca5992d",
+    "ledger_mock.py:7": "3fa2c2be9ede69bb165e4bc222388eb6590f17aa1ed4f7d71e06c171056cf0ad",
+    "ledger_oracle.py:4": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "ledger_oracle.py:8": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py:2": "3c2fd7bc7daff9433052d0eac07c876fcf4d07f8bda07fe55d4b9c2e25489af0",
+    "mock_contract.py:6": "96b4ee9ef9b5a284a20591924aaf6415f7ef8457633220974cf50f347b2db436"
+  },
+  "status": "PASS_SCOPED_FIXED_SYNTHETIC_RISK_EFFECT_LEDGER_PROFILE"
+}
