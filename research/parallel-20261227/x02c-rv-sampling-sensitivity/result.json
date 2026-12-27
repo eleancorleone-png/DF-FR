@@ -1,0 +1,135 @@
+{
+  "archive_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+  "esa_granted": false,
+  "first_availability": "UNKNOWN",
+  "limits": [
+    "same market and time with dependent price views, no independent OOS",
+    "finite-path dependence, smoothing and price formation may affect differences; no causal identification of noise",
+    "sampling sensitivity is not an estimate of true volatility or economic value; no prediction, inference, strategy or qualification"
+  ],
+  "loader_sha256": "45bfcaabc61294373a21dd83666d79edf73899d40c5f3c25d0942381a9113723",
+  "model_fitting": false,
+  "model_training": false,
+  "months": {
+    "2026-02": {
+      "mark": {
+        "arithmetic_checks": 4707,
+        "hourly_RV5_vs_RV1": {
+          "above": 273,
+          "below": 399,
+          "equal": 0
+        },
+        "material_abs_R5_minus_1_ge_0_10": false,
+        "max_cross_term_identity_residual": {
+          "5": 8.385626177817573e-20,
+          "15": 2.168404344971009e-19
+        },
+        "missing_hours": 0,
+        "n": 672,
+        "ratio_R15_secondary": 0.9475375334681941,
+        "ratio_R5": 0.9924949019975693,
+        "total_rv": {
+          "1": 0.038074226509109986,
+          "5": 0.03778847570779237,
+          "15": 0.03607675867515141
+        },
+        "zero_rv1_hours": 0
+      },
+      "trade": {
+        "arithmetic_checks": 4707,
+        "hourly_RV5_vs_RV1": {
+          "above": 257,
+          "below": 415,
+          "equal": 0
+        },
+        "material_abs_R5_minus_1_ge_0_10": false,
+        "max_cross_term_identity_residual": {
+          "5": 5.421010862427522e-20,
+          "15": 2.168404344971009e-19
+        },
+        "missing_hours": 0,
+        "n": 672,
+        "ratio_R15_secondary": 0.9458294313481789,
+        "ratio_R5": 0.9750281049588649,
+        "total_rv": {
+          "1": 0.03848655223289102,
+          "5": 0.0375254700900361,
+          "15": 0.0364017138129873
+        },
+        "zero_rv1_hours": 0
+      },
+      "trade_minus_mark_R5": -0.01746679703870435
+    },
+    "2026-03": {
+      "mark": {
+        "arithmetic_checks": 5211,
+        "hourly_RV5_vs_RV1": {
+          "above": 259,
+          "below": 485,
+          "equal": 0
+        },
+        "material_abs_R5_minus_1_ge_0_10": false,
+        "max_cross_term_identity_residual": {
+          "5": 2.710505431213761e-20,
+          "15": 5.421010862427522e-20
+        },
+        "missing_hours": 0,
+        "n": 744,
+        "ratio_R15_secondary": 0.9805527338331627,
+        "ratio_R5": 0.9985554447695343,
+        "total_rv": {
+          "1": 0.024287369805879006,
+          "5": 0.02425228535879167,
+          "15": 0.02381504686077167
+        },
+        "zero_rv1_hours": 0
+      },
+      "trade": {
+        "arithmetic_checks": 5211,
+        "hourly_RV5_vs_RV1": {
+          "above": 267,
+          "below": 477,
+          "equal": 0
+        },
+        "material_abs_R5_minus_1_ge_0_10": false,
+        "max_cross_term_identity_residual": {
+          "5": 1.0842021724855044e-19,
+          "15": 1.0842021724855044e-19
+        },
+        "missing_hours": 0,
+        "n": 744,
+        "ratio_R15_secondary": 0.99895040705166,
+        "ratio_R5": 1.0140173339354246,
+        "total_rv": {
+          "1": 0.023991091639145083,
+          "5": 0.02432738278212635,
+          "15": 0.02396591075853766
+        },
+        "zero_rv1_hours": 0
+      },
+      "trade_minus_mark_R5": 0.015461889165890308
+    }
+  },
+  "new_market_requests": 0,
+  "no_frozen_oos_read": true,
+  "numeric_equality": {
+    "abs_tol": 1e-18,
+    "identity_bound": "abs residual <= abs_tol + rel_tol*max(RV1,RVk,abs(cross-term))",
+    "rel_tol": 1e-10
+  },
+  "original_vintage": "UNKNOWN",
+  "prior_exposure": "YES",
+  "prior_sha256": {
+    "execute.py": "d18d45617194db134b884918bdb22c27812804f2062ea3b5492b877f4e5478b7",
+    "freeze.json": "f467a6251fbd80b51ff7f7836ad7e2cbccec87c5bc07063c5c62d83fcdfd1425",
+    "summarize.py": "39677fd9eea5d774e39d64263bdd525817c07dd8f77c42f4c604d83bb5db23c1"
+  },
+  "protocol_blob": "a9099180998244f71979c87e55c12b11eee19d30",
+  "protocol_commit": "261531b8e03186ca779c0741ea734aeb1d6fc19e",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "source": "Source: Binance Vision, https://data.binance.vision/; modified descriptive aggregates CC BY-NC-SA 4.0",
+  "source_members_count": 6,
+  "status": "SCOPED_EXPOSED_HISTORICAL_RV_SAMPLING_DESCRIPTION",
+  "strategy_generation": false
+}
