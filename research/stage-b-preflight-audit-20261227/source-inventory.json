@@ -1,0 +1,880 @@
+{
+  "schema": "DF_FR_STAGE_B_PREFLIGHT_SOURCE_INVENTORY",
+  "baseline": "49f3f65cf1e1db2882c3823dc9eae961f0e19acb",
+  "tree_query": {
+    "complete": true,
+    "entries": 1775,
+    "files": 1603,
+    "python": 449,
+    "root": [
+      "AGENTS.md",
+      "MIGRATION-MANIFEST.json",
+      "README.md",
+      "licenses",
+      "research",
+      "schemas",
+      "vision"
+    ],
+    "recognized_package_lock_deploy_manifests": []
+  },
+  "files": [
+    {
+      "path": "research/df-fr-er01-conditional-fill-identifiability-20261226.md",
+      "blob": "8acbc6935dddcb69edae0e5f20af7f4b7bc06702",
+      "bytes_text": 3371,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er01-er08-engineering-transfer-audit-20261226.md",
+      "blob": "4ea0fb0f79e41385a04c91bc0de110306c866a9d",
+      "bytes_text": 4719,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er02-alpha-causal-net-envelope-20261226.md",
+      "blob": "c1b15e1eedde08013477981c3d44ff0b68739480",
+      "bytes_text": 3639,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er03-economic-regime-identifiability-20261226.md",
+      "blob": "1f07b8b5d5ba3bcc012a330cf9935357569291a8",
+      "bytes_text": 4146,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er04-adaptive-evidence-contamination-20261226.md",
+      "blob": "5b833858a0e5059f3a1e126aeba390c518796d22",
+      "bytes_text": 4256,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er05-shared-liquidity-capacity-20261226.md",
+      "blob": "920763ee7f16ec59cd451963cb62ce917ac44c83",
+      "bytes_text": 4209,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er06-systemic-tail-risk-20261226.md",
+      "blob": "3ee7ebc0cccfcdd4f3846f5b45c3cd9ea17a199e",
+      "bytes_text": 3181,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er07-discovery-diversity-20261226.md",
+      "blob": "380d4a1bcf4bf8d500886442dd699683c565b3f4",
+      "bytes_text": 2805,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-er08-wealth-market-coevolution-20261226.md",
+      "blob": "e6f3a250b7841978d478f08772707f1dd33cd3e8",
+      "bytes_text": 3564,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr-phase1-transfer-audit-20261226.md",
+      "blob": "9d48abb42d0ff17158e4efbcb1a2308d2aaeca40",
+      "bytes_text": 5538,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr01-predictability-boundaries-20261226.md",
+      "blob": "3157c22a132811bc81532c5737ea936422ce01ca",
+      "bytes_text": 4889,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr02-information-entropy-20261226.md",
+      "blob": "de06c4f4fea1805dbd9447bccfb1037975597373",
+      "bytes_text": 4983,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr03-alpha-attribution-20261226.md",
+      "blob": "7afb65a2e635ec36c52a91010fa61cea41d2fca0",
+      "bytes_text": 5608,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr04-alpha-lifetime-20261226.md",
+      "blob": "b61968f4a6b56f64fa72baa4f63c22fda773cdbc",
+      "bytes_text": 5572,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr05-regime-identifiability-20261226.md",
+      "blob": "9ca2e3393b98ef33ee5998e3c9811c4db4623876",
+      "bytes_text": 6767,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr06-strategy-ecology-20261226.md",
+      "blob": "6e3ddd4145398dd92db58cd2e7028639dec0e2c4",
+      "bytes_text": 4900,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr07-reflexivity-20261226.md",
+      "blob": "62bfd464d5c131472e645cdbaf3ee8b615ad5dca",
+      "bytes_text": 3608,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr08-knowledge-transfer-20261226.md",
+      "blob": "ee00e0448f597a6fed59db37730bc78664f9e821",
+      "bytes_text": 3705,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr09-research-allocation-20261226.md",
+      "blob": "a43d3c5b5e6c65932d9de963f178d7fe2701855f",
+      "bytes_text": 3526,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr09-research-allocation-supplement-20261226.md",
+      "blob": "3691d3ae39c95807754d4e9d279b2cc16d105987",
+      "bytes_text": 2672,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-fsr10-unified-discovery-20261226.md",
+      "blob": "0cc4b9a54ab1197f6f33ab71605e30d1540fcc43",
+      "bytes_text": 4457,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r21-readonly-shadow-feedback-sim-to-real-calibration-20261226.md",
+      "blob": "253ccb6561e60c98e7ff13ba8d72c39419267e24",
+      "bytes_text": 23631,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r22-zero-llm-autonomous-research-orchestration-20261226.md",
+      "blob": "8b2318cd34d3211cc85ecbd6eae7dfa256779012",
+      "bytes_text": 27627,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r23-r2-research-compiler-20261226.md",
+      "blob": "57bca35bf3a17ad37723f2eb65fafb03109e7709",
+      "bytes_text": 4406,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r23-scientific-knowledge-assets-research-to-execution-20261226.md",
+      "blob": "a6d65d43b961f5d97b129fa478ea3d210b639bec",
+      "bytes_text": 25595,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r24-console-experiment-management-20261226.md",
+      "blob": "2da754cf4f86199a6e15c1df04db0054eaada4c1",
+      "bytes_text": 7446,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p0-20261226/README.md",
+      "blob": "b2b389aa672bb6272452767a974da47eafcfae04",
+      "bytes_text": 5027,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p0-20261226/challenge.py",
+      "blob": "2b9b6ed6335804030208ad36eb8dcaba0cec3eeb",
+      "bytes_text": 2906,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p0-20261226/freeze.json",
+      "blob": "e363ef6b0a8896a329c9741d141efe652379c537",
+      "bytes_text": 11978,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p0-20261226/probe.py",
+      "blob": "1208dc86c95fe70ba7cb821b81e1c46836c50c63",
+      "bytes_text": 15606,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p0-20261226/receipt.json",
+      "blob": "18929d44aea52b7e8987644a963af72d071ac26a",
+      "bytes_text": 7868,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3a-20261226/README.md",
+      "blob": "a526df7910fcfb35e9122347c85631123c0e0cd6",
+      "bytes_text": 1443,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3a-20261226/cold-review.md",
+      "blob": "41c9ebc736786b768a4985ab90bd0ab770505117",
+      "bytes_text": 1191,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3a-20261226/freeze.md",
+      "blob": "6cd59754880575d6ad5d8d06d2359b692e3ec370",
+      "bytes_text": 1661,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3a-20261226/queue.py",
+      "blob": "7c6011b02a577fb3f8d86bc7617ef4738d4d8673",
+      "bytes_text": 6730,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3b-20261226/README.md",
+      "blob": "47c876212072bae8408f2fa9cd1dfeb2a323e123",
+      "bytes_text": 1715,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3b-20261226/cold-review.md",
+      "blob": "fbb43506479c559361313003f82b231d9b19b9b5",
+      "bytes_text": 1174,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3b-20261226/freeze.md",
+      "blob": "b47f16c17e431e38fb5eb59fad2bc23dad59d26d",
+      "bytes_text": 1101,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3b-20261226/replay.py",
+      "blob": "047e7a25e7878c7d078011502d1a2aaa584c2ca6",
+      "bytes_text": 6737,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3b-20261226/synthetic-revocations.json",
+      "blob": "e7b6deeba267bbecd9ab6124f15393d6ad1b14ea",
+      "bytes_text": 361,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3c-20261226/README.md",
+      "blob": "64124b42d95ee8193c7af66bd3debed281152991",
+      "bytes_text": 2012,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3c-20261226/audit.json",
+      "blob": "559b6d01b2824c075218174a63c01bb4840598e9",
+      "bytes_text": 175,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3c-20261226/audit.py",
+      "blob": "cd25b0e73a8139a1aa4cbded067281b9c1b0b323",
+      "bytes_text": 1585,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3c-20261226/freeze.md",
+      "blob": "baea7963b8ea6608ecca2294bdcfc9b4d0a36d9b",
+      "bytes_text": 1025,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r25-p3c-20261226/run.py",
+      "blob": "ea64053589fbb2ea9d8f94d4419e595909df77d6",
+      "bytes_text": 4769,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/df-fr-r44-feedback-dynamic-calibration-20261226.md",
+      "blob": "c18a235c5965103dc4b0da1d740e76e61fb48854",
+      "bytes_text": 4945,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-feedback-20261226/compare-current-observations.py",
+      "blob": "70e89978622570032e262f6b6c53f0549126df48",
+      "bytes_text": 1207,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-feedback-20261226/current-hl-acquisition-summary.json",
+      "blob": "bc1410dc2de6b6ccf81468e8ac5fd3417320be35",
+      "bytes_text": 849,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-feedback-20261226/current-hl-after-target-reopen.json",
+      "blob": "3161fed28f170a2fc282eb2aecee9fdb13091fcc",
+      "bytes_text": 920,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-feedback-20261226/current-hl-market-research-match-v2.py",
+      "blob": "cafea5285888b0e12178d324a3030b2074879f21",
+      "bytes_text": 5382,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-feedback-20261226/current-hl-overlap-summary.json",
+      "blob": "7789fb8a68fbeac7d12f5a59be7138443d316f79",
+      "bytes_text": 550,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-feedback-20261226/current-hl-research-manifest.json",
+      "blob": "a473f15b0a5d2a1ef07b06cce485d7fa90dbb9f9",
+      "bytes_text": 2073,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-feedback-20261226/receipt.json",
+      "blob": "6abb9923386938a86e5651faf732adddb8280d80",
+      "bytes_text": 1587,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-match-20261226/current-hl-acquisition-summary.json",
+      "blob": "329a03b49ea115cc9741d92b191850ec3ee34d76",
+      "bytes_text": 849,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-match-20261226/current-hl-market-research-match-reopen.json",
+      "blob": "affee3aaaa10f8994b649f37016a6bd2b62f242f",
+      "bytes_text": 920,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-match-20261226/current-hl-market-research-match-summary.json",
+      "blob": "8d5c171b460b0d7dc0c389a7e2caa1c31b8c7bb3",
+      "bytes_text": 920,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-match-20261226/current-hl-market-research-match.py",
+      "blob": "b9f7fd20c40ccc5d4d0df006d3f5aa3271834464",
+      "bytes_text": 5382,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-match-20261226/current-hl-research-manifest.json",
+      "blob": "052ef4d7e37b54b49a66ec26543f674536a6d242",
+      "bytes_text": 2063,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-current-hyperliquid-match-20261226/receipt.json",
+      "blob": "54e030a368fd6d35963dd75c80e729dcdcd4b816",
+      "bytes_text": 1372,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-pair-relative-value-20261226/acquire-joint-observation.py",
+      "blob": "57ed7a7d31e514eaa2ad2a6ab72cb283608e3d1c",
+      "bytes_text": 1376,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-pair-relative-value-20261226/joint-feedback-receipt.json",
+      "blob": "3cc9394d11479cdf59206c6d269c63461224b15a",
+      "bytes_text": 2009,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-pair-relative-value-20261226/joint-first-summary.json",
+      "blob": "ebf0bf51030abb49295d71c858b22285a6704789",
+      "bytes_text": 2359,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-pair-relative-value-20261226/joint-observation-match.py",
+      "blob": "5f156bb89f4cf9441de4429be5c5a50beb2f32b6",
+      "bytes_text": 5392,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-pair-relative-value-20261226/joint-reopen-summary.json",
+      "blob": "821bac9b42901c990a38167070ecc4bdbd1f2a85",
+      "bytes_text": 2359,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-pair-relative-value-20261226/joint-research-manifest.json",
+      "blob": "c47d99dba36bb235dfb918530b0d59c235f7078b",
+      "bytes_text": 1326,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-pair-relative-value-20261226/kraken-transfer-receipt.json",
+      "blob": "f8406ece93daec085671e5aaa900029eca033ac7",
+      "bytes_text": 1762,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-summary.json",
+      "blob": "ad2ec44850131658032dd2f097bc3e8cb7f5dd39",
+      "bytes_text": 523,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-v2-reopen.json",
+      "blob": "f282b9daeba9ce146f49f5b19c7ba28caa2e6efc",
+      "bytes_text": 592,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-v2-summary.json",
+      "blob": "6d5026c1ed5dc00909f9e640f80548f9710caa23",
+      "bytes_text": 592,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-v2.py",
+      "blob": "2380231a11d8153a06f32e42f662840a2a312cca",
+      "bytes_text": 6154,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-v3-reopen.json",
+      "blob": "90d8b972e32e75a698fe8028c492270499b3615a",
+      "bytes_text": 625,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-v3-summary.json",
+      "blob": "c0af8844183e39f3a64e481d083007cd2db625d6",
+      "bytes_text": 625,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match-v3.py",
+      "blob": "fdf3d92d4d286992e43d726fda90af79cb920462",
+      "bytes_text": 6509,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/l1-real-research-scope-match-20261226/research-asset-match.py",
+      "blob": "725fc6167520ddd60025d01b1f3f59665cc84f24",
+      "bytes_text": 5886,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/msc01-causal-state-20261226/README.md",
+      "blob": "aed2410750946b3c189e93aeadf73c0f7ea6a7af",
+      "bytes_text": 4482,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/msc02-conditional-competition-20261226/README.md",
+      "blob": "dd5f6b0c6e9d1ebbbc47eadda25de3d192491e38",
+      "bytes_text": 3607,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/msc03-dynamic-selection-20261226/README.md",
+      "blob": "14a5e5e9f9c37873a9aea638c217567ec5b03160",
+      "bytes_text": 5259,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/msc04-drift-adaptation-20261226/README.md",
+      "blob": "14f75350e313e09e798722f9443c5f6be32878e4",
+      "bytes_text": 4933,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/msc05-conditional-evolution-20261226/README.md",
+      "blob": "9f06ce586c5e859bb064351ce3175b80563be0ff",
+      "bytes_text": 4368,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/attempt-resource-audit-final-receipt.json",
+      "blob": "f4fa58a54b3aa7d22afec60c3493081afdfd7fe4",
+      "bytes_text": 6289,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/declared-market-non-time-dependent-closure-receipt.json",
+      "blob": "218e61d5b1c4c00a5410c5c5e28d3a8f35a4e330",
+      "bytes_text": 5355,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/historical-declared-scope-final-audit.json",
+      "blob": "e045eb35edff11cf3d1fda4d6627b1016f9845fe",
+      "bytes_text": 5984,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/kraken-unified-native-replay-receipt.json",
+      "blob": "1d6b9c4f7340d3384dcd65f049afaff2e6f93ff4",
+      "bytes_text": 2221,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/kraken-unified-public-book-actual-receipt.json",
+      "blob": "beb9a2b50da6f395b69bd768261692dba24716a5",
+      "bytes_text": 3455,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/matched-fast-cold-warm-final-receipt.json",
+      "blob": "699801800710421b6fcfe305f7f4e76511cf87b4",
+      "bytes_text": 10511,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/matched-fast-cold-warm.py",
+      "blob": "274f1d057e69c7cbbfaab154d6865229f586acb6",
+      "bytes_text": 3197,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/matched-native-benchmark.py",
+      "blob": "ec2199f908bbadf6709faf86b80fec72bce0cee8",
+      "bytes_text": 10368,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/matched-native-full-eight-pass-final-receipt.json",
+      "blob": "02edd13b45aa2fa9482806d4358347448de97199",
+      "bytes_text": 11298,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/matched-native-isolated-group.py",
+      "blob": "f58223fcc99258fec7e93cd13ac43051b98bde93",
+      "bytes_text": 9867,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/owner-dynamic-metric-projection-receipt.json",
+      "blob": "e3bd8a615375ff3d2d2d55ebb00cea32b4690f43",
+      "bytes_text": 2312,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/owner-real-backend-bridge-receipt.json",
+      "blob": "fad47971b3698e243b375a9c0c4343e724027252",
+      "bytes_text": 3101,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/owner-seven-domain-live-read-model-receipt.json",
+      "blob": "4890c0b8a413afce48b337e1faeb1c2d9158a93e",
+      "bytes_text": 5666,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/owner-v5-handset-detail-actual-receipt.json",
+      "blob": "f5affa2164f1662ace6c948f78084fa37eb4c9c9",
+      "bytes_text": 1415,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/owner-v5-handset-seven-domain-visual-receipt.json",
+      "blob": "8bf038a6df1c178d9732c1de7853d21b518f953c",
+      "bytes_text": 1386,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/owner-v6-virtual-ledger-detail-actual-receipt.json",
+      "blob": "5e7e5c70f03218ee0246c33d34f436ed4e23a8d6",
+      "bytes_text": 2922,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/programmatic-backend-integration-receipt.json",
+      "blob": "10a3c723c99b16e98571982b4d071b99f0ad6ac8",
+      "bytes_text": 4869,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/programmatic-backend.py",
+      "blob": "2e3d7027097d3d22b1c5df34d4fea2c92693c575",
+      "bytes_text": 10330,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/programmatic-negative-control-actual-receipt.json",
+      "blob": "79b816817f4107a4ad572718a9a4428e01838b60",
+      "bytes_text": 5065,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/project-seven-domain-read-model.py",
+      "blob": "126f56790cdaf3997041d3cacdcc54c27b5a074c",
+      "bytes_text": 6167,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/virtual-case-ledger-projection.py",
+      "blob": "7b27206d92c7ab44d43d4b083311530dd67d1946",
+      "bytes_text": 3906,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "schemas/research-asset-contract-v0.1.json",
+      "blob": "012f1188bc3aadd678b99bee7fa14713403fef1c",
+      "bytes_text": 11266,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.1-REVIEW-DRAFT.md",
+      "blob": "93c2dca4952076ff3a095de144a03fb9648ef95c",
+      "bytes_text": 8203,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.2-ARENA-FIRST-REVIEW-DRAFT.md",
+      "blob": "a1fce7bc89bae4a8e58f02d09605ed97562c02aa",
+      "bytes_text": 9636,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.3-MARKET-REALISM-REVIEW-DRAFT.md",
+      "blob": "d171f76a131b5903de4769f887c8d8803f712186",
+      "bytes_text": 13798,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.4-MARKET-SCALE-REVIEW-DRAFT.md",
+      "blob": "949a1572b44b920a770a95ac2d7fc5e80762fcb4",
+      "bytes_text": 16824,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.5-BASELINE-OWNER-DECISION-20261224.md",
+      "blob": "ab241db211035ed61f8c9cefb06891ea54dcf052",
+      "bytes_text": 668,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.5-PROGRAMMATIC-RESEARCH-REVIEW-DRAFT.md",
+      "blob": "9845daf7ea277b59706a45b00987ee98432ea79a",
+      "bytes_text": 18401,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.6-BASELINE-CONTEXT-20261224.md",
+      "blob": "6d79bc673516e99cac747fe5dee348f7a3167c95",
+      "bytes_text": 481,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.6-CAPITAL-SCALE-DYNAMIC-BASELINE.md",
+      "blob": "d7d838093b50ef6ec63c77eb41d501bea47dcd0d",
+      "bytes_text": 20259,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.7-OWNER-CONSOLE-STRATEGY-EVOLUTION.md",
+      "blob": "e8e85be53a0788295e06a4c3cad578c7e8ecf521",
+      "bytes_text": 24242,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.8-MINIMUM-STRATEGY-HORIZON.md",
+      "blob": "17204c98b0d415663ff81682cf8c8f7076070d0b",
+      "bytes_text": 24851,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md",
+      "blob": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
+      "bytes_text": 34374,
+      "match_tree": true,
+      "source": "full_file_read"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/stage-a-non-time-dependent-final-comprehensive-audit.json",
+      "blob": "cccdaf075b0dea553af883de92351deb4b1f13cc",
+      "source": "fixed_reference_full_file_read",
+      "reference": "https://github.com/eleancorleone-png/DF-FR/blob/b3cb6e296f361aeeb2a673314eeeae17add3570b/research/stage-a-convergence-20261227/stage-a-non-time-dependent-final-comprehensive-audit.json"
+    },
+    {
+      "path": "research/stage-a-convergence-20261227/original-nine-gate-final-convergence-evidence-matrix.json",
+      "blob": "ff07c7cce87ab0dca7d74521e6fb8626a7fc3655",
+      "source": "fixed_reference_full_file_read",
+      "reference": "https://github.com/eleancorleone-png/DF-FR/blob/ef28fb61c31908d1f7cddb16cf3050fe030b9142/research/stage-a-convergence-20261227/original-nine-gate-final-convergence-evidence-matrix.json"
+    },
+    {
+      "path": "research/live-research-index-20261226.json",
+      "blob": "f36d5ebd13212887e038a1835f63a4c08cc763f4",
+      "source": "fixed_reference_full_file_read",
+      "reference": "https://github.com/eleancorleone-png/DF-FR/blob/5a54f56a1a4418e20d187b4b8df4d99a08745105/research/live-research-index-20261226.json"
+    },
+    {
+      "path": "research/stage-a-convergence-20261226/current-gap-map.json",
+      "blob": "0c4863e8ba1c16ae739dfb4e4908546a6fcf7005",
+      "source": "fixed_reference_full_file_read",
+      "reference": "https://github.com/eleancorleone-png/DF-FR/blob/49f3f65cf1e1db2882c3823dc9eae961f0e19acb/research/stage-a-convergence-20261226/current-gap-map.json"
+    },
+    {
+      "path": "vision/deferred/DF-FR-POST-STAGE-A-VISION-20261226.md",
+      "blob": "2dfdc223419c621d78205c1de45a389cb2e31a29",
+      "source": "fixed_reference_full_file_read",
+      "reference": "https://github.com/eleancorleone-png/DF-FR/blob/bf7f1f05ccef2f17637b54863cc029cacf184333/vision/deferred/DF-FR-POST-STAGE-A-VISION-20261226.md"
+    }
+  ],
+  "independent_seats": [
+    {
+      "scope": "architecture",
+      "read": [
+        "all eleven PRD files",
+        "fixed programmatic-backend and read models",
+        "native/fast benchmarks",
+        "three C–F final receipts"
+      ],
+      "limits": "private Site source not available to seat; main tree later obtained by root"
+    },
+    {
+      "scope": "research selection",
+      "read": [
+        "R25",
+        "R08/R10/R12/R13/R17/R18/R19/R21/R23/R23-R2",
+        "FSR01"
+      ],
+      "limits": "root subsequently read FSR01–10 and ER01–08 and MSC01–05"
+    },
+    {
+      "scope": "operations risk",
+      "read": [
+        "PRD",
+        "final audit",
+        "latest index/gap",
+        "backend sources",
+        "precision recovery receipts",
+        "official infrastructure sources"
+      ],
+      "limits": "no actual deployment/HA tests"
+    }
+  ],
+  "no_locked_OOS_read": true,
+  "no_experiment_rerun": true,
+  "no_new_search": true,
+  "no_real_orders": true,
+  "no_new_fees": true,
+  "limitations": [
+    "full tree enumerated; not every Python file line reviewed",
+    "private hosted deployment source and full runtime dependency inventory UNKNOWN",
+    "source authority/current market rules and formal OOS score HOLD",
+    "external upstream documentation verified; new dependencies/downloads/compatibility tests NOT_RUN"
+  ]
+}
