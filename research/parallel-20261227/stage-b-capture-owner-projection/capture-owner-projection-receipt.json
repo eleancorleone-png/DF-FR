@@ -1,0 +1,50 @@
+{
+  "actual_checks": 21,
+  "actual_installed_test_processes": 9,
+  "actual_projection_bytes": 24804,
+  "additional_readout_processes": 1,
+  "artifact_sha256": {
+    "README.md": "13cbe0834c0342524852edbbae6615e5da1abdac84702d0bee69a52906339708",
+    "old-receiver-refusal.json": "8f8e1a10cb1bc9088de9977e88620095c9e303180797b592df3d328ada1644d1",
+    "owner-projection-actual.json": "a8c6ae7125d2fea4a93f1c0f37f7eb5b017d331b5639b74a941c3c7569786ec1",
+    "projection-actual.json": "93c50c3a4dea75aad5b49373aa5ab3afc8dad2f2d0b728b9034f0a159c5f3b30",
+    "runtime-migration.patch": "8838167fd66694febcc9dfb219faeeec692fc6e77f1b8e2ce85af37bc1d9aa07",
+    "test_capture_owner_projection.py": "e720e3ef276550345624614a445066700254943b8adb263ee134db952285262a"
+  },
+  "base_capture_commit": "151ff4f48d863cedd11986dd034768d8ebb99645",
+  "base_owner_archive_commit": "5d50ae87a5a40c12d7c74f5c11a477ac56450c47",
+  "base_source_guard_commit": "6e231952f370c896418650de67504941cd6cb1dd",
+  "base_source_sha256": {
+    "__init__.py": "9885d3c1845d0ed81c23b102235acfeb5f7f4e0f7503c2c947c160d1a2c4185d",
+    "capture_progress.py": "7cb80527ea953fa76cb5d974745aa70f8b1d16116535ca56536ddb5af59f2e5f",
+    "cli.py": "20530397585c865d0afb6b6378d1d1a1b8d0a8b1eae8aa2824b618927b201064",
+    "projection.py": "a5963dc634a3707039eae9432987d62ecc1b54bb6120a8575379355508f2b7d3"
+  },
+  "candidate_runtime": "0.5.11",
+  "candidate_source_sha256": {
+    "__init__.py": "7154a90f96a9cea29170d0175208b007c0f7c9b1b918efd77f2681aa6d6d3c96",
+    "capture_progress.py": "279699f6783897303b9931d2c068a9249e98e3ddc1c570c953ddc27dc74bf496",
+    "cli.py": "63a8b79b23e5cd04291d0e0601d0f79983efca088c81a34fef8229ec74d5468c",
+    "projection.py": "0d21704d9a3c664673ca7c4ac11671a59e69ba8aa10a6b9039a3a091b293c825"
+  },
+  "candidate_wheel_bytes": 120578,
+  "candidate_wheel_sha256": "f58b1786d8aa667ed9f305e617066facbe9ce0ee9d2f6c88200a2006d9a942fb",
+  "catalog_wheel_sha256": "2392181aa00bf265907c3d9ecc0ddbb59e89fc08a351e4260a4ac323e4b554f7",
+  "checkpoint_sha256": "f472940bdfa6e7b6902719de29801d50dee12325781b409609d755b38eff1941",
+  "formal_B": "HOLD",
+  "frozen_samples_read": false,
+  "new_market_requests": 0,
+  "no_worker_or_consume_rerun": true,
+  "old_archive_refusal": {
+    "actual_source_projection_sha256": "a8c6ae7125d2fea4a93f1c0f37f7eb5b017d331b5639b74a941c3c7569786ec1",
+    "fixed_v7_archive_changed": false,
+    "reason": "INVALID_NO_CHANGE",
+    "receiver_database_opened": false,
+    "status": "PASS_FIXED_059_ARCHIVE_RECEIVER_REFUSES_0511_PROGRESS_OVERLAY"
+  },
+  "real_orders": 0,
+  "site_deployed": false,
+  "source_db_and_checkpoints_unchanged": true,
+  "source_index_sha256": "e1b1fc3da3e4cb5a05c302a25dc2f582784483eaa58b6fb9a04ad8e494e44f99",
+  "status": "PASS_SCOPED_EXISTING_OWNER_SEVEN_DOMAIN_CAPTURE_PROGRESS_OVERLAY"
+}
