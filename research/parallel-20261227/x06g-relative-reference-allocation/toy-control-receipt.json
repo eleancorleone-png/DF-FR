@@ -1,0 +1,18 @@
+{
+  "status": "PASS_SCOPED_TOY",
+  "actual_exit_code": 0,
+  "actual_stdout": {
+    "cash": true,
+    "drawdown": true,
+    "historical_reads": 0,
+    "lag": true,
+    "random_block": true,
+    "rank": true,
+    "status": "PASS_SCOPED_TOY",
+    "tie": true,
+    "turnover_cost": true
+  },
+  "source_sha256": "16f241881c2a0abbd7782e705b2ad6b7a7f48b03bb0ff27266a754396969aa3e",
+  "protocol_sha256": "203ae1a519c57688be7eedeff58ba915bd25483ba9377a97f83194582ad4f8aa",
+  "scope": "Ordinary original WSL Python stdlib in dedicated new mode 0700 directory, source+protocol local byte hash verified before control; no private historical read, no real order or GET."
+}
