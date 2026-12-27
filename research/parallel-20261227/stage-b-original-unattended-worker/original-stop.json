@@ -1,0 +1,66 @@
+{
+  "database_sha256_after_final_read": "fbba3b6fbd8880434fc7b93c5076d80686d1cb78d48fe0a18b5ec8498b91fddc",
+  "distinct_cli_processes": 9,
+  "explicit_budget_stop": true,
+  "final_pending": 0,
+  "final_receipts": 2,
+  "first_stopped_with_pending": 1,
+  "fixture_sha256": {
+    "alpha.json": "a6d1484924fef57bb59486c0b4017fbf771026b14b5e028c78001082b6ee0af9",
+    "beta.json": "83c46f8d0cab04ff7a4e0712c4fb762684bf91053102d0051578a2264f51cecf"
+  },
+  "formal_B": "HOLD",
+  "no_model_calls_between_steps": true,
+  "real_orders": 0,
+  "runtime": "0.5.11.post1",
+  "second_reopened_completed": 2,
+  "status": "PASS_SCOPED_BOUNDED_UNATTENDED_SYNTHETIC_PROGRAM",
+  "steps": [
+    {
+      "duration_ns": 100834949,
+      "exit": 0,
+      "step": "01-init"
+    },
+    {
+      "duration_ns": 65853330,
+      "exit": 0,
+      "step": "02-worker-init"
+    },
+    {
+      "duration_ns": 65812523,
+      "exit": 0,
+      "step": "03-submit-alpha"
+    },
+    {
+      "duration_ns": 66136931,
+      "exit": 0,
+      "step": "04-submit-beta"
+    },
+    {
+      "duration_ns": 62060628,
+      "exit": 0,
+      "step": "05-before"
+    },
+    {
+      "duration_ns": 69965553,
+      "exit": 0,
+      "step": "06-first-batch"
+    },
+    {
+      "duration_ns": 72953913,
+      "exit": 0,
+      "step": "07-after-first"
+    },
+    {
+      "duration_ns": 72172865,
+      "exit": 0,
+      "step": "09-reopen-second-batch"
+    },
+    {
+      "duration_ns": 70696790,
+      "exit": 0,
+      "step": "10-after-second"
+    }
+  ],
+  "worker_processes": 2
+}
