@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_STAGE_B_W2_8_FIXED_FAST_MIGRATION_FREEZE",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "scope": "single existing development candidate compatibility only, not financial result or independent validation",
+  "source_prior": "be73c0212dcc602a603d8818779ae25fa9f3bb37",
+  "independent_prior_oracle": "f6450db1bbe530d4aab4890c4f83ce6c8c7866f6",
+  "exact_outer_archive_sha256": "55fbdfd727db75861681a9a6bb6ed72c818651fd28c02f89faa6c8a3fe702acf",
+  "exact_reference_sha256": "ac335cea231f0fcc39cd2e8f9ddb4e9092e6fa233ee161892b3d177d5371d6b0",
+  "current_code_sha256": "b7b98d119a29aeee9cc77bc5bbf68252d0020ab0865225ed3222abb8257e4330",
+  "historical_only": "Jan1–Apr1 2026 UTC, December 2025 hourly warmup, old development scope, no future/OOS",
+  "candidate_index": 0,
+  "candidate_params": [
+    "trend",
+    6,
+    0
+  ],
+  "choice": "original first stored index and previous independent one-candidate oracle, not selected via performance",
+  "calculation": "reuse new shared fast_proxy._numpy_result; exact pinned six minute, four hourly, 270 funding events; original fixed two fee arms, compare legacy output candidate 0 only; no all-candidate search or full old independent oracle rerun",
+  "comparison": "old absolute return and drawdown tolerance 1e-8; exact virtual quantity-change counts; no actual fills",
+  "historical_available_time": "UNKNOWN",
+  "real_market_requests": 0,
+  "real_orders": 0,
+  "no_new_strategy_search": true,
+  "no_OOS_read": true,
+  "new_fees": 0
+}
