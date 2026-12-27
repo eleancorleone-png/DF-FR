@@ -1,0 +1,15 @@
+test_10_new_identity_only_and_old_marker_compatibility (__main__.ExistingCommonCompatibility.test_10_new_identity_only_and_old_marker_compatibility) ... ok
+test_01_exact_decimal_scale_and_unit (__main__.LedgerContract.test_01_exact_decimal_scale_and_unit) ... ok
+test_02_independent_fraction_oracle_all_fixed_postings (__main__.LedgerContract.test_02_independent_fraction_oracle_all_fixed_postings) ... ok
+test_03_cross_unit_balance_and_bad_identity_refused (__main__.LedgerContract.test_03_cross_unit_balance_and_bad_identity_refused) ... ok
+test_04_actual_post_and_exact_append_correction (__main__.LedgerContract.test_04_actual_post_and_exact_append_correction) ... ok
+test_05_replay_conflict_reversal_refusals (__main__.LedgerContract.test_05_replay_conflict_reversal_refusals) ... ok
+test_06_negative_and_signed_overflow (__main__.LedgerContract.test_06_negative_and_signed_overflow) ... ok
+test_07_rollback_out_of_order_no_overwrite (__main__.LedgerContract.test_07_rollback_out_of_order_no_overwrite) ... ok
+test_08_corrupted_local_copy_read_only_hold (__main__.LedgerContract.test_08_corrupted_local_copy_read_only_hold) ... ok
+test_09_mock_app_isolation (__main__.LedgerContract.test_09_mock_app_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.045s
+
+OK

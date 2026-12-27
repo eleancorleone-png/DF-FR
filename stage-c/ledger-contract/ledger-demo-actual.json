@@ -1,0 +1,177 @@
+{
+  "cross_unit_net_total": "NOT_COMPUTED",
+  "external_dispatches": 0,
+  "final_database_unchanged_after_checks": true,
+  "read_only_final_db_sha256": "42f6885902606e54a7039ad996b808fbefe6d8a9f6ab6aaf052834e8f12d1a3c",
+  "real_funds": false,
+  "real_orders": 0,
+  "replay_no_new_effect": true,
+  "reversal_links": [
+    [
+      "L01",
+      null
+    ],
+    [
+      "L02",
+      null
+    ],
+    [
+      "L03",
+      "L02"
+    ],
+    [
+      "L04",
+      null
+    ]
+  ],
+  "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_ONLY",
+  "second_reversal_wrong_target_wrong_inverse_refused": true,
+  "snapshots": {
+    "allocation": {
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "balances": {
+        "fee-sink": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 1250
+        },
+        "origin": {
+          "COUPON": -1000,
+          "PAPER": -2000,
+          "STAMP": -30000
+        },
+        "storage": {
+          "COUPON": 250,
+          "PAPER": 550,
+          "STAMP": 0
+        },
+        "wallet": {
+          "COUPON": 750,
+          "PAPER": 1450,
+          "STAMP": 28750
+        }
+      },
+      "events": 2,
+      "postings": 12,
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_ONLY",
+      "status": "ARTIFICIAL_LEDGER_RECONCILED"
+    },
+    "opening": {
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "balances": {
+        "fee-sink": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "origin": {
+          "COUPON": -1000,
+          "PAPER": -2000,
+          "STAMP": -30000
+        },
+        "storage": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "wallet": {
+          "COUPON": 1000,
+          "PAPER": 2000,
+          "STAMP": 30000
+        }
+      },
+      "events": 1,
+      "postings": 6,
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_ONLY",
+      "status": "ARTIFICIAL_LEDGER_RECONCILED"
+    },
+    "replacement": {
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "balances": {
+        "fee-sink": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 1000
+        },
+        "origin": {
+          "COUPON": -1000,
+          "PAPER": -2000,
+          "STAMP": -30000
+        },
+        "storage": {
+          "COUPON": 200,
+          "PAPER": 500,
+          "STAMP": 0
+        },
+        "wallet": {
+          "COUPON": 800,
+          "PAPER": 1500,
+          "STAMP": 29000
+        }
+      },
+      "events": 4,
+      "postings": 24,
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_ONLY",
+      "status": "ARTIFICIAL_LEDGER_RECONCILED"
+    },
+    "reverse": {
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "balances": {
+        "fee-sink": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "origin": {
+          "COUPON": -1000,
+          "PAPER": -2000,
+          "STAMP": -30000
+        },
+        "storage": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "wallet": {
+          "COUPON": 1000,
+          "PAPER": 2000,
+          "STAMP": 30000
+        }
+      },
+      "events": 3,
+      "postings": 18,
+      "real_funds": false,
+      "real_orders": 0,
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_LEDGER_ONLY",
+      "status": "ARTIFICIAL_LEDGER_RECONCILED"
+    }
+  },
+  "status": "PASS_SCOPED_ARTIFICIAL_MULTI_UNIT_LEDGER",
+  "unit_scales": {
+    "COUPON": 3,
+    "PAPER": 2,
+    "STAMP": 4
+  }
+}

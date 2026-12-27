@@ -1,0 +1,77 @@
+{
+  "actual_demo_events": 4,
+  "actual_demo_postings": 24,
+  "actual_final_balance_per_unit_zero": {
+    "COUPON": 0,
+    "PAPER": 0,
+    "STAMP": 0
+  },
+  "actual_test_exit_code": 0,
+  "actual_tests_passed": 10,
+  "actual_unittest_reported_seconds": 0.045,
+  "artifact_sha256": {
+    "README.md": "4877de2861aa639a917a98b7955c6b3b17a1e1a46b29d424b5c223a1bf4f298e",
+    "ledger-demo-actual.json": "e72478f87521eff3591b5334db70ad618060b72729669a009212e916a1a75b50",
+    "ledger_mock.py": "82135d92e8257dae48a5e2d10b336a5dd954472da5d930de2b008f6ce727c837",
+    "ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+    "mock_contract.py": "dc38474456cebcfca689d707cb08c14c2f8ab23233d5f68ceeab53187798d985",
+    "run_demo.py": "cc663ed62bcba58106ebf19f044b10f2b55d8f85f1c1ca3cf306024f3fb12629",
+    "test-actual.log": "b9b2770e5462071bf43612fadac4c307a180076a0ba371ad45660ecb1e3c9a24",
+    "test_ledger_contract.py": "5230fb79fc74a024f6daa9f82f91c6c0e556c563ca1435c6d5be573a117d293e"
+  },
+  "base_branch_commit": "6040af6d786b3d99239446c6005d315ac7a017ce",
+  "base_common_sha256": "d3b7a5f14273b1dd7354c4310cbd7c2b2c2708bd3555c001f53fb19ca86fc552",
+  "correction_original_history_preserved": true,
+  "cross_unit_net_total": "NOT_COMPUTED",
+  "cross_unit_pseudo_balance_rejected": true,
+  "demo_db_sha256": "42f6885902606e54a7039ad996b808fbefe6d8a9f6ab6aaf052834e8f12d1a3c",
+  "external_dispatches": 0,
+  "frozen_oos_read": false,
+  "independent_fraction_checked_postings": 24,
+  "local_common_change": "only new LEDGER_APP/scope/allowed local write; existing marker and legacy preserved",
+  "local_transaction_rollback_and_corrupt_copy_read_only_hold": true,
+  "negative_precision_overflow_wrong_unit_or_account_refused": true,
+  "new_fees": false,
+  "new_marker_compatible": true,
+  "new_market_requests": 0,
+  "new_strategy_search": false,
+  "old_marker_source_sha256": "ead35861f285223076fa2f3ce591310df73f108738c6428a145323df54d96a54",
+  "old_source_and_fixture_sha256_unchanged": {
+    "c_mock.py": "4ca5ce8fb8112dfebe53bd5b2f4da03e376c1dbb3ee54a68440fefa9c15c876e",
+    "c_mock_demo.sqlite": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+    "unknown-demo.sqlite": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+    "unknown_mock.py": "d3b05d15094bb16a8b11b6966c1b677ce09bf3638c79aa8afc31b04d85fabc46"
+  },
+  "old_state_machines_rerun": false,
+  "raw_market_rows_public": 0,
+  "real_account_access": false,
+  "real_funds": false,
+  "real_orders": 0,
+  "replay_no_new_effect": true,
+  "reversal_links": [
+    [
+      "L01",
+      null
+    ],
+    [
+      "L02",
+      null
+    ],
+    [
+      "L03",
+      "L02"
+    ],
+    [
+      "L04",
+      null
+    ]
+  ],
+  "same_id_conflict_duplicate_reversal_wrong_target_wrong_inverse_refused": true,
+  "scope": "Fixed artificial unit-ledger/bookkeeping evidence only; not real accounting assets, financial venue, actual execution or qualification. No new state machine.",
+  "status": "PASS_SCOPED_ARTIFICIAL_MULTI_UNIT_LEDGER_CONTRACT",
+  "unit_scale": {
+    "COUPON": 3,
+    "PAPER": 2,
+    "STAMP": 4
+  }
+}
