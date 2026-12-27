@@ -1,0 +1,20 @@
+--- a/receiver_cli.py
++++ b/receiver_cli.py
+@@ -23,9 +23,16 @@
+     x=p.parse_args()
+     if x.cmd=='view':emit(read(x.db,not x.disconnect));return
+     raw=Path(x.projection).read_bytes()
++    # This receiver is only for the fixed 0.5.9 archive; reject before opening SQLite.
++    if hashlib.sha256(raw).hexdigest()!=c.PROJECTION_SHA_059:
++        emit({'status':'REFUSED_FIXED_SOURCE_MISMATCH','database_opened':False})
++        return 2
+     e=c.from_projection(raw,LINEAGE,EPOCH,1)
++    if e['runtime_version']!=c.RUNTIME_VERSION_059:
++        emit({'status':'REFUSED_FIXED_RUNTIME_MISMATCH','database_opened':False})
++        return 2
+     with sqlite3.connect(x.db) as db:
+         c.initialize(db,LINEAGE,EPOCH,'ARCHIVE_ONLY')
+         result=c.put(db,e,now())
+         emit({'status':result,'projection_sha256':e['projection_sha256'],'content_sha256':e['content_sha256'],'lineage':LINEAGE})
+-if __name__=='__main__':main()
++if __name__=='__main__':raise SystemExit(main())
