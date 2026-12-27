@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPED_DETERMINISTIC_UI_TIMER_CONTROLS",
+  "checks": 10,
+  "controls": [
+    "idle expiry clears without fetch",
+    "visibility return catches delayed timer",
+    "pageshow catches elapsed wall time while monotonic suspended",
+    "late response not rendered",
+    "offline immediately clears dynamic only",
+    "archive view unaffected by old timer or offline",
+    "manual refresh same source age cannot extend TTL",
+    "wrong source rejected",
+    "backwards local clock fails closed",
+    "offline fences in-flight response"
+  ],
+  "actual_browser": "NOT_RUN",
+  "old_25_rerun": false,
+  "network_requests": 0,
+  "actual_data_read": false,
+  "source_sha256": "3442d15ec43a91ab8811b105ff960fe5035fb222488ce6df21373fc127548172"
+}
