@@ -1,0 +1,31 @@
+{
+  "actual_panel_cases": 3,
+  "child_payload_bytes": 50174,
+  "child_spec_sha256": "c5bdd5ee92a924bd43d12702a5e9a562fb41bbde893dfcda71c58b12d2171401",
+  "child_task_key": "67a556253ca1b33f2f0afb79f07e87aca6653362ea6b80621f615af5af15eab0",
+  "claim": null,
+  "global_limit_bytes": 131072,
+  "nominations": {
+    "D": "853659a3e5198e35ad595316bbe44a15a6e5823dbaa43c8987eab43e51580bd4",
+    "P": "853659a3e5198e35ad595316bbe44a15a6e5823dbaa43c8987eab43e51580bd4"
+  },
+  "parent": {
+    "generation": 1,
+    "receipt_sha256": "276b6693c51dcb0af6f6b713ffd267b48ec75709bdc53b1dfc4681a4e1c321a0",
+    "result_sha256": "f317c3adb8500488b45eebf7555076e78f35f9b9102d463bc7ce4dcf37b1110c",
+    "spec_sha256": "9aaedbbc1170c44a23d970c68cf2ef5b3fc9efde3b5881447e7072fcebf99cd4",
+    "task_key": "108a985c9f5ec3e91820579142902f75a0a7e33b7af9bcf51267b45fc2d22292"
+  },
+  "parent_exact_projection": true,
+  "status": "PASS_ACTUAL_CROSS_INTERPRETER_PARENT_CAPTURE",
+  "wrong_interpreter_claim_refused": {
+    "real_orders": 0,
+    "reason": "TYPED_RANK_WRONG_INTERPRETER",
+    "status": "REFUSED"
+  },
+  "wrong_parent_refused": {
+    "real_orders": 0,
+    "reason": "TYPED_PARENT_RECEIPT_PIN",
+    "status": "REFUSED"
+  }
+}

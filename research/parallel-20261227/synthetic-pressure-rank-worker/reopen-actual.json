@@ -1,0 +1,68 @@
+{
+  "batch": {
+    "additional_candidates_not_scanned": false,
+    "attempted": 0,
+    "max_tasks": 1,
+    "next_cursor": null,
+    "outcomes": [],
+    "real_market_requests": 0,
+    "real_orders": 0,
+    "scanned": 0,
+    "status": "BOUNDED_SYNTHETIC_DRAIN_COMPLETE",
+    "worker_id": "typed-rank-reopen-read"
+  },
+  "claims": [
+    [
+      "108a985c9f5ec3e91820579142902f75a0a7e33b7af9bcf51267b45fc2d22292",
+      1,
+      "typed-rank-prepare-312",
+      "COMMITTED"
+    ],
+    [
+      "67a556253ca1b33f2f0afb79f07e87aca6653362ea6b80621f615af5af15eab0",
+      1,
+      "typed-rank-native-313",
+      "COMMITTED"
+    ]
+  ],
+  "initial_batch_invocation_error": {
+    "exit": 2,
+    "reason": "argparse unrecognized arguments: 1; no batch computation; corrected required --max-tasks flag, prior replay already succeeded"
+  },
+  "private_db_sha256_before_after_corrected_read": "5bcd767fdb52ccf7f4771116f34684cad450adb7e31baaeb365fbc86ae974b00",
+  "re_admission": {
+    "real_orders": 0,
+    "spec_sha256": "c5bdd5ee92a924bd43d12702a5e9a562fb41bbde893dfcda71c58b12d2171401",
+    "state": "COMPLETED",
+    "status": "ALREADY_ADMITTED",
+    "task_key": "67a556253ca1b33f2f0afb79f07e87aca6653362ea6b80621f615af5af15eab0"
+  },
+  "real_orders": 0,
+  "receipts": [
+    [
+      "108a985c9f5ec3e91820579142902f75a0a7e33b7af9bcf51267b45fc2d22292",
+      "276b6693c51dcb0af6f6b713ffd267b48ec75709bdc53b1dfc4681a4e1c321a0",
+      130518
+    ],
+    [
+      "67a556253ca1b33f2f0afb79f07e87aca6653362ea6b80621f615af5af15eab0",
+      "6e12e29a23879f8f1b8475ce3b525c03d1ed12e478e3a1453befe118289c2c35",
+      202828
+    ]
+  ],
+  "replay_exact_receipt": true,
+  "replay_status": "REPLAY",
+  "runtime_status_domains": 7,
+  "runtime_status_sha256": "feef4969ba1c32fc0b99a6469fd28c3bf719b8b61e5dfbf39f831992982d9e29",
+  "status": "PASS_ACTUAL_REOPEN_REPLAY_NO_RECOMPUTE",
+  "tasks": [
+    [
+      "108a985c9f5ec3e91820579142902f75a0a7e33b7af9bcf51267b45fc2d22292",
+      "COMPLETED"
+    ],
+    [
+      "67a556253ca1b33f2f0afb79f07e87aca6653362ea6b80621f615af5af15eab0",
+      "COMPLETED"
+    ]
+  ]
+}
