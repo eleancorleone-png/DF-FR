@@ -1,0 +1,12 @@
+test_archived_real_existing_projections (test_sync_contract.Contract.test_archived_real_existing_projections) ... ok
+test_empty_and_untrusted_binding (test_sync_contract.Contract.test_empty_and_untrusted_binding) ... ok
+test_errors_and_safe_schema (test_sync_contract.Contract.test_errors_and_safe_schema) ... ok
+test_gap_conflict_and_older_read (test_sync_contract.Contract.test_gap_conflict_and_older_read) ... ok
+test_lineage_epoch_and_version_rejected (test_sync_contract.Contract.test_lineage_epoch_and_version_rejected) ... ok
+test_one_finite_changed_fixture_and_reopen (test_sync_contract.Contract.test_one_finite_changed_fixture_and_reopen) ... ok
+test_replay_does_not_refresh (test_sync_contract.Contract.test_replay_does_not_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.021s
+
+OK

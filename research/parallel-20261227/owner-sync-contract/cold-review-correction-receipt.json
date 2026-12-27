@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SCOPED_COLD_REVIEW_CORRECTIONS__PRODUCTION_SYNC_HOLD",
+  "prior_receipt_sha256": "b25a5570ca372ae4ff85f0b9ab492cda1531e025922ba5d282426e14c3c9aa73",
+  "prior_source_sha256": "4f80fea01350cdb804c9e186f251113c314cf1e8d4c5159f47f90bbfa4cd5041",
+  "prior_test_sha256": "fed2e59a2e70f26c5705817c340ba7b5a43d0174ed74e814bdebd0d70610a979",
+  "new_source_sha256": "ebfd1bfa0cf86786a7fdd0a3f147d1a3146a9a0b788445f011cf36792ad4e658",
+  "new_test_sha256": "ec695c71e3f6cc216c55303d90a0094aac133334ec976e8577ca3225725187e0",
+  "actual_log_sha256": "ebdfdab0d94b9b87ad714a0c186fce2544e0e189e454665c9edfd70405681ff3",
+  "actual_tests": {
+    "unittest_methods": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "wall_seconds_unittest": 6.172,
+    "new_methods": 3,
+    "new_state_matrix_negative_subcases": 15,
+    "new_state_matrix_explicit_absent_or_unknown_positive_subcases": 6,
+    "new_projection_history_negative_subcases": 10,
+    "projection_history_order_independence_positive": true,
+    "unknown_origin_read_unknown_and_put_rejected_without_receive_refresh": true
+  },
+  "changes": [
+    "Match actual task_store states PENDING and COMPLETED exclusively. Completed requires verified result; pending requires no result. Worker claims CLAIMED/FENCED only for pending, COMMITTED only for completed, positive generation required for these claims; absence/unknown require generation null, and UNCLAIMED versus COMPLETED_NO_WORKER_CLAIM are state-specific. Source hash mandatory for both.",
+    "Strict task_key one-to-one correspondence between full task_history and research details. Match spec, result, scope, state, branch, experiment and run identity. Duplicate or missing identities fail closed, order may differ.",
+    "Read origin outside ARCHIVE_ONLY/LOCAL_FIXTURE_ONLY returns UNKNOWN with null snapshot; receiver rejects unknown-origin binding without changing prior revision/received time."
+  ],
+  "input_db_sha256_after": "2167bc064f88db75cc353873b9ddcf7402219493655ce456ef1f2fe1ff6d8e4f",
+  "ura_manifest_sha256_after": "0d90f6684abae8ee4f8e2ecf83ae703c6b0790cdfe81bc1f41bea922490a30f8",
+  "scope": "Only local copied fixtures; actual previous CLI read-only and pending/claimed/fenced temporary producer repeated; no new scientific execution or receipts, two prior receipts preserved. No network, live system, original host, account, permissions, new control or service changed. Existing contract version kept; this is stricter local validation, not live rollout."
+}

@@ -1,0 +1,82 @@
+{
+  "status": "PASS_SCOPED_LOCAL_READ_ONLY_SYNC_CONTRACT__PRODUCTION_SYNC_HOLD",
+  "contract": "df-fr/owner-research-display-sync/v0.1",
+  "source_version": "df-fr/runtime-seven-domain/v0.1",
+  "runtime_version": "0.5.6",
+  "source_component_sha256": [
+    "76f437453c0817db9e0f2e7c523c7de1ba801991155607d2d64f066572c6d18c",
+    "d20aed149746d095b21bac53314c13706a1055dd2d3bb02821a4a82e85d5747a"
+  ],
+  "source_pair_sha256": "8268f66d5612762fac3d9470c903e79a896475bbf3da7b72b6cf1616a6d5fc3b",
+  "source_pair_rule": "SHA256 of two lowercase component SHA256 separated by colon, ordered projection.py/research_projection.py",
+  "python": "3.12.16",
+  "source_fixture_sha256": {
+    "evidence-owner-research-projection.json": "cf393d056ff58a2425c0d61d0e058426ff2f0758012ad7c5475457a808f22aed",
+    "experiment-owner-research-projection.json": "a1bb7a2abeba76930f566f5a39b740567a6530593a8b05469314480269b10581",
+    "family-owner-research-projection.json": "135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387"
+  },
+  "prior_evidence_db_sha256_after": "2167bc064f88db75cc353873b9ddcf7402219493655ce456ef1f2fe1ff6d8e4f",
+  "ura_manifest_sha256_after": "0d90f6684abae8ee4f8e2ecf83ae703c6b0790cdfe81bc1f41bea922490a30f8",
+  "test_source_and_logs": {
+    "sync_contract.py": "4f80fea01350cdb804c9e186f251113c314cf1e8d4c5159f47f90bbfa4cd5041",
+    "test_sync_contract.py": "fed2e59a2e70f26c5705817c340ba7b5a43d0174ed74e814bdebd0d70610a979",
+    "actual-test.txt": "3d6ff92f8df512dba86993c100bbd515c0a15e5e7ea5161fbf7d3fb46cc059fd",
+    "actual-test-2.txt": "8105f5ac766a1c769e8147f663df6eb79ffea7f5ac83a65300fc20dae4b83efe",
+    "actual-test-final.txt": "3b652a8ac73609fcfd57b95263899f095b6f9a498aa06d0d60cc6399d1eb1c2d"
+  },
+  "actual_tests": {
+    "initial": {
+      "count": 7,
+      "wall_seconds_unittest": 0.021,
+      "status": "PASS"
+    },
+    "intermediate": {
+      "count": 8,
+      "wall_seconds_unittest": 3.119,
+      "status": "PASS"
+    },
+    "final": {
+      "count": 8,
+      "wall_seconds_unittest": 4.702,
+      "status": "PASS"
+    },
+    "archive": {
+      "distinct_lineages": 3,
+      "prior_verified_receipts": 6,
+      "archived_never_current": true
+    },
+    "local_producer_copy": {
+      "actual_runtime_cli": true,
+      "fresh_read_same_content_rejected": true,
+      "accepted_revisions": 4,
+      "states": [
+        "existing completed",
+        "PENDING/UNCLAIMED",
+        "PENDING/CLAIMED",
+        "PENDING/FENCED"
+      ],
+      "prior_receipts_after": 2,
+      "new_experiment_receipts": 0,
+      "scientific_computation": false
+    }
+  },
+  "boundaries": {
+    "network_calls": 0,
+    "online_changes": 0,
+    "original_machine": false,
+    "real_accounts_or_market_access": false,
+    "new_services": 0,
+    "new_control_authority": false,
+    "production_gateway_tested": false,
+    "actual_persistent_producer_authorized_or_tested": false,
+    "live_market_or_current_real_state_claim": false
+  },
+  "design": [
+    "Separate expected source lineage/epoch binding persisted externally to envelope, no cross-node ownership claims. Local SQLite insert-only sequential revision and transaction, modeled after existing snapshot bridge, not a new runtime scheduler or service.",
+    "Accept only finite allowlisted seven-domain aggregate and complete bounded single research page for three currently observed 0.5.6 read model scopes, no arbitrary result body or new stats. Receipt task/spec/source/result identities plus exact URA asset/manifest/content hashes when linked. No qualification/real orders/write controls.",
+    "Source read time uses earliest projection/source read_at; transport receipt is separately assigned by receiver, display time is separately passed. Hash binds local integrity, not authentication or trustworthy clock.",
+    "Exact revision replay and any previously seen content digest with new revision/time do not update receipt or source times. Conflict/gap/earlier source time/lineage mismatch fail closed. Legitimate recurrent identical content conservatively cannot refresh freshness without independent reviewed protocol.",
+    "ARCHIVE_ONLY always historical even when recently ingested. LOCAL_FIXTURE_ONLY may show RECENT_LOCAL_FIXTURE_NOT_LIVE for 60s fixture TTL, UNKNOWN if expired/disconnected/clock backward/storage integrity unknown; no production current mode.",
+    "No real-world clock synchronization, host identity/attestation, production freshness SLA, gateway, owner role enforcement, Site deployment or running producer verified. Origin and lineage binding supplied by trusted local fixture operator only, not credentials. Real update remains a separate Owner decision and host prerequisite."
+  ]
+}
