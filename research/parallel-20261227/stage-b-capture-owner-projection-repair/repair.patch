@@ -1,0 +1,27 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.11"
++version = "0.5.11.post1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.11"
++__version__ = "0.5.11.post1"
+--- a/src/df_fr_runtime/capture_progress.py
++++ b/src/df_fr_runtime/capture_progress.py
+@@ -75,6 +75,7 @@
+     try:
+         db.execute('BEGIN')
+         lo,hi=_verify_loaded(db,prev)
++        last=prev['last_ordinal']
+         rows=db.execute('SELECT ordinal,receive_ns,message_type,raw_sha256 FROM message WHERE ordinal>? AND receive_ns<=? ORDER BY ordinal LIMIT ?',(last,cutoff_ns,max_messages)).fetchall()
+         require(all(r[0]==last+i for i,r in enumerate(rows,1)))
+         end=rows[-1][0] if rows else last

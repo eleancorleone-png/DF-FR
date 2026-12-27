@@ -1,0 +1,54 @@
+{
+  "actual_old_failure": {
+    "actual_installed_source": true,
+    "checkpoint_count": 6,
+    "no_new_market_request": true,
+    "source_and_checkpoint_unchanged": true,
+    "status": "CONFIRMED_OLD_0511_CONSUME_NAMEERROR",
+    "undefined_variable": "last"
+  },
+  "actual_targeted_repair": {
+    "actual_installed_processes": 1,
+    "book_records": 24963,
+    "checkpoint_count": 6,
+    "checkpoint_sha256": "f472940bdfa6e7b6902719de29801d50dee12325781b409609d755b38eff1941",
+    "committed": false,
+    "last_ordinal": 24999,
+    "messages": 25000,
+    "no_market_request": true,
+    "no_real_orders": true,
+    "page_messages": 0,
+    "source_and_checkpoint_unchanged": true,
+    "status": "PASS_INSTALLED_0511_POST1_COMPLETED_CURSOR_NO_NEW"
+  },
+  "artifact_sha256": {
+    "README.md": "64c98e57a57c5f5466ba004b891b12d6360c14de53fcda02851fe150fc70a1a7",
+    "old-installed-refusal.json": "f6dbcbc626f77c6768bcabdf68c5c0f94349cfca1f499849ebc2501c2ae45a18",
+    "repair-actual.json": "becbe12901ed601e6a210b71fcfbd6ebf81c736c728f3f30181ae610b72b34e6",
+    "repair.patch": "b50145f9db01aa343dc5d70c381f2a72433b1eeb4ada88513726bc99c4b3ec62",
+    "test_repaired_consume.py": "c6a4446d2b7a12fb847af39c1252d87b458e79864c5f1208811e248e649602eb"
+  },
+  "base_commit": "eaa80b726caa03fe68f91d69496bbf5c2f5a2434",
+  "base_pyproject_sha256": "ecdd5360b929de00ef88477cfd6e5ecbef5a5c6c0412283df31fdcfdf88de3a0",
+  "base_receipt_sha256": "8406bf57d4af2ccdf649f6def3f6f6a88514e3cd6ccd249cffbee31026a1f261",
+  "candidate_pyproject_sha256": "49714be392f107dc0af1ec1a651d7b25a1626ed222cfb90878e690cd7ad131d4",
+  "candidate_runtime": "0.5.11.post1",
+  "candidate_wheel_bytes": 120655,
+  "candidate_wheel_sha256": "3a9683a9a4b70097d151f7f7b41695e391bebd447f1e0aa929bd1f001d1fb24a",
+  "changed_package_sources": {
+    "df_fr_runtime/__init__.py": {
+      "after": "14ec02b7e3b38b1e140ca945c38245b487f92269cf57d4ffabb6384f54fa25da",
+      "before": "7154a90f96a9cea29170d0175208b007c0f7c9b1b918efd77f2681aa6d6d3c96"
+    },
+    "df_fr_runtime/capture_progress.py": {
+      "after": "b86b397749136ac817eff68f248d8d4a08874e835134dd1aef89d780b03fa91a",
+      "before": "279699f6783897303b9931d2c068a9249e98e3ddc1c570c953ddc27dc74bf496"
+    }
+  },
+  "formal_B": "HOLD",
+  "new_market_requests": 0,
+  "old_full_suites_rerun": false,
+  "real_orders": 0,
+  "source_index_sha256": "e1b1fc3da3e4cb5a05c302a25dc2f582784483eaa58b6fb9a04ad8e494e44f99",
+  "status": "PASS_SCOPED_0511_POST1_CONSUME_REGRESSION_REPAIR"
+}
