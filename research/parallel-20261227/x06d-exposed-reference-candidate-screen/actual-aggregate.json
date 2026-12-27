@@ -1,0 +1,222 @@
+{
+  "actual_main_runs": 1,
+  "arms": {
+    "FEATURE_PERMUTED": {
+      "attempts": 64,
+      "cash_only": true,
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 14,
+        "STRUCTURE_DUPLICATE": 14,
+        "WORST_NONPOSITIVE": 36
+      },
+      "nominee_count": 0,
+      "nominees": [],
+      "unique_dev_behavior_count": 36,
+      "unique_structure_count": 50,
+      "valid_evaluations": 64
+    },
+    "KNOWLEDGE": {
+      "attempts": 64,
+      "cash_only": true,
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 14,
+        "STRUCTURE_DUPLICATE": 16,
+        "WORST_NONPOSITIVE": 34
+      },
+      "nominee_count": 0,
+      "nominees": [],
+      "unique_dev_behavior_count": 34,
+      "unique_structure_count": 48,
+      "valid_evaluations": 64
+    },
+    "UNIFORM": {
+      "attempts": 64,
+      "cash_only": true,
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 28,
+        "STRUCTURE_DUPLICATE": 14,
+        "WORST_NONPOSITIVE": 22
+      },
+      "nominee_count": 0,
+      "nominees": [],
+      "unique_dev_behavior_count": 22,
+      "unique_structure_count": 50,
+      "valid_evaluations": 64
+    }
+  },
+  "attempt_budget_per_arm": 64,
+  "attribution": "Coin Metrics, Inc., CC BY-NC 4.0; modified dates, log changes, scaling, hypothetical exposure and aggregate costs/risk. No endorsement.",
+  "comparison_baselines": {
+    "CASH": {
+      "0.0005": {
+        "asset_years": 6,
+        "max_drawdown_proxy": -0.0,
+        "mean_year_net_log_proxy": 0.0,
+        "positive_asset_years": 0,
+        "total_cost_log_proxy": 0.0,
+        "total_turnover": 0,
+        "worst_year_net_log_proxy": 0.0
+      },
+      "0.001": {
+        "asset_years": 6,
+        "max_drawdown_proxy": -0.0,
+        "mean_year_net_log_proxy": 0.0,
+        "positive_asset_years": 0,
+        "total_cost_log_proxy": 0.0,
+        "total_turnover": 0,
+        "worst_year_net_log_proxy": 0.0
+      },
+      "0.0025": {
+        "asset_years": 6,
+        "max_drawdown_proxy": -0.0,
+        "mean_year_net_log_proxy": 0.0,
+        "positive_asset_years": 0,
+        "total_cost_log_proxy": 0.0,
+        "total_turnover": 0,
+        "worst_year_net_log_proxy": 0.0
+      }
+    },
+    "HOLD": {
+      "0.0005": {
+        "asset_years": 6,
+        "max_drawdown_proxy": 0.6005809357987343,
+        "mean_year_net_log_proxy": 0.42841903020136446,
+        "positive_asset_years": 4,
+        "total_cost_log_proxy": 0.006,
+        "total_turnover": 12,
+        "worst_year_net_log_proxy": -0.11677776734324447
+      },
+      "0.001": {
+        "asset_years": 6,
+        "max_drawdown_proxy": 0.6005809357987343,
+        "mean_year_net_log_proxy": 0.42741903020136446,
+        "positive_asset_years": 4,
+        "total_cost_log_proxy": 0.012,
+        "total_turnover": 12,
+        "worst_year_net_log_proxy": -0.11777776734324452
+      },
+      "0.0025": {
+        "asset_years": 6,
+        "max_drawdown_proxy": 0.6005809357987343,
+        "mean_year_net_log_proxy": 0.42441903020136446,
+        "positive_asset_years": 4,
+        "total_cost_log_proxy": 0.03,
+        "total_turnover": 12,
+        "worst_year_net_log_proxy": -0.12077776734324447
+      }
+    }
+  },
+  "cost_stresses": [
+    0.0005,
+    0.001,
+    0.0025
+  ],
+  "coverage": {
+    "BTC": {
+      "calibration_returns": 364,
+      "comparison_input_closes_including_warmup": 1127,
+      "dev_input_closes": 2191
+    },
+    "ETH": {
+      "calibration_returns": 364,
+      "comparison_input_closes_including_warmup": 1127,
+      "dev_input_closes": 2191
+    }
+  },
+  "cpu_seconds": 0.519810651,
+  "cross_arm_metric_checks": {
+    "shared_ast_metric_checks": 103,
+    "shared_behavior_metric_checks": 133
+  },
+  "development_baselines": {
+    "CASH": {
+      "0.0005": {
+        "asset_years": 10,
+        "max_drawdown_proxy": -0.0,
+        "mean_year_net_log_proxy": 0.0,
+        "positive_asset_years": 0,
+        "total_cost_log_proxy": 0.0,
+        "total_turnover": 0,
+        "worst_year_net_log_proxy": 0.0
+      },
+      "0.001": {
+        "asset_years": 10,
+        "max_drawdown_proxy": -0.0,
+        "mean_year_net_log_proxy": 0.0,
+        "positive_asset_years": 0,
+        "total_cost_log_proxy": 0.0,
+        "total_turnover": 0,
+        "worst_year_net_log_proxy": 0.0
+      },
+      "0.0025": {
+        "asset_years": 10,
+        "max_drawdown_proxy": -0.0,
+        "mean_year_net_log_proxy": 0.0,
+        "positive_asset_years": 0,
+        "total_cost_log_proxy": 0.0,
+        "total_turnover": 0,
+        "worst_year_net_log_proxy": 0.0
+      }
+    },
+    "HOLD": {
+      "0.0005": {
+        "asset_years": 10,
+        "max_drawdown_proxy": 0.9399844090352256,
+        "mean_year_net_log_proxy": 0.06378788694722877,
+        "positive_asset_years": 5,
+        "total_cost_log_proxy": 0.01,
+        "total_turnover": 20,
+        "worst_year_net_log_proxy": -1.7370969714907694
+      },
+      "0.001": {
+        "asset_years": 10,
+        "max_drawdown_proxy": 0.9399844090352256,
+        "mean_year_net_log_proxy": 0.06278788694722875,
+        "positive_asset_years": 5,
+        "total_cost_log_proxy": 0.02,
+        "total_turnover": 20,
+        "worst_year_net_log_proxy": -1.7380969714907692
+      },
+      "0.0025": {
+        "asset_years": 10,
+        "max_drawdown_proxy": 0.9399844090352256,
+        "mean_year_net_log_proxy": 0.059787886947228766,
+        "positive_asset_years": 5,
+        "total_cost_log_proxy": 0.05,
+        "total_turnover": 20,
+        "worst_year_net_log_proxy": -1.7410969714907694
+      }
+    }
+  },
+  "driver_sha256": "534b3bdc89deb9a6ccc85c48484fbd9008fa4f38e480887cb288bc15bc524975",
+  "elapsed_seconds": 0.5201359209999907,
+  "esa_granted": false,
+  "new_market_requests": 0,
+  "numpy_version": "2.3.5",
+  "private_receipts": {
+    "comparison_ledger": {
+      "bytes": 16406,
+      "sha256": "f4cabdb82b2595f95c915c1d550ce1e25e0cc217624d7add3aa20983bce708ab"
+    },
+    "development_ledger": {
+      "bytes": 3109861,
+      "sha256": "fe8229bed795a3c652245df41c477178ace1bcae0a2528dbcccfa847525208a0"
+    },
+    "selection": {
+      "bytes": 283,
+      "sha256": "266d77933900beac0deafaede4daf945ce1d1e1322714597136416f7ad8854b2"
+    }
+  },
+  "protocol_sha256": "28aa06559bc7f1660fc077180a69a80eb8c2e5c78effc05e0cc5de8c1971f212",
+  "raw_rows_exported": 0,
+  "reader_sha256": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc",
+  "real_orders": 0,
+  "scope": "Prior exposed reference log proxy only, hypothetical costs, no executable returns, actual availability UNKNOWN, no independent OOS or qualification.",
+  "source_commit": "f1a36afb962731c387bb03982758ab0103063da5",
+  "source_sha256": {
+    "BTC": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+    "ETH": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc"
+  },
+  "status": "COMPLETED_SCOPED_EXPLORATORY_REFERENCE_CANDIDATE_SCREEN",
+  "typed_source_sha256": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25"
+}
