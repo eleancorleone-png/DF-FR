@@ -44,6 +44,13 @@
       "evidence_file": "experiments/x06a-evaluation-audit-20261227/evidence-delta.json",
       "evidence_sha256": "010927e1e40a2115ff7965bc2989f0ef6455532c84d50802eca6dec96c8426e8",
       "result_commit": "ef39abad2e6a126b5d5411dc743d26541ff0d182"
+    },
+    {
+      "asset_file": "experiments/x02-conditional-scope-20261227/asset-delta.jsonl",
+      "asset_sha256": "f42dab613a99896bf373b52881ec6955c24f181ae7dca4e53e136f431c81eb5e",
+      "evidence_file": "experiments/x02-conditional-scope-20261227/evidence-delta.json",
+      "evidence_sha256": "4436fa7a226a2e09eefde08b3e7cab57447439e250b271c9dcb8327a6c0318e6",
+      "result_commit": "fc420128527d22621cfe23fb041cebd69f3621b3"
     }
   ],
   "limits": [
