@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETE_SCOPED_HISTORICAL_EXPLORATION",
+  "protocol_commit": "44fae359ae73050b54347e1c3c8303e508847d45",
+  "source_commit": "3338b1b2b0cf516ad472846457209d3b88b86d65",
+  "protocol_sha256": "203ae1a519c57688be7eedeff58ba915bd25483ba9377a97f83194582ad4f8aa",
+  "source_sha256": "16f241881c2a0abbd7782e705b2ad6b7a7f48b03bb0ff27266a754396969aa3e",
+  "actual_host": "Ordinary NorthStarLab WSL, Python 3 stdlib, new isolated private 0700 directory, original private input sources read only after fixed pins, no raw exported",
+  "actual_exit_code": 0,
+  "actual_primary_runs": 1,
+  "actual_stdout": {
+    "aggregate_bytes": 58747,
+    "aggregate_sha256": "6eeb9bd72be34fc6df1eac994e5572628ac6bc12ba3867e96170e3e38ed4ab2f",
+    "primary": "SUPPORTED_SCOPED",
+    "primary_delta": {
+      "max_annual_drawdown_delta": -0.03750316493030548,
+      "mean_net_delta": 0.07151975466989069,
+      "positive_years": 5
+    },
+    "resource": {
+      "compute_cpu_seconds": 0.19004860099999998,
+      "compute_wall_seconds": 0.19844557900000126,
+      "process_peak_rss_KiB": 35908
+    },
+    "status": "COMPLETE_SCOPED_HISTORICAL_EXPLORATION"
+  },
+  "tool_wall_seconds": 2.186739374,
+  "real_market_get": 0,
+  "formal_qualification": 0,
+  "real_orders": 0,
+  "aggregate_readback": {
+    "bytes": 58747,
+    "sha256": "6eeb9bd72be34fc6df1eac994e5572628ac6bc12ba3867e96170e3e38ed4ab2f"
+  },
+  "limits": "All source labels already exposed; no independent OOS; no indication of actual publication time, fills, liquidity or fees; additive reference-log proxy, not self-financing NAV."
+}

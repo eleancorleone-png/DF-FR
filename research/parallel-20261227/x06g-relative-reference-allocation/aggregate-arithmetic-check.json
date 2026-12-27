@@ -1,0 +1,27 @@
+{
+  "status": "PASS_SCOPED_PUBLIC_AGGREGATE_ARITHMETIC",
+  "checks": {
+    "unique": 168,
+    "scope": 168,
+    "identity_net": 168,
+    "identity_cost": 168,
+    "risk_range": 168,
+    "constant_turn": 72,
+    "cash": 24,
+    "coverage": 8,
+    "all_arms": 24,
+    "symmetry_gross": 24,
+    "symmetry_turn": 24,
+    "equal_gross": 24,
+    "fee_stress_invariance": 168,
+    "aggregate": 378,
+    "delta_mean": 3,
+    "delta_dd": 3,
+    "delta_count": 3,
+    "paired_delta": 24,
+    "decision": 1
+  },
+  "n": 1620,
+  "failures": 0,
+  "notice": "Independent arithmetic on retained annual aggregates; no raw access/replay, no independent daily drawdown recompute."
+}
