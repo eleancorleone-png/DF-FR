@@ -1,0 +1,349 @@
+{
+  "attribution": "Coin Metrics, Inc. (https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5), CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Modified: date restriction, log returns, historical scaling, aggregate distance statistics. No endorsement.",
+  "by_asset": {
+    "BTC": {
+      "anchors": 24,
+      "comparable": 24,
+      "discordance_fraction": 0.4583333333333333,
+      "discordant": 11,
+      "distance_counts": {
+        "T_A": 24,
+        "T_B": 24,
+        "W_A": 24,
+        "W_B": 24
+      },
+      "distance_means": {
+        "T_A": 0.11078969269113474,
+        "T_B": 0.09897935886752374,
+        "W_A": 0.36954451355927925,
+        "W_B": 0.25984228149333116
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 4,
+        "W_NEG_T_POS": 4,
+        "W_POS_T_NEG": 7,
+        "W_POS_T_POS": 9
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "ETH": {
+      "anchors": 24,
+      "comparable": 24,
+      "discordance_fraction": 0.4583333333333333,
+      "discordant": 11,
+      "distance_counts": {
+        "T_A": 24,
+        "T_B": 24,
+        "W_A": 24,
+        "W_B": 24
+      },
+      "distance_means": {
+        "T_A": 0.14828139973215934,
+        "T_B": 0.09897935886752374,
+        "W_A": 0.3517394392606556,
+        "W_B": 0.25984228149333116
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 1,
+        "W_NEG_T_POS": 3,
+        "W_POS_T_NEG": 8,
+        "W_POS_T_POS": 12
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    }
+  },
+  "by_year": {
+    "2018": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.6666666666666666,
+      "discordant": 4,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.1513162670535934,
+        "T_B": 0.17976449154065985,
+        "W_A": 0.4391396633571916,
+        "W_B": 0.33925561333186044
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 1,
+        "W_NEG_T_POS": 2,
+        "W_POS_T_NEG": 2,
+        "W_POS_T_POS": 1
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "2019": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.6666666666666666,
+      "discordant": 4,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.10310866220334731,
+        "T_B": 0.12594308286832795,
+        "W_A": 0.5337326783781166,
+        "W_B": 0.2926858344106104
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 0,
+        "W_NEG_T_POS": 0,
+        "W_POS_T_NEG": 4,
+        "W_POS_T_POS": 2
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "2020": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.3333333333333333,
+      "discordant": 2,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.16940615187329547,
+        "T_B": 0.060776025343366645,
+        "W_A": 0.3423036193053872,
+        "W_B": 0.2677461663270796
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 0,
+        "W_NEG_T_POS": 2,
+        "W_POS_T_NEG": 0,
+        "W_POS_T_POS": 4
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "2021": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.16666666666666666,
+      "discordant": 1,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.08744357745086491,
+        "T_B": 0.06852235605540796,
+        "W_A": 0.4164611014516981,
+        "W_B": 0.3041529466686769
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 1,
+        "W_NEG_T_POS": 0,
+        "W_POS_T_NEG": 1,
+        "W_POS_T_POS": 4
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "2022": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.16666666666666666,
+      "discordant": 1,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.2771738002715462,
+        "T_B": 0.024742381206768888,
+        "W_A": 0.3921761893982098,
+        "W_B": 0.2666686642409141
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 0,
+        "W_NEG_T_POS": 1,
+        "W_POS_T_NEG": 0,
+        "W_POS_T_POS": 5
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "2023": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.5,
+      "discordant": 3,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.10892484239620019,
+        "T_B": 0.1262524512500163,
+        "W_A": 0.2608250259488776,
+        "W_B": 0.10408094509156823
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 0,
+        "W_NEG_T_POS": 0,
+        "W_POS_T_NEG": 3,
+        "W_POS_T_POS": 3
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "2024": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.6666666666666666,
+      "discordant": 4,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.10223016995437423,
+        "T_B": 0.15264072423834488,
+        "W_A": 0.22711139422746915,
+        "W_B": 0.14185403304334543
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 0,
+        "W_NEG_T_POS": 0,
+        "W_POS_T_NEG": 4,
+        "W_POS_T_POS": 2
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    },
+    "2025": {
+      "anchors": 6,
+      "comparable": 6,
+      "discordance_fraction": 0.5,
+      "discordant": 3,
+      "distance_counts": {
+        "T_A": 6,
+        "T_B": 6,
+        "W_A": 6,
+        "W_B": 6
+      },
+      "distance_means": {
+        "T_A": 0.0366808984899546,
+        "T_B": 0.05319335843729741,
+        "W_A": 0.2733861392127895,
+        "W_B": 0.36229404883259425
+      },
+      "invalid_acf_anchors": 0,
+      "marginal_tie_anchors": 0,
+      "paired_direction_cells": {
+        "W_NEG_T_NEG": 3,
+        "W_NEG_T_POS": 2,
+        "W_POS_T_NEG": 1,
+        "W_POS_T_POS": 0
+      },
+      "temporal_tie_anchors": 0,
+      "tie_anchors": 0
+    }
+  },
+  "esa_granted": false,
+  "id": "X07a",
+  "protocol_blob": "6e86e4e8a4d06aaaa2423476174b454949c96b69",
+  "protocol_commit": "89ed6a990c8ac09fd4500def9f5e5edb65a1b4cb",
+  "raw_rows_exported": 0,
+  "real_orders": 0,
+  "scope": "Historical fixed-vintage noncommercial descriptive only; no independent OOS, no execution, no strategy or fit. Cross-asset and reused-block dependence; no p-values. First publication UNKNOWN.",
+  "script_sha256": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc",
+  "self_zero_checks": {
+    "marginal": 48,
+    "temporal": 48
+  },
+  "source_commit": "f1a36afb962731c387bb03982758ab0103063da5",
+  "source_receipts": {
+    "BTC": {
+      "bytes": 2482497,
+      "calibration_returns": 364,
+      "evaluation_blocks": 32,
+      "git_blob": "5e50f336d268e1f3a38e9885b5aaef36de529700",
+      "returns_per_block": 90,
+      "selected_daily_closes": 3287,
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    "ETH": {
+      "bytes": 2121732,
+      "calibration_returns": 364,
+      "evaluation_blocks": 32,
+      "git_blob": "d8e4f389b37626f432a923805e5cc5fa2ad5490b",
+      "returns_per_block": 90,
+      "selected_daily_closes": 3287,
+      "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc"
+    }
+  },
+  "status": "SUPPORT_DESCRIPTIVE_RANK_CONFLICT",
+  "total": {
+    "anchors": 48,
+    "comparable": 48,
+    "discordance_fraction": 0.4583333333333333,
+    "discordant": 22,
+    "distance_counts": {
+      "T_A": 48,
+      "T_B": 48,
+      "W_A": 48,
+      "W_B": 48
+    },
+    "distance_means": {
+      "T_A": 0.12953554621164706,
+      "T_B": 0.09897935886752374,
+      "W_A": 0.3606419764099675,
+      "W_B": 0.25984228149333116
+    },
+    "invalid_acf_anchors": 0,
+    "marginal_tie_anchors": 0,
+    "paired_direction_cells": {
+      "W_NEG_T_NEG": 5,
+      "W_NEG_T_POS": 7,
+      "W_POS_T_NEG": 15,
+      "W_POS_T_POS": 21
+    },
+    "temporal_tie_anchors": 0,
+    "tie_anchors": 0
+  }
+}
