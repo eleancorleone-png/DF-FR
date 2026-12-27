@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_OWNER_ANDROID_V5_SEVEN_DOMAINS_DETAIL_INTERACTION_SCOPED_PASS",
+  "prior_handset_visual_ref": "13652413d925fe223ffd3217ef9c7cf309f9715b",
+  "prior_console_ref": "90064cb8214697ae20b48a4f10e073d39b9e7d91",
+  "actual_owner_screenshots": 11,
+  "additional_received_utc": "2026-12-27T01:53:43Z",
+  "observed": {
+    "seven_domains_visual": true,
+    "owner_identity": true,
+    "latest_revision": 2,
+    "explicit_selected_non_cash_case_detail": true,
+    "daily_nav_curve_visible": true,
+    "reference_sample_count": 15,
+    "rounded_detail_values_exact_count": 13,
+    "result_hash_prefix_matches": true,
+    "qualification_HOLD_visible": true,
+    "actual_mobile_filter_controls_visible": true,
+    "changed_mobile_filter_not_observed": true,
+    "no_visible_horizontal_overflow": true
+  },
+  "private_archive": {
+    "sha256": "e7294d4bf73dcb50a1121afb8dd3729fbd5dceb5ea90cca387a39352a7505871",
+    "bytes": 2436463,
+    "restored_exact": true
+  },
+  "remaining": "UI filter layout compactness is later polish. All seven domains readable and actual detail opened on physical handset; changed filtering independently proven on desktop, not specifically observed on handset. Formal full domain/market qualification and hosted disconnect test remain scoped. No screenshots/user identifiers public.",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "qualified_strategies": 0,
+  "stage_A": "HOLD"
+}
