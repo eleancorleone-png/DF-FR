@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-27T00:37:00.307Z",
+  "updated_utc": "2026-12-27T01:06:33.503Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -686,6 +686,12 @@
       "ref": "dfe283e148f494e669a9539c1cabafbe45926c66",
       "path": "research/stage-a-convergence-20261227/matched-native-benchmark-interrupted-receipt.json",
       "scope": "100/100 single-worker cold in 624.59s incl 53,218 independent checks; 12/100 second pass intact, no final summary; full matched speedup and formal M7/M8 HOLD."
+    },
+    {
+      "name": "Isolated matched native two-worker cold",
+      "ref": "97442fc10ca98806705ee0735922b3b4876f8f01",
+      "path": "research/stage-a-convergence-20261227/matched-native-2-cold-isolated-receipt.json",
+      "scope": "100/100 same logical result, 359.27 sec incl 53,218 independent checks, actual cache 0/8743 pages, observed cross-session 1.74x vs retained one-worker cold; formal matched four-worker cold/warm pending."
     }
   ],
   "active": [
@@ -772,18 +778,20 @@
     },
     {
       "name": "Matched native 100 task full 1/2/4 cold/warm",
-      "status": "PARTIAL_HOLD_SESSION_DISCONNECTED",
+      "status": "ACTUAL_2_COLD_COMPLETE_4_PAIR_1_STARTED",
       "freeze_ref": "4afc72de526de889e86cdd24a080cdf42375afea",
       "runner_ref": "cfc3432bac776e8bd52ae05f4a64a58ff5a5cb8e",
       "start_ref": "0d0d904c23512a693f29e33ab396c88a14c5d3d3",
-      "partial_ref": "dfe283e148f494e669a9539c1cabafbe45926c66"
+      "partial_ref": "dfe283e148f494e669a9539c1cabafbe45926c66",
+      "isolated_runner_ref": "fd0273802b57f88c7dbc815e85e747a2d9515a22",
+      "two_cold_ref": "97442fc10ca98806705ee0735922b3b4876f8f01"
     }
   ],
   "formal": {
     "full_stage_A": "HOLD",
     "stage_B": "NOT_RUN",
     "stage_C": "NOT_AUTHORIZED",
-    "M7_M8": "SCOPED single cold matched 100 tasks/12,080,400 callbacks in 624.59s including audit; 12 second-pass records preserved, session disconnected. 4-worker matched repetitions and speedup UNKNOWN; formal HOLD.",
+    "M7_M8": "Scoped native single cold 624.59s, two-worker cold 359.27s, both 100/100 same results and 53,218 independent checks; observed ratio 1.74x, not controlled causal speedup across host sessions. 3 matched four-worker pairs pending; formal HOLD.",
     "strategy_eligible": 0,
     "real_orders": 0,
     "remaining_specific": {
