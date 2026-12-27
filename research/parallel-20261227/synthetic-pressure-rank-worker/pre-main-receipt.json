@@ -1,0 +1,151 @@
+{
+  "actual_dependencies": {
+    "build_tools": "setuptools84.2.1/wheel0.48.0, no-index/no-deps; installed isolated target",
+    "deap": "1.4.3",
+    "native_python": "3.13.5",
+    "nautilus-trader": "2.0.0rc11",
+    "numpy": "2.3.5",
+    "prepare_python": "3.12.16"
+  },
+  "actual_final_control": {
+    "actual_candidates": 0,
+    "control_sha256": "4a1208044e42e5080a0522c79295fbad22c07e2c3578fecbbfd8d0ccd44c6963",
+    "native_cases": 0,
+    "scenes": {
+      "calibration-repeated-jump": {
+        "open_close_max": 1008,
+        "open_close_min": 958,
+        "rows_sha256": "d55e085becac0f99d9957947a377be5b5142830196b39e01f8ef1cdf48317b82"
+      },
+      "dev-alternating": {
+        "open_close_max": 1016,
+        "open_close_min": 965,
+        "rows_sha256": "f45941ba6b97cd136d07562b7d344460ab8f9845bf8f5dafcacb56c900b14a08"
+      },
+      "dev-reversal": {
+        "open_close_max": 1055,
+        "open_close_min": 956,
+        "rows_sha256": "dee02d9d3a34d2b0397db102e0547cf3838603f0ca058819e835fa08f2050ac7"
+      },
+      "generation": {
+        "open_close_max": 1100,
+        "open_close_min": 903,
+        "rows_sha256": "51404061c75d29bea3228e678a2edd3dcc86e03b196cfcb501323df04d71849b"
+      },
+      "independent-pcg64": {
+        "open_close_max": 1098,
+        "open_close_min": 900,
+        "rows_sha256": "5df8bf6e33ddd8fe08738d967fb43b0ddcfcf2122caebe332530b987f2c4f5c6"
+      },
+      "independent-repeated-jump": {
+        "open_close_max": 987,
+        "open_close_min": 932,
+        "rows_sha256": "fd628efcc304779ffc90d5faa2115496fc428334f3e1d77d9fd59cbe50fd03f0"
+      }
+    },
+    "source_protocol": "8b221436900de866ff61bee9d330d858801dbc324f6db1c4905e832046454e73",
+    "status": "PASS_TYPED_RANK_PRECONTROL"
+  },
+  "actual_pending_admission": {
+    "real_orders": 0,
+    "spec_sha256": "9aaedbbc1170c44a23d970c68cf2ef5b3fc9efde3b5881447e7072fcebf99cd4",
+    "state": "PENDING",
+    "status": "ADMITTED",
+    "task_key": "108a985c9f5ec3e91820579142902f75a0a7e33b7af9bcf51267b45fc2d22292"
+  },
+  "actual_status_before_main": {
+    "claim": null,
+    "real_orders": 0,
+    "status": "FOUND",
+    "task_key": "108a985c9f5ec3e91820579142902f75a0a7e33b7af9bcf51267b45fc2d22292",
+    "task_state": "PENDING"
+  },
+  "actual_worker_receipts_before_main": 0,
+  "base_changed_file_sha256": {
+    "pyproject.toml": "49714be392f107dc0af1ec1a651d7b25a1626ed222cfb90878e690cd7ad131d4",
+    "src/df_fr_runtime/__init__.py": "14ec02b7e3b38b1e140ca945c38245b487f92269cf57d4ffabb6384f54fa25da",
+    "src/df_fr_runtime/batch_worker.py": "a0b1fbd60277e62899c6935e993e528ce028a772592fd67cf2049c83aaa9205a",
+    "src/df_fr_runtime/cli.py": "63a8b79b23e5cd04291d0e0601d0f79983efca088c81a34fef8229ec74d5468c",
+    "src/df_fr_runtime/contract.py": "85c3d3d6a2696156eb79cce3c738a22f210dfaef853a589c85f16bc919b68473",
+    "src/df_fr_runtime/engine.py": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740",
+    "src/df_fr_runtime/research_projection.py": "4189beaa2921bbe1441509b973fc2418681650c97774baac9a591db215517b66",
+    "src/df_fr_runtime/task_store.py": "b3551976f8d7c6d551fc1f4a15d7ad3ec09e649200f824e64cfcadcb17cc77c2",
+    "src/df_fr_runtime/worker.py": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5"
+  },
+  "candidate_changed_file_sha256": {
+    "pyproject.toml": "d5753c44e699bb1e615bd2878cd7738410d7c68b092494b628aeee52ee1dff55",
+    "src/df_fr_runtime/__init__.py": "9fd71910b9f93d5d8aafff254c32ffa970456e5cc48a7b07817814c9a93de2f8",
+    "src/df_fr_runtime/batch_worker.py": "67a9a7ae2bf72d1cb74b04e609c452ebab8829fcb024aba03a97b61816739c93",
+    "src/df_fr_runtime/cli.py": "7002dcd02679c586746e5b6a2b585c21af2a75152600859fb1ebab022efa13de",
+    "src/df_fr_runtime/contract.py": "110154aa4b19d2d21f43d408294587cc219fd5d99e1b63bc562c5ea709ed6b60",
+    "src/df_fr_runtime/engine.py": "10eae1461710afba5bf7ea9b75c857fd76e0c4b611b377f7b41461ce0a40d20d",
+    "src/df_fr_runtime/research_projection.py": "ffbf4d42fe9e1d115ff2663c4e5811bb78e4046b113d655eb007403c792675a3",
+    "src/df_fr_runtime/task_store.py": "27c2ba94fd67a8f8cd26161da5739b5cd8f484f39a40eb5be93aced43c06248a",
+    "src/df_fr_runtime/worker.py": "1f999db51177c9283d8546f87a16736473d1d7708003db503114aeef7529bbf0"
+  },
+  "db_schema_tables": [
+    "fixture_worker_claims",
+    "receipts",
+    "tasks"
+  ],
+  "earlier_source_overlay_control_only": {
+    "main_compute": false,
+    "pending_child": {
+      "real_orders": 0,
+      "reason": "TYPED_PARENT_NOT_COMPLETED",
+      "status": "REFUSED"
+    },
+    "prepare_admission": {
+      "real_orders": 0,
+      "spec_sha256": "450f3dc93c4aad49fc6078c08af0d26bcc40a18b0238d50b55a7e46466979c9e",
+      "state": "PENDING",
+      "status": "ADMITTED",
+      "task_key": "108a985c9f5ec3e91820579142902f75a0a7e33b7af9bcf51267b45fc2d22292"
+    },
+    "reason_replaced": "Final pre-outcome validator hash bound to implementation and terminal validation-HOLD evidence preserved. No old payload used for computation.",
+    "validator_source_sha256": "c71c8f849ba5d7db95c626e183bbc8f7c091d3160896c755942d79c65c1221d2",
+    "wrong_claim": {
+      "real_orders": 0,
+      "reason": "TYPED_RANK_WRONG_INTERPRETER",
+      "status": "REFUSED"
+    }
+  },
+  "generation_runs": 0,
+  "global_payload_limit_unchanged": 131072,
+  "implementation_sha256": "8d594629826b3a464bae677192dc94eeaf6a8781ff475ed2c93d1d4568715e5e",
+  "native_cases": 0,
+  "native_fixed_sha256": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+  "new_file_sha256": {
+    "typed_rank_compute.py": "7ff5443d7c628fc6e39b5a748e1d4d2698a3a53bfbe7f83630ab845357569878",
+    "typed_rank_contract.py": "8e3400b1da165da973e1484edb79cac87fa8112c0f1619a77c6f9eafeef06baa",
+    "typed_rank_fast_kernel.py": "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+    "typed_rank_generator.py": "6f407641fe2fb2108a8ee7e3dc4abb977dd82281f7dd0ac212a798e4fef734ed",
+    "typed_rank_protocol.json": "8b221436900de866ff61bee9d330d858801dbc324f6db1c4905e832046454e73"
+  },
+  "patch_sha256": {
+    "runtime.patch": "4f2a91750715ad077374be38d0a6b2e5974ef29b172271a123ee21043e7a636d",
+    "typed-generator-seed.patch": "2de52e5f15f902e49d7f55c87bc28cc53e6ff3dd52fa9322c806470171ed13b8"
+  },
+  "pending_parent_child_exit2": {
+    "real_orders": 0,
+    "reason": "TYPED_PARENT_NOT_COMPLETED",
+    "status": "REFUSED"
+  },
+  "protocol_ref": "e52794f4651d11a61a9ec9d7fbe4ea51bbcdb73f",
+  "protocol_source_sha256": "8b221436900de866ff61bee9d330d858801dbc324f6db1c4905e832046454e73",
+  "real_market_data": false,
+  "real_orders": 0,
+  "runtime_base": "0.5.11.post1",
+  "status": "PASS_PRE_OUTCOME_INSTALLED_TWO_STAGE_ADMISSION_CONTROLS",
+  "wheel": {
+    "bytes": 140688,
+    "name": "df_fr_runtime-0.5.12-py3-none-any.whl",
+    "record_and_changed_source_hash_verified": true,
+    "sha256": "69d7c2c9bb6ded930ceef98772ee8e72bc2cc7a46c5dcff5e6b0f65a9e63a0db"
+  },
+  "wrong_interpreter_claim_exit2": {
+    "real_orders": 0,
+    "reason": "TYPED_RANK_WRONG_INTERPRETER",
+    "status": "REFUSED"
+  }
+}

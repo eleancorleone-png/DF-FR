@@ -1,0 +1,11 @@
+--- a/typed_generator.py
++++ b/typed_rank_generator.py
+@@ -11,7 +11,7 @@
+ def digest(x):return hashlib.sha256(canonical(x)).hexdigest()
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ need(version('deap')=='1.4.3' and version('numpy')=='2.3.5','VERSIONS')
+-SEED=7327;GRAMMAR='M12_S0_TYPED_BOOL_V1';START=1735862400000
++SEED=7331;GRAMMAR='M12_S0_TYPED_BOOL_V1';START=1735862400000
+ pset=gp.PrimitiveSetTyped('MAIN',[float,float,float],bool)
+ pset.renameArguments(ARG0='body',ARG1='delta1',ARG2='delta5')
+ for fn,types,ret,name in [(operator.add,[float,float],float,'add'),(operator.sub,[float,float],float,'sub'),(abs,[float],float,'abs'),(operator.gt,[float,float],bool,'gt'),(operator.lt,[float,float],bool,'lt'),(operator.and_,[bool,bool],bool,'and'),(operator.or_,[bool,bool],bool,'or'),(operator.not_,[bool],bool,'not')]:
