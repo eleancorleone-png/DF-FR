@@ -1,0 +1,51 @@
+{
+  "actual_scoped_review": "PASS_SCOPED_POSTHOC_TRACE_DESCRIPTION; edge truths P/D/R 141/141/33, 108 retention losses; not actual strategy utility or evidence of real efficacy; original NO_JOINT_SUPPORT unchanged.",
+  "freeze_commit": "b512c1af999b11a4b2277e6b98d07f2b0fc2ce96",
+  "original_result_bytes": 235419,
+  "original_result_sha256": "969a70ca2abf710977a8ae09146da35f0c489e1d9b7814690b41eb1972dc7464",
+  "parts": {
+    "replica-edge-perturb-niche.jsonl": {
+      "bytes": 21163,
+      "rows": 32,
+      "sha256": "2a8944e2f04eebb2be418c9ff5d0c26015a0c359f3d41d32474ace411ae55439"
+    },
+    "replica-edge-perturb-topK.jsonl": {
+      "bytes": 21140,
+      "rows": 32,
+      "sha256": "0c0e8cf060383ca64cb7a22888e03751ea0e3f608a24b8b37506bb378fa22ac0"
+    },
+    "replica-edge-random-niche.jsonl": {
+      "bytes": 21103,
+      "rows": 32,
+      "sha256": "814a989e9ac2691debfdb78beba6b5ddb861541e048431b71143b99b69e372ab"
+    },
+    "replica-edge-random-topK.jsonl": {
+      "bytes": 21086,
+      "rows": 32,
+      "sha256": "0a3efc736eee12d956bccee2772e5a751df78281fa274d4cfc009bcd3809ab2d"
+    },
+    "replica-null-perturb-niche.jsonl": {
+      "bytes": 21161,
+      "rows": 32,
+      "sha256": "19550196350144a38d0b4399af6679b5275029f0e7619dcb72d67c2d587a19fd"
+    },
+    "replica-null-perturb-topK.jsonl": {
+      "bytes": 21127,
+      "rows": 32,
+      "sha256": "61f66e15837d025439971221bbf0aad729d1d46860a20c70d2ca83e396f7cbac"
+    },
+    "replica-null-random-niche.jsonl": {
+      "bytes": 21115,
+      "rows": 32,
+      "sha256": "19d143660e9776805b8cab8ab3d8421a73a48de6ed57bfcc335f511131ed7ef7"
+    },
+    "replica-null-random-topK.jsonl": {
+      "bytes": 21085,
+      "rows": 32,
+      "sha256": "0f367a818aed098975a8ce9b107f92138c2f611192aab4a36c1688feadbd6d20"
+    }
+  },
+  "reconstruct": "read aggregate-result.json, read every JSONL row; sort by world NULL then EDGE, replica ascending, arm random:topK/random:niche/perturb:topK/perturb:niche. Set replicas=array and json.dumps(sort_keys=True,indent=2,allow_nan=False)+newline. Actual local byte-identity verified.",
+  "schema": "DF_FR_EVAL_AUDIT_RESULT_PACK_V1",
+  "summary_sha256": "401e3659658f20a424ada0f3c2e77366c876a641943d005c74b1ee9ebd12abe4"
+}

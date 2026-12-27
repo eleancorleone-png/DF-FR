@@ -1,0 +1,425 @@
+{
+  "audit_code_sha256": "91ed73bc3d12905048d7b23643709b83465f41f2b731c277091428361ac22180",
+  "esa_granted": false,
+  "freeze_sha256": "80915717d07df91635f92a02dc9ccab8b89d171869df0fe95e9664b033bfb9ee",
+  "limits": [
+    "post hoc descriptive, fixed source and original grid; original X06a hypothesis and NO_JOINT_SUPPORT unchanged",
+    "same recorded dev behavior hash versus different full-grid truth; no reconstruction of original raw simulation trajectories or collision proof",
+    "exact oracle match indicates Boolean identity on finite synthetic domain only, not utility, economic mechanism, or independent market strategy",
+    "NULL has no planted economic signal; any match is coincidence",
+    "occurrences across replicas and shared random arm streams are not independent strategy counts; no inference/p-value/candidate reselection",
+    "no DGP, search, score, deployment or new comparison budgets"
+  ],
+  "new_search": false,
+  "no_frozen_oos_read": true,
+  "raw_market_rows_read": 0,
+  "real_orders": 0,
+  "replica_arms": 256,
+  "result_sha256": "c6bff4764b7ce9246c2b634706be9aa3bfaf06f16125497a7773b4f3fdd49386",
+  "seconds": 4.53243777900002,
+  "source_sha256": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
+  "status": "SCOPED_POSTHOC_SYNTHETIC_TRACE_DESCRIPTION",
+  "summary": {
+    "EDGE": {
+      "perturb:niche": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 18,
+          "1": 2,
+          "2": 8
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 145.1875,
+          "exact_oracle_matches_accepted": 1.1875,
+          "exact_oracle_matches_proposed": 1.1875,
+          "exact_oracle_matches_retained": 0.3125,
+          "false_equivalence_dev_groups": 0.0,
+          "false_equivalence_distinct_group_truth_pairs": 0.0,
+          "false_equivalence_duplicate_attempts": 0.0,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 0.875,
+          "oracle_classes_lost_total": 0.875,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 94.8125,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 94.8125,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 4646,
+          "exact_oracle_matches_accepted": 38,
+          "exact_oracle_matches_proposed": 38,
+          "exact_oracle_matches_retained": 10,
+          "false_equivalence_dev_groups": 0,
+          "false_equivalence_distinct_group_truth_pairs": 0,
+          "false_equivalence_duplicate_attempts": 0,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 28,
+          "oracle_classes_lost_total": 28,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 3034,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 3034,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 23
+        }
+      },
+      "perturb:topK": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 19,
+          "1": 1,
+          "2": 7
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 143.0,
+          "exact_oracle_matches_accepted": 0.96875,
+          "exact_oracle_matches_proposed": 0.96875,
+          "exact_oracle_matches_retained": 0.125,
+          "false_equivalence_dev_groups": 0.03125,
+          "false_equivalence_distinct_group_truth_pairs": 0.03125,
+          "false_equivalence_duplicate_attempts": 0.03125,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 0.84375,
+          "oracle_classes_lost_total": 0.84375,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 97.0,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 97.03125,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 4576,
+          "exact_oracle_matches_accepted": 31,
+          "exact_oracle_matches_proposed": 31,
+          "exact_oracle_matches_retained": 4,
+          "false_equivalence_dev_groups": 1,
+          "false_equivalence_distinct_group_truth_pairs": 1,
+          "false_equivalence_duplicate_attempts": 1,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 27,
+          "oracle_classes_lost_total": 27,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 3104,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 3105,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 1,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 22
+        }
+      },
+      "random:niche": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 18,
+          "1": 1,
+          "2": 3
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 161.6875,
+          "exact_oracle_matches_accepted": 1.125,
+          "exact_oracle_matches_proposed": 1.125,
+          "exact_oracle_matches_retained": 0.4375,
+          "false_equivalence_dev_groups": 0.0,
+          "false_equivalence_distinct_group_truth_pairs": 0.0,
+          "false_equivalence_duplicate_attempts": 0.0,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 0.6875,
+          "oracle_classes_lost_total": 0.6875,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 78.3125,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 78.3125,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 5174,
+          "exact_oracle_matches_accepted": 36,
+          "exact_oracle_matches_proposed": 36,
+          "exact_oracle_matches_retained": 14,
+          "false_equivalence_dev_groups": 0,
+          "false_equivalence_distinct_group_truth_pairs": 0,
+          "false_equivalence_duplicate_attempts": 0,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 22,
+          "oracle_classes_lost_total": 22,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 2506,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 2506,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 19
+        }
+      },
+      "random:topK": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 21,
+          "1": 1,
+          "2": 9
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 161.6875,
+          "exact_oracle_matches_accepted": 1.125,
+          "exact_oracle_matches_proposed": 1.125,
+          "exact_oracle_matches_retained": 0.15625,
+          "false_equivalence_dev_groups": 0.0,
+          "false_equivalence_distinct_group_truth_pairs": 0.0,
+          "false_equivalence_duplicate_attempts": 0.0,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 0.96875,
+          "oracle_classes_lost_total": 0.96875,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 78.3125,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 78.3125,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 5174,
+          "exact_oracle_matches_accepted": 36,
+          "exact_oracle_matches_proposed": 36,
+          "exact_oracle_matches_retained": 5,
+          "false_equivalence_dev_groups": 0,
+          "false_equivalence_distinct_group_truth_pairs": 0,
+          "false_equivalence_duplicate_attempts": 0,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 31,
+          "oracle_classes_lost_total": 31,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 2506,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 2506,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 22
+        }
+      }
+    },
+    "NULL": {
+      "perturb:niche": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 21,
+          "2": 6
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 152.4375,
+          "exact_oracle_matches_accepted": 0.875,
+          "exact_oracle_matches_proposed": 0.875,
+          "exact_oracle_matches_retained": 0.03125,
+          "false_equivalence_dev_groups": 0.0625,
+          "false_equivalence_distinct_group_truth_pairs": 0.0625,
+          "false_equivalence_duplicate_attempts": 0.0625,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 0.84375,
+          "oracle_classes_lost_total": 0.84375,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 87.5625,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 87.625,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 4878,
+          "exact_oracle_matches_accepted": 28,
+          "exact_oracle_matches_proposed": 28,
+          "exact_oracle_matches_retained": 1,
+          "false_equivalence_dev_groups": 2,
+          "false_equivalence_distinct_group_truth_pairs": 2,
+          "false_equivalence_duplicate_attempts": 2,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 27,
+          "oracle_classes_lost_total": 27,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 2802,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 2804,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 2,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 23
+        }
+      },
+      "perturb:topK": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 15,
+          "2": 4
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 147.6875,
+          "exact_oracle_matches_accepted": 0.59375,
+          "exact_oracle_matches_proposed": 0.59375,
+          "exact_oracle_matches_retained": 0.0,
+          "false_equivalence_dev_groups": 0.34375,
+          "false_equivalence_distinct_group_truth_pairs": 0.34375,
+          "false_equivalence_duplicate_attempts": 0.625,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 0.59375,
+          "oracle_classes_lost_total": 0.59375,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 92.3125,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 92.65625,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 4726,
+          "exact_oracle_matches_accepted": 19,
+          "exact_oracle_matches_proposed": 19,
+          "exact_oracle_matches_retained": 0,
+          "false_equivalence_dev_groups": 11,
+          "false_equivalence_distinct_group_truth_pairs": 11,
+          "false_equivalence_duplicate_attempts": 20,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 19,
+          "oracle_classes_lost_total": 19,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 2954,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 2965,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 7,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 17
+        }
+      },
+      "random:niche": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 24,
+          "2": 8
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 163.21875,
+          "exact_oracle_matches_accepted": 1.03125,
+          "exact_oracle_matches_proposed": 1.03125,
+          "exact_oracle_matches_retained": 0.03125,
+          "false_equivalence_dev_groups": 0.0625,
+          "false_equivalence_distinct_group_truth_pairs": 0.0625,
+          "false_equivalence_duplicate_attempts": 0.0625,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 1.0,
+          "oracle_classes_lost_total": 1.0,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 76.78125,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 76.84375,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 5223,
+          "exact_oracle_matches_accepted": 33,
+          "exact_oracle_matches_proposed": 33,
+          "exact_oracle_matches_retained": 1,
+          "false_equivalence_dev_groups": 2,
+          "false_equivalence_distinct_group_truth_pairs": 2,
+          "false_equivalence_duplicate_attempts": 2,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 32,
+          "oracle_classes_lost_total": 32,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 2457,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 2459,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 2,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 27
+        }
+      },
+      "random:topK": {
+        "loss_identity_counts_dedup": {},
+        "loss_identity_counts_retention": {
+          "0": 24,
+          "2": 9
+        },
+        "mean_per_replica": {
+          "duplicate_dev_attempts": 163.21875,
+          "exact_oracle_matches_accepted": 1.03125,
+          "exact_oracle_matches_proposed": 1.03125,
+          "exact_oracle_matches_retained": 0.0,
+          "false_equivalence_dev_groups": 0.0625,
+          "false_equivalence_distinct_group_truth_pairs": 0.0625,
+          "false_equivalence_duplicate_attempts": 0.0625,
+          "false_equivalence_oracle_group_truth_pairs": 0.0,
+          "oracle_classes_lost_dedup": 0.0,
+          "oracle_classes_lost_retention": 1.03125,
+          "oracle_classes_lost_total": 1.03125,
+          "rejected_attempts": 0.0,
+          "unique_truth_accepted_after_dev_dedup": 76.78125,
+          "unique_truth_final_retained": 3.0,
+          "unique_truth_proposed": 76.84375,
+          "valid_attempts": 240.0
+        },
+        "occurrences_summed_across_replicas": {
+          "duplicate_dev_attempts": 5223,
+          "exact_oracle_matches_accepted": 33,
+          "exact_oracle_matches_proposed": 33,
+          "exact_oracle_matches_retained": 0,
+          "false_equivalence_dev_groups": 2,
+          "false_equivalence_distinct_group_truth_pairs": 2,
+          "false_equivalence_duplicate_attempts": 2,
+          "false_equivalence_oracle_group_truth_pairs": 0,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 33,
+          "oracle_classes_lost_total": 33,
+          "rejected_attempts": 0,
+          "unique_truth_accepted_after_dev_dedup": 2457,
+          "unique_truth_final_retained": 96,
+          "unique_truth_proposed": 2459,
+          "valid_attempts": 7680
+        },
+        "replicas": 32,
+        "replicas_with_at_least_one": {
+          "false_equivalence_duplicate_attempts": 2,
+          "oracle_classes_lost_dedup": 0,
+          "oracle_classes_lost_retention": 27
+        }
+      }
+    }
+  },
+  "unique_ast_truth_tables_computed": 28010
+}
