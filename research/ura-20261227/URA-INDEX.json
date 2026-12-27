@@ -1,0 +1,80 @@
+{
+  "status": "PARTIAL_PROVISIONAL",
+  "assets": [
+    {
+      "id": "U01",
+      "topic": "信息预测"
+    },
+    {
+      "id": "U02",
+      "topic": "状态与适应"
+    },
+    {
+      "id": "U03",
+      "topic": "执行与容量"
+    },
+    {
+      "id": "U04",
+      "topic": "风险与结算"
+    },
+    {
+      "id": "U05",
+      "topic": "统计证据"
+    },
+    {
+      "id": "U06",
+      "topic": "多样性搜索"
+    },
+    {
+      "id": "U07",
+      "topic": "跨域迁移"
+    },
+    {
+      "id": "U08",
+      "topic": "科研效率"
+    },
+    {
+      "id": "U09",
+      "topic": "内生市场"
+    },
+    {
+      "id": "U10",
+      "topic": "运行与证据注册"
+    },
+    {
+      "id": "U11",
+      "topic": "无条件迁移命题"
+    },
+    {
+      "id": "U12",
+      "topic": "独立账户即独立证据命题"
+    }
+  ],
+  "files": [
+    {
+      "name": "URA-ASSETS.jsonl",
+      "sha": "ef1872c5e6d7b4d3e2916050d14cab2ffc387a3a",
+      "match": true,
+      "url": "https://github.com/eleancorleone-png/DF-FR/blob/ef1872c5e6d7b4d3e2916050d14cab2ffc387a3a/research/ura-20261227/URA-ASSETS.jsonl"
+    },
+    {
+      "name": "URA-EVIDENCE-MATRIX.json",
+      "sha": "de066f5289dea8bedd069cec90692e1d4e2ad0f4",
+      "match": true,
+      "url": "https://github.com/eleancorleone-png/DF-FR/blob/de066f5289dea8bedd069cec90692e1d4e2ad0f4/research/ura-20261227/URA-EVIDENCE-MATRIX.json"
+    },
+    {
+      "name": "URA-EXPERIMENT-POOL.json",
+      "sha": "8c31168a5807f810dc2b98998e418ef318183a83",
+      "match": true,
+      "url": "https://github.com/eleancorleone-png/DF-FR/blob/8c31168a5807f810dc2b98998e418ef318183a83/research/ura-20261227/URA-EXPERIMENT-POOL.json"
+    },
+    {
+      "name": "URA-TRANSFER.md",
+      "sha": "5d515e4890263465e7a52d8229304a42e5be2634",
+      "match": true,
+      "url": "https://github.com/eleancorleone-png/DF-FR/blob/5d515e4890263465e7a52d8229304a42e5be2634/research/ura-20261227/URA-TRANSFER.md"
+    }
+  ],
+  "limitations": "Full original R/FSR/ER/BSR extraction and RKA contract validation incomplete; no ESA eligibility."
+}
