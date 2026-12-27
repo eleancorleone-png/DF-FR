@@ -1,0 +1,50 @@
+{
+  "schema": "DF_FR_STAGE_B_W1_3_RECEIPT",
+  "status": "PASS_SCOPED_SYNTHETIC_PURE_COMPUTE_CLAIM_AND_COMMIT",
+  "base_commit": "79aaeb95d970a407d29720f30154d8f77b4336a8",
+  "prior_w1_2": "35fa3354d9feb3a091dce919be2fb4b8a662c059",
+  "actual": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "wheel": "df-fr-runtime==0.1.3",
+    "offline_wheel_sha256": "c05450cc5641e128da4e1a32fefdbdb93de98a64754c8ceda44c69678ac24d45",
+    "test_worker": {
+      "tests": 10,
+      "failures": 0,
+      "seconds": 7.953
+    },
+    "new_runtime_integrated_regression": {
+      "tests": 66,
+      "failures": 0,
+      "seconds": 37.094,
+      "scope": "only new W0-W1 synthetic fixtures and integration tests; no earlier frozen Stage A experiments"
+    }
+  },
+  "actual_controls": [
+    "separated bounded claim and pure compute from write transaction",
+    "two contending claims one refused",
+    "same-generation sequential acknowledgement replay",
+    "direct task-run cannot bypass pending managed claim or fenced claim",
+    "actual child exit88 after claim, no auto takeover",
+    "explicit pure-fence new generation",
+    "separate process after computation paused before commit, sibling completed, stale result refused",
+    "coherently wrong result refused by independent shared oracle",
+    "registry bound completed worker receipt but ESA refused"
+  ],
+  "independent_review": "PASS_SCOPED_SYNTHETIC_PURE_COMPUTE_CLAIM_AND_COMMIT; actual source and test receipt read; no rerun by seat; README clarified limits",
+  "limits": [
+    "not long native computation test; pause after computation, no OS liveness proof",
+    "same-token concurrent race may refuse instead of replay; one committed receipt, duplicate computation possible",
+    "fencing explicit pure computation only; no external execution, lease, HA, auth, automatic reclaim",
+    "native/fast legacy adapter integration, production logging and actual market not implemented"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "qualified_strategies": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

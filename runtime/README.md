@@ -58,3 +58,18 @@ DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s 
 ```
 
 No automatic version migration, no current true strategy registry or authority; no global timestamp or authenticated append-only signature. A collaborator with full database writes is outside the corruption test threat model. Historical visibility is verified for well-formed records, and corrupted evidence stops queries instead of hiding errors. The DDL, task evidence and reference live in one task store. The W0/W1-1 fixed commits remain reproducible. Long worker, restart/claim boundaries, real/private authorized market adapters, actual cost science, mobile Owner integration and HA remain pending; no OOS read.
+
+## W1-3 separated synthetic compute / commit (0.1.3)
+
+Reuse the same local task store and the same fixture adapter. A new additive claim table separates short claim transaction, bounded pure fixture computation outside the write transaction, and fenced receipt commit. This is only a foundation for future long-worker integration. It cannot run native work, externally visible actions, financial order or account operations; worker identity and generation are local logical values, not credentials or proof that a real executor has stopped. No timers, lease expiry, automatic reclaim, long-worker host control or distributed coordination. Explicit `worker-fence-fixture` is lawful only for this pure computation where stale workers can lose the commit race without external consequences; **do not reuse as automatic takeover for external writes**. Repeated computation is possible, but the single result is validated by the independent fixture oracle and one receipt is committed. Old generation cannot commit after fencing. Direct `task-run` refuses a pending task with a managed claim, avoiding alternate-path commits. `worker-run` returns stored receipt on known committed same generation. A same-generation concurrent caller racing the precheck/compute boundary can receive CLAIM_NOT_CURRENT rather than REPLAY; no duplicate commit follows. The oracle is factored once in `engine.expected_fixture_receipt`, independent of `run_fixture`.
+
+```
+.fixture-venv/bin/df-fr worker-init scratch-tasks.sqlite
+.fixture-venv/bin/df-fr worker-claim scratch-tasks.sqlite TASK_KEY local-fixture-worker
+# Use generation from the claim output, for this synthetic task only.
+.fixture-venv/bin/df-fr worker-run scratch-tasks.sqlite TASK_KEY local-fixture-worker GENERATION
+.fixture-venv/bin/df-fr worker-status scratch-tasks.sqlite TASK_KEY
+DF_FR_TEST_CLI="$PWD/.fixture-venv/bin/df-fr" python -B -m unittest discover -s tests -p test_worker.py -v
+```
+
+Tests prove claim conflicts, reopen, same-generation replay, a synthetic child exiting after claim, explicit fenced recovery, stale computation rejection while an independent sibling finishes, and receipt-to-RKA binding. The pause case is a fixture subprocess waiting after computation; no actual native long-duration work, scheduler, OS-level liveness or physical machine fault is claimed. No new dependencies. Production failure-state logging, long engine adapters and justified recovery authority remain open before general runtime use. Existing Stage A archives and all frozen sample data remain untouched.

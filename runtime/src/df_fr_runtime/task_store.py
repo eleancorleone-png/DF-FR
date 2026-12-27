@@ -12,7 +12,7 @@ import json
 import os
 import sqlite3
 from .contract import ContractError, canonical, digest, parse
-from .engine import run_fixture
+from .engine import run_fixture, expected_fixture_receipt
 
 APP_ID = 0x44465231
 VERSION = 1
@@ -97,16 +97,7 @@ def _load(db, key):
                 raise TaskError('RECEIPT_MISMATCH')
             if result.get('status')!='COMPLETED_SYNTHETIC_FIXTURE' or type(result.get('result')) is not dict or digest(result['result'])!=result.get('result_sha256'):
                 raise TaskError('RECEIPT_MISMATCH')
-            # Independent tiny-fixture oracle, NOT a re-execution of the adapter.
-            # A coherent rehashed wrong result must not be accepted. This is not
-            # authentication and must not be generalized to unknown market truth.
-            total=0;count=0;lo=hi=spec.rows[0].value
-            for row in spec.rows:
-                total += row.value;count += 1
-                if row.value < lo: lo=row.value
-                if row.value > hi: hi=row.value
-            expected={'fixture_count':count,'fixture_sum':total,'fixture_min':lo,'fixture_max':hi}
-            if canonical(result['result']) != canonical(expected):
+            if canonical(result)!=canonical(expected_fixture_receipt(spec)):
                 raise TaskError('RECEIPT_ORACLE_MISMATCH')
         except TaskError:
             raise
@@ -135,6 +126,9 @@ def execute(path,key,*,_test_hook=None):
     with _open(path) as db:
         db.execute('BEGIN IMMEDIATE')
         spec,state,result=_load(db,key)
+        if state=='PENDING' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fixture_worker_claims'").fetchone() is not None:
+            if db.execute('SELECT 1 FROM fixture_worker_claims WHERE task_key=?',(key,)).fetchone() is not None:
+                raise TaskError('TASK_MANAGED_BY_WORKER')
         if state=='COMPLETED':
             db.commit()
             return {'status':'REPLAY','task_key':key,'receipt':result,'real_orders':0}
