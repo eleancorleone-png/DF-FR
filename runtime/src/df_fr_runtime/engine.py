@@ -18,3 +18,17 @@ def expected_fixture_receipt(spec: RunSpec):
         if value>hi:hi=value
     summary={'fixture_count':count,'fixture_sum':total,'fixture_min':lo,'fixture_max':hi}
     return {'status':'COMPLETED_SYNTHETIC_FIXTURE',**spec.plan(),'result':summary,'result_sha256':digest(summary)}
+
+
+def run_adapter(spec):
+    from .native_contract import NativeSpec,wrap
+    if isinstance(spec,NativeSpec):
+        from .native_observe import observe_view
+        return wrap(spec,observe_view(spec.view()))
+    return run_fixture(spec)
+
+
+def expected_receipt(spec):
+    from .native_contract import NativeSpec,expected_native_result,wrap
+    if isinstance(spec,NativeSpec):return wrap(spec,expected_native_result(spec))
+    return expected_fixture_receipt(spec)

@@ -155,5 +155,17 @@
     "status": "SCOPED_ACTUAL_NATIVE_SYNTHETIC_OBSERVATION",
     "source_blob": "2a12e7386ab575b5ab00c5d32de714071412fbf2",
     "full_simulation": "NOT_RUN"
+  },
+  "w2_3_actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "native_lock_sha256": "a6e74e29538e0954ddefcd303b3db33201c686df9751adedc517ea56f6dda3da",
+    "core_runtime": "df-fr-runtime==0.4.2",
+    "native_runtime": [
+      "df-fr-runtime==0.4.2",
+      "nautilus-trader==2.0.0rc11"
+    ],
+    "status": "SCOPED_PERSISTENT_NATIVE_OBSERVATION",
+    "new_dependencies": []
   }
 }

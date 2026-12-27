@@ -1,0 +1,62 @@
+{
+  "schema": "DF_FR_STAGE_B_W2_3_R1_RECEIPT",
+  "status": "PASS_SCOPED_NATIVE_OBSERVATION_SHARED_PERSISTENT_RUNTIME",
+  "base_commit": "ffa6b166026dc317d40e7c6f4c21c183ae193679",
+  "prior_w2_2": "ffa6b166026dc317d40e7c6f4c21c183ae193679",
+  "actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "native_version": "2.0.0rc11",
+    "runtime": "0.4.2",
+    "r0": {
+      "wheel_sha256": "88f503a96aa2c270ca77b7be11a1bb8512c60635c26909897a7bf00543463dfe",
+      "tests": 8,
+      "failures": 0,
+      "seconds": 11.412,
+      "integrated_new_engineering_tests": 116,
+      "integrated_failures": 0,
+      "integrated_seconds": 77.22
+    },
+    "r1": {
+      "wheel_sha256": "2e2d6e37be278558d911927a22353b14f387ec8337b422f1f5ce16f5ed0ef7b3",
+      "tests": 8,
+      "failures": 0,
+      "seconds": 11.215,
+      "added_generic_refusals": [
+        "validate",
+        "plan",
+        "run",
+        "task-submit"
+      ]
+    },
+    "old_integer_stdout_digests_exact": true
+  },
+  "actual_controls": [
+    "immutable visible catalog view captured by value, source manifest hashes",
+    "same run identity changed appended source refused; prior captured observation unchanged",
+    "actual native callback result persistent under shared worker",
+    "dependency-free receipt replay, inspect, registry ESA refusal, projection scope and snapshot read",
+    "absent native dependency no commit, pure recovery afterward",
+    "stale generation refused, rehashed wrong nonzero execution refused",
+    "generic run/validate/plan/task-submit explicitly refuse captured native spec; explicit capture only",
+    "prior direct integer fixture unchanged"
+  ],
+  "independent_review": "R0 source/result cold review found generic run nonstructured failure, corrected R1 verified actual source+result with explicit refusal. Scoped PASS; independent rerun NOT_RUN.",
+  "limits": [
+    "caller synthetic source/availability not authority; whole-source digest covers potential unavailable rows, but no unavailable payloads in view; catalog audit reads full synthetic store; not OOS custody",
+    "capture read and admission write separate transactions intentional by-value",
+    "no real market, financial orders/strategies/qualification or persistent service deployment",
+    "pure computation stale fencing not real executor authority",
+    "R0 116 regression on previous wheel; only targeted R1 regression performed after explicit entry guard correction"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "G2": "HOLD",
+  "qualified_strategies": 0,
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

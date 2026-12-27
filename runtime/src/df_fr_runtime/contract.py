@@ -107,6 +107,9 @@ def parse(payload: bytes) -> RunSpec:
         raise
     except (ValueError, UnicodeError, RecursionError):
         _fail("INVALID_JSON")
+    if type(obj) is dict and obj.get('schema')=='df-fr/native-observe-spec/v0.1':
+        from .native_contract import parse_obj
+        return parse_obj(obj)
     _fields(obj, ("schema","experiment_id","run_id","branch","scope","adapter","source","market","window","decision_at","strategy","accounting","budget","seed","rows"), "RUNSPEC_FIELDS")
     if obj["schema"] != SCHEMA:
         _fail("SCHEMA_UNSUPPORTED")

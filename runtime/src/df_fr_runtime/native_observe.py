@@ -13,6 +13,10 @@ class NativeError(ValueError):pass
 ENGINE='2.0.0rc11'
 
 def observe(path,series,decision_us):
+    return observe_view(catalog.observe(path,series,decision_us))
+
+def observe_view(view):
+    series=view['series'];decision_us=view['decision_us']
     try:actual=version('nautilus-trader')
     except PackageNotFoundError as exc:raise NativeError('NATIVE_DEPENDENCY_NOT_INSTALLED') from exc
     if actual!=ENGINE:raise NativeError('NATIVE_VERSION_MISMATCH')
@@ -23,7 +27,7 @@ def observe(path,series,decision_us):
     from nautilus_trader.trading import Strategy
     from nautilus_trader.execution import MakerTakerFeeModel
     from nautilus_trader.testkit.providers import TestInstrumentProvider
-    view=catalog.observe(path,series,decision_us);rows=view['rows']
+    rows=view['rows']
     if not 1<=len(rows)<=512:raise NativeError('NO_AVAILABLE_BARS_OR_LIMIT')
     instrument=TestInstrumentProvider.btcusdt_binance();venue=Venue('BINANCE')
     if str(instrument.id)!='BTCUSDT.BINANCE' or instrument.price_precision!=2 or instrument.size_precision!=6:raise NativeError('NATIVE_FIXTURE_PROXY_MISMATCH')
@@ -68,6 +72,6 @@ def observe(path,series,decision_us):
                 'callback_count':len(obs.observed),'callbacks_sha256':digest([norm(x) for x in obs.observed]),
                 'callbacks':[norm(x) for x in obs.observed],'available_source_refs':[r['available_observations'] for r in rows],
                 'orders':0,'positions':0,'fills':0,'real_orders':0,'real_market_requests':0,
-                'virtual_wallet_quote':str(a),'virtual_wallet_base':str(b),'qualification':'NOT_EVALUATED',
+                'virtual_wallet_quote':format(a.normalize(),'f'),'virtual_wallet_base':format(b.normalize(),'f'),'qualification':'NOT_EVALUATED',
                 'trade_execution':False,'bar_execution':False}
     finally:e.dispose()

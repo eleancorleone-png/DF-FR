@@ -2,11 +2,11 @@
 Uses same SQLite store; never coordinates across machines or external effects.
 A claim is not an exclusive real-world execution right. For pure fixture only,
 explicit interruption recovery can fence prior computation; commit is at most one.
-No timed lease or auto takeover. This is not a native engine worker yet.
+No timed lease or auto takeover. Supports bounded pure synthetic integer and native observation adapters only, not financial execution.
 """
 from .contract import canonical,digest,_id
 from .task_store import _open,_load,TaskError
-from .engine import run_fixture, expected_fixture_receipt
+from .engine import run_adapter, expected_receipt
 
 TABLE='fixture_worker_claims'
 class WorkerError(ValueError):pass
@@ -61,7 +61,7 @@ def compute(path,key,worker,generation):
     with _open(path,'ro') as db:
         db.execute('BEGIN');spec,state,_=_load(db,key);r=_claim(db,key)
         if state!='PENDING' or r!=(generation,worker,'CLAIMED'):raise WorkerError('CLAIM_NOT_CURRENT')
-    return run_fixture(spec)
+    return run_adapter(spec)
 
 def commit(path,key,worker,generation,result):
     if type(generation) is not int or generation<1:raise WorkerError('INVALID_GENERATION')
@@ -72,7 +72,7 @@ def commit(path,key,worker,generation,result):
             db.commit();return {'status':'REPLAY','task_key':key,'receipt':old,'real_orders':0}
         if state!='PENDING' or r!=(generation,worker,'CLAIMED'):
             raise WorkerError('CLAIM_NOT_CURRENT')
-        if canonical(result)!=canonical(expected_fixture_receipt(spec)):raise WorkerError('RESULT_ORACLE_MISMATCH')
+        if canonical(result)!=canonical(expected_receipt(spec)):raise WorkerError('RESULT_ORACLE_MISMATCH')
         db.execute('INSERT INTO receipts VALUES(?,?,?)',(key,canonical(result),digest(result)))
         db.execute("UPDATE tasks SET state='COMPLETED' WHERE task_key=?",(key,))
         db.execute("UPDATE fixture_worker_claims SET claim_state='COMMITTED' WHERE task_key=?",(key,))

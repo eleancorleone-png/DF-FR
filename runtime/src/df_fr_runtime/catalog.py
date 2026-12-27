@@ -111,7 +111,8 @@ def ingest(path,raw):
 def observe(path,series,decision_us):
     _integer(decision_us,0,MAX_US,'INVALID_DECISION_TIME')
     with _open(path,'ro') as db:
-        db.execute('BEGIN');_check(db);_,bars,observations=_audit(db)
+        db.execute('BEGIN');_check(db);source_rows,bars,observations=_audit(db)
+        source_hashes={sid:h for sid,_,h in source_rows}
         result=[]
         for key,v in sorted(bars.items()):
             if key[0]!=series:continue
@@ -119,7 +120,7 @@ def observe(path,series,decision_us):
             for sid,ordinal,s,start,raw,h in observations:
                 if (s,start)!=key:continue
                 z=json.loads(raw);t=z['available_us']
-                if t is not None and t<=decision_us:available.append({'source_id':sid,'ordinal':ordinal,'available_us':t,'evidence_sha256':h})
+                if t is not None and t<=decision_us:available.append({'source_id':sid,'ordinal':ordinal,'available_us':t,'evidence_sha256':h,'source_sha256':source_hashes[sid]})
             if available:result.append({'bar':json.loads(v[0]),'bar_sha256':v[1],'available_observations':available})
         # Do not expose even a count of not-yet-available bars in a causal view.
         return {'status':'RESEARCH_ONLY_SYNTHETIC_OBSERVATION','series':series,'decision_us':decision_us,'rows':result,'visible_bar_count':len(result),'eligible_strategy_count':0,'real_market_requests':0,'real_orders':0}

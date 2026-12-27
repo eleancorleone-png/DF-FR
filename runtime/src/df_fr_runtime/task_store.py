@@ -12,7 +12,8 @@ import json
 import os
 import sqlite3
 from .contract import ContractError, canonical, digest, parse
-from .engine import run_fixture, expected_fixture_receipt
+from .engine import run_fixture, expected_receipt
+from .native_contract import NativeSpec
 
 APP_ID = 0x44465231
 VERSION = 1
@@ -79,7 +80,7 @@ def _load(db, key):
     sha,payload,state = row
     try:
         spec = parse(payload)
-    except (ContractError,TypeError) as exc:
+    except (ValueError,TypeError) as exc:
         raise TaskError('STORED_SPEC_INVALID') from exc
     if spec.spec_sha256!=sha or task_key(spec)!=key:
         raise TaskError('STORED_SPEC_MISMATCH')
@@ -97,9 +98,9 @@ def _load(db, key):
                 raise TaskError('RECEIPT_MISMATCH')
             if any(result.get(k)!=v for k,v in spec.plan().items()):
                 raise TaskError('RECEIPT_MISMATCH')
-            if result.get('status')!='COMPLETED_SYNTHETIC_FIXTURE' or type(result.get('result')) is not dict or digest(result['result'])!=result.get('result_sha256'):
+            if type(result.get('result')) is not dict or digest(result['result'])!=result.get('result_sha256'):
                 raise TaskError('RECEIPT_MISMATCH')
-            if canonical(result)!=canonical(expected_fixture_receipt(spec)):
+            if canonical(result)!=canonical(expected_receipt(spec)):
                 raise TaskError('RECEIPT_ORACLE_MISMATCH')
         except TaskError:
             raise
@@ -107,8 +108,9 @@ def _load(db, key):
             raise TaskError('RECEIPT_MISMATCH') from exc
     return spec,state,result
 
-def submit(path, payload):
+def submit(path, payload, *, _captured_native=False):
     spec=parse(payload)
+    if isinstance(spec,NativeSpec) and not _captured_native:raise TaskError('NATIVE_CATALOG_CAPTURE_REQUIRED')
     key=task_key(spec)
     # Save canonical data rather than references to a caller's mutable file.
     normalized=canonical(json.loads(payload))
@@ -128,6 +130,7 @@ def execute(path,key,*,_test_hook=None):
     with _open(path) as db:
         db.execute('BEGIN IMMEDIATE')
         spec,state,result=_load(db,key)
+        if state=='PENDING' and isinstance(spec,NativeSpec):raise TaskError('NATIVE_WORKER_REQUIRED')
         if state=='PENDING' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fixture_worker_claims'").fetchone() is not None:
             if db.execute('SELECT 1 FROM fixture_worker_claims WHERE task_key=?',(key,)).fetchone() is not None:
                 raise TaskError('TASK_MANAGED_BY_WORKER')

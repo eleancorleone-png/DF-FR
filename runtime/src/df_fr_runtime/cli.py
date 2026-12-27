@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection, snapshot, native_observe
+from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -33,6 +33,7 @@ def main(argv=None):
     sub.add_parser('snapshot-verify').add_argument('bundle',type=Path)
     p=sub.add_parser('snapshot-restore');p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path)
     p=sub.add_parser('native-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
+    p=sub.add_parser('native-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'));p.add_argument('series');p.add_argument('decision_us',type=int)
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -79,9 +80,14 @@ def main(argv=None):
             out=snapshot.restore(ns.bundle,ns.destination)
         elif ns.action == 'native-observe':
             out=native_observe.observe(ns.database,ns.series,ns.decision_us)
+        elif ns.action == 'native-submit':
+            payload=native_contract.freeze(ns.database,ns.experiment_id,ns.run_id,ns.branch,ns.series,ns.decision_us)
+            out=task_store.submit(ns.database,payload,_captured_native=True)
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
+            if isinstance(spec,native_contract.NativeSpec):
+                raise ContractError('NATIVE_CATALOG_CAPTURE_REQUIRED')
             plan = spec.plan()
             if ns.action == "validate":
                 out = {"status":"VALID_SYNTHETIC_SPEC", **plan}
