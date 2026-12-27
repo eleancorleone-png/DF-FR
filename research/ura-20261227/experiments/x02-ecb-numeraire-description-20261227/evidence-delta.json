@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_ACTUAL_ECB_NUMERAIRE_DESCRIPTION",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "99f2cc1bbdce6585715586488e69c370f70f2c38",
+  "experiment_id": "X02",
+  "base_assets": [
+    "URA-R09-1",
+    "URA-R44-1",
+    "URA-FSR05-1"
+  ],
+  "new_asset_id": "URA-X02-ECB-NUMERAIRE-20261227-1",
+  "new_asset_content_hash": "6e2ebd5f62f455f62f5fd5404c55616da96b5dba358c97e85daad5eaa469426b",
+  "new_source_result_ref": "git:blob:f192a93356452872baed0e1060d1c6edb12e96f7",
+  "raw_result_sha256": "960c3819f898320a160235400bead0dc4079f799a5f6c0212c4c730a11da5cc9",
+  "new_evidence_role": "historical_reference_measurement_description_research_only",
+  "disposition": "1537共同日历观测/1536严格共同端点区间；GBP与JPY以EUR为基准到USD为基准，2017–19相关系数0.08788→0.19179（Δ0.10391，未触发.20），2020–22为0.16813→0.40783（Δ0.23970，触发.20）。单日子集同向，独立140项聚合核验通过。仅描述计价基准改变观测相关结构，非金融因果或交易价值。",
+  "retained_gaps": [
+    "genuine economic condition and causal effect",
+    "independent samples and first availability",
+    "executable market prices and calibrated risk"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent CSV parser, log ratios and statistics correlation/covariance: 140 checks, max abs discrepancy 8.40994e-15; only aggregates disclosed."
+}

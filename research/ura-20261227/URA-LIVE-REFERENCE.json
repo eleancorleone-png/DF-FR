@@ -107,6 +107,13 @@
       "evidence_file": "experiments/x02-ecb-clock-description-20261227/evidence-delta.json",
       "evidence_sha256": "67113d86240363389e651b166423d798c1960bb137bd134c393ffe86590f1e89",
       "result_commit": "ba33ba07574800ae01fe92b8a7938de3bad716b3"
+    },
+    {
+      "asset_file": "experiments/x02-ecb-numeraire-description-20261227/asset-delta.jsonl",
+      "asset_sha256": "b5df3e9e64a4bbdef4d5a6cd865c57a6d74083eed6954cbfde28695b1dd0411d",
+      "evidence_file": "experiments/x02-ecb-numeraire-description-20261227/evidence-delta.json",
+      "evidence_sha256": "49e4b754a603fe9963b17dbaa1e332cbde1c5c04df4042d47d4896affb59e37b",
+      "result_commit": "b995c7c0abbbdad428fe683cc77d4eaab38bb511"
     }
   ],
   "limits": [
