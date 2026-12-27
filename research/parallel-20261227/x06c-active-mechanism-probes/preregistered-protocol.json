@@ -1,0 +1,108 @@
+{
+  "schema": "DF_FR_X06C_ACTIVE_MECHANISM_PROBE_PREREG_V1",
+  "scope": "Pure synthetic research-only, no data/network, no strategy or formal qualification, no ESA. Stage A unchanged. Distinct from X06a mechanism search, X06b generator/evaluator interaction, SR01 clone retention, SR02 proposal prior, SR03 proxy/co-evolution, and X07b reference donor historical rank.",
+  "hypothesis": "Under a fixed query-label and score-evaluation budget, a priori target-context weighted one-step expected Brier variance reduction improves independent synthetic target prediction versus uniform querying of candidate-disambiguating simulation conditions.",
+  "source_refs": [
+    "Fixed URA X06/X05/FSR02/FSR09/R06; X06a source blob5a3f358b1b062d5d9769b956ae33a6eafa5520f7 and prior truth-grid diagnostic; FR015 typed AST contract (not DEAP comparison).",
+    "SR02 actual source and limited family expansion; SR03 actual proxy/feedback, no target-context active input probe experiment.",
+    "Derivation: for binary query Y, law of total variance gives expected reduction in integrated posterior probability variance = sum_x m(x) Cov_h(p_h(x),p_h(q))^2/[qbar(1-qbar)]. Known synthetic likelihood, not financial utility; explicitly conditional on model class, independent query labels and support weights."
+  ],
+  "grid": "125 fixed lexicographic tuples (body,delta1,delta5), each integer -2,-1,0,1,2; common domain delta1 in [-1,1] (75 pts), P extreme delta1=2 (25), N extreme delta1=-2 (25).",
+  "candidates": {
+    "order": "base first; for gates in fixed order (+,+),(+,-),(-,+),(-,-), append base OR gate then base AND NOT gate; final tenth null. base = body>0; gates = conjunction of delta1>1 for '+' or delta1<-1 for '-' and delta5>0 for '+' or delta5<0 for '-'. Only gt/lt/and/or/not and typed terminals as X06a; expanded depth<=4, size<=31.",
+    "checks": "All nine deterministic truth tables exactly distinct on full grid, identical to base on common domain; null probability constant .5, not a Boolean AST; validate typed AST and exact finite interpreter. Do not use truth-grid information beyond candidate predictions, which are shared equally by arms.",
+    "likelihood": "For hypothesis h0..h8, p_h(Y=1|x)=.8 if Bool true, else .2. h9 null p=.5. Ten prior weights .1, given observed query labels Bayesian updating likelihood exactly. Hidden true h0..h8 uniform per nonnull replica, null h9 always. No learning on actual data, label noise independent conditional on truth and input."
+  },
+  "worlds": {
+    "ALIGNED": {
+      "real_support": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "assumed": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "reversed": [
+        0.2,
+        0.7,
+        0.1
+      ]
+    },
+    "MISMATCH": {
+      "real_support": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "assumed": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "reversed": [
+        0.2,
+        0.7,
+        0.1
+      ]
+    },
+    "COMMON_ONLY": {
+      "real_support": [
+        0,
+        0,
+        1
+      ],
+      "assumed": [
+        0,
+        0,
+        1
+      ],
+      "reversed": [
+        0.7,
+        0.2,
+        0.1
+      ]
+    },
+    "NULL": {
+      "real_support": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "assumed": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "reversed": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "truth": 9
+    }
+  },
+  "support": "Mass vector ordered P,N,COMMON, uniformly distributed within each subdomain. Fixed knowledge weights independent of hidden mechanism and audit labels. Wrong-support risk is diagnostic, no adaptive support correction from audit.",
+  "randomness": "Root seed 2026122708. SHA256 domain-separated integer seeds (ASCII '2026122708:<world>:<rep>:<channel>') for independent stdlib random.Random streams: truth, query_labels, audit_x, audit_labels, per_round_ties. For each replica preassign one independently sampled Bernoulli label per 125-point grid, no repeats, shared across all arms. Independent audit 256 draws with replacement from true support and independent Bernoulli labels; same audit per paired arms. Query ties/random use deterministic shared per-rep permutation keys from separate stream each round; hidden truth and audit arrays never supplied to selection function.",
+  "replicas": 64,
+  "arms": [
+    "UNIFORM",
+    "MAX_ENTROPY",
+    "TARGET_AWARE",
+    "REVERSED_SUPPORT"
+  ],
+  "budget": "Exactly 12 distinct grid point labels per arm (64x4x4x12=12288 query labels), 256 independent audit predictions per arm (262144 predictions). Every arm in every round computes identical full signature acquisition panel (including exhausted signatures, excluded only from selection): Bernoulli entropy and both target/reverse variance-reduction scores, irrespective of selection rule. Signature cache groups identical ten-hypothesis prediction vector; scoring sums all grid weight mass exactly, per-query availability controls which signatures are selectable. Candidate model predicts 125-grid table once shared; no hidden truth/oracle output for selector. Report per-score arithmetic counts, query-label counts, and measured compute elapsed time in outer receipt, never include host-clock in deterministic result; equal logical budgets not equal wall-clock guarantee.",
+  "acquisition": {
+    "uniform": "Use shared seeded permutation to take first as-yet unqueried grid point",
+    "entropy": "Max predictive Bernoulli entropy (or equivalent qbar*(1-qbar), monotonically equivalent); use exact variance qbar*(1-qbar) score.",
+    "target": "Max nonnegative weighted posterior variance reduction using assumed mass",
+    "reverse": "Same reduction with fixed reversed mass",
+    "ties": "Absolute score difference <=1e-14 to max defines tie set; choose earliest remaining grid point in shared round permutation. Uniform ignores scores. Each query updates posterior exactly using its already sampled label. Candidate probabilities constant; no scoring tuning."
+  },
+  "evaluation": "After 12 queries, posterior predictive probability over all ten models held fixed. Independent audit Brier = mean((p-y)^2) for 256 rows. Secondary expected Brier over exact true support using true p only after selection, common vs rare audit Brier with denominators, MAP true-h recovery (tie fixed lower index; NULL only descriptive), number of query P/N/common and signature counts, posterior Brier vs .5 baseline. Audit can never select queries or tune thresholds.",
+  "primary": "ALIGNED mean paired difference Δ=Brier_uniform−Brier_target-aware over 64 independently seeded replicas; approximate 95% paired t interval critical 1.998340542 (df63), predeclared support if lower bound >=0.01. Else NO_SUPPORT; incomplete/nonfinite=>HOLD; no additional primary. Mismatch/common/null paired differences and intervals descriptive; note unfavorable outcomes, no threshold search or correction. No claim of economic or market validity.",
+  "worker": "Single fixed pure stdlib calculation with exact protocol/implementation pins via an ExperimentSpec subclass and narrow dispatch on existing worker in fresh isolated runtime copy. Checks typed AST, clone/distinctness, non-repeat queries, equal per-arm counts, normalized posterior, independent audit flow, oracle covariance formula against explicit two-outcome variance reduction for synthetic controls, verify bounded aggregate arithmetic on stored per-rep synthetic scores without primary DGP rerun. No arbitrary script loader, path, network, private source, payment, or new strategy. Only one actual primary worker run after controls; replay canonical stored receipt and bounded verifier, no primary rerun.",
+  "limits": "Finite known synthetic candidate class, likelihood, target support and noise. Querying simulation conditions is not real financial market interventions; no probabilistic evidence of real mechanisms. Query probabilities and audit support can be wrong; mismatch and null retained. Independent synthetic replicas do not establish independent real markets. If active probe gains fail, retain negative; if support uncertainty needs correction, require new ex ante support data and independently frozen comparison, not audit-driven tuning."
+}
