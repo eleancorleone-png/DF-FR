@@ -18,6 +18,7 @@ from .virtual_contract import VirtualSpec
 from .fast_contract import FastSpec
 from .research_evidence import EvidenceSpec
 from .research_experiment import ExperimentSpec
+from .research_catalog import CatalogSpec,same_profile
 
 APP_ID = 0x44465231
 VERSION = 1
@@ -126,7 +127,9 @@ def submit(path, payload, *, _captured_native=False, _captured_virtual=False, _c
         db.execute('BEGIN IMMEDIATE')
         if db.execute('SELECT 1 FROM tasks WHERE task_key=?',(key,)).fetchone() is not None:
             old,state,_=_load(db,key)
-            if old.spec_sha256!=spec.spec_sha256: raise TaskError('TASK_SPEC_CONFLICT')
+            if old.spec_sha256!=spec.spec_sha256:
+                if same_profile(old,spec):spec=old # retain original captured catalog identity/receipt
+                else:raise TaskError("TASK_SPEC_CONFLICT")
             status='ALREADY_ADMITTED'
         else:
             db.execute('INSERT INTO tasks VALUES(?,?,?,?)',(key,spec.spec_sha256,normalized,'PENDING'))

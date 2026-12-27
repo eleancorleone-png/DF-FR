@@ -1,0 +1,320 @@
+{
+  "actual_log_sha256": "060bab76bc475e0c38289bb26cf3949b39bfeb55bee82efc038aa25f95f475cc",
+  "actual_upgrade_trace": {
+    "A_old_receipt_exact_across_updates": true,
+    "B_new_profile_worker": {
+      "additional_candidates_not_scanned": false,
+      "attempted": 1,
+      "max_tasks": 1,
+      "next_cursor": null,
+      "outcomes": [
+        {
+          "generation": 1,
+          "result_sha256": "e44c58ef7e1046e326fa38010eba46cec3f082113e183125480e23a58328bdfe",
+          "status": "COMMITTED",
+          "task_key": "fe2135d2c5907d53ba879e8d6226078ae270c0067d5f74fa2f81d3f27cb2bf93"
+        }
+      ],
+      "real_market_requests": 0,
+      "real_orders": 0,
+      "scanned": 1,
+      "status": "BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE",
+      "worker_id": "catalog-fixture"
+    },
+    "actual_receipts": [
+      {
+        "adapter": "fixed_declarative_catalog_fixture_v1",
+        "branch": "B",
+        "budget_sha256": "de5b45382937b3640a57b559f9d6c41552a4ae1f0839e18d3e1ea6ed5eb7788a",
+        "budget_version": "INTEGER_CONTRACT_BOUND_V1",
+        "catalog_release": "0.1.0",
+        "catalog_sha256": "14f6108ef2efcf716562a3067f9aa4176b7270ff5a04be402b36617b34639883",
+        "esa_granted": false,
+        "experiment_id": "PROBE_ALPHA",
+        "historical_data_access": false,
+        "implementation_sha256": "cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f",
+        "market_id": "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE",
+        "new_market_requests": 0,
+        "profile_sha256": "ec8770665d8bf33e4adbc9343e75e4c4e40df65b7524dc3190f36d39ca06b4f4",
+        "protocol_sha256": "ec8770665d8bf33e4adbc9343e75e4c4e40df65b7524dc3190f36d39ca06b4f4",
+        "qualification": "NOT_EVALUATED",
+        "real_execution_authorized": false,
+        "real_orders": 0,
+        "result": {
+          "all_nonnegative": false,
+          "count": 3,
+          "max": 5,
+          "min": -2,
+          "scientific_result": false,
+          "search_attempts": 0,
+          "sum": 6
+        },
+        "result_sha256": "885cebbae66d7ff8948341b1339d70bb1bc91ae078d8858cfe27ec5c8832ef13",
+        "run_id": "catalog-probe_alpha",
+        "schema": "df-fr/fixed-catalog-contract-fixture-plan/v0.1",
+        "scientific_result": false,
+        "scope": "FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE",
+        "seed": 0,
+        "seed_version": "NO_RANDOMNESS_V1",
+        "source_sha256": "ec8770665d8bf33e4adbc9343e75e4c4e40df65b7524dc3190f36d39ca06b4f4",
+        "spec_sha256": "fa61644f2547c86971f11cfde7e4630671e7fe80183997d8191c7dc553627d49",
+        "status": "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
+      },
+      {
+        "adapter": "fixed_declarative_catalog_fixture_v1",
+        "branch": "B",
+        "budget_sha256": "d7cbf7fe4ebc7909c83c8794edfcf2a8a1a17e921101ee47908a56953b135388",
+        "budget_version": "INTEGER_CONTRACT_BOUND_V1",
+        "catalog_release": "0.2.0",
+        "catalog_sha256": "78e6e1c9fb160349c9b6f5bb8d0939035e55fabf88f94e5990750de48efbf704",
+        "esa_granted": false,
+        "experiment_id": "PROBE_BETA",
+        "historical_data_access": false,
+        "implementation_sha256": "cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f",
+        "market_id": "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE",
+        "new_market_requests": 0,
+        "profile_sha256": "528c29323d788df860eee89242f3691f81f441bc21020e26cfacebfb7bd37c9e",
+        "protocol_sha256": "528c29323d788df860eee89242f3691f81f441bc21020e26cfacebfb7bd37c9e",
+        "qualification": "NOT_EVALUATED",
+        "real_execution_authorized": false,
+        "real_orders": 0,
+        "result": {
+          "all_nonnegative": false,
+          "count": 4,
+          "max": 7,
+          "min": -1,
+          "scientific_result": false,
+          "search_attempts": 0,
+          "sum": 10
+        },
+        "result_sha256": "e44c58ef7e1046e326fa38010eba46cec3f082113e183125480e23a58328bdfe",
+        "run_id": "catalog-probe_beta",
+        "schema": "df-fr/fixed-catalog-contract-fixture-plan/v0.1",
+        "scientific_result": false,
+        "scope": "FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE",
+        "seed": 0,
+        "seed_version": "NO_RANDOMNESS_V1",
+        "source_sha256": "528c29323d788df860eee89242f3691f81f441bc21020e26cfacebfb7bd37c9e",
+        "spec_sha256": "6ab3451ebe25db4dcd1bab94f4408bbd3a4a75de482abc5704813b2462fb0a14",
+        "status": "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
+      }
+    ],
+    "conflict_batch_attempts": 0,
+    "core_reinstall_count_during_catalog_upgrade": 0,
+    "core_wheel_built_once": true,
+    "installed_versions": [
+      "0.1.0",
+      "0.2.0",
+      "0.3.0_NEGATIVE_CONTROL",
+      "0.2.0_RESTORED"
+    ],
+    "registry_refusal": {
+      "real_orders": 0,
+      "reason": "RESEARCH_EXPERIMENT_NOT_ASSET_ADMISSION",
+      "status": "REFUSED"
+    },
+    "repeat_batch_attempts": 0,
+    "same_id_changed_profile_refusal": {
+      "real_orders": 0,
+      "reason": "TASK_SPEC_CONFLICT",
+      "status": "REFUSED"
+    },
+    "same_profile_readmission": {
+      "real_orders": 0,
+      "spec_sha256": "fa61644f2547c86971f11cfde7e4630671e7fe80183997d8191c7dc553627d49",
+      "state": "COMPLETED",
+      "status": "ALREADY_ADMITTED",
+      "task_key": "2ed913f2fb496d7ca9cbd366739cf608d7932510a54aa911f1119f6a2e05d078"
+    },
+    "single_DB_counts": {
+      "fixture_worker_claims": 2,
+      "receipts": 2,
+      "research_assets": 0,
+      "tasks": 2
+    }
+  },
+  "base_blob_readback": {
+    "batch_worker.py": "443d3304e594b0e13aeddead099fb42b18668508",
+    "cli.py": "ebb637bfa5501542c5dc4fec240dda0e10967f7a",
+    "contract.py": "a88cad108cf50ce6774a60af9cefa7721b22f361",
+    "engine.py": "37f26064051a8dc5c91d427f9fe41539595824f1",
+    "projection.py": "fbc9263503bf536c3cda2efe1a7267423337d9e1",
+    "registry.py": "8960008e7e7b84af394df90437c9ae1d2148578c",
+    "research_experiment.py": "7c2ef10cfabb7e89cb1cc4103ff6ba589b8cba7a",
+    "task_store.py": "59eb35b88492d0e3347acf42463cb75fa5879039"
+  },
+  "base_branch_ref": "e3aa617",
+  "base_version": "0.5.3",
+  "build_log_sha256": "290fc3ea30cdf3eb98dc7d30e6d5946c2d399b54d727feadc14969b442e44f78",
+  "builds": [
+    {
+      "exit": 0,
+      "path": "./runtime",
+      "wall_seconds": 4.356986106000022
+    },
+    {
+      "exit": 0,
+      "path": "./catalog-build/0.1.0",
+      "wall_seconds": 3.1778977020001093
+    },
+    {
+      "exit": 0,
+      "path": "./catalog-build/0.2.0",
+      "wall_seconds": 3.196156564000148
+    },
+    {
+      "exit": 0,
+      "path": "./catalog-build/0.3.0",
+      "wall_seconds": 4.2650630519999595
+    }
+  ],
+  "candidate_version": "0.5.4",
+  "catalog_source": {
+    "0.1.0": {
+      "catalog_sha256": "14f6108ef2efcf716562a3067f9aa4176b7270ff5a04be402b36617b34639883",
+      "negative_control_only": false,
+      "pyproject_sha256": "a93c8a57c2e6213b51dbf62a3d89c11c6963ae92dd8a5e7d95076fe6b4c11660"
+    },
+    "0.2.0": {
+      "catalog_sha256": "78e6e1c9fb160349c9b6f5bb8d0939035e55fabf88f94e5990750de48efbf704",
+      "negative_control_only": false,
+      "pyproject_sha256": "7129072745ba3fa63d7374a6637a1435f839f54cf3151c5c134998f772ebe09b"
+    },
+    "0.3.0": {
+      "catalog_sha256": "a5ed34a87e97ee2a8fb80c05798cb8b294fe7c8610db9d7e85dea261778a3615",
+      "negative_control_only": true,
+      "pyproject_sha256": "ca16f79fbab3ca94d017d3fdc138b7ae2e3acd4cd928928ed97631e606d2628f"
+    }
+  },
+  "controls": {
+    "actual_tests_passed": 7,
+    "actual_unittest_reported_seconds": 0.51,
+    "data_only_zip": "three wheel file lists: single JSON non-metadata file, no .py/.pyc/.pth/entrypoint",
+    "legacy_053_result_contract": "Previously saved fixed synthetic result file SHA35246254... verified by old read-only oracle; no main module import or run; no old experiment DB access",
+    "no_scientific_claim": "both results scientific_result false, search_attempts0, no ESA or real execution; data directory never imported",
+    "read_sentinels": "catalog installed() and calculate() patched to throw, prior A receipt still reads unchanged",
+    "structural_refusals": "unapproved family/path, bool seed, oversized values, duplicate IDs, live scope, Stage A; forged result/binding and direct payload admission refused"
+  },
+  "esa_granted": false,
+  "existing_sources_modified": false,
+  "frozen_OOS_read": false,
+  "new_strategy_search_attempts": 0,
+  "old_experiment_reexecuted": false,
+  "patch_sha256": "733a69bf3a9c150087a64e9a0cfc94feb5664d6ca8bf495f3904eaefeeec7d32",
+  "real_orders": 0,
+  "run_script_sha256": "3892f017bd4b21e6a85c521bdc4a1189cba9708087a58ac32cf092c5b78510fd",
+  "scientific_result": false,
+  "scope": "Finite data-only engineering contract fixture; never scientific strategy or arbitrary execution.",
+  "source_changes": {
+    "pyproject.toml": {
+      "after_sha256": "01f7597ee41cd83e3bc08d6cadce7d2d1836a6361b231950663f7fec292dbcf2",
+      "before_sha256": "8550f2a668784ca351a39b83b8ca02f0e80bf500bb733004c7273ad9df1bcbf6"
+    },
+    "src/df_fr_runtime/__init__.py": {
+      "after_sha256": "c2a53e741470f2669cf593a2245742d46b2df78c18ee7b893f88c53a081b7192",
+      "before_sha256": "e8e4dbdb3f7e1406b2cf90a3321156efb3c43449462b72a108f17702f7ef55f7"
+    },
+    "src/df_fr_runtime/batch_worker.py": {
+      "after_sha256": "b11edc4d2b37b58019b20a7bf48a161e66f3cf3b8f10fc6aca6f1ea442ebb164",
+      "before_sha256": "62633cffd306bccf0713013760be021f7e2638e957867b5f752789a00ebfe701"
+    },
+    "src/df_fr_runtime/catalog_fixture_family.py": {
+      "after_sha256": "cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/cli.py": {
+      "after_sha256": "e714b325ca5b1de1c3a989bda53e3e127584af48a1db1c3d0dd3832ef6f9b491",
+      "before_sha256": "cfaffd32b668d0d473a2a0858c592bcd7baba1241970eb8596d2cbed1f5e29ad"
+    },
+    "src/df_fr_runtime/contract.py": {
+      "after_sha256": "235f5cb981af0b8adefd988e8f3503b51764fc27ca5cce3fe2b41e6dc8103240",
+      "before_sha256": "f754bf91478b23f6c19dd8a48a7ae8ca91d3d9c021b30657926d7dec254aebe5"
+    },
+    "src/df_fr_runtime/projection.py": {
+      "after_sha256": "d6ca943c96f1d6461087f5a73440d9dc64947f442194e60f5c899a239e8a3af8",
+      "before_sha256": "f0be3ed29b34daf1222500c17e1fd777b66e7636bfbbec244b4d33f69da264a4"
+    },
+    "src/df_fr_runtime/research_catalog.py": {
+      "after_sha256": "ae2db61b5597694c6568541eae35811d8c9b3ea0bae532c1d8008158cedb0a7d",
+      "before_sha256": null
+    },
+    "src/df_fr_runtime/research_experiment.py": {
+      "after_sha256": "c93db6a9addbf95ac87af7a00e68028b4a00781424972ba7f60613541e0324d9",
+      "before_sha256": "f000fa722e156db4fce01bc7aeb67220aad4eac8667c00d426c598f077343e0f"
+    },
+    "src/df_fr_runtime/task_store.py": {
+      "after_sha256": "665398bf8f4ea2022853a0c929c535cd15b7551f3ff68e9d2c0417fe5b85c364",
+      "before_sha256": "a8b137db1a25913eeeb39420c05c90b5a153856b2c21a96182e25b01e39babea"
+    }
+  },
+  "status": "SCOPED_ACTUAL_DATA_ONLY_CATALOG_REUSE_PASS",
+  "test_sha256": "7ec6c19cbde506e59d109f1d4a8ab03e2dd7a8cbfa0a6595ef66f03a795ce953",
+  "trust_and_limits": [
+    "The reviewed operator-installed data wheel is the external approval boundary. Caller pins detect byte mismatch but are not signature/authenticity proof; arbitrary hostile installation cannot be secured by the local manifest alone.",
+    "Core validates exact manifest and bounded family profile; CLI accepts ID and two digests only, no input path, arbitrary source/function or network. No automatic plugin discovery or code loading.",
+    "Old completed receipts retain the entire bounded original manifest and profile; old identity verified without current catalog or compute; same profile retains old spec hash. Parameter changes need a distinct approved profile ID and catalog version.",
+    "Only one finite integer engineering contract fixture family exists here. Future established family parameter variants can update data wheel alone; genuinely new algorithm families require separately reviewed code and core upgrade. This is not scientific research or evidence of efficacy.",
+    "No new automatic revocation/authority or long-running deployment. Single local task store and local worker claims only, no second task pool/cross-node uniqueness or real execution qualification.",
+    "No old full research run, no frozen OOS data, no real market/account/order or paid resource access. The negative-control v0.3.0 catalog was only for the isolated test and restored to v0.2.0."
+  ],
+  "unchanged_core": {
+    "engine.py": {
+      "after_sha256": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740",
+      "before_sha256": "5c4d872d6783249b137a35924367c394bd72509bec23e98e498e95af58665740"
+    },
+    "knowledge_scale_prior.py": {
+      "after_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17",
+      "before_sha256": "6c8bd469cb9544a4fd945cefea964b4b0439a1c8523f35475db0f954f0c47b17"
+    },
+    "knowledge_scale_prior_freeze.json": {
+      "after_sha256": "923f2bc5d0e509676d94e6879d5ecfda74a578ca34fcdda7904b5cf83bdb9026",
+      "before_sha256": "923f2bc5d0e509676d94e6879d5ecfda74a578ca34fcdda7904b5cf83bdb9026"
+    },
+    "registry.py": {
+      "after_sha256": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd",
+      "before_sha256": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd"
+    },
+    "research_evidence.py": {
+      "after_sha256": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d",
+      "before_sha256": "3a9f17860dbc1502cda1ce5677d84901dc4a08e9120bfed20ed5510b42387c8d"
+    },
+    "research_result_contract.py": {
+      "after_sha256": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7",
+      "before_sha256": "a4be81fee6b892bdf45ac3bba7f82d3d5af337186f5c0ebb9a445832b86f56a7"
+    },
+    "snapshot.py": {
+      "after_sha256": "dbebc9d4c4d94bc98f2f80c1a1d33eea61931acda9d5fe7765168245d54e9d25",
+      "before_sha256": "dbebc9d4c4d94bc98f2f80c1a1d33eea61931acda9d5fe7765168245d54e9d25"
+    },
+    "ura_reference.py": {
+      "after_sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b",
+      "before_sha256": "7291770174bcc28b8ee64fed325773fb05738d9475d237eb8fe158ce46cc010b"
+    },
+    "worker.py": {
+      "after_sha256": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5",
+      "before_sha256": "4c62babc21822f737d649bcd5473c199d73bf16e54afff10fee807771dbc04b5"
+    }
+  },
+  "wheels": {
+    "df_fr_fixed_research_catalog-0.1.0-py3-none-any.whl": {
+      "bytes": 1727,
+      "data_only": true,
+      "sha256": "57b1bd59d397baf86719733505c665b837e77e46d8962d4fe76b3a5bae45bc48"
+    },
+    "df_fr_fixed_research_catalog-0.2.0-py3-none-any.whl": {
+      "bytes": 1749,
+      "data_only": true,
+      "sha256": "c0a9d35ca63d7d5daa534fda850151303ea31235bbf10e29fb25cb9ed265da49"
+    },
+    "df_fr_fixed_research_catalog-0.3.0-py3-none-any.whl": {
+      "bytes": 1748,
+      "data_only": true,
+      "sha256": "15a78bccced87dae73219beb47aa47a0972d8703ec4189d10df8992b94def175"
+    },
+    "df_fr_runtime-0.5.4-py3-none-any.whl": {
+      "bytes": 84589,
+      "data_only": false,
+      "sha256": "7868ffbb8504c3577f6348fad97b523c2afe8b9b250c6028e4e24949ead251e6"
+    }
+  }
+}

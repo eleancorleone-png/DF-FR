@@ -1,0 +1,381 @@
+--- a/runtime/pyproject.toml
++++ b/runtime/pyproject.toml
+@@ -4,8 +4,8 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.3"
+-description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, read-only URA and capture metadata)"
++version = "0.5.4"
++description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA and capture metadata)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+ 
+--- a/runtime/src/df_fr_runtime/__init__.py
++++ b/runtime/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.3"
++__version__ = "0.5.4"
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_fixture_family.py
+@@ -0,0 +1,15 @@
++"""Finite integer engineering-contract family, NOT scientific research or strategy."""
++def calculate(values):
++    return {"count":len(values),"sum":sum(values),"min":min(values),"max":max(values),
++            "all_nonnegative":all(x>=0 for x in values),"scientific_result":False,"search_attempts":0}
++
++def independent_check(values,result):
++    # Read-only oracle: integer loop, no call to calculate or scientific computation.
++    total=0;count=0;low=high=values[0];nonneg=True
++    for n in values:
++        count+=1;total+=n
++        if n<low:low=n
++        if n>high:high=n
++        if n<0:nonneg=False
++    return type(result) is dict and all(type(result.get(k)) is int for k in ("count","sum","min","max","search_attempts")) and all(type(result.get(k)) is bool for k in ("all_nonnegative","scientific_result")) and result=={"count":count,"sum":total,"min":low,"max":high,
++            "all_nonnegative":nonneg,"scientific_result":False,"search_attempts":0}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/research_catalog.py
+@@ -0,0 +1,155 @@
++"""Data-only finite catalog; no dynamic import, code loader or arbitrary input.
++
++The reviewed operator-installed data wheel is the admission trust boundary.
++A manifest digest detects changes, not author authenticity. Only the one
++internal integer contract fixture family is implemented; no scientific or
++trading claim. New algorithm families still need separately reviewed code.
++"""
++from dataclasses import dataclass
++from hashlib import sha256
++from importlib.metadata import distribution,PackageNotFoundError
++import json
++from pathlib import Path,PurePosixPath
++import re
++from .contract import canonical,digest,_fields,_id,_integer,_pairs,ContractError
++from .research_experiment import ExperimentSpec,ResearchExperimentError,checked_hash
++
++DIST="df-fr-fixed-research-catalog"
++DATA="df_fr_fixed_research_catalog/catalog.json"
++CAT_SCHEMA="df-fr/fixed-research-catalog/v0.1"
++SPEC_SCHEMA="df-fr/fixed-catalog-contract-fixture-spec/v0.1"
++SCOPE="FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE"
++ADAPTER="fixed_declarative_catalog_fixture_v1"
++FAMILY="builtin_integer_contract_probe_v1"
++IMPLEMENTATION_SHA="cbc857e7f5e557e83aaaa210ae886eb007d63ce91b2e74d5fd9b7a6511c3265f"
++MAX_CATALOG_BYTES=16384
++class ResearchCatalogError(ValueError):pass
++def need(ok,reason):
++    if not ok:raise ResearchCatalogError(reason)
++def verify_family():
++    root=Path(__file__).resolve().parent
++    with (root/"catalog_fixture_family.py").open("rb") as f:raw=f.read(65537)
++    need(len(raw)<=65536 and sha256(raw).hexdigest()==IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
++
++def profile(p):
++    _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","values"),"CATALOG_PROFILE_FIELDS")
++    ident=p["experiment_id"];need(type(ident) is str and re.fullmatch(r"[A-Z][A-Z0-9_]{2,39}",ident) is not None,"CATALOG_PROFILE_ID")
++    need(p["family"]==FAMILY and p["scope"]==SCOPE,"CATALOG_FAMILY_OR_SCOPE")
++    need(type(p["seed"]) is int and p["seed"]==0 and p["seed_version"]=="NO_RANDOMNESS_V1"
++         and p["budget_version"]=="INTEGER_CONTRACT_BOUND_V1","CATALOG_FIXED_PROFILE_VERSION")
++    values=p["values"];need(type(values) is list and 1<=len(values)<=16 and all(type(x) is int and -1000000<=x<=1000000 for x in values),"CATALOG_VALUES_BOUNDS")
++    need(canonical(p["budget"])==canonical({"max_values":16,"value_count":len(values),"search_attempts":0}),"CATALOG_BUDGET_MISMATCH")
++    return p
++
++def manifest(m):
++    _fields(m,("schema","release","scope","profiles"),"CATALOG_FIELDS")
++    need(m["schema"]==CAT_SCHEMA and m["scope"]==SCOPE and type(m["release"]) is str
++         and re.fullmatch(r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}",m["release"]) is not None,"CATALOG_IDENTITY")
++    rows=m["profiles"];need(type(rows) is list and 1<=len(rows)<=16,"CATALOG_PROFILE_COUNT")
++    ids=[profile(p)["experiment_id"] for p in rows]
++    need(ids==sorted(set(ids)),"CATALOG_PROFILE_ORDER_OR_DUPLICATE")
++    need(len(canonical(m))<=MAX_CATALOG_BYTES,"CATALOG_TOO_LARGE")
++    return m
++
++def installed(expected_pin):
++    checked_hash(expected_pin)
++    try:d=distribution(DIST)
++    except PackageNotFoundError:raise ResearchCatalogError("CATALOG_DATA_NOT_INSTALLED") from None
++    files=list(d.files or ())
++    paths=[str(x) for x in files]
++    need(len(paths)==len(set(paths)) and DATA in paths,"CATALOG_DISTRIBUTION_FILES")
++    for n in paths:
++        p=PurePosixPath(n)
++        need(not p.is_absolute() and ".." not in p.parts,"CATALOG_DISTRIBUTION_FILES")
++        # No executable source, compiled code, pth or entry point inside the data wheel.
++        need(n==DATA or (len(p.parts)==2 and p.parts[0]==f"df_fr_fixed_research_catalog-{d.version}.dist-info"
++                        and p.parts[1] in {"METADATA","WHEEL","RECORD","INSTALLER","REQUESTED","direct_url.json","top_level.txt"}),
++             "CATALOG_DISTRIBUTION_NOT_DATA_ONLY")
++    base=Path(d.locate_file("")).resolve();target=Path(d.locate_file(DATA))
++    need(target.resolve()==base/DATA and target.is_file(),"CATALOG_DATA_PATH")
++    with target.open("rb") as f:raw=f.read(MAX_CATALOG_BYTES+1)
++    need(len(raw)<=MAX_CATALOG_BYTES and sha256(raw).hexdigest()==expected_pin,"CATALOG_INSTALLED_PIN_MISMATCH")
++    try:m=manifest(json.loads(raw,object_pairs_hook=_pairs,parse_constant=lambda _: (_ for _ in ()).throw(ValueError("NONFINITE"))))
++    except (UnicodeError,ValueError,TypeError,RecursionError) as exc:
++        if isinstance(exc,(ResearchCatalogError,ContractError)):raise
++        raise ResearchCatalogError("CATALOG_INVALID_JSON") from None
++    need(raw==canonical(m) and m["release"]==d.version,"CATALOG_VERSION_OR_CANONICAL_MISMATCH")
++    verify_family()
++    return m
++
++@dataclass(frozen=True)
++class CatalogSpec(ExperimentSpec):
++    catalog_sha256:str
++    catalog_release:str
++    profile_sha256:str
++    manifest_bytes:bytes
++    @property
++    def market_id(self):return "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
++    def captured_profile(self):
++        m=manifest(json.loads(self.manifest_bytes))
++        return find(m,self.experiment_id)
++    def plan(self):
++        out=super().plan()
++        return {**out,"schema":"df-fr/fixed-catalog-contract-fixture-plan/v0.1",
++                "scope":SCOPE,"adapter":ADAPTER,"catalog_sha256":self.catalog_sha256,
++                "catalog_release":self.catalog_release,"profile_sha256":self.profile_sha256,
++                "scientific_result":False}
++
++def find(m,ident):
++    for p in m["profiles"]:
++        if p["experiment_id"]==ident:return p
++    raise ResearchCatalogError("CATALOG_PROFILE_NOT_FOUND")
++
++def obj_for(m,p):
++    return {"schema":SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
++        "branch":"B","scope":SCOPE,"adapter":ADAPTER,"protocol_sha256":digest(p),"implementation_sha256":IMPLEMENTATION_SHA,
++        "seed":p["seed"],"seed_version":p["seed_version"],"budget_version":p["budget_version"],"budget_sha256":digest(p["budget"]),
++        "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m}
++
++def parse_obj(o):
++    _fields(o,("schema","experiment_id","run_id","branch","scope","adapter","protocol_sha256","implementation_sha256","seed",
++       "seed_version","budget_version","budget_sha256","catalog_sha256","catalog_release","profile_sha256","manifest"),"CATALOG_SPEC_FIELDS")
++    m=manifest(o["manifest"]);p=find(m,o["experiment_id"])
++    need(canonical(o)==canonical(obj_for(m,p)),"CATALOG_SPEC_MISMATCH")
++    return CatalogSpec(o["experiment_id"],o["run_id"],"B",o["protocol_sha256"],o["implementation_sha256"],o["seed"],
++        o["seed_version"],o["budget_version"],o["budget_sha256"],digest(o),o["catalog_sha256"],o["catalog_release"],o["profile_sha256"],canonical(m))
++
++def list_installed(catalog_sha):
++    m=installed(catalog_sha)
++    return {"status":"FIXED_DATA_CATALOG_LIST","scope":SCOPE,"catalog_release":m["release"],"catalog_sha256":catalog_sha,
++      "profiles":[{"experiment_id":p["experiment_id"],"profile_sha256":digest(p),"family":FAMILY,"budget":p["budget"]} for p in m["profiles"]],
++      "esa_granted":False,"real_orders":0,"scientific_computation":False}
++
++def freeze(ident,catalog_sha,profile_sha):
++    checked_hash(profile_sha);m=installed(catalog_sha);p=find(m,ident)
++    need(digest(p)==profile_sha,"CATALOG_PROFILE_PIN_MISMATCH")
++    o=obj_for(m,p);parse_obj(o);return canonical(o)
++
++def same_profile(a,b):
++    return isinstance(a,CatalogSpec) and isinstance(b,CatalogSpec) and (
++        a.experiment_id,a.run_id,a.profile_sha256,a.implementation_sha256,a.budget_sha256)==(
++        b.experiment_id,b.run_id,b.profile_sha256,b.implementation_sha256,b.budget_sha256)
++
++def wrap(spec,result):
++    return {"status":"COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE",**spec.plan(),"result":result,"result_sha256":digest(result)}
++
++def validate_captured(spec):
++    m=manifest(json.loads(spec.manifest_bytes));p=find(m,spec.experiment_id)
++    need(spec==parse_obj(obj_for(m,p)),"CATALOG_CAPTURE_MISMATCH")
++    verify_family();return p
++
++def run(spec):
++    # Compute only the bounded built-in family; data cannot choose a module.
++    p=validate_captured(spec)
++    from .catalog_fixture_family import calculate,independent_check
++    result=calculate(p["values"])
++    need(independent_check(p["values"],result),"CATALOG_FIXTURE_ORACLE")
++    verify_family();return wrap(spec,result)
++
++def verified_receipt(spec,receipt):
++    try:
++        p=validate_captured(spec)
++        from .catalog_fixture_family import independent_check
++        result=receipt["result"]
++        return independent_check(p["values"],result) and canonical(receipt)==canonical(wrap(spec,result))
++    except (ValueError,TypeError,KeyError,OSError,RecursionError,OverflowError):return False
+--- a/runtime/src/df_fr_runtime/contract.py
++++ b/runtime/src/df_fr_runtime/contract.py
+@@ -107,6 +107,9 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
++    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-catalog-contract-fixture-spec/v0.1':
++        from .research_catalog import parse_obj
++        return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-research-experiment-spec/v0.1':
+         from .research_experiment import parse_obj
+         return parse_obj(obj)
+--- a/runtime/src/df_fr_runtime/research_experiment.py
++++ b/runtime/src/df_fr_runtime/research_experiment.py
+@@ -102,6 +102,8 @@
+     need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
+ 
+ def run(spec):
++    from .research_catalog import CatalogSpec,run as run_catalog
++    if isinstance(spec,CatalogSpec):return run_catalog(spec)
+     verify_fixed_artifacts(spec)
+     try:actual=version("numpy")
+     except PackageNotFoundError:raise ResearchExperimentError("NUMPY_NOT_INSTALLED") from None
+@@ -116,6 +118,8 @@
+ 
+ def verified_receipt(spec,receipt):
+     # Independent bounded arithmetic validation, NOT an execution or DGP rerun.
++    from .research_catalog import CatalogSpec,verified_receipt as verify_catalog
++    if isinstance(spec,CatalogSpec):return verify_catalog(spec,receipt)
+     try:
+         verify_fixed_artifacts(spec)
+         from .research_result_contract import validate_result
+--- a/runtime/src/df_fr_runtime/task_store.py
++++ b/runtime/src/df_fr_runtime/task_store.py
+@@ -18,6 +18,7 @@
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec
+ from .research_experiment import ExperimentSpec
++from .research_catalog import CatalogSpec,same_profile
+ 
+ APP_ID = 0x44465231
+ VERSION = 1
+@@ -126,7 +127,9 @@
+         db.execute('BEGIN IMMEDIATE')
+         if db.execute('SELECT 1 FROM tasks WHERE task_key=?',(key,)).fetchone() is not None:
+             old,state,_=_load(db,key)
+-            if old.spec_sha256!=spec.spec_sha256: raise TaskError('TASK_SPEC_CONFLICT')
++            if old.spec_sha256!=spec.spec_sha256:
++                if same_profile(old,spec):spec=old # retain original captured catalog identity/receipt
++                else:raise TaskError("TASK_SPEC_CONFLICT")
+             status='ALREADY_ADMITTED'
+         else:
+             db.execute('INSERT INTO tasks VALUES(?,?,?,?)',(key,spec.spec_sha256,normalized,'PENDING'))
+--- a/runtime/src/df_fr_runtime/cli.py
++++ b/runtime/src/df_fr_runtime/cli.py
+@@ -5,7 +5,7 @@
+ import sys
+ from .contract import ContractError, LIMIT_BYTES, canonical, parse
+ from .engine import run_fixture
+-from . import research_evidence,research_experiment
++from . import research_evidence,research_experiment,research_catalog
+ from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check, ura_reference, capture_index
+ 
+ def main(argv=None):
+@@ -40,6 +40,8 @@
+     p=sub.add_parser('virtual-ledger');p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('--offset',type=int,default=0);p.add_argument('--limit',type=int,default=20)
+     sub.add_parser('fast-proxy-control')
+     p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
++    p=sub.add_parser('research-catalog-list');p.add_argument('--catalog-sha256',required=True)
++    p=sub.add_parser('research-catalog-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('--catalog-sha256',required=True);p.add_argument('--profile-sha256',required=True)
+     p=sub.add_parser('research-experiment-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('protocol_sha256');p.add_argument('implementation_sha256');p.add_argument('seed',type=int);p.add_argument('seed_version');p.add_argument('budget_version');p.add_argument('budget_sha256')
+     p=sub.add_parser('research-check-submit');p.add_argument('database',type=Path);p.add_argument('root',type=Path);p.add_argument('selector',choices=('X06a','X01a'));p.add_argument('run_id')
+     p=sub.add_parser('worker-batch');p.add_argument('database',type=Path);p.add_argument('worker_id');p.add_argument('--max-tasks',type=int,default=8);p.add_argument('--after')
+@@ -120,6 +122,11 @@
+         elif ns.action == 'fast-submit':
+             payload=fast_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
+             out=task_store.submit(ns.database,payload,_captured_fast=True)
++        elif ns.action == 'research-catalog-list':
++            out=research_catalog.list_installed(ns.catalog_sha256)
++        elif ns.action == 'research-catalog-submit':
++            payload=research_catalog.freeze(ns.experiment_id,ns.catalog_sha256,ns.profile_sha256)
++            out=task_store.submit(ns.database,payload,_captured_experiment=True)
+         elif ns.action == 'research-experiment-submit':
+             payload=research_experiment.freeze(ns.experiment_id,ns.protocol_sha256,ns.implementation_sha256,ns.seed,ns.seed_version,ns.budget_version,ns.budget_sha256)
+             out=task_store.submit(ns.database,payload,_captured_experiment=True)
+@@ -158,7 +165,7 @@
+                 out = run_fixture(spec)
+         sys.stdout.buffer.write(canonical(out) + b"\n")
+         return 0
+-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError,research_evidence.ResearchEvidenceError,research_experiment.ResearchExperimentError) as exc:
++    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError,research_evidence.ResearchEvidenceError,research_experiment.ResearchExperimentError,research_catalog.ResearchCatalogError) as exc:
+         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
+         return 2
+     except OSError:
+--- a/runtime/src/df_fr_runtime/batch_worker.py
++++ b/runtime/src/df_fr_runtime/batch_worker.py
+@@ -12,10 +12,12 @@
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec
+ from .research_experiment import ExperimentSpec
++from .research_catalog import CatalogSpec
+ 
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    if isinstance(spec,CatalogSpec):return None
+     if isinstance(spec,(NativeSpec,VirtualSpec)):package,required='nautilus-trader','2.0.0rc11'
+     elif isinstance(spec,(FastSpec,ExperimentSpec)):package,required='numpy','2.3.5'
+     else:return None
+@@ -34,7 +36,7 @@
+         # Avoid searching the entire history; deterministic bounded page.
+         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
+                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
+-    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False
++    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;other_seen=False
+     for (key,) in rows[:64]:
+         if attempted>=max_tasks:break
+         last=key
+@@ -42,7 +44,9 @@
+             with _open(path,'ro') as db:
+                 db.execute('BEGIN');spec,state,_=_load(db,key)
+             if isinstance(spec,EvidenceSpec):research_seen=True
+-            if isinstance(spec,ExperimentSpec):experiment_seen=True
++            if isinstance(spec,CatalogSpec):catalog_seen=True
++            elif isinstance(spec,ExperimentSpec):experiment_seen=True
++            else:other_seen=True
+             if state!='PENDING':outcomes.append({'task_key':key,'status':'NO_LONGER_PENDING'});continue
+             blocker=dependency(spec)
+             if blocker:outcomes.append({'task_key':key,'status':'BLOCKED_DEPENDENCY','reason':blocker});continue
+@@ -58,5 +62,5 @@
+             # Unknown or failed compute is not a success, and a claimed task is
+             # never blindly reclaimed. Retain only structured type, not raw traceback.
+             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
+-    return {'status':'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
++    return {'status':'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}
+--- a/runtime/src/df_fr_runtime/projection.py
++++ b/runtime/src/df_fr_runtime/projection.py
+@@ -12,6 +12,7 @@
+ from .fast_contract import FastSpec
+ from .research_evidence import EvidenceSpec,SCOPE as EVIDENCE_SCOPE
+ from .research_experiment import ExperimentSpec,SCOPE as EXPERIMENT_SCOPE
++from .research_catalog import CatalogSpec,SCOPE as CATALOG_SCOPE
+ 
+ class ProjectionError(ValueError):pass
+ 
+@@ -45,6 +46,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        catalog_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-contract-fixture-spec/v0.1'").fetchone()[0]
++        catalog_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE'").fetchone()[0]
+         experiment_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-research-experiment-spec/v0.1'").fetchone()[0]
+         experiment_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY'").fetchone()[0]
+         evidence_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-research-evidence-spec/v0.1'").fetchone()[0]
+@@ -73,7 +76,7 @@
+             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
+                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
+                   'result_sha256':None if result is None else result['result_sha256'],
+-                  'scope':EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
++                  'scope':CATALOG_SCOPE if isinstance(spec,CatalogSpec) else EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+     source_types={
+        'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},
+@@ -91,6 +94,12 @@
+       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
+       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
++    if catalog_tasks:
++        scope += "_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE"
++        domains["overview"][0]["value"]="ENGINEERING_FIXED_CATALOG_CONTRACT_FIXTURE_ONLY"
++        domains["overview"][2]["label"]="已提交任务结果"
++        domains["controls"][0]["label"]="已领取任务"
++        domains["research"].append(row("catalog-contract-fixture-receipts","固定目录工程契约凭证",catalog_receipts,"tasks","项"))
+     if experiment_tasks:
+         scope += "_PLUS_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT"
+         domains["overview"][0]["value"]="ENGINEERING_AND_FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY"
+@@ -109,7 +118,7 @@
+         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
++        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+     if ura_root is not None:
+         from .ura_reference import summary
+         ura=summary(ura_root,ura_pin)

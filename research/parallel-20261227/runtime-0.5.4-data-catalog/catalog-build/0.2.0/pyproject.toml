@@ -1,0 +1,13 @@
+[build-system]
+requires=["setuptools==84.2.1","wheel==0.48.0"]
+build-backend="setuptools.build_meta"
+[project]
+name="df-fr-fixed-research-catalog"
+version="0.2.0"
+description="Data-only bounded synthetic contract fixture catalog; no executable modules"
+requires-python=">=3.12,<3.14"
+dependencies=[]
+[tool.setuptools.packages.find]
+where=["src"]
+[tool.setuptools.package-data]
+df_fr_fixed_research_catalog=["catalog.json"]

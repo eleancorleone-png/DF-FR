@@ -1,2 +1,2 @@
 """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
-__version__ = "0.5.3"
+__version__ = "0.5.4"

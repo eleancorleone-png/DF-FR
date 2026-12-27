@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import research_evidence,research_experiment
+from . import research_evidence,research_experiment,research_catalog
 from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract, ledger_projection, fast_proxy, fast_contract, batch_worker, historical_archive, historical_fast_check, ura_reference, capture_index
 
 def main(argv=None):
@@ -40,6 +40,8 @@ def main(argv=None):
     p=sub.add_parser('virtual-ledger');p.add_argument('database',type=Path);p.add_argument('task_key');p.add_argument('--offset',type=int,default=0);p.add_argument('--limit',type=int,default=20)
     sub.add_parser('fast-proxy-control')
     p=sub.add_parser('fast-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
+    p=sub.add_parser('research-catalog-list');p.add_argument('--catalog-sha256',required=True)
+    p=sub.add_parser('research-catalog-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('--catalog-sha256',required=True);p.add_argument('--profile-sha256',required=True)
     p=sub.add_parser('research-experiment-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('protocol_sha256');p.add_argument('implementation_sha256');p.add_argument('seed',type=int);p.add_argument('seed_version');p.add_argument('budget_version');p.add_argument('budget_sha256')
     p=sub.add_parser('research-check-submit');p.add_argument('database',type=Path);p.add_argument('root',type=Path);p.add_argument('selector',choices=('X06a','X01a'));p.add_argument('run_id')
     p=sub.add_parser('worker-batch');p.add_argument('database',type=Path);p.add_argument('worker_id');p.add_argument('--max-tasks',type=int,default=8);p.add_argument('--after')
@@ -120,6 +122,11 @@ def main(argv=None):
         elif ns.action == 'fast-submit':
             payload=fast_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
             out=task_store.submit(ns.database,payload,_captured_fast=True)
+        elif ns.action == 'research-catalog-list':
+            out=research_catalog.list_installed(ns.catalog_sha256)
+        elif ns.action == 'research-catalog-submit':
+            payload=research_catalog.freeze(ns.experiment_id,ns.catalog_sha256,ns.profile_sha256)
+            out=task_store.submit(ns.database,payload,_captured_experiment=True)
         elif ns.action == 'research-experiment-submit':
             payload=research_experiment.freeze(ns.experiment_id,ns.protocol_sha256,ns.implementation_sha256,ns.seed,ns.seed_version,ns.budget_version,ns.budget_sha256)
             out=task_store.submit(ns.database,payload,_captured_experiment=True)
@@ -158,7 +165,7 @@ def main(argv=None):
                 out = run_fixture(spec)
         sys.stdout.buffer.write(canonical(out) + b"\n")
         return 0
-    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError,research_evidence.ResearchEvidenceError,research_experiment.ResearchExperimentError) as exc:
+    except (ContractError,task_store.TaskError,registry.RegistryError,worker.WorkerError,catalog.CatalogError,projection.ProjectionError,snapshot.SnapshotError,native_observe.NativeError,virtual_control.VirtualControlError,ledger_projection.LedgerProjectionError,fast_proxy.FastProxyError,batch_worker.BatchError,historical_archive.HistoricalError,historical_fast_check.HistoricalFastError,ura_reference.UraReferenceError,research_evidence.ResearchEvidenceError,research_experiment.ResearchExperimentError,research_catalog.ResearchCatalogError) as exc:
         print(json.dumps({"status":"REFUSED", "reason":str(exc), "real_orders":0}, sort_keys=True), file=sys.stderr)
         return 2
     except OSError:

@@ -1,0 +1,30 @@
+[
+  {
+    "exit": 0,
+    "path": "./runtime",
+    "stderr": "",
+    "stdout": "Processing ./runtime\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: df-fr-runtime\n  Building wheel for df-fr-runtime (pyproject.toml): started\n  Building wheel for df-fr-runtime (pyproject.toml): finished with status 'done'\n  Created wheel for df-fr-runtime: filename=df_fr_runtime-0.5.4-py3-none-any.whl size=84589 sha256=7868ffbb8504c3577f6348fad97b523c2afe8b9b250c6028e4e24949ead251e6\n  Stored in directory: /tmp/pip-ephem-wheel-cache-qqu53kxz/wheels/26/83/ca/3acbc08390d514ca6b7a3b12eda24e3ff1e95a2b2fba4005fd\nSuccessfully built df-fr-runtime\n",
+    "wall_seconds": 4.356986106000022
+  },
+  {
+    "exit": 0,
+    "path": "./catalog-build/0.1.0",
+    "stderr": "",
+    "stdout": "Processing ./catalog-build/0.1.0\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: df-fr-fixed-research-catalog\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): started\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): finished with status 'done'\n  Created wheel for df-fr-fixed-research-catalog: filename=df_fr_fixed_research_catalog-0.1.0-py3-none-any.whl size=1727 sha256=57b1bd59d397baf86719733505c665b837e77e46d8962d4fe76b3a5bae45bc48\n  Stored in directory: /tmp/pip-ephem-wheel-cache-12q3wnag/wheels/9b/06/7c/886eeff247b66e924d1527e436d099136a64edfd7ac062f5e3\nSuccessfully built df-fr-fixed-research-catalog\n",
+    "wall_seconds": 3.1778977020001093
+  },
+  {
+    "exit": 0,
+    "path": "./catalog-build/0.2.0",
+    "stderr": "",
+    "stdout": "Processing ./catalog-build/0.2.0\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: df-fr-fixed-research-catalog\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): started\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): finished with status 'done'\n  Created wheel for df-fr-fixed-research-catalog: filename=df_fr_fixed_research_catalog-0.2.0-py3-none-any.whl size=1749 sha256=c0a9d35ca63d7d5daa534fda850151303ea31235bbf10e29fb25cb9ed265da49\n  Stored in directory: /tmp/pip-ephem-wheel-cache-l13vm4vb/wheels/23/fc/ff/d78f0a39c091d462c13ab5b0a69d33133333eb737f0fae8c0c\nSuccessfully built df-fr-fixed-research-catalog\n",
+    "wall_seconds": 3.196156564000148
+  },
+  {
+    "exit": 0,
+    "path": "./catalog-build/0.3.0",
+    "stderr": "",
+    "stdout": "Processing ./catalog-build/0.3.0\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: df-fr-fixed-research-catalog\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): started\n  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): finished with status 'done'\n  Created wheel for df-fr-fixed-research-catalog: filename=df_fr_fixed_research_catalog-0.3.0-py3-none-any.whl size=1748 sha256=15a78bccced87dae73219beb47aa47a0972d8703ec4189d10df8992b94def175\n  Stored in directory: /tmp/pip-ephem-wheel-cache-xav9k612/wheels/b7/2a/dc/ed21dc5e15ca0b2d48fcfa1fd42fb55d058c4557d80621ace6\nSuccessfully built df-fr-fixed-research-catalog\n",
+    "wall_seconds": 4.2650630519999595
+  }
+]

@@ -102,6 +102,8 @@ def verify_fixed_artifacts(spec):
     need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
 
 def run(spec):
+    from .research_catalog import CatalogSpec,run as run_catalog
+    if isinstance(spec,CatalogSpec):return run_catalog(spec)
     verify_fixed_artifacts(spec)
     try:actual=version("numpy")
     except PackageNotFoundError:raise ResearchExperimentError("NUMPY_NOT_INSTALLED") from None
@@ -116,6 +118,8 @@ def run(spec):
 
 def verified_receipt(spec,receipt):
     # Independent bounded arithmetic validation, NOT an execution or DGP rerun.
+    from .research_catalog import CatalogSpec,verified_receipt as verify_catalog
+    if isinstance(spec,CatalogSpec):return verify_catalog(spec,receipt)
     try:
         verify_fixed_artifacts(spec)
         from .research_result_contract import validate_result
