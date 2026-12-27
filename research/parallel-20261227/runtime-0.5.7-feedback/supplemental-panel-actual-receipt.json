@@ -1,0 +1,63 @@
+{
+  "status": "PASS_ADDITIVE_COLD_REVIEW_PANEL_CONSISTENCY",
+  "original_engineering_receipt_sha256": "02a441e7f490d48b5b226979890d3b1779f4768f3de7a24a1a4733983cd7f044",
+  "frozen_family_identity": "da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287",
+  "frozen_family_component_sha256_unchanged": {
+    "catalog_feedback_protocol.py": "5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7",
+    "catalog_feedback_contract.py": "ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b",
+    "catalog_feedback_family.py": "ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd"
+  },
+  "original_runtime_migration_patch_sha256_unchanged": "943bc318c5243d939e6afd21876c613993c5e25e58cbbc2420c945fe587f3f62",
+  "frozen_profile_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+  "actual_readback": {
+    "status": "PASS_SCOPED_ADDITIONAL_PANEL_CONSISTENCY",
+    "mature_origins": 3,
+    "distinct_panel_digests": 3,
+    "shared_candidate_comparisons": 13,
+    "origin_checks": [
+      {
+        "origin": 0,
+        "same_panel_per_arm": true,
+        "shared_candidate_count": 4,
+        "shared_candidate_errors_equal": true
+      },
+      {
+        "origin": 3,
+        "same_panel_per_arm": true,
+        "shared_candidate_count": 5,
+        "shared_candidate_errors_equal": true
+      },
+      {
+        "origin": 2,
+        "same_panel_per_arm": true,
+        "shared_candidate_count": 4,
+        "shared_candidate_errors_equal": true
+      }
+    ],
+    "dgp_reexecuted": false,
+    "financial_inference": false,
+    "persisted_file_sha256": "755a888600a95e26cb700f6f798d05734f02ea07f5758165ad496e51166e6ae2",
+    "canonical_result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7"
+  },
+  "actual_tests": {
+    "methods": 3,
+    "passes": 3,
+    "failures": 0,
+    "wall_seconds_unittest": 0.059,
+    "shared_error_conflict_negative_subcases": 3,
+    "repeated_origin_panel_negative_subcases": 2,
+    "mutated_event_hashes_recomputed": true,
+    "original_result_bytes_unchanged": true
+  },
+  "file_sha256": {
+    "verify_panel_consistency.py": "2d20f639043fc431f2f1e8ee6e87a04c44cbe1bae68280500ffa60b38e21e236",
+    "test_panel_consistency.py": "ee95905563ba37515098a7853f1eacfcc4125df23acad0439bd8f1947716260d",
+    "supplemental-panel-readback.json": "c1ef29035245eb2fde4f135ec5a87b2e6ce3bb3197f13cfcbe4a07befcaaa934",
+    "supplemental-panel-tests.txt": "a0d6e28d422aba57a64e156b77caed69b97c58507214410f6bf3e3d9ab4bd615"
+  },
+  "limits": [
+    "Supplement is separate, explicitly read-only and intended only for the fixed existing result; no runtime verifier or compiled family identity change, no new core or automatic readback behavior claim.",
+    "Paired common candidate errors compared by exact candidate ID, not array position. Three matured logical panel SHA256s distinct; digest difference does not prove independent generating process or trusted provenance.",
+    "No original worker/DGP rerun, no historical data/OOS/market, no task/store/authority changes."
+  ]
+}

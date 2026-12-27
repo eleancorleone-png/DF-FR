@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SCOPED_ADDITIONAL_PANEL_CONSISTENCY",
+  "mature_origins": 3,
+  "distinct_panel_digests": 3,
+  "shared_candidate_comparisons": 13,
+  "origin_checks": [
+    {
+      "origin": 0,
+      "same_panel_per_arm": true,
+      "shared_candidate_count": 4,
+      "shared_candidate_errors_equal": true
+    },
+    {
+      "origin": 3,
+      "same_panel_per_arm": true,
+      "shared_candidate_count": 5,
+      "shared_candidate_errors_equal": true
+    },
+    {
+      "origin": 2,
+      "same_panel_per_arm": true,
+      "shared_candidate_count": 4,
+      "shared_candidate_errors_equal": true
+    }
+  ],
+  "dgp_reexecuted": false,
+  "financial_inference": false,
+  "persisted_file_sha256": "755a888600a95e26cb700f6f798d05734f02ea07f5758165ad496e51166e6ae2",
+  "canonical_result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7"
+}

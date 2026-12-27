@@ -7,6 +7,7 @@ No model calls, scoring, market access, or registry/asset writes.
 from .research_evidence import EvidenceSpec
 from .research_experiment import ExperimentSpec
 from .research_catalog import CatalogSpec,MINI_FAMILY
+from .catalog_feedback_protocol import FAMILY as FEEDBACK_FAMILY
 
 # Fixed public result-pack receipt at commit 697fff4d867e167dcf630073eb46754393703b39,
 # blob 5c83815b907c8ff7f9fdad65897e2a495fc41d97. The aggregate omits replica rows.
@@ -27,6 +28,7 @@ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
 
 def kind(spec):
     if isinstance(spec,CatalogSpec):
+        if spec.captured_profile()["family"]==FEEDBACK_FAMILY:return "SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY"
         return "SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY" if spec.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY"
     if isinstance(spec,EvidenceSpec):
         return spec.plan()["source_class"]
@@ -46,6 +48,8 @@ def summary(spec,receipt):
     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
     r=receipt["result"]
     if isinstance(spec,CatalogSpec):
+        if spec.captured_profile()["family"]==FEEDBACK_FAMILY:
+            return {"status":"ENGINEERING_MATURE_FEEDBACK_ONLY",**take(r,("seed","resource_counters","scientific_result","financial_inference","clock_scope","cross_task_feedback"))}
         if spec.captured_profile()["family"]==MINI_FAMILY:
             return {"status":"ENGINEERING_CALCULATION_ONLY",**take(r,("seed","replicas_per_world","resource_counters",
                 "scientific_result","financial_inference","joint_scientific_criterion")),
@@ -90,7 +94,7 @@ def detail(db,key,spec,state,receipt,worker_state):
 
 def bind_ura(info,updates,manifest_pin):
     ident=info["experiment_id"]
-    if info["classification"] in ("SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY","SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY"):
+    if info["classification"] in ("SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY","SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY","SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY"):
         return {"status":"ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK"}
     if info["receipt_status"]!="VERIFIED_LOCAL_RECEIPT":
         return {"status":"WAITING_LOCAL_RECEIPT"}

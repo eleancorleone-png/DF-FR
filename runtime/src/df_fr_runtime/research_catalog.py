@@ -34,22 +34,35 @@ MINI_PINS={"catalog_scale_family.py":"14817a00d74654ba8cd936a081b30d8bb10fe72693
 MINI_IMPLEMENTATION_SHA="87ab346f6401185a683943ca2b2035f32e9d7094ad8fde96b01f623252010040"
 MINI_SEEDS={"SCALE_PRIOR_CHECK_01":2026122711,"SCALE_PRIOR_CHECK_02":2026122712,
             "SCALE_PRIOR_CHECK_03":2026122713,"SCALE_PRIOR_CHECK_04":2026122714}
+from . import catalog_feedback_protocol as FB
+FB_PINS={'catalog_feedback_protocol.py': '5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7', 'catalog_feedback_contract.py': 'ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b', 'catalog_feedback_family.py': 'ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd'}
+FB_IMPLEMENTATION_SHA="da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287"
 MAX_CATALOG_BYTES=16384
 class ResearchCatalogError(ValueError):pass
 def need(ok,reason):
     if not ok:raise ResearchCatalogError(reason)
 def verify_family(family=FAMILY):
     root=Path(__file__).resolve().parent
-    need(family in (FAMILY,MINI_FAMILY),"CATALOG_FAMILY_OR_SCOPE")
+    need(family in (FAMILY,MINI_FAMILY,FB.FAMILY),"CATALOG_FAMILY_OR_SCOPE")
     if family==MINI_FAMILY:
         need(digest(MINI_PINS)==MINI_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
         pins=MINI_PINS
+    elif family==FB.FAMILY:
+        need(digest(FB_PINS)==FB_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+        pins=FB_PINS
     else:pins={"catalog_fixture_family.py":IMPLEMENTATION_SHA}
     for name,pin in pins.items():
         with (root/name).open("rb") as f:raw=f.read(65537)
         need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
 
 def profile(p):
+    if type(p) is dict and p.get("family")==FB.FAMILY:
+        _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
+        need(p["experiment_id"]==FB.EXPERIMENT and p["scope"]==FB.SCOPE and type(p["seed"]) is int and p["seed"]==FB.SEED
+             and p["seed_version"]=="FIXED_FEEDBACK_SEED_V1" and p["budget_version"]=="FIXED_MATURITY_BUDGET_V1","CATALOG_FEEDBACK_PROFILE")
+        need(canonical(p["parameters"])==canonical({"source_protocol_sha256":digest(FB.SOURCE),"clock":"LOGICAL_SYNTHETIC_STEPS_ONLY"}),"CATALOG_FEEDBACK_PARAMETERS")
+        need(canonical(p["budget"])==canonical(FB.BUDGET),"CATALOG_BUDGET_MISMATCH")
+        return p
     if type(p) is dict and p.get("family")==MINI_FAMILY:
         _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
         ident=p["experiment_id"]
@@ -117,12 +130,17 @@ class CatalogSpec(ExperimentSpec):
     manifest_bytes:bytes
     @property
     def market_id(self):
+        if self.captured_profile()["family"]==FB.FAMILY:return "SYNTHETIC.MATURE_FEEDBACK_ENGINEERING_ONLY"
         return "SYNTHETIC.SCALE_PRIOR_ENGINEERING_ONLY" if self.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
     def captured_profile(self):
         m=manifest(json.loads(self.manifest_bytes))
         return find(m,self.experiment_id)
     def plan(self):
         out=super().plan()
+        if self.captured_profile()["family"]==FB.FAMILY:
+            return {**out,"schema":"df-fr/fixed-catalog-mature-feedback-plan/v0.1","scope":FB.SCOPE,
+              "adapter":FB.ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
+              "profile_sha256":self.profile_sha256,"family":FB.FAMILY,"scientific_result":False}
         if self.captured_profile()["family"]==MINI_FAMILY:
             return {**out,"schema":"df-fr/fixed-catalog-scale-family-plan/v0.1","scope":MINI_SCOPE,
               "adapter":MINI_ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
@@ -138,10 +156,10 @@ def find(m,ident):
     raise ResearchCatalogError("CATALOG_PROFILE_NOT_FOUND")
 
 def obj_for(m,p):
-    mini=p["family"]==MINI_FAMILY
-    return {"schema":MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
-        "branch":"B","scope":MINI_SCOPE if mini else SCOPE,"adapter":MINI_ADAPTER if mini else ADAPTER,
-        "protocol_sha256":digest(p),"implementation_sha256":MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
+    mini=p["family"]==MINI_FAMILY;feedback=p["family"]==FB.FAMILY
+    return {"schema":FB.SCHEMA if feedback else MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
+        "branch":"B","scope":FB.SCOPE if feedback else MINI_SCOPE if mini else SCOPE,"adapter":FB.ADAPTER if feedback else MINI_ADAPTER if mini else ADAPTER,
+        "protocol_sha256":digest(p),"implementation_sha256":FB_IMPLEMENTATION_SHA if feedback else MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
         "seed":p["seed"],"seed_version":p["seed_version"],"budget_version":p["budget_version"],"budget_sha256":digest(p["budget"]),
         "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m}
 
@@ -170,7 +188,7 @@ def same_profile(a,b):
         b.experiment_id,b.run_id,b.profile_sha256,b.implementation_sha256,b.budget_sha256)
 
 def wrap(spec,result):
-    status="COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
+    status="COMPLETED_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK" if spec.captured_profile()["family"]==FB.FAMILY else "COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
     return {"status":status,**spec.plan(),"result":result,"result_sha256":digest(result)}
 
 def validate_captured(spec):
@@ -181,6 +199,15 @@ def validate_captured(spec):
 def run(spec):
     # Compute only the bounded built-in family; data cannot choose a module.
     p=validate_captured(spec)
+    if p["family"]==FB.FAMILY:
+        try:actual=version("numpy")
+        except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
+        need(actual=="2.3.5","NUMPY_PIN")
+        from .catalog_feedback_family import calculate
+        from .catalog_feedback_contract import validate_result
+        result=calculate(p)
+        need(validate_result(p,result),"CATALOG_FEEDBACK_RESULT_CONTRACT")
+        verify_family(FB.FAMILY);return wrap(spec,result)
     if p["family"]==MINI_FAMILY:
         try:actual=version("numpy")
         except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
@@ -198,6 +225,10 @@ def run(spec):
 def verified_receipt(spec,receipt):
     try:
         p=validate_captured(spec)
+        if p["family"]==FB.FAMILY:
+            from .catalog_feedback_contract import validate_result
+            result=receipt["result"]
+            return validate_result(p,result) and canonical(receipt)==canonical(wrap(spec,result))
         if p["family"]==MINI_FAMILY:
             from .catalog_scale_family_contract import validate_result
             result=receipt["result"]

@@ -47,6 +47,8 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+        feedback_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-spec/v0.1'").fetchone()[0]
+        feedback_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK'").fetchone()[0]
         mini_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-scale-family-spec/v0.1'").fetchone()[0]
         mini_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_SCALE_PRIOR_ENGINEERING_CHECK'").fetchone()[0]
         catalog_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-contract-fixture-spec/v0.1'").fetchone()[0]
@@ -99,6 +101,12 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
+    if feedback_tasks:
+        scope += '_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK'
+        domains['overview'][0]['value']='ENGINEERING_FIXED_MATURE_FEEDBACK_CHECK_ONLY'
+        domains['overview'][2]['label']='已提交任务结果'
+        domains['controls'][0]['label']='已领取任务'
+        domains['research'].append(row('catalog-mature-feedback-engineering-receipts','成熟反馈工程凭证',feedback_receipts,'tasks','项'))
     if mini_tasks:
         scope += "_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK"
         domains["overview"][0]["value"]="ENGINEERING_FIXED_CATALOG_SCALE_PRIOR_CHECK_ONLY"
@@ -121,8 +129,8 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
         domains['overview'][2]['label']='已提交任务结果'
         domains['controls'][0]['label']='已领取任务'
         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks
-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks))>1:
+    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks
+    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks))>1:
         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
     if historical_path is not None:
         from .historical_archive import read_status
@@ -132,7 +140,7 @@ def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ur
         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks or feedback_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
     ura_updates=None
     if ura_root is not None:
         from .ura_reference import load,_summary

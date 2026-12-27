@@ -1,0 +1,156 @@
+{
+  "status": "PASS_ACTUAL_ONCE_LOCAL_ENGINEERING",
+  "task_key": "b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010",
+  "result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7",
+  "old_db_sha256_before_after": "c00b23419a8fe53b80293febe462480feafbf579494edca0886d91fce2779b80",
+  "old_counts": {
+    "tasks": 3,
+    "receipts": 3,
+    "fixture_worker_claims": 3,
+    "research_assets": 0
+  },
+  "new_counts": {
+    "tasks": 4,
+    "receipts": 4,
+    "fixture_worker_claims": 4,
+    "research_assets": 0
+  },
+  "old_history_exact": true,
+  "new_projection_detail": {
+    "branch": "B",
+    "catalog_release": "0.6.0",
+    "catalog_sha256": "bbf2d2d4ae68b6371eca5349e6a36e9bf47f3d1508a56d692e10a10d60be2ef4",
+    "classification": "SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY",
+    "decision_eligible": false,
+    "esa_granted": false,
+    "experiment_id": "SR02_FEEDBACK_CHECK_01",
+    "formal_acceptance": "NOT_ESTABLISHED",
+    "implementation_sha256": "da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287",
+    "limits": [
+      "local task/receipt identity and bounded internal consistency, not provenance against hostile storage",
+      "read-only projection; no market access, synthetic research or search execution by this read",
+      "engineering fixture/check only; no scientific or financial inference"
+    ],
+    "profile_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+    "protocol_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+    "qualification": "NOT_EVALUATED",
+    "real_execution_authorized": false,
+    "real_orders": 0,
+    "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+    "result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7",
+    "result_summary": {
+      "clock_scope": "LOGICAL_SYNTHETIC_STEPS_ONLY",
+      "cross_task_feedback": "NOT_EVALUATED",
+      "financial_inference": false,
+      "resource_counters": {
+        "arm_count": 2,
+        "candidate_scoring_calls": 36,
+        "candidate_space": 36,
+        "dev_rows_per_panel": 72,
+        "dev_rows_scored_candidates": 2592,
+        "logical_steps": 6,
+        "mature_feedback_events": 6,
+        "missing_feedback_events": 2,
+        "not_matured_feedback_events": 4,
+        "proposal_budget_each_arm": 6,
+        "proposal_slots": 72,
+        "unique_synthetic_dev_panels": 3
+      },
+      "scientific_result": false,
+      "seed": 2026122721,
+      "status": "ENGINEERING_MATURE_FEEDBACK_ONLY"
+    },
+    "run_id": "catalog-sr02_feedback_check_01",
+    "scope": "FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK",
+    "source": "rt-b475816115154a10ca3449aceb69e60a",
+    "source_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+    "spec_sha256": "2bbbf80be92c543aa0ee789f22b5e087de4570286f0746e69e900b619537c020",
+    "state": "COMPLETED",
+    "task_key": "b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010",
+    "ura_binding": {
+      "status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK"
+    },
+    "worker": {
+      "generation": 1,
+      "state": "COMMITTED"
+    }
+  },
+  "batch_first": {
+    "additional_candidates_not_scanned": false,
+    "attempted": 1,
+    "max_tasks": 1,
+    "next_cursor": null,
+    "outcomes": [
+      {
+        "generation": 1,
+        "result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7",
+        "status": "COMMITTED",
+        "task_key": "b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010"
+      }
+    ],
+    "real_market_requests": 0,
+    "real_orders": 0,
+    "scanned": 1,
+    "status": "BOUNDED_RESEARCH_CATALOG_MATURE_FEEDBACK_DRAIN_COMPLETE",
+    "worker_id": "mature-feedback-engineering"
+  },
+  "batch_repeat": {
+    "additional_candidates_not_scanned": false,
+    "attempted": 0,
+    "max_tasks": 1,
+    "next_cursor": null,
+    "outcomes": [],
+    "real_market_requests": 0,
+    "real_orders": 0,
+    "scanned": 0,
+    "status": "BOUNDED_SYNTHETIC_DRAIN_COMPLETE",
+    "worker_id": "mature-feedback-engineering"
+  },
+  "counters": {
+    "arm_count": 2,
+    "candidate_scoring_calls": 36,
+    "candidate_space": 36,
+    "dev_rows_per_panel": 72,
+    "dev_rows_scored_candidates": 2592,
+    "logical_steps": 6,
+    "mature_feedback_events": 6,
+    "missing_feedback_events": 2,
+    "not_matured_feedback_events": 4,
+    "proposal_budget_each_arm": 6,
+    "proposal_slots": 72,
+    "unique_synthetic_dev_panels": 3
+  },
+  "maturity_schedule": [
+    {
+      "origin": 0,
+      "available": 2,
+      "status": "MATURED_EVALUATED"
+    },
+    {
+      "origin": 3,
+      "available": 4,
+      "status": "MATURED_EVALUATED"
+    },
+    {
+      "origin": 2,
+      "available": 5,
+      "status": "MATURED_EVALUATED"
+    },
+    {
+      "origin": 1,
+      "available": null,
+      "status": "MISSING_NO_EVALUATION"
+    },
+    {
+      "origin": 4,
+      "available": 6,
+      "status": "NOT_MATURED_NO_EVALUATION"
+    },
+    {
+      "origin": 5,
+      "available": 7,
+      "status": "NOT_MATURED_NO_EVALUATION"
+    }
+  ],
+  "readout_sha256": "755a888600a95e26cb700f6f798d05734f02ea07f5758165ad496e51166e6ae2"
+}

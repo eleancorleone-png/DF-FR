@@ -107,7 +107,7 @@ def parse(payload: bytes) -> RunSpec:
         raise
     except (ValueError, UnicodeError, RecursionError):
         _fail("INVALID_JSON")
-    if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1'):
+    if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1','df-fr/fixed-catalog-mature-feedback-spec/v0.1'):
         from .research_catalog import parse_obj
         return parse_obj(obj)
     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-research-experiment-spec/v0.1':

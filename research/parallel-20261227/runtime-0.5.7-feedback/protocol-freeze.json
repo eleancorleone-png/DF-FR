@@ -1,0 +1,79 @@
+{
+  "status": "FIXED_LOCAL_ENGINEERING_PROTOCOL_BEFORE_EXECUTION",
+  "profile": {
+    "experiment_id": "SR02_FEEDBACK_CHECK_01",
+    "family": "sr02_mature_feedback_engineering_v1",
+    "scope": "FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK",
+    "seed": 2026122721,
+    "seed_version": "FIXED_FEEDBACK_SEED_V1",
+    "budget_version": "FIXED_MATURITY_BUDGET_V1",
+    "budget": {
+      "logical_steps": 6,
+      "arm_count": 2,
+      "candidate_space": 36,
+      "proposal_budget_each_arm": 6,
+      "proposal_slots": 72,
+      "mature_feedback_events": 6,
+      "missing_feedback_events": 2,
+      "not_matured_feedback_events": 4,
+      "candidate_scoring_calls": 36,
+      "dev_rows_scored_candidates": 2592,
+      "unique_synthetic_dev_panels": 3,
+      "dev_rows_per_panel": 72
+    },
+    "parameters": {
+      "source_protocol_sha256": "4fe31f687f12345941a56a14643a57b51d7722cc4cf504a33802f8ea6a0d3228",
+      "clock": "LOGICAL_SYNTHETIC_STEPS_ONLY"
+    }
+  },
+  "profile_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+  "catalog_sha256": "bbf2d2d4ae68b6371eca5349e6a36e9bf47f3d1508a56d692e10a10d60be2ef4",
+  "source": {
+    "commit": "e4f0d576efddec55c43bd33af2ff8946e6060b28",
+    "run_blob": "ab4601f4f85d272970f0c4f90ab3fdcb9f559aa8",
+    "run_sha256": "61e3b88c113af2ef6a89e656c4e61fbf4f2544abfce15f2138896f8c722aa4f0",
+    "profile_blob": "85fb054b2067a95dc8011d31d1500dfcecb85521",
+    "profile_sha256": "1fbefd68ff6f4b9a8a062d667972c3514c0c3285855f889c98bcb8a99e59c4fe",
+    "asset_id": "URA-X06-SR02-TRANSFER-20261227-1",
+    "asset_content_sha256": "ea309d6d18b4e609c8dc82f0e3e8489037ab7ab3cb8d1f5b5a3ab2a9c5bdc492",
+    "reuse": "posterior formula, floor mixture weights, reset, stable weighted priorities; not original run, no alpha/financial claim"
+  },
+  "source_protocol_sha256": "4fe31f687f12345941a56a14643a57b51d7722cc4cf504a33802f8ea6a0d3228",
+  "family_sha256": "da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287",
+  "family_components_sha256": {
+    "catalog_feedback_protocol.py": "5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7",
+    "catalog_feedback_contract.py": "ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b",
+    "catalog_feedback_family.py": "ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd"
+  },
+  "old_catalog_sha256": "0e51a7f306cc91e19b842d0fa6fb4eb72d64d89ec4f79c1cf4f447644b36a354",
+  "logical_schedule": [
+    2,
+    null,
+    5,
+    4,
+    6,
+    7
+  ],
+  "plants": [
+    15,
+    0,
+    2,
+    30,
+    4,
+    5
+  ],
+  "initial_priors": {
+    "knowledge": [
+      0.1,
+      0.7,
+      0.1,
+      0.1
+    ],
+    "neutral": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+test_actual_result_and_source_bounds (test_feedback_controls.FeedbackControls.test_actual_result_and_source_bounds) ... ok
+test_finite_profile_rejects_scope_budget_seed (test_feedback_controls.FeedbackControls.test_finite_profile_rejects_scope_budget_seed) ... ok
+test_maturity_order_and_binding (test_feedback_controls.FeedbackControls.test_maturity_order_and_binding) ... ok
+test_missing_future_cannot_update_or_score (test_feedback_controls.FeedbackControls.test_missing_future_cannot_update_or_score) ... ok
+test_readback_without_calculation_and_old_compatibility (test_feedback_controls.FeedbackControls.test_readback_without_calculation_and_old_compatibility) ... ok
+test_registry_rejects_and_no_new_effect (test_feedback_controls.FeedbackControls.test_registry_rejects_and_no_new_effect) ... ok
+test_same_update_control_and_proposals (test_feedback_controls.FeedbackControls.test_same_update_control_and_proposals) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.460s
+
+OK

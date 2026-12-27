@@ -1,0 +1,460 @@
+--- a/runtime/README.md
++++ b/runtime/README.md
+@@ -281,3 +281,7 @@
+ ```
+ 
+ Direct freeform task submission/run and research registry admission are refused for this adapter. Claims and results remain scoped to fixed evidence checks; evidence does not set research/prediction/financial qualification and is not automatic URA registration, ESA or authority. Mixed evidence databases label generic task counts/claims rather than pretending every task is synthetic; no-evidence calls retain the old projection scope and labels. Release verification uses the installed offline wheel and only the fixed public evidence packet and already-completed demonstration DB. Optional explicit fixture paths are required in integration tests; no automatic source fetch. Existing A/B/C, model, and account boundaries remain unchanged.
++
++### 0.5.7 bounded mature feedback engineering family (isolated B candidate)
++
++The reviewed data-only catalog adds one explicit synthetic profile, SR02_FEEDBACK_CHECK_01. It reuses the fixed SR02 posterior, floor, reset and proposal-weight formulas (not the original program); two arms differ only in initial prior. Six logical steps, paired priority keys, finite 36-candidate pool, six proposals per arm/step. Only matured observations are scored; receipt binds proposal, synthetic panel digest, logical availability, errors and prior transition. Missing/unmatured observations never score or update. Source is a fixed research-only Git reference, not an executable registry asset. Independent receipt arithmetic checks the schedule and posterior/order from finite stored records without replaying the synthetic DGP; hashes provide local integrity, not author authenticity. Existing task/claim store and catalog CLI reused; no new task pool, strategy search, heldout/OOS, live market/account or capital. This is engineering only, not scientific evidence or a cross-task feedback/production clock validation. Owner v7 fixed 0.5.6 display is not dynamically upgraded.
+--- a/runtime/pyproject.toml
++++ b/runtime/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.6"
++version = "0.5.7"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA and capture metadata)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/runtime/src/df_fr_runtime/__init__.py
++++ b/runtime/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.6"
++__version__ = "0.5.7"
+--- a/runtime/src/df_fr_runtime/contract.py
++++ b/runtime/src/df_fr_runtime/contract.py
+@@ -107,7 +107,7 @@
+         raise
+     except (ValueError, UnicodeError, RecursionError):
+         _fail("INVALID_JSON")
+-    if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1'):
++    if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1','df-fr/fixed-catalog-mature-feedback-spec/v0.1'):
+         from .research_catalog import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-research-experiment-spec/v0.1':
+--- a/runtime/src/df_fr_runtime/research_catalog.py
++++ b/runtime/src/df_fr_runtime/research_catalog.py
+@@ -34,22 +34,35 @@
+ MINI_IMPLEMENTATION_SHA="87ab346f6401185a683943ca2b2035f32e9d7094ad8fde96b01f623252010040"
+ MINI_SEEDS={"SCALE_PRIOR_CHECK_01":2026122711,"SCALE_PRIOR_CHECK_02":2026122712,
+             "SCALE_PRIOR_CHECK_03":2026122713,"SCALE_PRIOR_CHECK_04":2026122714}
++from . import catalog_feedback_protocol as FB
++FB_PINS={'catalog_feedback_protocol.py': '5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7', 'catalog_feedback_contract.py': 'ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b', 'catalog_feedback_family.py': 'ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd'}
++FB_IMPLEMENTATION_SHA="da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287"
+ MAX_CATALOG_BYTES=16384
+ class ResearchCatalogError(ValueError):pass
+ def need(ok,reason):
+     if not ok:raise ResearchCatalogError(reason)
+ def verify_family(family=FAMILY):
+     root=Path(__file__).resolve().parent
+-    need(family in (FAMILY,MINI_FAMILY),"CATALOG_FAMILY_OR_SCOPE")
++    need(family in (FAMILY,MINI_FAMILY,FB.FAMILY),"CATALOG_FAMILY_OR_SCOPE")
+     if family==MINI_FAMILY:
+         need(digest(MINI_PINS)==MINI_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+         pins=MINI_PINS
++    elif family==FB.FAMILY:
++        need(digest(FB_PINS)==FB_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
++        pins=FB_PINS
+     else:pins={"catalog_fixture_family.py":IMPLEMENTATION_SHA}
+     for name,pin in pins.items():
+         with (root/name).open("rb") as f:raw=f.read(65537)
+         need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+ 
+ def profile(p):
++    if type(p) is dict and p.get("family")==FB.FAMILY:
++        _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
++        need(p["experiment_id"]==FB.EXPERIMENT and p["scope"]==FB.SCOPE and type(p["seed"]) is int and p["seed"]==FB.SEED
++             and p["seed_version"]=="FIXED_FEEDBACK_SEED_V1" and p["budget_version"]=="FIXED_MATURITY_BUDGET_V1","CATALOG_FEEDBACK_PROFILE")
++        need(canonical(p["parameters"])==canonical({"source_protocol_sha256":digest(FB.SOURCE),"clock":"LOGICAL_SYNTHETIC_STEPS_ONLY"}),"CATALOG_FEEDBACK_PARAMETERS")
++        need(canonical(p["budget"])==canonical(FB.BUDGET),"CATALOG_BUDGET_MISMATCH")
++        return p
+     if type(p) is dict and p.get("family")==MINI_FAMILY:
+         _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
+         ident=p["experiment_id"]
+@@ -117,12 +130,17 @@
+     manifest_bytes:bytes
+     @property
+     def market_id(self):
++        if self.captured_profile()["family"]==FB.FAMILY:return "SYNTHETIC.MATURE_FEEDBACK_ENGINEERING_ONLY"
+         return "SYNTHETIC.SCALE_PRIOR_ENGINEERING_ONLY" if self.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC.ENGINEERING_CONTRACT_FIXTURE"
+     def captured_profile(self):
+         m=manifest(json.loads(self.manifest_bytes))
+         return find(m,self.experiment_id)
+     def plan(self):
+         out=super().plan()
++        if self.captured_profile()["family"]==FB.FAMILY:
++            return {**out,"schema":"df-fr/fixed-catalog-mature-feedback-plan/v0.1","scope":FB.SCOPE,
++              "adapter":FB.ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
++              "profile_sha256":self.profile_sha256,"family":FB.FAMILY,"scientific_result":False}
+         if self.captured_profile()["family"]==MINI_FAMILY:
+             return {**out,"schema":"df-fr/fixed-catalog-scale-family-plan/v0.1","scope":MINI_SCOPE,
+               "adapter":MINI_ADAPTER,"catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,
+@@ -138,10 +156,10 @@
+     raise ResearchCatalogError("CATALOG_PROFILE_NOT_FOUND")
+ 
+ def obj_for(m,p):
+-    mini=p["family"]==MINI_FAMILY
+-    return {"schema":MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
+-        "branch":"B","scope":MINI_SCOPE if mini else SCOPE,"adapter":MINI_ADAPTER if mini else ADAPTER,
+-        "protocol_sha256":digest(p),"implementation_sha256":MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
++    mini=p["family"]==MINI_FAMILY;feedback=p["family"]==FB.FAMILY
++    return {"schema":FB.SCHEMA if feedback else MINI_SCHEMA if mini else SPEC_SCHEMA,"experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),
++        "branch":"B","scope":FB.SCOPE if feedback else MINI_SCOPE if mini else SCOPE,"adapter":FB.ADAPTER if feedback else MINI_ADAPTER if mini else ADAPTER,
++        "protocol_sha256":digest(p),"implementation_sha256":FB_IMPLEMENTATION_SHA if feedback else MINI_IMPLEMENTATION_SHA if mini else IMPLEMENTATION_SHA,
+         "seed":p["seed"],"seed_version":p["seed_version"],"budget_version":p["budget_version"],"budget_sha256":digest(p["budget"]),
+         "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m}
+ 
+@@ -170,7 +188,7 @@
+         b.experiment_id,b.run_id,b.profile_sha256,b.implementation_sha256,b.budget_sha256)
+ 
+ def wrap(spec,result):
+-    status="COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
++    status="COMPLETED_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK" if spec.captured_profile()["family"]==FB.FAMILY else "COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
+     return {"status":status,**spec.plan(),"result":result,"result_sha256":digest(result)}
+ 
+ def validate_captured(spec):
+@@ -181,6 +199,15 @@
+ def run(spec):
+     # Compute only the bounded built-in family; data cannot choose a module.
+     p=validate_captured(spec)
++    if p["family"]==FB.FAMILY:
++        try:actual=version("numpy")
++        except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
++        need(actual=="2.3.5","NUMPY_PIN")
++        from .catalog_feedback_family import calculate
++        from .catalog_feedback_contract import validate_result
++        result=calculate(p)
++        need(validate_result(p,result),"CATALOG_FEEDBACK_RESULT_CONTRACT")
++        verify_family(FB.FAMILY);return wrap(spec,result)
+     if p["family"]==MINI_FAMILY:
+         try:actual=version("numpy")
+         except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
+@@ -198,6 +225,10 @@
+ def verified_receipt(spec,receipt):
+     try:
+         p=validate_captured(spec)
++        if p["family"]==FB.FAMILY:
++            from .catalog_feedback_contract import validate_result
++            result=receipt["result"]
++            return validate_result(p,result) and canonical(receipt)==canonical(wrap(spec,result))
+         if p["family"]==MINI_FAMILY:
+             from .catalog_scale_family_contract import validate_result
+             result=receipt["result"]
+--- a/runtime/src/df_fr_runtime/batch_worker.py
++++ b/runtime/src/df_fr_runtime/batch_worker.py
+@@ -13,6 +13,7 @@
+ from .research_evidence import EvidenceSpec
+ from .research_experiment import ExperimentSpec
+ from .research_catalog import CatalogSpec,FAMILY as CATALOG_FIXTURE_FAMILY,MINI_FAMILY
++from .catalog_feedback_protocol import FAMILY as FEEDBACK_FAMILY
+ 
+ class BatchError(ValueError):pass
+ 
+@@ -36,7 +37,7 @@
+         # Avoid searching the entire history; deterministic bounded page.
+         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
+                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
+-    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;mini_seen=False;other_seen=False
++    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;mini_seen=False;feedback_seen=False;other_seen=False
+     for (key,) in rows[:64]:
+         if attempted>=max_tasks:break
+         last=key
+@@ -45,7 +46,8 @@
+                 db.execute('BEGIN');spec,state,_=_load(db,key)
+             if isinstance(spec,EvidenceSpec):research_seen=True
+             if isinstance(spec,CatalogSpec):
+-                if spec.captured_profile()["family"]==MINI_FAMILY:mini_seen=True
++                if spec.captured_profile()["family"]==FEEDBACK_FAMILY:feedback_seen=True
++                elif spec.captured_profile()["family"]==MINI_FAMILY:mini_seen=True
+                 else:catalog_seen=True
+             elif isinstance(spec,ExperimentSpec):experiment_seen=True
+             else:other_seen=True
+@@ -64,5 +66,5 @@
+             # Unknown or failed compute is not a success, and a claimed task is
+             # never blindly reclaimed. Retain only structured type, not raw traceback.
+             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
+-    return {'status':'BOUNDED_RESEARCH_CATALOG_SCALE_FAMILY_DRAIN_COMPLETE' if mini_seen and not (catalog_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen or mini_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
++    return {'status':'BOUNDED_RESEARCH_CATALOG_MATURE_FEEDBACK_DRAIN_COMPLETE' if feedback_seen and not (catalog_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_SCALE_FAMILY_DRAIN_COMPLETE' if mini_seen and not (feedback_seen or catalog_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (feedback_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen or mini_seen or feedback_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}
+--- a/runtime/src/df_fr_runtime/projection.py
++++ b/runtime/src/df_fr_runtime/projection.py
+@@ -47,6 +47,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        feedback_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-spec/v0.1'").fetchone()[0]
++        feedback_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK'").fetchone()[0]
+         mini_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-scale-family-spec/v0.1'").fetchone()[0]
+         mini_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_SCALE_PRIOR_ENGINEERING_CHECK'").fetchone()[0]
+         catalog_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-contract-fixture-spec/v0.1'").fetchone()[0]
+@@ -99,6 +101,12 @@
+       'attention':[row('authorization','本运行包真实执行','NOT_AUTHORIZED','scope',status='NOT_ENABLED'),row('registry-state','登记表状态',reg,'registry',status=scoped_status(reg)),row('catalog-state','行情目录状态',cat,'catalog',status=scoped_status(cat)),row('worker-state','计算领取状态表',worker,'worker',status=scoped_status(worker))],
+       'controls':[row('claimed','已领取合成任务',claimed,'worker','项',scoped_status(worker)),row('fenced','已隔离领取',fenced,'worker','项',scoped_status(worker)),row('committed','领取后提交',managed,'worker','项',scoped_status(worker)),row('control-interface','本投影控制权限','READ_ONLY','scope',status='READ_ONLY')]}
+     scope='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL'
++    if feedback_tasks:
++        scope += '_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK'
++        domains['overview'][0]['value']='ENGINEERING_FIXED_MATURE_FEEDBACK_CHECK_ONLY'
++        domains['overview'][2]['label']='已提交任务结果'
++        domains['controls'][0]['label']='已领取任务'
++        domains['research'].append(row('catalog-mature-feedback-engineering-receipts','成熟反馈工程凭证',feedback_receipts,'tasks','项'))
+     if mini_tasks:
+         scope += "_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK"
+         domains["overview"][0]["value"]="ENGINEERING_FIXED_CATALOG_SCALE_PRIOR_CHECK_ONLY"
+@@ -121,8 +129,8 @@
+         domains['overview'][2]['label']='已提交任务结果'
+         domains['controls'][0]['label']='已领取任务'
+         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks))>1:
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status
+@@ -132,7 +140,7 @@
+         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
++        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks or feedback_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+     ura_updates=None
+     if ura_root is not None:
+         from .ura_reference import load,_summary
+--- a/runtime/src/df_fr_runtime/research_projection.py
++++ b/runtime/src/df_fr_runtime/research_projection.py
+@@ -7,6 +7,7 @@
+ from .research_evidence import EvidenceSpec
+ from .research_experiment import ExperimentSpec
+ from .research_catalog import CatalogSpec,MINI_FAMILY
++from .catalog_feedback_protocol import FAMILY as FEEDBACK_FAMILY
+ 
+ # Fixed public result-pack receipt at commit 697fff4d867e167dcf630073eb46754393703b39,
+ # blob 5c83815b907c8ff7f9fdad65897e2a495fc41d97. The aggregate omits replica rows.
+@@ -27,6 +28,7 @@
+ 
+ def kind(spec):
+     if isinstance(spec,CatalogSpec):
++        if spec.captured_profile()["family"]==FEEDBACK_FAMILY:return "SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY"
+         return "SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY" if spec.captured_profile()["family"]==MINI_FAMILY else "SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY"
+     if isinstance(spec,EvidenceSpec):
+         return spec.plan()["source_class"]
+@@ -46,6 +48,8 @@
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
+     if isinstance(spec,CatalogSpec):
++        if spec.captured_profile()["family"]==FEEDBACK_FAMILY:
++            return {"status":"ENGINEERING_MATURE_FEEDBACK_ONLY",**take(r,("seed","resource_counters","scientific_result","financial_inference","clock_scope","cross_task_feedback"))}
+         if spec.captured_profile()["family"]==MINI_FAMILY:
+             return {"status":"ENGINEERING_CALCULATION_ONLY",**take(r,("seed","replicas_per_world","resource_counters",
+                 "scientific_result","financial_inference","joint_scientific_criterion")),
+@@ -90,7 +94,7 @@
+ 
+ def bind_ura(info,updates,manifest_pin):
+     ident=info["experiment_id"]
+-    if info["classification"] in ("SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY","SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY"):
++    if info["classification"] in ("SYNTHETIC_SCALE_FAMILY_ENGINEERING_ONLY","SYNTHETIC_INTEGER_CONTRACT_FIXTURE_ONLY","SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY"):
+         return {"status":"ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK"}
+     if info["receipt_status"]!="VERIFIED_LOCAL_RECEIPT":
+         return {"status":"WAITING_LOCAL_RECEIPT"}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_feedback_protocol.py
+@@ -0,0 +1,33 @@
++"""Frozen local engineering protocol, not a scientific experiment or market clock."""
++FAMILY="sr02_mature_feedback_engineering_v1"
++SCOPE="FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK"
++SCHEMA="df-fr/fixed-catalog-mature-feedback-spec/v0.1"
++ADAPTER="fixed_declarative_mature_feedback_v1"
++EXPERIMENT="SR02_FEEDBACK_CHECK_01"
++SEED=2026122721
++ARMS=("knowledge","neutral")
++INITIAL={"knowledge":[.1,.7,.1,.1],"neutral":[.25,.25,.25,.25]}
++WIDTH=12
++DEV=72
++B=6
++STEPS=6
++ETA=.32
++FLOOR=.2
++RESET=.15
++# (origin, availability): None is explicit missing; >= STEPS is not evaluated.
++DUE=(2,None,5,4,6,7)
++PLANTS=(15,0,2,30,4,5)  # only matured origins generated
++BUDGET={"logical_steps":6,"arm_count":2,"candidate_space":36,"proposal_budget_each_arm":6,
++        "proposal_slots":72,"mature_feedback_events":6,"missing_feedback_events":2,
++        "not_matured_feedback_events":4,"candidate_scoring_calls":36,
++        "dev_rows_scored_candidates":2592,"unique_synthetic_dev_panels":3,"dev_rows_per_panel":72}
++SOURCE={
++ "commit":"e4f0d576efddec55c43bd33af2ff8946e6060b28",
++ "run_blob":"ab4601f4f85d272970f0c4f90ab3fdcb9f559aa8",
++ "run_sha256":"61e3b88c113af2ef6a89e656c4e61fbf4f2544abfce15f2138896f8c722aa4f0",
++ "profile_blob":"85fb054b2067a95dc8011d31d1500dfcecb85521",
++ "profile_sha256":"1fbefd68ff6f4b9a8a062d667972c3514c0c3285855f889c98bcb8a99e59c4fe",
++ "asset_id":"URA-X06-SR02-TRANSFER-20261227-1",
++ "asset_content_sha256":"ea309d6d18b4e609c8dc82f0e3e8489037ab7ab3cb8d1f5b5a3ab2a9c5bdc492",
++ "reuse":"posterior formula, floor mixture weights, reset, stable weighted priorities; not original run, no alpha/financial claim"
++}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_feedback_family.py
+@@ -0,0 +1,77 @@
++"""Pure bounded SR02-derived proposal/update engine with a logical delayed feedback queue."""
++import numpy as np
++from hashlib import sha256
++from .contract import digest
++from . import catalog_feedback_protocol as P
++
++def posterior(prior,ids,errors):
++    # Exact single-replica form of fixed SR02 posterior; missing candidates contribute LR=1.
++    lr=(2*P.ETA)**errors*(2*(1-P.ETA))**(P.DEV-errors)
++    L=np.ones(4)
++    for f in range(3): L[f]+=np.where(ids//P.WIDTH==f,lr-1,0).sum()/P.WIDTH
++    q=prior*L
++    q=q/q.sum()
++    return (1-P.RESET)*q+P.RESET/4
++
++def proposal(prior,keys,step,arm):
++    weights=P.FLOOR+(1-P.FLOOR)*(3*prior[:3]+prior[3])
++    ids=np.argsort(keys/weights.repeat(P.WIDTH),kind='stable')[:P.B]
++    body={"origin_step":step,"arm":arm,"prior":prior.tolist(),"ids":ids.tolist(),
++          "priority_keys":keys.tolist(),"source_protocol_sha256":digest(P.SOURCE)}
++    return {**body,"proposal_sha256":digest(body)}
++
++def source_panel(seed,origin):
++    rng=np.random.default_rng(np.random.SeedSequence([seed,origin,73]))
++    x,y,z=rng.integers(0,2,(3,P.WIDTH,P.DEV),dtype=np.int8)*2-1
++    panel=np.concatenate((x,x*y,z),axis=0)
++    label=(panel[P.PLANTS[origin]]*np.where(rng.random(P.DEV)<P.ETA,-1,1)).astype(np.int8)
++    payload=panel.tobytes(order='C')+label.tobytes(order='C')
++    return panel,label,sha256(payload).hexdigest()
++
++def calculate(profile):
++    if np.__version__!="2.3.5" or profile["seed"]!=P.SEED: raise ValueError("FIXED_FEEDBACK_DEPENDENCY")
++    priors={a:np.array(P.INITIAL[a],dtype=float) for a in P.ARMS}
++    proposed={}; feedback=[]; steps=[]
++    for t in range(P.STEPS):
++        applied=[]
++        # Mature first, then issue next proposal. Late packets are ordered by availability, not origin.
++        for origin,due in enumerate(P.DUE):
++            if due!=t: continue
++            panel,label,panel_sha=source_panel(profile["seed"],origin)
++            for arm in P.ARMS:
++                old=proposed[origin,arm]; ids=np.array(old["ids"],dtype=int)
++                errors=(panel[ids]!=label).sum(1)
++                before=priors[arm].tolist()
++                priors[arm]=posterior(priors[arm],ids,errors)
++                body={"origin_step":origin,"available_step":t,"arm":arm,"status":"MATURED_EVALUATED",
++                      "proposal_sha256":old["proposal_sha256"],"source_panel_sha256":panel_sha,
++                      "dev_errors":errors.tolist(),"prior_before":before,"prior_after":priors[arm].tolist()}
++                event={**body,"feedback_sha256":digest(body)}
++                feedback.append(event);applied.append(event["feedback_sha256"])
++        keys=np.random.default_rng(np.random.SeedSequence([profile["seed"],t,19])).exponential(size=3*P.WIDTH)
++        for arm in P.ARMS: proposed[t,arm]=proposal(priors[arm],keys,t,arm)
++        steps.append({"logical_step":t,"applied_feedback_sha256":applied,
++                      "proposals":[proposed[t,a] for a in P.ARMS]})
++    for origin,due in enumerate(P.DUE):
++        if due is not None and due<P.STEPS: continue
++        for arm in P.ARMS:
++            body={"origin_step":origin,"available_step":due,"arm":arm,
++                   "status":"MISSING_NO_EVALUATION" if due is None else "NOT_MATURED_NO_EVALUATION",
++                   "proposal_sha256":proposed[origin,arm]["proposal_sha256"],"source_panel_sha256":None,
++                   "dev_errors":None,"prior_before":None,"prior_after":None}
++            feedback.append({**body,"feedback_sha256":digest(body)})
++    matured=[x for x in feedback if x["status"]=="MATURED_EVALUATED"]
++    count=sum(len(x["dev_errors"]) for x in matured)
++    resources={"logical_steps":len(steps),"arm_count":len(P.ARMS),"candidate_space":3*P.WIDTH,
++       "proposal_budget_each_arm":P.B,"proposal_slots":sum(len(x["ids"]) for x in proposed.values()),
++       "mature_feedback_events":len(matured),"missing_feedback_events":sum(x["status"]=="MISSING_NO_EVALUATION" for x in feedback),
++       "not_matured_feedback_events":sum(x["status"]=="NOT_MATURED_NO_EVALUATION" for x in feedback),
++       "candidate_scoring_calls":count,"dev_rows_scored_candidates":count*P.DEV,
++       "unique_synthetic_dev_panels":len({x["source_panel_sha256"] for x in matured}),"dev_rows_per_panel":P.DEV}
++    if resources!=P.BUDGET:raise ValueError("FIXED_FEEDBACK_BUDGET")
++    return {"status":"SCOPED_MATURE_FEEDBACK_ENGINEERING_ONLY","seed":profile["seed"],"source":P.SOURCE,
++      "initial_priors":P.INITIAL,"steps":steps,"feedback":feedback,
++      "resource_counters":resources,"scientific_result":False,"financial_inference":False,
++      "joint_scientific_criterion":"NOT_EVALUATED_ENGINEERING_ONLY","real_market_data":False,
++      "real_orders":0,"esa_granted":False,"no_frozen_oos_read":True,
++      "clock_scope":"LOGICAL_SYNTHETIC_STEPS_ONLY","cross_task_feedback":"NOT_EVALUATED"}
+--- /dev/null
++++ b/runtime/src/df_fr_runtime/catalog_feedback_contract.py
+@@ -0,0 +1,79 @@
++"""Independent finite receipt arithmetic; no NumPy, synthetic DGP, or adapter execution."""
++from decimal import Decimal, localcontext
++import math,re
++from .contract import canonical,digest
++from . import catalog_feedback_protocol as P
++
++def need(x):
++    if not x: raise ValueError("FEEDBACK_RESULT_CONTRACT")
++def fields(x,keys): need(type(x) is dict and set(x)==set(keys))
++def integer(x,a,b):return type(x) is int and a<=x<=b
++def hex64(x):return type(x) is str and re.fullmatch('[0-9a-f]{64}',x) is not None
++def close(a,b):return type(a) is list and len(a)==4 and all(type(x) is float and math.isfinite(x) and 0<=x<=1 and abs(x-float(y))<=1e-12 for x,y in zip(a,b)) and abs(sum(a)-1)<=1e-12
++def d(x):return Decimal(str(x))
++
++def update(prior,ids,errors):
++    # Independently calculate finite likelihoods and normalization in Decimal.
++    with localcontext() as ctx:
++        ctx.prec=50
++        likelihood=[Decimal(1)]*4
++        for cid,err in zip(ids,errors):
++            likelihood[cid//P.WIDTH]+=(d(.64)**err*d(1.36)**(P.DEV-err)-1)/P.WIDTH
++        posterior=[d(a)*b for a,b in zip(prior,likelihood)]
++        total=sum(posterior)
++        return [d(.85)*x/total+d(.15)/4 for x in posterior]
++
++def validate_result(profile,r):
++    try:
++        fields(r,("status","seed","source","initial_priors","steps","feedback","resource_counters","scientific_result","financial_inference",
++                  "joint_scientific_criterion","real_market_data","real_orders","esa_granted","no_frozen_oos_read","clock_scope","cross_task_feedback"))
++        need(len(canonical(r))<=65536 and r["status"]=="SCOPED_MATURE_FEEDBACK_ENGINEERING_ONLY" and r["seed"]==profile["seed"]==P.SEED)
++        need(canonical(r["source"])==canonical(P.SOURCE) and canonical(r["initial_priors"])==canonical(P.INITIAL))
++        need(r["scientific_result"] is False and r["financial_inference"] is False and r["real_market_data"] is False and r["esa_granted"] is False and r["no_frozen_oos_read"] is True and type(r["real_orders"]) is int and r["real_orders"]==0)
++        need(r["joint_scientific_criterion"]=="NOT_EVALUATED_ENGINEERING_ONLY" and r["clock_scope"]=="LOGICAL_SYNTHETIC_STEPS_ONLY" and r["cross_task_feedback"]=="NOT_EVALUATED")
++        need(canonical(r["resource_counters"])==canonical(P.BUDGET)==canonical(profile["budget"]))
++        steps=r["steps"];fb=r["feedback"];need(type(steps) is list and len(steps)==P.STEPS and type(fb) is list and len(fb)==P.STEPS*2)
++        feedback={};proposals={};prior={a:P.INITIAL[a] for a in P.ARMS}
++        mature_order=[(origin,arm) for t in range(P.STEPS) for origin,due in enumerate(P.DUE) if due==t for arm in P.ARMS]
++        other_order=[(origin,a) for origin,due in enumerate(P.DUE) if due is None or due>=P.STEPS for a in P.ARMS]
++        for event,identity in zip(fb,mature_order+other_order):
++            fields(event,("origin_step","available_step","arm","status","proposal_sha256","source_panel_sha256","dev_errors","prior_before","prior_after","feedback_sha256"))
++            origin,arm=identity;need(event["origin_step"]==origin and event["arm"]==arm and event["available_step"]==P.DUE[origin])
++            need(digest({k:v for k,v in event.items() if k!="feedback_sha256"})==event["feedback_sha256"])
++            feedback[identity]=event
++        need(len(feedback)==P.STEPS*2)
++        for t,step in enumerate(steps):
++            fields(step,("logical_step","applied_feedback_sha256","proposals"));need(step["logical_step"]==t)
++            applied=[]
++            for origin,due in enumerate(P.DUE):
++                if due!=t:continue
++                shared=None
++                for arm in P.ARMS:
++                    event=feedback[origin,arm];p=proposals[origin,arm]
++                    need(event["status"]=="MATURED_EVALUATED" and event["proposal_sha256"]==p["proposal_sha256"] and hex64(event["source_panel_sha256"]))
++                    if shared is None:shared=event["source_panel_sha256"]
++                    else:need(shared==event["source_panel_sha256"])
++                    errs=event["dev_errors"];need(type(errs) is list and len(errs)==P.B and all(integer(x,0,P.DEV) for x in errs))
++                    need(close(event["prior_before"],prior[arm]) and close(event["prior_after"],update(prior[arm],p["ids"],errs)))
++                    prior[arm]=event["prior_after"];applied.append(event["feedback_sha256"])
++            need(applied==step["applied_feedback_sha256"] and type(step["proposals"]) is list and len(step["proposals"])==2)
++            common=None
++            for arm,pr in zip(P.ARMS,step["proposals"]):
++                fields(pr,("origin_step","arm","prior","ids","priority_keys","source_protocol_sha256","proposal_sha256"))
++                need(pr["origin_step"]==t and pr["arm"]==arm and close(pr["prior"],prior[arm]) and pr["source_protocol_sha256"]==digest(P.SOURCE))
++                need(digest({k:v for k,v in pr.items() if k!="proposal_sha256"})==pr["proposal_sha256"])
++                keys=pr["priority_keys"];need(type(keys) is list and len(keys)==3*P.WIDTH and all(type(x) is float and math.isfinite(x) and x>0 for x in keys))
++                if common is None:common=keys
++                else:need(common==keys)
++                with localcontext() as ctx:
++                    ctx.prec=50
++                    weights=[d(.2)+d(.8)*(3*d(prior[arm][f])+d(prior[arm][3])) for f in range(3)]
++                    expected=sorted(range(3*P.WIDTH),key=lambda i:(d(keys[i])/weights[i//P.WIDTH],i))[:P.B]
++                need(type(pr["ids"]) is list and all(integer(i,0,3*P.WIDTH-1) for i in pr["ids"]) and pr["ids"]==expected)
++                proposals[t,arm]=pr
++        for origin,arm in other_order:
++            e=feedback[origin,arm]
++            need(e["status"]==("MISSING_NO_EVALUATION" if P.DUE[origin] is None else "NOT_MATURED_NO_EVALUATION") and e["proposal_sha256"]==proposals[origin,arm]["proposal_sha256"])
++            need(all(e[k] is None for k in ("source_panel_sha256","dev_errors","prior_before","prior_after")))
++        return True
++    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,RecursionError):return False

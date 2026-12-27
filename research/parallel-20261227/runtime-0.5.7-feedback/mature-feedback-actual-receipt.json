@@ -1,0 +1,286 @@
+{
+  "status": "PASS_SCOPED_LOCAL_MATURE_FEEDBACK_ENGINEERING_ONCE__CROSS_TASK_LIVE_FEEDBACK_HOLD",
+  "runtime_base": "0.5.6",
+  "runtime_candidate": "0.5.7",
+  "catalog_candidate": "0.6.0",
+  "frozen_protocol": {
+    "status": "FIXED_LOCAL_ENGINEERING_PROTOCOL_BEFORE_EXECUTION",
+    "profile": {
+      "experiment_id": "SR02_FEEDBACK_CHECK_01",
+      "family": "sr02_mature_feedback_engineering_v1",
+      "scope": "FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK",
+      "seed": 2026122721,
+      "seed_version": "FIXED_FEEDBACK_SEED_V1",
+      "budget_version": "FIXED_MATURITY_BUDGET_V1",
+      "budget": {
+        "logical_steps": 6,
+        "arm_count": 2,
+        "candidate_space": 36,
+        "proposal_budget_each_arm": 6,
+        "proposal_slots": 72,
+        "mature_feedback_events": 6,
+        "missing_feedback_events": 2,
+        "not_matured_feedback_events": 4,
+        "candidate_scoring_calls": 36,
+        "dev_rows_scored_candidates": 2592,
+        "unique_synthetic_dev_panels": 3,
+        "dev_rows_per_panel": 72
+      },
+      "parameters": {
+        "source_protocol_sha256": "4fe31f687f12345941a56a14643a57b51d7722cc4cf504a33802f8ea6a0d3228",
+        "clock": "LOGICAL_SYNTHETIC_STEPS_ONLY"
+      }
+    },
+    "profile_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+    "catalog_sha256": "bbf2d2d4ae68b6371eca5349e6a36e9bf47f3d1508a56d692e10a10d60be2ef4",
+    "source": {
+      "commit": "e4f0d576efddec55c43bd33af2ff8946e6060b28",
+      "run_blob": "ab4601f4f85d272970f0c4f90ab3fdcb9f559aa8",
+      "run_sha256": "61e3b88c113af2ef6a89e656c4e61fbf4f2544abfce15f2138896f8c722aa4f0",
+      "profile_blob": "85fb054b2067a95dc8011d31d1500dfcecb85521",
+      "profile_sha256": "1fbefd68ff6f4b9a8a062d667972c3514c0c3285855f889c98bcb8a99e59c4fe",
+      "asset_id": "URA-X06-SR02-TRANSFER-20261227-1",
+      "asset_content_sha256": "ea309d6d18b4e609c8dc82f0e3e8489037ab7ab3cb8d1f5b5a3ab2a9c5bdc492",
+      "reuse": "posterior formula, floor mixture weights, reset, stable weighted priorities; not original run, no alpha/financial claim"
+    },
+    "source_protocol_sha256": "4fe31f687f12345941a56a14643a57b51d7722cc4cf504a33802f8ea6a0d3228",
+    "family_sha256": "da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287",
+    "family_components_sha256": {
+      "catalog_feedback_protocol.py": "5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7",
+      "catalog_feedback_contract.py": "ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b",
+      "catalog_feedback_family.py": "ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd"
+    },
+    "old_catalog_sha256": "0e51a7f306cc91e19b842d0fa6fb4eb72d64d89ec4f79c1cf4f447644b36a354",
+    "logical_schedule": [
+      2,
+      null,
+      5,
+      4,
+      6,
+      7
+    ],
+    "plants": [
+      15,
+      0,
+      2,
+      30,
+      4,
+      5
+    ],
+    "initial_priors": {
+      "knowledge": [
+        0.1,
+        0.7,
+        0.1,
+        0.1
+      ],
+      "neutral": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "execution": {
+    "status": "PASS_ACTUAL_ONCE_LOCAL_ENGINEERING",
+    "task_key": "b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010",
+    "result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7",
+    "old_db_sha256_before_after": "c00b23419a8fe53b80293febe462480feafbf579494edca0886d91fce2779b80",
+    "old_counts": {
+      "tasks": 3,
+      "receipts": 3,
+      "fixture_worker_claims": 3,
+      "research_assets": 0
+    },
+    "new_counts": {
+      "tasks": 4,
+      "receipts": 4,
+      "fixture_worker_claims": 4,
+      "research_assets": 0
+    },
+    "old_history_exact": true,
+    "new_projection_detail": {
+      "branch": "B",
+      "catalog_release": "0.6.0",
+      "catalog_sha256": "bbf2d2d4ae68b6371eca5349e6a36e9bf47f3d1508a56d692e10a10d60be2ef4",
+      "classification": "SYNTHETIC_MATURE_FEEDBACK_ENGINEERING_ONLY",
+      "decision_eligible": false,
+      "esa_granted": false,
+      "experiment_id": "SR02_FEEDBACK_CHECK_01",
+      "formal_acceptance": "NOT_ESTABLISHED",
+      "implementation_sha256": "da41cb07b43c455097c287340f3f5028f1579b2eba7cffaa31d7baa311c85287",
+      "limits": [
+        "local task/receipt identity and bounded internal consistency, not provenance against hostile storage",
+        "read-only projection; no market access, synthetic research or search execution by this read",
+        "engineering fixture/check only; no scientific or financial inference"
+      ],
+      "profile_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+      "protocol_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+      "qualification": "NOT_EVALUATED",
+      "real_execution_authorized": false,
+      "real_orders": 0,
+      "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+      "result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7",
+      "result_summary": {
+        "clock_scope": "LOGICAL_SYNTHETIC_STEPS_ONLY",
+        "cross_task_feedback": "NOT_EVALUATED",
+        "financial_inference": false,
+        "resource_counters": {
+          "arm_count": 2,
+          "candidate_scoring_calls": 36,
+          "candidate_space": 36,
+          "dev_rows_per_panel": 72,
+          "dev_rows_scored_candidates": 2592,
+          "logical_steps": 6,
+          "mature_feedback_events": 6,
+          "missing_feedback_events": 2,
+          "not_matured_feedback_events": 4,
+          "proposal_budget_each_arm": 6,
+          "proposal_slots": 72,
+          "unique_synthetic_dev_panels": 3
+        },
+        "scientific_result": false,
+        "seed": 2026122721,
+        "status": "ENGINEERING_MATURE_FEEDBACK_ONLY"
+      },
+      "run_id": "catalog-sr02_feedback_check_01",
+      "scope": "FIXED_DECLARATIVE_MATURE_FEEDBACK_ENGINEERING_CHECK",
+      "source": "rt-b475816115154a10ca3449aceb69e60a",
+      "source_sha256": "5c06f55ae3b5f745810df791dc90dfac06b08c489be51490ac826bdbf9236e28",
+      "spec_sha256": "2bbbf80be92c543aa0ee789f22b5e087de4570286f0746e69e900b619537c020",
+      "state": "COMPLETED",
+      "task_key": "b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010",
+      "ura_binding": {
+        "status": "ENGINEERING_ONLY_NO_URA_EVIDENCE_LINK"
+      },
+      "worker": {
+        "generation": 1,
+        "state": "COMMITTED"
+      }
+    },
+    "batch_first": {
+      "additional_candidates_not_scanned": false,
+      "attempted": 1,
+      "max_tasks": 1,
+      "next_cursor": null,
+      "outcomes": [
+        {
+          "generation": 1,
+          "result_sha256": "8acafa050ee84cc7711c48d38f8c9566035b30cd182fc3e3d799f378ff69efc7",
+          "status": "COMMITTED",
+          "task_key": "b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010"
+        }
+      ],
+      "real_market_requests": 0,
+      "real_orders": 0,
+      "scanned": 1,
+      "status": "BOUNDED_RESEARCH_CATALOG_MATURE_FEEDBACK_DRAIN_COMPLETE",
+      "worker_id": "mature-feedback-engineering"
+    },
+    "batch_repeat": {
+      "additional_candidates_not_scanned": false,
+      "attempted": 0,
+      "max_tasks": 1,
+      "next_cursor": null,
+      "outcomes": [],
+      "real_market_requests": 0,
+      "real_orders": 0,
+      "scanned": 0,
+      "status": "BOUNDED_SYNTHETIC_DRAIN_COMPLETE",
+      "worker_id": "mature-feedback-engineering"
+    },
+    "counters": {
+      "arm_count": 2,
+      "candidate_scoring_calls": 36,
+      "candidate_space": 36,
+      "dev_rows_per_panel": 72,
+      "dev_rows_scored_candidates": 2592,
+      "logical_steps": 6,
+      "mature_feedback_events": 6,
+      "missing_feedback_events": 2,
+      "not_matured_feedback_events": 4,
+      "proposal_budget_each_arm": 6,
+      "proposal_slots": 72,
+      "unique_synthetic_dev_panels": 3
+    },
+    "maturity_schedule": [
+      {
+        "origin": 0,
+        "available": 2,
+        "status": "MATURED_EVALUATED"
+      },
+      {
+        "origin": 3,
+        "available": 4,
+        "status": "MATURED_EVALUATED"
+      },
+      {
+        "origin": 2,
+        "available": 5,
+        "status": "MATURED_EVALUATED"
+      },
+      {
+        "origin": 1,
+        "available": null,
+        "status": "MISSING_NO_EVALUATION"
+      },
+      {
+        "origin": 4,
+        "available": 6,
+        "status": "NOT_MATURED_NO_EVALUATION"
+      },
+      {
+        "origin": 5,
+        "available": 7,
+        "status": "NOT_MATURED_NO_EVALUATION"
+      }
+    ],
+    "readout_sha256": "755a888600a95e26cb700f6f798d05734f02ea07f5758165ad496e51166e6ae2"
+  },
+  "actual_tests": {
+    "methods": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "wall_seconds_unittest": 0.46,
+    "missing_future_mutations": 18,
+    "maturity_binding_mutations": 7,
+    "proposal_mutations": 5,
+    "readback_calculation_sentinel_not_called": true,
+    "old_archived_evidence_and_knowledge_receipts_read_only": true,
+    "registry_rejected_unchanged_copy": true
+  },
+  "installation": {
+    "offline": true,
+    "numpy": "2.3.5",
+    "wheel_sha256": {
+      "df_fr_runtime-0.5.7-py3-none-any.whl": "7ac32e8e09079914227c07deccd7bc33669aefedde0e5fce57dc7ab66bac26d2",
+      "df_fr_fixed_research_catalog-0.6.0-py3-none-any.whl": "a208e1a3ba95d09f38f154bedb538e2425847bce6a38d90d1827dbccc88dfa6d"
+    },
+    "wheel_sizes": {
+      "df_fr_runtime-0.5.7-py3-none-any.whl": 99350,
+      "df_fr_fixed_research_catalog-0.6.0-py3-none-any.whl": 2212
+    }
+  },
+  "artifact_sha256": {
+    "protocol-freeze.json": "bf76247db40bcd3a66ff75bd3ce903006cd0ae8cff134634b3126279df65e017",
+    "runtime-migration.patch": "943bc318c5243d939e6afd21876c613993c5e25e58cbbc2420c945fe587f3f62",
+    "feedback-result.json": "755a888600a95e26cb700f6f798d05734f02ea07f5758165ad496e51166e6ae2",
+    "execute-summary.json": "7b2106cfc45899f1b002dd469f22138d2d292587763323de6026f5d4f94cde9d",
+    "execute_once.py": "f6e85149fbdd2d33f2588e5e346d201873e3b8e9fd279c76b978ceccf7a62bdc",
+    "actual-commands.jsonl": "5fd0d3e774fae6e03f8cb678af62a5eaf23fbe5c526b1cdab8af71d331628532",
+    "test_feedback_controls.py": "172b17dc5432fad6efc2f0fc7a237b96810610bb86c888300a75ee56214e7e4a",
+    "tests-actual.txt": "c3f79bebfe84ffe257dbc81ba82a34a246415162334445fca3cae54fb7c604d7",
+    "build-log.txt": "6c45fad24cc0c0c9e4ec4cb1084942b13b9c60f5eb8e5e98b97fdbd90b1f537b",
+    "catalog-build/pyproject.toml": "c3fc70762a286ffcf41da4d368635a86aebf3caf41950d0484125f3188ed455c",
+    "catalog-build/src/df_fr_fixed_research_catalog/catalog.json": "bbf2d2d4ae68b6371eca5349e6a36e9bf47f3d1508a56d692e10a10d60be2ef4"
+  },
+  "limits": [
+    "Only finite artificial dev observations with logic step clock; no heldout score, scientific effect or financial inference. SR02 original paper/run not executed or imported, extracted reviewed likelihood and proposal math only. Missing and not matured deliberately unscored.",
+    "Both arms use identical formula, paired priority keys and synthetic panel per matured origin; current prior updated in availability order, not a proven delayed Bayesian financial model.",
+    "Result oracle independently calculates posterior and sorted priorities from recorded integer errors/keys, checks maturity and proposal/feedback hashes; no DGP rerun. Panel digest and errors are internally bound, not separately authenticated source data; actual result distinct panel count independently checked; no genuine market availability claim.",
+    "Single durable task commit within a copied existing task store. Cross-task feedback persistence, cross-node uniqueness, external feedback identity, production scheduling, actual persistent host and updated Owner Site sync remain HOLD.",
+    "No real market requests, real orders, raw or frozen OOS reads, no registry/ESA/qualification or real execution authority, no charges, no changes to original machine or source DB, no network. Runtime source patch verified git apply --check exit0 against original 0.5.6 source; GitHub write not undertaken by seat."
+  ]
+}

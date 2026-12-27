@@ -1,0 +1,21 @@
+Processing ./runtime
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing ./catalog-build
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: df-fr-runtime, df-fr-fixed-research-catalog
+  Building wheel for df-fr-runtime (pyproject.toml): started
+  Building wheel for df-fr-runtime (pyproject.toml): finished with status 'done'
+  Created wheel for df-fr-runtime: filename=df_fr_runtime-0.5.7-py3-none-any.whl size=99350 sha256=7ac32e8e09079914227c07deccd7bc33669aefedde0e5fce57dc7ab66bac26d2
+  Stored in directory: /tmp/pip-ephem-wheel-cache-9d7w7tcv/wheels/d2/10/ee/25989b88f28ecb649874fa534e65e2a609d5202cae639ce1a1
+  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): started
+  Building wheel for df-fr-fixed-research-catalog (pyproject.toml): finished with status 'done'
+  Created wheel for df-fr-fixed-research-catalog: filename=df_fr_fixed_research_catalog-0.6.0-py3-none-any.whl size=2212 sha256=a208e1a3ba95d09f38f154bedb538e2425847bce6a38d90d1827dbccc88dfa6d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-9d7w7tcv/wheels/a2/9e/f7/c540e146f401673b0db9ad7822ec7bc87a1d75f8fbcf8c96de
+Successfully built df-fr-runtime df-fr-fixed-research-catalog
+Processing ./wheelhouse/df_fr_fixed_research_catalog-0.6.0-py3-none-any.whl
+Processing ./wheelhouse/df_fr_runtime-0.5.7-py3-none-any.whl
+Installing collected packages: df-fr-runtime, df-fr-fixed-research-catalog
+
+Successfully installed df-fr-fixed-research-catalog-0.6.0 df-fr-runtime-0.5.7

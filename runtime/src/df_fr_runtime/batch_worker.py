@@ -13,6 +13,7 @@ from .fast_contract import FastSpec
 from .research_evidence import EvidenceSpec
 from .research_experiment import ExperimentSpec
 from .research_catalog import CatalogSpec,FAMILY as CATALOG_FIXTURE_FAMILY,MINI_FAMILY
+from .catalog_feedback_protocol import FAMILY as FEEDBACK_FAMILY
 
 class BatchError(ValueError):pass
 
@@ -36,7 +37,7 @@ def run(path,worker_id,max_tasks,after=None):
         # Avoid searching the entire history; deterministic bounded page.
         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
-    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;mini_seen=False;other_seen=False
+    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;mini_seen=False;feedback_seen=False;other_seen=False
     for (key,) in rows[:64]:
         if attempted>=max_tasks:break
         last=key
@@ -45,7 +46,8 @@ def run(path,worker_id,max_tasks,after=None):
                 db.execute('BEGIN');spec,state,_=_load(db,key)
             if isinstance(spec,EvidenceSpec):research_seen=True
             if isinstance(spec,CatalogSpec):
-                if spec.captured_profile()["family"]==MINI_FAMILY:mini_seen=True
+                if spec.captured_profile()["family"]==FEEDBACK_FAMILY:feedback_seen=True
+                elif spec.captured_profile()["family"]==MINI_FAMILY:mini_seen=True
                 else:catalog_seen=True
             elif isinstance(spec,ExperimentSpec):experiment_seen=True
             else:other_seen=True
@@ -64,5 +66,5 @@ def run(path,worker_id,max_tasks,after=None):
             # Unknown or failed compute is not a success, and a claimed task is
             # never blindly reclaimed. Retain only structured type, not raw traceback.
             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
-    return {'status':'BOUNDED_RESEARCH_CATALOG_SCALE_FAMILY_DRAIN_COMPLETE' if mini_seen and not (catalog_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen or mini_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+    return {'status':'BOUNDED_RESEARCH_CATALOG_MATURE_FEEDBACK_DRAIN_COMPLETE' if feedback_seen and not (catalog_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_SCALE_FAMILY_DRAIN_COMPLETE' if mini_seen and not (feedback_seen or catalog_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (feedback_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen or mini_seen or feedback_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}
