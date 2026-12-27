@@ -1,0 +1,80 @@
+{
+  "schema": "DF_FR_CONDITIONAL_SCOPE_SYNTHETIC_FREEZE_V1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "code_sha256": "8ba85c31e91a96816092a5256eb6d921d66ad465665987e869f699cac57e50bd",
+  "numpy_version": "2.3.5",
+  "scope": "isolated pure synthetic evidence construct validity, one fixed abstract candidate, no real market, search/deployment, eligibility or OOS; existing formal qualification unchanged",
+  "owner_direction_commit": "bf083f0c6f5471ec927777ace10a737e6f0d62b2",
+  "prior_refs": [
+    "MSC02 0986e5b7a224ac5b85bb659bae4239a4d1fad0ec",
+    "MSC03 bf8e24f9c3218c753a58c9147ee018466b19499a",
+    "FSR05 9ca2e3393b98ef33ee5998e3c9811c4db4623876 (blob)",
+    "BSR01–03 0e2ebd44b570e05890aec64ca94d8884717f63ab",
+    "R31 e843bac1f12f1a378fc275be9b4a6851fce0485a",
+    "X06a eval audit ef39abad2e6a126b5d5411dc743d26541ff0d182"
+  ],
+  "parameters": {
+    "replicas_per_world": 256,
+    "qualification_blocks": 256,
+    "independent_review_blocks": 256,
+    "paired_observed_label_opportunities_per_block": 4,
+    "balanced_observed_labels": true,
+    "seed": 2026122702,
+    "worlds": [
+      [
+        "NARROW",
+        4,
+        -4,
+        0.9
+      ],
+      [
+        "UNIDENTIFIABLE",
+        4,
+        -4,
+        0.5
+      ],
+      [
+        "GLOBAL_POSITIVE",
+        8,
+        -2,
+        0.9
+      ],
+      [
+        "NULL",
+        0,
+        0,
+        0.9
+      ]
+    ],
+    "state_generation": "per opportunity latent=observed label with q, else opposite; label known before score; oracle latent only to construct outcome and post-gate classify",
+    "utility": "synthetic gain if latent1 else loss, minus fixed per-episode cost1, plus independently drawn fair +/-1 block common shock and fair +/-1 individual shock; cash=0; known bounded range [-7,9]",
+    "evidence_scopes": [
+      "global all episodes",
+      "frozen_observed_1",
+      "wrong_observed_0",
+      "random_half independent pre-score-independent pick per pair; no score selection"
+    ],
+    "claim_threshold": 0.25,
+    "family_alpha": 0.05,
+    "per_scope_alpha": 0.0125,
+    "qualification": "one-sided Hoeffding bound using independent block averages and fixed range16, admit only if lower>0.25; no review feedback or re-selection",
+    "review": "independent seeded blocks same DGP, report observed scope score and disagreement; not new qualification",
+    "primary_pattern": "narrow predeclared scope admission>=80%; global positive valid aggregate with hypothetical overbroad blanket label permission>=80%; null and unidentifiable any false scope claim<=5%; descriptive finite synthetic pattern not real scientific proof or product requirement",
+    "random_scope_selection": "each pair independent choice drawn prior to latent, shared shock and score; exactly4 of8 per block",
+    "review_error": "review mean minus analytic scope mean descriptive",
+    "cash_reference": 0,
+    "block_checks": "qual/review shape256 and all means bounded [-7,9]"
+  },
+  "scope_semantics": [
+    "false claim means admitted scope whose known mean <=.25; missed means declined scope whose known mean >.25",
+    "global-positive global claim is valid aggregate mean evidence; inferring both observed labels eligible is scope extrapolation, not same statistical false claim",
+    "random_half expected coverage/below-margin fraction is diagnostic not state-specific qualification",
+    "shared blocks pair scopes but do not assume independent scopes; Bonferroni union control",
+    "no state-fitting or latent recovery, candidate generation, portfolio, switching or trading; no Stage A frozen data; no new fee/governance"
+  ],
+  "execution": "explicit pinned --execute --freeze --freeze-sha256 --output fresh after controller fixed commit; default structure only",
+  "no_real_market": true,
+  "real_orders": 0,
+  "esa_granted": false,
+  "no_frozen_OOS_read": true
+}
