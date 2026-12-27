@@ -1,0 +1,40 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_ACTUAL_HISTORICAL_DESCRIPTION_UNRESOLVED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "c38ab363318be47ad2078e08a74bbd64b026280d",
+  "experiment_id": "X01",
+  "base_assets": [
+    "URA-FSR01-1",
+    "URA-FSR01-2",
+    "URA-FSR01-3",
+    "URA-FSR02-1",
+    "URA-FSR02-2",
+    "URA-FSR02-3",
+    "URA-FSR03-1",
+    "URA-BSR02-1",
+    "URA-FSR02-4",
+    "URA-FSR03-3",
+    "URA-FSR01-4",
+    "URA-FSR02-5"
+  ],
+  "new_asset_id": "URA-X01A-20261227-1",
+  "new_asset_content_hash": "83bf1c350443e9ac1bf958446fcfa515254f08bb67c80499b864ec8c77d5f5b4",
+  "new_source_result_ref": "git:blob:c4eb595057557a1f453a56f4cddba21f6178fbb9",
+  "raw_result_sha256": "c35da70f9fb7b40e555f9ff6791a758b6dd779b5f66131a8f558b94b8297763e",
+  "new_evidence_role": "actual_development_descriptive_observation_research_only",
+  "source_attribution": "Binance Vision https://data.binance.vision/, derived aggregate CC BY-NC-SA 4.0; no raw price, m, or individual forecasts",
+  "disposition": "Point estimate worse; all intervals include zero, predeclared support/reversal neither met; one fixed no-fitting rule; no actual causal or independent validation.",
+  "retained_gaps": [
+    "new lawful independent mature targets and actual source availability",
+    "other feature mechanisms, genuine market-causal interpretation and execution qualification"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "Independent read-only source/freeze and aggregate hashes, scope/counts, paired arithmetic and fixed interval classification verified; no raw input or experiment rerun."
+}
