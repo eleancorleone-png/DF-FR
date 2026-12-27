@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_ECB_CLOCK_DESCRIPTION_V1",
+  "status": "FROZEN_BEFORE_ACQUISITION",
+  "source_sha256": "d3caea6148d666bed7fcd47484834f6893b91e12a0e18a6df038a9b3837fca0b",
+  "numpy": "2.3.5",
+  "source_request": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP.EUR.SP00.A?startPeriod=2017-01-01&endPeriod=2022-12-31&format=csvdata",
+  "scope": "ECB official daily reference rates USD/JPY/GBP per EUR, not execution; old history prior exposure and first availability/vintage UNKNOWN; no crypto frozen data, no strategy, no training, no trading. Raw unmodified private, publish only explicitly DF-FR-derived aggregates with attribution.",
+  "protocol": {
+    "dates": "2017–19 calibrate, 2020–22 descriptive historical endpoint; each currency uses consecutive actual observations, no forward-fill or inferred missing market day",
+    "metrics": "absolute log change and same move/sqrt(calendar gap days) as counterfactual descriptive normalization; fixed each currency/metric q75 linear calibration, high >= threshold; separate 1 and 2+ days",
+    "primary": "signed difference pooled 2+ versus 1-day disagreement fractions, |difference|>=.05 descriptive flag, not formal hypothesis significance or qualification",
+    "secondary": "per year/currency group counts and rates; shared/union dates and common same-gap, no claim independent markets. No raw prices/thresholds/labels published."
+  },
+  "references": [
+    "https://www.ecb.europa.eu/stats/accessing-our-data/html/index.en.html",
+    "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "https://www.ecb.europa.eu/press/pr/date/2015/html/pr151207.ga.html",
+    "https://www.ecb.europa.eu/stats/pdf/exchange/Frameworkfortheeuroforeignexchangereferencerates.en.pdf"
+  ],
+  "limits": [
+    "source must be exactly three series with allowed dates; no extra download, access failure stop",
+    "2015 public announcement scheduled ~16CET; actual historical timestamps/vintages not known, updated framework not assumed historical exact",
+    "original metadata unchanged, only source-attributed derived aggregate. No usage as transaction or benchmark."
+  ]
+}
