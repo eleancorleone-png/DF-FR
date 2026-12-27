@@ -1,0 +1,193 @@
+{
+  "schema": "df-fr/c0-observer-fresh-install-receipt/v0.1",
+  "source_commit": "af58f50430a8b7d0722e74d2115e280d34df503f",
+  "observer_sha256": "f04d18eb1e69e822a40fd6ea33635c14bcc6c5ed89267850d11c5f38bf8484fc",
+  "test_sha256": "f3be51556ab055aa9c90229fa90eecef6a1d567d3a3d44c8c128c45b5655695a",
+  "actual_setup": {
+    "existing_wheel_sha256": "4fd2dd13c915288e08d9e83a62b00c270415a373029a012417aed9eff9553877",
+    "wheel_scope": "exact existing C0 artifact installed in a new separate venv; no rebuild or new dependency",
+    "pip_install_exit": 0,
+    "python": "3.12.16",
+    "metadata_version": "0.1.0",
+    "package_identity": "fresh isolated venv; importlib metadata check with -I and -B",
+    "note": "fixed test script statically prints old scope and new_install=false; retained these literal fields. Actual root setup installed old fixed wheel separately; candidate executed from actual copied source, not newly packaged observer or production service."
+  },
+  "actual_test_exit": 0,
+  "actual_result": {
+    "actual_fresh_venv_installed_separately": true,
+    "calls": [
+      {
+        "effect": null,
+        "exit": 0,
+        "label": "legacy",
+        "sha256": "cb110ff4f1393ee59457cf16b2260dc6daf5efb4956d3545d12d44bcad822093",
+        "status": "RECONCILED_PARTITIONS_ONLY"
+      },
+      {
+        "effect": null,
+        "exit": 0,
+        "label": "new-default",
+        "sha256": "cb110ff4f1393ee59457cf16b2260dc6daf5efb4956d3545d12d44bcad822093",
+        "status": "RECONCILED_PARTITIONS_ONLY"
+      },
+      {
+        "effect": {
+          "execution_authorized": false,
+          "execution_state": "UNKNOWN",
+          "external_dispatches": 0,
+          "observations": {
+            "available_paper_ticks": 949,
+            "balanced_by_unit": {
+              "COUPON": 0,
+              "PAPER": 0,
+              "STAMP": 0
+            },
+            "cash_paper_ticks": 949,
+            "fee_paper_ticks": 1,
+            "holding_coupon_ticks": 2,
+            "ledger_events": 2,
+            "posting_rows": 9,
+            "remaining_coupon_ticks": 0,
+            "reserve_paper_ticks": 0,
+            "source_facts": 5
+          },
+          "observer_elapsed_ms": 223,
+          "observer_process_alive": "UNKNOWN",
+          "observer_read_at": "2026-12-27T13:14:39.734891+00:00",
+          "observer_state": "SAMPLE_COMPLETED_ONLY",
+          "real_funds": false,
+          "real_orders": 0,
+          "reconcile_scope": "RECONCILED_FIXED_PROFILE_ONLY",
+          "sample_age_seconds": 0.00003,
+          "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+          "snapshot_boundary": "CLOSED_LOCAL_FIXED_SYNTHETIC_DB",
+          "source_archive_ref": "fd912c579a02384c257b7ca369502c7bc147a7a2",
+          "source_currentness": "UNKNOWN",
+          "source_fact_time": "UNKNOWN",
+          "source_sha256": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+          "source_version": "0.1.0",
+          "status": "CONSISTENT_SCOPED"
+        },
+        "exit": 0,
+        "label": "sample1",
+        "sha256": "708e6494a5f8cae1c9bcbc72df02c087c4dee464edeae28b2ee6f6dded0470e8",
+        "status": "RECONCILED_PARTITIONS_ONLY"
+      },
+      {
+        "effect": {
+          "execution_authorized": false,
+          "execution_state": "UNKNOWN",
+          "external_dispatches": 0,
+          "observations": {
+            "available_paper_ticks": 949,
+            "balanced_by_unit": {
+              "COUPON": 0,
+              "PAPER": 0,
+              "STAMP": 0
+            },
+            "cash_paper_ticks": 949,
+            "fee_paper_ticks": 1,
+            "holding_coupon_ticks": 2,
+            "ledger_events": 2,
+            "posting_rows": 9,
+            "remaining_coupon_ticks": 0,
+            "reserve_paper_ticks": 0,
+            "source_facts": 5
+          },
+          "observer_elapsed_ms": 186,
+          "observer_process_alive": "UNKNOWN",
+          "observer_read_at": "2026-12-27T13:14:40.840216+00:00",
+          "observer_state": "SAMPLE_COMPLETED_ONLY",
+          "real_funds": false,
+          "real_orders": 0,
+          "reconcile_scope": "RECONCILED_FIXED_PROFILE_ONLY",
+          "sample_age_seconds": 0.000035,
+          "scope": "STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY",
+          "snapshot_boundary": "CLOSED_LOCAL_FIXED_SYNTHETIC_DB",
+          "source_archive_ref": "fd912c579a02384c257b7ca369502c7bc147a7a2",
+          "source_currentness": "UNKNOWN",
+          "source_fact_time": "UNKNOWN",
+          "source_sha256": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+          "source_version": "0.1.0",
+          "status": "CONSISTENT_SCOPED"
+        },
+        "exit": 0,
+        "label": "sample2",
+        "sha256": "b859d3677fba87c86d965a03463376b7fac8c6e67fad955a8898cca037d86549",
+        "status": "RECONCILED_PARTITIONS_ONLY"
+      },
+      {
+        "effect": {
+          "execution_authorized": false,
+          "execution_state": "UNKNOWN",
+          "observer_state": "NO_VALID_SAMPLE",
+          "reason": "INSTALLED_C0_RECONCILIATION_REFUSED",
+          "source_fact_time": "UNKNOWN",
+          "status": "HOLD"
+        },
+        "exit": 2,
+        "label": "wrong-app",
+        "sha256": "cb7a81d58415a0fec3e4d740596dd8983b2d259f3500755bc850c94e5e7128e7",
+        "status": "HOLD"
+      },
+      {
+        "effect": {
+          "execution_authorized": false,
+          "execution_state": "UNKNOWN",
+          "observer_state": "NO_VALID_SAMPLE",
+          "reason": "C0_OBSERVATION_UNAVAILABLE",
+          "source_fact_time": "UNKNOWN",
+          "status": "HOLD"
+        },
+        "exit": 2,
+        "label": "missing",
+        "sha256": "10d4fb7eb59fba9c878c227f104efaa2ccc81983310cfb7e0883c2d5a49a4354",
+        "status": "HOLD"
+      },
+      {
+        "effect": {
+          "execution_authorized": false,
+          "execution_state": "UNKNOWN",
+          "observer_state": "NO_VALID_SAMPLE",
+          "reason": "SNAPSHOT_PIN_MISMATCH",
+          "source_fact_time": "UNKNOWN",
+          "status": "HOLD"
+        },
+        "exit": 2,
+        "label": "wrong-pin",
+        "sha256": "e351a84ba095c0efef8d864c67bf76755bb065d7a91edb7c6f7516db6cd1d0e1",
+        "status": "HOLD"
+      },
+      {
+        "effect": {
+          "execution_authorized": false,
+          "execution_state": "UNKNOWN",
+          "observer_state": "NO_VALID_SAMPLE",
+          "reason": "INSTALLED_C0_RECONCILIATION_REFUSED",
+          "source_fact_time": "UNKNOWN",
+          "status": "HOLD"
+        },
+        "exit": 2,
+        "label": "corrupt-isolated-copy",
+        "sha256": "cb7a81d58415a0fec3e4d740596dd8983b2d259f3500755bc850c94e5e7128e7",
+        "status": "HOLD"
+      }
+    ],
+    "corrupt_copy": "REFUSED_SCOPED_AND_COPY_UNCHANGED",
+    "external_dispatches": 0,
+    "new_lifecycle_runs": 0,
+    "original_db_hashes": {
+      "bound-demo.sqlite": "0cdd2247aca502ec8c262d521304e9f322d96a38484e32fa7fbcf67242f8c0ee",
+      "c_mock_demo.sqlite": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+      "effect-private.sqlite": "fea5aee7a6954ebe8b6ab123f0aebefb0a1b2698758e4505ae403c946ba2482d",
+      "unknown-demo.sqlite": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158"
+    },
+    "raw_receipt_bytes": 21730,
+    "raw_receipt_new_install_literal": false,
+    "raw_receipt_sha256": "594a25982d61435c8522c28de1646370c132cb86392acae069605cc28bb7d370",
+    "raw_receipt_status_literal": "PASS_SCOPED_IN_MEMORY_SOURCE_WITH_EXISTING_INSTALLED_C0",
+    "real_orders": 0,
+    "stale_controls": "deterministic 3 passed"
+  },
+  "scope": "PASS_SCOPED_FRESH_C0_INSTALL_AND_OBSERVER_FILE_COMPOSITION; two read samples, four original closed synthetic DB hashes preserved, four refusal cases including newly isolated corrupt copy, legacy default stdout exact, no prior order trajectory rerun, no real/source authority, no active execution or Owner Site deployment."
+}
