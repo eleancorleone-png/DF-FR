@@ -1,0 +1,221 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_EXPLORATORY_SYNTHETIC_SR05_TRANSFER",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": null,
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1",
+    "URA-R42-1"
+  ],
+  "new_asset_id": "URA-X06-SR05-CREDIT-TEAM-TRANSFER-20261227-1",
+  "new_source_result_ref": "git:blob:f2295d056cf5711f42fd9a1cea620849b4918b61",
+  "raw_result_sha256": "b3dd2fd0b0300b86e6aa2d52705eaead9e7f93f9a44c201912926bd3645e00ba",
+  "new_evidence_role": "external_existing_exploratory_synthetic_research_only",
+  "result_commit": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+  "original_asset_ids": [
+    "SR05-A",
+    "SR05-B",
+    "SR05-C",
+    "SR05-D",
+    "SR05-E"
+  ],
+  "original_sources": [
+    {
+      "file": "DESIGN.md",
+      "blob": "f1745f83514ade8f248107b1d2a83ccd37346f06",
+      "sha256": "8d9e914713a061be96ef0a53ae77994c2eeefa37e6f6505bd096cf0c6fa0f24f",
+      "characters": 691
+    },
+    {
+      "file": "DOT.md",
+      "blob": "6025178d899942268e6cd8dc8c3bb3c4e888ed23",
+      "sha256": "6b8ad609d2a06318f97403f4f52cb217b88330224e33e21a0afcc78e846dc82f",
+      "characters": 641
+    },
+    {
+      "file": "LITERATURE.md",
+      "blob": "a5a638f35fec9db503a6a1a4959c3d374f35a0ec",
+      "sha256": "823dc4a3c75d90c497293b3e5ba84a8a559785def6154031376809ae6237e66c",
+      "characters": 1334
+    },
+    {
+      "file": "README.md",
+      "blob": "1f2b41ac361708b1c6b30277c1a8f78d032e3bb3",
+      "sha256": "559dea1a32c094eb4fdc30b6451420091b2dc755c61e65592d1ee0dd665b9ff0",
+      "characters": 2532
+    },
+    {
+      "file": "SHA256SUMS",
+      "blob": "05498c70ecfaa375f17ba73d652786d5825e88e6",
+      "sha256": "03de758ebf431f65db8934396981981172ae23fde850e7279681484a9ce4ab8e",
+      "characters": 1628
+    },
+    {
+      "file": "THEORY.md",
+      "blob": "8187223d3803fa3924377eb9a0e84582e94d6f3b",
+      "sha256": "47791875a6179c0d8848935ed871354c6ef7868c82b399472394f0f07b76543a",
+      "characters": 1886
+    },
+    {
+      "file": "assets.jsonl",
+      "blob": "f5472c361800f87ffb7cbe471a323433d4fdd07f",
+      "sha256": "88acfbf59f4eb2bdcc1ecabd68d6e3db688a6d1a4afd95708cc78bea443b129c",
+      "characters": 803
+    },
+    {
+      "file": "check.py",
+      "blob": "7429dc906c7aada49188d5ca642cc189c4241137",
+      "sha256": "6c9b8399352f0065f2d728df21cf76099361d9cf8b0a38d891dc8adf9256368a",
+      "characters": 2252
+    },
+    {
+      "file": "contrasts.csv",
+      "blob": "f2295d056cf5711f42fd9a1cea620849b4918b61",
+      "sha256": "b3dd2fd0b0300b86e6aa2d52705eaead9e7f93f9a44c201912926bd3645e00ba",
+      "characters": 4722
+    },
+    {
+      "file": "raw_clone.csv",
+      "blob": "53f4cb6991636c2983cdbcd2eb5cf05d36d544b9",
+      "sha256": "a58426ba120713678aea1a8be9079a692c28a6a998cbee64d29338aeb20ef2cd",
+      "characters": 283948
+    },
+    {
+      "file": "raw_cost.csv",
+      "blob": "d24ce2a7d5e8be5e70388d099fc3206ba0885055",
+      "sha256": "059068f65feaadb98d94c731a8a8e98b06fdb90c4b1ec8bec6a77835f40f7eb9",
+      "characters": 293932
+    },
+    {
+      "file": "raw_drift.csv",
+      "blob": "9764abccfb0ad822664c81e8331f62edf2ac876e",
+      "sha256": "2a518f5a28e8cc921d5f0abcdcad0177825a8d346933ad3aaf6d656fedd06db5",
+      "characters": 290055
+    },
+    {
+      "file": "raw_null.csv",
+      "blob": "2b04e67453b737e0f11a8bdc7ef4e6929a24d10b",
+      "sha256": "2b438565d16a1db433dd8dba48f71514ab59d3fac6b78af379633fb9822753bd",
+      "characters": 288843
+    },
+    {
+      "file": "raw_rare.csv",
+      "blob": "4e9cc69127080e7b4556e44a755de8062a8de8f7",
+      "sha256": "5fe85ba9f059677796cdbc47508512af788dc46e2233f3b9a88b65728b00dc6f",
+      "characters": 284729
+    },
+    {
+      "file": "raw_stable.csv",
+      "blob": "c849332d75b5c92a4d2add2c92790fb953384d10",
+      "sha256": "b04459eaa15c137c219bfe83f0e2be276e7bdfdd2096181f48c72d2ba097f792",
+      "characters": 291000
+    },
+    {
+      "file": "run.py",
+      "blob": "30ec01a60ec27985f2807129f65b1490e3ddbc61",
+      "sha256": "59da25e02f5e055f2c63f02c3130d81169e4d016471124ed3463b9e5de4b59ba",
+      "characters": 5702
+    },
+    {
+      "file": "scale.csv",
+      "blob": "76af2a98f66ede74448c0f1ac5c332da6326743a",
+      "sha256": "90f0374174af2ce4d747d382c17198f7e2d4d2021a4b5ab9f3ae121683de2efd",
+      "characters": 1537
+    },
+    {
+      "file": "scale.py",
+      "blob": "6206ecc24c99aa3910363eb59d0425d9056f7f1d",
+      "sha256": "298dbc4320ba258fe5decd46c2bcaedeb4d6fc68ecb409ab1d1e0874f28f064d",
+      "characters": 3410
+    },
+    {
+      "file": "scale_raw.csv",
+      "blob": "a19101104c4be7d36a62938fcbfe4a41573c72c3",
+      "sha256": "9f701b5e439823f43ade3f1f70fe891735861d6c50a72dbc55d5e0e18794188e",
+      "characters": 465768
+    },
+    {
+      "file": "sources.json",
+      "blob": "76574a6a341e3f4ecdfb87b8c410c58d20fde9e2",
+      "sha256": "d005bc48003528fd00b1adc44d3e14dd84f87b826ff2f0c351d3b5123dc062f9",
+      "characters": 2153
+    },
+    {
+      "file": "summary.csv",
+      "blob": "2e46d47ff3ff68f786c44948dfa3c8bb51099d9c",
+      "sha256": "ad09b376c7664b097c470f6ddb25de53cfb1ca4ebabc73d85ff6829324e6ab01",
+      "characters": 17128
+    }
+  ],
+  "combined_raw": {
+    "bytes": 1731962,
+    "sha256": "b06c41541527e848e1bc7eaa6da65a2104bbb2288d4bc0a3e32dcc2377f3d182",
+    "scope": "uncommitted original raw.csv reconstructed exact from six fixed parts, stable/clone/rare/drift/cost/null order, header once; not generated anew"
+  },
+  "independent_readback": {
+    "fixed_files": 21,
+    "manifest_sha256_matches": 21,
+    "checks": {
+      "row_unique": 21888,
+      "row_schema": 21888,
+      "finite": 21888,
+      "mask": 21888,
+      "physical_constraints": 21888,
+      "allocation_conservation": 5184,
+      "allocation_placeholder": 11520,
+      "cash_zero": 1728,
+      "generation0_mode_control": 2736,
+      "grid_complete": 21888,
+      "summary_size": 140,
+      "summary_numeric": 1680,
+      "paired_count": 3584,
+      "contrast_numeric": 336,
+      "wins_interval": 84
+    },
+    "checks_total": 158320,
+    "failures": 0,
+    "max_summary_error": 5.937499736319296e-7,
+    "max_contrast_error": 5.43050304280257e-7,
+    "win_counts_rounding_ambiguous_groups": 48,
+    "method": "independent V8 stored CSV checks and summaries; no run.py, scale.py, check.py or DGP execution"
+  },
+  "inherited_sources_review": {
+    "path_blob_match": 12,
+    "path_404": [
+      {
+        "path": "stage-c/unknown-exact-effect/df_fr_c/unknown_effect.py",
+        "blob": "ceb068b2eb89383fd8cedbf4e0944a83c2025f54"
+      },
+      {
+        "path": "stage-c/pool-attribution/df_fr_c/pool_attribution.py",
+        "blob": "8404060fd8d459c2316fc4da9a324b17ba96a2f7"
+      }
+    ],
+    "original_blob_read": 2,
+    "scope": "exact fixed blobs directly readable, original paths at stated commit do not resolve"
+  },
+  "disposition": "SR05合并原A–E为单一研究观察及条件数学：六世界×32测试重复、另4开发重复，4代六选三、common和mutate、十方法（含现金）、96期开发/96期评分，各代重置。主17280行、后验scale4608行；独立冷核21固定原件、SHA256SUMS 21/21（未提交raw.csv由六原part精确拼回1731962B SHA b06c41541527e848e1bc7eaa6da65a2104bbb2288d4bc0a3e32dcc2377f3d182）、158320键/边界/守恒/初代对照/聚合核查零失败，140 summary×12及84+28配对区间复算；84胜数组按原6位舍入界核，48组近零符号不可精确识别。主mutate team−Shapley +4.167426 [−.228748,8.563600]、Shapley−book −.180489 [−2.627543,2.266565]不确定；delete−book −11.226019 [−16.598391,−5.853648]固定重配游戏较差；pair−team −39.573859 [−44.827211,−34.320506]普通二阶未归一化失败。common对应+1.241249/−.478255/−7.267450。drift mutate team−9.372396 vs Shapley+1.492669；cost/null team−75.649791/−66.444833均输现金，clone Owen家族1.664062 vs Shapley1.320312但净119.834259 vs121.848947。后验新seed200..231，scaled−pair +46.624924 [41.791209,51.458639]，scaled−team −.017914 [−2.278366,2.242538]，不证明等效。条件数学：红利和、守恒与留任是不同量；删除后重配/留现金可反转符号；固定等权线性回报+线性/二次成本模型下，Vhat=Σs_i/k+4Σe_ij/k²，对毛利/纯二次项精确，线性误差c(C/k−2R/k²)，C≤R≤(k−1)C且c≥0，k3界[−cR/18,cR/9]。不将任意组合选择、因果信用或真实分账视为等价。",
+  "retained_gaps": [
+    "DESIGN仅作者称本地先固定，未公开外部预登记；原作者称复跑五CSV字节一致和四种排列矩阵核验，非独立冷审实际执行。事后scale在原失败后推导并另取200–231种子，不是原主预登记。",
+    "实际源每臂计算全64开发联盟和全64测试联盟（README披露后者仅选中/事后最佳组三席诊断、不进入更新）；固定预算非CPU等量。直接三席只有20组三组合，普通Shapley64、两两6+15=21，不证明速度或大规模优化。后验scaled源码仍全64；作者30720格理论界断言未留每格值/输入轨迹，独立冷审无法复算，不运行DGP。",
+    "四代引入不同候选池和共同扰动，跨代差包括繁衍反馈，不能把同代删除效应当全生命周期因果。无容量/冲击真实反馈、固定权重重配、强制平仓、风险只总曝险≤1而非实现回撤相同，强制三席现金另计；成本和null均可输现金。",
+    "Shapley、Owen守恒仅针对指定游戏；Banzhaf及删除分数一般非守恒而非实现错误。复制改变实际等权资本即改变游戏；同一家族多样性和收益有权衡。留任、真实版本责任、池级费用、第三方/未知事实不可互代。",
+    "归一化两两界仅固定目标路径、同权每组完全重新分配、线性回报及线性+二次费用、c≥0，无实际容量/异权/重训/反馈。只有两两净值无法唯一得R，需逐时变化摘要；不能代替FR032实际成交或共享净额归因。",
+    "原CSV舍入到6位，84胜数组仅做舍入上下界，48组近零符号仍不确定；固定人工世界和32个重复号近似区间不代表独立市场覆盖或多重校正。两继承path在指定b4e6313…返回404（unknown_exact_effect、pool_attribution），准确原blob可直接读；其他12 path/blob匹配。外部LITERATURE原作者调查，未逐篇重新审查原论文或安装/核验依赖。",
+    "无市场原始数据、Stage A冻结/资格、ESA、真实账户/资金/交易、部署、费用或PRD/策略池变化；不引入Shapley库、SR06或额外研究任务。"
+  ],
+  "engineering_next": "小池六选三直接固定20组加现金控制、同账户/风险/因果时间和等预算，不为Shapley扩64格；仅需要选择时不用引入21单体+两两近似。若未来真实组合预算成为瓶颈且固定变化摘要齐全，再测试归一化界。只保留候选掩码、资金重配规则（留现金/剩余重配/固定替补）、意图目标delta、实际库存/未结量/成本及开发和留出净值/风险/家族来源，研究反事实评分不得回写账本或责任。复用现有C人工归因与UNKNOWN边界、SR04/X06F独立原账本结构；不给真实部署或正式资格。",
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "21 fixed originals and 21 manifest digest matches, 158320 independent numeric/cardinality/boundary checks, 140 full aggregate rows and 112 paired summaries; 48 near-zero win-symbol groups uncertain due CSV rounding. No main, DGP or original check script rerun. Author 30720 bound cells not retained, cannot independently recompute. No actual strategy qualification, market OOS or equivalent performance proof.",
+  "new_asset_content_hash": "6a8603accad1d6c9f3b15cb697fe5e819b8c5cda78eb2df49164b285f421de56"
+}
