@@ -1,0 +1,25 @@
+{
+  "schema": "DF_FR_URA_X05_ACTUAL_DEVELOPMENT_DESCRIPTION_FREEZE",
+  "status": "FROZEN_BEFORE_READING_PRICES",
+  "base_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "prior_increment": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+  "fixed_private_data_ingestion": "98ed788a876f72b8d770d9797256d0d337013169",
+  "database_sha256": "73c1baf21c7eb69ffaa441952edfc21dea1534d1aba6698071a8ce9609c5b13e",
+  "code_sha256": "9fd595e5b04cbc2f505ef80a0d0005fd80c9e9fdb9fdf198d32830bb8ffd16e9",
+  "scope": "Pre-exposed private authorized Jan2026 BTCUSDT USD-M trade and mark 1m closes; known historical development only, no new data/frozen OOS, no model training, no candidate search or financial outcome",
+  "fixed_metrics": [
+    "same-endpoint close log-return 1m trade/mark Pearson, each lag1 and pair counts",
+    "absolute log close trade-vs-mark basis bps median and P95 (aggregate only)",
+    "rolling 60 minute log returns step 1m for both series, lag1 Pearson and paired cross-view correlation, shared adjacent increments59/60",
+    "fixed UTC-hour nonoverlap 60m close-to-close returns each lag1 and paired cross-view correlation, adjacent shared increments0"
+  ],
+  "conditions": [
+    "exact continuous source endpoints, trade/mark alignment, zero missing or imputed",
+    "no p-values, CI, EVM-effective N, risk ranking, economics inference or causality",
+    "shared source views and overlapping windows not independent evidence; historical availability UNKNOWN"
+  ],
+  "new_fees": 0,
+  "real_orders": 0,
+  "real_market_requests": 0,
+  "raw_rows_public": 0
+}
