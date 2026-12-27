@@ -1,0 +1,44 @@
+{
+  "scope": "SYNTHETIC_ONLY_CALIBRATION_NOT_REAL_STRATEGY",
+  "source_legacy": "FR032 c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61 unchanged; separate thin native adapter",
+  "engine": "NautilusTrader 2.0.0rc11",
+  "official_source_commit": "94490f6e9c61db83253c19a082f45c4ab1079772",
+  "initial_cash": "100000",
+  "initial_base": 4,
+  "sleeves": [
+    3,
+    1
+  ],
+  "mark": [
+    1000,
+    1010
+  ],
+  "depth_each_side": 2,
+  "fee": ".001",
+  "half_spread": ".05",
+  "target_deltas": {
+    "full": [
+      -1,
+      1
+    ],
+    "partial": [
+      -3,
+      3
+    ],
+    "disagreement": [
+      -3,
+      4
+    ],
+    "r0": [
+      0,
+      1
+    ]
+  },
+  "risk": "0<=confirmed pool inventory<=5; free initial cash covers all buys without using sales; initial base covers sells; no borrowing; same risk in all arms",
+  "arm": "single Seat/one CASH/NETTING account per counterfactual. SLEEVE sells then buys at same book callback; NET one signed sum, zero no order. Both use same input, native liquidity_consumption=true. No internal transfer authority or virtual fill. Baselines STATIC and cash target (partial allowed and explicitly not true cash).",
+  "metric": "same initial/decision marks & actual final inventory at mark1010: gross difference 0, cost delta only at marks, transient risk separately. Different inventory: gross, fee, spread, net, residual separate. Full and partial artificial R opportunity; disagreement path divergence; R0 no-op negative comparison. Confirm all actual order/fill/cancel identities & prices; terminal no open orders. No native UNKNOWN fabricated.",
+  "failure": "exactly one invocation of 10 fixed cases, fail closed first mismatch, no re-run or adjustment; source pins before run. No old FR032, VirtualSpec, worker, registry changes.",
+  "real_orders": 0,
+  "real_market_requests": 0,
+  "formal_qualification": false
+}

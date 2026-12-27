@@ -1,0 +1,13 @@
+{
+  "status": "SYNTAX_VALID_NO_NATIVE",
+  "python": "3.13.5",
+  "native_version": "2.0.0rc11",
+  "source_sha256": {
+    "literal_oracle.py": "a05d702966c32a8f472e2c3b2ef3b09196baec8dcb25ca935694d0673244d2ed",
+    "native_pair.py": "73586e42af75e3496062b3a58f418845d3e69b47f5a522cfc455bed2921bce54",
+    "protocol.json": "bbc9ff233dd11336014c52927d9ad155432bff4ae85a3d6d50879d12a8035f8f"
+  },
+  "actual_runs": 0,
+  "source_boundary": "new isolated adapter; not worker or registry; old files unchanged",
+  "resource": "one CPU, 4GiB address-space limit, no network"
+}
