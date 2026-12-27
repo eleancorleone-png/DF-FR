@@ -1,0 +1,16 @@
+{
+  "status": "PASS_SCOPED_STORED_PROJECTION",
+  "method": "Independent compare actual stored projection with fixed child receipt and original domain/task flags; did not rerun worker or private Site",
+  "actual_projection_sha256": "215dfc347ab33c9a94318296a901afeaf0b990e2b90a3009d3a50d4387c608db",
+  "receipt_sha256": "d590284885e0aec6a199e152954902af2026d739fa07eb798cf5927ef2c9d2b0",
+  "child_detail_exact": true,
+  "engineering_completed_tasks": 5,
+  "seven_domains_exact": true,
+  "all_no_orders_and_no_esa_and_no_decision": true,
+  "local_test_receipt_passed": 4,
+  "old_three_b_and_c_response_preserved": true,
+  "private_site_changed": false,
+  "dynamic_sync": "HOLD",
+  "authenticated_owner_ui": "NOT_RUN",
+  "frozen_oos_read": false
+}

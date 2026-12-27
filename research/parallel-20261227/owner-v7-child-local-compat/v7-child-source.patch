@@ -1,0 +1,98 @@
+--- a/worker/b_readview.js
++++ b/worker/b_readview.js
+@@ -6,12 +6,16 @@
+  experiment:'a1bb7a2abeba76930f566f5a39b740567a6530593a8b05469314480269b10581',
+  family:'135397eb69cc010ed182edd36765e31357f16a05ee05762aada6883beabd7387',
++ feedback_child:'215dfc347ab33c9a94318296a901afeaf0b990e2b90a3009d3a50d4387c608db',
+ };
+ export const RECEIPT='5ca9521ce1fdf6c94b51b14987f97d3053dadc424aca98ce896ce7fc41c54f01';
++const CHILD_RECEIPT='e25314667538d6539b391b1e24f3d3803ec409662075051642eb52db776e57c9';
++const CHILD_ENGINEERING_ARCHIVE='b995c7c0abbbdad428fe683cc77d4eaab38bb511';
+ export const ARCHIVE_REF='270688b63406b4daa4f79b289b76a594eea2a5a9';
+ const ARCHIVE_BASE='research/parallel-20261227/runtime-0.5.6-owner-research/';
+ const ARCHIVE_BLOBS={evidence:'0f3cdfdb96a0467cb5021f70ea46c00c528182d6',experiment:'9f511027d291d3ab9f932c44f414adbeb122d26a',family:'e3c44399a70aa5815918c050bac404cbcb95efc6'};
+-const archive=id=>({commit:ARCHIVE_REF,path:ARCHIVE_BASE+id+'-owner-research-projection.json',blob:ARCHIVE_BLOBS[id]});
++const archive=id=>id==='feedback_child'?null:({commit:ARCHIVE_REF,path:ARCHIVE_BASE+id+'-owner-research-projection.json',blob:ARCHIVE_BLOBS[id]});
++const runtime=id=>id==='feedback_child'?'0.5.9':'0.5.6';
+ 
+-const VERSION='0.5.6', DOMAIN_NAMES={overview:'全局总览',arena:'策略竞技场',market:'虚拟市场',research:'科研与实验',resources:'数据与资源',attention:'Owner 关注',controls:'后台任务只读观测'};
++const DOMAIN_NAMES={overview:'全局总览',arena:'策略竞技场',market:'虚拟市场',research:'科研与实验',resources:'数据与资源',attention:'Owner 关注',controls:'后台任务只读观测'};
+ const fail=(source_id,reason,read_at)=>({scope:'B_FIXED_LOCAL_SQLITE_AGGREGATE_PREVIEW_ONLY',status:'HOLD',source_id,reason,preview_read_at:read_at,domains:{},details:[]});
+ export async function readBObservation(id,readProjection,readReceipt,now=()=>new Date().toISOString()){
+@@ -20,10 +24,29 @@
+  let a,b;try{[a,b]=await Promise.all([readProjection(id),readReceipt()])}catch{return fail(id,'SOURCE_UNAVAILABLE',at)}
+  try{
+-  if(await sha(a)!==PINS[id]||await sha(b)!==RECEIPT)return fail(id,'SOURCE_PIN_MISMATCH',at);
+-  const d=JSON.parse(a),r=JSON.parse(b),rout=r.actual_projection_outputs[id];
+-  if(r.status!=='SCOPED_ACTUAL_READ_ONLY_OWNER_SEVEN_DOMAIN_RESEARCH_PROJECTION_PASS'||rout.sha256!==PINS[id]||
+-     rout.scope!==d.scope||d.runtime_version!==VERSION||d.version!=='df-fr/runtime-seven-domain/v0.1'||
+-     !Number.isFinite(Date.parse(d.read_at))||Object.keys(d.domains).sort().join(',')!==Object.keys(DOMAIN_NAMES).sort().join(',')||
+-     r.real_orders!==0||r.esa_granted!==false||r.research_reexecuted!==false)return fail(id,'SOURCE_SCOPE_MISMATCH',at);
++  if(await sha(a)!==PINS[id]||await sha(b)!==(id==='feedback_child'?CHILD_RECEIPT:RECEIPT))return fail(id,'SOURCE_PIN_MISMATCH',at);
++  const d=JSON.parse(a),r=JSON.parse(b),isChild=id==='feedback_child';
++  if(d.runtime_version!==runtime(id)||d.version!=='df-fr/runtime-seven-domain/v0.1'||
++     !Number.isFinite(Date.parse(d.read_at))||Object.keys(d.domains).sort().join(',')!==Object.keys(DOMAIN_NAMES).sort().join(','))return fail(id,'SOURCE_SCOPE_MISMATCH',at);
++  let detailCount,childInfo=null;
++  if(!isChild){
++   const rout=r.actual_projection_outputs[id];
++   if(r.status!=='SCOPED_ACTUAL_READ_ONLY_OWNER_SEVEN_DOMAIN_RESEARCH_PROJECTION_PASS'||rout.sha256!==PINS[id]||rout.scope!==d.scope||
++      r.real_orders!==0||r.esa_granted!==false||r.research_reexecuted!==false)return fail(id,'SOURCE_SCOPE_MISMATCH',at);
++   detailCount=rout.detail_count;
++  }else{
++   const e=r.actual_execution,child=e.child_detail,summary=child.result_summary,par=summary.parent;
++   const actual=d.research_task_details.find(x=>x.task_key===e.child_task_key);
++   const parent=d.research_task_details.find(x=>x.task_key===par.task_key);
++   const keys=['task_key','spec_sha256','result_sha256','profile_sha256','implementation_sha256'];
++   if(r.status!=='PASS_SCOPED_FIXED_CROSS_TASK_MATURE_FEEDBACK_ENGINEERING_ONCE__LIVE_AND_HOST_HOLD'||r.candidate_runtime!=='0.5.9'||
++      e.status!=='PASS_ACTUAL_FIXED_CHILD_ONCE'||e.new_counts.tasks!==5||e.new_counts.receipts!==5||e.old_counts.tasks!==4||
++      d.scope!=='LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_SCALE_PRIOR_ENGINEERING_CHECK_PLUS_FIXED_CATALOG_CONTRACT_FIXTURE_PLUS_SEPARATE_URA_REFERENCE_STATUS'||
++      !actual||!parent||JSON.stringify(actual)!==JSON.stringify(child)||keys.some(k=>parent[k]!==par[k])||
++      parent.worker.state!==par.worker_state||parent.worker.generation!==par.worker_generation||
++      summary.scientific_result!==false||summary.financial_inference!==false||summary.clock_scope!=='LOGICAL_SYNTHETIC_STEPS_ONLY'||
++      e.worker_first.real_orders!==0||e.worker_repeat.real_orders!==0||e.worker_repeat.attempted!==0)return fail(id,'CHILD_EVIDENCE_MISMATCH',at);
++   detailCount=e.new_counts.tasks;
++   childInfo={engineering_archive_commit:CHILD_ENGINEERING_ARCHIVE,task_key:actual.task_key,parent:par,resource_counters:summary.resource_counters,clock_scope:summary.clock_scope,scientific_result:false,financial_inference:false};
++  }
+   // Preserve six-field rows; only explicitly known local source types go to client, no paths or Git provenance spoof.
+   const sources={};
+@@ -46,8 +69,8 @@
+     ura_asset_id:x.ura_binding.asset_id??null};
+   });
+-  if(details.length!==rout.detail_count)return fail(id,'DETAIL_COUNT_MISMATCH',at);
++  if(details.length!==detailCount)return fail(id,'DETAIL_COUNT_MISMATCH',at);
+   return {scope:'B_FIXED_LOCAL_SQLITE_AGGREGATE_PREVIEW_ONLY',status:'OBSERVED_SCOPED',source_id:id,
+-   snapshot_sha256:PINS[id],archive_copy:archive(id),runtime_version:VERSION,projection_read_at:d.read_at,preview_read_at:at,
+-   original_scope:d.scope,domains,sources,details,real_orders:0,esa_granted:false};
++   snapshot_sha256:PINS[id],archive_copy:archive(id),runtime_version:runtime(id),projection_read_at:d.read_at,preview_read_at:at,
++   original_scope:d.scope,domains,sources,details,real_orders:0,esa_granted:false,...(childInfo?{child_engineering:childInfo}:{})};
+  }catch{return fail(id,'SOURCE_INVALID',at)}
+ }
+@@ -55,14 +78,14 @@
+  const start='<section><h2>科研与实验</h2>',i=html.indexOf(start),end=html.indexOf('</section>',i);
+  if(i<0||end<0||html.includes('id="b-readview"')||!html.slice(i,end).includes('id="overview-research"'))throw Error('B_PANEL_BINDING_REFUSED');
+- const panel='<aside id="b-readview" class="overview-domain"><h3>Stage B · 独立本地科研任务</h3><p>固定读取聚合，非实时行情、非策略资格、不合并三个任务库。</p><label>本地任务库来源 <select id="b-readview-source"><option value="evidence">固定科研凭证</option><option value="experiment">固定合成实验</option><option value="family">固定工程族</option></select></label> <button type="button" id="b-readview-refresh">刷新 B 固定证据</button><p id="b-readview-state">读取中</p><p id="b-readview-time"></p><div id="b-readview-rows"></div></aside>';
++ const panel='<aside id="b-readview" class="overview-domain"><h3>Stage B · 独立本地科研任务</h3><p>固定读取聚合，非实时行情、非策略资格、不合并各独立任务库。</p><label>本地任务库来源 <select id="b-readview-source"><option value="evidence">固定科研凭证</option><option value="experiment">固定合成实验</option><option value="family">固定工程族</option><option value="feedback_child">固定成熟反馈子任务（本地候选）</option></select></label> <button type="button" id="b-readview-refresh">刷新 B 固定证据</button><p id="b-readview-state">读取中</p><p id="b-readview-time"></p><div id="b-readview-rows"></div></aside>';
+  return (html.slice(0,end)+panel+html.slice(end)).replace('</style>','#b-readview{border-top:1px solid #34465c;margin-top:14px;padding-top:12px;min-width:0}#b-readview select{max-width:100%;font:inherit}#b-readview-time{overflow-wrap:anywhere;font-size:14px}#b-readview article p{overflow-wrap:anywhere}</style>').replace('</body>','<script>'+bClientScript+'</script></body>');
+ }
+-export const bClientScript=`(()=>{const pins=${JSON.stringify(PINS)},archives=${JSON.stringify(Object.fromEntries(Object.keys(PINS).map(id=>[id,archive(id)])))},names=${JSON.stringify(DOMAIN_NAMES)},state=document.getElementById('b-readview-state'),time=document.getElementById('b-readview-time'),list=document.getElementById('b-readview-rows'),select=document.getElementById('b-readview-source');let generation=0;
++export const bClientScript=`(()=>{const pins=${JSON.stringify(PINS)},archives=${JSON.stringify(Object.fromEntries(Object.keys(PINS).map(id=>[id,archive(id)])))},versions=${JSON.stringify(Object.fromEntries(Object.keys(PINS).map(id=>[id,runtime(id)])))},names=${JSON.stringify(DOMAIN_NAMES)},state=document.getElementById('b-readview-state'),time=document.getElementById('b-readview-time'),list=document.getElementById('b-readview-rows'),select=document.getElementById('b-readview-source');let generation=0;
+ function clear(msg){list.textContent='';time.textContent='本次未建立可用证据；旧值不冒充当前状态';state.textContent=msg}
+ function article(label,value,source){const item=document.createElement('article'),title=document.createElement('strong'),v=document.createElement('p'),src=document.createElement('p');title.textContent=label;v.textContent=value;src.textContent=source;item.append(title,v,src);return item}
+-async function refresh(){const own=++generation,id=select.value;clear('读取中');try{if(!Object.hasOwn(pins,id))throw Error('source');const r=await fetch('/api/b-observation?source='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)throw Error('unavailable');const d=await r.json();if(own!==generation)return;if(d.status!=='OBSERVED_SCOPED'){clear('HOLD / B 证据不可用');return}if(!d.archive_copy||Object.keys(archives[id]).some(k=>d.archive_copy[k]!==archives[id][k])||d.scope!=='B_FIXED_LOCAL_SQLITE_AGGREGATE_PREVIEW_ONLY'||d.source_id!==id||d.snapshot_sha256!==pins[id]||d.runtime_version!=='0.5.6'||d.real_orders!==0||d.esa_granted!==false)throw Error('source');
++async function refresh(){const own=++generation,id=select.value;clear('读取中');try{if(!Object.hasOwn(pins,id))throw Error('source');const r=await fetch('/api/b-observation?source='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)throw Error('unavailable');const d=await r.json();if(own!==generation)return;if(d.status!=='OBSERVED_SCOPED'){clear('HOLD / B 证据不可用');return}if((archives[id]===null?d.archive_copy!==null:(!d.archive_copy||Object.keys(archives[id]).some(k=>d.archive_copy[k]!==archives[id][k])))||d.scope!=='B_FIXED_LOCAL_SQLITE_AGGREGATE_PREVIEW_ONLY'||d.source_id!==id||d.snapshot_sha256!==pins[id]||d.runtime_version!==versions[id]||d.real_orders!==0||d.esa_granted!==false)throw Error('source');
+ for(const [k,title] of Object.entries(names)){const group=document.createElement('details'),head=document.createElement('summary');head.textContent=title;group.append(head);for(const row of d.domains[k]){const src=d.sources[row.source];if(!src)throw Error('row');group.append(article(row.label,(row.value===null?'未知/未初始化':String(row.value))+(row.unit?' '+row.unit:'')+' · '+row.status,id+' / '+src.source_type+' / '+row.source))}list.append(group)}
+-const detailGroup=document.createElement('details'),detailHead=document.createElement('summary');detailHead.textContent='本源任务凭证';detailGroup.append(detailHead);for(const x of d.details){const src=d.sources[x.source];if(!src)throw Error('detail');detailGroup.append(article(x.experiment_id,x.classification+' · '+x.qualification+' · '+x.receipt_status+' · '+x.ura_binding_status+(x.ura_asset_id?' / '+x.ura_asset_id:''),id+' / '+src.source_type+' / 凭证 '+x.result_sha256.slice(0,12)))}list.append(detailGroup);
+-state.textContent='B 固定本地聚合 '+id+' · '+d.runtime_version;time.textContent='原投影读取 '+d.projection_read_at+'；本次预览读取 '+d.preview_read_at+'；公开归档副本 '+d.archive_copy.commit.slice(0,12)+'；摘要 '+d.snapshot_sha256.slice(0,12);
++const detailGroup=document.createElement('details'),detailHead=document.createElement('summary');detailHead.textContent='本源任务凭证';detailGroup.append(detailHead);for(const x of d.details){const src=d.sources[x.source];if(!src)throw Error('detail');detailGroup.append(article(x.experiment_id,x.classification+' · '+x.qualification+' · '+x.receipt_status+' · '+x.ura_binding_status+(x.ura_asset_id?' / '+x.ura_asset_id:''),id+' / '+src.source_type+' / 凭证 '+x.result_sha256.slice(0,12)))}if(id==='feedback_child'){const c=d.child_engineering,p=c?.parent,n=c?.resource_counters;if(!p||!n||c.clock_scope!=='LOGICAL_SYNTHETIC_STEPS_ONLY'||c.scientific_result!==false||c.financial_inference!==false)throw Error('child');detailGroup.append(article('子任务父凭证',p.worker_state+' / generation '+p.worker_generation+' · 父 task '+p.task_key.slice(0,12)+' · 父 receipt '+p.receipt_sha256.slice(0,12),'父 result '+p.result_sha256.slice(0,12)+' · 工程归档 '+c.engineering_archive_commit.slice(0,12)));detailGroup.append(article('人工子任务计数','成熟父来源 '+n.mature_parent_origin+'；未观察 '+n.remaining_unobserved_events+'（UNKNOWN，不作市场推断）；重复反馈 '+n.prior_feedback_reapplied+'；新增评分 '+n.new_proposal_scoring_calls+'；候选评分 '+n.candidate_scoring_calls+' / 开发行 '+n.dev_rows_scored_candidates,'逻辑合成步骤；无科研/金融推断'))}list.append(detailGroup);
++state.textContent='B 固定本地聚合 '+id+' · '+d.runtime_version;time.textContent='原投影读取 '+d.projection_read_at+'；本次预览读取 '+d.preview_read_at+(d.archive_copy?'；公开归档副本 '+d.archive_copy.commit.slice(0,12):'；本地固定读取候选（尚非归档副本）')+'；摘要 '+d.snapshot_sha256.slice(0,12);
+ }catch(e){if(own===generation)clear('UNKNOWN / B 后台断连或来源不一致')}}
+ select.onchange=refresh;document.getElementById('b-readview-refresh').onclick=refresh;refresh()})();`;
+--- a/worker/bc_readonly.js
++++ b/worker/bc_readonly.js
+@@ -13,5 +13,5 @@
+   const id=u.searchParams.get('source');
+   if(!Object.hasOwn(PINS,id)||[...u.searchParams.keys()].length!==1)return json({status:'SOURCE_NOT_SUPPORTED'},400);
+-  return json(await readBObservation(id,async k=>BC_ARCHIVES['b-'+k],async()=>BC_ARCHIVES['b-receipt']));
++  return json(await readBObservation(id,async k=>BC_ARCHIVES['b-'+k],async()=>BC_ARCHIVES[id==='feedback_child'?'b-feedback-child-receipt':'b-receipt']));
+  }
+  return json({status:'INVALID_NO_CHANGE'},400);
