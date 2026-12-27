@@ -1,0 +1,180 @@
+{
+  "schema": "df-fr/x06e-actual-original-host/v0.1",
+  "fixed_source_commit": "f8aa66b0537d030489e90ec5080f4f94670cb507",
+  "driver_sha256": "408f86495302baead59246d6207f0e4c2acbafec1af8fc58ebc64d892c10f467",
+  "protocol_sha256": "83f3b950e2fa25f7d6f253b06c503e5272db15033da5b5ccb2f836297ad90f93",
+  "control": {
+    "exit_code": 0,
+    "stdout": {
+      "cash_hold": true,
+      "causal_prefix": true,
+      "fixed_random": true,
+      "half_turnover": 4,
+      "historical_input_read": false,
+      "pair_slots": 128,
+      "scalar_cost": true,
+      "state_partition": true,
+      "status": "PASS_SCOPED_NO_MARKET_TOY",
+      "swap_identity": true
+    }
+  },
+  "main_exit": 0,
+  "actual_primary_runs": 1,
+  "host": "original ordinary WSL2 Python3.12.3, existing previously qualified NumPy2.3.5 venv; one BLAS/OMP/MKL thread",
+  "data_scope": "old privately retained X06d aggregate ledger and same previously exposed exact source pins; no new market data, no raw/AST/daily row output, no formal A/B/ESA",
+  "actual_summary": {
+    "candidate_origin_counts": {
+      "FEATURE_PERMUTED": 36,
+      "KNOWLEDGE": 34,
+      "UNIFORM": 22
+    },
+    "comparison_25bps": {
+      "CASH": {
+        "cash": null,
+        "max_dd": 0,
+        "mean_exposure": 0,
+        "mean_net": 0,
+        "total_cost": 0,
+        "total_turnover_half_units": 0,
+        "worst_net": 0
+      },
+      "HOLD": {
+        "cash": null,
+        "max_dd": 0.6005809357987343,
+        "mean_exposure": 1,
+        "mean_net": 0.42441903020136446,
+        "total_cost": 0.03,
+        "total_turnover_half_units": 24,
+        "worst_net": -0.12077776734324447
+      },
+      "MATCHED": {
+        "cash": false,
+        "max_dd": 0.3583612269879072,
+        "mean_exposure": 0.2937432941587444,
+        "mean_net": 0.06765926856204584,
+        "total_cost": 0.97,
+        "total_turnover_half_units": 776,
+        "worst_net": -0.2562275843805307
+      },
+      "RANDOM": {
+        "cash": false,
+        "max_dd": 0.32169851361959023,
+        "mean_exposure": 0.12225091698480424,
+        "mean_net": -0.03005401072739557,
+        "total_cost": 0.5850000000000001,
+        "total_turnover_half_units": 468,
+        "worst_net": -0.27441738571095886
+      },
+      "SINGLE": {
+        "cash": false,
+        "max_dd": 0.16749801277318244,
+        "mean_exposure": 0.044693964119070784,
+        "mean_net": -0.030809727893467892,
+        "total_cost": 0.475,
+        "total_turnover_half_units": 380,
+        "worst_net": -0.14131236400406594
+      },
+      "STATIC": {
+        "cash": false,
+        "max_dd": 0.21794513433129983,
+        "mean_exposure": 0.16169249195299049,
+        "mean_net": 0.03941468262400666,
+        "total_cost": 0.6224999999999999,
+        "total_turnover_half_units": 498,
+        "worst_net": -0.14906259438522634
+      },
+      "SWAPPED": {
+        "cash": true,
+        "max_dd": 0,
+        "mean_exposure": 0,
+        "mean_net": 0,
+        "total_cost": 0,
+        "total_turnover_half_units": 0,
+        "worst_net": 0
+      },
+      "SWAPPED_FIXED_DIAGNOSTIC": {
+        "cash": null,
+        "max_dd": 0.07596605560362853,
+        "mean_exposure": 0.003192604236844075,
+        "mean_net": -0.016456998137407173,
+        "total_cost": 0.035,
+        "total_turnover_half_units": 28,
+        "worst_net": -0.056425066812760924
+      }
+    },
+    "comparison_coverage": {
+      "BTC": {
+        "HIGH": 4,
+        "LOW": 1092
+      },
+      "ETH": {
+        "HIGH": 7,
+        "LOW": 1089
+      }
+    },
+    "dev_coverage": {
+      "BTC": {
+        "HIGH": 388,
+        "LOW": 1438
+      },
+      "ETH": {
+        "HIGH": 394,
+        "LOW": 1432
+      }
+    },
+    "development_dispositions": {
+      "MATCHED": {
+        "ELIGIBLE": 25,
+        "NONPOSITIVE": 23,
+        "RISK_FAIL": 80
+      },
+      "RANDOM": {
+        "ELIGIBLE": 28,
+        "NONPOSITIVE": 20,
+        "RISK_FAIL": 80
+      },
+      "STATIC": {
+        "ELIGIBLE": 20,
+        "NONPOSITIVE": 34,
+        "RISK_FAIL": 74
+      },
+      "SWAPPED": {
+        "ELIGIBLE": 25,
+        "NONPOSITIVE": 23,
+        "RISK_FAIL": 80
+      }
+    },
+    "elapsed_seconds": 1.6799168100000017,
+    "primary": "NOT_SUPPORTED",
+    "primary_delta_max_dd": 0.14041609265660734,
+    "primary_delta_mean_net": 0.028244585938039177,
+    "receipts": {
+      "comparison": {
+        "bytes": 119520,
+        "sha256": "c4d0edc04df4ab4b30e453de2089dc1ef5e1e0551651d4dc93e8527c60e37669"
+      },
+      "development": {
+        "bytes": 16100872,
+        "sha256": "0056cefbc8e7ee7c0771bea9506b8c76193dfdeb892c052e3c9f9d469ef7f959"
+      },
+      "selection": {
+        "bytes": 1075,
+        "sha256": "8835b06928b406d131fd9e9e52cee6980053f50918e65a2eeb442447816059d5"
+      }
+    },
+    "slots_per_arm": 128,
+    "status": "COMPLETED_EXPLORATORY",
+    "swapped_guard": "NONPOSITIVE",
+    "unique_ast_plus_cash": 63
+  },
+  "exact_public_aggregate_receipt": {
+    "raw_sha256": "17865462fe7d3fcfdb7c102bc88924cec4a86015a5110e99d797bcbeb41a73f7",
+    "raw_bytes": 121283,
+    "gzip_sha256": "659d12d0016e378bfc9b16bb999a61f3b2967e2528b0e3ada5f1cccf0a9e6d9f",
+    "gzip_bytes": 7966,
+    "encoded_sha256": "b6bb83a11a50eaf65d10c066773884db723ef457a086a413f856a0ab7748868d",
+    "encoded_bytes": 10624
+  },
+  "retained_aggregate_diagnostic_sha256": "e3d0587d44b02ae9efc6b2b49a3a0f8f639479c851e45de53350a9d18a74b6a7",
+  "interpretation": "MATCHED−STATIC mean net log proxy +.0282445859 above .01 threshold, max annual drawdown proxy difference +.1404160927 exceeds .05 threshold, NOT_SUPPORTED. 2023–25 HIGH coverage collapsed to BTC4 and ETH7 out of1096 each, labels/no first-availability; no independent proof of condition/routing efficacy. All formal qualification unchanged. Coin Metrics Inc., CC BY-NC 4.0 (reference source, modified aggregates), no endorsement."
+}
