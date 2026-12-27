@@ -1,0 +1,42 @@
+{
+  "schema": "FIXED_SYNTHETIC_RANDOM_AUDIT_V1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "source_sha256": "b5d4dbad02610d36303e14b16cf0e7d777f517d620479ca7e6856c053b006c55",
+  "numpy": "2.3.5",
+  "seeds": [
+    2026122717,
+    2026122729
+  ],
+  "replicas_per_seed_world": 256,
+  "worlds": [
+    "clean",
+    "blindspot",
+    "null"
+  ],
+  "scope": "new independent pure synthetic screening diagnosis, no current strategies or actual data; SR03 proposed Horvitz Thompson estimator but did not run audit. Prior P2-B had same-semantics parity, no independent score; no OOS access, no qualification.",
+  "design": {
+    "N": 24,
+    "groups": "IDs 0-11 group0; 12-23 group1",
+    "units": "abstract milli-units integer; \u03bc group centers +160/-40 plus discrete uniform [-100,+100], null \u03bc=0",
+    "cheap": "\u03bc + group bias (0,0 clean/null; -300,+120 blindspot) + discrete U[-120,120]",
+    "precise": "\u03bc + independent U[-50,50]",
+    "external": "\u03bc + another independent U[-50,50]; only winner observes",
+    "budget": "each arm 24 cheap; exactly 4 observed precise; 1 external slot (cash fixed0); same shared cheap/precision oracle panel",
+    "arms": {
+      "top4": "top4 cheap, tie smaller id; offlist pi0 no valid missed estimator",
+      "audit1": "top3 plus uniformly 1 from remaining21; top3 pi1, others 1/21",
+      "random4": "uniform 4 of 24 without replacement pi1/6"
+    },
+    "selection": "winner highest observed precise if >0 else constant cash; tie smaller ID. No access to unchosen precision in selection or external data before selection.",
+    "miss_target": "fixed complement of top4 (not per arm); y_i=1(precise>=100), total missed fraction across 24; groups separate denom12. HT sum observed y/pi over 24 or 12. top4 UNKNOWN.",
+    "primary": "blindspot separately per seed, compare panel average audit1 HT error CI95 normal approximation covers 0 AND halfwidth\u2264.05 (descriptive criterion only, not proof unbiasedness); paired audit1\u2212top4 external observed milli/1000 difference CI95: lower\u2265\u2212.02 no large cost observed; upper<\u2212.02 large cost observed; otherwise unresolved. Both seeds reported, no tuning.",
+    "secondary": "random4 negative resource control, null rejection/cash, per-arm error/RMSE and group missed fractions for all worlds. No per-panel variance estimate with single audit, no multiple-testing claim.",
+    "record": "each panel stores full cheap and isolated oracle precise/external values, selected IDs/observed precision, final winner/A and HT; no actual market data. Fixed counts compared; wall budget not implied equal."
+  },
+  "references": [
+    "https://doi.org/10.1080/01621459.1952.10483446",
+    "https://doi.org/10.1111/j.2397-2335.1934.tb04184.x",
+    "https://github.com/eleancorleone-png/DF-FR/tree/9a8c38048013edb9254bcf777458e05894c934a9/research/sr03-20261227",
+    "https://github.com/eleancorleone-png/DF-FR/tree/ecb36f36bd942f7231d63507f0c6c900f47a765d/research/parallel-20261227/execution-feedback"
+  ]
+}
