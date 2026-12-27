@@ -8,6 +8,7 @@ import re
 from . import __version__
 from .task_store import _open,_load,TaskError
 from .native_contract import NativeSpec
+from .virtual_contract import VirtualSpec
 
 class ProjectionError(ValueError):pass
 
@@ -62,7 +63,7 @@ def project(path,limit=20,after=None):
             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
                   'result_sha256':None if result is None else result['result_sha256'],
-                  'scope':'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+                  'scope':'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
     source_types={
        'tasks':{'source_type':'LOCAL_SQLITE_RUNTIME','logical_table':'tasks/receipts','read_at':stamp},

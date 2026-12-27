@@ -156,3 +156,16 @@ DF_FR_TEST_CLI="$PWD/native-venv/bin/df-fr" DF_FR_CORE_CLI="$PWD/core-venv/bin/d
 ```
 
 Actual new control: 10 virtual submissions, 8 virtual fills, 2 partial, 2 zero-fill cancels, total 4 cancels; independent exact event, balance, fee and risk-decision path verification. Arbitrary synthetic fee/equity outputs are not real performance or recommendation. Zero real market requests/orders, open orders zero. Repeat byte-identical, missing native dependency refused. This control is a bounded engineering validation only. It is not yet a general catalog-to-financial-simulation worker/ledger adapter, not the production account engine, nor a real qualified strategy. Real market or C execution not available. The existing persisted observation adapter is separate; the fixed engine control is invoked through the same CLI, not autonomous strategy search. No credentials, frozen OOS, publication or added fees.
+
+## W2-5 shared durable virtual control with full stored ledger (0.4.4)
+
+`virtual-submit` admits exactly one predeclared artificial FR032 control input through a versioned `df-fr/fixed-virtual-control-spec/v0.1` by-value RunSpec. No caller-supplied signals or strategy, no mutable market sources, no generated order, no new candidate search. Exact legacy source remains unchanged. Original direct observation and control commands retain their previous output. Generic config entry points explicitly refuse this adapter, direct transactional compute refuses pending native tasks; actual computation uses the shared pure worker outside a write transaction.
+
+```
+core-venv/bin/df-fr virtual-submit scratch-tasks.sqlite exp virtual-control A
+core-venv/bin/df-fr worker-claim scratch-tasks.sqlite TASK_KEY fixture-native
+native-venv/bin/df-fr worker-run scratch-tasks.sqlite TASK_KEY fixture-native GENERATION
+core-venv/bin/df-fr task-status scratch-tasks.sqlite TASK_KEY
+```
+
+Actual FR032 output now persisted as full synthetic virtual ledger, original independently computed integer oracle and metrics. The same pinned legacy verifier recomputes the expected oracle from immutable artificial control input and checks the stored native ledger, including orders/fills/events/fees/balances and exact aggregate. It does not invoke BacktestEngine during verification/replay and needs no installed native dependency on the read path. Rehashed wrong cash/receipt and stale generation cannot commit; missing native dependency yields no success; one committed receipt on the scoped pure worker. Existing registry remains research-only, ESA refused; projection distinguishes synthetic virtual control vs native observation and integer fixture; local verified snapshots read back the result without native. No authenticated record authority or blanket nested-field allowlist; the old verifier checks documented financial/event semantics and exact outer envelope, not all novel inner fields or whole-DB forgery. No actual base order, funding/real market guarantee or real transaction. This is still a fixed engineering control, not an actual market strategy, generalized native simulation or fully qualified financial ledger. No prior data/strategies/Stage A OOS are replayed.

@@ -25,19 +25,26 @@ def fixture():
     case['case_id']=digest({k:case[k] for k in ('scene','candidate','ast_sha','rows_sha','signal_sha')})
     return case,rows
 
-def run():
-    try:engine=version('nautilus-trader')
-    except PackageNotFoundError as exc:raise VirtualControlError('NATIVE_DEPENDENCY_NOT_INSTALLED') from exc
-    if engine!='2.0.0rc11':raise VirtualControlError('NATIVE_VERSION_MISMATCH')
+def _verified_legacy():
     source=Path(__file__).resolve().parent/'legacy'/'fr032_native.py'
     if sha256(source.read_bytes()).hexdigest()!=SOURCE_SHA:raise VirtualControlError('LEGACY_SOURCE_PIN_MISMATCH')
     from .legacy import fr032_native
-    case,rows=fixture()
+    return fr032_native
+
+def execute_case(case,rows):
+    try:engine=version('nautilus-trader')
+    except PackageNotFoundError as exc:raise VirtualControlError('NATIVE_DEPENDENCY_NOT_INSTALLED') from exc
+    if engine!='2.0.0rc11':raise VirtualControlError('NATIVE_VERSION_MISMATCH')
+    fr032_native=_verified_legacy()
     actual=fr032_native.run_case(case,rows)
     if actual.get('status')!='PASS_SCOPED':raise VirtualControlError('NATIVE_CONTROL_ORACLE_HOLD')
     metrics=actual['metrics'];native_rows=actual['rows'];oracle=actual['oracle']
     if len(oracle)!=120 or native_rows['errors'] or native_rows['open_orders']!=0:raise VirtualControlError('NATIVE_CONTROL_COVERAGE')
     if not (metrics['fill_count']>0 and metrics['partial_count']>0 and metrics['zero_fill_cancels']>0):raise VirtualControlError('CONTROL_NO_POSITIVE_PARTIAL_ZERO')
+    return actual,engine
+
+def run():
+    case,rows=fixture();actual,engine=execute_case(case,rows);metrics=actual['metrics'];native_rows=actual['rows'];oracle=actual['oracle']
     return {'status':'PASS_SCOPED_FRESH_SYNTHETIC_NATIVE_VIRTUAL_CONTROL','scope':'SYNTHETIC_FIXTURE_ONLY',
             'source_ref':SOURCE_REF,'source_sha256':SOURCE_SHA,'native_version':engine,'case_id':case['case_id'],
             'input_rows_sha256':case['rows_sha'],'predefined_control_signal_sha256':case['signal_sha'],

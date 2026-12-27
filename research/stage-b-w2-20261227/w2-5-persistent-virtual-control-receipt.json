@@ -1,0 +1,41 @@
+{
+  "schema": "DF_FR_STAGE_B_W2_5_RECEIPT",
+  "status": "PASS_SCOPED_FIXED_SYNTHETIC_VIRTUAL_CONTROL_SHARED_RUNTIME",
+  "base_commit": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+  "prior_w2_4": "9143ad75eca28d00999c1d5fae5d496427ed35d4",
+  "source_archive": "research/financial-lab/DF-FR-032-source.json",
+  "source_blob": "09da21a01417e8384320dfe7d28e7e1cb7d1242c",
+  "source_sha256": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+  "actual": {
+    "core_python": "3.12.16",
+    "native_python": "3.13.5",
+    "runtime": "0.4.4",
+    "native_version": "2.0.0rc11",
+    "wheel_sha256": "80c23d9ff4dbdac6572dc0efc5eb22aa8b48f941c6786bb2468dce0ad526dbc2",
+    "tests": 6,
+    "failed": 0,
+    "seconds": 7.35
+  },
+  "controls": [
+    "only exact fixed artificial input admitted, no arbitrary signals or caller native strategy",
+    "same worker claim/commit generation, actual native simulation outside write lock",
+    "full stored native ledger rechecked using unchanged FR032 independent integer oracle, no native re-execution on read",
+    "core replay and research registry ESA refused, history scope, snapshot verified read",
+    "wrong rehashed cash rejected, stale result refused, dependency absent no commit",
+    "direct old 0.4.3 control and integer fixture stdout exact"
+  ],
+  "independent_review": "PASS_SCOPED_FIXED_SYNTHETIC_VIRTUAL_CONTROL_SHARED_RUNTIME; source and actual results cold review, no independent rerun",
+  "limits": [
+    "outer envelope and old per-event/account semantics checked, not blanket nested field allowlist or authenticated ledger",
+    "fixed control, not strategy or actual market data, no general financial adapter/funding/real price claim",
+    "no production lease or cross-node/Owner site binding, true authority not verified"
+  ],
+  "stage_A": "HOLD",
+  "stage_B": "NOT_RUN",
+  "stage_C": "NOT_AUTHORIZED",
+  "real_orders": 0,
+  "no_OOS_read": true,
+  "no_prior_experiment_rerun": true,
+  "no_new_search": true,
+  "new_fees": 0
+}

@@ -12,8 +12,9 @@ import json
 import os
 import sqlite3
 from .contract import ContractError, canonical, digest, parse
-from .engine import run_fixture, expected_receipt
+from .engine import run_fixture, receipt_matches
 from .native_contract import NativeSpec
+from .virtual_contract import VirtualSpec
 
 APP_ID = 0x44465231
 VERSION = 1
@@ -100,7 +101,7 @@ def _load(db, key):
                 raise TaskError('RECEIPT_MISMATCH')
             if type(result.get('result')) is not dict or digest(result['result'])!=result.get('result_sha256'):
                 raise TaskError('RECEIPT_MISMATCH')
-            if canonical(result)!=canonical(expected_receipt(spec)):
+            if not receipt_matches(spec,result):
                 raise TaskError('RECEIPT_ORACLE_MISMATCH')
         except TaskError:
             raise
@@ -108,9 +109,10 @@ def _load(db, key):
             raise TaskError('RECEIPT_MISMATCH') from exc
     return spec,state,result
 
-def submit(path, payload, *, _captured_native=False):
+def submit(path, payload, *, _captured_native=False, _captured_virtual=False):
     spec=parse(payload)
     if isinstance(spec,NativeSpec) and not _captured_native:raise TaskError('NATIVE_CATALOG_CAPTURE_REQUIRED')
+    if isinstance(spec,VirtualSpec) and not _captured_virtual:raise TaskError('VIRTUAL_FIXED_CAPTURE_REQUIRED')
     key=task_key(spec)
     # Save canonical data rather than references to a caller's mutable file.
     normalized=canonical(json.loads(payload))
@@ -130,7 +132,7 @@ def execute(path,key,*,_test_hook=None):
     with _open(path) as db:
         db.execute('BEGIN IMMEDIATE')
         spec,state,result=_load(db,key)
-        if state=='PENDING' and isinstance(spec,NativeSpec):raise TaskError('NATIVE_WORKER_REQUIRED')
+        if state=='PENDING' and isinstance(spec,(NativeSpec,VirtualSpec)):raise TaskError('NATIVE_WORKER_REQUIRED')
         if state=='PENDING' and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fixture_worker_claims'").fetchone() is not None:
             if db.execute('SELECT 1 FROM fixture_worker_claims WHERE task_key=?',(key,)).fetchone() is not None:
                 raise TaskError('TASK_MANAGED_BY_WORKER')

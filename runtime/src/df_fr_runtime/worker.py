@@ -6,7 +6,7 @@ No timed lease or auto takeover. Supports bounded pure synthetic integer and nat
 """
 from .contract import canonical,digest,_id
 from .task_store import _open,_load,TaskError
-from .engine import run_adapter, expected_receipt
+from .engine import run_adapter, receipt_matches
 
 TABLE='fixture_worker_claims'
 class WorkerError(ValueError):pass
@@ -72,7 +72,7 @@ def commit(path,key,worker,generation,result):
             db.commit();return {'status':'REPLAY','task_key':key,'receipt':old,'real_orders':0}
         if state!='PENDING' or r!=(generation,worker,'CLAIMED'):
             raise WorkerError('CLAIM_NOT_CURRENT')
-        if canonical(result)!=canonical(expected_receipt(spec)):raise WorkerError('RESULT_ORACLE_MISMATCH')
+        if not receipt_matches(spec,result):raise WorkerError('RESULT_ORACLE_MISMATCH')
         db.execute('INSERT INTO receipts VALUES(?,?,?)',(key,canonical(result),digest(result)))
         db.execute("UPDATE tasks SET state='COMPLETED' WHERE task_key=?",(key,))
         db.execute("UPDATE fixture_worker_claims SET claim_state='COMMITTED' WHERE task_key=?",(key,))

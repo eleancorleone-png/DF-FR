@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from .contract import ContractError, LIMIT_BYTES, canonical, parse
 from .engine import run_fixture
-from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control
+from . import task_store, registry, worker, catalog, projection, snapshot, native_observe, native_contract, virtual_control, virtual_contract
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="df-fr")
@@ -35,6 +35,7 @@ def main(argv=None):
     p=sub.add_parser('native-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
     p=sub.add_parser('native-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'));p.add_argument('series');p.add_argument('decision_us',type=int)
     sub.add_parser('native-virtual-control')
+    p=sub.add_parser('virtual-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('run_id');p.add_argument('branch',choices=('A','B'))
     ns = parser.parse_args(argv)
     try:
         if ns.action == "task-init":
@@ -86,11 +87,16 @@ def main(argv=None):
             out=task_store.submit(ns.database,payload,_captured_native=True)
         elif ns.action == 'native-virtual-control':
             out=virtual_control.run()
+        elif ns.action == 'virtual-submit':
+            payload=virtual_contract.freeze(ns.experiment_id,ns.run_id,ns.branch)
+            out=task_store.submit(ns.database,payload,_captured_virtual=True)
         else:
             with ns.runspec.open("rb") as stream:
                 spec = parse(stream.read(LIMIT_BYTES + 1))
             if isinstance(spec,native_contract.NativeSpec):
                 raise ContractError('NATIVE_CATALOG_CAPTURE_REQUIRED')
+            if isinstance(spec,virtual_contract.VirtualSpec):
+                raise ContractError('VIRTUAL_FIXED_CAPTURE_REQUIRED')
             plan = spec.plan()
             if ns.action == "validate":
                 out = {"status":"VALID_SYNTHETIC_SPEC", **plan}

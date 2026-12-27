@@ -21,6 +21,11 @@ def expected_fixture_receipt(spec: RunSpec):
 
 
 def run_adapter(spec):
+    from .virtual_contract import VirtualSpec,wrap as wrap_virtual
+    if isinstance(spec,VirtualSpec):
+        from .virtual_control import execute_case
+        data=spec.inputs();result,_=execute_case(data['case'],data['rows'])
+        return wrap_virtual(spec,result)
     from .native_contract import NativeSpec,wrap
     if isinstance(spec,NativeSpec):
         from .native_observe import observe_view
@@ -32,3 +37,10 @@ def expected_receipt(spec):
     from .native_contract import NativeSpec,expected_native_result,wrap
     if isinstance(spec,NativeSpec):return wrap(spec,expected_native_result(spec))
     return expected_fixture_receipt(spec)
+
+
+def receipt_matches(spec,receipt):
+    from .virtual_contract import VirtualSpec,verified_receipt
+    if isinstance(spec,VirtualSpec):return verified_receipt(spec,receipt)
+    from .contract import canonical
+    return canonical(receipt)==canonical(expected_receipt(spec))
