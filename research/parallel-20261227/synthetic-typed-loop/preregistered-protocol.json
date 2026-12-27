@@ -1,0 +1,95 @@
+{
+  "schema": "DF_FR_EXPLORATORY_TYPED_SYNTHETIC_LOOP_V1",
+  "status": "PREREGISTERED_BEFORE_GENERATION_OR_OUTCOME",
+  "scope": "SYNTHETIC_EXPLORATORY_ONLY_NOT_STAGE_A_OR_B_QUALIFICATION",
+  "source": {
+    "FR015": "research/financial-lab/DF-FR-015-receipt.json blob 637dcb265aebef47f6544f32177e66dafd8eab90 source_sha256 d9c2104b7f019dc7cdd070227a2e103eac977d5055764aef58251506eed9913a",
+    "FR040": "research/financial-lab/DF-FR-040-receipt.json blob ee9f76d1d9bfac533553093d7af2c546a0c62e6c; fast.py SHA256 9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3; eight archived parts; archive hash 48a4096da798d7a68c88c55e18aaa6849d228ea10d85dce75e0d30b5a7bb1710; decoded JSON declared SHA fd5cccd91a6ef8ee9ceff6f908e721e9cff1e399603b42c55ef0e4c18db20f6f",
+    "FR032": "runtime/src/df_fr_runtime/legacy/fr032_native.py blob 6a86b2648ccb1b4ce0faba840a47bee39e1a8849 SHA256 c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+    "FR040_P2B_compare": "research/df-fr-r25-p2b-20261226/compare.py blob 540b47cff98e89e679c7309265ed7a998b6a504e",
+    "dependency": {
+      "deap": "1.4.3 cp312 x86_64 wheel official PyPI SHA c34f5d132ac23f7554c3a71b6e9c0c402505c0e0b3bcacabd211ddc6283043b8",
+      "numpy": "2.3.5",
+      "nautilus_trader": "2.0.0rc11"
+    }
+  },
+  "generation": {
+    "seed": 7327,
+    "attempts": 48,
+    "initial": 16,
+    "generations": 2,
+    "offspring_per_generation": 16,
+    "grammar": "FR015 typed BOOL v1 unchanged; isolate reuse of exact typed grammar/feature evaluation/DEAP execute/audit, substitute fixed new seed and FR040 timestamp origin, detach unrelated old fixture IO. Keep complexity/true-count NSGA-II selection as existing synthetic behavior fitness; no financial feedback to generator in this protocol.",
+    "retain": "all accepted/duplicate/rejected attempts, canonical AST hash, parent IDs, and selection. No rerolls. Prior FR015 ID matches marked for provenance, never alter old pool."
+  },
+  "scenes": {
+    "bars": 120,
+    "interval_seconds": 60,
+    "common": "FR040 rows(seed,120) only. For generation/dev add stated integer offset to OHLC columns 3..6; timestamps and remaining columns unchanged. For pressure define shifted close from fixed FR040 flat base +19 and piecewise additive shock, open previous shifted close (initial open equals initial shifted close), high=max(open,close)+1, low=min(open,close)-1; other columns unchanged. Exact clock, positive integer OHLC, source/case digests before screening. No external data.",
+    "generation": {
+      "seed": 50103,
+      "offset": 7,
+      "mechanism": "pseudorandom"
+    },
+    "development": [
+      {
+        "seed": 50101,
+        "offset": 13,
+        "mechanism": "bounded reversal/trend"
+      },
+      {
+        "seed": 50102,
+        "offset": -11,
+        "mechanism": "alternating/walk"
+      }
+    ],
+    "pressure": {
+      "seed": 50100,
+      "offset": 19,
+      "shock": [
+        [
+          "i<30",
+          0
+        ],
+        [
+          "30<=i<45",
+          -25
+        ],
+        [
+          "45<=i<90",
+          15
+        ],
+        [
+          "90<=i<120",
+          -10
+        ]
+      ],
+      "mechanism": "persistent repeated price levels and jumps"
+    }
+  },
+  "execution": {
+    "basis": "FR040 int64 state/step and FR032 native run_case, same cost, price, sizing, risk and persistent consumption semantics; fixed artificial 100000 cash, depth2, book close ±.05, IOC proportional rule, fee .001; no actual data/fees/fills, no funding. Reject mismatch or invalid source; no replacement simulator.",
+    "warmup": 5,
+    "fast_behavior_dedup": "all accepted ASTs evaluate with exact typed signal semantics, compare original FR015 vs FR040 signals; record full signal hashes, dynamic if at least one dev has both true/false. Behavior key concatenates both complete dev signal sequences; stable first generation attempt representative. Constant candidates retained with explicit reason/no nomination. Fixed cash control false after warmup, zero marked return, no forced winner.",
+    "fast_row_budget": "at most 48*2*120=11520 generated candidate development rows plus 240 cash control rows; report actual distinct rows and counts.",
+    "metric": "marked equity exact integer cash_after8 + base_after_lot * close * 100000; initial 100000*10^8; maximum drawdown over sequential marked equity including initial. Use exact Fraction arithmetic. Residual position reported, do not call final mark actual liquidation. Score = minimum dev net marked return minus maximum dev marked drawdown.",
+    "nomination": "champion only if positive minimum dev net marked return and score>0, deterministic highest score then earliest generation attempt. Fixed audit: first nonconstant behavior representative by generation attempt independent of score. Unique set of champion and audit at most 2; if audit equals champion no replacement. If no nonconstant representative report zero dynamic candidates and use cash-only diagnostic if execution needed, never imply strategy success.",
+    "precision": "for each distinct nominated candidate run both development scenes plus pressure through existing native run_case and FR040 matching fast; cap 2*3=6 native cases/720 bars, no extra native rerun. Exact same case, source rows, bool/None signals, compare all 14 canonical integer fields each row per existing P2B comparison. Preserve full actual native failure/mismatch evidence; pressure descriptive, not a qualification or selection feedback. Cash control fixed separate; if none nominated run no positive native candidate."
+  },
+  "persistence": "Existing fixed research family/worker only if compatible: a single bounded protocol-bound task with complete generation/scoring/native/failure result and idempotent receipt; no new service or scheduler. Do not label a standalone run as worker. No result-driven changed protocol.",
+  "resources": {
+    "max_logical_threads": 4,
+    "max_working_GiB": 4,
+    "initial_single_process": true,
+    "maximum_native_cases": 6,
+    "record_actual_elapsed_and_peak_memory": true
+  },
+  "bans": [
+    "Stage A frozen strategy pool and OOS window",
+    "real market/venue/account data",
+    "real orders/funds/fee/new cloud service",
+    "changing PRD or official qualification",
+    "synthetic outcome tuning or reroll"
+  ],
+  "acceptance": "Scoped engineering only if exact source/dependency/control checks and intended actual finite execution; unknown or unavailable dependency HOLD, no claiming fake native. Scientific result may be negative, zero champion or failure. No statement of real edge, Stage A/B/C acceptance, or continuous production."
+}
