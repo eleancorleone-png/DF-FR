@@ -1,0 +1,34 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_SYNTHETIC_RANDOM_AUDIT_PRECISION_UNRESOLVED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "e59615efb34175da5432222d3e8a0d72b871006f",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-R13-1",
+    "URA-R40-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-BSR07-4",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-RANDOM-AUDIT-20261227-1",
+  "new_asset_content_hash": "eb458c7566b37ef8bd1e8b5d3a12dd07c3578c58f4cc6eaacf0b130f56acba89",
+  "new_source_result_ref": "git:blob:2793c6ff15a1979bcc785e5b306b4970e2624470",
+  "raw_result_sha256": "d558885da7eab207c6e8f59179acf82109307866992e399b9c9cbefc27c3381d",
+  "new_evidence_role": "synthetic_observation_research_only",
+  "disposition": "固定24候选、每臂4精验、单独保留1随机审计对比全top4与random4。两seed三world共1536独立合成panel，每臂6144精验；top4外pi0无法估HT。blindspot单审计均值误差−.03825/−.02425，区间半宽.05226/.05184均超预冻.05，虽区间含0仍不满足诊断精度；独立外审审计−top4差+.06604/+.06852在构造中无大代价，不能推断真实市场收益。均未授予资格。",
+  "retained_gaps": [
+    "actual independent proxy/precise utility and label availability",
+    "real independent evaluation and audit budget calibration",
+    "no intra-panel variance estimate from one audit under this construction"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Cold review independently recalculated 1536 panel integer choices, HT and CI; no DGP rerun, no qualification."
+}
