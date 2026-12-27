@@ -1,0 +1,71 @@
+{
+  "actual_new_tests": 7,
+  "actual_test_exit_code": 0,
+  "artifact_sha256": {
+    "README.md": "9046c36d4c2d335d4817e948146b853e4150a89edb968d9c987d632481fbb3f1",
+    "marker_migration.py": "ead35861f285223076fa2f3ce591310df73f108738c6428a145323df54d96a54",
+    "mock_contract.py": "d3b7a5f14273b1dd7354c4310cbd7c2b2c2708bd3555c001f53fb19ca86fc552",
+    "test-actual.log": "05baeaf6fb2692f3cb8d0c37d73a4312fd0f5963c0bbecfc4e55508e6d2e2724",
+    "test_common_contract.py": "8850abe8ad61ac513d7ece77a2ed1a0ae738d7f3f64296e57c4d253655126b53"
+  },
+  "external_dispatches": 0,
+  "frozen_oos_read": false,
+  "legacy_app_read_only": true,
+  "legacy_exact_stored_event_receipt_rows": {
+    "normal": 9,
+    "total": 17,
+    "unknown": 8
+  },
+  "legacy_ledger_aggregate": {
+    "normal": {
+      "cash_delta": -128,
+      "effect_count": 3,
+      "fee_units": 3,
+      "quantity_delta": 5
+    },
+    "unknown": {
+      "cash_delta": -51,
+      "effect_count": 1,
+      "fee_units": 1,
+      "quantity_delta": 2
+    }
+  },
+  "limits": "Shared exact integer/identity/transaction primitives and two old-format read-only compatibility checks plus a new fixed marker test, not general execution, real external reconciliation, cross-node authority, actual costs, or formal acceptance.",
+  "network_market_requests": 0,
+  "new_costs": false,
+  "new_marker": {
+    "changed_identity_rejected": true,
+    "committed_markers": 1,
+    "corrupt_copy_readonly_hold": true,
+    "out_of_order_rejected": true,
+    "replay_no_new_effect": true,
+    "second_marker_transaction_rollback": true,
+    "units": 7,
+    "wrong_mock_and_synthetic_foreign_identity_refused": true
+  },
+  "new_strategy_search": false,
+  "prior_full_tests_rerun": false,
+  "prior_synthetic_source_sha256_unchanged": {
+    "c-mock-actual-receipt.json": "7550272aa73783681b083719452cc83070168f7e350eabcff9bc7f8a159a99c6",
+    "c_mock.py": "4ca5ce8fb8112dfebe53bd5b2f4da03e376c1dbb3ee54a68440fefa9c15c876e",
+    "c_mock_demo.sqlite": "64b6be71dab02f57fd0bc10495f69c5ed1e152286cfb94d53f7075da5cdce5a4",
+    "unknown-demo.sqlite": "e5a424b09b7bc818d66c148d1304f2da614a0dbe2c589e115e8483e3b0791158",
+    "unknown-mock-actual-receipt.json": "36860fe6d9bf624861abf506ca55b578fa8b12bd1ea6eeff57b3001c0d71dec1",
+    "unknown_mock.py": "d3b05d15094bb16a8b11b6966c1b677ce09bf3638c79aa8afc31b04d85fabc46"
+  },
+  "pure_arithmetic_differential_cases": 7,
+  "raw_market_rows_public": 0,
+  "real_account_access": false,
+  "real_funds": false,
+  "real_orders": 0,
+  "source_blobs": {
+    "normal": "3514f1608d18a918efe7354a266bc2c6e29f1c10",
+    "normal_receipt": "4559e10856b420627aa9581a48a84b4e30e575b9",
+    "unknown": "65e3041866ba438d25e744fdc4c4f473efbf18cf",
+    "unknown_receipt": "dc406b55500b346bea80d105abfe8492931690eb"
+  },
+  "source_commit": "0a0aeaef162be373eac7301daa4a9ba1556ac0b8",
+  "source_state_machines_migrated": false,
+  "status": "PASS_SCOPED_COMMON_MOCK_CONTRACT_MIGRATION_VALIDATION",
+  "unittest_reported_seconds": 0.238
+}

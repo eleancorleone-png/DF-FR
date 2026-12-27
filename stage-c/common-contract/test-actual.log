@@ -1,0 +1,12 @@
+test_exact_unit_compatibility (__main__.LegacyReadOnlyTests.test_exact_unit_compatibility) ... ok
+test_legacy_identities_read_only (__main__.LegacyReadOnlyTests.test_legacy_identities_read_only) ... ok
+test_normal_true_stored_prefix_bytes (__main__.LegacyReadOnlyTests.test_normal_true_stored_prefix_bytes) ... ok
+test_unknown_true_stored_prefix_bytes (__main__.LegacyReadOnlyTests.test_unknown_true_stored_prefix_bytes) ... ok
+test_foreign_mock_identity_denied (__main__.NewMarkerTests.test_foreign_mock_identity_denied) ... ok
+test_marker_reconcile_hold_on_tampered_copy (__main__.NewMarkerTests.test_marker_reconcile_hold_on_tampered_copy) ... ok
+test_small_new_marker_replay_conflict_rollback (__main__.NewMarkerTests.test_small_new_marker_replay_conflict_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.238s
+
+OK

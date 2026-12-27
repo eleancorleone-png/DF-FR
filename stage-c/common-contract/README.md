@@ -1,0 +1,21 @@
+# Stage C common MOCK contract migration check
+
+Fixed source baseline `0a0aeaef162be373eac7301daa4a9ba1556ac0b8`. Current authorized isolated no-funds engineering only. This new common library is deliberately **not an order state machine or external execution client**. No real market, real account, strategy, orders, network, credentials or funds. No A/B DB use; original C mock files and DBs remain unchanged. Prior 11+11 complete tests are not repeated.
+
+## Reuse decisions
+
+- Existing `stage-c/mock/c_mock.py` Git blob 3514f1608d18a918efe7354a266bc2c6e29f1c10 canonical/hash and exact coupon bookkeeping admission are reused as common functions, with strict integer type/range guards. All amounts refer only to the artificial fixed coupon fixture, not a real instrument, applicable fee or cap.
+- `stage-c/mock-unknown/unknown_mock.py` Git blob 65e3041866ba438d25e744fdc4c4f473efbf18cf already pins that original hash/risk function but duplicates database setup, transaction, prefix validation and replay identity. The new library unifies canonical/event receipt row, prefix audit, identity and local transaction/reconcile boundary. Scope checks require no real orders/funds/dispatches and exact approved mock identity. Each fixture keeps its own receipt shape and event meaning. The normal stop/late-fill and UNKNOWN reserve/release state machines **remain original**, not migrated or duplicated here.
+- `mock_contract.transaction` permits read-only compatibility access to the two old distinct application IDs, rejects writing either archived ID, and permits local writes only to the new narrowly scoped marker application identity. No arbitrary SQL/config accepting other app IDs, no actual A/B database access, no remote lock or venue adapter.
+- `marker_migration.py` has no trading or order handling: two enumerated test markers and a simple count/tally. It exercises the common contract without creating a third financial simulator. The test commits only first marker; second marker is a local aborted write used to demonstrate rollback. This is local synthetic SQLite behavior, not evidence of external exactly-once execution, power loss, actual receipt acknowledgement, multi-host fencing, or actual venue reconciliation.
+- Future new C mock components can import the common primitives; migration of a particular state machine requires its own narrow compatibility evidence. Old sources and frozen results are never rewritten, and this check cannot alter either qualification or real-execution authority.
+
+## Actual verification
+
+`test_common_contract.py` requires explicit `DF_FR_FIXED_C_MOCK_ROOT` and `DF_FR_FIXED_C_UNKNOWN_ROOT` for four legacy compatibility tests. These sources, receipts and two existing synthetic demonstration DBs must match fixed SHA-256 values, checked before and after. They remain read-only. The tests import fixed source constants/pure functions but never call old fixture `apply`, `init` or old test suite. Without explicitly supplied source dirs the legacy tests skip, not fetch or reconstruct data.
+
+The three new marker checks run in a temporary independent local DB: arithmetic/identity refusal, read-only conflict-HOLD, exact event/tally rollback and repeat. The mocked foreign A/B identity file is generated solely for denial and is not an actual A/B runtime DB.
+
+Actual `test-actual.log` from this execution records **7 passed**, including four compatibility checks. Seventeen actual stored historical synthetic event rows (9 normal + 8 UNKNOWN) matched the common canonical/receipt interface byte-for-byte, preserving the two original schemas; the existing ledger totals were read-only verified (normal 3 effects/-128 cash/+5 quantity/3 fees; UNKNOWN 1/-51/+2/1). The finite original pure arithmetic comparison matched 7 input cases. No original state transition was re-executed. Marker commit/replay/conflict/abort and altered-copy HOLD verified, then temporary DB discarded.
+
+The fixed files' hashes, test log hash, bounded results, and pre/post integrity are recorded in `common-contract-receipt.json`. No private filenames, account state, market rows or credential material are disclosed; only synthetic counters and integrity hashes. No new dependency, runtime service, actual trade or formal Stage C acceptance.
