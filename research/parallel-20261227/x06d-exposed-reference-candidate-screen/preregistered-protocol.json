@@ -1,0 +1,52 @@
+{
+  "schema": "DF_FR_X06D_EXPOSED_REFERENCE_CANDIDATE_EXPLORATION_V1",
+  "status": "PREREGISTERED_BEFORE_PRIVATE_HISTORICAL_EXECUTION",
+  "scope": "Private noncommercial exploratory candidate generation and screening only. No strategy admission, formal qualification, independent OOS claim, live trading, new acquisition, Stage A change, or real-account access. Reference-price exposure log proxy only; no executable price, order, fill, actual fee/funding or capital claim.",
+  "sources": {
+    "provider": "Coin Metrics, Inc.",
+    "license": "CC BY-NC 4.0",
+    "source_commit": "f1a36afb962731c387bb03982758ab0103063da5",
+    "license_blob": "f8f2af023ec95cb746dd08ec624c4c147b375af9",
+    "BTC_sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+    "ETH_sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+    "fixed_reader_commit": "1a4cbddeea94035d3a04517c082b9085ed262050",
+    "fixed_reader_sha256": "e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc",
+    "typed_source_blob": "5a3f358b1b062d5d9769b956ae33a6eafa5520f7",
+    "typed_source_sha256": "a9e68e20c1cbefdd543413001b393860442b72b336ced94b684dd0579669fd25",
+    "reuse": "Exact original X07a reader read_bytes for both size/SHA/git blob pins before value parse; exact X06a generate/validate/interpret/digest/fid; original X06a compute/search/deploy are not called. Require existing NumPy 2.3.5; no install/download. Old two CSVs already privately restored; missing or mismatch HOLD, no new source.",
+    "license_scope": "Official fixed archive CC BY-NC4.0, private non-commercial historical exploration. No Binance data, whose current separate terms constrain strategy development. No raw/source rows exported; public derived aggregate attribution Coin Metrics fixed source, modifications, no endorsement."
+  },
+  "scientific_question": "Can knowledge-shaped proposal templates provide exploratory useful and structurally distinct hypotheses versus unchanged typed random generation under an equal attempt budget in old reference-price history? Not independent efficacy; no requirement to find a champion.",
+  "calendar": {
+    "source_labels": "2017-01-01..2025-12-31 inclusive exact contiguous daily UTC zero-hour labels, positive finite Close PriceUSD, no missing/duplicates/imputation. Ignore all other date rows before numeric parse.",
+    "returns": "r[t]=log(P[t])-log(P[t-1]), indexed by close label t. Historical first publication and revisions UNKNOWN, no as-of claim.",
+    "calibration": "Per asset median absolute r over 2017 Jan2..Dec31 common 364 rows, fixed scale m>0. No refit. 2017 raw data only calibration/warmup.",
+    "features": "For target label t: use r[t-2], (r[t-2]-r[t-3]), sum r[t-6..t-2]/sqrt(5), each divided by fixed m. Original term aliases body/delta1/delta5 correspond exactly to those three computed features; body is NOT open-close. Quantize each via |v|<.5 ->0, .5<=|v|<1.5 ->sign*1, >=1.5 ->sign*2. One full daily mark lag; labels only, actual availability UNKNOWN. No target t or t-1 in features. Test causal prefix on toy perturbation. Three integer features in original grid -2..2; no new AST operator.",
+    "developer": "2018–2022, five years×two assets; per candidate only these labels for ranking, no validation feedback.",
+    "comparison": "2023–2025, three years×two assets, held aside within this run; previously exposed history, explicitly retrospective not independent OOS. Only selected nominees and baseline are evaluated there after selection is frozen. No reselection/parameter adjustment/threshold changes based on comparison. Raw byte pinning before any value parsing is required, but numeric values for comparison dates are parsed only after the frozen selection and development-ledger receipt; use same already-pinned raw bytes in memory, no repeated download or source switch.",
+    "year_boundaries": "Cash at start and terminal exit in every calendar asset-year. Warmup uses only prior labels, never within-year future."
+  },
+  "generation": {
+    "seed_base": 2026122710,
+    "paired_seed_rule": "For attempt i=0..63 original random proposal generate(random.Random(SEED+i*100003)); uniform arm all64. Knowledge and permutation arms even i use exact same original random proposal, odd i use same guided template structure, 32 each; independent deterministic RNG for feature permutation seed 2026122711+i*100003. No adaptive proposal feedback or extra draws.",
+    "candidate_space": "Original X06a typed Bool root grammar allowlist and bounds (depth<=4, <=31 nodes, integer features and constants). Guided templates remain in exactly same space. Uniform/RKA guided + shuffled template, no grammar expansion.",
+    "knowledge_templates": "For odd i let k=(i-1)//2, q=k%8, s=(k//8)%2,u=(k//16)%2. Thresholds for gt/lt respectively +s/-s and +u/-u (constants 0,1,-1). Ordered templates: 0 body>+s;1 body<−s;2 delta5>+s;3 delta5<−s;4 body>+s AND delta5>+u;5 body<−s AND delta5>+u;6 delta1>+s AND body>+u;7 delta1>+s AND body<−u. Financial intuition sign continuation/reversal/interaction symmetric enough to be falsifiable, not assumed true. Four cycles produce some structural repeats intentionally retained. No data-driven seed/template changes.",
+    "negative_control": "For each odd attempt apply one of two three-feature cyclic derangements with fixed permutation RNG; same parent template, operators, thresholds, node count/depth and attempt. Even attempts exactly match other arms. Record chosen mapping; no claim truly null features.",
+    "budget": "3 arms×64 proposals=192 attempts; all valid attempts including duplicates are evaluated on all identical development asset-years and cost arms, no refill, no increase for rejection. Candidate attempt and valid eval counts, unique AST and combined dev behavior, duplicates/failures, elapsed/CPU, feature/shape provenance recorded. Max retained seats3 per arm, cash if none, no later expansion."
+  },
+  "screen": {
+    "proxy": "a[t] in {0,1}, no leverage; per asset-year a[-1]=0, cost=f*abs(a[t]-a[t-1]); subtract final f*a_last at last event. net[t]=a[t]*r[t]-cost[t], cumulative net log exposure proxy. Costs fee/slippage uncertainty stress f=.0005/.001/.0025 per unit exposure change, not empirical price/fill, turnover includes year entry/exit, no funding or financing model, reference composition not tradable.",
+    "metrics": [
+      "net cumulative log proxy and gross exposure log proxy per asset-year",
+      "total hypothetical cost in log units, turnover, exposure fraction",
+      "peak-to-trough proxy drawdown = 1-exp(min(cumulative−running_peak)), worst single-day net log proxy",
+      "worst and mean 10 development asset-year net log proxy at each fee; independent calendar reset"
+    ],
+    "dedup": "Original AST digest and combined ordered BTC then ETH per-asset development behavior digest separately; all attempted and valid duplicates score first, archive all attempts and metrics; only first encountered identical AST or identical combined dev behavior can enter selection; explicit status STRUCTURE_DUPLICATE, BEHAVIOR_DUPLICATE, INVALID, UNIQUE_SCREENED. Different syntax/behavior not independent mechanisms. Dedup strictly per arm; no cross-arm candidate suppression. Across arms same AST or combined development behavior must have identical computed development risk/cost metrics within exact canonical representation; candidate structure/node count not part of behavior-metric equality. Shared random proposals remain counted for each arm.",
+    "nomination": "At 25bps stress, a unique candidate is exploratory nominee-eligible iff minimum net-log proxy across all 10 development asset-years >0. Rank eligible by descending worst, descending mean, ascending summed turnover, ascending AST nodes, lexicographic digest (exact binary64 ordering; no tolerance chosen after outcome). Top <=3 per arm. Any nonpositive worst retains reason WORST_NONPOSITIVE; rank beyond cap retains CAPACITY. This is this run's risk/cost sorting only, no official qualification. Cash is always baseline zero; if no eligible nominee, allocation is CASH_ONLY, no substitute candidate.",
+    "comparison": "Freeze selected IDs and development ledger digest before accessing 2023–25 target arrays for scoring. Only those fixed ASTs plus fixed cash/hold baselines score six asset-years and three costs; no latter selection, tuning, replacement. Report all failures and negative comparison; no independent OOS/efficacy inference.",
+    "baseline": "Cash all0 (exact zero including costs); buy-and-hold all1 reference proxy with year entry/exit stress fees, not recommendation. Compare risk/cost and proxy to both."
+  },
+  "execution": "One bounded private CPU program using existing pinned generation/AST interpreter and tiny explicit cost stress scoring wrapper (not Nautilus or true market fast-execution qualification). Control separate synthetic toy: typed generation/paired attempts, shape/depth/nodes, cost recurrence independent scalar, cash/hold identity, causal prefix, dedup tests; no raw/data access. Main requires explicit --execute after fixed protocol and source readback, new output locations no overwrite. Private candidate ledger contains only AST and per-year aggregates (no per-day/price/history arrays), public summary de-identified aggregate counts/metrics, not new formal strategy registry. No raw output; private ledger path distinct. Single main run, no tuning or retry on unfavorable result.",
+  "interpretation": "Exploratory rank/results on previously exposed daily reference-price composite with hypothetical fees and temporal labels, common assets/time not independent; no asset allocation recommendation, causality, execution/fill, production or qualification. Different candidate counts do not prove effective strategy. All arms may return CASH_ONLY and that remains valid. No formal statistical hypothesis gate; report actual quantities and all scoped failures; no post hoc rescue."
+}
