@@ -56,3 +56,7 @@ Stage A 原冻结及独立资格不动，B真实来源等待已定12/29窗口、
 
 ## 11:32+08 英国国债真实逐券四年合法源已取得
 [固定四年实际R3回执/私有字节保管](https://github.com/eleancorleone-png/DF-FR/tree/37f65733cc51f47e4905fb157b479904844f4ae5/research/ebr-20261228/dmo-gilt-reference-2013-2016)：前两结构HOLD和第三次标签实现缺陷完整保留，最终一行trim确认。2013未重取，2014–16各一次HTTP200、四原件36,240,896B逐一元数据及SHA，234,670有效逐券日期行、1,012不同年度交易日、0重复/无效/赎回冲突；两私有备份分别恢复原字节准确。实际数据源和时间/身份合约通过，经济contract仍HOLD：实际券种、票息权利、历史first availability、真实成本/可成交性未证，不算收益。下一步官方D1A明确历史日期表单（COBDate dd/mm/yyyy、官方验证与Excel/PDF导出）已实际核验元数据，先固定单个2013-01-02报表字段核验，不读默认当日，不用券名猜类别。2013旧季度review未确认逐券字段，不能类推2016。独立结构冷核中。现金流法规/原始数据/参考价值与真实执行严格分离。
+
+## 11:54+08 独立原件结构核验与官方历史逐券合同连接
+- [DMO四年独立原件冷核](https://github.com/eleancorleone-png/DF-FR/blob/5589d9c8daadfbf317ead6df5047a9d58ed532bf/research/ebr-20261228/dmo-gilt-reference-2013-2016/INDEPENDENT-COLD-REVIEW.md)：独立程序实际读取四份同授权私有原件，全部物理hash、234670身份日期、1012日期、8非数据页脚一致。公开lineage 122/123一致，余一R1汇报SHA漏写字符，原结果正确并现已明确更正；没有重GET、价格行或收益计算。
+- [D1A实际2013-01-02合同身份](https://github.com/eleancorleone-png/DF-FR/tree/5589d9c8daadfbf317ead6df5047a9d58ed532bf/research/hma-20261228/dmo-d1a-historical-contract-preflight)：原生官网正常验证/一次历史Excel导出32,768B，报告日期精确匹配、私有源备份逐字恢复。69官方债券全部匹配同日241参考身份，38传统、16/6指数、1 undated、8 rump；172未匹配不猜类型。传统券38/38发行、赎回、dividend与当时next ex-div字段。独立contract算术准备中：历史2009 DMO明确常规券官方名称表示coupon和maturity，旧2005公式及官方发行文件正负反例；仅在真实可验证票息/半年周期及排除特殊情形后测试应计和dirty/clean差，尚不算持有收益、净EV或策略资格。首日D1A非全四年宇宙。
