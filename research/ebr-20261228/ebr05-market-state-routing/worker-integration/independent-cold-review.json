@@ -1,0 +1,120 @@
+{
+  "status": "PASS_SCOPED_COLD_REVIEW",
+  "actual_independent_execution": {
+    "checks": 1664,
+    "discrepancies": 0,
+    "max_abs_difference": 1.78e-15,
+    "elapsed_s": 1.157,
+    "cpu_s": 1.156,
+    "peak_rss_kib": 18908,
+    "method": "Independent Fraction variance/rank/weights/L1/summary and common circular block totals; no original runner import/execution or fresh acquisition.",
+    "source_bytes": {
+      "fama_french": 12929,
+      "feds2021": 3055917
+    },
+    "source_sha256": {
+      "fama_french": "0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06",
+      "feds2021": "4a4bcdf5694c254b2c372d9694a28a8581103a0dcdf10fc36b60231edee8984d"
+    },
+    "source_month_counts": {
+      "fama_french": 1177,
+      "feds2021": 1140,
+      "common": 240
+    },
+    "train_counts": {
+      "total": 94,
+      "low": 47,
+      "high": 47
+    },
+    "evaluation_counts": {
+      "total": 120,
+      "high": 74,
+      "low": 46,
+      "random_high": 61,
+      "random_low": 59
+    },
+    "arm_cost_cells": 40
+  },
+  "fixed_refs": {
+    "science": "27abd5ae93726953bb61c4113ee02d29b019098f",
+    "integration": "63d3d02b84953328791d3f93ffdd8c37a1840e28",
+    "actual": "f544aa1887f79ec5d4ae686b1b04dc34584cd7d4"
+  },
+  "panel_sha256": "6c4cbdb1b742c473dc39f6ab066e39ef3bf5257a56d698b881711625519af2fb",
+  "result_sha256": "07c6e587a9e801f4f043b3031d19b37fe5bff6fe70bfffa043795b76d1e3e363",
+  "receipt_sha256": "9085acf524a6f94299706b78307cc9aef092493fb75614564482c5e806dbef32",
+  "task_key": "2c9e8bf0b6466e8fd812970bb791d4df949d09972ef9b4bf3badf312c7ba5a29",
+  "private_verification_sha256": "62ae3c9c6a8ba3997ef2bc58ab7d1c3f8cf8994330f0415a59bd601cae3c3767",
+  "primary": {
+    "all_costs": {
+      "0": {
+        "ci95": [
+          -0.5954410324668503,
+          0.6167898504237507
+        ],
+        "mean": 0.02108592232152234,
+        "negative_months": 61
+      },
+      "10": {
+        "ci95": [
+          -0.602107699133517,
+          0.6065524394142562
+        ],
+        "mean": 0.011085922321522342,
+        "negative_months": 61
+      },
+      "25": {
+        "ci95": [
+          -0.6121076991335169,
+          0.5891280975241703
+        ],
+        "mean": -0.003914077678477659,
+        "negative_months": 61
+      },
+      "50": {
+        "ci95": [
+          -0.6310964766494145,
+          0.5558030510049141
+        ],
+        "mean": -0.02891407767847766,
+        "negative_months": 62
+      }
+    },
+    "conditional_cost_25bps": {
+      "ci95": [
+        -0.6121076991335169,
+        0.5891280975241703
+      ],
+      "mean": -0.003914077678477659,
+      "negative_months": 61
+    },
+    "contrast": "HARD_MINUS_STATIC_MIX",
+    "material_native": 0.05,
+    "support": false
+  },
+  "worker_readback": {
+    "generation": 1,
+    "task_count": 1,
+    "receipt_count": 1,
+    "claim_count": 1,
+    "asset_count": 0,
+    "primary_compute_replay": false,
+    "registry_admission": false,
+    "seven_domain_projection_verified": true,
+    "db_unchanged": "AUTHOR_EVIDENCE_NOT_INDEPENDENT_DB_OPEN"
+  },
+  "portable_method": {
+    "file": "independent-audit-method.py",
+    "sha256": "91019fc105e4f53d35c6911f42e6cf2dbc4a7b32eeca14b80b309ba5c6ed3012",
+    "status": "RECONSTRUCTED_AFTER_AUDIT_NOT_EXECUTED_NOT_ORIGINAL_BYTES"
+  },
+  "limits": [
+    "Historical exposed vintage, no independent OOS or point-in-time release proof.",
+    "FEDS2021 native units, cost sensitivity conditional, not actual fee or investable NAV.",
+    "Source-only separate candidate post3 plus URA derivative, not production upgrade.",
+    "No new market data, real orders, strategy qualification, ESA, or frozen sample access."
+  ],
+  "raw_rows_public": 0,
+  "new_gets": 0,
+  "primary_runner_reexecuted": false
+}
