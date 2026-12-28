@@ -1,0 +1,45 @@
+{
+  "status": "PASS_SCOPED_LOCAL_SQLITE_D1_STYLE_TRANSPORT_ONLY",
+  "prior_w3_ref": "2edc5c0e3807d725561a209fc15d3f97a1f2c7ff",
+  "prior_v7_ref": "b8b52c8df925bef3e98aabe3598e40f8fd9fae27",
+  "source_db_sha256": "d6cb0f67ded779bd9e87bf1f4c96842de97ef1968246cc9ebd2074e89fab7e1c",
+  "source_db_unchanged": true,
+  "source_hashes": {
+    "0008_b_owner_projection.sql": "759662df88d6c21fb8ac6cab3ba95fde0dccfcb7b890be93c26eda1d6451fdf7",
+    "local_d1_transport.mjs": "80e71b5197dbb8c70f30539733fb0496be2353596dbd190c4d28ebbfaf4f3204",
+    "test_local_transport.mjs": "b45b04fcfc4d10babb831d62e01735b663b44f317e0aa4e6ea9cdc11ad03d026",
+    "test_local_transport_repaired.mjs": "e08b3c5eaaa9af65e9767843e46ae7bfce24bcfd48bf8f9ed50d9c9db6160bbd"
+  },
+  "first_setup": {
+    "exit": 1,
+    "reason": "ERR_SQLITE_ERROR double-quoted synthetic sentinel interpreted as column; test initialization only, no transport calls",
+    "retained": true
+  },
+  "second_setup": {
+    "new_empty_db": true,
+    "repair": "bound sentinel values instead of double-quoted literals",
+    "exit": 0
+  },
+  "checks": [
+    "default provider boundary HOLD even without visitor",
+    "unverified dispatch denied",
+    "visitor header rejected",
+    "actual historical source stale refuses before DB append",
+    "controlled historical test only records exact envelope",
+    "controlled historical view retains source and receipt",
+    "duplicate no refresh",
+    "wrong pin rejects unchanged",
+    "same content changed delivery cannot refresh",
+    "actual expired view clears",
+    "disconnect clears",
+    "missing owner subject clears",
+    "old archive table unchanged",
+    "SQLite integrity"
+  ],
+  "historical_clock": "CONTROLLED_TEST_ONLY_NOT_LIVE",
+  "provider_dispatch": "NOT_TESTED",
+  "actual_D1_migration": "NOT_RUN",
+  "actual_site_db_writes": 0,
+  "real_orders": 0,
+  "real_data": false
+}
