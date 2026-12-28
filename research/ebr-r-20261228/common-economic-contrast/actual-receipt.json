@@ -1,0 +1,909 @@
+{
+  "status": "PASS_SCOPED_READONLY_AGGREGATE_REDUCER",
+  "checks": 208,
+  "risks": [
+    {
+      "kind": "same_domain_risk_utility_tradeoff",
+      "source": "DGUearly",
+      "window": "1973-07..2004-11",
+      "n": 377,
+      "candidate": "min_c",
+      "reference": "equal",
+      "cost_bp": 50,
+      "cost_convention": "B_total_return_cash_proxy",
+      "unit": "monthly_excess_fraction",
+      "mean_delta": -0.0019513625444073012,
+      "variance_delta": -0.000841191818251273,
+      "ceq_delta_gamma1": -0.0015307666352816643,
+      "sharpe_delta": -0.01322833666697032,
+      "gamma_equal_ceq_if_mean_and_variance_both_fall": 4.639518602223038,
+      "boundary_use": "ALGORITHMIC_IDENTITY_ON_HISTORICAL_ESTIMATES_NOT_PREFERENCE_OR_SELECTION",
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "same_domain_risk_utility_tradeoff",
+      "source": "DGUearly",
+      "window": "1973-07..2004-11",
+      "n": 377,
+      "candidate": "g_min_c",
+      "reference": "equal",
+      "cost_bp": 50,
+      "cost_convention": "B_total_return_cash_proxy",
+      "unit": "monthly_excess_fraction",
+      "mean_delta": -0.0009481631219748479,
+      "variance_delta": -0.0005556107758783605,
+      "ceq_delta_gamma1": -0.0006703577340356681,
+      "sharpe_delta": -0.0017828128680982547,
+      "gamma_equal_ceq_if_mean_and_variance_both_fall": 3.413047993807912,
+      "boundary_use": "ALGORITHMIC_IDENTITY_ON_HISTORICAL_ESTIMATES_NOT_PREFERENCE_OR_SELECTION",
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "same_domain_risk_utility_tradeoff",
+      "source": "DGUlate",
+      "window": "2005-01..2019-12",
+      "n": 180,
+      "candidate": "min_c",
+      "reference": "equal",
+      "cost_bp": 50,
+      "cost_convention": "B_total_return_cash_proxy",
+      "unit": "monthly_excess_fraction",
+      "mean_delta": -0.0005433311480831813,
+      "variance_delta": -0.0008098208878803848,
+      "ceq_delta_gamma1": -0.00013842070414298892,
+      "sharpe_delta": 0.014695803376960914,
+      "gamma_equal_ceq_if_mean_and_variance_both_fall": 1.3418551094805409,
+      "boundary_use": "ALGORITHMIC_IDENTITY_ON_HISTORICAL_ESTIMATES_NOT_PREFERENCE_OR_SELECTION",
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "same_domain_risk_utility_tradeoff",
+      "source": "DGUlate",
+      "window": "2005-01..2019-12",
+      "n": 180,
+      "candidate": "g_min_c",
+      "reference": "equal",
+      "cost_bp": 50,
+      "cost_convention": "B_total_return_cash_proxy",
+      "unit": "monthly_excess_fraction",
+      "mean_delta": -0.0003541147088562957,
+      "variance_delta": -0.0004523577899814917,
+      "ceq_delta_gamma1": -0.0001279358138655505,
+      "sharpe_delta": 0.005913525413179965,
+      "gamma_equal_ceq_if_mean_and_variance_both_fall": 1.5656399279463469,
+      "boundary_use": "ALGORITHMIC_IDENTITY_ON_HISTORICAL_ESTIMATES_NOT_PREFERENCE_OR_SELECTION",
+      "actual_cost": "UNKNOWN"
+    }
+  ],
+  "friction": [
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "1928-01..2009-12",
+      "n": 984,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 0,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -6.271788048656726,
+      "friction_saving": 0,
+      "net_delta": -6.271788048656724,
+      "cagr_delta_fraction": -0.008517582462515882,
+      "paired_ci": [
+        -12.938141647265097,
+        0.17958720606219233
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.6765087957081235,
+      "reference_annual_L1": 5.759149076861375,
+      "annual_L1_reduction_fraction": 0.5352596781247467
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "1928-01..2009-12",
+      "n": 984,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 10,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -6.271788048656726,
+      "friction_saving": 2.5701523864109315,
+      "net_delta": -3.7016356622457907,
+      "cagr_delta_fraction": -0.005005937894165147,
+      "paired_ci": [
+        -10.464870898201855,
+        2.921692565131759
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.6765087957081235,
+      "reference_annual_L1": 5.759149076861375,
+      "annual_L1_reduction_fraction": 0.5352596781247467
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "1928-01..2009-12",
+      "n": 984,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 25,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -6.271788048656726,
+      "friction_saving": 6.430210498853062,
+      "net_delta": 0.15842245019638068,
+      "cagr_delta_fraction": 0.00021289065652219108,
+      "paired_ci": [
+        -6.946983558643675,
+        7.091529348483097
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.6765087957081235,
+      "reference_annual_L1": 5.759149076861375,
+      "annual_L1_reduction_fraction": 0.5352596781247467
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "1928-01..2009-12",
+      "n": 984,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 50,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -6.271788048656726,
+      "friction_saving": 12.876567463099525,
+      "net_delta": 6.604779414442786,
+      "cagr_delta_fraction": 0.008782253675567064,
+      "paired_ci": [
+        -1.0077981264794138,
+        14.14016526772147
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.6765087957081235,
+      "reference_annual_L1": 5.759149076861375,
+      "annual_L1_reduction_fraction": 0.5352596781247467
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "2010-01..2019-12",
+      "n": 120,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 0,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -5.989692348449418,
+      "friction_saving": 0,
+      "net_delta": -5.9896923484494184,
+      "cagr_delta_fraction": -0.008202534936151862,
+      "paired_ci": [
+        -25.740219607046793,
+        13.65622935476485
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.42792518086512,
+      "reference_annual_L1": 6.448657743494855,
+      "annual_L1_reduction_fraction": 0.6234991408383687
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "2010-01..2019-12",
+      "n": 120,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 10,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -5.989692348449418,
+      "friction_saving": 3.352307268574093,
+      "net_delta": -2.6373850798753335,
+      "cagr_delta_fraction": -0.003595737945201183,
+      "paired_ci": [
+        -23.070050601941894,
+        17.571194864405392
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.42792518086512,
+      "reference_annual_L1": 6.448657743494855,
+      "annual_L1_reduction_fraction": 0.6234991408383687
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "2010-01..2019-12",
+      "n": 120,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 25,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -5.989692348449418,
+      "friction_saving": 8.38714292890603,
+      "net_delta": 2.397450580456576,
+      "cagr_delta_fraction": 0.0032468976481938583,
+      "paired_ci": [
+        -18.651877651659458,
+        23.783127722764156
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.42792518086512,
+      "reference_annual_L1": 6.448657743494855,
+      "annual_L1_reduction_fraction": 0.6234991408383687
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberHold5",
+      "window": "2010-01..2019-12",
+      "n": 120,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 50,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -5.989692348449418,
+      "friction_saving": 16.79559804411386,
+      "net_delta": 10.805905695664546,
+      "cagr_delta_fraction": 0.014472682616770038,
+      "paired_ci": [
+        -11.701398605290327,
+        33.666712247757154
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.42792518086512,
+      "reference_annual_L1": 6.448657743494855,
+      "annual_L1_reduction_fraction": 0.6234991408383687
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 0,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -21.25559001280058,
+      "friction_saving": 0,
+      "net_delta": -21.25559001280058,
+      "cagr_delta_fraction": -0.030571183191628437,
+      "paired_ci": [
+        -107.14148374759806,
+        37.01614232177528
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 4.579668660987222,
+      "annual_L1_reduction_fraction": 0.3776788845287903
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 10,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -21.25559001280058,
+      "friction_saving": 1.4420169285666578,
+      "net_delta": -19.813573084233926,
+      "cagr_delta_fraction": -0.028391372717333496,
+      "paired_ci": [
+        -106.10789505585055,
+        38.679589261068074
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 4.579668660987222,
+      "annual_L1_reduction_fraction": 0.3776788845287903
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 25,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -21.25559001280058,
+      "friction_saving": 3.607471857292441,
+      "net_delta": -17.648118155508243,
+      "cagr_delta_fraction": -0.02514760640224023,
+      "paired_ci": [
+        -104.17022127612479,
+        41.11194850316852
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 4.579668660987222,
+      "annual_L1_reduction_fraction": 0.3776788845287903
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_strict",
+      "cost_bp": 50,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": -21.25559001280058,
+      "friction_saving": 7.223063733986638,
+      "net_delta": -14.03252627881398,
+      "cagr_delta_fraction": -0.01981008198839107,
+      "paired_ci": [
+        -101.17036157103249,
+        45.054791787772054
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 4.579668660987222,
+      "annual_L1_reduction_fraction": 0.3776788845287903
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_equal",
+      "cost_bp": 0,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 32.54309300450597,
+      "friction_saving": 0,
+      "net_delta": 32.54309300450597,
+      "cagr_delta_fraction": 0.045320537384294424,
+      "paired_ci": [
+        -40.788882741451424,
+        114.86420854085551
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -3.727504216384962
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_equal",
+      "cost_bp": 10,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 32.54309300450597,
+      "friction_saving": -1.873398388002647,
+      "net_delta": 30.66969461650333,
+      "cagr_delta_fraction": 0.042637581206059094,
+      "paired_ci": [
+        -43.11586476474013,
+        113.1455503372322
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -3.727504216384962
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_equal",
+      "cost_bp": 25,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 32.54309300450597,
+      "friction_saving": -4.6863555687400025,
+      "net_delta": 27.85673743576591,
+      "cagr_delta_fraction": 0.03862629940223394,
+      "paired_ci": [
+        -46.427238036611286,
+        110.23384638115613
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -3.727504216384962
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "hold5_minus_equal",
+      "cost_bp": 50,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 32.54309300450597,
+      "friction_saving": -9.382263816620076,
+      "net_delta": 23.160829187885895,
+      "cagr_delta_fraction": 0.031975816119677036,
+      "paired_ci": [
+        -52.06390240539093,
+        105.58919477761842
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 2.8500245095941095,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -3.727504216384962
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "strict_minus_equal",
+      "cost_bp": 0,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 53.79868301730656,
+      "friction_saving": 0,
+      "net_delta": 53.79868301730656,
+      "cagr_delta_fraction": 0.07589172057592286,
+      "paired_ci": [
+        -32.928377329944524,
+        146.23914959870766
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 4.579668660987222,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -6.5965672686606265
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "strict_minus_equal",
+      "cost_bp": 10,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 53.79868301730656,
+      "friction_saving": -3.3154153165693048,
+      "net_delta": 50.48326770073726,
+      "cagr_delta_fraction": 0.07102895392339259,
+      "paired_ci": [
+        -36.46263212256111,
+        143.3445421179463
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 4.579668660987222,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -6.5965672686606265
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "strict_minus_equal",
+      "cost_bp": 25,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 53.79868301730656,
+      "friction_saving": -8.293827426032442,
+      "net_delta": 45.50485559127415,
+      "cagr_delta_fraction": 0.06377390580447417,
+      "paired_ci": [
+        -42.33809658064027,
+        138.8863484304045
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 4.579668660987222,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -6.5965672686606265
+    },
+    {
+      "kind": "same_full_exposure_comparison",
+      "source": "FaberWorker",
+      "window": "2020-01..2024-12",
+      "n": 60,
+      "pair": "strict_minus_equal",
+      "cost_bp": 50,
+      "cost_convention": "TARGET_DRIFT_L1_HYPOTHETICAL",
+      "unit": "monthly_log_growth_difference_bp",
+      "gross_opportunity_delta": 53.79868301730656,
+      "friction_saving": -16.605327550606713,
+      "net_delta": 37.19335546669988,
+      "cagr_delta_fraction": 0.05178589810806811,
+      "paired_ci": [
+        -51.84736125657558,
+        130.8968468147532
+      ],
+      "ci_includes_zero": true,
+      "candidate_annual_L1": 4.579668660987222,
+      "reference_annual_L1": 0.6028602787314852,
+      "annual_L1_reduction_fraction": -6.5965672686606265
+    }
+  ],
+  "observed_cost_brackets": [
+    {
+      "window": "1928-01..2009-12",
+      "pair": "hold5_minus_strict",
+      "tested_cost_grid_bp": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "sign_changes_in_adjacent_observed_points": [
+        [
+          10,
+          25
+        ]
+      ],
+      "no_continuous_crossing_claim": true,
+      "all_ci_include_zero": true
+    },
+    {
+      "window": "2010-01..2019-12",
+      "pair": "hold5_minus_strict",
+      "tested_cost_grid_bp": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "sign_changes_in_adjacent_observed_points": [
+        [
+          10,
+          25
+        ]
+      ],
+      "no_continuous_crossing_claim": true,
+      "all_ci_include_zero": true
+    },
+    {
+      "window": "2020-01..2024-12",
+      "pair": "hold5_minus_strict",
+      "tested_cost_grid_bp": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "sign_changes_in_adjacent_observed_points": [],
+      "no_continuous_crossing_claim": true,
+      "all_ci_include_zero": true
+    }
+  ],
+  "spread": [
+    {
+      "kind": "unit_spread_cost_budget_proxy",
+      "source": "GK",
+      "window": "1927-08..2018-02",
+      "n": 1087,
+      "candidate": "1-0-1",
+      "unit": "monthly_percent_per_unit_long_short_notional",
+      "gross": 0.39660865787590716,
+      "target_gross_L1": 3.0862465501379943,
+      "conditional_linear_break_even_bp": 12.85084167556781,
+      "at_50bp_spread": -1.14651461719309,
+      "worst_month_gross": -40.066250000000004,
+      "actual_borrow_financing_margin": "UNKNOWN",
+      "not_nav": true
+    },
+    {
+      "kind": "unit_spread_cost_budget_proxy",
+      "source": "GK",
+      "window": "1927-08..2018-02",
+      "n": 1087,
+      "candidate": "6-1-1",
+      "unit": "monthly_percent_per_unit_long_short_notional",
+      "gross": 0.44402343350710416,
+      "target_gross_L1": 1.2460134927936215,
+      "conditional_linear_break_even_bp": 35.635523698189054,
+      "at_50bp_spread": -0.17898331288970667,
+      "worst_month_gross": -53.080000000000005,
+      "actual_borrow_financing_margin": "UNKNOWN",
+      "not_nav": true
+    },
+    {
+      "kind": "unit_spread_cost_budget_proxy",
+      "source": "GK",
+      "window": "1927-08..2018-02",
+      "n": 1087,
+      "candidate": "12-1-1",
+      "unit": "monthly_percent_per_unit_long_short_notional",
+      "gross": 0.6792722068895022,
+      "target_gross_L1": 0.8488449350914852,
+      "conditional_linear_break_even_bp": 80.02312069121233,
+      "at_50bp_spread": 0.25484973934375954,
+      "worst_month_gross": -62.782500000000006,
+      "actual_borrow_financing_margin": "UNKNOWN",
+      "not_nav": true
+    }
+  ],
+  "opportunity": [
+    {
+      "kind": "fixed_slate_posthoc_opportunity_selection_diagnostic",
+      "source": "R16",
+      "family": "Random",
+      "unit": "monthly_log_proxy_fraction",
+      "winner": -0.0014419224528211187,
+      "uniform": -0.0011264503057296731,
+      "oracle": 0.00006755884546225457,
+      "oracle_minus_uniform": 0.0011940091511919277,
+      "uniform_minus_winner": 0.0003154721470914458,
+      "oracle_minus_winner": 0.0015094812982833735,
+      "matched_baseline": -0.0012873265664289524,
+      "residual": -0.001174476214334035,
+      "selected_positive_probability": 0.04375,
+      "uniform_candidate_positive_probability": 0.036328125,
+      "selected_positive_gt_uniform": true,
+      "ex_post_not_feasible": true,
+      "no_ci_without_monthly_paths": true
+    },
+    {
+      "kind": "fixed_slate_posthoc_opportunity_selection_diagnostic",
+      "source": "R16",
+      "family": "Cover",
+      "unit": "monthly_log_proxy_fraction",
+      "winner": -0.00142326346841464,
+      "uniform": -0.0010268892650433545,
+      "oracle": 0.00014759168635405056,
+      "oracle_minus_uniform": 0.0011744809513974048,
+      "uniform_minus_winner": 0.00039637420337128575,
+      "oracle_minus_winner": 0.0015708551547686908,
+      "matched_baseline": -0.0013054082961385404,
+      "residual": -0.001183380965727479,
+      "selected_positive_probability": 0.053125,
+      "uniform_candidate_positive_probability": 0.05787760416666667,
+      "selected_positive_gt_uniform": false,
+      "ex_post_not_feasible": true,
+      "no_ci_without_monthly_paths": true
+    }
+  ],
+  "contexts": [
+    {
+      "kind": "fixed_family_tradeoff_previous_verified_counts",
+      "source": "MMEnvelope+MMTransfer",
+      "window": "2000-01..2019-12",
+      "n": 240,
+      "cost_bp": 0,
+      "cost_convention": "TARGET_L1_HYPOTHETICAL",
+      "mean_unit": "annualized_percent_excess",
+      "anchor_mean": 3.676482058575832,
+      "anchor_vol": 6.3025297816130035,
+      "anchor_sharpe": 0.5833343412833365,
+      "market_mean": 5.6635,
+      "market_vol": 15.050188138080925,
+      "market_sharpe": 0.37630758818687843,
+      "prior_verified_joint_superior_anchor_count": 0,
+      "prior_verified_joint_superior_market_count": 0,
+      "fixed_candidates": 39,
+      "risk_matched": false,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "fixed_family_tradeoff_previous_verified_counts",
+      "source": "MMEnvelope+MMTransfer",
+      "window": "2000-01..2019-12",
+      "n": 240,
+      "cost_bp": 1,
+      "cost_convention": "TARGET_L1_HYPOTHETICAL",
+      "mean_unit": "annualized_percent_excess",
+      "anchor_mean": 3.648821442940188,
+      "anchor_vol": 6.301727603925293,
+      "anchor_sharpe": 0.5790192265161329,
+      "market_mean": 5.6635,
+      "market_vol": 15.050188138080925,
+      "market_sharpe": 0.37630758818687843,
+      "prior_verified_joint_superior_anchor_count": 0,
+      "prior_verified_joint_superior_market_count": 0,
+      "fixed_candidates": 39,
+      "risk_matched": false,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "fixed_family_tradeoff_previous_verified_counts",
+      "source": "MMEnvelope+MMTransfer",
+      "window": "2000-01..2019-12",
+      "n": 240,
+      "cost_bp": 10,
+      "cost_convention": "TARGET_L1_HYPOTHETICAL",
+      "mean_unit": "annualized_percent_excess",
+      "anchor_mean": 3.3998759022193865,
+      "anchor_vol": 6.294929826880435,
+      "anchor_sharpe": 0.5400975063616007,
+      "market_mean": 5.6635,
+      "market_vol": 15.050188138080925,
+      "market_sharpe": 0.37630758818687843,
+      "prior_verified_joint_superior_anchor_count": 0,
+      "prior_verified_joint_superior_market_count": 0,
+      "fixed_candidates": 39,
+      "risk_matched": false,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "fixed_family_tradeoff_previous_verified_counts",
+      "source": "MMEnvelope+MMTransfer",
+      "window": "2000-01..2019-12",
+      "n": 240,
+      "cost_bp": 14,
+      "cost_convention": "TARGET_L1_HYPOTHETICAL",
+      "mean_unit": "annualized_percent_excess",
+      "anchor_mean": 3.289233439676808,
+      "anchor_vol": 6.292152717871576,
+      "anchor_sharpe": 0.5227516856567089,
+      "market_mean": 5.6635,
+      "market_vol": 15.050188138080925,
+      "market_sharpe": 0.37630758818687843,
+      "prior_verified_joint_superior_anchor_count": 0,
+      "prior_verified_joint_superior_market_count": 0,
+      "fixed_candidates": 39,
+      "risk_matched": false,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "portfolio_layer_arithmetic_not_economic_qualification",
+      "source": "FF5",
+      "candidate": "SMB",
+      "unit": "gross_monthly_percentage_points",
+      "full_mean": 0.22814123,
+      "late_mean": 0.02518981,
+      "late_n": 180,
+      "arithmetic_max_error_pp": 0.005,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "portfolio_layer_arithmetic_not_economic_qualification",
+      "source": "FF5",
+      "candidate": "HML",
+      "unit": "gross_monthly_percentage_points",
+      "full_mean": 0.3035396,
+      "late_mean": -0.12428361,
+      "late_n": 180,
+      "arithmetic_max_error_pp": 0.005,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "portfolio_layer_arithmetic_not_economic_qualification",
+      "source": "FF5",
+      "candidate": "RMW",
+      "unit": "gross_monthly_percentage_points",
+      "full_mean": 0.25454727,
+      "late_mean": 0.25720667,
+      "late_n": 180,
+      "arithmetic_max_error_pp": 0.005,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "portfolio_layer_arithmetic_not_economic_qualification",
+      "source": "FF5",
+      "candidate": "CMA",
+      "unit": "gross_monthly_percentage_points",
+      "full_mean": 0.27543245,
+      "late_mean": 0.00723833,
+      "late_n": 180,
+      "arithmetic_max_error_pp": 0.005,
+      "actual_cost": "UNKNOWN"
+    },
+    {
+      "kind": "matched_cash_contract_only",
+      "source": "Cash",
+      "candidate": "13-Week",
+      "unit": "gross_full_horizon_percent",
+      "days": 728,
+      "nominal_return_pct": 2.706,
+      "actual_allocation": "UNKNOWN",
+      "not_a_matched_reference_for_other_windows": true
+    },
+    {
+      "kind": "matched_cash_contract_only",
+      "source": "Cash",
+      "candidate": "26-Week",
+      "unit": "gross_full_horizon_percent",
+      "days": 728,
+      "nominal_return_pct": 2.7401,
+      "actual_allocation": "UNKNOWN",
+      "not_a_matched_reference_for_other_windows": true
+    }
+  ],
+  "limits": {
+    "research_only": true,
+    "no_cross_unit_ranking": true,
+    "no_live_orders_or_qualification": true,
+    "no_new_statistical_intervals": true,
+    "source_dependence": "Overlapping US equity source and periods; not independent replication votes.",
+    "unknown_fields_not_promoted": true
+  },
+  "negative_controls": [
+    {
+      "name": "missing source",
+      "rejected": true,
+      "reason": "SOURCE_REQUIRED"
+    },
+    {
+      "name": "mismatched DGU window",
+      "rejected": true,
+      "reason": "DGU_SCOPE"
+    },
+    {
+      "name": "corrupt Faber gross/fee identity",
+      "rejected": true,
+      "reason": "FABER_LOG_IDENTITY"
+    },
+    {
+      "name": "alter financing semantics scope",
+      "rejected": true,
+      "reason": "WORKER_SCOPE"
+    },
+    {
+      "name": "tamper positive oracle gap",
+      "rejected": true,
+      "reason": "R16_DISPERSION"
+    },
+    {
+      "name": "invalid MM family count",
+      "rejected": true,
+      "reason": "MM_BOTH_BOUND"
+    }
+  ],
+  "source_protocol_commit": "484f59342964164202a855f014f02233c9eb8bcc",
+  "source_module_commit": "d8d01fd4796ce63b300e805c980c42d2e926bdf2",
+  "source_count": 10,
+  "fixed_inputs": {
+    "DGUearly": {
+      "commit": "ff829f1c9b336b66ff0676c67bab911dbd5ea94a",
+      "path": "research/ebr-r-20261228/dgu-1n-ff21-allocation/actual-aggregate.json",
+      "blob": "0e572d5eeaf15af41849797bd9cc13d5e10f30c8",
+      "sha256": "ab13a395cff1c83078074ba1cdbf9b6e06c6105f25cf33066f383316e5e5436e"
+    },
+    "DGUlate": {
+      "commit": "7000405faafb4024890a7250a3de32ca8c2ef069",
+      "path": "research/ebr-r-20261228/dgu-1n-ff21-allocation/transfer-2005-2019/actual-aggregate.json",
+      "blob": "e92155faad14308a9aa917616d35e6de5fb22d91",
+      "sha256": "a0ed579c6000521a65077eeca3a599d35b5baee104e8aa798dd5c8f2de124c0a"
+    },
+    "GK": {
+      "commit": "29bce67bac67bad64705cf033bff7516c6650f51",
+      "path": "research/ebr-r-20261228/grobys-kolari-industry48/actual-receipt.json",
+      "blob": "e6b0bba9adce1f8e8b6f1732651c08b0b96f5e86",
+      "sha256": "89eb2f273ffdc2aa9360b9fb8edd883f6ee15df8fca8c75809b599b2beb76139"
+    },
+    "FaberHold5": {
+      "commit": "4bad1c499fb442f4c73116ce0caae63cef5ca93d",
+      "path": "research/ebr-r-20261228/faber-industry10-rotation/hold5/actual-receipt.json",
+      "blob": "6e13b3e41a7bf7200527b27849eaedef31ea4fe9",
+      "sha256": "1a33d7072d64c51bb0a4ee63990604c642b1fc3a74f88a9d93c2f799795a6dbe"
+    },
+    "FaberWorker": {
+      "commit": "75991344b63661410db4a0d9876dd8f1653748e4",
+      "path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/aggregate-public.json",
+      "blob": "74e1ded58256fa6274bdc1cc70d4c4cc6f0786d2",
+      "sha256": "c8ca78b19f921b53a5cd78602baab2426ca901e74044d8a3b5207aa2ac68ffff"
+    },
+    "MMEnvelope": {
+      "commit": "26f1c53e8dcc43dc8bc4ff678ae3dd0f007ba224",
+      "path": "research/ebr-r-20261228/moreira-muir-market-overlay/f-fixed-family-envelope/actual-aggregate.json",
+      "blob": "3803f207c655c67957f0411da194fe4b6d61b1cb",
+      "sha256": "3ab4cf3ffed63ec4a70b2fc62bac07c41dec297fabf83287190c95ab7e613fcd"
+    },
+    "MMTransfer": {
+      "commit": "645d80ba7a8966c17f2dcb5d9fb9267d46cf6895",
+      "path": "research/ebr-r-20261228/moreira-muir-market-overlay/transfer-cap1/aggregate-public.json",
+      "blob": "2adb2ade0b849c6f8887da01f0e3cb10bcb2d29a",
+      "sha256": "50f05fea27987d4dfdf057acb1845276a5cb5362ca92b4e04056b490dc5fbaa4"
+    },
+    "R16": {
+      "commit": "40e9c3e25ac7f1bf91df0cecf221d67035e115a0",
+      "path": "research/inverse-adaptation-20261228/R16/receipt.json",
+      "blob": "49991a7f1a6cae9edd9c99ffbdc24db2294e326b",
+      "sha256": "0cff8dda4168aa5b2c54573d11a98562be469b58102e7efa777ad30fc44e5dc2"
+    },
+    "Cash": {
+      "commit": "839086101595e2d179cb1306c9e118b1d6f958fd",
+      "path": "research/ebr-r-20261228/treasury-bill-cash-2017-19/aggregate.json",
+      "blob": "021bfbe43374ca93f3dcf11379d9869b0cd700f4",
+      "sha256": "cfccf555a4d63ce7507a04f29729bde97a4cbde344face791c20ff9ffb22464f"
+    },
+    "FF5": {
+      "commit": "ff6811c6828b0b2fa0ab420cc68c25180dcc98e7",
+      "path": "research/ebr-r-20261228/ff5-portfolio-reconstruction/resume-r1/aggregate.json",
+      "blob": "e6995a5d4da89e3510865b299e9054da035131de",
+      "sha256": "8f0b1d6d33c8b3fb690bf4bc3f6272e56ea42efd0378aa3a38d437f45e04f924"
+    }
+  }
+}
