@@ -1,0 +1,5 @@
+# F02｜价值适用域内盈利能力知识与有限候选选择（评分前固定）
+
+继承RCA P1/P2与R18/R19供给/富集/事后阳性结构区分，F01新宏观预期未获材料净增量，FF5原18腿因子身份也不等真实市场机制。新源是官方 FIZ Dec2024 32个Size×BM×OP联合组合，[固定后版档案](https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/data_library_202412_archive.html)、[原构造](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/32_ports_me_beme_op.html)、[研究与仅汇总许可](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)；真实一次HTTP200 472,554B，ZIP完整，738月标签1963-07..2024-12，QA只看列标签/日期，不看经济结果；首次ASCII元数据失败改utf8读侧，未重复GET。私有输入SHA a0ad1d0…，旧同FIZ FF3 RF exact fc9e…复用。
+
+外证 [Novy-Marx 2013](https://doi.org/10.1016/j.jfineco.2013.01.003)盈利与价值关系（gross profits/assets，并非本源OP/book equity）、[Fama/French 2015](https://doi.org/10.1016/j.jfineco.2014.10.010)五因子和低盈利高投资小股限制；同一机制未必在所有价值域同向。成熟[skfolio逐窗/漂移实现](https://skfolio.org/user_guide/backtesting_and_evaluation.html)提供清晰持仓漂移对照，继续原Faber step不新增依赖、不以成本摊销替代真实 wrapper 费。两域BM第1与4有明确先验横截条件，非事后市场状态；每域四候选OP配对两size，同两提案预算。精确枚举6个无序slate仅用于计算随机搜索的期望和机会归因，非声称实际训练全4只花2个计算。预先锁定开发成绩与候选选择，严格隔开复合评估窗口。原作者日期形成是会计方法不是原始as-filed可得证据，Dec2024后版历史非独立OOS。完整协议见 protocol.json；未进行任何实际经济评分。

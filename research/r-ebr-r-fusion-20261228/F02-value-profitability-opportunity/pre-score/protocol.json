@@ -1,0 +1,39 @@
+{
+  "study_id": "F02-VALUE-PROFITABILITY-FIXED-DOMAIN-SLATE",
+  "scope": "historical research only, noncommercial summary; not strategy qualification, independent OOS or execution",
+  "source": {
+    "joint_fiz_sha256": "a0ad1d0abd3a3db10ff315adfe03fcafaaf69f5d25b6005620a795862aed71d0",
+    "cash_fiz_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "step_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "mechanism": "Fama-French 2 size ×4 BM ×4 operating profitability sorts; OP/book equity not Novy-Marx gross profits/assets. June portfolios use t−1 accounting as provider's method, no as-filed/time vintage assurance."
+  },
+  "dates": {
+    "train": [
+      "1964-07",
+      "2013-06",
+      588
+    ],
+    "gap": [
+      "2013-07",
+      "2014-06",
+      12
+    ],
+    "reference_evaluation": [
+      "2014-07",
+      "2024-06",
+      120
+    ],
+    "formation": "first month July after June; one-year train-to-eval gap; both windows initialize RF, no overlap. Evaluation after 2013 paper publication, but source later Dec2024 archive and researcher exposed market, not genuine OOS."
+  },
+  "domains": {
+    "labels": [
+      "low_BM_quartile_1",
+      "high_BM_quartile_4"
+    ],
+    "candidates": "for each domain four OP quartiles 1..4, each fixed equal weight small/big same BM×OP. 8 candidate strategies. Domain baseline equally weights 8 cells (OP1..4, both sizes), RF-only separate. All 32 header and coverage diagnostics; require complete 16 held cells in both fixed domains and RF, not all32 unused. Missing required return HOLD all primary, no fill, time-window change or data-driven domain change."
+  },
+  "position": "long-only sleeves and RF return proxy; each July rebalance to fixed portfolio, during remaining months drift; Faber step first=false from 100% RF; 0/10/25/50bp per full L1 wrapper only, not underlying member changes or actual trade cost; primary25bp. Annual gross net log. Both domain means context statistics, not actual compound portfolio.",
+  "budget": "In each domain exact enumerate every 2-of-4 distinct candidate slate (6 unordered), same 2 effective offers per mechanism, no extra evaluation budget. One train ranking at 25bp for each fee scenario? fixed primary choose using 25bp training only for ALL evaluation fees. Shared offline compute full candidate outcomes solely for exact finite diagnostic, not runtime CPU claim. Knowledge prior weights [1,2,4,8], uniform [1,1,1,1], reverse [8,4,2,1]; no zero probability; exact two sequential draws without replacement unordered probability w_i/W*w_j/(W−w_i)+w_j/W*w_i/(W−w_j). Within each slate lock winner by higher 25bp training annual net log vs RF; if neither positive choose RF; ties smallest OP quartile. Save private selection lock and source hash prior to parsing evaluation return values. No live adaptation or search beyond fixed 6×2.",
+  "primary": "Knowledge−uniform arithmetic equal-domain expected annualized net log increment, 25bp, 120 eval months. Probability-weighted monthly net logs of locked possible outcomes; NOT a simulated executable combined NAV. Materiality +50bp/year and common paired 95% circular 12-month block interval lower>0; 2000 draws seed20261228. No posthoc selecting reverse.",
+  "diagnostics": "Per domain expected outcome, offer/selection positive and coverage; finite static opportunity O_all=max over 4 and RF, O_offer=max over each 2 and RF, S=locked choice, weighted decomposition O_all−E[S] = E[O_all−O_offer]+E[O_offer−S]. Same netlog units and duration. Diagnostic not oracle deployable. O_all versus static baseline indicates limited candidate opportunity if below50bp. Fixed highOP−lowOP at high vs low BM (and both sizes), joint conditional spread and size differences, not causal; domain-specific risk/weights reported. RF requires exact prior FF3 pin. No direct lower standards or generalization."
+}
