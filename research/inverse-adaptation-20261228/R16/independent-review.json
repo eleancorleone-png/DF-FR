@@ -1,0 +1,66 @@
+{
+  "status": "PASS_SCOPED_ARCHIVAL_RESEARCH_ONLY",
+  "result_commit": "40e9c3e25ac7f1bf91df0cecf221d67035e115a0",
+  "protocol_commit": "0754cd85e7ed797ab176047c497a9140660d3258",
+  "review_scope": "Independent model seat inspected all six fixed files, rejoined 3 chosen markets BRL JPY CHF; remaining 17 markets aggregate checks only; no new provider data or original search.",
+  "checks": 29245,
+  "failures": 0,
+  "candidate_joins": 4608,
+  "slates": 96,
+  "exact_checks": {
+    "r15_manifest": 10,
+    "r16_receipt_input_blobs": 6,
+    "original_winner_solo_unique": 96,
+    "prior_slate_fields": 864,
+    "new_market_means": 156,
+    "full_20_market_aggregates": 52,
+    "directions": 8,
+    "ranges": 16,
+    "integer_counts": 10,
+    "prior_core_aggregates": 18
+  },
+  "max_abs_diff": {
+    "r15_slate": 1.826e-13,
+    "new_market_arm": 1.11e-16,
+    "all_market_aggregate": 5.55e-17,
+    "old_core": 3.33e-15
+  },
+  "method": "Independent hosted JS, Kahan summation, augmented-design modified Gram-Schmidt QR (unpenalized intercept, unit-penalized two slopes), scan winner and nearest five. Direct fixed file readback verified. Audit code retained in independent seat, not separately public source.",
+  "counterexample_bp": {
+    "BRL": {
+      "selection_loss": [
+        7.228,
+        8.096
+      ],
+      "matched_loss": [
+        1.828,
+        0.805
+      ]
+    },
+    "JPY": {
+      "selection_loss": [
+        2.72,
+        5.071
+      ],
+      "matched_loss": [
+        1.604,
+        2.535
+      ]
+    },
+    "CHF": {
+      "selection_loss": [
+        -2.716,
+        -4.421
+      ],
+      "matched_loss": [
+        -4.211,
+        -3.563
+      ],
+      "residual_lift": [
+        -1.956,
+        -4.835
+      ]
+    }
+  },
+  "scope_difference": "Protocol listed covariance/correlation; calculation covariance term used within Pearson coefficient but no separate covariance output. Not critical to reported selection diagnostics; acknowledged not separately delivered, no change to preregistered outcomes. No independent per-row audit of other 17 markets; no monthly path means no valid time interval. Matching development only, not causal. No independent OOS, actual return/carry/execution proof or ESA."
+}
