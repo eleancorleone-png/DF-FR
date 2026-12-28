@@ -1,0 +1,52 @@
+{
+  "actual_funding_events_each": 23,
+  "aggregate_metrics": {
+    "basis": {
+      "actual_positive_count": 2,
+      "covered_count": 2,
+      "mean_absolute_error": 8.532111974708026e-05
+    },
+    "funding": {
+      "actual_positive_count": 2,
+      "covered_count": 2,
+      "mean_absolute_error": 3.0027987919221438e-05
+    },
+    "gross": {
+      "actual_positive_count": 2,
+      "covered_count": 2,
+      "mean_absolute_error": 8.224816025431561e-05
+    },
+    "net10bp": {
+      "actual_positive_count": 0,
+      "covered_count": 2,
+      "mean_absolute_error": 7.989548082493811e-05
+    },
+    "net4_5bp": {
+      "actual_positive_count": 0,
+      "covered_count": 2,
+      "mean_absolute_error": 8.161085753931599e-05
+    }
+  },
+  "asset_count": 2,
+  "forecast_sha256": "7afc5496e94a856d96a99609caea51290086590314b129ff8a7859459dd4bca9",
+  "private_score_sha256": "c1c5545501cfa1f87134d7c2d717801fbb625b74f1b448eb0c6a9454b1252734",
+  "qualified_strategies": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "One pre-target frozen day, two correlated asset outcomes. Price/funding and friction proxies, no mark or actual fee, borrowing, custody, execution or profitability qualification. Not a holding-time policy.",
+  "source_sha256": {
+    "BTC": {
+      "funding": "dcac6ec963cf5e3a073d23318993da1e556e8f07cde27ccb17526eaf8eae30f9",
+      "perp": "45a5ea324e6c356a17c83d2a0dc9e69ad37fc8b47bbf718ccb907ffaac7a834e",
+      "spot": "cc04415125fc9e5e82628ffe856c4d83e7b6ae7b67b0ca1d65f3bc185af2fd82"
+    },
+    "ETH": {
+      "funding": "76df3ecfa0eb07b5516037bf2ad264802f42bd21431376f633792daffb43f816",
+      "perp": "25eca6ce013bad6776dd03e94be658eaa68fbcceef26378a1921ae631101851c",
+      "spot": "f946f10860ed219ca4909751decdf2add3cccfe9329b045acd169077538a87d9"
+    }
+  },
+  "status": "L1_ACTUAL_PROSPECTIVE_DAILY_CARRY_COMPONENT_PROXY",
+  "target_end_utc": "2026-12-28T00:00:00+00:00",
+  "target_start_utc": "2026-12-27T00:00:00+00:00"
+}
