@@ -1,0 +1,58 @@
+{
+  "format": "unicode offsets; original SHA required; apply in listed reverse order",
+  "files": {
+    "worker/index.js": {
+      "original_sha256": "bd085cd11aa3b2db9f26706f4884e89f477db53c656ea764aedff1833e10719f",
+      "candidate_sha256": "ab384b30d0a4e6a41c719b6c6c6b56ee496c950736b6ed828260160f3a3992b8",
+      "edits_reverse_order": [
+        {
+          "start": 12363,
+          "end": 12363,
+          "insert": ",()=>readPost3(env.DB,subject));\n if(url.pathname===\"/api/b-observation-dispatch-probe\")return probeDispatch(req,subject"
+        },
+        {
+          "start": 137,
+          "end": 137,
+          "insert": "js\";\nimport {readPost3,probeDispatch} from \"./post3_readonly_transport.m"
+        }
+      ]
+    },
+    "build-research.mjs": {
+      "original_sha256": "2734b857c511a643c1547605a32e34081a5a8d5e8618f01abd2a26ed9ead41be",
+      "candidate_sha256": "953d759e4ee5dec44f20b55ff9016f0bdfb8c1b2e76efd9ef34c4abb826448ef",
+      "edits_reverse_order": [
+        {
+          "start": 2952,
+          "end": 2952,
+          "insert": "readLocalFixture}=(()=>{\\n'+post3View+'\\nreturn {readLocalFixture};\\n})();\\nconst {readPost3,probeDispatch}=(()=>{\\n'+post3Read+'\\nreturn {readPost3,probeDispatch};\\n})();\\nconst {"
+        },
+        {
+          "start": 2630,
+          "end": 2630,
+          "insert": "readPost3,probeDispatch} from \"./post3_readonly_transport.mjs\";\\n','')\n .replace('import {"
+        },
+        {
+          "start": 2189,
+          "end": 2189,
+          "insert": ")\n .replace('import {readLocalFixture} from \"./post3_fixture_view.mjs\";\\n',''"
+        },
+        {
+          "start": 2126,
+          "end": 2126,
+          "insert": "post3View=bcStrip(fs.readFileSync('worker/post3_fixture_view.mjs','utf8'));\nconst post3Read=bcStrip(fs.readFileSync('worker/post3_readonly_transport.mjs','utf8'));\nconst "
+        }
+      ]
+    },
+    "drizzle/meta/_journal.json": {
+      "original_sha256": "b4d2d90e9cea7e174a2e44caf0fe76eb60c9167c66cd044a4336fa31f18845c8",
+      "candidate_sha256": "1d68d84415fcb7bfd6fc1500652789445f38c40a28cf6041377336c0cdbd5d0b",
+      "edits_reverse_order": [
+        {
+          "start": 1188,
+          "end": 1188,
+          "insert": ",\n    {\n      \"idx\": 8,\n      \"version\": \"6\",\n      \"when\": 1798417500000,\n      \"tag\": \"0008_b_owner_projection\",\n      \"breakpoints\": true\n    }"
+        }
+      ]
+    }
+  }
+}
