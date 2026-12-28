@@ -1,0 +1,144 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01"
++version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01"
++__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2"
+--- a/src/df_fr_runtime/batch_worker.py
++++ b/src/df_fr_runtime/batch_worker.py
+@@ -19,6 +19,14 @@
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    if type(spec).__module__==__package__+".source_bound_portfolio":
++        try:
++            from .research_experiment import _verify_fixed_added_family
++            _verify_fixed_added_family("source_bound_portfolio.py")
++            from .source_bound_portfolio import SourceBoundPortfolioSpec,pin
++            pin()
++            if type(spec) is SourceBoundPortfolioSpec:return None
++        except (ValueError,OSError):return "FIXED_RESEARCH_FAMILY_PIN_MISMATCH"
+     if type(spec).__module__==__package__+".f01_transfer":
+         try:
+             from .research_experiment import _verify_fixed_added_family
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -123,6 +123,11 @@
+         from .research_experiment import _verify_fixed_added_family
+         _verify_fixed_added_family('active_probe.py')
+         from .active_probe import parse_obj
++        return parse_obj(obj)
++    if type(obj) is dict and obj.get('schema')=='df-fr/source-bound-monthly-full-risk-research-spec/v0.1':
++        from .research_experiment import _verify_fixed_added_family
++        _verify_fixed_added_family('source_bound_portfolio.py')
++        from .source_bound_portfolio import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/f01-fixed-pit25-transfer-spec/v0.1':
+         from .research_experiment import _verify_fixed_added_family
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -77,6 +77,8 @@
+         experiment_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY'").fetchone()[0]
+         probe_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-active-mechanism-probe-spec/v0.1'").fetchone()[0]
+         probe_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY'").fetchone()[0]
++        source_bound_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/source-bound-monthly-full-risk-research-spec/v0.1'").fetchone()[0]
++        source_bound_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='EXPOSED_HISTORICAL_FULL_RISK_ENGINEERING_ONLY'").fetchone()[0]
+         f01_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/f01-fixed-pit25-transfer-spec/v0.1'").fetchone()[0]
+         f01_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope') IN ('FIXED_EXPOSED_F01_PIT25_ENGINEERING_REPLAY_ONLY','SYNTHETIC_F01_PIT25_TRANSFER_FIXTURE_ONLY')").fetchone()[0]
+         portfolio_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/synthetic-portfolio-target-expression/v0.1'").fetchone()[0]
+@@ -198,8 +200,14 @@
+         scope += "_PLUS_FIXED_F01_PIT25_TRANSFER"
+         domains["overview"][0]["value"]="FIXED_F01_PIT25_ENGINEERING_REPLAY_OR_FIXTURE_ONLY"
+         domains["research"].append(row("f01-pit25-transfer-receipts","固定F01科研工程迁移凭证",f01_receipts,"tasks","项"))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks))>1:
++    if source_bound_tasks:
++        scope += "_PLUS_EXPOSED_HISTORICAL_FULL_RISK_ENGINEERING"
++        domains["overview"][0]["value"]="EXPOSED_HISTORICAL_FULL_RISK_ENGINEERING_ONLY"
++        domains["overview"][2]["label"]="已提交任务结果"
++        domains["controls"][0]["label"]="已领取任务"
++        domains["research"].append(row("source-bound-full-risk-receipts","历史组合工程迁移凭证",source_bound_receipts,"tasks","项"))
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status
+--- a/src/df_fr_runtime/research_experiment.py
++++ b/src/df_fr_runtime/research_experiment.py
+@@ -102,7 +102,8 @@
+     need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
+ 
+ # Additional sealed, previously executed research-only families. No generic loader.
+-_FIXED_ADDED_FAMILIES = {"active_probe.py":"8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e",
++_FIXED_ADDED_FAMILIES = {"source_bound_portfolio.py":"7e31b662af4d5fbeedfbee973f8a88f963eee6277b12bab944861a386035dd2d",
++                         "active_probe.py":"8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e",
+                          "reference_donor.py":"e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4",
+                          "ebr05_fixed.py":"830a957d9e554e866d224788c2ce1893b24baf1c1c5eab6b7d9cc87eb3f3351d",
+                          "faber_fixed.py":"880ff301b7981d4e92426984fa983077497d140dd2bceaca57f489b529c96c53",
+@@ -117,6 +118,11 @@
+     need(len(raw)<=65536 and sha256(raw).hexdigest()==_FIXED_ADDED_FAMILIES[filename],"ADDED_FAMILY_PIN")
+ 
+ def run(spec):
++    if type(spec).__module__==__package__+".source_bound_portfolio":
++        _verify_fixed_added_family("source_bound_portfolio.py")
++        from .source_bound_portfolio import SourceBoundPortfolioSpec,run as run_source_bound
++        need(type(spec) is SourceBoundPortfolioSpec,"ADDED_FAMILY_SPEC")
++        return run_source_bound(spec)
+     if type(spec).__module__==__package__+".f01_transfer":
+         _verify_fixed_added_family("f01_transfer.py")
+         from .f01_transfer import F01Spec,run as run_f01
+@@ -162,6 +168,12 @@
+     return wrap(spec,result)
+ 
+ def verified_receipt(spec,receipt):
++    if type(spec).__module__==__package__+".source_bound_portfolio":
++        try:
++            _verify_fixed_added_family("source_bound_portfolio.py")
++            from .source_bound_portfolio import SourceBoundPortfolioSpec,verified_receipt as verify_source_bound
++            return type(spec) is SourceBoundPortfolioSpec and verify_source_bound(spec,receipt)
++        except (ValueError,OSError):return False
+     if type(spec).__module__==__package__+".f01_transfer":
+         try:
+             _verify_fixed_added_family("f01_transfer.py")
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -28,6 +28,8 @@
+ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
+ 
+ def kind(spec):
++    from .source_bound_portfolio import SourceBoundPortfolioSpec,SCOPE as SOURCE_BOUND_SCOPE
++    if type(spec) is SourceBoundPortfolioSpec:return SOURCE_BOUND_SCOPE
+     from .f01_transfer import F01Spec,SCOPE as F01_SCOPE,FIXTURE_SCOPE as F01_FIXTURE
+     if type(spec) is F01Spec:return F01_FIXTURE if spec.fixture else F01_SCOPE
+     from .portfolio_target import PortfolioSpec,SCOPE as PORTFOLIO_SCOPE
+@@ -65,6 +67,9 @@
+ def summary(spec,receipt):
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
++    from .source_bound_portfolio import SourceBoundPortfolioSpec
++    if type(spec) is SourceBoundPortfolioSpec:
++        return {"status":r["status"],"scientific_result":False,"new_scientific_result":False,"months":r["months"],"cost_bp":r["cost_bp"],"metrics":r["metrics"],"decision_eligible":False,"real_orders":0}
+     from .f01_transfer import F01Spec
+     if type(spec) is F01Spec:
+         return {"status":r["status"],"scientific_result":False,"quarters":r["quarters"],"new_scientific_result":False,"metrics":r["metrics"],"decision_eligible":False,"real_orders":0}
+@@ -125,6 +130,9 @@
+         if k in p:info[k]=p[k]
+     info["limits"]=["local task/receipt identity and bounded internal consistency, not provenance against hostile storage",
+                     "read-only projection; no market access, synthetic research or search execution by this read"]
++    if classification=="EXPOSED_HISTORICAL_FULL_RISK_ENGINEERING_ONLY":
++        info["limits"]+=["fixed reviewed source/panel/target identity, monthly full-risk total-return engineering only, historical availability UNKNOWN, no independent OOS, no execution or ESA"]
++        for k in ("panel_sha256","target_expression_sha256","target_file_sha256","profile_sha256","kernel_sha256","cost_bp","cost_unit"):info[k]=p[k]
+     if classification in ("FIXED_EXPOSED_F01_PIT25_ENGINEERING_REPLAY_ONLY","SYNTHETIC_F01_PIT25_TRANSFER_FIXTURE_ONLY"):
+         info["limits"]+=["fixed captured F01 historical engineering replay or synthetic fixture; no new science, qualification or actual trading; original survey vintage UNKNOWN"]
+         for k in ("panel_sha256","kernel_sha256","capture_sha256","target_projection_sha256"):
