@@ -1,0 +1,90 @@
+{
+  "candidate_71_exact": 71,
+  "db_sha256": "8ee1595f9f6c56206f0d7dab5c578658ca83817e43c535eb077519838a75032e",
+  "files": {
+    "actual-process.json": {
+      "bytes": 274,
+      "sha256": "f692d95a28a093e92b3652c68932e9922ca133e4803e394ae2a94f4fd1cd12bb"
+    },
+    "actual-run/spec-cash.json": {
+      "bytes": 1047,
+      "sha256": "5ab54db5686120d7725eed13aeb20cad7b6be2f9871c889d3d8f8e63714d26e0"
+    },
+    "actual-run/spec-mixed.json": {
+      "bytes": 1054,
+      "sha256": "f46952fbf802a6f097ecbf8d5b45a681a02a5f28ede485fa806a6656c18adc23"
+    },
+    "actual-run/worker.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-run/worker.stdout": {
+      "bytes": 648,
+      "sha256": "fee9902597e3a6e16b9dc38a0fb21e62a116da90cc380061ffcaa0f8c5398d1b"
+    },
+    "actual.stderr": {
+      "bytes": 651,
+      "sha256": "16b9de6a912772f85d301fcf77a3c61520d25ed94a7f4e67051fe26315574ea2"
+    },
+    "actual.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "projection-readside-r1.patch": {
+      "bytes": 3063,
+      "sha256": "c6e34c43abadf57ee98e1db3265b8730336991572beb2b51cfb6572bc5f99d06"
+    },
+    "protocol.json": {
+      "bytes": 2451,
+      "sha256": "4e0c9734313392334d375f6b7b0713a3cca3c5b78c4a70fb1f7ba13c2200cef8"
+    },
+    "r1-process.json": {
+      "bytes": 276,
+      "sha256": "98167164600970e23a9669db29f217d50d1e121a07105526701fa25c2638e328"
+    },
+    "r1-readback-receipt.json": {
+      "bytes": 26413,
+      "sha256": "d7ff49f47584e853bea2d48fd7c10b5f378750e1740d563178a1432f4e0069e6"
+    },
+    "r1-readback.py": {
+      "bytes": 4530,
+      "sha256": "71a66474dbdca1520a7937cf7f4950421f4316ebf3e06624ac04c115ae304e50"
+    },
+    "r1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r1.stdout": {
+      "bytes": 682,
+      "sha256": "cc1874d5096153797a905d2cb15d030e5218b71ffa440080a0dc78af9c9724fd"
+    },
+    "runtime-migration.patch": {
+      "bytes": 13852,
+      "sha256": "c2eaccfa42599c5bae3bc2b6352d1099d80bec804e18f45fb4fd495b0b35bc68"
+    },
+    "source-map-r1.json": {
+      "bytes": 16326,
+      "sha256": "3531ac8601aebeadcf0352e34c3fd19ccf33d65522a4095ab74497795cebb7e2"
+    },
+    "source-map.json": {
+      "bytes": 16287,
+      "sha256": "85aba37444e90a7a29c946d718551b88775a90003e45b0fb595fabc3089c7ce4"
+    },
+    "test_portfolio_target.py": {
+      "bytes": 6780,
+      "sha256": "27fa3844cb0e9a79b90df908cb9ed513c38af67e30214736a140dfd31e2c8109"
+    }
+  },
+  "limits": [
+    "Initial root harness exit1 after successful two worker commits, preserved.",
+    "R1 only projection read-side source patch; old worker receipts not changed.",
+    "Original process stderr includes private path: hash/length only for public archive.",
+    "ExperimentSpec.plan source_sha256=protocol SHA; explicit fixture_sha256 and spec.source_sha256 distinguish source.",
+    "Only two fixed synthetic profiles executed, parser finite rational weights on fixed artificial panel.",
+    "L1 includes residual synthetic cash, not actual fee or execution. No market/production/qualification."
+  ],
+  "original_70_exact": 70,
+  "primary_worker_calls": 1,
+  "r1_worker_calls": 0,
+  "status": "PASS_SCOPED_READBACK_AFTER_PROJECTION_R1"
+}

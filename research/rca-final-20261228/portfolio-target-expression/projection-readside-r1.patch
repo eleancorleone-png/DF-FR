@@ -1,0 +1,26 @@
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -77,6 +77,8 @@
+         experiment_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY'").fetchone()[0]
+         probe_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-active-mechanism-probe-spec/v0.1'").fetchone()[0]
+         probe_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY'").fetchone()[0]
++        portfolio_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/synthetic-portfolio-target-expression/v0.1'").fetchone()[0]
++        portfolio_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY'").fetchone()[0]
+         faber_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-faber-transfer-spec/v0.1'").fetchone()[0]
+         faber_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope') IN ('FIXED_EXPOSED_FABER_TRANSFER_RESEARCH_ONLY','SYNTHETIC_FABER_WORKER_FIXTURE_ONLY')").fetchone()[0]
+         faber_actual=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.scope')='FIXED_EXPOSED_FABER_TRANSFER_RESEARCH_ONLY'").fetchone()[0]
+@@ -186,8 +188,12 @@
+         domains["overview"][2]["label"]="已提交任务结果"
+         domains["controls"][0]["label"]="已领取任务"
+         domains["research"].append(row("fixed-faber-research-receipts","固定Faber科研凭证",faber_receipts,"tasks","项"))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks))>1:
++    if portfolio_tasks:
++        scope += "_PLUS_SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION"
++        domains["overview"][0]["value"]="SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY"
++        domains["research"].append(row("portfolio-target-expression-receipts","固定合成组合目标表达凭证",portfolio_receipts,"tasks","项"))
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status

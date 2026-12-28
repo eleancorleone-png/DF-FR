@@ -1,0 +1,805 @@
+{
+  "check_count": 17,
+  "checks": [
+    "ORIGINAL_EXIT1_PRESERVED",
+    "TWO_ORIGINAL_COMMITTED",
+    "WORKER_STDERR_EMPTY",
+    "LOCKED_TWO_PROFILES",
+    "VERIFIED_RECEIPTS_AND_RESULTS",
+    "RESULTS_MATCH_WORKER",
+    "LITERAL_FIRST",
+    "LITERAL_SECOND",
+    "LITERAL_FINAL",
+    "ALL_CASH_LITERAL",
+    "RESEALED_TAMPER_REFUSED",
+    "SAME_TWO_NO_REGISTRY",
+    "SEVEN_DOMAINS_TWO_DETAILS",
+    "DETAIL_SCOPE",
+    "NEW_ROW_COUNT",
+    "FIXTURE_VS_PROTOCOL_PIN_EXPLICIT",
+    "DB_UNCHANGED"
+  ],
+  "counts": [
+    2,
+    2,
+    2,
+    0
+  ],
+  "db_sha256": "8ee1595f9f6c56206f0d7dab5c578658ca83817e43c535eb077519838a75032e",
+  "independent_literal": [
+    {
+      "drift": [
+        "22/41",
+        "9/41",
+        "10/41"
+      ],
+      "fee_rate": "3/2000",
+      "gross": "1/40",
+      "known": 201912,
+      "l1_including_cash": "3/2",
+      "month": 202001,
+      "net": "1877/80000",
+      "target": [
+        "1/2",
+        "1/4",
+        "1/4"
+      ],
+      "wealth": "81877/80000"
+    },
+    {
+      "drift": [
+        "0",
+        "0",
+        "1"
+      ],
+      "fee_rate": "31/20500",
+      "gross": "0",
+      "known": 202001,
+      "l1_including_cash": "62/41",
+      "month": 202002,
+      "net": "-31/20500",
+      "target": [
+        "0",
+        "0",
+        "1"
+      ],
+      "wealth": "40876593/40000000"
+    },
+    {
+      "drift": [
+        "0",
+        "0",
+        "1"
+      ],
+      "fee_rate": "0",
+      "gross": "0",
+      "known": 202002,
+      "l1_including_cash": "0",
+      "month": 202003,
+      "net": "0",
+      "target": [
+        "0",
+        "0",
+        "1"
+      ],
+      "wealth": "40876593/40000000"
+    }
+  ],
+  "original_process": {
+    "elapsed_seconds": 0.369899807000003,
+    "exit": 1,
+    "stderr_bytes": 651,
+    "stderr_sha256": "16b9de6a912772f85d301fcf77a3c61520d25ed94a7f4e67051fe26315574ea2",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_worker": {
+    "additional_candidates_not_scanned": false,
+    "attempted": 2,
+    "max_tasks": 2,
+    "next_cursor": null,
+    "outcomes": [
+      {
+        "generation": 1,
+        "result_sha256": "a1153c39515e8c6c2ee5dcbba7ad0209adef7ae4521145d3e29e75d128cf3425",
+        "status": "COMMITTED",
+        "task_key": "807df742f01f8e57d6ee0a3014cbcd917065cd93efd2daabd70915cca0d11836"
+      },
+      {
+        "generation": 1,
+        "result_sha256": "eb456ff88001bb888ece23ae7cbe4b32ff14a6856ee62ed0b94fc278b995a09d",
+        "status": "COMMITTED",
+        "task_key": "c623e45acfea88b9da209da49271982c7e8d8060ff21097f7757304c9208aa95"
+      }
+    ],
+    "real_market_requests": 0,
+    "real_orders": 0,
+    "scanned": 2,
+    "status": "BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE",
+    "worker_id": "portfolio-fixture-worker"
+  },
+  "original_worker_stdout_bytes": 648,
+  "original_worker_stdout_sha256": "fee9902597e3a6e16b9dc38a0fb21e62a116da90cc380061ffcaa0f8c5398d1b",
+  "primary_worker_calls": 1,
+  "projection": {
+    "domains": {
+      "arena": [
+        {
+          "key": "qualified",
+          "label": "\u5408\u683c\u7b56\u7565",
+          "source": "scope",
+          "status": "NOT_ENABLED",
+          "unit": "\u9879",
+          "value": 0
+        },
+        {
+          "key": "arena-status",
+          "label": "\u91d1\u878d\u7ade\u6280",
+          "source": "scope",
+          "status": "NOT_ENABLED",
+          "unit": "",
+          "value": "NOT_ENABLED"
+        }
+      ],
+      "attention": [
+        {
+          "key": "authorization",
+          "label": "\u672c\u8fd0\u884c\u5305\u771f\u5b9e\u6267\u884c",
+          "source": "scope",
+          "status": "NOT_ENABLED",
+          "unit": "",
+          "value": "NOT_AUTHORIZED"
+        },
+        {
+          "key": "registry-state",
+          "label": "\u767b\u8bb0\u8868\u72b6\u6001",
+          "source": "registry",
+          "status": "OBSERVED_SCOPED",
+          "unit": "",
+          "value": "PRESENT"
+        },
+        {
+          "key": "catalog-state",
+          "label": "\u884c\u60c5\u76ee\u5f55\u72b6\u6001",
+          "source": "catalog",
+          "status": "NOT_INITIALIZED",
+          "unit": "",
+          "value": "NOT_INITIALIZED"
+        },
+        {
+          "key": "worker-state",
+          "label": "\u8ba1\u7b97\u9886\u53d6\u72b6\u6001\u8868",
+          "source": "worker",
+          "status": "OBSERVED_SCOPED",
+          "unit": "",
+          "value": "PRESENT"
+        },
+        {
+          "key": "research-receipt-qualification",
+          "label": "\u79d1\u7814\u51ed\u8bc1\u4e0d\u6784\u6210\u6267\u884c\u8d44\u683c",
+          "source": "scope",
+          "status": "NOT_ENABLED",
+          "unit": "",
+          "value": "RESEARCH_ONLY_NO_ESA"
+        }
+      ],
+      "controls": [
+        {
+          "key": "claimed",
+          "label": "\u5df2\u9886\u53d6\u5408\u6210\u4efb\u52a1",
+          "source": "worker",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 0
+        },
+        {
+          "key": "fenced",
+          "label": "\u5df2\u9694\u79bb\u9886\u53d6",
+          "source": "worker",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 0
+        },
+        {
+          "key": "committed",
+          "label": "\u9886\u53d6\u540e\u63d0\u4ea4",
+          "source": "worker",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 2
+        },
+        {
+          "key": "control-interface",
+          "label": "\u672c\u6295\u5f71\u63a7\u5236\u6743\u9650",
+          "source": "scope",
+          "status": "READ_ONLY",
+          "unit": "",
+          "value": "READ_ONLY"
+        }
+      ],
+      "market": [
+        {
+          "key": "bars",
+          "label": "\u89c4\u8303\u5316\u5408\u6210\u884c\u60c5",
+          "source": "catalog",
+          "status": "NOT_INITIALIZED",
+          "unit": "\u6761",
+          "value": null
+        },
+        {
+          "key": "observation-count",
+          "label": "\u5408\u6210\u6765\u6e90\u89c2\u6d4b",
+          "source": "catalog",
+          "status": "NOT_INITIALIZED",
+          "unit": "\u6761",
+          "value": null
+        },
+        {
+          "key": "real-orders",
+          "label": "\u771f\u5b9e\u8ba2\u5355",
+          "source": "scope",
+          "status": "NOT_ENABLED",
+          "unit": "\u9879",
+          "value": 0
+        },
+        {
+          "key": "virtual-control-receipts",
+          "label": "\u5408\u6210\u865a\u62df\u6267\u884c\u7ed3\u679c\u51ed\u8bc1",
+          "source": "tasks",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 0
+        },
+        {
+          "key": "virtual-ledger",
+          "label": "\u6b63\u5f0f\u5e02\u573a\u865a\u62df\u8d26\u672c",
+          "source": "scope",
+          "status": "NOT_INTEGRATED",
+          "unit": "",
+          "value": "NOT_INTEGRATED"
+        }
+      ],
+      "overview": [
+        {
+          "key": "run-scope",
+          "label": "\u5f53\u524d\u8fd0\u884c\u8303\u56f4",
+          "source": "scope",
+          "status": "SCOPED",
+          "unit": "",
+          "value": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY"
+        },
+        {
+          "key": "task-count",
+          "label": "\u4efb\u52a1\u6570\u91cf",
+          "source": "tasks",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 2
+        },
+        {
+          "key": "completed",
+          "label": "\u5df2\u63d0\u4ea4\u5408\u6210\u7ed3\u679c",
+          "source": "tasks",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 2
+        },
+        {
+          "key": "pending",
+          "label": "\u7b49\u5f85\u4efb\u52a1",
+          "source": "tasks",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 0
+        }
+      ],
+      "research": [
+        {
+          "key": "rka",
+          "label": "\u5408\u6210\u7814\u7a76\u8d44\u4ea7\u5f15\u7528",
+          "source": "registry",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 0
+        },
+        {
+          "key": "revocations",
+          "label": "\u5408\u6210\u64a4\u9500\u8bb0\u5f55",
+          "source": "registry",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 0
+        },
+        {
+          "key": "receipt-count",
+          "label": "\u4efb\u52a1\u7ed3\u679c\u51ed\u8bc1",
+          "source": "tasks",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 2
+        },
+        {
+          "key": "portfolio-target-expression-receipts",
+          "label": "\u56fa\u5b9a\u5408\u6210\u7ec4\u5408\u76ee\u6807\u8868\u8fbe\u51ed\u8bc1",
+          "source": "tasks",
+          "status": "OBSERVED_SCOPED",
+          "unit": "\u9879",
+          "value": 2
+        },
+        {
+          "key": "current-page-research-details",
+          "label": "\u672c\u9875\u79d1\u7814/\u5de5\u7a0b\u4efb\u52a1\u8be6\u60c5",
+          "source": "tasks",
+          "status": "READ_ONLY",
+          "unit": "\u9879",
+          "value": 2
+        },
+        {
+          "key": "current-page-exact-ura-links",
+          "label": "\u672c\u9875\u7cbe\u786e\u79d1\u7814\u8d44\u4ea7\u5f15\u7528",
+          "source": "tasks",
+          "status": "NOT_INITIALIZED",
+          "unit": "\u9879",
+          "value": 0
+        }
+      ],
+      "resources": [
+        {
+          "key": "source-count",
+          "label": "\u5408\u6210\u6765\u6e90",
+          "source": "catalog",
+          "status": "NOT_INITIALIZED",
+          "unit": "\u9879",
+          "value": null
+        },
+        {
+          "key": "cpu",
+          "label": "\u5b9e\u9645\u8ba1\u7b97\u8d44\u6e90",
+          "source": "scope",
+          "status": "UNKNOWN",
+          "unit": "",
+          "value": null
+        },
+        {
+          "key": "fees",
+          "label": "\u5b9e\u9645\u8d26\u5355",
+          "source": "scope",
+          "status": "UNKNOWN",
+          "unit": "",
+          "value": null
+        }
+      ]
+    },
+    "next_cursor": null,
+    "read_at": "2026-12-28T12:57:43.051683Z",
+    "research_task_details": [
+      {
+        "branch": "B",
+        "classification": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "decision_eligible": false,
+        "esa_granted": false,
+        "experiment_id": "PORTFOLIO_EXPRESSION_FIXTURE",
+        "formal_acceptance": "NOT_ESTABLISHED",
+        "implementation_sha256": "f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71",
+        "limits": [
+          "local task/receipt identity and bounded internal consistency, not provenance against hostile storage",
+          "read-only projection; no market access, synthetic research or search execution by this read",
+          "synthetic research or its archived arithmetic only; no real financial validity"
+        ],
+        "protocol_sha256": "db22cc25263fa8468211dfd79c34a3f9fce788639178c1a652c50d25c4eb9787",
+        "qualification": "NOT_EVALUATED",
+        "real_execution_authorized": false,
+        "real_orders": 0,
+        "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+        "result_sha256": "a1153c39515e8c6c2ee5dcbba7ad0209adef7ae4521145d3e29e75d128cf3425",
+        "result_summary": {
+          "cost_scope": "L1_INCLUDES_CASH_NOT_ACTUAL_FEE",
+          "decision_eligible": false,
+          "periods": 3,
+          "real_orders": 0,
+          "scientific_result": false,
+          "status": "COMPLETED_SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION"
+        },
+        "run_id": "mixed-cash-cash",
+        "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "source": "rt-807df742f01f8e57d6ee0a3014cbcd91",
+        "source_sha256": "4635262fc3cf87a39ef7601117104009bfeebe03129f5b77a25b99617a8f84a2",
+        "spec_sha256": "f46952fbf802a6f097ecbf8d5b45a681a02a5f28ede485fa806a6656c18adc23",
+        "state": "COMPLETED",
+        "task_key": "807df742f01f8e57d6ee0a3014cbcd917065cd93efd2daabd70915cca0d11836",
+        "ura_binding": {
+          "status": "URA_REFERENCE_NOT_PROVIDED"
+        },
+        "worker": {
+          "generation": 1,
+          "state": "COMMITTED"
+        }
+      },
+      {
+        "branch": "B",
+        "classification": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "decision_eligible": false,
+        "esa_granted": false,
+        "experiment_id": "PORTFOLIO_EXPRESSION_FIXTURE",
+        "formal_acceptance": "NOT_ESTABLISHED",
+        "implementation_sha256": "f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71",
+        "limits": [
+          "local task/receipt identity and bounded internal consistency, not provenance against hostile storage",
+          "read-only projection; no market access, synthetic research or search execution by this read",
+          "synthetic research or its archived arithmetic only; no real financial validity"
+        ],
+        "protocol_sha256": "db22cc25263fa8468211dfd79c34a3f9fce788639178c1a652c50d25c4eb9787",
+        "qualification": "NOT_EVALUATED",
+        "real_execution_authorized": false,
+        "real_orders": 0,
+        "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+        "result_sha256": "eb456ff88001bb888ece23ae7cbe4b32ff14a6856ee62ed0b94fc278b995a09d",
+        "result_summary": {
+          "cost_scope": "L1_INCLUDES_CASH_NOT_ACTUAL_FEE",
+          "decision_eligible": false,
+          "periods": 3,
+          "real_orders": 0,
+          "scientific_result": false,
+          "status": "COMPLETED_SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION"
+        },
+        "run_id": "all-cash",
+        "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "source": "rt-c623e45acfea88b9da209da49271982c",
+        "source_sha256": "4635262fc3cf87a39ef7601117104009bfeebe03129f5b77a25b99617a8f84a2",
+        "spec_sha256": "5ab54db5686120d7725eed13aeb20cad7b6be2f9871c889d3d8f8e63714d26e0",
+        "state": "COMPLETED",
+        "task_key": "c623e45acfea88b9da209da49271982c7e8d8060ff21097f7757304c9208aa95",
+        "ura_binding": {
+          "status": "URA_REFERENCE_NOT_PROVIDED"
+        },
+        "worker": {
+          "generation": 1,
+          "state": "COMMITTED"
+        }
+      }
+    ],
+    "runtime_version": "0.5.14.post3+ura170.1.ebr05.faber1",
+    "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION",
+    "sources": {
+      "catalog": {
+        "logical_table": "fixture_sources/fixture_bars/fixture_observations",
+        "read_at": "2026-12-28T12:57:43.051683Z",
+        "source_type": "LOCAL_SQLITE_RUNTIME",
+        "state": "NOT_INITIALIZED"
+      },
+      "registry": {
+        "logical_table": "research_assets/research_revocations",
+        "read_at": "2026-12-28T12:57:43.051683Z",
+        "source_type": "LOCAL_SQLITE_RUNTIME",
+        "state": "PRESENT"
+      },
+      "rt-807df742f01f8e57d6ee0a3014cbcd91": {
+        "classification": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "logical_table": "tasks/receipts/fixture_worker_claims",
+        "read_at": "2026-12-28T12:57:43.051683Z",
+        "real_execution_authorized": false,
+        "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+        "result_sha256": "a1153c39515e8c6c2ee5dcbba7ad0209adef7ae4521145d3e29e75d128cf3425",
+        "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "source_sha256": "4635262fc3cf87a39ef7601117104009bfeebe03129f5b77a25b99617a8f84a2",
+        "source_type": "LOCAL_SQLITE_RESEARCH_TASK",
+        "spec_sha256": "f46952fbf802a6f097ecbf8d5b45a681a02a5f28ede485fa806a6656c18adc23",
+        "task_key": "807df742f01f8e57d6ee0a3014cbcd917065cd93efd2daabd70915cca0d11836"
+      },
+      "rt-c623e45acfea88b9da209da49271982c": {
+        "classification": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "logical_table": "tasks/receipts/fixture_worker_claims",
+        "read_at": "2026-12-28T12:57:43.051683Z",
+        "real_execution_authorized": false,
+        "receipt_status": "VERIFIED_LOCAL_RECEIPT",
+        "result_sha256": "eb456ff88001bb888ece23ae7cbe4b32ff14a6856ee62ed0b94fc278b995a09d",
+        "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "source_sha256": "4635262fc3cf87a39ef7601117104009bfeebe03129f5b77a25b99617a8f84a2",
+        "source_type": "LOCAL_SQLITE_RESEARCH_TASK",
+        "spec_sha256": "5ab54db5686120d7725eed13aeb20cad7b6be2f9871c889d3d8f8e63714d26e0",
+        "task_key": "c623e45acfea88b9da209da49271982c7e8d8060ff21097f7757304c9208aa95"
+      },
+      "scope": {
+        "read_at": "2026-12-28T12:57:43.051683Z",
+        "runtime_version": "0.5.14.post3+ura170.1.ebr05.faber1",
+        "source_type": "RUNTIME_CAPABILITY"
+      },
+      "tasks": {
+        "logical_table": "tasks/receipts",
+        "read_at": "2026-12-28T12:57:43.051683Z",
+        "source_type": "LOCAL_SQLITE_RUNTIME"
+      },
+      "worker": {
+        "logical_table": "fixture_worker_claims",
+        "read_at": "2026-12-28T12:57:43.051683Z",
+        "source_type": "LOCAL_SQLITE_RUNTIME",
+        "state": "PRESENT"
+      }
+    },
+    "task_history": [
+      {
+        "branch": "B",
+        "experiment_id": "PORTFOLIO_EXPRESSION_FIXTURE",
+        "result_sha256": "a1153c39515e8c6c2ee5dcbba7ad0209adef7ae4521145d3e29e75d128cf3425",
+        "run_id": "mixed-cash-cash",
+        "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "spec_sha256": "f46952fbf802a6f097ecbf8d5b45a681a02a5f28ede485fa806a6656c18adc23",
+        "state": "COMPLETED",
+        "task_key": "807df742f01f8e57d6ee0a3014cbcd917065cd93efd2daabd70915cca0d11836"
+      },
+      {
+        "branch": "B",
+        "experiment_id": "PORTFOLIO_EXPRESSION_FIXTURE",
+        "result_sha256": "eb456ff88001bb888ece23ae7cbe4b32ff14a6856ee62ed0b94fc278b995a09d",
+        "run_id": "all-cash",
+        "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+        "spec_sha256": "5ab54db5686120d7725eed13aeb20cad7b6be2f9871c889d3d8f8e63714d26e0",
+        "state": "COMPLETED",
+        "task_key": "c623e45acfea88b9da209da49271982c7e8d8060ff21097f7757304c9208aa95"
+      }
+    ],
+    "version": "df-fr/runtime-seven-domain/v0.1"
+  },
+  "r1_lifecycle_runs": 0,
+  "r1_worker_calls": 0,
+  "real_orders": 0,
+  "receipts": [
+    {
+      "adapter": "bounded_portfolio_target_expression_v1",
+      "branch": "B",
+      "budget_sha256": "a0af098c463b87b626a7f32b26b1cdcb8b17f598cf18e3c6a2fbe87f0b0ae123",
+      "budget_version": "PORTFOLIO_FIXTURE_V1",
+      "clock": "SYNTHETIC_TARGET_FIXED_BEFORE_FOLLOWING_MONTH_RETURN",
+      "decision_eligible": false,
+      "esa_granted": false,
+      "experiment_id": "PORTFOLIO_EXPRESSION_FIXTURE",
+      "expression": {
+        "cadence": "MONTHLY",
+        "policy": "DECLARED_RISK_WEIGHTS_RESIDUAL_CASH_V1",
+        "targets": [
+          {
+            "known": 201912,
+            "month": 202001,
+            "risk_weights": [
+              "1/2",
+              "1/4"
+            ]
+          },
+          {
+            "known": 202001,
+            "month": 202002,
+            "risk_weights": [
+              "0/1",
+              "0/1"
+            ]
+          },
+          {
+            "known": 202002,
+            "month": 202003,
+            "risk_weights": [
+              "0/1",
+              "0/1"
+            ]
+          }
+        ]
+      },
+      "expression_sha256": "ee5ea12550c9fbc4205515ae962f2aa97ad47a113449743570148f6822f65ea2",
+      "fixture_sha256": "4635262fc3cf87a39ef7601117104009bfeebe03129f5b77a25b99617a8f84a2",
+      "formal_acceptance": "NOT_ESTABLISHED",
+      "historical_data_access": false,
+      "implementation_sha256": "f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71",
+      "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+      "market_id": "SYNTHETIC.PORTFOLIO_TARGET_ONLY",
+      "new_market_requests": 0,
+      "protocol_sha256": "db22cc25263fa8468211dfd79c34a3f9fce788639178c1a652c50d25c4eb9787",
+      "qualification": "NOT_EVALUATED",
+      "real_execution_authorized": false,
+      "real_orders": 0,
+      "result": {
+        "cost_scope": "L1_INCLUDES_CASH_NOT_ACTUAL_FEE",
+        "real_orders": 0,
+        "rows": [
+          {
+            "drift": [
+              0.5365853658536587,
+              0.21951219512195125,
+              0.24390243902439027
+            ],
+            "fee_rate": 0.0015,
+            "gross": 0.025,
+            "known": 201912,
+            "l1_including_cash": 1.5,
+            "month": 202001,
+            "net": 0.023462499999999942,
+            "target": [
+              0.5,
+              0.25,
+              0.25
+            ],
+            "wealth": 1.0234625
+          },
+          {
+            "drift": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "fee_rate": 0.0015121951219512198,
+            "gross": 0.0,
+            "known": 202001,
+            "l1_including_cash": 1.5121951219512197,
+            "month": 202002,
+            "net": -0.0015121951219512209,
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "wealth": 1.0219148249999999
+          },
+          {
+            "drift": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "fee_rate": 0.0,
+            "gross": 0.0,
+            "known": 202002,
+            "l1_including_cash": 0.0,
+            "month": 202003,
+            "net": 0.0,
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "wealth": 1.0219148249999999
+          }
+        ],
+        "scientific_result": false,
+        "status": "COMPLETED_SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION"
+      },
+      "result_sha256": "a1153c39515e8c6c2ee5dcbba7ad0209adef7ae4521145d3e29e75d128cf3425",
+      "run_id": "mixed-cash-cash",
+      "schema": "df-fr/synthetic-portfolio-target-plan/v0.1",
+      "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+      "seed": 0,
+      "seed_version": "NONE_DETERMINISTIC",
+      "source_sha256": "db22cc25263fa8468211dfd79c34a3f9fce788639178c1a652c50d25c4eb9787",
+      "spec_sha256": "f46952fbf802a6f097ecbf8d5b45a681a02a5f28ede485fa806a6656c18adc23",
+      "status": "COMPLETED_FIXED_PORTFOLIO_TARGET_RESEARCH"
+    },
+    {
+      "adapter": "bounded_portfolio_target_expression_v1",
+      "branch": "B",
+      "budget_sha256": "a0af098c463b87b626a7f32b26b1cdcb8b17f598cf18e3c6a2fbe87f0b0ae123",
+      "budget_version": "PORTFOLIO_FIXTURE_V1",
+      "clock": "SYNTHETIC_TARGET_FIXED_BEFORE_FOLLOWING_MONTH_RETURN",
+      "decision_eligible": false,
+      "esa_granted": false,
+      "experiment_id": "PORTFOLIO_EXPRESSION_FIXTURE",
+      "expression": {
+        "cadence": "MONTHLY",
+        "policy": "DECLARED_RISK_WEIGHTS_RESIDUAL_CASH_V1",
+        "targets": [
+          {
+            "known": 201912,
+            "month": 202001,
+            "risk_weights": [
+              "0/1",
+              "0/1"
+            ]
+          },
+          {
+            "known": 202001,
+            "month": 202002,
+            "risk_weights": [
+              "0/1",
+              "0/1"
+            ]
+          },
+          {
+            "known": 202002,
+            "month": 202003,
+            "risk_weights": [
+              "0/1",
+              "0/1"
+            ]
+          }
+        ]
+      },
+      "expression_sha256": "dd4caa20adb268425520660239f72001a7e8040afed7754239ac9d9c370978b9",
+      "fixture_sha256": "4635262fc3cf87a39ef7601117104009bfeebe03129f5b77a25b99617a8f84a2",
+      "formal_acceptance": "NOT_ESTABLISHED",
+      "historical_data_access": false,
+      "implementation_sha256": "f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71",
+      "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+      "market_id": "SYNTHETIC.PORTFOLIO_TARGET_ONLY",
+      "new_market_requests": 0,
+      "protocol_sha256": "db22cc25263fa8468211dfd79c34a3f9fce788639178c1a652c50d25c4eb9787",
+      "qualification": "NOT_EVALUATED",
+      "real_execution_authorized": false,
+      "real_orders": 0,
+      "result": {
+        "cost_scope": "L1_INCLUDES_CASH_NOT_ACTUAL_FEE",
+        "real_orders": 0,
+        "rows": [
+          {
+            "drift": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "fee_rate": 0.0,
+            "gross": 0.0,
+            "known": 201912,
+            "l1_including_cash": 0.0,
+            "month": 202001,
+            "net": 0.0,
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "wealth": 1.0
+          },
+          {
+            "drift": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "fee_rate": 0.0,
+            "gross": 0.0,
+            "known": 202001,
+            "l1_including_cash": 0.0,
+            "month": 202002,
+            "net": 0.0,
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "wealth": 1.0
+          },
+          {
+            "drift": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "fee_rate": 0.0,
+            "gross": 0.0,
+            "known": 202002,
+            "l1_including_cash": 0.0,
+            "month": 202003,
+            "net": 0.0,
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "wealth": 1.0
+          }
+        ],
+        "scientific_result": false,
+        "status": "COMPLETED_SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION"
+      },
+      "result_sha256": "eb456ff88001bb888ece23ae7cbe4b32ff14a6856ee62ed0b94fc278b995a09d",
+      "run_id": "all-cash",
+      "schema": "df-fr/synthetic-portfolio-target-plan/v0.1",
+      "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+      "seed": 0,
+      "seed_version": "NONE_DETERMINISTIC",
+      "source_sha256": "db22cc25263fa8468211dfd79c34a3f9fce788639178c1a652c50d25c4eb9787",
+      "spec_sha256": "5ab54db5686120d7725eed13aeb20cad7b6be2f9871c889d3d8f8e63714d26e0",
+      "status": "COMPLETED_FIXED_PORTFOLIO_TARGET_RESEARCH"
+    }
+  ],
+  "spec_sha256": [
+    "f46952fbf802a6f097ecbf8d5b45a681a02a5f28ede485fa806a6656c18adc23",
+    "5ab54db5686120d7725eed13aeb20cad7b6be2f9871c889d3d8f8e63714d26e0"
+  ],
+  "status": "PASS_SCOPED_SYNTHETIC_TARGET_EXPRESSION_R1_READBACK"
+}

@@ -1,0 +1,88 @@
+{
+  "scope": "SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY",
+  "baseline_fixed": "c2abe4f69da12073f94cba79f0085afb3b3838a0",
+  "baseline_source_files": 70,
+  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "fixture": {
+    "clock": "SYNTHETIC_TARGET_FIXED_BEFORE_FOLLOWING_MONTH_RETURN",
+    "months": [
+      202001,
+      202002,
+      202003
+    ],
+    "known": [
+      201912,
+      202001,
+      202002
+    ],
+    "sleeves": [
+      "SYNTHETIC.RISK_A",
+      "SYNTHETIC.RISK_B",
+      "SYNTHETIC.CASH_ZERO"
+    ],
+    "ticks": [
+      [
+        1000,
+        -1000,
+        0
+      ],
+      [
+        -500,
+        300,
+        0
+      ],
+      [
+        200,
+        400,
+        0
+      ]
+    ],
+    "unit": "SIMPLE_RETURN_1E4"
+  },
+  "prelocked_profiles": [
+    {
+      "run": "mixed-cash-cash",
+      "risk_weights": [
+        [
+          "1/2",
+          "1/4"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ]
+      ]
+    },
+    {
+      "run": "all-cash",
+      "risk_weights": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ]
+      ]
+    }
+  ],
+  "method": "Declared bounded monthly targets precede following return; fixed synthetic rows only. 100% initial synthetic cash; explicit zero return residual cash. Reuse existing mature step first=False every period, fee proxy .001 times L1 including cash, no actual cost claim. Independent exact Fraction ledger. No arbitrary source or external program. Two prelocked tasks same existing single-host store, one bounded worker-batch, durable receipt and verified replay; no formal qualification.",
+  "old_kernel": "Original first=True behavior untouched and not used in new path.",
+  "new_source_sha256": {
+    "portfolio_target.py": "f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71",
+    "contract.py": "7e9866ab98c2acfe10ad2c82b7cbf68689c9f9ed687623f317fc37efcd8bc1a1",
+    "research_experiment.py": "7188c65706348b130c5ffd38257aa19f2e3be09c7feedde61b5b4c44138bd0af",
+    "batch_worker.py": "a31e7ae2bbc31be44b8b6f70174a8d669092eadb64c0e58d6024bc0decc9e0d6",
+    "research_projection.py": "af26a3ff54892b3d112835c090da3df408a2b0eb96aaf7c02e38bd0255bcce79"
+  },
+  "test_sha256": "27fa3844cb0e9a79b90df908cb9ed513c38af67e30214736a140dfd31e2c8109"
+}

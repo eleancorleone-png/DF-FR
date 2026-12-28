@@ -1,0 +1,24 @@
+{
+  "initial": {
+    "exit": 1,
+    "error": "AttributeError: bytes has no attribute encode; read-only BLOB/str transport handling only, no worker/no write",
+    "stderr_sha256": "a36b341d2e87816c746e27e0c4420b1d78a093d1ad4ead622d0839c7c550e7f7",
+    "script_sha256": "8b1dce6b89a37a278718a6f4e25d8968961322324e631955f5ef452173116e38"
+  },
+  "corrected": {
+    "exit": 0,
+    "script_sha256": "24776baf365066aad11de7da30e21319fbc93a3e4e12fe588fb4d11b73892262",
+    "actual_output_sha256": "a2ffa05792f44b3ff6e170713e6a775c0d2ca77a02afa92669ca3af3759f3d1b",
+    "checks": 104,
+    "max_abs_error": 2.220446049250313e-16,
+    "worker_calls": 0,
+    "read_only": true
+  },
+  "original_outer_stderr": {
+    "retained_on_isolated_host": true,
+    "redacted_reason": "contains private absolute path",
+    "sha256": "16b9de6a912772f85d301fcf77a3c61520d25ed94a7f4e67051fe26315574ea2",
+    "bytes": 651,
+    "reason": "KeyError: research_task_details after both worker commits"
+  }
+}
