@@ -1,0 +1,11 @@
+{
+  "r1": {
+    "exit_code": 0,
+    "wall_time_seconds": 0.114172803
+  },
+  "r2": {
+    "exit_code": 0,
+    "wall_time_seconds": 0.014974677
+  },
+  "scope": "actual stdlib in-memory focused synthetic controls on read-only cloud; no file lifecycle, no actual HTTP, no Jan source access, no outcomes, no target lock. R2 intentionally changes missing-capability interpretation; R0 insufficiency assertions superseded, not rerun."
+}

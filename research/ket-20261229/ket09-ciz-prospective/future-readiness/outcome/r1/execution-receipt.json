@@ -1,0 +1,62 @@
+{
+  "scope": "KET09_PRE_OUTCOME_SYNTHETIC_CONTRACT_ONLY",
+  "status": "PASS_SCOPED_CONTIGUOUS_PREFIX_SYNTHETIC_CONTROL",
+  "protocol": {
+    "commit": "c067a94e545998b633b2105041066ae6e92a3633",
+    "blob": "ef09b2d83846d3964e2240467370bcb94ab1e585",
+    "sha256": "264df39e32bc244d863a824fb5ab31ed3c50ea3236c038cde3e95fda5613ec74"
+  },
+  "jan": {
+    "commit": "2545a217",
+    "compiler_blob": "a897cf48506495283cc8afeacf614a4011d046ed",
+    "compiler_sha256": "977e5e0761d8fdbd6b4717b6678ccfc2b68e1ee02f12aee0555a62ecdee005a3",
+    "public_receipt_blob": "e8d099379f72d32703ce13c4cc0bef81fc29b939",
+    "public_receipt_sha256": "2a6a3f9abd3708a11eae5cfe4dc6055642bff0975e58300fd46409daf6c99faa",
+    "private_lock_sha256": "19fd72f678a851c904f288c8db70c6b5fee807c18a2dadbe15e4d525d20da03e",
+    "source_or_target_values_read": false
+  },
+  "continuation": {
+    "compiler_sha256": "388c45d1f705f472cf20262597b03525ae8f89951183ad49e28f3f18a67539c3",
+    "controls_sha256": "c30d1e3fe04b667dc56ee8063b755b4c61fbbe529a2a5ceec19ee1f714454886",
+    "scope": "Sibling reported exact staged V2 compiler, not installed or used against live values."
+  },
+  "kernel": {
+    "blob": "b814a8eb4b3d44dd3f12fc86e7d1fbf591141140",
+    "sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "actual_import": "in-memory exact bytes, no physical package install"
+  },
+  "runs": [
+    {
+      "variant": "R0",
+      "exit": 0,
+      "wall_seconds": 0.036031482,
+      "checks": 26,
+      "source": "61fe7c8250fbc38a87dde89e877e2520109b328da0786fc44f4f85167bb3b7ce",
+      "control": "23636691487634a78e078aeab45be12ecb09ede2bb031a0503f71035ce45852b"
+    },
+    {
+      "variant": "R1",
+      "exit": 0,
+      "wall_seconds": 0.0113018,
+      "checks": 27,
+      "source": "681a8b1b008c7d021542eb718fa206f26ab71954032395693332b317a4fcd4a2",
+      "control": "61a8b54f8d9ff02c9319a0d99b49c5f28e2e602d2f6a73fa7fca5e361106fea3",
+      "delta": "Actual Jan receipt pin, terms receipt presence, bounded packet counts, no economic change."
+    }
+  ],
+  "actual_target_reads": 0,
+  "actual_source_reads": 0,
+  "actual_outcome_reads": 0,
+  "real_score_calls": 0,
+  "new_gets": 0,
+  "worker_runs": 0,
+  "real_orders": 0,
+  "full_year_scoring": "NOT_RUN",
+  "production_cli": "NOT_RUN",
+  "limits": [
+    "First eligible is only relative to independently complete caller-attested ordered capture history. The pure reader cannot attest missing acquisitions, publication time, local clock authenticity or true terms validity merely from hash fields.",
+    "Caller must enforce original-machine private custody, exclusive first-lock persistence, prior outcome pinning, and all authorized receipts; exact real admission is not proved here.",
+    "Score uses known immutable target and outcome locks only, no rank compilation, full continuous Jan-start prefix or HOLD; no finance/qualification claims, no automatic renewal, no new service.",
+    "The file reproducibility harness is provided unexecuted; actual control executed identical candidate/test/kernel bytes in memory using python -B -c."
+  ]
+}

@@ -1,0 +1,2 @@
+kernel_sha256 8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697 source_sha256 61d3fc047eb9686b0458d73dc2f43eb2e22a17f6e2cad1d261fdc4ab89dc742a control_sha256 b708d0d8ff5a4144ef8d74c965102034c382ce8fe394228891b52c073ea22398
+{"actual_source_reads": 0, "actual_target_reads": 0, "checks": {"new_exact_future_compiler_accepted": true, "old_future_compiler_refused": true, "partial_coverage_receipt_earlier_outcome_accepted": true}, "count": 3, "economic_calls": 0, "full_r1_rerun": false, "status": "PASS_FOCUSED_SYNTHETIC_COMPILER_PIN_AND_PARTIAL_RECEIPT"}

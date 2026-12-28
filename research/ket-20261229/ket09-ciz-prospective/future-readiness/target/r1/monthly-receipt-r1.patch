@@ -1,0 +1,27 @@
+--- ket09_monthly_continuation.py
++++ ket09_monthly_continuation_r1.py
+@@ -121,8 +121,13 @@
+  need(type(r) is dict and r.get("url")==SOURCE_URL and hex64(r.get("raw_sha256")) and type(r.get("bytes")) is int and 0<r["bytes"]<=10000000 and r.get("protocol_sha256")==PROTOCOL_SHA and r.get("protocol_commit")==PROTOCOL_COMMIT and r.get("protocol_blob")==PROTOCOL_BLOB,"ACQUISITION_ID")
+  need(r.get("status")=="PASS_LOCAL_SOURCE_METADATA_ONLY" and r.get("attempted")==1 and r.get("http_status")==200 and r.get("target_locks")==0 and r.get("score_calls")==0 and r.get("market_rows_output")==0 and r.get("raw_mode")=="0600","ACQUISITION_SCOPE")
+  need(type(r.get("latest_month")) is int and 1<=r["latest_month"]%100<=12 and r["latest_month"]>=cutoff and [x.lower() for x in r.get("columns",[])]==NAMES and r.get("section")=="Average Value Weighted Returns -- Monthly" and r.get("ciz_identity")=="OFFICIAL_CURRENT_AUTHOR_URL_AND_2025_RELEASE_DECLARATION","ACQUISITION_FEATURES")
+- need(hex64(r.get("prior_terms_html_sha256")) and type(r.get("terms")) is str and bool(r["terms"].strip()) and hex64(r.get("source_code_sha256")),"ACQUISITION_TERMS_EVIDENCE")
+- received=utc(r["received_utc"]);need(PREREG<=received<=clock<deadline(m),"ACQUISITION_OR_LOCK_TIME")
++ need(r.get("phase")=="TARGET" and type(r.get("target_month")) is int and r["target_month"]==m and type(r.get("required_cutoff_month")) is int and r["required_cutoff_month"]==cutoff and r.get("fixed_feature_window_available_labels") is True and r.get("unit")=="PERCENT_MONTHLY_SIMPLE_TOTAL_RETURN_AUTHOR_CONTRACT_NOT_VALUE_PARSED","ACQUISITION_TARGET_PHASE_OR_WINDOW")
++ need(hex64(r.get("prior_terms_html_sha256")) and type(r.get("terms")) is str and bool(r["terms"].strip()) and hex64(r.get("source_code_sha256")) and hex64(r.get("terms_recheck_sha256")) and r.get("initial_terms_html_sha256")=="94625eb857a0615be01c91a9e96e09be748130b0845e3d28a2640335299947c0","ACQUISITION_TERMS_EVIDENCE")
++ need(type(r.get("received_utc")) is str and r["received_utc"].endswith("Z") and type(r.get("terms_recheck_received_utc")) is str and r["terms_recheck_received_utc"].endswith("Z"),"ACQUISITION_UTC_FORMAT")
++ received=utc(r["received_utc"]);checked=utc(r["terms_recheck_received_utc"])
++ need(checked<=received and checked.date()==received.date(),"ACQUISITION_TERMS_CLOCK")
++ prev=shift(m,-1);first_prev=dt.datetime(prev//100,prev%100,1,tzinfo=dt.timezone.utc)
++ need(PREREG<=received<=clock<deadline(m) and first_prev<=received and r["latest_month"]<received.year*100+received.month,"ACQUISITION_OR_LOCK_TIME")
+  # Trusted caller supplies independently fixed receipt pin. Receipt fields
+  # identify bytes/terms evidence, not authenticity against a hostile local host.
+  return {"url":SOURCE_URL,"source_sha256":r["raw_sha256"],"source_bytes":r["bytes"],"actual_acquisition_utc":received.isoformat(),"dataset":"CURRENT_CIZ_10_INDUSTRY_MONTHLY_AVERAGE_VALUE_WEIGHTED_TOTAL_RETURN","source_release_time":"UNKNOWN"}
+@@ -198,7 +203,7 @@
+  b=copy.deepcopy(l);b["target_month"]=202702;bb=C.canonical(b);ck("WRONG_PRIOR_MONTH_REFUSED",refuse(lambda:check_chain(m,[(bb,rb,sha(bb),rh)],clock,sha(bb),rh)))
+  r2=copy.deepcopy(r);r2["actual_lock_finished_utc"]="2027-01-02T00:00:00+00:00";br=C.canonical(r2);ck("RETRO_PRIOR_REFUSED",refuse(lambda:check_chain(m,[(lb,br,lh,sha(br))],clock,lh,sha(br))))
+  # Artificial source receipt metadata used only in this test.
+- a={"url":SOURCE_URL,"raw_sha256":sha(raw),"bytes":len(raw),"protocol_sha256":PROTOCOL_SHA,"protocol_commit":PROTOCOL_COMMIT,"protocol_blob":PROTOCOL_BLOB,"status":"PASS_LOCAL_SOURCE_METADATA_ONLY","attempted":1,"http_status":200,"target_locks":0,"score_calls":0,"market_rows_output":0,"raw_mode":"0600","latest_month":202612,"columns":NAMES,"section":"Average Value Weighted Returns -- Monthly","ciz_identity":"OFFICIAL_CURRENT_AUTHOR_URL_AND_2025_RELEASE_DECLARATION","prior_terms_html_sha256":"3"*64,"terms":"synthetic test only","source_code_sha256":"4"*64,"received_utc":"2027-01-26T00:00:00+00:00"}
++ a={"url":SOURCE_URL,"raw_sha256":sha(raw),"bytes":len(raw),"protocol_sha256":PROTOCOL_SHA,"protocol_commit":PROTOCOL_COMMIT,"protocol_blob":PROTOCOL_BLOB,"status":"PASS_LOCAL_SOURCE_METADATA_ONLY","attempted":1,"http_status":200,"target_locks":0,"score_calls":0,"market_rows_output":0,"raw_mode":"0600","latest_month":202612,"columns":NAMES,"section":"Average Value Weighted Returns -- Monthly","ciz_identity":"OFFICIAL_CURRENT_AUTHOR_URL_AND_2025_RELEASE_DECLARATION","prior_terms_html_sha256":"3"*64,"terms":"synthetic test only","source_code_sha256":"4"*64,"received_utc":"2027-01-26T00:00:00Z","phase":"TARGET","target_month":202702,"required_cutoff_month":202611,"fixed_feature_window_available_labels":True,"unit":"PERCENT_MONTHLY_SIMPLE_TOTAL_RETURN_AUTHOR_CONTRACT_NOT_VALUE_PARSED","terms_recheck_sha256":"5"*64,"terms_recheck_received_utc":"2027-01-26T00:00:00Z","initial_terms_html_sha256":"94625eb857a0615be01c91a9e96e09be748130b0845e3d28a2640335299947c0"}
+  ck("SOURCE_METADATA_ACCEPTS_LATER_LABEL_NOT_VALUE",source_receipt(a,m,clock)["source_sha256"]==sha(raw))
+  b=copy.deepcopy(a);b["received_utc"]="2027-01-28T00:00:00+00:00";ck("FUTURE_ACQUISITION_REFUSES",refuse(lambda:source_receipt(b,m,clock)))
+  b=copy.deepcopy(a);b["received_utc"]="UNKNOWN";ck("UNKNOWN_TIME_REFUSES",refuse(lambda:source_receipt(b,m,clock)))

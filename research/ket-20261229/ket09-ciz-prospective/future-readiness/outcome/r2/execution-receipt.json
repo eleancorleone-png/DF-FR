@@ -1,0 +1,24 @@
+{
+  "status": "PASS_FOCUSED_KET09_OUTCOME_PIN_ALIGNMENT_ONLY",
+  "prior_source_sha256": "681a8b1b008c7d021542eb718fa206f26ab71954032395693332b317a4fcd4a2",
+  "candidate_source_sha256": "61d3fc047eb9686b0458d73dc2f43eb2e22a17f6e2cad1d261fdc4ab89dc742a",
+  "control_sha256": "b708d0d8ff5a4144ef8d74c965102034c382ce8fe394228891b52c073ea22398",
+  "change": "Exactly NEXT_COMPILER old V2 388c45d1f705f472cf20262597b03525ae8f89951183ad49e28f3f18a67539c3 replaced with approved V2/R1 074ff33ec5e8e6f3a09d38ba24f0486d43f53315405f55c97d48d9646a0c9436. Reverse substitution byte-identical to previous source. Jan exact compiler/target/receipt anchors unchanged.",
+  "checks": 3,
+  "exit_code": 0,
+  "wall_seconds": 0.000024396,
+  "kernel_blob": "b814a8eb4b3d44dd3f12fc86e7d1fbf591141140",
+  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "actual_source_reads": 0,
+  "actual_target_reads": 0,
+  "new_GET": 0,
+  "economic_calls": 0,
+  "full_prior_control_rerun": false,
+  "actual_cli": "NOT_RUN",
+  "limits": [
+    "Exact public pinned kernel loaded in memory for synthetic contract controls only.",
+    "Prior R1 27 controls retained, not rerun. New future compiler pin and partial-receipt compatibility only.",
+    "Partial feature/final labels do not veto an earlier valid first-observed target-month outcome. Invalid receipt/row continues HOLD under prior contract.",
+    "Caller-attested full receipt ledger, actual time and immutable local first lock remain prerequisites. No actual source or market values accessed."
+  ]
+}

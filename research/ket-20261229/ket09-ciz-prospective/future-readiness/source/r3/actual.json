@@ -1,0 +1,16 @@
+{
+  "actual_gets": 0,
+  "checks": [
+    "DEC27_FINAL_OBSERVATION_AVAILABLE_NO_TARGET",
+    "DECEMBER_LABEL_FUTURE_REFUSED"
+  ],
+  "count": 2,
+  "elapsed_seconds": 0.0018704229999002564,
+  "filesystem_writes": 0,
+  "jan_source_access": false,
+  "prior_controls_reexecuted": false,
+  "score_calls": 0,
+  "status": "PASS_SCOPED_R3_SYNTHETIC_ONLY",
+  "superseded": "R2 December before cohort end rejection replaced by December 1 lower bound; earlier months remain barred",
+  "target_locks": 0
+}
