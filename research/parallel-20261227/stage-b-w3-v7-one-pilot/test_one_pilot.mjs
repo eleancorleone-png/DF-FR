@@ -1,0 +1,26 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {createHash} from 'node:crypto';import app from './dist/server/index.js';import {createPilotReceiver} from './worker/post3_readonly_transport.mjs';
+const input=process.env.DF_FR_W3_LOCAL_ROOT;if(!input)throw Error('W3_LOCAL_ROOT_REQUIRED');
+const file=input+'/fresh.sqlite';const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');const before=sha(file);assert.equal(before,'d6cb0f67ded779bd9e87bf1f4c96842de97ef1968246cc9ebd2074e89fab7e1c');const rd=new DatabaseSync(file,{readOnly:true});const historical=JSON.parse(rd.prepare('SELECT envelope FROM display_snapshots').get().envelope);rd.close();
+const db=new DatabaseSync(':memory:');for(const n of fs.readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+n,'utf8').replaceAll('--> statement-breakpoint',''));
+let writes=0,reads=0;const d1={prepare(sql){const s=db.prepare(sql);return {bind(...a){return {async first(){reads++;return s.get(...a)},async run(){writes++;return {meta:{changes:Number(s.run(...a).changes)}}}}}}}};
+const count=()=>db.prepare('SELECT count(*) AS n FROM b_owner_projection').get().n;
+const old=()=>JSON.stringify(db.prepare('SELECT * FROM b_owner_projection').all());const sort=x=>Array.isArray(x)?x.map(sort):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sort(x[k])])):x;
+const canon=x=>JSON.stringify(sort(x)).replace(/[\u0080-\uffff]/g,ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'));
+const url='https://local.invalid/api/b-observation-pilot-service';const headers={'Content-Type':'application/json','X-Research-Intent':'bounded-post3-readmodel-v1'};
+const req=(body,h={})=>new Request(url,{method:'POST',headers:{...headers,...h},body:typeof body==='string'?body:canon(body)});
+const actual=q=>app.fetch(q,{DB:d1},{});let checks=[];const ck=(n,c)=>{assert(c,n);checks.push(n)};
+let r=await actual(req(historical,{'oai-authenticated-user-id':'NEGATIVE_TEST_NOT_A_REAL_USER'}));ck('compiled visitor field rejects before DB',r.status===403&&reads===0&&writes===0);
+r=await actual(req(historical,{'OAI-Sites-Authorization':'Bearer SYNTHETIC_UNCONSUMED_NOT_SECRET'}));ck('compiled unconsumed bearer rejects',r.status===403&&reads===0&&writes===0);
+let big=req('x'.repeat(32769),{'Content-Length':'32769'});r=await actual(big);ck('compiled declared oversized body rejected unread',r.status===413&&!big.bodyUsed&&writes===0);
+big=new Request(url,{method:'POST',headers,duplex:'half',body:new ReadableStream({start(c){c.enqueue(new Uint8Array(20000));c.enqueue(new Uint8Array(12769));c.close()}})});r=await actual(big);ck('compiled streaming oversized body bounded',r.status===413&&writes===0);
+r=await actual(req(historical));ck('compiled actual historical capture refused',r.status===400&&writes===0&&count()===0);
+// Rebased times are strictly synthetic in-memory test inputs, NEVER a real producer export or authenticated identity.
+const synthetic=structuredClone(historical);synthetic.source_read_at='2026-12-28T00:40:00.000Z';for(const k of Object.keys(synthetic.source_times))synthetic.source_times[k]=k==='ura-reference'?'2026-12-28T00:40:00.100Z':synthetic.source_read_at;synthetic.projection_sha256='1'.repeat(64);let now=Date.parse('2026-12-28T00:40:01Z');const isolated=createPilotReceiver(d1,{clock:()=>now});
+r=await isolated(req(synthetic),'INTERNAL_NEGATIVE_TEST_SUBJECT');ck('internal Owner subject denied',r.status===403&&writes===0);
+const wrong=structuredClone(synthetic);wrong.source_pin='2'.repeat(64);r=await isolated(req(wrong),null);ck('wrong source rejected prewrite',r.status===400&&writes===0);
+r=await isolated(req(synthetic),null);let x=await r.json();ck('controlled local invocation exact fixture one commit (not dispatch auth)',r.status===200&&x.status==='RECORDED_READ_ONLY'&&writes===1&&count()===1);const snapshot=old();now+=1000;
+r=await isolated(req(synthetic),null);let y=await r.json();ck('duplicate no write and no receive refresh',r.status===200&&y.status==='ALREADY_RECORDED'&&y.received_ms===x.received_ms&&writes===1&&snapshot===old());
+const different=structuredClone(synthetic);different.projection_sha256='3'.repeat(64);r=await isolated(req(different),null);ck('conflict no second write',r.status===409&&writes===1&&snapshot===old());
+now=Date.parse('2026-12-28T01:15:00.001Z');let late=req(synthetic);r=await isolated(late,null);ck('expiry refuses unread no further write',r.status===410&&!late.bodyUsed&&writes===1&&snapshot===old());
+ck('capture input SHA unchanged',sha(file)===before);
+console.log(JSON.stringify({status:'PASS_SCOPED_LOCAL_ONE_PILOT_ONLY',checks,provider_auth:'NOT_RUN_IN_CANDIDATE',existing_private_dispatch_evidence:'PARENT_SEPARATE',actual_d1:'NOT_RUN',historical_actual_stale:true,positive_test:'SYNTHETIC_REBASED_CLOCK_IN_MEMORY_ONLY',local_write_statements:writes,local_rows:count(),hosted_writes:0,source_db_sha256:before,site_changes:0}));

@@ -1,0 +1,162 @@
+{
+  "format": "unicode offsets from fixed disabled-writer candidate; apply in listed reverse order; verify SHA256 before/after",
+  "files": {
+    "worker/index.js": {
+      "original_sha256": "ab384b30d0a4e6a41c719b6c6c6b56ee496c950736b6ed828260160f3a3992b8",
+      "candidate_sha256": "b6a39f7b7707afedc1dbc88968fa7f5cdbd219b9a8cb61a9000d277d090dda86",
+      "edits_reverse_order": [
+        {
+          "start": 12542,
+          "end": 12543,
+          "insert": "eiver(env.DB)"
+        },
+        {
+          "start": 12541,
+          "end": 12541,
+          "insert": "ePilotRe"
+        },
+        {
+          "start": 12535,
+          "end": 12539,
+          "insert": ""
+        },
+        {
+          "start": 12532,
+          "end": 12534,
+          "insert": ""
+        },
+        {
+          "start": 12530,
+          "end": 12531,
+          "insert": "c"
+        },
+        {
+          "start": 12514,
+          "end": 12520,
+          "insert": ""
+        },
+        {
+          "start": 12510,
+          "end": 12513,
+          "insert": "ervi"
+        },
+        {
+          "start": 12509,
+          "end": 12509,
+          "insert": "lot-"
+        },
+        {
+          "start": 12507,
+          "end": 12508,
+          "insert": "p"
+        },
+        {
+          "start": 172,
+          "end": 173,
+          "insert": "eiver"
+        },
+        {
+          "start": 171,
+          "end": 171,
+          "insert": "ePilotRe"
+        },
+        {
+          "start": 165,
+          "end": 169,
+          "insert": ""
+        },
+        {
+          "start": 162,
+          "end": 164,
+          "insert": ""
+        },
+        {
+          "start": 160,
+          "end": 161,
+          "insert": "c"
+        }
+      ]
+    },
+    "build-research.mjs": {
+      "original_sha256": "953d759e4ee5dec44f20b55ff9016f0bdfb8c1b2e76efd9ef34c4abb826448ef",
+      "candidate_sha256": "4243a95394002a7a18278e6e677564bc3a83ffa857bce4cfb4a7063ce4f89c1a",
+      "edits_reverse_order": [
+        {
+          "start": 3450,
+          "end": 3451,
+          "insert": "eiver"
+        },
+        {
+          "start": 3449,
+          "end": 3449,
+          "insert": "ePilotRe"
+        },
+        {
+          "start": 3443,
+          "end": 3447,
+          "insert": ""
+        },
+        {
+          "start": 3440,
+          "end": 3442,
+          "insert": ""
+        },
+        {
+          "start": 3438,
+          "end": 3439,
+          "insert": "c"
+        },
+        {
+          "start": 3394,
+          "end": 3395,
+          "insert": "eiver"
+        },
+        {
+          "start": 3393,
+          "end": 3393,
+          "insert": "ePilotRe"
+        },
+        {
+          "start": 3387,
+          "end": 3391,
+          "insert": ""
+        },
+        {
+          "start": 3384,
+          "end": 3386,
+          "insert": ""
+        },
+        {
+          "start": 3382,
+          "end": 3383,
+          "insert": "c"
+        },
+        {
+          "start": 2899,
+          "end": 2900,
+          "insert": "eiver"
+        },
+        {
+          "start": 2898,
+          "end": 2898,
+          "insert": "ePilotRe"
+        },
+        {
+          "start": 2892,
+          "end": 2896,
+          "insert": ""
+        },
+        {
+          "start": 2889,
+          "end": 2891,
+          "insert": ""
+        },
+        {
+          "start": 2887,
+          "end": 2888,
+          "insert": "c"
+        }
+      ]
+    }
+  }
+}
