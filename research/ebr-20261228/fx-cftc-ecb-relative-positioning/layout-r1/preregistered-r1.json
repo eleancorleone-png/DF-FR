@@ -1,0 +1,60 @@
+{
+  "schema": "DF-FR.EBR-FX-CFTC-ECB.SCIENCE_LAYOUT_R1.PREREG.v1",
+  "status": "PREREGISTERED_LAYOUT_ONLY_BEFORE_ECONOMIC_PARSE",
+  "original_preregistered": "f3562344377ba15e465464c5795436020666c332",
+  "original_protocol_blob": "42f20df12aa5a96088f6370fb7e7993d85208528",
+  "original_science_blob": "ea59d3b0635b76b765657d148f192634964ade10",
+  "original_science_sha256": "5ca32b9e8f8a43d224b28efa52e25e51047c45bfb188068ff7d61f29b8e7ea7a",
+  "original_capture_blob": "20dd1937ae86c93174b5bde62afb6e9773ba2be4",
+  "original_capture_sha256": "cc455020f67e4bede53741c11135a3d4a38d6e5f97c041f049cc96b358e09dc2",
+  "actual_hold": {
+    "commit": "93249d5943e6479609eec183a16d0e3d44f70bd0",
+    "blob": "2b310fa3b59200477dc25ba1c3a1dcb54c891a4f",
+    "sha256": "af4255c4736581ed0f259356ba6917e7a1f24c11eec38f37886627f47c083f17",
+    "status": "HOLD_SCIENCE_NO_RETRY",
+    "reason": "ECB_ZIP_LAYOUT",
+    "economic_values_parsed": false,
+    "scientific_outcome_calculated": false,
+    "preserved": true
+  },
+  "r1_change": [
+    "ECB exact existing ZIP pin unchanged; correct actual ordered two-member contract reference.csv then acquisition-receipt.json, no additional members. CRC all; metadata exact byte+SHA plus raw_sha256/byte_count binding; original reference member exact pin before decoding. No metadata standard relaxed.",
+    "Bind existing captured CFTC bytes exactly to original actual receipt and 104224B SHA; no new acquisition or source changes.",
+    "Add artificial --layout-controls only; original science functions and original controls unchanged."
+  ],
+  "source_identity": {
+    "ecb": {
+      "zip_bytes": 29588,
+      "zip_sha256": "1a3137de6553ef01b9189aaeca0f6cb8ecdbbdf69b3b63df52db8ead3b0f4293",
+      "exact_member_order": [
+        "reference.csv",
+        "acquisition-receipt.json"
+      ],
+      "reference_bytes": 984088,
+      "reference_sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+      "receipt_bytes": 755,
+      "receipt_sha256": "bf04a5bc6bb6018e81a47f8e4685a3a060ba21ec455bca3095e0a84e62b852b4",
+      "new_GET": 0
+    },
+    "cftc": {
+      "raw_bytes": 104224,
+      "raw_sha256": "889ea14e9422f6238f7ef503807f29fb9063e88f95d8a3a2b5d049d72901ec2b",
+      "initial_GET": 1,
+      "additional_GET": 0,
+      "retry": 0,
+      "reported_shape_rows": 634
+    }
+  },
+  "source": {
+    "fx_cot_association_r1.py": {
+      "len": 13616,
+      "sha": "802acfa302ae9e9970843fdf25ff67e63314062deee244ca6af8a861083d02a3"
+    }
+  },
+  "execution": {
+    "controls": "Use actual fixed capture_fx_cot.py import unchanged (copy exact original source beside R1); run `python -B fx_cot_association_r1.py --layout-controls` before any economic parse. Seven tests: exact two-member positive, missing receipt, reversed order, extra member, receipt byte/hash mismatch, receipt bind mismatch, CSV pin mismatch. No network. Original capture+science 16 controls already actually passed; no rerun necessary.",
+    "main": "One actual new R1 science-only `python -B fx_cot_association_r1.py --execute-approved-once <original pinned ECB ZIP> <existing successful capture dir> <fresh empty0700 dir>`. No old source changes, no GET, no data transfer. On failure HOLD without additional retry or modification; preserve original HOLD separately."
+  },
+  "unchanged": "Original protocol, cohort/date bounds, quote, feature/target, lag/exclusions, fit, losses, sample criteria, primary threshold, paired bootstrap, negative findings, historical/PIT/OOS and licensing limits unchanged. Existing economic raw has not been parsed; no prior scores or threshold reassessment.",
+  "scope": "Historical scientific reference-rate association only, no strategy generation, production, real orders/funds, fees, new qualification, frozen data or private source publication. ECB and CFTC original bytes remain authorized private; public only permitted aggregate, attribution, and integrity evidence. No source acquisition in R1."
+}
