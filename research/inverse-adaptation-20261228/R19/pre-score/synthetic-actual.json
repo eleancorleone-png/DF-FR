@@ -1,0 +1,30 @@
+{
+  "checks": 24,
+  "labels": [
+    "sign Random pairs",
+    "sign Cover pairs",
+    "sign Random missing slates",
+    "sign dev negative",
+    "sign eval positive",
+    "sign reversals",
+    "sign dev exact",
+    "sign eval exact",
+    "sign common exact count",
+    "common unpaired not applicable",
+    "floor Random pairs",
+    "floor Cover pairs",
+    "floor dev mean",
+    "floor eval mean",
+    "floor reversal",
+    "floor same",
+    "floor common",
+    "floor unpaired",
+    "sign complete positive target",
+    "sign complete positive ref",
+    "malformed join",
+    "bad original winner",
+    "common test mismatch",
+    "bad grammar"
+  ],
+  "status": "PASS_SYNTHETIC_ONLY"
+}
