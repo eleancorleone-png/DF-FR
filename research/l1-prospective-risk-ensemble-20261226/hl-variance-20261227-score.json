@@ -1,0 +1,37 @@
+{
+  "arms": [
+    {
+      "arm": "prior",
+      "mean_mae": 0.0013931143860422932,
+      "mean_qlike": 0.7911621487873092
+    },
+    {
+      "arm": "recent",
+      "mean_mae": 0.0006930956962638539,
+      "mean_qlike": 0.4187671955058824
+    },
+    {
+      "arm": "geometric",
+      "mean_mae": 0.0009988422625830942,
+      "mean_qlike": 0.5963599919070691
+    }
+  ],
+  "forecast_sha256": "4d908e98e54d26da75e0bb04126c211e3e037dd6944e906a7b439cbca314ab97",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Two correlated actual future risk proxies, no profit, price direction, execution or independent estimator efficacy claim. Missing or zero proxy not replaced.",
+  "scored": 2,
+  "source": [
+    {
+      "coin": "BTC",
+      "rows": 24,
+      "sha256": "45a5ea324e6c356a17c83d2a0dc9e69ad37fc8b47bbf718ccb907ffaac7a834e"
+    },
+    {
+      "coin": "ETH",
+      "rows": 24,
+      "sha256": "25eca6ce013bad6776dd03e94be658eaa68fbcceef26378a1921ae631101851c"
+    }
+  ],
+  "status": "SCORED_TWO_ACTUAL_ASSET_DAYS"
+}
