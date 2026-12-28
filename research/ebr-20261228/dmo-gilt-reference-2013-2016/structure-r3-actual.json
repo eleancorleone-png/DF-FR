@@ -1,0 +1,253 @@
+{
+  "2013_get": 0,
+  "active_year": "2016",
+  "files": [
+    {
+      "acquisition": "RETAINED_BYTES_READ_ONLY",
+      "sha256": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+      "size": 9341440,
+      "structure": {
+        "classification": "UNKNOWN_NO_EXPLICIT_TYPE_OR_COUPON",
+        "contract_entitlement": "NOT_VERIFIED",
+        "counts": {
+          "conflicting_parsed_redemption_isin": 0,
+          "duplicate_date_isin_rows": 0,
+          "excluded_exact_document_footer_rows": 2,
+          "fully_blank_rows": 288,
+          "identity_date_valid_rows": 60534,
+          "invalid_isin_rows": 0,
+          "invalid_observation_date_rows": 0,
+          "missing_redemption_rows": 0,
+          "nonblank_rows": 60534,
+          "out_of_year_rows": 0,
+          "parsed_redemption_rows": 60534,
+          "redemption_precedes_observation_rows": 0,
+          "unique_isin": 285,
+          "unique_observation_dates": 253,
+          "unparsed_redemption_rows": 0
+        },
+        "economic_returns": "HOLD",
+        "first_publication_vintage": "UNKNOWN",
+        "footer_status": "EXACT_DOCUMENT_FOOTER",
+        "observation_date_max": "2013-12-31",
+        "observation_date_min": "2013-01-02",
+        "parsed_redemption_date_max": "2068-07-22",
+        "parsed_redemption_date_min": "2013-03-07",
+        "return_calculations": 0,
+        "sheets": [
+          {
+            "columns": 9,
+            "header_fields": [
+              "Gilt Name",
+              "ISIN Code",
+              "Redemption Date",
+              "Close of Business Date",
+              "Clean Price (\u00a3)",
+              "Dirty Price (\u00a3)",
+              "Accrued Interest (\u00a3)",
+              "Yield (%)",
+              "Modified Duration"
+            ],
+            "header_row_zero_based": 4,
+            "index": 0,
+            "recognized_header_candidates": 1,
+            "rows": 60829,
+            "sheet_name": "Sheet1"
+          }
+        ],
+        "status": "IDENTITY_DATE_STRUCTURE_IDENTIFIED_CONTRACT_HOLD"
+      },
+      "year": "2013"
+    },
+    {
+      "etag": "\"1d92f289e1b6a80\"",
+      "finished_at": "2026-12-28T03:30:40.640344+00:00",
+      "http": 200,
+      "last_modified": "Mon, 23 Jan 2023 12:45:49 GMT",
+      "sha256": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+      "size": 9246208,
+      "started_at": "2026-12-28T03:30:37.361886+00:00",
+      "structure": {
+        "classification": "UNKNOWN_NO_EXPLICIT_TYPE_OR_COUPON",
+        "contract_entitlement": "NOT_VERIFIED",
+        "counts": {
+          "conflicting_parsed_redemption_isin": 0,
+          "duplicate_date_isin_rows": 0,
+          "excluded_exact_document_footer_rows": 2,
+          "fully_blank_rows": 287,
+          "identity_date_valid_rows": 59925,
+          "invalid_isin_rows": 0,
+          "invalid_observation_date_rows": 0,
+          "missing_redemption_rows": 0,
+          "nonblank_rows": 59925,
+          "out_of_year_rows": 0,
+          "parsed_redemption_rows": 59925,
+          "redemption_precedes_observation_rows": 0,
+          "unique_isin": 284,
+          "unique_observation_dates": 253,
+          "unparsed_redemption_rows": 0
+        },
+        "economic_returns": "HOLD",
+        "first_publication_vintage": "UNKNOWN",
+        "footer_status": "EXACT_DOCUMENT_FOOTER",
+        "observation_date_max": "2014-12-31",
+        "observation_date_min": "2014-01-02",
+        "parsed_redemption_date_max": "2068-07-22",
+        "parsed_redemption_date_min": "2014-03-07",
+        "return_calculations": 0,
+        "sheets": [
+          {
+            "columns": 9,
+            "header_fields": [
+              "Gilt Name",
+              "ISIN Code",
+              "Redemption Date",
+              "Close of Business Date",
+              "Clean Price (\u00a3)",
+              "Dirty Price (\u00a3)",
+              "Accrued Interest (\u00a3)",
+              "Yield (%)",
+              "Modified Duration"
+            ],
+            "header_row_zero_based": 4,
+            "index": 0,
+            "recognized_header_candidates": 1,
+            "rows": 60219,
+            "sheet_name": "Sheet1"
+          }
+        ],
+        "status": "IDENTITY_DATE_STRUCTURE_IDENTIFIED_CONTRACT_HOLD"
+      },
+      "year": "2014"
+    },
+    {
+      "etag": "\"1d92f28bbbace80\"",
+      "finished_at": "2026-12-28T03:30:47.756759+00:00",
+      "http": 200,
+      "last_modified": "Mon, 23 Jan 2023 12:46:37 GMT",
+      "sha256": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+      "size": 8944128,
+      "started_at": "2026-12-28T03:30:43.796200+00:00",
+      "structure": {
+        "classification": "UNKNOWN_NO_EXPLICIT_TYPE_OR_COUPON",
+        "contract_entitlement": "NOT_VERIFIED",
+        "counts": {
+          "conflicting_parsed_redemption_isin": 0,
+          "duplicate_date_isin_rows": 0,
+          "excluded_exact_document_footer_rows": 2,
+          "fully_blank_rows": 252,
+          "identity_date_valid_rows": 57847,
+          "invalid_isin_rows": 0,
+          "invalid_observation_date_rows": 0,
+          "missing_redemption_rows": 0,
+          "nonblank_rows": 57847,
+          "out_of_year_rows": 0,
+          "parsed_redemption_rows": 57847,
+          "redemption_precedes_observation_rows": 0,
+          "unique_isin": 249,
+          "unique_observation_dates": 253,
+          "unparsed_redemption_rows": 0
+        },
+        "economic_returns": "HOLD",
+        "first_publication_vintage": "UNKNOWN",
+        "footer_status": "EXACT_DOCUMENT_FOOTER",
+        "observation_date_max": "2015-12-31",
+        "observation_date_min": "2015-01-02",
+        "parsed_redemption_date_max": "2068-07-22",
+        "parsed_redemption_date_min": "2015-01-22",
+        "return_calculations": 0,
+        "sheets": [
+          {
+            "columns": 9,
+            "header_fields": [
+              "Gilt Name",
+              "ISIN Code",
+              "Redemption Date",
+              "Close of Business Date",
+              "Clean Price (\u00a3)",
+              "Dirty Price (\u00a3)",
+              "Accrued Interest (\u00a3)",
+              "Yield (%)",
+              "Modified Duration"
+            ],
+            "header_row_zero_based": 4,
+            "index": 0,
+            "recognized_header_candidates": 1,
+            "rows": 58106,
+            "sheet_name": "Sheet1"
+          }
+        ],
+        "status": "IDENTITY_DATE_STRUCTURE_IDENTIFIED_CONTRACT_HOLD"
+      },
+      "year": "2015"
+    },
+    {
+      "etag": "\"1d92f28cd280a00\"",
+      "finished_at": "2026-12-28T03:30:54.801437+00:00",
+      "http": 200,
+      "last_modified": "Mon, 23 Jan 2023 12:47:08 GMT",
+      "sha256": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+      "size": 8709120,
+      "started_at": "2026-12-28T03:30:51.044397+00:00",
+      "structure": {
+        "classification": "UNKNOWN_NO_EXPLICIT_TYPE_OR_COUPON",
+        "contract_entitlement": "NOT_VERIFIED",
+        "counts": {
+          "conflicting_parsed_redemption_isin": 0,
+          "duplicate_date_isin_rows": 0,
+          "excluded_exact_document_footer_rows": 2,
+          "fully_blank_rows": 233,
+          "identity_date_valid_rows": 56364,
+          "invalid_isin_rows": 0,
+          "invalid_observation_date_rows": 0,
+          "missing_redemption_rows": 0,
+          "nonblank_rows": 56364,
+          "out_of_year_rows": 0,
+          "parsed_redemption_rows": 56364,
+          "redemption_precedes_observation_rows": 0,
+          "unique_isin": 230,
+          "unique_observation_dates": 253,
+          "unparsed_redemption_rows": 0
+        },
+        "economic_returns": "HOLD",
+        "first_publication_vintage": "UNKNOWN",
+        "footer_status": "EXACT_DOCUMENT_FOOTER",
+        "observation_date_max": "2016-12-30",
+        "observation_date_min": "2016-01-04",
+        "parsed_redemption_date_max": "2068-07-22",
+        "parsed_redemption_date_min": "2016-01-22",
+        "return_calculations": 0,
+        "sheets": [
+          {
+            "columns": 9,
+            "header_fields": [
+              "Gilt Name",
+              "ISIN Code",
+              "Redemption Date",
+              "Close of Business Date",
+              "Clean Price (\u00a3)",
+              "Dirty Price (\u00a3)",
+              "Accrued Interest (\u00a3)",
+              "Yield (%)",
+              "Modified Duration"
+            ],
+            "header_row_zero_based": 4,
+            "index": 0,
+            "recognized_header_candidates": 1,
+            "rows": 56604,
+            "sheet_name": "Sheet1"
+          }
+        ],
+        "status": "IDENTITY_DATE_STRUCTURE_IDENTIFIED_CONTRACT_HOLD"
+      },
+      "year": "2016"
+    }
+  ],
+  "original_2013_preserved": true,
+  "raw_rows_output": 0,
+  "real_orders": 0,
+  "remaining_get_attempts": 3,
+  "returns": "NOT_RUN",
+  "scope": "FIXED_FOUR_YEARS_EXACT_FOOTER_ONLY",
+  "status": "FOUR_YEAR_STRUCTURE_IDENTIFIED_CONTRACT_HOLD"
+}
