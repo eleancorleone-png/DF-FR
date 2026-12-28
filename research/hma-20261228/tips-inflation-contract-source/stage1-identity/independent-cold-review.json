@@ -1,0 +1,51 @@
+{
+  "checks": 1820,
+  "eligible_edges": 11,
+  "issue_gap_range": [
+    0,
+    3
+  ],
+  "ledger_byte_equal": true,
+  "ledger_bytes": 234193,
+  "ledger_sha256": "ca7a35a62537f712ed6b22d937bdb51c1f36e1f3557a455d8991629f6472c4a5",
+  "legs": {
+    "NOMINAL": 112,
+    "TIPS": 11
+  },
+  "local_aggregate_sha256": "925fd27de2bd51e505bbc290c5dc0372fd353b68ca8be4a79a0e209173a9da2a",
+  "matched_pairs": 11,
+  "maturity_gap_range": [
+    15,
+    16
+  ],
+  "new_gets": 0,
+  "raw_rows_public": 0,
+  "rows": 131,
+  "schema_fields": 23,
+  "source_bytes": 84273,
+  "source_sha256": "bf697d1164759cd429e403ab29b55604406dd2cfae88f6c5584c7d8b0ec03914",
+  "status": "PASS_SCOPED_IDENTITY_ONLY",
+  "status_counts": {
+    "CANDIDATE_ORIGINAL": 123,
+    "HOLD_DATED_LEAP_AMBIGUITY": 2,
+    "REOPENING_EXCLUDED": 6
+  },
+  "unmatched": 101,
+  "fixed_prereg": "fabff5d1dcbed5509dbb54b2bedb7a81015dac66",
+  "fixed_actual": "f392cbd6093da41accf60c8456cbe0a281136601",
+  "actual_independent_code_sha256": "e7b6eff20f2e55ace10c70406d62ec51e019498513dce10c86602782ee05090f",
+  "actual_independent_code_exact": true,
+  "actual_independent_exit": 0,
+  "discrepancies": 0,
+  "private_modes": "0600 for three authorized files read",
+  "scope": "Identity-only. Independent local parser and CUSIP checksum and date/flag admission, counters, deterministic pairing, original private ledger byte comparison. No original runner import or execution and no API calls.",
+  "limits": [
+    "Exact reported current term 5-Year filter only, not full universe or all reopenings.",
+    "First-availability/vintage and payment/settlement history not proven by identity metadata.",
+    "No initial settlement economic fields were requested; full lifetime coupon and floor remains HOLD_NOT_ACQUIRED.",
+    "No CUSIP, raw row, economic field, private path, account, bid, fee or qualification output."
+  ],
+  "real_bids": 0,
+  "real_orders": 0,
+  "esa": false
+}
