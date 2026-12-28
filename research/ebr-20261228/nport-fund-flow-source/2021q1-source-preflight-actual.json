@@ -1,0 +1,316 @@
+{
+  "actual_bytes": 342516796,
+  "display_size_mb": 326.65,
+  "economic_values_read": 0,
+  "full_science_status": "HOLD_PENDING_PREREG_AND_FUTURE_HISTORIC_QUARTERS",
+  "headers": {
+    "EXPLANATORY_NOTE.tsv": [
+      "ACCESSION_NUMBER",
+      "EXPLANATORY_NOTE_ID",
+      "ITEM_NO",
+      "EXPLANATORY_NOTE"
+    ],
+    "FUND_REPORTED_HOLDING.tsv": [
+      "ACCESSION_NUMBER",
+      "HOLDING_ID",
+      "ISSUER_NAME",
+      "ISSUER_LEI",
+      "ISSUER_TITLE",
+      "ISSUER_CUSIP",
+      "BALANCE",
+      "UNIT",
+      "OTHER_UNIT_DESC",
+      "CURRENCY_CODE",
+      "CURRENCY_VALUE",
+      "EXCHANGE_RATE",
+      "PERCENTAGE",
+      "PAYOFF_PROFILE",
+      "ASSET_CAT",
+      "OTHER_ASSET",
+      "ISSUER_TYPE",
+      "OTHER_ISSUER",
+      "INVESTMENT_COUNTRY",
+      "IS_RESTRICTED_SECURITY",
+      "FAIR_VALUE_LEVEL",
+      "DERIVATIVE_CAT"
+    ],
+    "FUND_REPORTED_INFO.tsv": [
+      "ACCESSION_NUMBER",
+      "SERIES_NAME",
+      "SERIES_ID",
+      "SERIES_LEI",
+      "TOTAL_ASSETS",
+      "TOTAL_LIABILITIES",
+      "NET_ASSETS",
+      "ASSETS_ATTRBT_TO_MISC_SECURITY",
+      "ASSETS_INVESTED",
+      "BORROWING_PAY_WITHIN_1YR",
+      "CTRLD_COMPANIES_PAY_WITHIN_1YR",
+      "OTHER_AFFILIA_PAY_WITHIN_1YR",
+      "OTHER_PAY_WITHIN_1YR",
+      "BORROWING_PAY_AFTER_1YR",
+      "CTRLD_COMPANIES_PAY_AFTER_1YR",
+      "OTHER_AFFILIA_PAY_AFTER_1YR",
+      "OTHER_PAY_AFTER_1YR",
+      "DELAYED_DELIVERY",
+      "STANDBY_COMMITMENT",
+      "LIQUIDATION_PREFERENCE",
+      "CASH_NOT_RPTD_IN_C_OR_D",
+      "CREDIT_SPREAD_3MON_INVEST",
+      "CREDIT_SPREAD_1YR_INVEST",
+      "CREDIT_SPREAD_5YR_INVEST",
+      "CREDIT_SPREAD_10YR_INVEST",
+      "CREDIT_SPREAD_30YR_INVEST",
+      "CREDIT_SPREAD_3MON_NONINVEST",
+      "CREDIT_SPREAD_1YR_NONINVEST",
+      "CREDIT_SPREAD_5YR_NONINVEST",
+      "CREDIT_SPREAD_10YR_NONINVEST",
+      "CREDIT_SPREAD_30YR_NONINVEST",
+      "IS_NON_CASH_COLLATERAL",
+      "NET_REALIZE_GAIN_NONDERIV_MON1",
+      "NET_UNREALIZE_AP_NONDERIV_MON1",
+      "NET_REALIZE_GAIN_NONDERIV_MON2",
+      "NET_UNREALIZE_AP_NONDERIV_MON2",
+      "NET_REALIZE_GAIN_NONDERIV_MON3",
+      "NET_UNREALIZE_AP_NONDERIV_MON3",
+      "SALES_FLOW_MON1",
+      "REINVESTMENT_FLOW_MON1",
+      "REDEMPTION_FLOW_MON1",
+      "SALES_FLOW_MON2",
+      "REINVESTMENT_FLOW_MON2",
+      "REDEMPTION_FLOW_MON2",
+      "SALES_FLOW_MON3",
+      "REINVESTMENT_FLOW_MON3",
+      "REDEMPTION_FLOW_MON3"
+    ],
+    "MONTHLY_TOTAL_RETURN.tsv": [
+      "ACCESSION_NUMBER",
+      "MONTHLY_TOTAL_RETURN_ID",
+      "CLASS_ID",
+      "MONTHLY_TOTAL_RETURN1",
+      "MONTHLY_TOTAL_RETURN2",
+      "MONTHLY_TOTAL_RETURN3"
+    ],
+    "REGISTRANT.tsv": [
+      "ACCESSION_NUMBER",
+      "CIK",
+      "REGISTRANT_NAME",
+      "FILE_NUM",
+      "LEI",
+      "ADDRESS1",
+      "ADDRESS2",
+      "CITY",
+      "STATE",
+      "COUNTRY",
+      "ZIP",
+      "PHONE"
+    ],
+    "SUBMISSION.tsv": [
+      "ACCESSION_NUMBER",
+      "FILING_DATE",
+      "FILE_NUM",
+      "SUB_TYPE",
+      "REPORT_ENDING_PERIOD",
+      "REPORT_DATE",
+      "IS_LAST_FILING"
+    ]
+  },
+  "member_count": 31,
+  "members": [
+    {
+      "bytes": 129058,
+      "compressed_bytes": 7760,
+      "crc32": 2027474133,
+      "name": "nport_metadata.json"
+    },
+    {
+      "bytes": 86528,
+      "compressed_bytes": 9461,
+      "crc32": 344711659,
+      "name": "nport_readme.htm"
+    },
+    {
+      "bytes": 810857,
+      "compressed_bytes": 56456,
+      "crc32": 1878801164,
+      "name": "SUBMISSION.tsv"
+    },
+    {
+      "bytes": 1840633,
+      "compressed_bytes": 403624,
+      "crc32": 1562826185,
+      "name": "REGISTRANT.tsv"
+    },
+    {
+      "bytes": 3942097,
+      "compressed_bytes": 1743355,
+      "crc32": 3737821279,
+      "name": "FUND_REPORTED_INFO.tsv"
+    },
+    {
+      "bytes": 1233052,
+      "compressed_bytes": 501397,
+      "crc32": 4207905424,
+      "name": "INTEREST_RATE_RISK.tsv"
+    },
+    {
+      "bytes": 2371253,
+      "compressed_bytes": 453686,
+      "crc32": 2509633843,
+      "name": "BORROWER.tsv"
+    },
+    {
+      "bytes": 85510,
+      "compressed_bytes": 28761,
+      "crc32": 2365191631,
+      "name": "BORROW_AGGREGATE.tsv"
+    },
+    {
+      "bytes": 1819006,
+      "compressed_bytes": 605423,
+      "crc32": 2981856631,
+      "name": "MONTHLY_TOTAL_RETURN.tsv"
+    },
+    {
+      "bytes": 16508017,
+      "compressed_bytes": 1151189,
+      "crc32": 1658059536,
+      "name": "MONTHLY_RETURN_CAT_INSTRUMENT.tsv"
+    },
+    {
+      "bytes": 716067726,
+      "compressed_bytes": 218572733,
+      "crc32": 4043809160,
+      "name": "FUND_REPORTED_HOLDING.tsv"
+    },
+    {
+      "bytes": 191422114,
+      "compressed_bytes": 68313359,
+      "crc32": 3314069200,
+      "name": "IDENTIFIERS.tsv"
+    },
+    {
+      "bytes": 93368770,
+      "compressed_bytes": 21411756,
+      "crc32": 34502171,
+      "name": "DEBT_SECURITY.tsv"
+    },
+    {
+      "bytes": 1876014,
+      "compressed_bytes": 364639,
+      "crc32": 4152864161,
+      "name": "DEBT_SECURITY_REF_INSTRUMENT.tsv"
+    },
+    {
+      "bytes": 336264,
+      "compressed_bytes": 113588,
+      "crc32": 3129246047,
+      "name": "CONVERTIBLE_SECURITY_CURRENCY.tsv"
+    },
+    {
+      "bytes": 471486,
+      "compressed_bytes": 70373,
+      "crc32": 1104502270,
+      "name": "REPURCHASE_AGREEMENT.tsv"
+    },
+    {
+      "bytes": 453404,
+      "compressed_bytes": 82175,
+      "crc32": 3839225897,
+      "name": "REPURCHASE_COUNTERPARTY.tsv"
+    },
+    {
+      "bytes": 560920,
+      "compressed_bytes": 213228,
+      "crc32": 4119804758,
+      "name": "REPURCHASE_COLLATERAL.tsv"
+    },
+    {
+      "bytes": 47004503,
+      "compressed_bytes": 3106291,
+      "crc32": 3371492422,
+      "name": "DERIVATIVE_COUNTERPARTY.tsv"
+    },
+    {
+      "bytes": 1582558,
+      "compressed_bytes": 424001,
+      "crc32": 753840491,
+      "name": "SWAPTION_OPTION_WARNT_DERIV.tsv"
+    },
+    {
+      "bytes": 1076230,
+      "compressed_bytes": 216740,
+      "crc32": 2069516368,
+      "name": "DESC_REF_INDEX_BASKET.tsv"
+    },
+    {
+      "bytes": 5755646,
+      "compressed_bytes": 1818421,
+      "crc32": 1285334572,
+      "name": "DESC_REF_INDEX_COMPONENT.tsv"
+    },
+    {
+      "bytes": 8140096,
+      "compressed_bytes": 1985477,
+      "crc32": 3728553736,
+      "name": "DESC_REF_OTHER.tsv"
+    },
+    {
+      "bytes": 1159830,
+      "compressed_bytes": 389432,
+      "crc32": 460365994,
+      "name": "FUT_FWD_NONFOREIGNCUR_CONTRACT.tsv"
+    },
+    {
+      "bytes": 4567707,
+      "compressed_bytes": 1665027,
+      "crc32": 3977682988,
+      "name": "FWD_FOREIGNCUR_CONTRACT_SWAP.tsv"
+    },
+    {
+      "bytes": 6721870,
+      "compressed_bytes": 1778527,
+      "crc32": 1687686078,
+      "name": "NONFOREIGN_EXCHANGE_SWAP.tsv"
+    },
+    {
+      "bytes": 1789058,
+      "compressed_bytes": 409755,
+      "crc32": 218542301,
+      "name": "FLOATING_RATE_RESET_TENOR.tsv"
+    },
+    {
+      "bytes": 20954,
+      "compressed_bytes": 6369,
+      "crc32": 3074814424,
+      "name": "OTHER_DERIV.tsv"
+    },
+    {
+      "bytes": 14234,
+      "compressed_bytes": 6291,
+      "crc32": 3995395093,
+      "name": "OTHER_DERIV_NOTIONAL_AMOUNT.tsv"
+    },
+    {
+      "bytes": 77533187,
+      "compressed_bytes": 16418235,
+      "crc32": 405011322,
+      "name": "SECURITIES_LENDING.tsv"
+    },
+    {
+      "bytes": 3041161,
+      "compressed_bytes": 185421,
+      "crc32": 3922561309,
+      "name": "EXPLANATORY_NOTE.tsv"
+    }
+  ],
+  "method": "ordinary one official page browser download; initial page load timeout subsequently resolved without retry; no scripted contact or bypass",
+  "official_url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2021q1_nport.zip",
+  "raw_rows_public": 0,
+  "raw_rows_read": 0,
+  "real_orders": 0,
+  "sha256": "b88674c295ca8b1f25d7396d6e779dc66428bc8ba8d7d435b28e05efb9e1f0b8",
+  "source_first_availability": "UNKNOWN_current_archive_as_filed_metadata_only",
+  "status": "PASS_SCOPED_ARCHIVE_AND_HEADER_ONLY",
+  "uncompressed_declared_bytes": 1191789743
+}
