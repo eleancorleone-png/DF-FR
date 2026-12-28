@@ -1,0 +1,66 @@
+{
+  "schema": "DF-FR.C0.C2.ACTUAL_ENGINEERING_ACCEPTANCE.v1",
+  "status": "PASS_SCOPED_ARTIFICIAL_READ_ONLY_INSTALLED_EVIDENCE",
+  "candidate": "ddca7c96309ddae479e587b55217f1a82bffa6f5",
+  "actual": {
+    "exit": 0,
+    "checks": 19,
+    "child_calls": 9,
+    "child_successes": 7,
+    "expected_refusals": 2,
+    "stdout_bytes": 8517,
+    "stdout_sha256": "26202ec6b5f45a2242e4022ce606d9889970abfd285f680eab92dafd964160e5",
+    "root_stderr": 0,
+    "pip_cache_warning_only": true,
+    "wheel_bytes": 12365,
+    "wheel_sha256": "dcca5d210a1b980768dc3745cf457e0ba9176b6d2977a51a84283ec419690283",
+    "runtime_dependencies": 0,
+    "original_receiver_sha256": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+    "original_database_unchanged": true,
+    "actual_current_status": "UNKNOWN",
+    "reason": "EXPIRED",
+    "current_rows": 0,
+    "archive_revisions": 3,
+    "artificial_pool_hold_reserve": [
+      78,
+      78,
+      78
+    ],
+    "artificial_unknown_historical_reserve": [
+      78,
+      26,
+      0
+    ]
+  },
+  "independent": "7bada43072c0e7b435a81d0cddab64e22992b18c",
+  "independent_audit": {
+    "checks": 315,
+    "failures": 0,
+    "first_assessor_timestamp_rounding_corrected": true,
+    "candidate_reruns": 0
+  },
+  "private_originals": {
+    "archive_bytes": 63580,
+    "archive_sha256": "3e02fc16ce425d6e5ea383c44bcfbe13f5710be8347d66e3c8b61ff777e78dac",
+    "archive_members": 55,
+    "exact_file_readback": 54,
+    "manifest": true,
+    "source_c2_original_retained_separately": true,
+    "venv_scope": "target installed package and metadata, CLI; full Python/pip venv not archived; exact wheel retained",
+    "library_rematerialization_byte_identical": true
+  },
+  "limits": {
+    "real_owner_verified": false,
+    "live_service": false,
+    "actual_C5_feedback": "NOT_RUN",
+    "formal_C0": "NOT_ESTABLISHED",
+    "real_funds": false,
+    "real_orders": 0,
+    "real_execution_authorized": false,
+    "controls": "READ_ONLY",
+    "production": "NOT_RUN",
+    "prior_package_changed": false,
+    "A_B_frozen_work_changed": false,
+    "new_fees": false
+  }
+}
