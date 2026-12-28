@@ -1,0 +1,128 @@
+{
+  "status": "PASS_SCOPED_UNIFIED_INSTALLED_ADMISSION_AND_READ_ONLY_PROJECTION",
+  "checks": {
+    "details": [
+      {
+        "classification": "SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY",
+        "scope": "FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY",
+        "state": "PENDING",
+        "receipt_status": "PENDING_NO_RECEIPT",
+        "qualification": "NOT_EVALUATED",
+        "esa_granted": false,
+        "real_orders": 0,
+        "result_summary": {
+          "status": "NO_COMPLETED_RECEIPT"
+        }
+      },
+      {
+        "classification": "FIXED_EXPOSED_REFERENCE_DONOR_PANEL_RESEARCH_ONLY",
+        "scope": "FIXED_EXPOSED_REFERENCE_DONOR_SELECTION_RESEARCH_ONLY",
+        "state": "PENDING",
+        "receipt_status": "PENDING_NO_RECEIPT",
+        "qualification": "NOT_EVALUATED",
+        "esa_granted": false,
+        "real_orders": 0,
+        "result_summary": {
+          "status": "NO_COMPLETED_RECEIPT"
+        }
+      }
+    ],
+    "ura_tasks_qualification": [
+      118,
+      35,
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pending_receipts_claims": [
+      2,
+      0,
+      0
+    ],
+    "db_unchanged": true,
+    "old_empty_shape_exact_except_version_time": true,
+    "cli_help_exact": true,
+    "package_source_exact": 58,
+    "record_verified": 62
+  },
+  "wall_seconds": 0.4907125280000173,
+  "primary_research_runs": 0,
+  "real_orders": 0,
+  "base_commit": "3201f3ae2f7c66009a6bb9e99624e7fd7fb7c34a",
+  "frozen_unify_source": {
+    "commit": "0750f7c824ca52db31472ef0c85a44385f726d96",
+    "builder_blob": "ac5725958e6b8034e306c8f9c22bf0f670f33bb6",
+    "active_probe_blob": "5f43c2cfc0d24039946f841dd300553cd7b67c8d",
+    "reference_donor_blob": "25ab7efcf10fb626995a8aa79da7ed338b2ff1dc"
+  },
+  "source_changes_sha256": {
+    "pyproject.toml": {
+      "base": "20dc2c0366670a7e9b77cc2e7ced32fea3e582c8dadbaded4363919a801b7a2a",
+      "new": "2055357a0fb26f4bc5682004e535fc574395a531f99bd80871bfc4c49c364d25"
+    },
+    "src/df_fr_runtime/__init__.py": {
+      "base": "0c2fe7248888262e4b7916d5085239f1b57b2cfdfe1ca3906bb3168f8efcdb95",
+      "new": "2b73f58f4c4ecded0d9744ac318302f97bf00f562e50704b6cc1cb45fd02446f"
+    },
+    "src/df_fr_runtime/active_probe.py": {
+      "base": null,
+      "new": "8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e"
+    },
+    "src/df_fr_runtime/batch_worker.py": {
+      "base": "23ca5ea34a1959a53084ec124bc337e320aa705db261c6ce0cf7fc76f4a28b2f",
+      "new": "51a88ecf8024bdf23e95e9c07e08c8dfde6509e7bed7466b98e6a74a66a38a0f"
+    },
+    "src/df_fr_runtime/contract.py": {
+      "base": "b3bf4784bb69f1dec2270ae5363dc33397346588f187a2bbf0d3b9d25bc6fc20",
+      "new": "87d03721878666741d3af3405ed49eb057a9f0d9048bd7453163f4c7f4aca8ba"
+    },
+    "src/df_fr_runtime/projection.py": {
+      "base": "0d21704d9a3c664673ca7c4ac11671a59e69ba8aa10a6b9039a3a091b293c825",
+      "new": "1dec1c6938e008b8e57adba661402f569741b65de53c41cc06eface6cc66efb8"
+    },
+    "src/df_fr_runtime/reference_donor.py": {
+      "base": null,
+      "new": "e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4"
+    },
+    "src/df_fr_runtime/research_experiment.py": {
+      "base": "c93db6a9addbf95ac87af7a00e68028b4a00781424972ba7f60613541e0324d9",
+      "new": "99d5aea9d6b1b592802da8b9234dcad27c843e59571bb42d9af073deb3d369e5"
+    },
+    "src/df_fr_runtime/research_projection.py": {
+      "base": "b07e01c4bb8abdf733f0e5c30ae3601a3c9a51f1c2ca7743321e30242d8d7d5a",
+      "new": "08bc72818c5a2e6096761f197dde10d7b4830f78266a5ba38ab75dd767565792"
+    }
+  },
+  "unchanged_source_files": 50,
+  "original_unified_45_top_level_before_after_identical": true,
+  "post2": {
+    "scope": "installed admission checks passed prior to projection assertion; no primary execution",
+    "wheel_bytes": 168170,
+    "wheel_sha256": "41834533cdbbf9a2badeace62217f763614aa48638c3b8acf917f47af8ff39fc",
+    "exit_code": 1,
+    "actual_stdout_stderr": "STATUS_KEYS ['domains', 'next_cursor', 'read_at', 'runtime_version', 'scope', 'sources', 'task_history', 'version'] ['catalog', 'registry', 'scope', 'tasks', 'ura-reference', 'worker']\nTraceback (most recent call last):\n  File \"<stdin>\", line 52, in <module>\nAssertionError\n",
+    "pre_failure_assertions": [
+      "58 original/new package entries and RECORD",
+      "both exact typed captures with stdlib dependency",
+      "generic validate/submit rejected",
+      "both distinct private toy tasks PENDING, duplicate submit ALREADY_ADMITTED",
+      "old CLI help exact"
+    ],
+    "failure": "projection task counts omit both additional sealed schemas and history scope incorrectly generic synthetic"
+  },
+  "post3": {
+    "wheel_bytes": 168346,
+    "wheel_sha256": "021593d1299ec21009fcdfa8d8e2733721bd943b3c6b5f578c8fa91924ba165b",
+    "exit_code": 0,
+    "actual_same_db_readonly": true,
+    "additional_new_dependencies": 0
+  },
+  "boundaries": [
+    "Artificial donor panel not real-source admission or market evidence",
+    "No old research run, no task executed, no receipt fabricated, no real orders",
+    "Prior installs and original unified untouched; no formal Stage B, production, native CP313 or new science qualification",
+    "Generic admission not broadened; same explicit captured internal API"
+  ]
+}

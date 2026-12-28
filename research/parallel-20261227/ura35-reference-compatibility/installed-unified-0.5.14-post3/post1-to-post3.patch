@@ -1,0 +1,612 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post1"
++version = "0.5.14.post3"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post1"
++__version__ = "0.5.14.post3"
+--- /dev/null
++++ b/src/df_fr_runtime/active_probe.py
+@@ -0,0 +1,226 @@
++"""X06c fixed pure synthetic active mechanism probes. No IO of data or network."""
++from dataclasses import dataclass
++from hashlib import sha256
++from pathlib import Path
++import itertools, math, random, statistics, json
++from .contract import canonical,digest,_fields
++from .research_experiment import ExperimentSpec,ResearchExperimentError
++
++SCHEMA="df-fr/fixed-active-mechanism-probe-spec/v0.1"
++SCOPE="FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY"
++ADAPTER="fixed_active_mechanism_probe_v1"
++PROTOCOL_SHA="e92eda0f4ead7bab48d1c83027c706452b670102b31ed9d1c1db2c15f61292c0"
++SEED=2026122708
++N=64; B=12; T=256
++WORLD={
++ "ALIGNED":((.7,.2,.1),(.7,.2,.1),(.2,.7,.1)),
++ "MISMATCH":((.2,.7,.1),(.7,.2,.1),(.2,.7,.1)),
++ "COMMON_ONLY":((0.,0.,1.),(0.,0.,1.),(.7,.2,.1)),
++ "NULL":((.7,.2,.1),(.7,.2,.1),(.2,.7,.1))}
++ARMS=("UNIFORM","MAX_ENTROPY","TARGET_AWARE","REVERSED_SUPPORT")
++GRID=tuple(itertools.product(range(-2,3),repeat=3))
++REGION=tuple(0 if x[1]==2 else 1 if x[1]==-2 else 2 for x in GRID)
++BUDGET={"worlds":list(WORLD),"replicas_each":N,"arms":list(ARMS),"queries_per_arm":B,
++        "audit_points_per_arm":T,"deterministic_candidates":9,"null_candidates":1,
++        "total_query_labels":12288,"total_audit_predictions":262144}
++# Explicit X06a-compatible typed Bool mathematical subset; no eval/compile.
++N_TERMS=("body","delta1","delta5","0","1","-1")
++def need(ok,why):
++    if not ok:raise ResearchExperimentError(why)
++def term(s):return ["term","n",s]
++def compare(op,l,r):return [op,term(l),term(r)]
++BASE=compare("gt","body","0")
++GATES=[["and",compare(op,"delta1",c),compare(op2,"delta5","0")]
++       for op,c in (("gt","1"),("lt","-1")) for op2 in ("gt","lt")]
++CANDIDATES=[BASE]+[x for g in GATES for x in (["or",BASE,g],["and",BASE,["not",g]])]
++def validate(x,t="b",depth=0):
++    need(type(x) is list and bool(x) and depth<=4,"PROBE_AST_DEPTH")
++    if x[0]=="term":
++        need(len(x)==3 and x[1]=="n" and t=="n" and x[2] in N_TERMS,"PROBE_AST_TERM")
++        return 1
++    p={"gt":("n","n"),"lt":("n","n"),"and":("b","b"),"or":("b","b"),"not":("b",)}
++    need(t=="b" and x[0] in p and len(x)==len(p[x[0]])+1,"PROBE_AST_TYPE")
++    n=1+sum(validate(y,ty,depth+1) for y,ty in zip(x[1:],p[x[0]]))
++    need(n<=31,"PROBE_AST_SIZE")
++    return n
++def interpret(x,g):
++    op=x[0]
++    if op=="term":return g[("body","delta1","delta5").index(x[2])] if x[2] in ("body","delta1","delta5") else int(x[2])
++    a=[interpret(y,g) for y in x[1:]]
++    if op=="gt":return a[0]>a[1]
++    if op=="lt":return a[0]<a[1]
++    if op=="and":return a[0] and a[1]
++    if op=="or":return a[0] or a[1]
++    if op=="not":return not a[0]
++    raise ResearchExperimentError("PROBE_AST_OPERATOR")
++def geometry():
++    for x in CANDIDATES:validate(x)
++    table=[tuple(interpret(x,g) for g in GRID) for x in CANDIDATES]
++    need(len(set(table))==9 and all(type(v) is bool for x in table for v in x),"PROBE_TRUE_DISTINCT")
++    need(all(x[i]==table[0][i] for x in table for i in range(125) if REGION[i]==2),"PROBE_COMMON_CLONE")
++    prob=tuple(tuple(.8 if table[h][i] else .2 for h in range(9))+(.5,) for i in range(125))
++    signatures=tuple(sorted(set(prob)))
++    ids=tuple(signatures.index(p) for p in prob)
++    return signatures,ids
++def weights(region_mass,ids,L):
++    size=(25,25,75)
++    w=[0.]*L
++    for i,k in enumerate(ids):w[k]+=region_mass[REGION[i]]/size[REGION[i]]
++    need(abs(math.fsum(w)-1)<1e-12,"PROBE_WEIGHT_MASS")
++    return w
++def dot(a,b):return math.fsum(x*y for x,y in zip(a,b))
++def update(post,p,y):
++    r=[v*(q if y else 1-q) for v,q in zip(post,p)]
++    s=math.fsum(r);need(s>0,"PROBE_POSTERIOR_ZERO")
++    r=[v/s for v in r]
++    need(abs(math.fsum(r)-1)<1e-12 and all(v>=0 and math.isfinite(v) for v in r),"PROBE_POSTERIOR")
++    return r
++def score_panel(post,sigs,w1,w2):
++    means=[dot(post,s) for s in sigs]
++    vars=[q*(1-q) for q in means]
++    centered=[tuple(v-m for v in s) for s,m in zip(sigs,means)]
++    # Covariance for every signature pair, including exhausted signatures.
++    cov=[[math.fsum(post[h]*x[h]*y[h] for h in range(10)) for y in centered] for x in centered]
++    gains1=[];gains2=[]
++    for q,var in enumerate(vars):
++        sq=[cov[x][q]**2/var for x in range(len(sigs))]
++        gains1.append(dot(w1,sq));gains2.append(dot(w2,sq))
++    return vars,gains1,gains2
++def explicit_gain(post,sigs,w,q):
++    # Independent law-of-total-variance control, not used by primary selection.
++    def integrated_var(p):
++        return math.fsum(a*(dot(p,[v*v for v in x])-dot(p,x)**2) for a,x in zip(w,sigs))
++    mu=dot(post,sigs[q])
++    return integrated_var(post)-mu*integrated_var(update(post,sigs[q],1))-(1-mu)*integrated_var(update(post,sigs[q],0))
++def rng(world,rep,channel):
++    k=f"{SEED}:{world}:{rep}:{channel}".encode("ascii")
++    return random.Random(int.from_bytes(sha256(k).digest(),"big"))
++def query_run(arm,sigs,ids,w1,w2,labels,permutations):
++    post=[.1]*10;seen=set();used_signatures=set();counts=[0,0,0]
++    for perm in permutations:
++        scores=score_panel(post,sigs,w1,w2)
++        available=[i for i in perm if i not in seen]
++        need(bool(available),"PROBE_QUERY_EXHAUSTED")
++        if arm==0:q=available[0]
++        else:
++            panel=scores[arm-1];m=max(panel[ids[i]] for i in available)
++            q=next(i for i in available if m-panel[ids[i]]<=1e-14)
++        need(q not in seen,"PROBE_DUPLICATE_QUERY")
++        seen.add(q);used_signatures.add(ids[q]);counts[REGION[q]]+=1
++        # Access only the selected query label. Neither audit nor hidden ID provided.
++        post=update(post,sigs[ids[q]],labels[q])
++    need(len(seen)==B and sum(counts)==B,"PROBE_BUDGET")
++    return post,counts,len(used_signatures)
++def audit_row(post,counts,n_sigs,sigs,ids,audit,truth,mass):
++    p=[dot(post,s) for s in sigs]
++    common=[];rare=[]
++    for i,y in audit:
++        loss=(p[ids[i]]-y)**2
++        (common if REGION[i]==2 else rare).append(loss)
++    expected=math.fsum(mass[REGION[i]]/(25,25,75)[REGION[i]]*
++                       (sigs[ids[i]][truth]*(1-p[ids[i]])**2+
++                        (1-sigs[ids[i]][truth])*p[ids[i]]**2) for i in range(125))
++    # [Brier sum, expected Brier, common n/sum, rare n/sum, query P/N/common, signature count, MAP match]
++    return [math.fsum(common)+math.fsum(rare),expected,len(common),math.fsum(common),len(rare),math.fsum(rare),
++            *counts,n_sigs,int(max(range(10),key=lambda h:(post[h],-h))==truth)]
++def close(a,b):return abs(a-b)<=1e-10
++def summarize(rows):
++    out={}
++    for w in WORLD:
++        a=rows[w];summary={}
++        for j,arm in enumerate(ARMS):
++            rs=[z[j] for z in a];cn=sum(z[2] for z in rs);rn=sum(z[4] for z in rs)
++            summary[arm]={"mean_audit_brier":math.fsum(z[0] for z in rs)/(N*T),
++                          "mean_exact_expected_brier":math.fsum(z[1] for z in rs)/N,
++                          "common_audit_count":cn,"common_brier":math.fsum(z[3] for z in rs)/cn if cn else None,
++                          "rare_audit_count":rn,"rare_brier":math.fsum(z[5] for z in rs)/rn if rn else None,
++                          "query_regions":[sum(z[i] for z in rs) for i in (6,7,8)],
++                          "mean_distinct_query_signatures":math.fsum(z[9] for z in rs)/N,
++                          "MAP_matches":sum(z[10] for z in rs)}
++        def contrast(j):
++            d=[(z[0][0]-z[j][0])/T for z in a]
++            m=statistics.mean(d);se=statistics.stdev(d)/math.sqrt(N)
++            return {"mean_improvement":m,"standard_error":se,"paired_95_approx":[m-1.998340542*se,m+1.998340542*se]}
++        out[w]={"arms":summary,"versus_uniform":{ARMS[j]:contrast(j) for j in (1,2,3)}}
++    primary=out["ALIGNED"]["versus_uniform"]["TARGET_AWARE"]
++    L=len(geometry()[0])
++    rounds=4*N*4*B
++    return {"status":"SUPPORT_SCOPED_ACTIVE_PROBE" if primary["paired_95_approx"][0]>=.01 else "NO_SUPPORT_SCOPED_ACTIVE_PROBE",
++            "worlds":out,"budget":BUDGET,"signature_count":L,"candidate_truth_distinct":9,
++            "common_clone_points":75,"all_signature_scores_per_round":3*L,
++            "score_rounds":rounds,"signature_score_evaluations":rounds*3*L,
++            "covariance_cells":rounds*L*L,"posterior_hypothesis_terms_in_covariance":rounds*L*L*10,
++            "candidate_truth_values":9*125,"constant_half_brier":.25,"raw_rows_exported":0,"real_orders":0,
++            "esa_granted":False,"scope":"Synthetic mechanism-probe evidence only; no real data, strategy efficacy, qualification or financial inference."}
++def calculate():
++    sigs,ids=geometry();L=len(sigs);rows={}
++    for world,(mass,m1,m2) in WORLD.items():
++        w1=weights(m1,ids,L);w2=weights(m2,ids,L);rs=[]
++        for rep in range(N):
++            truth=9 if world=="NULL" else rng(world,rep,"truth").randrange(9)
++            qr=rng(world,rep,"query_labels")
++            labels=[int(qr.random()<sigs[ids[i]][truth]) for i in range(125)]
++            ax=rng(world,rep,"audit_x");ay=rng(world,rep,"audit_labels")
++            groups=[[i for i in range(125) if REGION[i]==v] for v in range(3)]
++            audit=[]
++            for _ in range(T):
++                u=ax.random();k=0 if u<mass[0] else 1 if u<mass[0]+mass[1] else 2
++                i=ax.choice(groups[k]);audit.append((i,int(ay.random()<sigs[ids[i]][truth])))
++            tr=rng(world,rep,"per_round_ties")
++            permutations=[tr.sample(range(125),125) for _ in range(B)]
++            row=[]
++            for arm in range(4):
++                post,counts,ns=query_run(arm,sigs,ids,w1,w2,labels,permutations)
++                row.append(audit_row(post,counts,ns,sigs,ids,audit,truth,mass))
++            rs.append(row)
++        rows[world]=rs
++    return {"summary":summarize(rows),"replica_rows":rows}
++def check_result(result):
++    try:
++        need(type(result) is dict and set(result)=={"summary","replica_rows"},"PROBE_RESULT_FIELDS")
++        rows=result["replica_rows"];need(set(rows)==set(WORLD),"PROBE_RESULT_WORLD")
++        L=len(geometry()[0])
++        for w in WORLD:
++            need(len(rows[w])==N,"PROBE_REPLICA_COUNT")
++            for rr in rows[w]:
++                need(len(rr)==4,"PROBE_ARM_COUNT")
++                for z in rr:
++                    need(len(z)==11 and all(type(v) in (int,float) and math.isfinite(v) for v in z),"PROBE_ROW_FIELDS")
++                    need(all(type(z[i]) is int for i in (2,4,6,7,8,9,10)),"PROBE_ROW_INTEGER")
++                    need(z[2]>=0 and z[4]>=0 and z[2]+z[4]==T and z[2]==rr[0][2] and z[4]==rr[0][4],"PROBE_AUDIT_COUNTS")
++                    need(0<=z[0]<=T and 0<=z[1]<=1 and 0<=z[3]<=z[2] and 0<=z[5]<=z[4] and close(z[0],z[3]+z[5]),"PROBE_LOSS_RANGE")
++                    need(min(z[6:9])>=0 and sum(z[6:9])==B and 1<=z[9]<=min(B,L) and z[10] in (0,1),"PROBE_QUERY_RANGE")
++        return canonical(result["summary"])==canonical(summarize(rows))
++    except (ValueError,TypeError,KeyError,OverflowError,RecursionError):return False
++
++def file_sha():return sha256(Path(__file__).read_bytes()).hexdigest()
++def base_obj():
++    return {"schema":SCHEMA,"scope":SCOPE,"adapter":ADAPTER,"branch":"B",
++            "experiment_id":"X06C_ACTIVE_MECHANISM_PROBE","run_id":"x06c-active-probe-001",
++            "protocol_sha256":PROTOCOL_SHA,"implementation_sha256":file_sha(),"seed":SEED,
++            "seed_version":"sha256-domain-random-v1","budget_version":"x06c-64x4x4x12-v1","budget_sha256":digest(BUDGET)}
++@dataclass(frozen=True)
++class ProbeSpec(ExperimentSpec):
++    @property
++    def market_id(self):return "SYNTHETIC.ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY"
++    def plan(self):
++        return {**super().plan(),"schema":"df-fr/fixed-active-mechanism-probe-plan/v0.1","scope":SCOPE,
++                "adapter":ADAPTER,"scientific_result":True,"historical_data_access":False}
++def parse_obj(o):
++    _fields(o,tuple(base_obj()),"PROBE_SPEC_FIELDS")
++    need(canonical(o)==canonical(base_obj()),"PROBE_SPEC_PIN")
++    return ProbeSpec(o["experiment_id"],o["run_id"],"B",o["protocol_sha256"],o["implementation_sha256"],o["seed"],
++                     o["seed_version"],o["budget_version"],o["budget_sha256"],digest(o))
++def capture():
++    o=base_obj();parse_obj(o);return canonical(o)
++def wrap(spec,result):
++    return {"status":"COMPLETED_FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE",**spec.plan(),"result":result,"result_sha256":digest(result)}
++def run(spec):
++    need(spec==parse_obj(base_obj()),"PROBE_SPEC_MISMATCH")
++    result=calculate()
++    need(check_result(result),"PROBE_RESULT_CONTRACT")
++    return wrap(spec,result)
++def verified_receipt(spec,receipt):
++    try:
++        return spec==parse_obj(base_obj()) and check_result(receipt["result"]) and canonical(receipt)==canonical(wrap(spec,receipt["result"]))
++    except (ValueError,TypeError,KeyError,OSError,OverflowError,RecursionError):return False
+--- a/src/df_fr_runtime/batch_worker.py
++++ b/src/df_fr_runtime/batch_worker.py
+@@ -19,6 +19,20 @@
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    if type(spec).__module__==__package__+".active_probe":
++        try:
++            from .research_experiment import _verify_fixed_added_family
++            _verify_fixed_added_family("active_probe.py")
++            from .active_probe import ProbeSpec
++            if type(spec) is ProbeSpec:return None
++        except (ValueError,OSError):return "FIXED_RESEARCH_FAMILY_PIN_MISMATCH"
++    if type(spec).__module__==__package__+".reference_donor":
++        try:
++            from .research_experiment import _verify_fixed_added_family
++            _verify_fixed_added_family("reference_donor.py")
++            from .reference_donor import DonorSpec
++            if type(spec) is DonorSpec:return None
++        except (ValueError,OSError):return "FIXED_RESEARCH_FAMILY_PIN_MISMATCH"
+     from .typed_rank_batch_contract import BatchRankSpec,dependency as batch_rank_dependency
+     if isinstance(spec,BatchRankSpec):return batch_rank_dependency(spec)
+     from .typed_rank_contract import TypedRankSpec,dependency as typed_dependency
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -118,6 +118,16 @@
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1','df-fr/fixed-catalog-mature-feedback-spec/v0.1','df-fr/fixed-catalog-mature-feedback-child-spec/v0.1'):
+         from .research_catalog import parse_obj
++        return parse_obj(obj)
++    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-active-mechanism-probe-spec/v0.1':
++        from .research_experiment import _verify_fixed_added_family
++        _verify_fixed_added_family('active_probe.py')
++        from .active_probe import parse_obj
++        return parse_obj(obj)
++    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-reference-donor-selection-spec/v0.1':
++        from .research_experiment import _verify_fixed_added_family
++        _verify_fixed_added_family('reference_donor.py')
++        from .reference_donor import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-research-experiment-spec/v0.1':
+         from .research_experiment import parse_obj
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -74,6 +74,10 @@
+         catalog_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_RESEARCH_CONTRACT_FIXTURE'").fetchone()[0]
+         experiment_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-research-experiment-spec/v0.1'").fetchone()[0]
+         experiment_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY'").fetchone()[0]
++        probe_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-active-mechanism-probe-spec/v0.1'").fetchone()[0]
++        probe_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY'").fetchone()[0]
++        donor_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-reference-donor-selection-spec/v0.1'").fetchone()[0]
++        donor_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_EXPOSED_REFERENCE_DONOR_SELECTION_RESEARCH_ONLY'").fetchone()[0]
+         evidence_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-research-evidence-spec/v0.1'").fetchone()[0]
+         evidence_checks=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_RESEARCH_EVIDENCE_CHECK_ONLY'").fetchone()[0]
+         virtual_controls=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_VIRTUAL_CONTROL'").fetchone()[0]
+@@ -100,7 +104,7 @@
+             history.append({'task_key':key,'experiment_id':spec.experiment_id,'run_id':spec.run_id,
+                   'branch':spec.branch,'state':state,'spec_sha256':spec.spec_sha256,
+                   'result_sha256':None if result is None else result['result_sha256'],
+-                  'scope':spec.plan()['scope'] if isinstance(spec,CatalogSpec) else EXPERIMENT_SCOPE if isinstance(spec,ExperimentSpec) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
++                  'scope':spec.plan()['scope'] if isinstance(spec,(CatalogSpec,ExperimentSpec)) else EVIDENCE_SCOPE if isinstance(spec,EvidenceSpec) else 'SYNTHETIC_FAST_PROXY_CONTROL' if isinstance(spec,FastSpec) else 'SYNTHETIC_VIRTUAL_CONTROL' if isinstance(spec,VirtualSpec) else 'SYNTHETIC_NATIVE_OBSERVATION' if isinstance(spec,NativeSpec) else 'SYNTHETIC_FIXTURE'})
+             if research_projection.is_research(spec):
+                 research_details.append(research_projection.detail(db,key,spec,state,result,worker))
+         stamp=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+@@ -154,8 +158,18 @@
+         domains['overview'][2]['label']='已提交任务结果'
+         domains['controls'][0]['label']='已领取任务'
+         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks))>1:
++    if probe_tasks:
++        scope += "_PLUS_FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE"
++        domains["overview"][0]["value"]="FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY"
++        domains["research"].append(row("fixed-active-probe-receipts","固定合成机制探测凭证",probe_receipts,"tasks","项"))
++    if donor_tasks:
++        scope += "_PLUS_FIXED_EXPOSED_REFERENCE_DONOR_PANEL"
++        domains["overview"][0]["value"]="FIXED_EXPOSED_REFERENCE_DONOR_PANEL_RESEARCH_ONLY"
++        domains["overview"][2]["label"]="已提交任务结果"
++        domains["controls"][0]["label"]="已领取任务"
++        domains["research"].append(row("fixed-reference-donor-receipts","固定参考面板科研凭证",donor_receipts,"tasks","项"))
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status
+@@ -165,7 +179,7 @@
+         domains['resources'] += [row('historical-trade-candles','真实开发期交易K线',t['TRADE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED'),row('historical-mark-candles','真实开发期标记价格K线',t['MARK_PRICE_KLINES']['rows'],'historical-development','条','OBSERVED_HISTORICAL_SCOPED')]
+         domains['market'] += [row('historical-window','实际归档范围',historic['window_utc'],'historical-development',status='HISTORICAL_ONLY'),row('historical-live-availability','历史逐条可得时间','UNKNOWN','historical-development',status='UNKNOWN')]
+         domains['attention'] += [row('historical-decision','历史归档策略资格','REFUSED_UNKNOWN_AVAILABILITY','historical-development',status='HOLD')]
+-        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if evidence_tasks or experiment_tasks or catalog_tasks or mini_tasks or feedback_tasks or feedback_child_tasks else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
++        scope = scope+'_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS' if research_count else 'LOCAL_SYNTHETIC_RUNTIME_PLUS_SEPARATE_HISTORICAL_ARCHIVE_STATUS'
+     ura_updates=None
+     if ura_root is not None:
+         from .ura_reference import load,_summary
+--- /dev/null
++++ b/src/df_fr_runtime/reference_donor.py
+@@ -0,0 +1,195 @@
++"""Fixed X07b private historical reference donor evaluator.
++Worker receives only a captured 16x4x4 distance panel. No raw IO or network.
++"""
++from dataclasses import dataclass
++from hashlib import sha256
++from pathlib import Path
++import math
++import json
++from .contract import canonical, digest, _fields, ContractError
++from .research_experiment import ExperimentSpec, ResearchExperimentError
++
++SCHEMA="df-fr/fixed-reference-donor-selection-spec/v0.1"
++SCOPE="FIXED_EXPOSED_REFERENCE_DONOR_SELECTION_RESEARCH_ONLY"
++ADAPTER="fixed_reference_donor_selection_v1"
++PROTOCOL_SHA="b1e6ef84c6e9163a1a83dbd39a7d2d8670bc707debd58c83e847afb6eb7a7307"
++SOURCE={"commit":"f1a36afb962731c387bb03982758ab0103063da5",
++        "BTC":"06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
++        "ETH":"46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
++        "reader_sha256":"e0ec5e04a9e50b87d98674a63c51b89d80bb1d8da28a06169b27a71cd34516fc"}
++BUDGET={"anchors":16,"candidates_each":4,"retained_each":1,"actual_pair_comparisons":128,
++        "actual_distance_values":256,"arms":["W1_ONLY","TEMPORAL_ONLY","JOINT_RANK","RANDOM_NEGATIVE"]}
++ARMS=tuple(BUDGET["arms"])
++KEYS=tuple((y,a) for y in range(2018,2026) for a in ("BTC","ETH"))
++SEED=2026122707
++TOL=1e-12
++
++def need(ok,why):
++    if not ok: raise ResearchExperimentError(why)
++
++def module_sha():
++    return sha256(Path(__file__).read_bytes()).hexdigest()
++
++def panel_valid(p):
++    need(type(p) is list and len(p)==16,"DONOR_PANEL_SHAPE")
++    for row,(y,a) in zip(p,KEYS):
++        need(type(row) is dict and set(row)=={"year","asset","distances"} and
++             type(row["year"]) is int and row["year"]==y and row["asset"]==a,"DONOR_PANEL_ID")
++        ds=row["distances"]
++        need(type(ds) is list and len(ds)==4,"DONOR_CANDIDATE_COUNT")
++        for d in ds:
++            need(type(d) is list and len(d)==4,"DONOR_DISTANCE_SHAPE")
++            for i,v in enumerate(d):
++                need(type(v) in (int,float) and math.isfinite(v) and 0<=v<=(2+TOL if i%2 else 1e9),
++                     "DONOR_DISTANCE_RANGE")
++    return p
++
++def base_object(panel):
++    panel_valid(panel)
++    return {"schema":SCHEMA,"scope":SCOPE,"adapter":ADAPTER,"branch":"B",
++            "experiment_id":"X07B_REFERENCE_DONOR_SELECTION","run_id":"x07b-reference-donor-001",
++            "seed":SEED,"seed_version":"sha256-first8-mod4-v1","budget_version":"x07b-fixed-16x4-v1",
++            "budget_sha256":digest(BUDGET),"protocol_sha256":PROTOCOL_SHA,"implementation_sha256":module_sha(),
++            "source_pins":SOURCE,"panel_sha256":digest(panel),"panel":panel}
++
++@dataclass(frozen=True)
++class DonorSpec(ExperimentSpec):
++    panel_sha256:str
++    panel_bytes:bytes
++    @property
++    def source_sha256(self):return digest(SOURCE)
++    @property
++    def market_id(self):return "REFERENCE.COIN_METRICS.RESEARCH_ONLY"
++    def captured_panel(self):return json.loads(self.panel_bytes)
++    def plan(self):
++        return {"schema":"df-fr/fixed-reference-donor-selection-plan/v0.1",
++                "scope":SCOPE,"adapter":ADAPTER,"branch":self.branch,"experiment_id":self.experiment_id,
++                "run_id":self.run_id,"spec_sha256":self.spec_sha256,"source_sha256":self.source_sha256,
++                "source_pins":SOURCE,"protocol_sha256":self.protocol_sha256,
++                "implementation_sha256":self.implementation_sha256,"panel_sha256":self.panel_sha256,
++                "seed":self.seed,"seed_version":self.seed_version,"budget_version":self.budget_version,
++                "budget_sha256":self.budget_sha256,"market_id":self.market_id,
++                "historical_data_access":True,"raw_historical_data_access":False,
++                "captured_aggregate_only":True,"scientific_result":True,"qualification":"NOT_EVALUATED",
++                "esa_granted":False,"real_execution_authorized":False,"real_orders":0,"new_market_requests":0}
++
++def parse_obj(o):
++    _fields(o,("schema","scope","adapter","branch","experiment_id","run_id","seed","seed_version",
++               "budget_version","budget_sha256","protocol_sha256","implementation_sha256","source_pins","panel_sha256","panel"),"DONOR_SPEC_FIELDS")
++    expected=base_object(o["panel"])
++    need(canonical(o)==canonical(expected),"DONOR_SPEC_BINDING")
++    return DonorSpec(o["experiment_id"],o["run_id"],"B",o["protocol_sha256"],o["implementation_sha256"],
++                     o["seed"],o["seed_version"],o["budget_version"],o["budget_sha256"],digest(o),
++                     o["panel_sha256"],canonical(o["panel"]))
++
++def capture(panel):
++    o=base_object(panel)
++    parse_obj(o)
++    return canonical(o)
++
++def validate_spec(spec):
++    need(isinstance(spec,DonorSpec),"DONOR_SPEC_TYPE")
++    p=spec.captured_panel()
++    need(spec==parse_obj(base_object(p)),"DONOR_SPEC_MISMATCH")
++    return p
++
++def ranks2(xs):
++    # Twice the specified midrank: pairwise difference tolerance; no transitive merging.
++    out=[]
++    for i,x in enumerate(xs):
++        score=2
++        for j,y in enumerate(xs):
++            if i==j:continue
++            if x-y>TOL:score+=2
++            elif abs(x-y)<=TOL:score+=1
++        out.append(score)
++    need(sum(out)==20,"DONOR_RANK_INVARIANT")
++    return out
++
++def ranks2_oracle(xs):
++    # Independent unordered pair accounting, no call to ranks2.
++    r=[2]*4
++    for i in range(4):
++        for j in range(i+1,4):
++            delta=xs[i]-xs[j]
++            if delta>TOL:r[i]+=2
++            elif delta<-TOL:r[j]+=2
++            else:r[i]+=1;r[j]+=1
++    need(sum(r)==20,"DONOR_ORACLE_RANK_INVARIANT")
++    return r
++
++def pick_visible(visible,year,asset,rank):
++    w=rank([d[0] for d in visible]);t=rank([d[1] for d in visible])
++    first=lambda values:min(range(4),key=lambda i:(values[i],i))
++    random_id=int.from_bytes(sha256(f"{SEED}:{year}:{asset}".encode("ascii")).digest()[:8],"big")%4
++    return [first(w),first(t),first([w[i]+t[i] for i in range(4)]),random_id]
++
++def finish(sums,wl):
++    totals={a:{"mean_review_w_rank":s[0]/32,"mean_review_t_rank":s[1]/32,
++               "mean_review_joint_regret":s[2]/32,"evaluated_candidates":64,"retained_candidates":16}
++            for a,s in zip(ARMS,sums)}
++    # Compare in doubled-rank integers: mean regret gain >=.5, each rank deterioration <=.25.
++    dr=sums[0][2]-sums[2][2];dw=sums[2][0]-sums[0][0];dt=sums[2][1]-sums[0][1]
++    return {"status":"SUPPORT_SCOPED_DONOR_RANK_TRANSFER" if dr>=16 and dw<=8 and dt<=8
++            else "NO_SUPPORT_SCOPED_DONOR_RANK_TRANSFER",
++            "anchors":16,"arms":totals,"joint_vs_w1":{"mean_joint_regret_improvement":dr/32,
++            "mean_w_rank_deterioration":dw/32,"mean_temporal_rank_deterioration":dt/32,
++            "wins":wl[0],"ties":wl[1],"losses":wl[2]},
++            "budget":BUDGET,"review_used_for_selection":False,"public_anchor_rows":0,
++            "raw_rows_exported":0,"real_orders":0,"esa_granted":False,
++            "scope":"Old exposed fixed reference history, dependent anchors; no independent OOS, p-value, market or strategy efficacy.",
++            "attribution":"Coin Metrics, Inc., CC BY-NC 4.0; modified dates, scaled log returns, empirical distances and aggregate ranks. No endorsement."}
++
++def calculate(panel):
++    panel_valid(panel)
++    sums=[[0,0,0] for _ in ARMS];wl=[0,0,0]
++    for row in panel:
++        ds=row["distances"]
++        # Selection receives ONLY visible entries, not review entries.
++        selected=pick_visible([d[:2] for d in ds],row["year"],row["asset"],ranks2)
++        w=ranks2([d[2] for d in ds]); t=ranks2([d[3] for d in ds])
++        best=min(w[i]+t[i] for i in range(4))
++        regrets=[]
++        for j,i in enumerate(selected):
++            reg=w[i]+t[i]-best
++            need(reg>=0,"DONOR_NEGATIVE_REGRET")
++            regrets.append(reg)
++            sums[j][0]+=w[i];sums[j][1]+=t[i];sums[j][2]+=reg
++        wl[0 if regrets[2]<regrets[0] else 1 if regrets[2]==regrets[0] else 2]+=1
++    return finish(sums,wl)
++
++def independent_check(panel,result):
++    # Different rank algorithm and arm selection reduction, finite arithmetic only.
++    sums=[[0,0,0] for _ in ARMS];wl=[0,0,0]
++    for row in panel_valid(panel):
++        ds=row["distances"]
++        vW=ranks2_oracle([d[0] for d in ds]);vT=ranks2_oracle([d[1] for d in ds])
++        chosen=[sorted(range(4),key=lambda i:(vW[i],i))[0],
++                sorted(range(4),key=lambda i:(vT[i],i))[0],
++                sorted(range(4),key=lambda i:(vW[i]+vT[i],i))[0],
++                int(sha256(f"{SEED}:{row['year']}:{row['asset']}".encode("ascii")).hexdigest()[:16],16)%4]
++        w=ranks2_oracle([d[2] for d in ds]);t=ranks2_oracle([d[3] for d in ds])
++        r=[w[i]+t[i] for i in range(4)];m=sorted(r)[0]
++        for arm,index in enumerate(chosen):
++            sums[arm][0]+=w[index];sums[arm][1]+=t[index];sums[arm][2]+=r[index]-m
++        wl[0 if r[chosen[2]]<r[chosen[0]] else 1 if r[chosen[2]]==r[chosen[0]] else 2]+=1
++    return canonical(result)==canonical(finish(sums,wl))
++
++def wrap(spec,result):
++    return {"status":"COMPLETED_FIXED_EXPOSED_REFERENCE_DONOR_EXPERIMENT",
++            **spec.plan(),"result":result,"result_sha256":digest(result)}
++
++def run(spec):
++    panel=validate_spec(spec)
++    result=calculate(panel)
++    need(independent_check(panel,result),"DONOR_RESULT_ORACLE")
++    validate_spec(spec)
++    return wrap(spec,result)
++
++def verified_receipt(spec,receipt):
++    try:
++        panel=validate_spec(spec)
++        result=receipt["result"]
++        return independent_check(panel,result) and canonical(receipt)==canonical(wrap(spec,result))
++    except (ValueError,KeyError,TypeError,OSError,OverflowError,RecursionError):
++        return False
+--- a/src/df_fr_runtime/research_experiment.py
++++ b/src/df_fr_runtime/research_experiment.py
+@@ -101,7 +101,28 @@
+         need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"FIXED_RESEARCH_ARTIFACT_PIN")
+     need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
+ 
++# Additional sealed, previously executed research-only families. No generic loader.
++_FIXED_ADDED_FAMILIES = {"active_probe.py":"8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e",
++                         "reference_donor.py":"e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4"}
++
++def _verify_fixed_added_family(filename):
++    need(filename in _FIXED_ADDED_FAMILIES,"ADDED_FAMILY_NOT_ALLOWED")
++    p=Path(__file__).resolve().parent/filename
++    need(p.is_file() and not p.is_symlink(),"ADDED_FAMILY_FILE")
++    with p.open("rb") as f:raw=f.read(65537)
++    need(len(raw)<=65536 and sha256(raw).hexdigest()==_FIXED_ADDED_FAMILIES[filename],"ADDED_FAMILY_PIN")
++
+ def run(spec):
++    if type(spec).__module__==__package__+".active_probe":
++        _verify_fixed_added_family("active_probe.py")
++        from .active_probe import ProbeSpec,run as run_probe
++        need(type(spec) is ProbeSpec,"ADDED_FAMILY_SPEC")
++        return run_probe(spec)
++    if type(spec).__module__==__package__+".reference_donor":
++        _verify_fixed_added_family("reference_donor.py")
++        from .reference_donor import DonorSpec,run as run_donor
++        need(type(spec) is DonorSpec,"ADDED_FAMILY_SPEC")
++        return run_donor(spec)
+     from .research_catalog import CatalogSpec,run as run_catalog
+     if isinstance(spec,CatalogSpec):return run_catalog(spec)
+     verify_fixed_artifacts(spec)
+@@ -117,6 +138,18 @@
+     return wrap(spec,result)
+ 
+ def verified_receipt(spec,receipt):
++    if type(spec).__module__==__package__+".active_probe":
++        try:
++            _verify_fixed_added_family("active_probe.py")
++            from .active_probe import ProbeSpec,verified_receipt as verify_probe
++            return type(spec) is ProbeSpec and verify_probe(spec,receipt)
++        except (ValueError,OSError):return False
++    if type(spec).__module__==__package__+".reference_donor":
++        try:
++            _verify_fixed_added_family("reference_donor.py")
++            from .reference_donor import DonorSpec,verified_receipt as verify_donor
++            return type(spec) is DonorSpec and verify_donor(spec,receipt)
++        except (ValueError,OSError):return False
+     # Independent bounded arithmetic validation, NOT an execution or DGP rerun.
+     from .research_catalog import CatalogSpec,verified_receipt as verify_catalog
+     if isinstance(spec,CatalogSpec):return verify_catalog(spec,receipt)
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -28,6 +28,10 @@
+ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
+ 
+ def kind(spec):
++    from .reference_donor import DonorSpec
++    from .active_probe import ProbeSpec
++    if type(spec) is DonorSpec:return "FIXED_EXPOSED_REFERENCE_DONOR_PANEL_RESEARCH_ONLY"
++    if type(spec) is ProbeSpec:return "SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY"
+     from .typed_rank_batch_contract import BatchRankSpec
+     if isinstance(spec,BatchRankSpec):return "SYNTHETIC_TYPED_RANK_BATCH_"+spec.role.upper()+"_RESEARCH_ONLY"
+     from .typed_rank_contract import TypedRankSpec
+@@ -98,7 +102,9 @@
+         if k in p:info[k]=p[k]
+     info["limits"]=["local task/receipt identity and bounded internal consistency, not provenance against hostile storage",
+                     "read-only projection; no market access, synthetic research or search execution by this read"]
+-    if classification=="EXPOSED_HISTORICAL_ARCHIVED_AGGREGATES":
++    if classification=="FIXED_EXPOSED_REFERENCE_DONOR_PANEL_RESEARCH_ONLY":
++        info["limits"]+=["fixed exposed-reference donor panel contract; captured aggregates only, no raw data, no independent OOS or executable evidence; this classification does not authenticate the panel"]
++    elif classification=="EXPOSED_HISTORICAL_ARCHIVED_AGGREGATES":
+         info["limits"]+=["previously exposed historical description; not independent OOS; historical first availability UNKNOWN"]
+     elif classification.endswith("ENGINEERING_ONLY") or classification.endswith("FIXTURE_ONLY"):
+         info["limits"]+=["engineering fixture/check only; no scientific or financial inference"]
