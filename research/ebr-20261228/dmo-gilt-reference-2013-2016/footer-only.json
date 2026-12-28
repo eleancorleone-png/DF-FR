@@ -1,0 +1,50 @@
+{
+  "scope": "footer metadata only, same exact retained 2013 workbook; no new GET",
+  "source_sha256": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+  "rows": [
+    {
+      "row_zero_based": 60826,
+      "total_rows": 60829,
+      "cell_types": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_text_length": 5,
+      "first_text_sha256": "1150f05446e4d34452b320c78645f5d7f717b745ab3165abde97c15ddc650da5",
+      "known_notice_prefix": "note",
+      "contains_notice_words": true
+    },
+    {
+      "row_zero_based": 60828,
+      "total_rows": 60829,
+      "cell_types": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_text_length": 12,
+      "first_text_sha256": "fc1468d4d71806817998531a8bae3c5964af7b709acdb254101b475d89083111",
+      "known_notice_prefix": null,
+      "contains_notice_words": false
+    }
+  ],
+  "note_label": "Note:",
+  "note_sha256": "6b1f9841f239c134c443051ae355545ca3348351b014bbb0aef52bb4d696e11b",
+  "terminal_metadata": "Page -1 of 1",
+  "notice_summary": "DMO method and two-decimal clean-price rounding; index-linked clean/dirty and yield different real/inflation semantics, double-dated assumed first redemption; require actual contract categorization for any economic use.",
+  "no_price_rows_output": true,
+  "remaining_get_attempts": 0
+}
