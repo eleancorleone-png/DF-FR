@@ -1,0 +1,36 @@
+{
+  "study": "DMO fixed conventional gilt contractual arithmetic only",
+  "prerequisite_commit": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+  "source_hashes": {
+    "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+    "price": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58"
+  },
+  "source_license": "DMO government metadata OGL unless otherwise stated; private only raw; no new GET; no redistributing source records.",
+  "sources": {
+    "naming": "https://www.dmo.gov.uk/media/rtciokiu/mb250609.pdf printed p9-10: conventional rate and maturity are formal names; annual coupon per £100, two equal semiannual instalments",
+    "formula": "https://www.dmo.gov.uk/media/1sljygul/yldeqns.pdf 2005-03-16 third ed, p3–5 quasi-coupon actual/actual, p21–29 dividend and accrued; no nonbusiness adjustment within discount convention",
+    "gemma": "https://www.dmo.gov.uk/media/qf1domtl/gemref.pdf document header 2005-08-16, catalogue updated 2015-07-08; averaged clean rounded 2 decimals, dirty/accrued 6 decimals, next business day reference settlement, not executable.",
+    "terms": "https://www.dmo.gov.uk/terms-of-use/"
+  },
+  "official_controls": [
+    {
+      "url": "https://www.dmo.gov.uk/media/ph3k1yzp/prosp020413a.pdf",
+      "clause": "§4",
+      "meaning": "Reopening settlement 2013-04-10; semiannual £0.875; preceding 2013-03-07 and following 2013-09-07 quasi dates; 34/184; £0.161685 accrued per100. Ex-date in toy is synthetic cum-side only; actual issuer ex-date not asserted."
+    },
+    {
+      "url": "https://www.dmo.gov.uk/media/jqlfh21x/pr050213.pdf",
+      "meaning": "5 Feb 2013 issue announcement, first issue/settle 15 Feb, next 22 Jul short first payment £0.542127 = .625*157/181; accrued with first bid nil. Exclude immature regular-coupon assumption."
+    },
+    {
+      "url": "https://www.dmo.gov.uk/media/kmwf5vfk/pr031214.pdf",
+      "meaning": "3 Dec 2014 announced War Loan redemption 9 Mar 2015, registered holder 23 Feb, final nonstandard interest £0.942308. Negative control refuses callable/undated name; do not retroactively attach announced maturity in 2013."
+    }
+  ],
+  "cohort": "Fixed unselected 38 conventional issuer-class D1A at COB 2013-01-02, 69 D1A and 241 reference identities same date; no unmatched or other categories processed economically. Exact source SHA, 32768B D1A, D1A schema/class headings, fixed price header columns and confirmed counts; unique ISIN and matching redemption date required.",
+  "admission": "Only strict formal conventional Treasury Gilt/Stock single 4-digit maturity year matching date, positive exactly parseable rate decimal/unicode fractions or proper ASCII 2/4/8/16 denominator. Strict predeclared d Mon/Mon or d Mon/d Mon, two 3-letter English months six months apart, valid days, maturity month/day present. Unsupported naming/schedule, war loan/undated/rump/indexed/strips, stale or missing ex/date labels, missing numeric prices reject. Prior quasi coupon at least 366 days after issue as conservative adequate distance from unknown first odd coupon. D1A observed current-next ex-div date must be within current quasi coupon period, weekday and 1–20 calendar days before next nominal coupon as consistency bound; do not calculate historical UK holiday calendar or infer ex-date; no assertion that this proves actual legal entitlement.",
+  "math": "COB Wed Jan2 -> Thu Jan3 next London working settlement, as DMO methodology. Generate exact dated quasi coupons from explicit paired calendar dates without bump; select previous<=settlement<next. Annual coupon c per GBP100 nominal, t=calendar days prior->settle, s=prior->next. If settle<=observed ex, accrued=(c/2)*t/s; after ex subtract full c/2. Decimal prec36 and half-up six decimal quote; no intermediate penny trade settlement. Independently compare model accrued vs archive accrued, quant6(clean+published accrued) vs archive dirty, quant6(clean+model accrued) vs archive dirty; tolerance GBP0.000001 per100 (one six-decimal display unit), check clean quant2 within same tolerance. Fixed no post-hoc widening; retained mismatches count/max only.",
+  "controls": "Run --control once before --d1a path --price path; nine tests: 3 official cases, name parser, two label parsers, invalid cycle, sign across ex and zero on previous quasi date. No data access in control. Author code source fixed before main. One private run, no repeated acquisitions/retries or raw output; require source bytes already privately restored.",
+  "verdict": "Scoped pass only if admitted >0, all three checks pass and clean precision check passes for all admitted, explicitly not cohort-complete. n=0 or any disagreement HOLD and retain failure. Report admission/exclusions and count/error maxima only, no identifiers, individual rows, price or confidential paths. No historical first availability, total return, actual execution, strategy qualification, ESA or independent OOS.",
+  "scope": "No new source requests or prospective target; no real funds, trades, model training, frozen data, fees. No claims of complete actual contract for unadmitted or admitted beyond scoped arithmetic."
+}
