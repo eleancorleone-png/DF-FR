@@ -1,0 +1,660 @@
+{
+  "actual": {
+    "attempts": 1,
+    "auction_date_range": [
+      "2010-01-27",
+      "2019-12-24"
+    ],
+    "contract_field_presence_counts": {
+      "NOMINAL": {
+        "callable_flag_explicit_no": 112,
+        "cpi_base_reference_period_present": 0,
+        "first_interest_date_valid": 112,
+        "first_period_present": 112,
+        "floating_flag_explicit_no": 112,
+        "frequency_present": 112,
+        "original_cusip_present": 0,
+        "original_dated_date_present": 0,
+        "original_issue_date_present": 0,
+        "original_term_present": 112
+      },
+      "TIPS": {
+        "callable_flag_explicit_no": 11,
+        "cpi_base_reference_period_present": 11,
+        "first_interest_date_valid": 11,
+        "first_period_present": 11,
+        "floating_flag_explicit_no": 11,
+        "frequency_present": 11,
+        "original_cusip_present": 0,
+        "original_dated_date_present": 0,
+        "original_issue_date_present": 0,
+        "original_term_present": 11
+      }
+    },
+    "coupon_cashflow_status": "HOLD_NOT_ACQUIRED",
+    "esa": false,
+    "http_status": 200,
+    "identity_ledger_bytes": 234193,
+    "identity_ledger_sha256": "ca7a35a62537f712ed6b22d937bdb51c1f36e1f3557a455d8991629f6472c4a5",
+    "initial_settlement_economic_fields": "NOT_REQUESTED",
+    "issue_date_range": [
+      "2010-02-01",
+      "2019-12-31"
+    ],
+    "issue_gap_days_range": [
+      0,
+      3
+    ],
+    "matched_pairs": 11,
+    "maturity_date_range": [
+      "2015-01-31",
+      "2024-12-31"
+    ],
+    "maturity_gap_days_range": [
+      15,
+      16
+    ],
+    "monthly_counts": {
+      "2010-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2010-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2010-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2011-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2011-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2012-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2012-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2013-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2013-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2014-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2014-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2015-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2015-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2016-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2016-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2017-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2017-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-03": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2018-05": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-10": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2018-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-01": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-02": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-04": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2019-06": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-07": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-08": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-09": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-10": {
+        "NOMINAL": 1,
+        "TIPS": 1,
+        "pairs": 1
+      },
+      "2019-11": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      },
+      "2019-12": {
+        "NOMINAL": 1,
+        "TIPS": 0,
+        "pairs": 0
+      }
+    },
+    "original_candidate_counts": {
+      "NOMINAL": 112,
+      "TIPS": 11
+    },
+    "raw_rows_public": 0,
+    "real_bids": 0,
+    "real_orders": 0,
+    "row_status_counts": {
+      "CANDIDATE_ORIGINAL": 123,
+      "HOLD_DATED_LEAP_AMBIGUITY": 2,
+      "REOPENING_EXCLUDED": 6
+    },
+    "rows": 131,
+    "source_bytes": 84273,
+    "source_schema_verified": true,
+    "source_sha256": "bf697d1164759cd429e403ab29b55604406dd2cfae88f6c5584c7d8b0ec03914",
+    "status": "PASS_SCOPED_IDENTITY_ONLY",
+    "unmatched_originals": 101,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=record_date%2Ccusip%2Csecurity_type%2Csecurity_term%2Cauction_date%2Cannouncemt_date%2Cissue_date%2Cdated_date%2Cmaturity_date%2Creopening%2Cinflation_index_security%2Coriginal_cusip%2Coriginal_issue_date%2Coriginal_dated_date%2Coriginal_security_term%2Cfirst_int_payment_date%2Cint_payment_frequency%2Cfirst_int_period%2Ccpi_base_reference_period%2Ccallable%2Cfloating_rate%2Cback_dated%2Cback_dated_date&filter=auction_date%3Agte%3A2010-01-01%2Cauction_date%3Alte%3A2019-12-31%2Cmaturity_date%3Alte%3A2024-12-31%2Csecurity_term%3Aeq%3A5-Year&sort=auction_date%2Ccusip%2Cissue_date&page%5Bsize%5D=1000&page%5Bnumber%5D=1"
+  },
+  "controls": {
+    "controls": 12,
+    "raw_rows_public": 0,
+    "real_gets": 0,
+    "status": "PASS"
+  },
+  "fixed_preregistered_commit": "fabff5d1dcbed5509dbb54b2bedb7a81015dac66",
+  "full_holding_status": "HOLD_NOT_ACQUIRED",
+  "private_ledger_readback": true,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "source_coverage_gaps": {
+    "earliest_predeclared_full_holding_missing_payment_months": [
+      "2014-10",
+      "2015-04"
+    ],
+    "no_additional_gets": true,
+    "official_legacy_index_first_head": "HTTP404",
+    "old_documented_cpi_metadata_queries": "HTTP404"
+  },
+  "source_readback": true
+}
