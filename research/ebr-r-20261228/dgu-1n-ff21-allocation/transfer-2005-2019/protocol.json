@@ -1,0 +1,39 @@
+{
+  "status": "PRE_SCORE_FIXED_TRANSFER",
+  "prior_author_window_scope": "DGU fixed author-window later-vintage formula trial closed; no rerun or retune",
+  "reference": {
+    "sha256": "a3df980305a4561776454908632234008da4638375a2fc9ec73e22cd09f23242",
+    "reuse": "Exact original source, header25, decimal, covariance, optimize, path_metrics, metrics functions; original run never called. New parser dates only; same original strict header and label selection. B net reconstructed via separate row-loop, 12 metric parity checks before bootstrap."
+  },
+  "sources": {
+    "ff3_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "portfolio25_sha256": "001192d749700f39c423477a8c3202b0a486f9ab875f41143362e6158d40690f",
+    "vintage": "Same Dec2024 FIZ later vintage prior exact raw private archives, zero new GET, no raw output or Library transfer, first availability UNKNOWN."
+  },
+  "sample": {
+    "input": "1995-01 through 2019-12, 300 months",
+    "rolling": "Previous 120 only, DDof1",
+    "evaluation": "2005-01 through 2019-12, 180 months, exposed history not OOS. Final next target at Jan2020 boundary from observed through Dec2019 only; no Jan2020 realized return.",
+    "columns": "Same 20 size/BM portfolio returns (size1-4 × BM1-5, exclude size5) minus RF and appended Mkt-RF; N21."
+  },
+  "arms": {
+    "equal": "1/N",
+    "min_c": "Long-only fully invested min covariance, floor0",
+    "g_min_c": "Same floor1/(2N)=1/42",
+    "constraints": "No tuning, leverage, shorting, ridge or changed optimizer acceptance. 181 covariances and 362 certified QPs. Original active-set KKT gap and primal/stationarity thresholds unchanged."
+  },
+  "cost": {
+    "bps": 50,
+    "A": "Original literal excess drift and multiplicative fee proxy",
+    "B": "Original total cash drift and multiplicative net total minus RF",
+    "boundary": "No initial entry or liquidation, 180 charged post-return target transitions including last Jan2020 target, no next realized return."
+  },
+  "metrics": {
+    "gross_and_net": "Monthly mean, sample SD, monthly Sharpe, CEQ mean-var/2, turnover L1 and relative equal, Eq17 return loss; both lanes. No actual costs.",
+    "primary": "B paired net CEQ/Sharpe differences of min-c and g-min-c relative equal, accompany mean/risk/turnover and paired net mean difference. No prespecified superiority or significance; report signed differences and descriptive intervals.",
+    "bootstrap": "One exposed 180-month joint panel, common resampling for all arms/statistics, 2000 circular 12-month blocks (15 sampled starts per replicate), random.Random seed2026122817, nearest rank .025/.975, recompute differences of means and nonlinear CEQ/Sharpe within each same draw; no per-month arrays exported. Not actual OOS/PIT or independent market replications."
+  },
+  "scope": "No new variant or parameter search, no new trading or account authority, no new runtime or downloads. No actual market cost/real funds. Both positive and negative transfer outcomes retained.",
+  "source_sha256": "4f49742162717977eff9681336ea07f95ae2a973bdb697897ec05f1f707853c3",
+  "synthetic_controls_sha256": "97921ab21074119f5adb0844e4895677ad984a38fa2efe7e4b7b6e323d8d88f0"
+}
