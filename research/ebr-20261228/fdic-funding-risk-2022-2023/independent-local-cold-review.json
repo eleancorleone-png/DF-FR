@@ -1,0 +1,155 @@
+{
+  "schema": "DF-FR.EBR.FDIC.FUNDING-RISK.RETROSPECTIVE.INDEPENDENT_LOCAL_COLD_REVIEW.v1",
+  "status": "PASS_INDEPENDENT_COLD",
+  "science_disposition": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE",
+  "fixed_refs": {
+    "preregistered": "9e5d19e7887780718510b2d8bd7574134ba87333",
+    "actual": "1f2b117a0e8c516cbd86c11b0eb0283ec0873da4"
+  },
+  "actual_execution": {
+    "authorized_cloud_read_only": true,
+    "program_executions": 1,
+    "exit_code": 0,
+    "tool_wall_time_seconds": 0.177599599,
+    "source_stdin_exact_bytes": 15980,
+    "source_stdin_sha256": "abfbebc34238555c8f07dc002ea569b5a09a451ba95fb78af0e8508d36050941",
+    "source_public": false,
+    "source_disclosure_note": "Actual inline source contains research-private relative location labels, so only exact SHA and byte count are public; no edited or parameterized replacement was published or executed.",
+    "network_requests": 0,
+    "raw_rows_public": 0,
+    "orders": 0,
+    "original_artifacts_modified": false
+  },
+  "identity": {
+    "20220930": {
+      "bytes": 648661,
+      "rows": 4813,
+      "sha256": "aa2c4b3d39da3e253f0e8e747236cfc8ac7d5c647cae74991df83dbbcbdee698"
+    },
+    "20221231": {
+      "bytes": 436028,
+      "rows": 4773,
+      "sha256": "48a2a1d47bc0520db4c44f356119c5ea3c3258be83ce0aead83ac83373b0698f"
+    },
+    "20230331": {
+      "bytes": 433002,
+      "rows": 4740,
+      "sha256": "3bda528f5aae3355ce1963abc85f42836266b4dfabc463c914e1e326cde63241"
+    },
+    "actual_aggregate": {
+      "bytes": 16347,
+      "sha256": "614ad4f96db3df3802be5047fc5200f61dbe897d2c469c597d062bd095bc7d8a"
+    },
+    "candidate_source": {
+      "bytes": 14638,
+      "sha256": "473ee736a6d87b074029322c99f344985604e76976b56ae7995fa25510cc3fc7"
+    },
+    "initial_lock": {
+      "bytes": 8877,
+      "sha256": "dc7adb3b2cfbcd123379304c0b0c42c104afccbf82a93694ca9f6654645f4136"
+    }
+  },
+  "checks": {
+    "acq_summary": 1,
+    "actual_aggregate_pin": 1,
+    "aggregate_byte_exact": 1,
+    "aggregate_exact": 148,
+    "aggregate_keys": 36,
+    "aggregate_list": 40,
+    "aggregate_rational_as_float": 205,
+    "bounded_file_mode": 16,
+    "candidate_source_pin": 1,
+    "capital_partition": 3,
+    "cert_increasing_unique": 14326,
+    "complete_positive": 478,
+    "composite_id": 14326,
+    "controls_pass": 1,
+    "date_exact": 14326,
+    "echoed_scope": 3,
+    "event_bound_contains_complete": 12,
+    "file_length": 16,
+    "fixed_query_set": 1,
+    "initial_lock_exact": 1,
+    "initial_partition": 1,
+    "initial_stderr_empty": 1,
+    "initial_strata_disjoint": 6,
+    "json_unique_key": 101202,
+    "lock_unchanged": 1,
+    "money_integer": 28748,
+    "negative_disposition": 1,
+    "nested_wrapper": 14326,
+    "protocol_blob": 1,
+    "query_identity": 3,
+    "query_scope": 3,
+    "receipt_exact_query": 3,
+    "receipt_identity": 3,
+    "receipt_serial": 3,
+    "response_shape": 3,
+    "response_total": 3,
+    "row_field_contract": 14326,
+    "row_wrapper": 14326,
+    "six_strata_partition": 1,
+    "source_pin": 3,
+    "stdout_full_aggregate": 1,
+    "symmetric_bound_contains_complete": 12,
+    "tail_missing_partition": 12,
+    "two_period_contingency_identity": 12,
+    "weights_sum": 1
+  },
+  "total_checks": 216944,
+  "total_mismatches": 0,
+  "aggregate": {
+    "boundary_ties": {
+      "asset_rank": 0,
+      "capital_rank": 0
+    },
+    "cohort": {
+      "admitted": 987,
+      "asset_below_scope": 3808,
+      "initial_asset_missing": 0,
+      "initial_deposit_nonpositive": 5,
+      "initial_other_missing": 13,
+      "initial_response": 4813
+    },
+    "invalid_strata": [],
+    "layer_count": 6,
+    "primary": {
+      "material_descriptive": false,
+      "material_threshold": 0.1,
+      "missing_bound": [
+        -0.004077396397064274,
+        0.10979316480094892
+      ],
+      "missing_robust_direction": false,
+      "point": 0.04864741924802559,
+      "positive_strata": 4,
+      "symmetric_contrast_diagnostic": -0.005216642436174827,
+      "symmetric_missing_bound_diagnostic": [
+        -0.11900875584538934,
+        0.10873236655063705
+      ],
+      "unit": "fraction of banks; multiply by 100 for percentage points, not percentage loss of balances"
+    },
+    "scope": "Historical quarterly domestic deposit-stock contraction occurrence, not bank runs/causality/financial returns",
+    "source": "Federal Deposit Insurance Corporation (FDIC), Research Information System (RIS) BankFind financials; DF-FR derived aggregate",
+    "source_counts": {
+      "20220930": 4813,
+      "20221231": 4773,
+      "20230331": 4740
+    },
+    "status": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE"
+  },
+  "method": {
+    "source": "Exact candidate source SHA/Git blob and preregistry blob, recorded 12 artificial controls; actual three receipts and acquisition summary matched fixed query/date/field/sort/offset/limit and ordered times, HTTP 200, no redirects/retry, all source bytes exact. Independently verified 14,326 returned rows using duplicate-key rejection, documented nested wrapper or direct fields, exact date, unique increasing positive CERT, composite ID if present, reported integer or null financial fields and negative/invalid treatment, exact meta total and returned query scope. No original source/parser entrypoint invoked.",
+    "cohort": "Independently reconstructed each mutually exclusive initial exclusion reason, size and capital partitions by explicit integer cutpoints with separate deterministic ties; exposure quartiles by quotient-and-remainder rational interpolation and strict tails. Rebuilt Q3 initial lock with byte-for-byte equality before reading either later quarter, confirmed unchanged after computation. No identity output; only lock digest and byte count public.",
+    "estimator": "For each of twelve high/low tails, reconstructed two-period contraction occurrence using the joint 2x2 contingency cell counts (stress-only minus ordinary-only) rather than the candidate's list of row differences, and independently tracked each period's absent/nonpositive deposit/missing endpoint status. Reconstructed decline rates from joint counts, coverage, missing [-1,1] bounds with initial denominators, symmetric contraction means and [-2,2] change bounds, ordinary stock growth medians, all six stratum differences/weights/bounds/diagnostics. Combined by frozen initial size and independently applied point/positivity/coverage conditions. Compared all structure/rational values, full recorded stdout object and exact re-encoded 16,347-byte aggregate; no tolerance used.",
+    "counts_note": "216944 counts are integrity, structure and arithmetic checks including key uniqueness, not independent market observations or statistical sample size. Primary result concerns occurrence fractions, not losses or withdrawals."
+  },
+  "limits": [
+    "Initial cohort local lock digest matches exact historical bytes; original source vintage/first availability UNKNOWN, no claim blind outcomes. Known crisis retrospective; no point-in-time or independent OOS claim.",
+    "Six strata, compare high/low exposure and changes between ordinary and stress quarters. Positive primary 4.8647419 percentage points falls below 10-point threshold despite four positive strata. Missing interval includes zero; the symmetric diagnostic is slightly negative and likewise missing-sensitive. This is NOT_SUPPORTED_MATERIAL_DESCRIPTIVE, not proof of absence.",
+    "Institution CERT continuity does not establish unchanged business perimeter. Regulatory stock balances are not withdrawals/run transactions or cash-flow magnitudes; no causal, strategy, return, ESA or qualification claim. No parallel-trends, independence or p-value claim.",
+    "Source official FDIC RIS public-domain research distribution; no original rows, CERT identifiers, bank details or private file locations published. Only permitted aggregate/attribution and non-economic integrity identities returned; no additional data acquisition, orders, fees, credentials or frozen Stage A access."
+  ],
+  "source_attribution": "Federal Deposit Insurance Corporation (FDIC), Research Information System (RIS) BankFind financials; DF-FR derived aggregate. Official public source https://api.fdic.gov/banks/docs/."
+}
