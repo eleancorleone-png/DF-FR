@@ -1,0 +1,43 @@
+{
+  "scope": "POSTHOC_READ_ONLY_ORIGINAL_LEDGER_COMPARISON_NO_REPLAY",
+  "paired": {
+    "trend": {
+      "pairs": 16,
+      "initial16_identical_evolution_pairs": 16,
+      "same_nominee_id_or_cash": 16,
+      "same_noncash_nominee": 15,
+      "equal_validation_effect_pair": 16,
+      "economic_parent_selection_differs": 16,
+      "both_oracle_positive": 16
+    },
+    "reversal": {
+      "pairs": 16,
+      "initial16_identical_evolution_pairs": 16,
+      "same_nominee_id_or_cash": 16,
+      "same_noncash_nominee": 8,
+      "equal_validation_effect_pair": 16,
+      "economic_parent_selection_differs": 16,
+      "both_oracle_positive": 16
+    },
+    "null": {
+      "pairs": 16,
+      "initial16_identical_evolution_pairs": 16,
+      "same_nominee_id_or_cash": 16,
+      "same_noncash_nominee": 0,
+      "equal_validation_effect_pair": 16,
+      "economic_parent_selection_differs": 16,
+      "both_oracle_positive": 0
+    }
+  },
+  "funnel": {
+    "BEHAVIOR_DUPLICATE": 3483,
+    "ECONOMIC_INELIGIBLE": 846,
+    "GENERATION_DUPLICATE": 2180,
+    "NON_DYNAMIC": 288,
+    "ELIGIBLE": 114,
+    "GENERATION_REJECTED": 1
+  },
+  "actual_path_scoring_calls": 9462,
+  "primary_runs": 1,
+  "interpretation": "Economic parent objective genuinely changed final population selection in all 48 paired world-seed slots but the common final selector chose identical nominee IDs or cash in all 48. Held-out realized ledger hashes equal. Not proof all mechanisms or broader search insensitive."
+}

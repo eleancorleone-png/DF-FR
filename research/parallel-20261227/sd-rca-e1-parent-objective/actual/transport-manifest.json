@@ -1,0 +1,121 @@
+{
+  "source_manifest_sha256": "12b2b234db230efedddf3d467c27f781261949c41fefa4a40d915b40f8fb3869",
+  "format": "Concatenate parts in lexical numeric order per world, base64 decode and gzip decompress; decoded JSON maps original filenames to UTF-8 text including original LF. Verify exact raw/file SHA in raw-manifest.json.",
+  "parts": [
+    {
+      "name": "trend.b64.part01",
+      "bytes": 60000,
+      "sha256": "b7fa764bef355a267e7097eb98956a3557667e8ea66e56f6ce4c8d5da923a07a"
+    },
+    {
+      "name": "trend.b64.part02",
+      "bytes": 60000,
+      "sha256": "977b1d1b85ee0c73a3ab02b1ba9feb9f78255fe7b9cbf4d44e46f1b17de039d2"
+    },
+    {
+      "name": "trend.b64.part03",
+      "bytes": 60000,
+      "sha256": "d01f20917701ce492ed7cf6e050886317ae61c76c0b11115d48368834a2cdb76"
+    },
+    {
+      "name": "trend.b64.part04",
+      "bytes": 60000,
+      "sha256": "d5e4b2803043e802a1277a5c01fcd77669bb01a54c5a5addbb28e4fc29bf6ff1"
+    },
+    {
+      "name": "trend.b64.part05",
+      "bytes": 60000,
+      "sha256": "83dce0621e293000407945c851adaa119ba15ec90e27a904ca964427a9712907"
+    },
+    {
+      "name": "trend.b64.part06",
+      "bytes": 60000,
+      "sha256": "ce8714b8831ed1b456b7a35423077d0afc6f8655b5044e77cecbac7a8be3be91"
+    },
+    {
+      "name": "trend.b64.part07",
+      "bytes": 57956,
+      "sha256": "6146665be111a464f88b348482b7380e1d9ef0b00ce7fe4238d724d7567d079e"
+    },
+    {
+      "name": "reversal.b64.part01",
+      "bytes": 60000,
+      "sha256": "f504b194417f65d81c0d892b803247ec7f593ddb1a6e2f129f52178940c2e74a"
+    },
+    {
+      "name": "reversal.b64.part02",
+      "bytes": 60000,
+      "sha256": "5813282c37630ee133bf376a6efb25d35c521b8f5ed565a1d06fc6716ae0859a"
+    },
+    {
+      "name": "reversal.b64.part03",
+      "bytes": 60000,
+      "sha256": "a8041f94f3f80a1f9e2b90cb7aa0b056a5d2f95fce2ec014efeb44bc0d5103df"
+    },
+    {
+      "name": "reversal.b64.part04",
+      "bytes": 60000,
+      "sha256": "803401ee67c62bb7ab73f4193d18c11fc5d5870e512d63777c4fa3f310d50e1c"
+    },
+    {
+      "name": "reversal.b64.part05",
+      "bytes": 60000,
+      "sha256": "b5a61a21eda8b50e4871ed18a9425949a4f231f2475e27f74c11ac5e14087f6d"
+    },
+    {
+      "name": "reversal.b64.part06",
+      "bytes": 60000,
+      "sha256": "848f0f29704a4d4b5c7ebc781f031552262fcac1b50a57967d5aa4102c5e86b7"
+    },
+    {
+      "name": "reversal.b64.part07",
+      "bytes": 19356,
+      "sha256": "25ecac5f99076492f1fc531c5cb07f9e51d25887ff023471424ab6f5df018306"
+    },
+    {
+      "name": "null.b64.part01",
+      "bytes": 60000,
+      "sha256": "5c3a886e6c160e9fa2a6596d0e97451b9fc7b35f71c17f4d85d566f305b79c64"
+    },
+    {
+      "name": "null.b64.part02",
+      "bytes": 60000,
+      "sha256": "4c0e8928a6065affb9a9486342e277ec819aff3670a874e56f25cb4976c44f95"
+    },
+    {
+      "name": "null.b64.part03",
+      "bytes": 60000,
+      "sha256": "76270ecde89b2911218a235fa6f8c1f58f70c64fa1bddc355b517f31cfdd01db"
+    },
+    {
+      "name": "null.b64.part04",
+      "bytes": 60000,
+      "sha256": "b6d533d4709f37098ac62642bce84ba45c898f2a029c6035f0b3fd87ba007cab"
+    },
+    {
+      "name": "null.b64.part05",
+      "bytes": 60000,
+      "sha256": "2296d11412f930dd81db9b09311d69671859580ee9a9e9b160d3541379dbfd90"
+    },
+    {
+      "name": "null.b64.part06",
+      "bytes": 60000,
+      "sha256": "9b569b18605b3e7a4ec18153436bd6a765e0b3a1141c204039bfd6278040f16d"
+    },
+    {
+      "name": "null.b64.part07",
+      "bytes": 60000,
+      "sha256": "7a0249a2cf0511ea50905648fc7dab7fca957c5facaa2df31935766c08ba42ab"
+    },
+    {
+      "name": "null.b64.part08",
+      "bytes": 3092,
+      "sha256": "01ada04f89e5eca6b3b45bc9d8527c65add75f3be9e76d0f6628ab0889dcd224"
+    },
+    {
+      "name": "global.b64.part01",
+      "bytes": 4840,
+      "sha256": "16f83b4fe3789bfd4a93d6a9b5c1a55ce1bfbee7bfaf44b7b2ba88c0ba82925f"
+    }
+  ]
+}

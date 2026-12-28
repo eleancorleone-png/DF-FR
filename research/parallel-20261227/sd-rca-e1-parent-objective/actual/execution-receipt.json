@@ -1,0 +1,45 @@
+{
+  "status": "EXIT_0_SINGLE_MAIN",
+  "precommit": "2ad40de3a90a6d532e1dad805edf23d28d629afd",
+  "driver_sha256": "5f7956172f548e5bc55f63da7dabec9f36111c0f3ad342e36d3522b48eb74e16",
+  "control_sha256": "a2f5a526756259196b0781e88d901b043641d38d88a3237c9c54c82c1bc69f06",
+  "runtime_wheel_sha256": "021593d1299ec21009fcdfa8d8e2733721bd943b3c6b5f578c8fa91924ba165b",
+  "ordinary_original_CPython": "3.12.3",
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1
+  },
+  "cpu_cap_s": 900,
+  "wall_cap_s": 1800,
+  "actual": {
+    "prepares": 144,
+    "validations": 144,
+    "attempt_slots": 6912,
+    "cpu_seconds": 87.267065113,
+    "wall_seconds": 85.609795018,
+    "peak_RSS_KiB": 61512,
+    "lock_sha256": "989a8b81274fe8d1a305c5afb96a98cb64a2afa28207ced8c5c0772231a92c03",
+    "primary_material": {
+      "both_lower_exceed_threshold": false,
+      "formal_qualification": false,
+      "lower_exact": {
+        "reversal": "0",
+        "trend": "0"
+      },
+      "threshold_exact": "1/1000"
+    }
+  },
+  "original_raw_count": 290,
+  "no_rerun": true,
+  "scope_limits": [
+    "Artificial open equals preceding close, body==delta1; not broad grammar/mechanism coverage.",
+    "Fixed FR040 costs, non-replenishing side-price depth, close-based proxy; not actual executable returns or independent market evidence.",
+    "Cross-world 10bp EC−CA improvement not supported: both paired point estimates and interval endpoints exactly zero because nominees identical.",
+    "Null cash all blocks by these fixed DGPs; not a general false-discovery rate.",
+    "No old research replay, no new market/frozen reads, no native execution, no ESA, formal qualification or trade."
+  ],
+  "real_orders": 0,
+  "frozen_reads": 0,
+  "provider_fees": 0
+}
