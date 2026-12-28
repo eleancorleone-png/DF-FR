@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-MM-ORIGINAL-ALLOCATION-LAYER",
+  "base_assets": [
+    "URA-EBR-R-FF5-PORTFOLIO-IDENTITY-20261228-1",
+    "URA-EBR03-FF-VINTAGE-20261228-1",
+    "URA-HMA-H7-MECHANISM-RECIPE-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-MOREIRA-MUIR-MARKET-OVERLAY-20261228-1",
+  "new_source_result_ref": "git:blob:6baaa4e85c5f6102cf31f8a0723e7f628d24ab75",
+  "raw_result_sha256": "6b57ec694f18c77189622d951dab3c0d0033c1b06796c0e151478df1919f8e1e",
+  "result_commit": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+  "disposition": "Moreira–Muir(2017)原论文市场因子配置袖套，固定Dec2024 FIZ日/月两合法原档、10人工控制、一次实际1065月毛A/B 4274项零差。日月去均值平方和与第三方MIT参考样本方差两独立定义保持：原市场年化超额均值7.82096%、vol18.70823%、Sharpe.418049；原式日历近似毛Sharpe.515875、alpha4.95347%，固定MIT样本方差参考Sharpe.514879、alpha4.864714(论文公布4.86%)、beta.609141(.61)、R².371338(.37)，原N1065。两臂皆全样本后验c且平均曝险>1、非实时；仅新版数据下组合层历史公式复现，非原2015 vintage或底层证券。独立Fraction/Decimal60核4319项、2130方差/22已存聚合零差。另事前固定1963–99训练、2000–19已暴露评价、共同限制无杠杆，c固定不用全样本，39规范行为、12预定seed每臂8独特训练行为打分（96各、288总）；53人工控制过，零GET唯一实际。C′中立覆盖、D作者先验距离排序、E均匀随机，原typed C不能表达月度连续权重。10bp目标变化成本代理：D每12种子等于静态market，年化mean5.6635%/vol15.0502%/Sharpe.376308；C′3.21033%/8.38621%/.384607，E3.60377%/8.30529%/.442092；固定原作者受限配置A_cap 3.399876%/6.294930%/.540098，风险调整比更高但绝对均值更低，实际风险不等，不能宣称统筹最优。D−C′ +20.4431bp/月 CI[-9.1515,46.8116]、D−E+17.1644[-14.3585,44.4642]、D−A_cap+18.8635[-29.6450,61.0635]；四成本档(0/1/10/14bp)全部12配对区间均含0，未证先验改进。独立3055零差、39尺度/36锁/288候选/12 bootstrap区间重建。说明保留外部成熟原型作为强基线，进化不是强制条件；有限条件下复杂搜索未超过基准，并非所有市场无优势。",
+  "retained_gaps": [
+    "完成配置层单市场袖套、两种明确方差口径的复算，原版全部因子、逐股原始信号/持仓/发行、原2015数据版本未取得。原第三方参考是MIT近期实现的局部函数；不称真实作者完整代码运行。",
+    "历史全样本归一化含未来，只能作法证复现。后段使用训练固定c，数据全读入但结果只在锁后计算，非物理盲；数据首次可得/修订未知。两个窗口已暴露、非独立OOS，不证明当前可交易盈利。",
+    "目标绝对差不是实际持仓漂移/换手、借贷、融资、税、费用和执行，上述净值仅假设成本下超额收益；各受限臂实际风险不同。12种子是算法重复，不是12独立市场。每臂96打分等有限机会预算，共享39训练轨迹生成，不称等CPU，也不称当前原C实际生成能力。",
+    "FF数据只许学术式摘要不得再分发，原ZIP及完整候选/路径留原机、公开限合规聚合；原始 per-month A/B arrays 未保留，冷核不声称逐月数组对照。实际独立源码含私有路径仅固定hash。无冻结访问、真实账户资金订单、费用或ESA。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:7c1ea9551e4f630183212c35d9847cbf8723440a",
+  "new_asset_content_hash": "76d7d0958f2f2c1bcd0b108d7dc880f96af0a89941e84ba7b93ba5780b23dce8"
+}
