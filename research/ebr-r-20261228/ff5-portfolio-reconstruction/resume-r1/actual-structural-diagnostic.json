@@ -1,0 +1,25 @@
+{
+  "old_hold": "63aad7f04dd857dc408842b7e8f51d6c223f2846",
+  "network_gets": 0,
+  "source_A": {
+    "cells_2dp": 2712,
+    "months": 678,
+    "member_sha256": "ee04a91a4e9d24b08d9017fa898c43a190e8120b95f7ff9d820950c1d2c42849",
+    "member_bytes": 49511
+  },
+  "source_BM": {
+    "cells_4dp": 4068,
+    "months": 678,
+    "member_sha256": "bcb9defb97a8f774ad0ea469dddb71ceef0804552f88805e66c213f227c3d7ae",
+    "member_bytes": 602718
+  },
+  "missing": 0,
+  "nonnumeric_or_shape_errors": 0,
+  "crc_and_source_hash_check": true,
+  "synthetic_R1_controls": 20,
+  "scientific_score_runs": 0,
+  "pins": {
+    "ff5-r1.py": "499e7cec9bc22d49304cd0b1b302909c2e84d573424dd3a89f55b7f78eb584a8",
+    "protocol-r1.md": "16a64d1e4c69343c7aae6f10e05be7ae73685a8123438256127282e648f837b7"
+  }
+}
