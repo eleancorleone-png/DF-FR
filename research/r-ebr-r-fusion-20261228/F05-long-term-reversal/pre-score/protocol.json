@@ -1,0 +1,39 @@
+{
+  "study_id": "F05-LONG-TERM-REVERSAL-RISK-DIAGNOSTIC",
+  "scope": "new long-formation mechanism, later fixed historical research; no independent OOS, actual trading, or qualification",
+  "source": {
+    "six_portfolio_fiz_sha256": "2ff0d42b1002da38c5efebcbed35950dbc67501f02675371f5f84e595649735c",
+    "ff3_same_vintage_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "formation": "Author's six Size×past return sleeves. Each month t formed end t−1 by t−60..t−13 prior return, skipping recent 12 months; NYSE median size and 30/70 rank breakpoints; author value-weighted total returns. Not DBT35-stock 36month residual CAR replication. Later FIZ archive and underlying membership/as-filed/first available unknown."
+  },
+  "windows": {
+    "train": [
+      "1964-07",
+      "2013-06",
+      588
+    ],
+    "gap": [
+      "2013-07",
+      "2014-06",
+      12
+    ],
+    "eval": [
+      "2014-07",
+      "2024-06",
+      120
+    ],
+    "purpose": "Development for fixed FF3 factor beta diagnostic only, not strategy selection. Same F02/F03 evaluation window; not independent."
+  },
+  "policies": {
+    "LOSER": "fixed small+big 0.5 each low prior return rank",
+    "NEUTRAL": "fixed each medium rank 0.5",
+    "WINNER": "fixed each high prior rank 0.5",
+    "EW6": "six fixed equal weights",
+    "MARKET": "100% market proxy (Mkt-RF + RF)",
+    "RF": "100% RF rolling proxy"
+  },
+  "positions": "all policies rebalance outer weights monthly from drifted holdings, initial 100% RF, exact Faber step first=False; fees 0/10/25/50bp per full outer L1 including RF, no bottom-layer monthly stock-reconstitution costs, borrowing, real liquidity, taxes or market impact. Explicit cost proxy, no actual transactions.",
+  "diagnostics": "Primary fixed LOSER−NEUTRAL annual mean net log at 25bp, materiality +50bp and common 95% 12m circular block CI lower>0 (2000 draws seed20261228). Compare same risk exposure not ensured; WINNER−NEUTRAL and LOSER−WINNER descriptive, 2 size groups gross simple contrasts (not tradeable shorts). Same FIZ FF3 train OLS intercept + market/SMB/HML factors for gross monthly simple LOSER−NEUTRAL by pooled size and size individually. Freeze training betas before reading eval; report actual eval mean d and mean(d−beta·F), not subtract estimated training intercept, no factor portfolio trades or eval fit. Report exact gross risk attribution, January/other contributions to full realized sample as descriptive, no new parameter or conditional selection.",
+  "controls": "Fixed six required cells plus FF3 complete in both windows, missing/sentinel HOLD. No data-driven windows. One predetermined arm each, zero fitted trading policy or candidate search. Regression diagnostic not alpha qualification; same source overlap and fee unknown, no financial advice."
+}
