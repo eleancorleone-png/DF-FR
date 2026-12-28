@@ -1,0 +1,20 @@
+{
+  "status": "FORMAT_ONLY_PARSER_FIX_BEFORE_FIRST_SUCCESSFUL_SCORE",
+  "freeze_commit": "8c395f15c6be233a9d8a4333328fda0c89cda8e3",
+  "source_get_count": 1,
+  "source_http_status": 200,
+  "raw_sha256": "0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06",
+  "raw_bytes": 12929,
+  "initial_launch": "/usr/bin/time missing; zero-byte output, scorer did not run",
+  "initial_parser": "actual archive second repeated header causes assertion before summarize; no scores produced",
+  "structural_only_metadata": {
+    "first_header_line": 4,
+    "second_header_line": 1184,
+    "monthly_rows": 1177,
+    "annual_rows": 97
+  },
+  "fix": "Accept at most two identical documented headers (monthly, annual). Reject any monthly row after annual header. Continue strict dates, no metric/window/cost or bootstrap change.",
+  "no_data_values_read_into_model": true,
+  "no_reget": true,
+  "primary_score_count_before_fix": 0
+}
