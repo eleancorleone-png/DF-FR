@@ -1,0 +1,97 @@
+{
+  "schema": "DF-FR.EBR.FDIC.FUNDING-RISK.RETROSPECTIVE.V1",
+  "status": "PREREGISTERED_BEFORE_ACTUAL_COHORT_READ",
+  "question": "Do banks with high initial estimated uninsured deposit exposure relative to assets have a larger rise in the occurrence of domestic deposit-stock contraction during Q1 2023 relative to prior Q4, compared with low-exposure banks of similar initial asset-size and accounting capital rank?",
+  "scope": "Historical public quarterly bank regulatory stock data, not individual withdrawals, high-frequency runs, causality, financial asset returns, trading, OOS or formal qualification. No true investment or deployed strategy.",
+  "prior_evidence": [
+    {
+      "source": "https://www.fdic.gov/analysis/risk-review/2024-risk-review/2024-risk-review-section-3.pdf",
+      "use": "FDIC documented banking-sector deposit pressures; historical prior knowledge, not independently unseen."
+    },
+    {
+      "source": "https://www.fdic.gov/center-financial-research/tracing-bank-runs-real-time.pdf",
+      "use": "Paper using non-public granular payment data motivates mechanism only; public quarterly deposit stocks cannot reproduce bank runs or its data."
+    },
+    {
+      "source": "https://www.fdic.gov/analysis/academic-challenge/assets/files/2023/ac-faq-22-23.pdf",
+      "use": "FDIC CERT institutional identity over time and publicly available government data for research."
+    }
+  ],
+  "exposure_disclosure": "A metadata-only web search for REPDTE inadvertently returned third-party archived single-bank financial excerpts alongside search results; no individual numbers or names were used in research design, cohort, thresholds or method, no new source data fetched from those pages. The broad historical crisis and related literature are already known. This preregisters a retrospective data analysis, not an independently unseen OOS experiment.",
+  "nonduplicate": "URA187 and prior NPORT fund flows related reported fund flows to later fund returns; FDIC balance-sheet funding fragility in an acute bank-specific liquidity environment is different. Prior CMT/bill/TIPS and CFTC/FX are different data mechanisms. NY Fed reference-rates route HOLD, no source replacement or avoidance of terms.",
+  "source": {
+    "dataset": "Federal Deposit Insurance Corporation (FDIC), Research Information System (RIS), BankFind financials",
+    "catalog": "https://catalog.data.gov/dataset/research-information-system-ris",
+    "rights": "PublicDomain1.0, public/unrestricted exact API distribution; source attribution required in project output, no private data release",
+    "docs": "https://api.fdic.gov/banks/docs/",
+    "schema": {
+      "financial_definitions": {
+        "url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "bytes": 616633,
+        "sha256": "b257457e4e821d6a0d9f88ffc4e6e0da80e4ccf67fa394cadb21587b50b23d59"
+      },
+      "swagger": {
+        "url": "https://api.fdic.gov/banks/docs/swagger.yaml",
+        "bytes": 34749,
+        "sha256": "854500ae68d77185a12fc9260e0bbc0194e3848df0e54086f828656ea508852b"
+      }
+    },
+    "api": {
+      "endpoint": "https://api.fdic.gov/banks/financials",
+      "format": "JSON; Accept application/json",
+      "query": {
+        "date_labels": [
+          "20220930",
+          "20221231",
+          "20230331"
+        ],
+        "filters": [
+          "(REPDTE:20220930 OR REPDTE:\"2022-09-30\")",
+          "(REPDTE:20221231 OR REPDTE:\"2022-12-31\")",
+          "(REPDTE:20230331 OR REPDTE:\"2023-03-31\")"
+        ],
+        "fields": [
+          "CERT,REPDTE,ASSET,DEPDOM,DEPUNINS,EQ",
+          "CERT,REPDTE,DEPDOM",
+          "CERT,REPDTE,DEPDOM"
+        ],
+        "sort_by": "CERT",
+        "sort_order": "ASC",
+        "offset": 0,
+        "limit": 10000
+      },
+      "acquisition": "Maximum one ordinary official request per exact historical quarter after fixed readback and controls. No new account/key/fee; no redirect/source substitution, retries, paging, or broad data. Use --print-fixed-queries in unprivileged source to construct exact URLs; actual capture by root with one GET each; stop on denial, missing or unexpected format. Save private mode0600 and pin actual byte SHA, capture receipt. Cap2MiB each, meta.total exact count below10000, strict ordered unique CERT and REPDTE identity, two explicit representations of same sole calendar date (REPDTE keyword format not documented; date OR uses official filter grammar), returned REPDTE exact YYYYMMDD or YYYY-MM-DD; optional echoed filters/fields only if actually present must match; metadata other fields not guessed; completeness requires explicit documented meta.total count, otherwise HOLD, optional ID if present must equal CERT_REPDTE. Accept only direct field object or nested data+optional score object with fixed fields, no other wrappers (exact nested form not documented; actual validation required). Financial fields absent/null explicitly missing; no current default query. No later-quarter asset, outcome, or surviving-bank filter."
+    },
+    "units": "FDIC reporting balances USD thousands; ASSET total assets (not off-balance sheet), EQ total equity capital, DEPDOM domestic-office deposits, DEPUNINS estimated uninsured deposits including domestic and insured US-territory branches. RC-O reporting requirement uses prior-year June30 $1bn asset rule; current initial $1bn is research scope, not equivalent legal threshold.",
+    "rc_o": "https://www.fdic.gov/resources/bankers/call-reports/crinst-031-041/2023/2023-09-rc-o.pdf",
+    "reporting_threshold": "https://www.fdic.gov/system/files/2024-07/fr-request-for-information-on-deposits_1.pdf",
+    "availability": "Current revised regulatory snapshots; historical original as-filed/vintage/first availability not verified. Q3 2022 initial labels precede Q1 event but cannot claim PIT. No direct estimates of bank withdrawals."
+  },
+  "initial": {
+    "only": "2022Q3",
+    "cohort": "CERT with Q3 total ASSET >= 1,000,000 thousand dollars; explicit nonnegative DEPUNINS, reported signed EQ, positive DEPDOM; missing/negative noncapital values count exclusions, zero estimated uninsured explicit accepted but not imputed. No future facts or legal reporting status inferred. Exposure = DEPUNINS/ASSET, not uninsured share of deposits or exact legal insurance coverage; capital proxy = EQ/ASSET not regulatory CET1 ratio.",
+    "minimum": 100,
+    "rank": "Sort admitted Q3 asset asc then CERT; deterministic cut floor(n/3) and floor(2n/3), three strata. Within each sort Q3 EQ/ASSET asc then CERT and floor(n/2), six strata. Record equal-valued adjacent boundaries, no outcome-based grouping. Within each stratum exact rational linear interpolation q25/q75 exposure; low strictly below q25/high strictly above q75, tied values stay middle; counts retained. Weight = stratum initial n / all initial admitted n. Private immutable CERT-level group lock with digest created before parsing Q4/Q1. No actual cohort selected before source capture."
+  },
+  "science": {
+    "ordinary": "2022Q3→Q4 domestic deposit-stock contraction indicator I(D4<D3)",
+    "stress": "2022Q4→2023Q1 contraction indicator I(D1<D4)",
+    "unit": "Occurrence indicator, not magnitude. y=I(D1<D4)−I(D4<D3) ∈{-1,0,1}. Each initial high/low tail has same complete three-quarter cohort for both periods, positive finite deposit balances. If Q4/Q1 record absent or deposit missing/invalid/nonpositive, count missing per date/reason; not zero, not asserted failure or merger. Institution CERT continuity is not proof of unchanged corporate perimeter; acquisitions/transfers can affect balances.",
+    "primary": "Six stratum contrasts mean(y_high)−mean(y_low), weighted by fixed initial stratum size. Material descriptive hypothesis point>=0.10 i.e. ten percentage points of contraction occurrence, not 10% money loss, and at least four of six positive contrasts. Every high/low tail complete >=5 and >=80% initial, initial>=100. If any stratum insufficient, HOLD_TAIL_COVERAGE; report all source/initial/tail coverage and available effects. No resample, group replacement, or relaxed threshold.",
+    "missing": "For each tail, missing y lies in [-1,1]; exact worst/best mean bounds with initial tail denominator, high−low bound subtract opposing endpoints and weight initial strata. If threshold passes but bound includes zero report MATERIAL_DESCRIPTIVE_MISSING_SENSITIVE; if bound lower>0 report MATERIAL_DESCRIPTIVE_AND_MISSING_ROBUST. These address missingness only, not causality/confounding. If primary point/positivity fails NOT_SUPPORTED_MATERIAL_DESCRIPTIVE, not proof absence of mechanism.",
+    "diagnostics": "Ordinary/stress decline fractions, median ordinary signed stock growth (Dnext−Dprev)/Dprev, not bounded and no missing bound. Symmetric contraction s=(Dprev−Dnext)/(Dprev+Dnext) ∈[-1,1] and stress−ordinary ∈[-2,2], tail contrast and missing range using [-2,+2] for each missing, not primary metric or threshold. Report layer heterogeneity, no p-values or OOS: common crisis quarter, institution links/dependencies, no parallel trends check; descriptive differences only.",
+    "limits": [
+      "Known historical event, no claim anticipation of 2023 run or replication of confidential payment dataset.",
+      "Quarterly balance stocks are not cash flows or deposit withdrawals, cannot identify merger/transfer/insolvency without separate source. No exclusion of losses based on outcomes, even if difficult to interpret.",
+      "Early period comparator not proof of parallel trends; size/capital rank controls limited, confounders remain; financial value/eligibility/strategy not established."
+    ]
+  },
+  "program": {
+    "fdic_funding_risk.py": {
+      "len": 14638,
+      "sha": "473ee736a6d87b074029322c99f344985604e76976b56ae7995fa25510cc3fc7"
+    }
+  },
+  "controls": "Artificial only, pre-run `python -B fdic_funding_risk.py --controls` 12 checks (source direct/nested shape and date encoding, missing, duplicate/date/total, size ties, exact quantile, six strata, stress contrast, symmetric bounds, binary missing bound, fixed queries). No network. `--print-fixed-queries` no network. Root after prereg and controls performs fixed three GETs no retries; science once `python -B fdic_funding_risk.py --execute-approved-offline <q3.json> <q4.json> <q1.json> <q3sha> <q4sha> <q1sha> <new empty0700 dir>`; local raw files0600, SHA pins before read, lock then future parse. On actual failure preserve HOLD, do not adjust method or data.",
+  "privacy": "Private raw and CERT-level lock not published, report only aggregate, source identity/hash, scope/attribution and code. No raw rows, identifiable institution names/IDs, private paths, actual strategy, real orders, fees, account, Stage A frozen evidence, or formal ESA."
+}
