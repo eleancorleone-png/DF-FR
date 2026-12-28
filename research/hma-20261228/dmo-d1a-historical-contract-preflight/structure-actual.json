@@ -1,0 +1,91 @@
+{
+  "actual_report_date": "2013-01-02",
+  "categories": {
+    "CONVENTIONAL": {
+      "blank_or_summary_rows": 2,
+      "current_next_ex_dividend_date_parsed_full_date": 38,
+      "current_next_ex_dividend_date_present": 38,
+      "dividend_dates_present": 38,
+      "first_issue_date_parsed_full_date": 38,
+      "first_issue_date_present": 38,
+      "nonrecord_first_column_rows": 4,
+      "redemption_date_parsed_full_date": 38,
+      "redemption_date_present": 38,
+      "unique_isin": 38,
+      "valid_identity_rows": 38
+    },
+    "INDEX_LINKED_3M": {
+      "current_next_ex_dividend_date_parsed_full_date": 16,
+      "current_next_ex_dividend_date_present": 16,
+      "dividend_dates_present": 16,
+      "first_issue_date_parsed_full_date": 16,
+      "first_issue_date_present": 16,
+      "redemption_date_parsed_full_date": 16,
+      "redemption_date_present": 16,
+      "unique_isin": 16,
+      "valid_identity_rows": 16
+    },
+    "INDEX_LINKED_8M": {
+      "blank_or_summary_rows": 2,
+      "current_next_ex_dividend_date_parsed_full_date": 6,
+      "current_next_ex_dividend_date_present": 6,
+      "dividend_dates_present": 6,
+      "first_issue_date_parsed_full_date": 6,
+      "first_issue_date_present": 6,
+      "redemption_date_parsed_full_date": 6,
+      "redemption_date_present": 6,
+      "unique_isin": 6,
+      "valid_identity_rows": 6
+    },
+    "RUMP": {
+      "blank_or_summary_rows": 3,
+      "current_next_ex_dividend_date_parsed_full_date": 8,
+      "current_next_ex_dividend_date_present": 8,
+      "dividend_dates_present": 8,
+      "first_issue_date_parsed_full_date": 8,
+      "first_issue_date_present": 8,
+      "nonISIN_text_or_other_rows": 1,
+      "nonrecord_first_column_rows": 1,
+      "redemption_date_parsed_full_date": 8,
+      "redemption_date_present": 8,
+      "unique_isin": 8,
+      "valid_identity_rows": 8
+    },
+    "UNDATED_NON_RUMP": {
+      "blank_or_summary_rows": 2,
+      "current_next_ex_dividend_date_parsed_full_date": 1,
+      "current_next_ex_dividend_date_present": 1,
+      "dividend_dates_present": 1,
+      "first_issue_date_parsed_full_date": 1,
+      "first_issue_date_present": 1,
+      "redemption_date_parsed_full_date": 1,
+      "redemption_date_present": 1,
+      "unique_isin": 1,
+      "valid_identity_rows": 1
+    }
+  },
+  "contract_return_status": "HOLD_COUPON_ISSUER_TERMS_EX_DIV_HISTORICAL_ENTITLEMENT",
+  "d1a_unmatched_reference": 0,
+  "duplicate_across_categories_or_rows": 0,
+  "raw_rows_output": 0,
+  "real_orders": 0,
+  "reference_all_D1A_matches": 69,
+  "reference_matches_by_explicit_category": {
+    "CONVENTIONAL": 38,
+    "INDEX_LINKED_3M": 16,
+    "INDEX_LINKED_8M": 6,
+    "RUMP": 8,
+    "UNDATED_NON_RUMP": 1
+  },
+  "reference_same_day_identity_rows": 241,
+  "reference_unmatched": 172,
+  "report_shape": [
+    97,
+    9
+  ],
+  "separate_coupon_numeric_column": false,
+  "sheet_count": 1,
+  "source_bytes": 32768,
+  "source_sha256": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+  "total_unique_d1a_isin": 69
+}
