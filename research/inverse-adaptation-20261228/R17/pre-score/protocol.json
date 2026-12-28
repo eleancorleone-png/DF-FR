@@ -1,0 +1,107 @@
+{
+  "id": "R17",
+  "status": "PRE_SCORE_FREEZE_US_ANNUAL_ONLY",
+  "research_question": "Does a fixed, causally lagged inflation-acceleration mapping provide material incremental annual stock/bond portfolio value over fixed 60/40 after identical hypothetical costs, and how much does opportunity, allocation bias, covariance, curvature and friction each explain?",
+  "source_contract": {
+    "status": "DUAL_SOURCE_STRUCTURAL_PREFLIGHT_FIXED_NO_NUMERIC_SCORING",
+    "JST_route": "HOLD_403; no retry; separate US-only question is not cross-country replication",
+    "source_qualification_commit": "11790fcb96581cea55ff370dd8047c24db56d427",
+    "source_parser": {
+      "path": "research/inverse-adaptation-20261228/R17/source-qualification/us-dual-source/source-parser.py",
+      "bytes": 4260,
+      "blob": "977dc14d6542adca3d98e11fafe6ef4db46df038",
+      "sha256": "04a6f6b9a8d91767f21531622e499e667268d86d991b1dc6edf268479987b7de"
+    },
+    "stock_bond": {
+      "attribution": "Aswath Damodaran, NYU Stern, Historical Returns on Stocks, Bonds and Bills",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+      "reuse_guide": "https://pages.stern.nyu.edu/adamodar/New_Home_Page/guide.html",
+      "bytes": 656121,
+      "sha256": "127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647",
+      "fields": "S&P 500 including dividends and US T. Bond (10-year) annual percentage fields; select only 1971–2020, divide by 100 using source Decimal, use exact Fraction.",
+      "scope": "Author allows research attribution/no resale; underlying original-series rights and vintage/PIT not verified; raw privately retained only, no redistribution."
+    },
+    "cpi": {
+      "attribution": "U.S. Bureau of Labor Statistics CPIAUCNS via FRED, Consumer Price Index for All Urban Consumers: All Items in U.S. City Average, not seasonally adjusted, 1982–84=100, Public Domain: Citation Requested",
+      "series": "https://fred.stlouisfed.org/series/CPIAUCNS",
+      "terms": "https://www.bls.gov/bls/linksite.htm",
+      "exact_source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=1967-01-01&coed=2018-12-01",
+      "bytes": 11683,
+      "sha256": "7dcdcd53d05d3b24f6a1fb348480969bff29dcca7d24cf0823785ee33be1e925",
+      "calendar": "624 monthly dates Jan1967–Dec2018; exact annual arithmetic mean of twelve positive index values, exact Fraction ratio mean[y]/mean[y−1]−1 for 1968–2018.",
+      "scope": "Historical data release and revision/PIT unknown; no fill, private processing. Neither source supplies real allocation/transaction costs."
+    },
+    "mapping": "Frozen integration wrapper verifies exact source and parser/engine SHA, assembles Fraction inflation and stock/bond values with exact year clocks. The monotonic inflation sign is equivalent to comparing CPI[t−2]*CPI[t−4] vs CPI[t−3]^2. No real numeric scoring before separate root release.",
+    "dates": "Fixed evaluation 1971–2020 inclusive. Source preflight metadata only; no original source-date claims or independent OOS."
+  },
+  "arms": {
+    "base": "60% stock,40% bond",
+    "acceleration": "Sign of log(1+inflation[t−2])−log(1+inflation[t−3]); exact monotonic Fraction comparison. Positive 80/20, negative 40/60, tie or unknown 60/40.",
+    "opposite": "Negated acceleration sign; same eligibility mask",
+    "masked_random": "SHA256(ASCII 'DF-FR/R17/US-ANNUAL/FIXED/20261228|YEAR'), low bit first digest byte: 1 => high, 0 => low; if acceleration sign zero then neutral. Same eligible mask, not optimized.",
+    "static_low": "40/60 every year",
+    "static_high": "80/20 every year",
+    "missing": "Missing CPI state abstains neutral; exact tie separately classified; invalid present CPI fails. Both investible return values must be lawful valid >=−1; every arm holds both; missing/invalid or nonpositive equity means entire experiment HOLD, no splicing or partial metrics."
+  },
+  "mechanism": {
+    "d": 0.2,
+    "formula": "w_stock=0.6+δS; x=stockTR−bondTR; arithmetic incremental return δE[Sx]=δE[S]E[x]+δCov_population(S,x). Exact Fraction both source returns and arithmetic moments; report allocation bias and covariance separately.",
+    "eligibility_mask": "A=1 iff both lagged inflation values available and sign nonzero; else A=0. Hindsight oracle δE[A|x|], best fixed direction constrained to same mask δ|E[Ax]|; flexible opportunity gap difference >=0. Bound applies only to sign arms with |S|<=A, not unmasked static allocations. Hindsight diagnostic, never realizable strategy or tuned selector.",
+    "log_decomposition": "gross log difference minus arithmetic gross difference = log curvature; net log difference = arithmetic difference + curvature + log fee-factor difference; verify each annual pairing, all costs."
+  },
+  "accounting": {
+    "source_commit": "b456018efd9c962202169856e8b7c4e114e29f59",
+    "kernel_blob": "b814a8eb4b3d44dd3f12fc86e7d1fbf591141140",
+    "reuse": "Exact generic step function only, no new Worker or dependency; strict caller checks two-vector length, finite values, positive weights, prior nonnegative drift, valid returns, gross equity and positive multiplicative fee.",
+    "fees_bp": [
+      0,
+      10,
+      25,
+      50
+    ],
+    "formula": "Annual rebalance at beginning, charge c times risk target−prior drift L1; initial full entry L1=1; no terminal liquidation. Multiply (1+gross)*(1−c*L1). Cumulative start-wealth fee cash proxy sums wealth before each annual step × c×L1; not total gross-vs-net terminal loss. All results gross research and hypothetical net proxy, no verified trading costs or investibility.",
+    "metrics": "Annual arithmetic/log mean gross and net, sample standard deviations (already annual), annual-close net drawdown, L1/year, start-wealth fee cash proxy, terminal wealth per unit. No risk equivalence or portfolio optimization claim."
+  },
+  "inference": {
+    "primary": "Acceleration minus base annual mean net log at 25bp; >=0.005 (50bp annual materiality) AND paired lower bound >0 to SUPPORT_SCOPED_DESCRIPTIVE, else NOT_SUPPORTED_SCOPED_DESCRIPTIVE. No selection, training, or multiple-study inference.",
+    "bootstrap": "Common circular 5-calendar-year blocks, 50-year fixed window, 10 starts each draw, 2000 draws Python random.Random(2026122817), linear 2.5/97.5 percentiles; shared across all arms/costs. Descriptive dependent historical interval only.",
+    "limitations": "Unknown vintage and inflation publication not fixed by t−2/t−3 lag; no independent OOS, fees/actual fills/risk equivalence, or ESA. No real account/funds/orders. Negative outcomes retained; no postoutcome tuning or extra variant."
+  },
+  "synthetic": {
+    "source_sha256": "5721b28e2fe369fe6ca16816bbbeef437738bee8d3c020fbb71423aa9ecaba99",
+    "control_source_sha256": "191752cfad1142b90ae2908a68326ff34fcbfc85076c1a0f684d076d51e1f6ab",
+    "actual_stdout_sha256": "0b69b7e39d96534dfb151e8cec958dfe0420b47bcea7a72d63c4e233898dd194",
+    "actual_checks": 21,
+    "failures": 0,
+    "exit": 0,
+    "actual_data_reads": 0,
+    "source_gets": 0,
+    "integration": {
+      "wrapper_bytes": 4686,
+      "wrapper_sha256": "9fd61fe042b011191d721c7d1bd8fccc4c5a89c1b8d522c5813e1853e7c7424b",
+      "actual_stdout_bytes": 124,
+      "actual_stdout_sha256": "9fabd6b66fdb7119e080a7917e27823fdc0d347c2048722ddb6ef04364afbc7d",
+      "actual_checks": 6,
+      "exit": 0,
+      "actual_data_reads": 0,
+      "scientific_score_runs": 0
+    }
+  },
+  "literature": [
+    {
+      "source": "Giacomini & White (2006), Tests of Conditional Predictive Ability",
+      "doi": "10.1111/j.1468-0262.2006.00718.x",
+      "scope": "Conditional evaluation concepts, not direct replication or evidence for sign."
+    },
+    {
+      "source": "Blackwell, Equivalent Comparisons of Experiments",
+      "url": "https://digicoll.lib.berkeley.edu/record/112749/files/math_s2_article-08.pdf",
+      "scope": "Information comparison framing, not proof of realizable hindsight value."
+    },
+    {
+      "source": "Campbell, Pflueger, Viceira (2014), NBER w20070",
+      "url": "https://www.nber.org/papers/w20070",
+      "scope": "Motivation for inflation and stock/bond co-movement; does not establish fixed expected sign or strategy guarantee."
+    }
+  ]
+}
