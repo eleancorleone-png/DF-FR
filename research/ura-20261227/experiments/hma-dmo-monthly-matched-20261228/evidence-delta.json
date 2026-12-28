@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA09-EBR06-DMO",
+  "base_assets": [
+    "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+    "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+    "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+  "new_source_result_ref": "git:blob:9ebe549c109cc2cad092522b1971c490989948d7",
+  "raw_result_sha256": "14d327b5f0f49fa57a159a38def90ba3a01e38e6ac33acd412a38b01c14f95f2",
+  "result_commit": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+  "disposition": "固定初始33券、46月实际43完整、242锁233完成、15未知leg造成3月整月缺失。独立八原件全量数值复算一致。5bp单侧假设H−Equal+1.3457bp/月 CI[.3714,2.2878]，低于预定5bp实质门槛，NOT_SUPPORTED；毛H/E正、25bp单侧两均负。真实含息与除息端点算术均复核，权益/支付分离（非实际现金）。",
+  "retained_gaps": [
+    "一套既有暴露相关市场历史、日期vintage未知、久期匹配不等同完整风险调整；参考dirty/权益proxy不是可成交NAV、资金成本/真实摩擦。",
+    "末三月未来coupon超日历范围未知，完整月可能非代表性；不得事后扩日历或降低门槛冒充原实验通过。",
+    "独立核验真实ex/cum算术不是实际付款或资格；不自动替代未来动态组合。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:856184dbd0cc0f49d4f0e68bf60d37abfaa8537b",
+  "new_asset_content_hash": "527328d5b9a4537125bc81354793184d529db13adcd58bbb9dff3bab161f6164"
+}

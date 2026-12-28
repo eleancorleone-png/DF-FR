@@ -415,6 +415,13 @@
       "evidence_file": "experiments/hma-frozen-carry-net-negative-20261228/evidence-delta.json",
       "evidence_sha256": "ea9a273e242cbabae33e67baeb00b1f6c95ffcc0420b9d2ccc5f7b10c5dcbe2d",
       "result_commit": "311e95107e2b11e43619505e50dd05360a6490da"
+    },
+    {
+      "asset_file": "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+      "asset_sha256": "e21cc074024b2355eb85e49278fba07e21206d231322508e3f8c4e698ffc8524",
+      "evidence_file": "experiments/hma-dmo-monthly-matched-20261228/evidence-delta.json",
+      "evidence_sha256": "1de441efb9d2627baea36fafcb4c6a267dd82484098f0736056da1f8216870b3",
+      "result_commit": "c652f7c5040e35a5fb3058c99f70e3483cf20d54"
     }
   ],
   "limits": [
