@@ -1,0 +1,10 @@
+# EBR03 / HMA — Fama-French July2024 fixed-vintage actual descriptive benchmark
+Owner授权 EBR 与 HMA。同一非商业学术统计，不是逐股复现、交易策略、独立OOS或资金收益。先固定协议及代码 [8c395f15](https://github.com/eleancorleone-png/DF-FR/tree/8c395f15c6be233a9d8a4333328fda0c89cda8e3/research/ebr-20261228/ebr03-fama-french-vintage)；作者[历史档案](https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/f-f_factors_archive.html)明确 July 2024 cut, Aug 2024 release，许可[Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html)明确允许学术式summary statistics/charts/figures，不允许数据再分发。实际一次 GET 200，12929B SHA0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06；无新费用，无账户/订单/冻结样本、无模型训练，原始数据只本地私存、不上传模型/库/GitHub。
+初次 /usr/bin/time 缺失，未启动评分；随后第一parser在重复月/年header断言，零评分。仅结构信号（header4/1184、月1177/年97），格式修补 [a484786b](https://github.com/eleancorleone-png/DF-FR/tree/a484786bcbb971530e7da52a7eb16dc36e0d16a8/research/ebr-20261228/ebr03-fama-french-vintage) 原固定结果前完成，允许末年表相同header而拒绝年表后月行；2新人工格式控制通过，原月窗口、统计、成本均未改。未重GET，实际一次评分成功，0.7342s壁钟、0.733356s CPU、15196KiB RSS；原数据连续192607–202407 1177月，三个预定窗口合733月。固定以原作者定义（[说明页](https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/f-f_factors.html)）的市场超额、规模SMB、价值HML，固定等权价差、现金超额0。数为每月bp；均为成分组合已构造历史回报、非可复制逐股价格或交易时点。不读冻结样本，不训练策略。
+|历史窗口(月数)|市场超额|SMB|HML|1/2 SMB+1/2 HML|等权扣25bp假设|等权扣50bp假设|
+|---|---:|---:|---:|---:|---:|---:|
+|1963-07至1992-12(354)|41.20|27.62|42.69|35.15|10.15|−14.85|
+|1993-01至2008-12(192)|32.69|12.94|42.36|27.65|2.65|−22.35|
+|2009-01至2024-07(187)|115.58|1.32|−11.70|−5.19|−30.19|−55.19|
+共同12月循环区块2000 draws：HML早期均值42.69区间[11.64,74.62]，之后[−12.86,112.49]和[−66.27,44.31]；等权[11.96,56.17]、[−7.63,64.96]、[−39.25,27.64]。等权减市场后期−120.77bp区间[−163.46,−67.46]。SMB与HML三段相关−.092,−.432,.117。弱化并非因成本才发生：后期原HML与混合毛均负，市场超额仍为正。早期25bp固定月扣减后等权均正但区间跨零；50bp均负；成本是纯敏感性，不是证券成交费、换手或借贷真实事实、不证明交易可获优势。一组月净均值不是长期独立科学资格。
+HMA意义：真实月度经济机制与人工120分钟尺度是不同研究对象；成熟外部因子长期也会失效，不能将所有失败归给1m生成器或成本。该固定历史快照不是每月实时可得数据；事前可得、底层股票成分、仓位、再平衡、转手和真实成本UNKNOWN。原数据许可不允许公开或再分发，未发任何逐月原始收益；私有长期备份若许可不明不外传。OSAP/SEC实际旧入口仍各HOLD，不能以此替代它们的实际证据。原版AlphaGen不具备已核实许可与同样的原输入数据，本实验仅外部经济机制的统计摘要锚，不是AlphaGen复现。下一次研究以真实合法时序/成本契约、独立可知的机制/持仓尺度为前提；不为强制正结果调参。独立冷核进行中。
