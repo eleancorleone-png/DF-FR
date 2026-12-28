@@ -1,0 +1,316 @@
+{
+  "actual_bytes": 380417219,
+  "display_size_mb": 362.79,
+  "economic_values_read": 0,
+  "full_science_status": "HOLD_PENDING_FIXED_SCIENCE_PROTOCOL",
+  "headers": {
+    "EXPLANATORY_NOTE.tsv": [
+      "ACCESSION_NUMBER",
+      "EXPLANATORY_NOTE_ID",
+      "ITEM_NO",
+      "EXPLANATORY_NOTE"
+    ],
+    "FUND_REPORTED_HOLDING.tsv": [
+      "ACCESSION_NUMBER",
+      "HOLDING_ID",
+      "ISSUER_NAME",
+      "ISSUER_LEI",
+      "ISSUER_TITLE",
+      "ISSUER_CUSIP",
+      "BALANCE",
+      "UNIT",
+      "OTHER_UNIT_DESC",
+      "CURRENCY_CODE",
+      "CURRENCY_VALUE",
+      "EXCHANGE_RATE",
+      "PERCENTAGE",
+      "PAYOFF_PROFILE",
+      "ASSET_CAT",
+      "OTHER_ASSET",
+      "ISSUER_TYPE",
+      "OTHER_ISSUER",
+      "INVESTMENT_COUNTRY",
+      "IS_RESTRICTED_SECURITY",
+      "FAIR_VALUE_LEVEL",
+      "DERIVATIVE_CAT"
+    ],
+    "FUND_REPORTED_INFO.tsv": [
+      "ACCESSION_NUMBER",
+      "SERIES_NAME",
+      "SERIES_ID",
+      "SERIES_LEI",
+      "TOTAL_ASSETS",
+      "TOTAL_LIABILITIES",
+      "NET_ASSETS",
+      "ASSETS_ATTRBT_TO_MISC_SECURITY",
+      "ASSETS_INVESTED",
+      "BORROWING_PAY_WITHIN_1YR",
+      "CTRLD_COMPANIES_PAY_WITHIN_1YR",
+      "OTHER_AFFILIA_PAY_WITHIN_1YR",
+      "OTHER_PAY_WITHIN_1YR",
+      "BORROWING_PAY_AFTER_1YR",
+      "CTRLD_COMPANIES_PAY_AFTER_1YR",
+      "OTHER_AFFILIA_PAY_AFTER_1YR",
+      "OTHER_PAY_AFTER_1YR",
+      "DELAYED_DELIVERY",
+      "STANDBY_COMMITMENT",
+      "LIQUIDATION_PREFERENCE",
+      "CASH_NOT_RPTD_IN_C_OR_D",
+      "CREDIT_SPREAD_3MON_INVEST",
+      "CREDIT_SPREAD_1YR_INVEST",
+      "CREDIT_SPREAD_5YR_INVEST",
+      "CREDIT_SPREAD_10YR_INVEST",
+      "CREDIT_SPREAD_30YR_INVEST",
+      "CREDIT_SPREAD_3MON_NONINVEST",
+      "CREDIT_SPREAD_1YR_NONINVEST",
+      "CREDIT_SPREAD_5YR_NONINVEST",
+      "CREDIT_SPREAD_10YR_NONINVEST",
+      "CREDIT_SPREAD_30YR_NONINVEST",
+      "IS_NON_CASH_COLLATERAL",
+      "NET_REALIZE_GAIN_NONDERIV_MON1",
+      "NET_UNREALIZE_AP_NONDERIV_MON1",
+      "NET_REALIZE_GAIN_NONDERIV_MON2",
+      "NET_UNREALIZE_AP_NONDERIV_MON2",
+      "NET_REALIZE_GAIN_NONDERIV_MON3",
+      "NET_UNREALIZE_AP_NONDERIV_MON3",
+      "SALES_FLOW_MON1",
+      "REINVESTMENT_FLOW_MON1",
+      "REDEMPTION_FLOW_MON1",
+      "SALES_FLOW_MON2",
+      "REINVESTMENT_FLOW_MON2",
+      "REDEMPTION_FLOW_MON2",
+      "SALES_FLOW_MON3",
+      "REINVESTMENT_FLOW_MON3",
+      "REDEMPTION_FLOW_MON3"
+    ],
+    "MONTHLY_TOTAL_RETURN.tsv": [
+      "ACCESSION_NUMBER",
+      "MONTHLY_TOTAL_RETURN_ID",
+      "CLASS_ID",
+      "MONTHLY_TOTAL_RETURN1",
+      "MONTHLY_TOTAL_RETURN2",
+      "MONTHLY_TOTAL_RETURN3"
+    ],
+    "REGISTRANT.tsv": [
+      "ACCESSION_NUMBER",
+      "CIK",
+      "REGISTRANT_NAME",
+      "FILE_NUM",
+      "LEI",
+      "ADDRESS1",
+      "ADDRESS2",
+      "CITY",
+      "STATE",
+      "COUNTRY",
+      "ZIP",
+      "PHONE"
+    ],
+    "SUBMISSION.tsv": [
+      "ACCESSION_NUMBER",
+      "FILING_DATE",
+      "FILE_NUM",
+      "SUB_TYPE",
+      "REPORT_ENDING_PERIOD",
+      "REPORT_DATE",
+      "IS_LAST_FILING"
+    ]
+  },
+  "member_count": 31,
+  "members": [
+    {
+      "bytes": 129058,
+      "compressed_bytes": 7760,
+      "crc32": 2027474133,
+      "name": "nport_metadata.json"
+    },
+    {
+      "bytes": 86528,
+      "compressed_bytes": 9461,
+      "crc32": 344711659,
+      "name": "nport_readme.htm"
+    },
+    {
+      "bytes": 835787,
+      "compressed_bytes": 57463,
+      "crc32": 1203666057,
+      "name": "SUBMISSION.tsv"
+    },
+    {
+      "bytes": 1895619,
+      "compressed_bytes": 410659,
+      "crc32": 3358062432,
+      "name": "REGISTRANT.tsv"
+    },
+    {
+      "bytes": 4018613,
+      "compressed_bytes": 1768134,
+      "crc32": 2308772690,
+      "name": "FUND_REPORTED_INFO.tsv"
+    },
+    {
+      "bytes": 1285724,
+      "compressed_bytes": 522918,
+      "crc32": 1506919255,
+      "name": "INTEREST_RATE_RISK.tsv"
+    },
+    {
+      "bytes": 2713062,
+      "compressed_bytes": 523897,
+      "crc32": 3322464004,
+      "name": "BORROWER.tsv"
+    },
+    {
+      "bytes": 93103,
+      "compressed_bytes": 31365,
+      "crc32": 41123918,
+      "name": "BORROW_AGGREGATE.tsv"
+    },
+    {
+      "bytes": 1814386,
+      "compressed_bytes": 598237,
+      "crc32": 3903196232,
+      "name": "MONTHLY_TOTAL_RETURN.tsv"
+    },
+    {
+      "bytes": 17427966,
+      "compressed_bytes": 1207730,
+      "crc32": 2170708594,
+      "name": "MONTHLY_RETURN_CAT_INSTRUMENT.tsv"
+    },
+    {
+      "bytes": 776436801,
+      "compressed_bytes": 246716873,
+      "crc32": 2962652565,
+      "name": "FUND_REPORTED_HOLDING.tsv"
+    },
+    {
+      "bytes": 204841982,
+      "compressed_bytes": 72907828,
+      "crc32": 2341866306,
+      "name": "IDENTIFIERS.tsv"
+    },
+    {
+      "bytes": 101442195,
+      "compressed_bytes": 23459566,
+      "crc32": 2393669757,
+      "name": "DEBT_SECURITY.tsv"
+    },
+    {
+      "bytes": 2046581,
+      "compressed_bytes": 401967,
+      "crc32": 2435833993,
+      "name": "DEBT_SECURITY_REF_INSTRUMENT.tsv"
+    },
+    {
+      "bytes": 376671,
+      "compressed_bytes": 125554,
+      "crc32": 1250745709,
+      "name": "CONVERTIBLE_SECURITY_CURRENCY.tsv"
+    },
+    {
+      "bytes": 472762,
+      "compressed_bytes": 70027,
+      "crc32": 1348554718,
+      "name": "REPURCHASE_AGREEMENT.tsv"
+    },
+    {
+      "bytes": 463268,
+      "compressed_bytes": 82437,
+      "crc32": 3508574014,
+      "name": "REPURCHASE_COUNTERPARTY.tsv"
+    },
+    {
+      "bytes": 547846,
+      "compressed_bytes": 207865,
+      "crc32": 904697037,
+      "name": "REPURCHASE_COLLATERAL.tsv"
+    },
+    {
+      "bytes": 50116478,
+      "compressed_bytes": 3537593,
+      "crc32": 3592695196,
+      "name": "DERIVATIVE_COUNTERPARTY.tsv"
+    },
+    {
+      "bytes": 1772360,
+      "compressed_bytes": 478993,
+      "crc32": 2864182014,
+      "name": "SWAPTION_OPTION_WARNT_DERIV.tsv"
+    },
+    {
+      "bytes": 1071915,
+      "compressed_bytes": 221344,
+      "crc32": 3069861390,
+      "name": "DESC_REF_INDEX_BASKET.tsv"
+    },
+    {
+      "bytes": 6900821,
+      "compressed_bytes": 2112453,
+      "crc32": 2873054129,
+      "name": "DESC_REF_INDEX_COMPONENT.tsv"
+    },
+    {
+      "bytes": 8833570,
+      "compressed_bytes": 2279986,
+      "crc32": 2210883604,
+      "name": "DESC_REF_OTHER.tsv"
+    },
+    {
+      "bytes": 1196780,
+      "compressed_bytes": 401511,
+      "crc32": 22613638,
+      "name": "FUT_FWD_NONFOREIGNCUR_CONTRACT.tsv"
+    },
+    {
+      "bytes": 4721950,
+      "compressed_bytes": 1725675,
+      "crc32": 3851667000,
+      "name": "FWD_FOREIGNCUR_CONTRACT_SWAP.tsv"
+    },
+    {
+      "bytes": 7334279,
+      "compressed_bytes": 1748570,
+      "crc32": 692264324,
+      "name": "NONFOREIGN_EXCHANGE_SWAP.tsv"
+    },
+    {
+      "bytes": 1907026,
+      "compressed_bytes": 446701,
+      "crc32": 2904535546,
+      "name": "FLOATING_RATE_RESET_TENOR.tsv"
+    },
+    {
+      "bytes": 16788,
+      "compressed_bytes": 5068,
+      "crc32": 3987051819,
+      "name": "OTHER_DERIV.tsv"
+    },
+    {
+      "bytes": 11789,
+      "compressed_bytes": 5227,
+      "crc32": 2288061235,
+      "name": "OTHER_DERIV_NOTIONAL_AMOUNT.tsv"
+    },
+    {
+      "bytes": 83935568,
+      "compressed_bytes": 18161573,
+      "crc32": 64184874,
+      "name": "SECURITIES_LENDING.tsv"
+    },
+    {
+      "bytes": 3139618,
+      "compressed_bytes": 178938,
+      "crc32": 924353147,
+      "name": "EXPLANATORY_NOTE.tsv"
+    }
+  ],
+  "method": "ordinary one fixed historical official page link download; no scripted contact or bypass",
+  "official_url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2021q3_nport.zip",
+  "raw_rows_public": 0,
+  "raw_rows_read": 0,
+  "real_orders": 0,
+  "sha256": "57900ea865f16f5fc717b0185ba7a73a0d0fb84a00441f9ccebdde0437c937a1",
+  "source_first_availability": "UNKNOWN_current_archive_as_filed_metadata_only",
+  "status": "PASS_SCOPED_ARCHIVE_AND_HEADER_ONLY",
+  "uncompressed_declared_bytes": 1287886894
+}
