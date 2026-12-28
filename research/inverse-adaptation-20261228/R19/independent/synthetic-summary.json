@@ -1,0 +1,299 @@
+{
+  "scope": "HAND_CONSTRUCTED_SYNTHETIC_ONLY",
+  "description": "Two markets, two lineages, four slots, one shared first slot. Fixture independently assembled from frozen public control specification; no primary implementation invoked. 24 literal/refusal assertions and internal arithmetic/input checks.",
+  "assertions": [
+    "sign Random pairs",
+    "sign Cover pairs",
+    "sign Random missing slates",
+    "sign dev negative",
+    "sign eval positive",
+    "sign reversals",
+    "sign dev exact",
+    "sign eval exact",
+    "sign common exact count",
+    "common unpaired",
+    "floor R",
+    "floor C",
+    "floor dev",
+    "floor eval",
+    "floor reversal",
+    "floor same",
+    "floor common",
+    "floor unpaired",
+    "target positive",
+    "reference positive",
+    "wrong grammar",
+    "common mismatch",
+    "wrong winner",
+    "wrong join"
+  ],
+  "actual": {
+    "slates": 8,
+    "offered": 32,
+    "contrasts": {
+      "sign_minus_vs_plus": {
+        "Random": {
+          "slates": 4,
+          "eligible_slates": 2,
+          "zero_pair_slates": 2,
+          "eligible_markets": 2,
+          "pairs": 4,
+          "unpaired_offered_variants": 8,
+          "dev_target_higher": 0,
+          "dev_reference_higher": 4,
+          "dev_ties": 0,
+          "eval_target_higher": 4,
+          "eval_reference_higher": 0,
+          "eval_ties": 0,
+          "reversal": 4,
+          "same_order": 0,
+          "tied_either": 0,
+          "dev_reference_eval_target": 4,
+          "dev_target_eval_reference": 0,
+          "target_positive_eval": 4,
+          "reference_positive_eval": 0,
+          "both_positive_eval": 0,
+          "neither_positive_eval": 0,
+          "pooled_dev_mean": "-1/10",
+          "pooled_eval_mean": "2/5",
+          "hierarchical_dev_mean": "-1/10",
+          "hierarchical_eval_mean": "2/5",
+          "per_market": [
+            {
+              "m": "M",
+              "eligible_slates": 1,
+              "pairs": 2,
+              "dev": "-1/10",
+              "test": "2/5"
+            },
+            {
+              "m": "N",
+              "eligible_slates": 1,
+              "pairs": 2,
+              "dev": "-1/10",
+              "test": "2/5"
+            }
+          ]
+        },
+        "Cover": {
+          "slates": 4,
+          "eligible_slates": 2,
+          "zero_pair_slates": 2,
+          "eligible_markets": 2,
+          "pairs": 2,
+          "unpaired_offered_variants": 12,
+          "dev_target_higher": 0,
+          "dev_reference_higher": 2,
+          "dev_ties": 0,
+          "eval_target_higher": 2,
+          "eval_reference_higher": 0,
+          "eval_ties": 0,
+          "reversal": 2,
+          "same_order": 0,
+          "tied_either": 0,
+          "dev_reference_eval_target": 2,
+          "dev_target_eval_reference": 0,
+          "target_positive_eval": 2,
+          "reference_positive_eval": 0,
+          "both_positive_eval": 0,
+          "neither_positive_eval": 0,
+          "pooled_dev_mean": "-1/10",
+          "pooled_eval_mean": "3/10",
+          "hierarchical_dev_mean": "-1/10",
+          "hierarchical_eval_mean": "3/10",
+          "per_market": [
+            {
+              "m": "M",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "3/10"
+            },
+            {
+              "m": "N",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "3/10"
+            }
+          ]
+        },
+        "common_exact_pairs": {
+          "slates": 4,
+          "eligible_slates": 2,
+          "zero_pair_slates": 2,
+          "eligible_markets": 2,
+          "pairs": 2,
+          "unpaired_offered_variants": null,
+          "dev_target_higher": 0,
+          "dev_reference_higher": 2,
+          "dev_ties": 0,
+          "eval_target_higher": 2,
+          "eval_reference_higher": 0,
+          "eval_ties": 0,
+          "reversal": 2,
+          "same_order": 0,
+          "tied_either": 0,
+          "dev_reference_eval_target": 2,
+          "dev_target_eval_reference": 0,
+          "target_positive_eval": 2,
+          "reference_positive_eval": 0,
+          "both_positive_eval": 0,
+          "neither_positive_eval": 0,
+          "pooled_dev_mean": "-1/10",
+          "pooled_eval_mean": "3/10",
+          "hierarchical_dev_mean": "-1/10",
+          "hierarchical_eval_mean": "3/10",
+          "per_market": [
+            {
+              "m": "M",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "3/10"
+            },
+            {
+              "m": "N",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "3/10"
+            }
+          ]
+        }
+      },
+      "floor_zero_vs_half": {
+        "Random": {
+          "slates": 4,
+          "eligible_slates": 2,
+          "zero_pair_slates": 2,
+          "eligible_markets": 2,
+          "pairs": 4,
+          "unpaired_offered_variants": 8,
+          "dev_target_higher": 0,
+          "dev_reference_higher": 4,
+          "dev_ties": 0,
+          "eval_target_higher": 2,
+          "eval_reference_higher": 2,
+          "eval_ties": 0,
+          "reversal": 2,
+          "same_order": 2,
+          "tied_either": 0,
+          "dev_reference_eval_target": 2,
+          "dev_target_eval_reference": 0,
+          "target_positive_eval": 2,
+          "reference_positive_eval": 2,
+          "both_positive_eval": 2,
+          "neither_positive_eval": 2,
+          "pooled_dev_mean": "-1/10",
+          "pooled_eval_mean": "0/1",
+          "hierarchical_dev_mean": "-1/10",
+          "hierarchical_eval_mean": "0/1",
+          "per_market": [
+            {
+              "m": "M",
+              "eligible_slates": 1,
+              "pairs": 2,
+              "dev": "-1/10",
+              "test": "0/1"
+            },
+            {
+              "m": "N",
+              "eligible_slates": 1,
+              "pairs": 2,
+              "dev": "-1/10",
+              "test": "0/1"
+            }
+          ]
+        },
+        "Cover": {
+          "slates": 4,
+          "eligible_slates": 2,
+          "zero_pair_slates": 2,
+          "eligible_markets": 2,
+          "pairs": 2,
+          "unpaired_offered_variants": 12,
+          "dev_target_higher": 0,
+          "dev_reference_higher": 2,
+          "dev_ties": 0,
+          "eval_target_higher": 2,
+          "eval_reference_higher": 0,
+          "eval_ties": 0,
+          "reversal": 2,
+          "same_order": 0,
+          "tied_either": 0,
+          "dev_reference_eval_target": 2,
+          "dev_target_eval_reference": 0,
+          "target_positive_eval": 0,
+          "reference_positive_eval": 0,
+          "both_positive_eval": 0,
+          "neither_positive_eval": 2,
+          "pooled_dev_mean": "-1/10",
+          "pooled_eval_mean": "1/10",
+          "hierarchical_dev_mean": "-1/10",
+          "hierarchical_eval_mean": "1/10",
+          "per_market": [
+            {
+              "m": "M",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "1/10"
+            },
+            {
+              "m": "N",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "1/10"
+            }
+          ]
+        },
+        "common_exact_pairs": {
+          "slates": 4,
+          "eligible_slates": 2,
+          "zero_pair_slates": 2,
+          "eligible_markets": 2,
+          "pairs": 2,
+          "unpaired_offered_variants": null,
+          "dev_target_higher": 0,
+          "dev_reference_higher": 2,
+          "dev_ties": 0,
+          "eval_target_higher": 2,
+          "eval_reference_higher": 0,
+          "eval_ties": 0,
+          "reversal": 2,
+          "same_order": 0,
+          "tied_either": 0,
+          "dev_reference_eval_target": 2,
+          "dev_target_eval_reference": 0,
+          "target_positive_eval": 0,
+          "reference_positive_eval": 0,
+          "both_positive_eval": 0,
+          "neither_positive_eval": 2,
+          "pooled_dev_mean": "-1/10",
+          "pooled_eval_mean": "1/10",
+          "hierarchical_dev_mean": "-1/10",
+          "hierarchical_eval_mean": "1/10",
+          "per_market": [
+            {
+              "m": "M",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "1/10"
+            },
+            {
+              "m": "N",
+              "eligible_slates": 1,
+              "pairs": 1,
+              "dev": "-1/10",
+              "test": "1/10"
+            }
+          ]
+        }
+      }
+    },
+    "checks": 1372
+  }
+}

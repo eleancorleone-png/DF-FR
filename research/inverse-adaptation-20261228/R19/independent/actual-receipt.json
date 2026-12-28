@@ -1,0 +1,498 @@
+{
+  "status": "PASS_SCOPED_FIXED_ARCHIVE_ONLY",
+  "pre_score": "8ebb1bfc8161e668ccf73dbd8de13da3784ae8ad",
+  "primary": {
+    "commit": "8bff3b1c221fcb4d4c35a25712e48ad229761ac4",
+    "path": "research/inverse-adaptation-20261228/R19/actual/result.json",
+    "sha256": "7d8cb77ac79a9bac9583890827e8828677b7bbda1585b60f56821e0e651c11ff",
+    "blob": "04416f82e662b8dcb54b8d256b8ac9652e22a17e"
+  },
+  "method": "Independent JavaScript function archived exactly as stored. Reuse R18 verified in-memory 42 CSV texts, re-hash all; grammar ordinal partner offsets 24 and 4 rather than grouping factor tuples; exact BigInt rational decimal differences, 3x3 ordering and 2x2 positive contingency count; hierarchical eligible pair/slate/market means; same original IEEE stable winner and common exact pair identity.",
+  "input": {
+    "R15_commit": "137807baf7add06c667b8f24826e287546bf9d5c",
+    "source_hash_checks": 42,
+    "source_files": [
+      {
+        "n": "rules.csv",
+        "sha": "8975e77a574a779040b5990b4530cc67a0af60bf",
+        "h": "f048b562d94419ca50d299f2c7c89ec95df8ce98f4c75fe6d93a8fd271d2dd9c",
+        "bytes": 6387,
+        "ok": true
+      },
+      {
+        "n": "jobs.csv",
+        "sha": "1370ed6f81a38d0dd85ca52fa67a7a2109b8a186",
+        "h": "9186ad9533b82101f85e6ebed0daffea838d7bb14b19027f2de78acb297d0e13",
+        "bytes": 105461,
+        "ok": true
+      },
+      {
+        "n": "candidates/AUD.csv",
+        "sha": "90e7d637fb44eb49b253736d9ada5cfab7f4628f",
+        "h": "a2717c74d7a992683154341bcbe76ff48538fb519a8542dd35be13abea2d28e5",
+        "bytes": 131138,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/AUD.csv",
+        "sha": "8a7ef19092838ff28c858659a379230220e24497",
+        "h": "69212e7250aa1be460b1b43dc1e6ab7ef6afe6df7101804fc1411b74b0188462",
+        "bytes": 79181,
+        "ok": true
+      },
+      {
+        "n": "candidates/BRL.csv",
+        "sha": "c6ed6219ae8ff29ed9d3409baa909d809b140f9b",
+        "h": "2d65898c7a0499bd53feaa84c3a860844e1a1b90ecfb95c86e23174d7b867815",
+        "bytes": 132285,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/BRL.csv",
+        "sha": "9e4d5ef55c9c980ada3c8b3f5a69eb2c01d39ec8",
+        "h": "bdc8d060eab920c07cf2ee131920b685b2f3aab145092b87124e5e44fdbd1b4d",
+        "bytes": 78962,
+        "ok": true
+      },
+      {
+        "n": "candidates/CAD.csv",
+        "sha": "b434b24922af55e7805aa34a94137acbddc86a64",
+        "h": "83c21c7839f38319d5d00728596dfc4c891c045b05868c283297b40047685fe2",
+        "bytes": 131614,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/CAD.csv",
+        "sha": "3faeabfca05d688226d9c346d8d8741a501e507f",
+        "h": "57482d716b5b2dd8913344d7ddedb55bde333ec221be2c5cd51f0b7852eb4dae",
+        "bytes": 79318,
+        "ok": true
+      },
+      {
+        "n": "candidates/CHF.csv",
+        "sha": "39b990f0641bc3cad500d1941e16e5c48d3a85a7",
+        "h": "6840da63e05debf999027f7dd8438f98bc3bfe18016581c61c71da5d878235d4",
+        "bytes": 131462,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/CHF.csv",
+        "sha": "e680d94d83c3a1f224d279fbeab81a78f06569a3",
+        "h": "e95d87bd1b22103c25fe300003a3c866c7e096a4c3995f63549b7927bd0abac7",
+        "bytes": 79898,
+        "ok": true
+      },
+      {
+        "n": "candidates/CNY.csv",
+        "sha": "e7dd1377780f3b97ff2688dd107d761487fffd1f",
+        "h": "5a8c2169833e203b9ebb27d1132175801aa5e3bb22ed55e3f8c945f6e47a14ce",
+        "bytes": 131828,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/CNY.csv",
+        "sha": "a15efa4f42bcd834976b3a27ee82017c590897f8",
+        "h": "370d02172741f6ff91fb451e4f513f6d67485ba96fb2cb406a79abafc10e3999",
+        "bytes": 80254,
+        "ok": true
+      },
+      {
+        "n": "candidates/DKK.csv",
+        "sha": "0f1eb7d0bae458bd21a38514049656e9479a4226",
+        "h": "c5c80cf89a029e71aaf087a4a87a80d73750b7d5d45fc91198e82858c8473fd0",
+        "bytes": 131764,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/DKK.csv",
+        "sha": "c2474d2fad49454c2fa7110bc02d27e6e4391a76",
+        "h": "30e0af2db658a10461498a6419d68f12a7a4689a74159e50320916a8ad67f1cd",
+        "bytes": 79681,
+        "ok": true
+      },
+      {
+        "n": "candidates/EUR.csv",
+        "sha": "99b4b0e6ecbad334e647325042105c7cda9857e7",
+        "h": "e416a3392bbc5f5703d82b3f71c3b5dae1ca4ccea4ce532b464d4d2daebb5427",
+        "bytes": 131754,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/EUR.csv",
+        "sha": "74963d49821a63ab39c87c265b33b54534406fe2",
+        "h": "dfdcafb3cbab3f0b04abaa32990a64b78ef61a87e902dbdfd6eadb67b4e2f266",
+        "bytes": 79691,
+        "ok": true
+      },
+      {
+        "n": "candidates/GBP.csv",
+        "sha": "de37e5c3f1dee4973b5f9bc7c52e811fb2ce4bab",
+        "h": "77b8bee8508eeffba584d3fbd9005283853b5a38597d77a00928769e41c1d67b",
+        "bytes": 132581,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/GBP.csv",
+        "sha": "e333879a125380e8caf46660f6dc695a39bc1e02",
+        "h": "a39fff0eb314c2f25ecf3ec61aab8bd8d462d2127175f8db6a53003bd6ca5f93",
+        "bytes": 79683,
+        "ok": true
+      },
+      {
+        "n": "candidates/HKD.csv",
+        "sha": "f82565d1a5acb6abddf6b74770208c4d1a5fa792",
+        "h": "5b7d39421dc36cf46b51a3446dd5c04ec1ac787352786e82df58463450fa9ff8",
+        "bytes": 134187,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/HKD.csv",
+        "sha": "565be0030b8968a5ecdcaf4770820f9d0fee009a",
+        "h": "69bc5dd2ce570755aaaf84344706a1363f5ef236f92eb4bac369ab766db2b6d3",
+        "bytes": 80390,
+        "ok": true
+      },
+      {
+        "n": "candidates/INR.csv",
+        "sha": "57fc7e7b2ed68ce7dce463f49e196c77c065f284",
+        "h": "b92ea94f07f8a2c87c318f0a8650a3bce7e4c3fa6f199782b4da52b39231b83a",
+        "bytes": 132975,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/INR.csv",
+        "sha": "b11f0c9b5327020ddec96d1df80d69849bb32298",
+        "h": "e99690dec7187be1220a2c0cf5e9e15d2d66dfc26d0d711c23ca1508e1643384",
+        "bytes": 79208,
+        "ok": true
+      },
+      {
+        "n": "candidates/JPY.csv",
+        "sha": "b38f8cdf911dcc1f68b913919f2a9f66641347c5",
+        "h": "a626b4bbb3592c7e486ae045c87a7fb5685fb2b11d9dc81cc5fe730509ec09dd",
+        "bytes": 132016,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/JPY.csv",
+        "sha": "99d5e212d7749a7098e65fbdd9985556a4a3c65a",
+        "h": "080dd0258c1356fcb20677b318977d5c32fcab0d3f8f102987cd199d9de6d0fc",
+        "bytes": 79104,
+        "ok": true
+      },
+      {
+        "n": "candidates/KRW.csv",
+        "sha": "d91c9d06a89828e170e4ae0f1d02ff5da52f4257",
+        "h": "eaccb22c93dfabbf2f49d822a14d2a549037284c40a4dc0f09dc8477fceb80b0",
+        "bytes": 132353,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/KRW.csv",
+        "sha": "705829f725dc33db68d71e3544f93779d678eb80",
+        "h": "94fb2b13b50e218623d3d0ecac1e67bcd5211795b2161b14f3b079ff48f8d89e",
+        "bytes": 79341,
+        "ok": true
+      },
+      {
+        "n": "candidates/MXN.csv",
+        "sha": "7c776b97974339099c03caf099982c20f6f0f2cb",
+        "h": "708e380886adfeb9f521929baee6ab6426d478d0bd091313aa44ed6ce99786c5",
+        "bytes": 132924,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/MXN.csv",
+        "sha": "8ad7bc620c34d0d83259d9c8b331fc3d4ae4e998",
+        "h": "1ba54478b640016a1c9021b4d31e8130b661097742a2de4cfd254a827b786829",
+        "bytes": 79275,
+        "ok": true
+      },
+      {
+        "n": "candidates/MYR.csv",
+        "sha": "a93a3c9242e66b0760e8e0c89390eb5e6a006730",
+        "h": "e8e0086961313eeb8f4f4463b7265db0d4a2e7069ab5276c5e01f84b36b09ed0",
+        "bytes": 132660,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/MYR.csv",
+        "sha": "6c578ea34fac686b0ec5c41b005d213948aac4b8",
+        "h": "e3c084e0c40ea9f51c99ab291e8380228cd2ead5ef46f38aafa11872868a185c",
+        "bytes": 80027,
+        "ok": true
+      },
+      {
+        "n": "candidates/NOK.csv",
+        "sha": "597c83f03fbb9624c9421b894ae2faba017a4bfe",
+        "h": "16b79e17d3feeea306cc74b28a84cfb1d15a63ae71e0c64a97becae09f54858f",
+        "bytes": 131592,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/NOK.csv",
+        "sha": "0555a67bb8c0169ec376a78d6ab37f29bfe2ff43",
+        "h": "366fb49352960e40c5ad4d5faee56a89b767450156acfb467ea334e9ce81639c",
+        "bytes": 79282,
+        "ok": true
+      },
+      {
+        "n": "candidates/NZD.csv",
+        "sha": "ceec3e09a5b1ff9537a45c5e409be2657e312cb0",
+        "h": "ceaca5d5cb6c3b00038968220e8922d7f6df381c7c7bf4ef1945804ac639f71d",
+        "bytes": 131665,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/NZD.csv",
+        "sha": "2b0c046eb06b2b94b2ced2235429eef2660b652b",
+        "h": "c0067b4a89100586d4e1f5f989ac441804fed0b77a789160cf2a793c4d6fe228",
+        "bytes": 79378,
+        "ok": true
+      },
+      {
+        "n": "candidates/SEK.csv",
+        "sha": "6290c8957d510e92cfdd857e3c781b9202ddfbb9",
+        "h": "212e4dbe53682527b485f31a2964f18f357ad0d8070333b70a225154fceead2d",
+        "bytes": 131534,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/SEK.csv",
+        "sha": "ec3aa32c39b056bb34480f88cfbe69b9d9ade74b",
+        "h": "afdeedabde70d17e3d8ab4f4af86308498900f20b04c3b7002fcc56df7e4d7e4",
+        "bytes": 79422,
+        "ok": true
+      },
+      {
+        "n": "candidates/SGD.csv",
+        "sha": "c76864333ea4046a2eee5b4b36595a35868e789f",
+        "h": "d66d0099f1dce9b8155b74e641a520d6e4e9ff430d754fa160d88f81cd9ff01e",
+        "bytes": 132256,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/SGD.csv",
+        "sha": "912dd3182945c8e415379e2b0fd422706d719b3a",
+        "h": "ce94a331f651aba82c77b239c438781a52bd156960d4180c2dca58aadc12f640",
+        "bytes": 80027,
+        "ok": true
+      },
+      {
+        "n": "candidates/THB.csv",
+        "sha": "ad3e7377efc0c10d3f5a8e6bdfbb92cdb41e7fb8",
+        "h": "b32975fa5139cf4f91e2ce35ab0d863ac6ea233668db936e7d353e29d5187b37",
+        "bytes": 131959,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/THB.csv",
+        "sha": "ae0acd15635cb4991b02bd84a1a35289101c8cd9",
+        "h": "8ed06f830311f6598de763def5575295cbc588f5c5d65436eb7f8071f8a489c5",
+        "bytes": 80278,
+        "ok": true
+      },
+      {
+        "n": "candidates/ZAR.csv",
+        "sha": "74aa33ebc5d919557bcd228f9a0060507dd20465",
+        "h": "d38764666ef4d452a975df4f59a308ac97c1a28b3882ad00b46026e1a289d6bb",
+        "bytes": 131775,
+        "ok": true
+      },
+      {
+        "n": "diagnosis/ZAR.csv",
+        "sha": "7e72de554036bf0498a6d6c763486aa7e2b2a02d",
+        "h": "b3b91e044f13ab2df90818ffe5840f275d391052bd66048dbe91f27bacb157e8",
+        "bytes": 79151,
+        "ok": true
+      }
+    ],
+    "R16_pair_blob_checks": 40,
+    "R16_receipt_blob": "49991a7f1a6cae9edd9c99ffbdc24db2294e326b"
+  },
+  "coverage": {
+    "markets": 20,
+    "slates": 640,
+    "offered_saved_candidates": 30720,
+    "independent_input_and_arithmetic_checks": 355891,
+    "aggregate_leaf_checks": 752,
+    "aggregate_leaf_discrepancies": 0,
+    "synthetic_checks": 1372,
+    "synthetic_literal_refusal_assertions": 24
+  },
+  "contrast_aggregate": {
+    "sign_minus_vs_plus": {
+      "Random": {
+        "slates": 320,
+        "eligible_slates": 310,
+        "zero_pair_slates": 10,
+        "eligible_markets": 20,
+        "pairs": 952,
+        "unpaired_offered_variants": 13456,
+        "dev_target_higher": 336,
+        "dev_reference_higher": 616,
+        "dev_ties": 0,
+        "eval_target_higher": 728,
+        "eval_reference_higher": 224,
+        "eval_ties": 0,
+        "reversal": 552,
+        "same_order": 400,
+        "tied_either": 0,
+        "dev_reference_eval_target": 472,
+        "dev_target_eval_reference": 80,
+        "target_positive_eval": 64,
+        "reference_positive_eval": 9,
+        "both_positive_eval": 2,
+        "neither_positive_eval": 881,
+        "pooled_dev_mean": "-29940320252266043/68000000000000000000",
+        "pooled_eval_mean": "480005042373317341/952000000000000000000",
+        "hierarchical_dev_mean": "-30527184819070041313/67200000000000000000000",
+        "hierarchical_eval_mean": "10837704367046225113/20160000000000000000000"
+      },
+      "Cover": {
+        "slates": 320,
+        "eligible_slates": 318,
+        "zero_pair_slates": 2,
+        "eligible_markets": 20,
+        "pairs": 1230,
+        "unpaired_offered_variants": 12900,
+        "dev_target_higher": 350,
+        "dev_reference_higher": 880,
+        "dev_ties": 0,
+        "eval_target_higher": 1037,
+        "eval_reference_higher": 193,
+        "eval_ties": 0,
+        "reversal": 837,
+        "same_order": 393,
+        "tied_either": 0,
+        "dev_reference_eval_target": 762,
+        "dev_target_eval_reference": 75,
+        "target_positive_eval": 129,
+        "reference_positive_eval": 41,
+        "both_positive_eval": 26,
+        "neither_positive_eval": 1086,
+        "pooled_dev_mean": "-4651752076534983013/6150000000000000000000",
+        "pooled_eval_mean": "2383750021240914283/3075000000000000000000",
+        "hierarchical_dev_mean": "-528704067614502907031/672000000000000000000000",
+        "hierarchical_eval_mean": "155984848343694756493/201600000000000000000000"
+      },
+      "common_exact_pairs": {
+        "slates": 320,
+        "eligible_slates": 248,
+        "zero_pair_slates": 72,
+        "eligible_markets": 20,
+        "pairs": 458,
+        "unpaired_offered_variants": null,
+        "dev_target_higher": 169,
+        "dev_reference_higher": 289,
+        "dev_ties": 0,
+        "eval_target_higher": 360,
+        "eval_reference_higher": 98,
+        "eval_ties": 0,
+        "reversal": 275,
+        "same_order": 183,
+        "tied_either": 0,
+        "dev_reference_eval_target": 233,
+        "dev_target_eval_reference": 42,
+        "target_positive_eval": 45,
+        "reference_positive_eval": 7,
+        "both_positive_eval": 2,
+        "neither_positive_eval": 408,
+        "pooled_dev_mean": "-90988856565991273/229000000000000000000",
+        "pooled_eval_mean": "13186309727721489/22900000000000000000",
+        "hierarchical_dev_mean": "-513290965428100556881/1601600000000000000000000",
+        "hierarchical_eval_mean": "225917128234832062447/393120000000000000000000"
+      }
+    },
+    "floor_zero_vs_half": {
+      "Random": {
+        "slates": 320,
+        "eligible_slates": 312,
+        "zero_pair_slates": 8,
+        "eligible_markets": 20,
+        "pairs": 966,
+        "unpaired_offered_variants": 13428,
+        "dev_target_higher": 157,
+        "dev_reference_higher": 809,
+        "dev_ties": 0,
+        "eval_target_higher": 754,
+        "eval_reference_higher": 212,
+        "eval_ties": 0,
+        "reversal": 663,
+        "same_order": 303,
+        "tied_either": 0,
+        "dev_reference_eval_target": 630,
+        "dev_target_eval_reference": 33,
+        "target_positive_eval": 55,
+        "reference_positive_eval": 13,
+        "both_positive_eval": 11,
+        "neither_positive_eval": 909,
+        "pooled_dev_mean": "-1524197411341403927/3220000000000000000000",
+        "pooled_eval_mean": "285362872817624701/966000000000000000000",
+        "hierarchical_dev_mean": "-1895017423611622211/4000000000000000000000",
+        "hierarchical_eval_mean": "59257446874897823177/201600000000000000000000"
+      },
+      "Cover": {
+        "slates": 320,
+        "eligible_slates": 319,
+        "zero_pair_slates": 1,
+        "eligible_markets": 20,
+        "pairs": 1313,
+        "unpaired_offered_variants": 12734,
+        "dev_target_higher": 266,
+        "dev_reference_higher": 1047,
+        "dev_ties": 0,
+        "eval_target_higher": 1049,
+        "eval_reference_higher": 264,
+        "eval_ties": 0,
+        "reversal": 881,
+        "same_order": 432,
+        "tied_either": 0,
+        "dev_reference_eval_target": 832,
+        "dev_target_eval_reference": 49,
+        "target_positive_eval": 166,
+        "reference_positive_eval": 46,
+        "both_positive_eval": 32,
+        "neither_positive_eval": 1133,
+        "pooled_dev_mean": "-432824502833725459/820625000000000000000",
+        "pooled_eval_mean": "44487580296943034099/131300000000000000000000",
+        "hierarchical_dev_mean": "-1059527672049121926073/2016000000000000000000000",
+        "hierarchical_eval_mean": "3392555319145186133587/10080000000000000000000000"
+      },
+      "common_exact_pairs": {
+        "slates": 320,
+        "eligible_slates": 250,
+        "zero_pair_slates": 70,
+        "eligible_markets": 20,
+        "pairs": 442,
+        "unpaired_offered_variants": null,
+        "dev_target_higher": 68,
+        "dev_reference_higher": 374,
+        "dev_ties": 0,
+        "eval_target_higher": 358,
+        "eval_reference_higher": 84,
+        "eval_ties": 0,
+        "reversal": 318,
+        "same_order": 124,
+        "tied_either": 0,
+        "dev_reference_eval_target": 304,
+        "dev_target_eval_reference": 14,
+        "target_positive_eval": 29,
+        "reference_positive_eval": 7,
+        "both_positive_eval": 5,
+        "neither_positive_eval": 411,
+        "pooled_dev_mean": "-2326811808599348631/4420000000000000000000",
+        "pooled_eval_mean": "139205393314820247/442000000000000000000",
+        "hierarchical_dev_mean": "-453510042626591598477/800800000000000000000000",
+        "hierarchical_eval_mean": "48765686363414545979/150150000000000000000000"
+      }
+    }
+  },
+  "source_sha256": "3eb759a4e03135d3d1ae395c49bbb97d4c60ceebb7ae7edc523a05138c84f22b",
+  "limitations": [
+    "Checks are not separate financial trials.",
+    "Only observed factor-matched variants of offered grammar rules; unseen/unoffered and behavior-dedup discarded candidates unavailable. Sign encodes activation direction, not a short position.",
+    "Common pairs are an overlap, not a third independent arm. Decimal value identity is numerical exact rational identity, not byte-spelling identity; input raw strings themselves pinned.",
+    "No inference, causal effect, risk equivalence, score rerun, external data/source-provider GET, raw market data or formal qualification."
+  ]
+}
