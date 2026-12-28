@@ -1,0 +1,42 @@
+{
+  "55": {
+    "repo": "eleancorleone-png/DF-FR",
+    "p": "research/hma-20261228/dmo-monthly-matched-holding/monthly-run-actual.json",
+    "ref": "02cb226436c5707a760fbea9e78c52300717ec2e"
+  },
+  "87": {
+    "repo": "eleancorleone-png/DF-FR",
+    "p": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2021/actual-aggregate.json",
+    "ref": "82ad72fa4dcf61fe8184851955bd81ebaa06aefa"
+  },
+  "94": {
+    "repo": "eleancorleone-png/DF-FR",
+    "p": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2023/actual-aggregate.json",
+    "ref": "2aecfba7cef9d8c16b89ef5041120418d15100d2"
+  },
+  "sp": {
+    "repo": "datasets/s-and-p-500",
+    "p": "data/data.csv",
+    "sha": "e30921fa83f63c44e0556100b75a2921607c02c4"
+  },
+  "macro": {
+    "repo": "statsmodels/statsmodels",
+    "p": "statsmodels/datasets/macrodata/macrodata.csv",
+    "sha": "25175f7f706edeabe68d9791da0700fb60c93dbe"
+  },
+  "btc": {
+    "repo": "coinmetrics/data",
+    "p": "csv/btc.csv",
+    "sha": "5e50f336d268e1f3a38e9885b5aaef36de529700"
+  },
+  "eth": {
+    "repo": "coinmetrics/data",
+    "p": "csv/eth.csv",
+    "sha": "d8e4f389b37626f432a923805e5cc5fa2ad5490b"
+  },
+  "ltc": {
+    "repo": "coinmetrics/data",
+    "p": "csv/ltc.csv",
+    "sha": "0b4a6a71889fdb16791afc82709c5a84114c7261"
+  }
+}
