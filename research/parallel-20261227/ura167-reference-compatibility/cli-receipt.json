@@ -1,0 +1,17 @@
+{
+  "runtime": "existing post3 installed read-only URI resolver",
+  "attempts": 1,
+  "selector": "URA-R02-1",
+  "exit": 2,
+  "elapsed_seconds": 0.12739655599997946,
+  "reason": "DELTA_BINDING",
+  "stdout_bytes": 0,
+  "stderr_bytes": 67,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "504dcf06564a42a833e327dfc8fc255c96d156493029e7a6443f9756b02e40d9",
+  "old_manifest_and_75_files_unchanged": true,
+  "new_manifest_and_103_files_unchanged": true,
+  "registry_or_task_admission": false,
+  "new_reference_cli_usage": "HOLD",
+  "additional_ID_queries": "NOT_RUN_PENDING_FIRST_ADMISSION"
+}

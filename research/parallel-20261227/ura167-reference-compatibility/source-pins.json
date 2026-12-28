@@ -1,0 +1,183 @@
+{
+  "schema": "URA167_FIXED_SOURCE_REFERENCE_1",
+  "old_manifest": {
+    "commit": "d4e8689",
+    "path": "research/ura-20261227/URA-LIVE-REFERENCE.json",
+    "sha256": "4f61a4a151603e185777da1d8e6fa6c23e2e60a528304df278734ae9b163cf0e",
+    "blob": "6910abfc902011eab1817ea3bf29f0e57877df1c",
+    "additive_count": 35
+  },
+  "new_manifest": {
+    "commit": "d237a5dc8a918fa055b21c63b8f70dfa0df4e2cf",
+    "path": "research/ura-20261227/URA-LIVE-REFERENCE.json",
+    "sha256": "b4e9dc87a2788ef003a315baaf06b222c2875b983d7d641be8869da07d27db30",
+    "blob": "03cc689918d988e79bccd63975e327b039257138",
+    "bytes": 22814,
+    "additive_count": 49
+  },
+  "comparison": {
+    "base_equal": true,
+    "prefix_35_entries_equal": true
+  },
+  "new_files": [
+    {
+      "path": "experiments/x06-sd-rca-e1-parent-objective-20261228/asset-delta.jsonl",
+      "sha256": "a1937d4cccbec9b76422ab8206b17032c68f7f843821d3dffb603cc3e7acf2ef",
+      "blob": "104a287b0ed24d59b2101e7126aaeed9b28d4a7e"
+    },
+    {
+      "path": "experiments/x06-sd-rca-e1-parent-objective-20261228/evidence-delta.json",
+      "sha256": "60c884689916be96380da98f4cd7012741886f6d1a81112513123d2629bc5da8",
+      "blob": "c8bd9f430f34b4d66a86ce2e714e25b0ea0d838d"
+    },
+    {
+      "path": "experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/asset-delta.jsonl",
+      "sha256": "2b4665f0263bc0fffdc622cf981a00b5df42fb9e0dee5d0dc6e8046441da0311",
+      "blob": "60c991fd649894bc2ea13534a5213685a3bb7dd9"
+    },
+    {
+      "path": "experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/evidence-delta.json",
+      "sha256": "4267abf5c9ccfb79ffa6c81b62da4078d47dad738969db5bfe1b658fbbaee5e8",
+      "blob": "ab0687a103d299c0d01c741ec3db20bd21798ba7"
+    },
+    {
+      "path": "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "sha256": "920e1535517f8bf84b15d216445a069293d2a621a8d9bfa6de37427306017e63",
+      "blob": "814831ac93c555a23e2ea653c62dcd736c140559"
+    },
+    {
+      "path": "experiments/ebr00-historical-transfer-20261228/evidence-delta.json",
+      "sha256": "9aa40bb21f219edcdca10d1177a76e8389fdfc9671269194be7185dc334b6606",
+      "blob": "202c1c4329b9f1bc9d93f37d7fbd329ed355fa93"
+    },
+    {
+      "path": "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+      "sha256": "810909770e59c3f5804b1f9514750090758cc98701dfeef209d196823ac2d1bb",
+      "blob": "23b0cc4227f9537c796248df04ee81c5c98a8af4"
+    },
+    {
+      "path": "experiments/ebr03-ff-vintage-20261228/evidence-delta.json",
+      "sha256": "b611fdae64de63a67a7eed5c7516de8e72636265da8cf6dc4a046d191b5c3ac0",
+      "blob": "2248cee9ad6dc6a237dbfd08ed32e438bcedb6f3"
+    },
+    {
+      "path": "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+      "sha256": "42e5af44f0031fbbf522b6025f95af74e036a7944b082d42b020f2a6f8358357",
+      "blob": "aa2e6022436cb9b43a7c64e736b8d0b8ed9321d3"
+    },
+    {
+      "path": "experiments/hma-initial-horizon-cost-20261228/evidence-delta.json",
+      "sha256": "25021385b25bf4374dc731c0f521545bea31f471090ba07e79b0bc43c9d13629",
+      "blob": "e8597ec6fb2f06b8739df7b790666a2fdfd72ce9"
+    },
+    {
+      "path": "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "sha256": "8c18aa013b035530d13f31a70f1aa5e71dea258a2f4b3db8e8e4f9f588541fb3",
+      "blob": "61e8ba0140a373838275a799cc80e5d1abf53b92"
+    },
+    {
+      "path": "experiments/ebr03-fed2021-aggregate-20261228/evidence-delta.json",
+      "sha256": "5a225c5f9d28151044c5ffe348031076e1c2299892e3952f8046e64d7bc1412d",
+      "blob": "8d5b30f170ffa241526a0a0e0ab1bda4d6f50d53"
+    },
+    {
+      "path": "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "sha256": "cb58c723321c8e616724ed665d4707693ed4ce5a99e13c344b1871c52657be63",
+      "blob": "f0cb5d584bca8c7bb63a45d9ec4a2549bc10c2e3"
+    },
+    {
+      "path": "experiments/ebr01-joint-factor-mechanism-20261228/evidence-delta.json",
+      "sha256": "f8a38e905fb0f7bf0a87ce5c02a4b43c60743c5f4284063ad820aba39b42b1b7",
+      "blob": "bcd33fd001035c5cf89d5b7642ddaf120fac4dd0"
+    },
+    {
+      "path": "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "sha256": "e4a14efd7da083adcab2bfba50908df2885886018bf24dbaaaab1293b57879de",
+      "blob": "b0d0fb71b411c48263b3b6564942fc92a77a167b"
+    },
+    {
+      "path": "experiments/ebr-external-component-contracts-20261228/evidence-delta.json",
+      "sha256": "ccce588d8c598576ab14cd6d46150c299bd53c77c04950fddc679e8df70001c6",
+      "blob": "01ea68be90fb475e76587b643687d21ffea00c1b"
+    },
+    {
+      "path": "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+      "sha256": "a7226b3888e40fc83819b2c885ecc491dfd524f43d5f99c4906a66530cbe2e09",
+      "blob": "4feb833a97100629cb4d9c9d9c1daf3c04e070f0"
+    },
+    {
+      "path": "experiments/ebr06-hma-cadence-20261228/evidence-delta.json",
+      "sha256": "0beb3374316f4c94181adbf22e7eb1b736808d27946962e7377bf7c505ce59d9",
+      "blob": "4843a2b897086dca1092e0bfc070c0c87fbb4abd"
+    },
+    {
+      "path": "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "sha256": "6dd4df809e7f0689024175e06acde5505238a38c8b499056a90b160c2e2af0e1",
+      "blob": "93a288e4f63e15dbed346e819bed16e68998edd5"
+    },
+    {
+      "path": "experiments/ebr11-hma-selection-20261228/evidence-delta.json",
+      "sha256": "0082cc32e3df4034509cfb97d047b43b3dc0f1e7fa6714e0ef74e7d209ca7026",
+      "blob": "f4853b397dc41328e849335585eb38647d07fa73"
+    },
+    {
+      "path": "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "sha256": "d95d8d7e544ccc748636c65c4aa3eb8224b5178751bdd127251cdd77c32b772c",
+      "blob": "06b6a4caa245bd8cc26f791a5da83da559b6b48f"
+    },
+    {
+      "path": "experiments/hma-horizon-taskstore-profile-20261228/evidence-delta.json",
+      "sha256": "ce0e0f962a51976a31de9d649da8cd1dbdf22466fc8a1adaa03c7f238981116d",
+      "blob": "26e8bb5bea685f56e814884baaee7321126474ee"
+    },
+    {
+      "path": "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "sha256": "5bc0f777a862c80554c7ac51f8485c82c4ed20166abd39368d6e5824ff942968",
+      "blob": "79fd4db7a0071990098b06c1f314cf0cb35cfc21"
+    },
+    {
+      "path": "experiments/ebr09-sec-published-summary-20261228/evidence-delta.json",
+      "sha256": "74fdf9c1f4a9911e496d6c495a115f21b3f60f6907968ae8d970807c9d37e4a3",
+      "blob": "8f72b569666ceacac85eda7c2d80e964285654d6"
+    },
+    {
+      "path": "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "sha256": "205d4b067d652de652142f2978e37a4ac41f7d59c482306bd5f6e3ad2520cb1e",
+      "blob": "8544a3dd18ddd3614d2f548e6cb8c8b0f93cce4d"
+    },
+    {
+      "path": "experiments/ebr12-intl-ff-20261228/evidence-delta.json",
+      "sha256": "dd059e6d2ff1a767d8dba2ac4fa4b45741bccd4080c19ab6d61365a46d6821ca",
+      "blob": "b98f0a8d47e78a0d9d1e60dd5e634cbaedb2b5e2"
+    },
+    {
+      "path": "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+      "sha256": "8e7febca4bc75ce5f7a7c82d5caf43ff2eb06d457e4fdedad7019110cd347264",
+      "blob": "ff059d24c899a39aebb0db84c4de179eb9799b6a"
+    },
+    {
+      "path": "experiments/hma-horizon-consumer-20261228/evidence-delta.json",
+      "sha256": "2175f6c4708abb9432a6f91040bbb0ab7fe738cf8f32aae3bfd9d85bcb12c774",
+      "blob": "1420cbfab94da3782849d5ae9781589b1a185de4"
+    }
+  ],
+  "installed_resolver": {
+    "package": "existing 0.5.14.post3",
+    "prior_install_receipt_commit": "e40f62703ad7a354598745af6107b5003e24897e",
+    "actual_installed_source_sha256": "57a94a3d591f1211a4fa29344bcc2257735adc7213bf10e206cf923aeae38be4",
+    "observed_max_deltas": 64,
+    "observed_source_guard_line_75": "need(e['schema']=='DF_FR_URA_EVIDENCE_DELTA_V1' and e['parent_ura_commit']==BASE_DELIVERY_COMMIT and e['experiment_id'] in pool and set(asset_docs)=={e['new_asset_id']},'DELTA_BINDING')",
+    "prior_source_commit": "0750f7c824ca52db31472ef0c85a44385f726d96",
+    "prior_source_is_not_current_installed_bytes": true
+  },
+  "actual_copy": {
+    "old_75_file_bytes": 822309,
+    "old_file_map_canonical_sha256": "33c96039775465da4a72acb649af37ce1dcb5201b6b0d016db3a225392f8406f",
+    "new_104_file_bytes": 926043,
+    "new_directory_mode": "0700",
+    "old_directory_write": false,
+    "new_private_path_not_uploaded": true
+  },
+  "scope": "RESEARCH_ONLY_NO_ESA",
+  "actual_status": "STRUCTURAL_PASS_EXISTING_RUNTIME_HOLD"
+}

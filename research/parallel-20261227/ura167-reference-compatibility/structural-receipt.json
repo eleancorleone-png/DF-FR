@@ -1,0 +1,105 @@
+{
+  "actual_runtime_read": "NOT_RUN",
+  "additive_assets": 49,
+  "base_assets": 118,
+  "base_experiment_groups": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10"
+  ],
+  "content_hash_checks": 167,
+  "file_hash_checks": 103,
+  "legacy_unsupported_experiment_bindings": [
+    {
+      "asset_id": "URA-EBR00-HISTORICAL-TRANSFER-20261228-1",
+      "experiment_id": "EBR00",
+      "position": 38
+    },
+    {
+      "asset_id": "URA-EBR03-FF-VINTAGE-20261228-1",
+      "experiment_id": "EBR03",
+      "position": 39
+    },
+    {
+      "asset_id": "URA-HMA-HORIZON-COST-20261228-1",
+      "experiment_id": "HMA",
+      "position": 40
+    },
+    {
+      "asset_id": "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+      "experiment_id": "EBR03",
+      "position": 41
+    },
+    {
+      "asset_id": "URA-EBR01-JOINT-FACTOR-MECHANISM-20261228-1",
+      "experiment_id": "EBR01",
+      "position": 42
+    },
+    {
+      "asset_id": "URA-EBR-EXTERNAL-COMPONENT-CONTRACTS-20261228-1",
+      "experiment_id": "EBR02/06",
+      "position": 43
+    },
+    {
+      "asset_id": "URA-EBR06-HMA-CADENCE-20261228-1",
+      "experiment_id": "EBR06/HMA",
+      "position": 44
+    },
+    {
+      "asset_id": "URA-EBR11-HMA07-SELECTION-20261228-1",
+      "experiment_id": "EBR11/HMA07",
+      "position": 45
+    },
+    {
+      "asset_id": "URA-HMA-HORIZON-PROFILE-TASKSTORE-20261228-1",
+      "experiment_id": "HMA01/02",
+      "position": 46
+    },
+    {
+      "asset_id": "URA-EBR09-SEC-PUBLISHED-COST-20261228-1",
+      "experiment_id": "EBR09/HMA04",
+      "position": 47
+    },
+    {
+      "asset_id": "URA-EBR12-INTERNATIONAL-FF-20261228-1",
+      "experiment_id": "EBR12/HMA",
+      "position": 48
+    },
+    {
+      "asset_id": "URA-HMA-HORIZON-WORKER-CONSUMPTION-20261228-1",
+      "experiment_id": "HMA02",
+      "position": 49
+    }
+  ],
+  "new_asset_ids": [
+    "URA-X06-SD-RCA-E1-20261228-1",
+    "URA-X06-SD-RCA-E2-20261228-1",
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1",
+    "URA-EBR03-FF-VINTAGE-20261228-1",
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+    "URA-EBR01-JOINT-FACTOR-MECHANISM-20261228-1",
+    "URA-EBR-EXTERNAL-COMPONENT-CONTRACTS-20261228-1",
+    "URA-EBR06-HMA-CADENCE-20261228-1",
+    "URA-EBR11-HMA07-SELECTION-20261228-1",
+    "URA-HMA-HORIZON-PROFILE-TASKSTORE-20261228-1",
+    "URA-EBR09-SEC-PUBLISHED-COST-20261228-1",
+    "URA-EBR12-INTERNATIONAL-FF-20261228-1",
+    "URA-HMA-HORIZON-WORKER-CONSUMPTION-20261228-1"
+  ],
+  "new_manifest_sha256": "b4e9dc87a2788ef003a315baaf06b222c2875b983d7d641be8869da07d27db30",
+  "new_reference_bytes": 926043,
+  "new_reference_files_including_manifest": 104,
+  "old_files_final_hash_checks": 75,
+  "old_manifest_sha256": "4f61a4a151603e185777da1d8e6fa6c23e2e60a528304df278734ae9b163cf0e",
+  "old_prefix_unchanged": true,
+  "scope": "RESEARCH_ONLY_NO_ESA",
+  "unique_assets": 167
+}
