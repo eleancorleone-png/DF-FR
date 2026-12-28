@@ -1,0 +1,132 @@
+{
+  "schema": "DF-FR.BINANCE.VISION.SEVEN_SPOT.R1.INDEPENDENT_LOCAL_COLD_REVIEW.v1",
+  "status": "PASS_SCOPED_INDEPENDENT_LOCAL",
+  "science_disposition": "NOT_SUPPORTED",
+  "scope": "Independent deterministic original-host offline read-only reconstruction of the existing fixed historical study. Not new capture, new research, strategy generation, deployment, prospective/OOS or qualification.",
+  "fixed_refs": {
+    "original": "1ab5c6295a2603c51e7d0dc42c0df0e58b4b9d5c",
+    "original_public_hold": "fcbecb958bd65fe15c1207b5e5b010ecb2d5513d",
+    "r1": "cb438b329af0d93c33ea24697c0fa665499fa5c4",
+    "independent_static": "87c907007e7186fbfe2995a86b4d4304a44edd7a",
+    "prior_actual": "edd77024d4b2ab0248b22bf3ce613e6749da90c9"
+  },
+  "local_actual": {
+    "authorized_ordinary_original_host": true,
+    "python": "3.12.3",
+    "actual_program_executions": 1,
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "initial_wrapper_attempt": "No cold program executed: the initial shell wrapper failed before opening its intended redirected logs; corrected wrapper executed once in new isolated private directory.",
+    "source_bytes": 20242,
+    "source_sha256": "47440bbde31e8882ddb489b9c288e3feab8cad22844f994c19f3fa1369c997a7",
+    "source_public": false,
+    "source_reason": "Exact executable source contains owner-local filesystem locations; retained privately without publishing. No public edited or parameterized replacement was executed.",
+    "stdout_bytes": 1884,
+    "stdout_sha256": "f0aa9778bb115aa380c9fc36c81d6abab70e95c84c3ee1a23f2234958aadb952",
+    "originals_writes": false,
+    "network_requests": 0,
+    "raw_rows_public": 0,
+    "real_orders": 0
+  },
+  "identities": {
+    "old_journal_sha256": "e69bf499119e5a63b8457183b3c3469e019b212f9b3214a69da7cbe73524d2b9",
+    "new_journal_sha256": "e29d4cf8780c3261e22ac045d7ef9522391b2d1e43717d0f234dae9abe290fba",
+    "old_raw_manifest_sha256": "302fa6f14d7d7fbfa3ed396a1c97fa45a2dddb01d14575f6e5bfcad4f2b3ea04",
+    "new_raw_manifest_sha256": "012f9255b038fa53d1dfc5177e5851883013fb7da528424ce672eb69151ae8f3",
+    "capture_original_source_sha256": "134709dedeb0807f8a553149494536d59234c9da5afdd9a9a65ba7806687069a",
+    "resume_source_sha256": "1e5beee47dda4417fabe1940266978f2fcdc07e9892938973d61a1fe35f1093d",
+    "science_source_sha256": "519ac7e9927d9e58164f49bfc8014aee59dc8c918c670357413d0b4a3e408ad7",
+    "protocol_sha256": "583ab22c81581b9513d21f050587375c1fca50e9ad2f9772c88783fd7585f72c",
+    "manifest": {
+      "bytes": 428165,
+      "sha256": "312ffd61ff3d9708eeb564e1c10fb21a5a01a42c47c620f501194b6bd7a80ee2"
+    },
+    "panel": {
+      "bytes": 1699431,
+      "sha256": "75f00f21c99e0b038a719059074124f4caed00cfd3ae7302170c847839b540dd"
+    },
+    "features": {
+      "bytes": 402937,
+      "sha256": "8dcd8e63bd07cc6d9ad293f9f34b30e218237da72adc68b554a5b827299f7b72"
+    },
+    "scores": {
+      "bytes": 263136,
+      "sha256": "78ffda20e311fbaa53480bcf63504f63c5299305c59219daf80397641c3fa557"
+    },
+    "targets": {
+      "bytes": 290148,
+      "sha256": "dedeefea066ae0ea2ed78bbba12132bd8e58a9aaf4543377968a2260abf98d20"
+    },
+    "science_aggregate": {
+      "bytes": 2663,
+      "sha256": "c3d96c6e2e90fab6b14648ee096b61d66117ccef5c2cd8fc76e29a44a5949f60"
+    }
+  },
+  "checks": {
+    "archive_row_bound": 471,
+    "bootstrap_available": 2000,
+    "capture_aggregate": 28,
+    "day_unique": 14301,
+    "directory_mode": 9,
+    "eval_gate": 1,
+    "feature_lock": 27669,
+    "fit_coverage": 2,
+    "fit_rank": 9,
+    "frozen_primary_disposition": 1,
+    "initial_meta": 7,
+    "journal_canonical": 942,
+    "journal_count": 2,
+    "journal_identity": 942,
+    "journal_pin": 4,
+    "journal_receipt": 942,
+    "journal_serial": 942,
+    "journal_time": 1884,
+    "journal_unique": 942,
+    "json_canonical": 7,
+    "json_duplicate": 58608,
+    "locked_eval_size": 1,
+    "manifest_exact": 1,
+    "no_replay": 1,
+    "official_checksum": 471,
+    "ordinary_account": 1,
+    "panel_exact": 1,
+    "private_file_mode": 955,
+    "raw_set": 2,
+    "raw_set_pin": 2,
+    "read_length": 955,
+    "receipt_physical": 942,
+    "row_econ_contract": 14304,
+    "row_shape": 14304,
+    "row_time": 14304,
+    "science_pin": 1,
+    "scientific_aggregate": 81,
+    "score_independent": 17095,
+    "slot_count": 1,
+    "source_pin": 4,
+    "target_ledger": 18463,
+    "train_gate": 1,
+    "zip_crc": 471,
+    "zip_shape": 471
+  },
+  "total_checks": 192545,
+  "total_mismatches": 0,
+  "method": {
+    "capture": "Re-enumerated 471 fixed monthly slots and independently read 229+242 archives plus their checksums, verified receipt sequences, unique and disjoint request identities, recorded serial timing, canonical journal entries, exact local file sizes and hashes, ZIP/CRC, complete day-grid and existing event exclusions. Rebuilt manifest and panel exactly, including original immutable prefix. No network or capture/science entrypoint invocation.",
+    "science": "Rebuilt weekly feature cohort and ranks using pairwise counts rather than sorted tie grouping; independently reconstructed fixed eight-day label windows; weighted normal equations solved using exact Fraction Gauss-Jordan rather than the original binary64 elimination. Score-lock values compared with the independent solve; immutable stored scores were subsequently used for evaluation ranking, preserving the original locked floating-point tie decisions instead of redefining ties on the cold solver's rounding. Independently rebuilt paired block-resampling stream and fixed primary disposition, secondary and reference diagnostics, and entire aggregate against fixed identity.",
+    "numeric_comparison": {
+      "relative_tolerance": 2e-11,
+      "absolute_tolerance": 2e-12,
+      "integer_and_text_exact": true,
+      "manifest_and_panel_structural_exact": true,
+      "scope": "No tolerances used to change primary decision. Frozen NOT_SUPPORTED reproduced from actual locked scores and independent target/statistics reconstruction."
+    },
+    "checks_note": "Counts enumerate programmatic integrity, structure and numeric comparisons, not independent observations or evidence of economic significance."
+  },
+  "limits": [
+    "Original pre-repair capture HOLD is retained as history. R1 repaired the specific predefined partial-day exclusion without relaxing any retained-day contract.",
+    "Historical revised source archives and finite fixed cohort; first historical publication timing and actual tradability are not proved. No causal, prospective, independent market OOS or formal ESA claim. Cost diagnostics remain hypothetical only.",
+    "Official raw data, rows, scores, targets, features, fit parameters, source-derived economic values and owner-local filesystem paths remain private. The only disclosed content is program status, verification counters, non-economic integrity hashes and methodology.",
+    "No orders, account, real funds, fees, credentials, frozen sample access, new package install or modifications to originals."
+  ],
+  "source_attribution": "Binance Vision Official Public Dataset https://data.binance.vision/ ; CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ ; research metadata only, source raw and derived economic values not redistributed."
+}
