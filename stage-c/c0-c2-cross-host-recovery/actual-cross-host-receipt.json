@@ -1,0 +1,69 @@
+{
+  "schema": "DF-FR.C0.C2.CROSS_HOST.ACTUAL.v1",
+  "status": "PASS_SCOPED_ACTUAL_PENDING_COLD_REVIEW",
+  "candidate": "8e2fc9bcd78b1f25d9575efe8624f04f46446f57",
+  "actual_host": "Original authorized workstation, separate from source cloud; ordinary non-elevated WSL2, UID1000 and CP3.12.3 actual",
+  "normal_cold_start": true,
+  "source_cloud_prior": "e42467942f78be943d7966b3c49936d3391a9a84",
+  "actual_transfer": {
+    "provider": "Official private Library exact version materialization, authorized original WSL ext4 private staging",
+    "two_transfers": true,
+    "exact_bytes": true,
+    "xattrs_verified": true,
+    "zip_crc_verified": true,
+    "archive_member_counts": [
+      55,
+      87
+    ],
+    "archive_sha256": [
+      "3e02fc16ce425d6e5ea383c44bcfbe13f5710be8347d66e3c8b61ff777e78dac",
+      "0541196f459f9327add79b7771c5a30cfbbe2bc22b2c891eb8309f2551dd9a89"
+    ],
+    "selected_sha256": [
+      "dcca5d210a1b980768dc3745cf457e0ba9176b6d2977a51a84283ec419690283",
+      "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2"
+    ]
+  },
+  "actual_root_exit": 0,
+  "root_stdout_bytes": 6731,
+  "root_stdout_sha256": "137ab08c582b08377e77ab3fee82f52f9e1cdeecb336368586df61db84352112",
+  "root_stderr_bytes": 0,
+  "checks": 18,
+  "child_calls": 5,
+  "child_failures": 0,
+  "elapsed_seconds": 0.6527009709999945,
+  "new_venv_without_pip": true,
+  "existing_pip_metadata_three_pins_unchanged": true,
+  "prior_venv_full_byte_comparison": "NOT_RUN",
+  "installed_wheel_rebuilds": 0,
+  "new_dependencies": 0,
+  "source_modified": false,
+  "closed_copy_sha256": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+  "current": "EXPIRED_UNKNOWN_EMPTY",
+  "history_count": 3,
+  "pool_reserve_historical": [
+    78,
+    78,
+    78
+  ],
+  "unknown_reserve_historical": [
+    78,
+    26,
+    0
+  ],
+  "history_and_identity_stdout_match_prior": true,
+  "root_source_materialization_note": "First too-long Windows command rejected before executing; separate bounded writes created exact fixed script and official helper; no installation or data operation on that rejected command.",
+  "limits": {
+    "engineering_scope": "fixed artificial read-only evidence restore on distinct host",
+    "production_HA": "NOT_RUN",
+    "new_services": 0,
+    "old_lifecycle_reruns": 0,
+    "real_funds": false,
+    "real_orders": 0,
+    "real_execution_authorized": false,
+    "formal_C0": "NOT_ESTABLISHED",
+    "actual_C5_feedback": "NOT_RUN",
+    "no_frozen_data": true,
+    "no_new_fees": true
+  }
+}
