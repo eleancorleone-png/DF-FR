@@ -1,0 +1,55 @@
+{
+  "status": "PRE_DATA_ACQUISITION_PROTOCOL",
+  "study": "EBR-R Moreira-Muir gross formula parity, market excess factor only",
+  "paper": {
+    "doi": "10.1111/jofi.12513",
+    "published_author_pdf": "https://amoreira2.github.io/alan-moreira.github.io/VolPortfolios_published.pdf",
+    "table_I_market": {
+      "n": 1065,
+      "annualized_alpha_percent": 4.86,
+      "beta": 0.61,
+      "r2": 0.37
+    },
+    "scope": "Historical forensic comparison; paper's equation (2) writes 22 daily observations and demeaned sum of squares; variable actual calendar-month counts are an explicit proxy, not exact paper reproduction."
+  },
+  "reference": {
+    "repository": "MadalinST/ff-axi",
+    "commit": "c2b2ff336325782036f3f9d69bd12dc736d57fea",
+    "source": "src/ff_axi/moreira_muir.py",
+    "source_blob": "32437dff61b7fd8a9da09c37b979d4104c7c3b0d",
+    "license_blob": "9e45a7d38865c2b7fd158665b4a5c04aa02dd958",
+    "method_blob": "dd021f4e77be0a288b5f07394e5b307fda4c172b",
+    "scope": "Only selected functions adapted from MIT third-party implementation, not official authors' source, no Table I full parity claim. Their fixed convention was selected with different vintages; method documents many failures."
+  },
+  "source": {
+    "archive_metadata": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library_202412_archive.html",
+    "daily": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp_202412/F-F_Research_Data_Factors_daily_CSV.zip",
+    "monthly": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp_202412/F-F_Research_Data_Factors_CSV.zip",
+    "vintage": "December 2024 FIZ, not July2024 and not paper vintage",
+    "access": "Academic summary only. Both exact private source ZIPs must be pinned before parse (SHA and bytes from actual acquisition). No raw upload, Library transfer or AI ingestion. No new GET or data acquisition until root fixed commit. One direct GET per source, no retry, redirect or bypass; fail closed on unexpected bytes/format. Source first availability/revisions unknown."
+  },
+  "author_csv": {
+    "metadata": "https://tylersmuir.com/data.html",
+    "endpoint": "https://tylersmuir.com/data/VolManagedFactors.csv",
+    "status": "HOLD_NO_GET",
+    "reason": "Published link, no explicit data terms or original paper vintage verified. Not part of A/B."
+  },
+  "numpy": {
+    "version": "2.3.5",
+    "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+    "bytes": 16606086,
+    "metadata": "https://pypi.org/pypi/numpy/2.3.5/json",
+    "url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "scope": "Default and explicitly existing WSL venv NumPy unavailable. Official wheel metadata verified, x86_64 glibc2.39 CP3.12.3. Download after freeze only, verify wheel and license/metadata before isolated --no-index --no-deps install. Do not modify existing environments."
+  },
+  "method": {
+    "units": "Both input files native percentage excess return, no compounding monthly from daily.",
+    "months": "July1926-April2015 input, Aug1926-April2015 exact 1065 scored; preceding calendar month daily data only; unique dates, no fill, strict positive variance.",
+    "paper_sum": "Reference NumPy actual calendar centered sum of squares; independent exact Fraction centered sum. c ratio of matched 1065 sample std.",
+    "ff_axi_ddof1": "Reference NumPy calendar sample variance ddof1; independent Fraction sum/(n-1); c numerator 1066 raw monthly July1926-April2015 vs 1065 unscaled sample std; reference choice separate, not identical to centered sum for variable month counts.",
+    "parity": "Finite, per-month variance, c, managed return and aggregate moments/regression absolute+relative tolerance 1e-10. No selection by metrics; any failure HOLD. Gross only, ex-post c not investable. Aggregate arithmetic annualized mean/vol/Sharpe/alpha/beta/R2, no SE or confidence inference for this trial; no raw/individual values.",
+    "later": "Only after parity, separately preregister training normalization 1963-1999 and historical 2000-2019 evaluation, paper 1/10bp + sensitivity, leverage cap comparison. NOT_RUN now; no OOS/formal strategy."
+  },
+  "source_sha256": "9c73ae78c73d1cf0af9153826b8e53507e9d685cbc19887120460f5f67f5a677"
+}
