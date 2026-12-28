@@ -1,0 +1,381 @@
+{
+  "schema": "r07-independent-reuse/cold-review-v1",
+  "verdict": "PASS_SCOPED_EXPLORATORY_SYNTHETIC",
+  "original_report": {
+    "commit": "385c3b9a9132f9948718bf7ae105f2a795981874",
+    "path": "research/inverse-adaptation-20261228/R07-RESULT.md"
+  },
+  "original_zip": {
+    "bytes": 9008930,
+    "sha256": "65b4a283a3c5959ad870c44083848e2ef2a92d3186f36a679e225aa8055013e7",
+    "crc": "PASS",
+    "members": 5,
+    "private_not_redistributed": true
+  },
+  "independent_source": {
+    "len": 4415,
+    "sha": "bc91332312362375658c2a22b0e4357be8f5acecbe9948f4a2cf15f1cb3cfeef"
+  },
+  "actual_runtime": {
+    "exit_code": 0,
+    "wall_seconds": 2.290135627
+  },
+  "recomputed": {
+    "checks": {
+      "accept": 1500,
+      "argmax": 1500,
+      "common_raw": 500,
+      "common_residual": 500,
+      "confirm": 1500,
+      "coverage": 1,
+      "duplicate_score": 27960,
+      "finite_scores": 1500,
+      "identity": 1500,
+      "pair": 1500,
+      "proxy": 1500,
+      "selected_dev": 1500,
+      "shared_pool": 1500,
+      "summary": 90,
+      "t": 1500,
+      "test": 1500
+    },
+    "effective_budget": {
+      "fixed": [
+        20,
+        24.1,
+        27
+      ],
+      "learned": [
+        34,
+        39.88,
+        44
+      ],
+      "static": [
+        20,
+        24.1,
+        27
+      ]
+    },
+    "maxerr": 0,
+    "proxy_agreement": {
+      "hidden": [
+        0.5024624999999999,
+        0.5008499999999999,
+        0.5008250000000001
+      ],
+      "null": [
+        0.848525,
+        0.8493874999999997,
+        0.8511375
+      ],
+      "stable": [
+        0.848525,
+        0.8493874999999997,
+        0.8511375
+      ],
+      "visible": [
+        0.848525,
+        0.8493874999999997,
+        0.8511375
+      ],
+      "wrong": [
+        0.848525,
+        0.5009750000000001,
+        0.4984500000000001
+      ]
+    },
+    "source_members": {
+      "raw.npz": "e3bc91704940a015182e0444ca80a3fb9a67b17d0452539d3de90c28c2219270",
+      "rows.json": "eb877ba57ebeee63d6e43967601e298167cae71f2de282109cc5a65bf5c218db",
+      "run.py": "876eeb66e496c0bf07585ee8ce053c03f74edcbac5ee21e4c735100110930a81",
+      "summary.json": "d2c439322bd21ba6645f0b0256a70d0c2069e160b78b4633cf17a0e594b7edc0",
+      "traces.json": "23dd29b811457822d3e69c35b623c2ff1206e0f791916d1edf4d98d43dbb2654"
+    },
+    "total": 45551,
+    "truth": {
+      "hidden/fixed": {
+        "accepted": 2,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 0,
+        "pair_and_sign_correct": 1,
+        "pair_correct": 5
+      },
+      "hidden/learned": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 1,
+        "pair_and_sign_correct": 5,
+        "pair_correct": 7
+      },
+      "hidden/static": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 2,
+        "pair_and_sign_correct": 2,
+        "pair_correct": 4
+      },
+      "null/fixed": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 0,
+        "pair_and_sign_correct": 3,
+        "pair_correct": 6
+      },
+      "null/learned": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 1,
+        "pair_and_sign_correct": 6,
+        "pair_correct": 11
+      },
+      "null/static": {
+        "accepted": 0,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 1,
+        "pair_and_sign_correct": 1,
+        "pair_correct": 3
+      },
+      "stable/fixed": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 1,
+        "pair_and_sign_correct": 5,
+        "pair_correct": 7
+      },
+      "stable/learned": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 2,
+        "pair_and_sign_correct": 4,
+        "pair_correct": 9
+      },
+      "stable/static": {
+        "accepted": 74,
+        "accepted_pair_correct": 74,
+        "pair_and_proxy_and_sign": 74,
+        "pair_and_sign_correct": 74,
+        "pair_correct": 74
+      },
+      "visible/fixed": {
+        "accepted": 20,
+        "accepted_pair_correct": 20,
+        "pair_and_proxy_and_sign": 20,
+        "pair_and_sign_correct": 23,
+        "pair_correct": 24
+      },
+      "visible/learned": {
+        "accepted": 31,
+        "accepted_pair_correct": 29,
+        "pair_and_proxy_and_sign": 29,
+        "pair_and_sign_correct": 32,
+        "pair_correct": 38
+      },
+      "visible/static": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 2,
+        "pair_and_sign_correct": 2,
+        "pair_correct": 4
+      },
+      "wrong/fixed": {
+        "accepted": 0,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 20,
+        "pair_and_sign_correct": 23,
+        "pair_correct": 24
+      },
+      "wrong/learned": {
+        "accepted": 2,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 29,
+        "pair_and_sign_correct": 32,
+        "pair_correct": 38
+      },
+      "wrong/static": {
+        "accepted": 1,
+        "accepted_pair_correct": 0,
+        "pair_and_proxy_and_sign": 2,
+        "pair_and_sign_correct": 2,
+        "pair_correct": 4
+      }
+    }
+  },
+  "author_summary_recomputed_exact": {
+    "visible": {
+      "static": [
+        1,
+        4,
+        -0.08791669420266458,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "learned": [
+        31,
+        38,
+        6.184137368106478,
+        6.2720540623091425,
+        [
+          4.336232827487742,
+          8.301557286812708
+        ]
+      ],
+      "fixed": [
+        20,
+        24,
+        4.218942513923225,
+        4.306859208125889,
+        [
+          2.680172990664576,
+          6.101211605563634
+        ]
+      ]
+    },
+    "wrong": {
+      "static": [
+        1,
+        4,
+        -0.08791669420266458,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "learned": [
+        2,
+        38,
+        -0.0671777429529274,
+        0.020738951249737188,
+        [
+          -0.16155146082780839,
+          0.24375919859250686
+        ]
+      ],
+      "fixed": [
+        0,
+        24,
+        0,
+        0.08791669420266458,
+        [
+          0,
+          0.26375008260799376
+        ]
+      ]
+    },
+    "hidden": {
+      "static": [
+        1,
+        4,
+        -0.08791669420266458,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "learned": [
+        1,
+        7,
+        -0.026528407764572506,
+        0.06138828643809208,
+        [
+          -0.07958522329371752,
+          0.26375008260799376
+        ]
+      ],
+      "fixed": [
+        2,
+        5,
+        -0.023591948693531446,
+        0.06432474550913314,
+        [
+          -0.07077584608059434,
+          0.2696230007500759
+        ]
+      ]
+    },
+    "null": {
+      "static": [
+        0,
+        3,
+        0,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "learned": [
+        1,
+        11,
+        -0.036490884015486905,
+        -0.036490884015486905,
+        [
+          -0.10947265204646073,
+          0
+        ]
+      ],
+      "fixed": [
+        1,
+        6,
+        0.01375699757935532,
+        0.01375699757935532,
+        [
+          0,
+          0.04127099273806596
+        ]
+      ]
+    },
+    "stable": {
+      "static": [
+        74,
+        74,
+        21.504005002589935,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "learned": [
+        1,
+        9,
+        -0.0327408840154869,
+        -21.536745886605424,
+        [
+          -24.025685740462546,
+          -18.85485137217878
+        ]
+      ],
+      "fixed": [
+        1,
+        7,
+        -0.012621782338343013,
+        -21.516626784928278,
+        [
+          -24.014931632756763,
+          -18.82160977019923
+        ]
+      ]
+    }
+  },
+  "summary_columns": [
+    "accepted",
+    "pair_correct_ignoring_sign_proxy",
+    "test_bp_mean_cash_if_rejected",
+    "paired_delta_vs_static_bp",
+    "paired_seed_bootstrap_95pct_percentile"
+  ],
+  "limits": [
+    "Cold audit did not execute original run.py, regenerate DGPs, or rescore the 72,000 full development slots; selected development/confirmation and accepted test outcomes were recalculated from retained arrays; recorded all-slot argmax and duplicate-effective scores checked.",
+    "Effective budget differs: 48 nominal tuple draws per arm, static/fixed ignore candidate proxy index. Effective unique structural candidates are not necessarily distinct realized paths.",
+    "pair_correct ignores sign and proxy; pair_and_proxy_and_sign is index-level full planted match only meaningful for the appropriate visible state mechanism; null has no true predictive pair; fixed/static predicates are not general truth conditions in other worlds.",
+    "Five worlds share x/z/noise and common seed pools; paired bootstrap preserves within-seed contrast, not independent worlds or new data.",
+    "Externally supplied binary features/proxies, not autonomous discovery of feature or market state. Wrong proxy observed correlation disappears after development; stable mechanism favours static.",
+    "Exploratory synthetic not pre-registered, not financial efficacy, independent real-market OOS, ESA, or production. Position reset to zero at each segment start, no forced liquidation; costs artificial.",
+    "Original private ZIP and raw paths/rows are not published. No new market access or trading."
+  ]
+}
