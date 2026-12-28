@@ -1,0 +1,47 @@
+{
+  "admitted": 33,
+  "all_d1a": 69,
+  "all_reference": 241,
+  "checks": {
+    "accrued_vs_published": {
+      "fail": 0,
+      "max_abs_error": "2E-16",
+      "n": 33,
+      "pass": 33
+    },
+    "model_clean_plus_accrued_vs_dirty": {
+      "fail": 0,
+      "max_abs_error": "1E-14",
+      "n": 33,
+      "pass": 33
+    },
+    "published_clean_plus_accrued_vs_dirty": {
+      "fail": 0,
+      "max_abs_error": "1E-14",
+      "n": 33,
+      "pass": 33
+    }
+  },
+  "clean_two_decimals_pass": 33,
+  "cohort_conventional": 38,
+  "cum_ex": {
+    "cum": 33
+  },
+  "esa": false,
+  "exclusions": {
+    "first_coupon_regular_not_established": 5
+  },
+  "new_source_gets": 0,
+  "nonconventional_d1a_excluded": 31,
+  "outside_d1a_reference": 172,
+  "raw_rows_output": 0,
+  "real_orders": 0,
+  "reference_cob": "2013-01-02",
+  "reference_settlement": "2013-01-03",
+  "source_sha256": {
+    "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+    "reference": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58"
+  },
+  "status": "PASS_SCOPED_CONTRACT_ARITHMETIC",
+  "tolerance_gbp_per100": "0.000001"
+}
