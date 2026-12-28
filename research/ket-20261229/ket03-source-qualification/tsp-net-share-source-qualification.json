@@ -1,0 +1,49 @@
+{
+  "schema": "DF_FR_KET03_SOURCE_QUALIFICATION_V1",
+  "scope": "READ_ONLY_NEW_RESEARCH_SOURCE_NO_SCORE",
+  "as_of": "2026-12-29T00:47:41+08:00",
+  "prior_KET01": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+  "prior_KET02": "1b0db5f3603b0a03164669a6fbc62e152a28929b",
+  "candidate": "FRTIB TSP G/F/C/S/I actual net share-price histories (retirement plan funds, not owner-accessible tradable ETF or cash)",
+  "official_public_metadata": {
+    "source": "https://catalog.data.gov/dataset/share-price-data",
+    "identifier": "FRTIB-006:9901",
+    "accessLevel": "public",
+    "rights": "true",
+    "provider_plan": "https://www.frtib.gov/pdf/data/Open_Data_Plan_v4.0.pdf",
+    "use_scope": "public noncommercial research subject to source conditions; no explicit assumption of tradability or permission to use private accounts"
+  },
+  "economic_contract": {
+    "source": "https://www.govinfo.gov/content/pkg/CFR-2025-title5-vol3/xhtml/CFR-2025-title5-vol3-part1645.html",
+    "summary": "Net share prices incorporate fund income, gains and losses after underlying transaction and applicable administrative/management fees; posting-date share prices; four decimal truncation. No double deduction. G fund is special government securities fund, not ordinary cash.",
+    "timing_source": "https://www.govinfo.gov/content/pkg/CFR-2025-title5-vol3/xhtml/CFR-2025-title5-vol3-sec1601-32.html",
+    "timing": "Ordinary noon Eastern cutoff for transfer posting, actual posting not guaranteed; two unrestricted transfers/reallocations per account and calendar month, further moves only to G. Actual 2023-25 rule continuity and first price availability would require verification.",
+    "official_manual": "https://www.govinfo.gov/content/pkg/GOVMAN-2025-12-31/pdf/GOVMAN-2025-12-31.pdf#page=1556",
+    "date_range": "Government manual describes range retrieval; actual current interface and bounded response not verified"
+  },
+  "access_attempt": {
+    "url": "https://www.tsp.gov/fund-performance/share-price-history/",
+    "web_open": "internal tool inaccessible, no source data returned",
+    "native_browser": "transport closed before navigation",
+    "ordinary_public_HTTP_requests": 1,
+    "method": "standard urllib default UA, no redirects, ordinary authorized research environment; no account or bypass",
+    "http_status": 403,
+    "elapsed_seconds": 5.58,
+    "wrapper_exit": 0,
+    "observed_response": {
+      "status": 403,
+      "verdict": "HOLD_HTTP"
+    },
+    "interpretation": "Access denied, wrapper cleanly records rejection; no raw price read or download, no second endpoint or alternate UA"
+  },
+  "verdict": "HOLD_OFFICIAL_ACCESS_DENIED",
+  "source_availability_not_scientific_failure": true,
+  "raw_price_downloads": 0,
+  "market_scoring_runs": 0,
+  "formal_ESA": 0,
+  "real_orders": 0,
+  "owner_account_accessed": false,
+  "action": "Stop this source route; do not bypass 403 or acquire full unbounded data. Only revisit if new independent official access/explicit documented bounded route becomes available under permission, and first fix data/clock and economic protocol. Keep scope personal research, no account eligibility or actual order. Existing KET01/02 evidence independent. Other FX/commodity source qualifications in KET02 still HOLD.",
+  "source_data_frozen_access": false,
+  "new_fees": false
+}
