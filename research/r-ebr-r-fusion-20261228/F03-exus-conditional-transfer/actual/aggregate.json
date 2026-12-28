@@ -1,0 +1,1677 @@
+{
+  "local": {
+    "candidate_cost_metrics": {
+      "1:0:0": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "1:0:0.001": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "1:0:0.0025": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "1:0:0.005": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "1:1:0": {
+        "annual_net_log": -0.012551433790921551,
+        "annual_gross_log": -0.01255143379092152,
+        "annual_fee_log": -3.2005648131772096e-17,
+        "annual_L1": 0.2736500603641844,
+        "annual_vol": 0.20391506457468075,
+        "max_month_end_dd": -0.5303876581924325,
+        "terminal_wealth": 0.8820431176822233
+      },
+      "1:1:0.001": {
+        "annual_net_log": -0.012825288831362459,
+        "annual_gross_log": -0.01255143379092152,
+        "annual_fee_log": -0.0002738550404409378,
+        "annual_L1": 0.2736500603641844,
+        "annual_vol": 0.2039128743534713,
+        "max_month_end_dd": -0.5304625849260125,
+        "terminal_wealth": 0.8796309026393953
+      },
+      "1:1:0.0025": {
+        "annual_net_log": -0.013236842584820573,
+        "annual_gross_log": -0.01255143379092152,
+        "annual_fee_log": -0.0006854087938990506,
+        "annual_L1": 0.2736500603641844,
+        "annual_vol": 0.20391327587392344,
+        "max_month_end_dd": -0.5305749658446788,
+        "terminal_wealth": 0.8760181878738542
+      },
+      "1:1:0.005": {
+        "annual_net_log": -0.013924835549477849,
+        "annual_gross_log": -0.01255143379092152,
+        "annual_fee_log": -0.0013734017585563297,
+        "annual_L1": 0.2736500603641844,
+        "annual_vol": 0.203923776438442,
+        "max_month_end_dd": -0.5307622428912442,
+        "terminal_wealth": 0.8700119293814808
+      },
+      "1:2:0": {
+        "annual_net_log": 0.019707639097153905,
+        "annual_gross_log": 0.019707639097153888,
+        "annual_fee_log": 1.4772254600114998e-17,
+        "annual_L1": 0.27578983386937816,
+        "annual_vol": 0.16411324049821324,
+        "max_month_end_dd": -0.3864822910821406,
+        "terminal_wealth": 1.2178370689094749
+      },
+      "1:2:0.001": {
+        "annual_net_log": 0.019431645110199028,
+        "annual_gross_log": 0.019707639097153888,
+        "annual_fee_log": -0.000275993986954863,
+        "annual_L1": 0.27578983386937816,
+        "annual_vol": 0.1641343562451936,
+        "max_month_end_dd": -0.38661525355988324,
+        "terminal_wealth": 1.2144805458598984
+      },
+      "1:2:0.0025": {
+        "annual_net_log": 0.019016886039591133,
+        "annual_gross_log": 0.019707639097153888,
+        "annual_fee_log": -0.0006907530575627572,
+        "annual_L1": 0.27578983386937816,
+        "annual_vol": 0.16417048743406276,
+        "max_month_end_dd": -0.38681467364798017,
+        "terminal_wealth": 1.2094538092642089
+      },
+      "1:2:0.005": {
+        "annual_net_log": 0.018323559160834495,
+        "annual_gross_log": 0.019707639097153888,
+        "annual_fee_log": -0.0013840799363193908,
+        "annual_L1": 0.27578983386937816,
+        "annual_vol": 0.16424258389213367,
+        "max_month_end_dd": -0.3871469774520957,
+        "terminal_wealth": 1.2010973432058163
+      },
+      "1:3:0": {
+        "annual_net_log": 0.0432181688478743,
+        "annual_gross_log": 0.043218168847874286,
+        "annual_fee_log": 1.9927635930283573e-17,
+        "annual_L1": 0.22488789994572383,
+        "annual_vol": 0.1561147061947201,
+        "max_month_end_dd": -0.38510650765206755,
+        "terminal_wealth": 1.540615001730266
+      },
+      "1:3:0.001": {
+        "annual_net_log": 0.04299308015350993,
+        "annual_gross_log": 0.043218168847874286,
+        "annual_fee_log": -0.0002250886943643519,
+        "annual_L1": 0.22488789994572383,
+        "annual_vol": 0.1561448008752142,
+        "max_month_end_dd": -0.3851227967705948,
+        "terminal_wealth": 1.5371511513679343
+      },
+      "1:3:0.0025": {
+        "annual_net_log": 0.04265469161954471,
+        "annual_gross_log": 0.043218168847874286,
+        "annual_fee_log": -0.0005634772283295793,
+        "annual_L1": 0.22488789994572383,
+        "annual_vol": 0.15619454562430496,
+        "max_month_end_dd": -0.3851472304483855,
+        "terminal_wealth": 1.5319583989164827
+      },
+      "1:3:0.005": {
+        "annual_net_log": 0.0420886825772513,
+        "annual_gross_log": 0.043218168847874286,
+        "annual_fee_log": -0.001129486270622987,
+        "annual_L1": 0.22488789994572383,
+        "annual_vol": 0.15628971409819556,
+        "max_month_end_dd": -0.3851879532447039,
+        "terminal_wealth": 1.5233118690087903
+      },
+      "1:4:0": {
+        "annual_net_log": 0.05342160516661698,
+        "annual_gross_log": 0.0534216051666169,
+        "annual_fee_log": 8.761437755855362e-17,
+        "annual_L1": 0.2400820015554731,
+        "annual_vol": 0.15940132167248625,
+        "max_month_end_dd": -0.3509988814338387,
+        "terminal_wealth": 1.7061102155900085
+      },
+      "1:4:0.001": {
+        "annual_net_log": 0.05318132179894493,
+        "annual_gross_log": 0.0534216051666169,
+        "annual_fee_log": -0.00024028336767196947,
+        "annual_L1": 0.2400820015554731,
+        "annual_vol": 0.15942348593465108,
+        "max_month_end_dd": -0.35103585673851756,
+        "terminal_wealth": 1.7020156377725706
+      },
+      "1:4:0.0025": {
+        "annual_net_log": 0.052820139110897904,
+        "annual_gross_log": 0.0534216051666169,
+        "annual_fee_log": -0.0006014660557189927,
+        "annual_L1": 0.2400820015554731,
+        "annual_vol": 0.15946128863800985,
+        "max_month_end_dd": -0.35109131969553575,
+        "terminal_wealth": 1.695879340234095
+      },
+      "1:4:0.005": {
+        "annual_net_log": 0.05221613409279789,
+        "annual_gross_log": 0.0534216051666169,
+        "annual_fee_log": -0.0012054710738190098,
+        "annual_L1": 0.2400820015554731,
+        "annual_vol": 0.1595364333601607,
+        "max_month_end_dd": -0.3511837579572329,
+        "terminal_wealth": 1.6856670164395746
+      },
+      "1:5:0": {
+        "annual_net_log": 0.028067648842098575,
+        "annual_gross_log": 0.028067648842098565,
+        "annual_fee_log": 7.643625316022806e-18,
+        "annual_L1": 0.2674026115136394,
+        "annual_vol": 0.16533205785816016,
+        "max_month_end_dd": -0.4073502838538633,
+        "terminal_wealth": 1.3240251971595287
+      },
+      "1:5:0.001": {
+        "annual_net_log": 0.027800043145040886,
+        "annual_gross_log": 0.028067648842098565,
+        "annual_fee_log": -0.00026760569705767804,
+        "annual_L1": 0.2674026115136394,
+        "annual_vol": 0.16534564880807176,
+        "max_month_end_dd": -0.40741632397606486,
+        "terminal_wealth": 1.320486766933528
+      },
+      "1:5:0.0025": {
+        "annual_net_log": 0.027397870513882143,
+        "annual_gross_log": 0.028067648842098565,
+        "annual_fee_log": -0.0006697783282164216,
+        "annual_L1": 0.2674026115136394,
+        "annual_vol": 0.16537046741920366,
+        "max_month_end_dd": -0.40751538415936706,
+        "terminal_wealth": 1.315186795220294
+      },
+      "1:5:0.005": {
+        "annual_net_log": 0.026725531720209365,
+        "annual_gross_log": 0.028067648842098565,
+        "annual_fee_log": -0.0013421171218892043,
+        "annual_L1": 0.2674026115136394,
+        "annual_vol": 0.16542364470700419,
+        "max_month_end_dd": -0.4076804844648708,
+        "terminal_wealth": 1.3063739434952024
+      },
+      "4:0:0": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "4:0:0.001": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "4:0:0.0025": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "4:0:0.005": {
+        "annual_net_log": 0.01428884875342886,
+        "annual_gross_log": 0.014288848753428904,
+        "annual_fee_log": -4.3887148689497615e-17,
+        "annual_L1": 0.0,
+        "annual_vol": 0.0050550241253195845,
+        "max_month_end_dd": 0.0,
+        "terminal_wealth": 1.1536011535841277
+      },
+      "4:1:0": {
+        "annual_net_log": 0.04720038239011494,
+        "annual_gross_log": 0.047200382390114884,
+        "annual_fee_log": 6.097553018058477e-17,
+        "annual_L1": 0.23755791305832366,
+        "annual_vol": 0.15287985180922709,
+        "max_month_end_dd": -0.3523747730303417,
+        "terminal_wealth": 1.6032035142066128
+      },
+      "4:1:0.001": {
+        "annual_net_log": 0.04696262313822955,
+        "annual_gross_log": 0.047200382390114884,
+        "annual_fee_log": -0.00023775925188533213,
+        "annual_L1": 0.23755791305832366,
+        "annual_vol": 0.15289411195768532,
+        "max_month_end_dd": -0.3524330810205558,
+        "terminal_wealth": 1.5993962773474815
+      },
+      "4:1:0.0025": {
+        "annual_net_log": 0.04660522672615152,
+        "annual_gross_log": 0.047200382390114884,
+        "annual_fee_log": -0.0005951556639633613,
+        "annual_L1": 0.23755791305832366,
+        "annual_vol": 0.15292033925944198,
+        "max_month_end_dd": -0.35252053894675106,
+        "terminal_wealth": 1.5936902949990708
+      },
+      "4:1:0.005": {
+        "annual_net_log": 0.046007532440522685,
+        "annual_gross_log": 0.047200382390114884,
+        "annual_fee_log": -0.0011928499495921954,
+        "annual_L1": 0.23755791305832366,
+        "annual_vol": 0.15297694252715552,
+        "max_month_end_dd": -0.3526662913327362,
+        "terminal_wealth": 1.584193308919181
+      },
+      "4:2:0": {
+        "annual_net_log": 0.05516511234822635,
+        "annual_gross_log": 0.05516511234822642,
+        "annual_fee_log": -5.96202774649779e-17,
+        "annual_L1": 0.21910435584409202,
+        "annual_vol": 0.16971069819211085,
+        "max_month_end_dd": -0.361568106702039,
+        "terminal_wealth": 1.7361171965315292
+      },
+      "4:2:0.001": {
+        "annual_net_log": 0.05494580739113647,
+        "annual_gross_log": 0.05516511234822642,
+        "annual_fee_log": -0.0002193049570899446,
+        "annual_L1": 0.21910435584409202,
+        "annual_vol": 0.16973095478834105,
+        "max_month_end_dd": -0.36159587589095477,
+        "terminal_wealth": 1.7323139773070775
+      },
+      "4:2:0.0025": {
+        "annual_net_log": 0.05461609518755445,
+        "annual_gross_log": 0.05516511234822642,
+        "annual_fee_log": -0.000549017160671971,
+        "annual_L1": 0.21910435584409202,
+        "annual_vol": 0.16976565609829308,
+        "max_month_end_dd": -0.36163752854273024,
+        "terminal_wealth": 1.7266117323839976
+      },
+      "4:2:0.005": {
+        "annual_net_log": 0.05406454862821275,
+        "annual_gross_log": 0.05516511234822642,
+        "annual_fee_log": -0.001100563720013664,
+        "annual_L1": 0.21910435584409202,
+        "annual_vol": 0.169834993924437,
+        "max_month_end_dd": -0.36170694661142844,
+        "terminal_wealth": 1.7171148786406756
+      },
+      "4:3:0": {
+        "annual_net_log": 0.04143497954351753,
+        "annual_gross_log": 0.04143497954351749,
+        "annual_fee_log": 3.876564867721921e-17,
+        "annual_L1": 0.23498257856946342,
+        "annual_vol": 0.17311257336697197,
+        "max_month_end_dd": -0.3885297122363167,
+        "terminal_wealth": 1.5133864099664567
+      },
+      "4:3:0.001": {
+        "annual_net_log": 0.04119979554324816,
+        "annual_gross_log": 0.04143497954351749,
+        "annual_fee_log": -0.00023518400026933313,
+        "annual_L1": 0.23498257856946342,
+        "annual_vol": 0.17314905625037977,
+        "max_month_end_dd": -0.3885474866950105,
+        "terminal_wealth": 1.5098313493734548
+      },
+      "4:3:0.0025": {
+        "annual_net_log": 0.04084626169767286,
+        "annual_gross_log": 0.04143497954351749,
+        "annual_fee_log": -0.0005887178458446349,
+        "annual_L1": 0.23498257856946342,
+        "annual_vol": 0.1732078834753505,
+        "max_month_end_dd": -0.3885741482057219,
+        "terminal_wealth": 1.5045030088356557
+      },
+      "4:3:0.005": {
+        "annual_net_log": 0.040255004192967056,
+        "annual_gross_log": 0.04143497954351749,
+        "annual_fee_log": -0.0011799753505504404,
+        "annual_L1": 0.23498257856946342,
+        "annual_vol": 0.1733168572788609,
+        "max_month_end_dd": -0.388618583584028,
+        "terminal_wealth": 1.4956337677521148
+      },
+      "4:4:0": {
+        "annual_net_log": 0.043073078470039855,
+        "annual_gross_log": 0.043073078470039924,
+        "annual_fee_log": -6.709043043340302e-17,
+        "annual_L1": 0.2700319057573698,
+        "annual_vol": 0.19018503809519358,
+        "max_month_end_dd": -0.49023847664911935,
+        "terminal_wealth": 1.5383813384104024
+      },
+      "4:4:0.001": {
+        "annual_net_log": 0.042802840435327325,
+        "annual_gross_log": 0.043073078470039924,
+        "annual_fee_log": -0.000270238034712596,
+        "annual_L1": 0.2700319057573698,
+        "annual_vol": 0.1901963737632182,
+        "max_month_end_dd": -0.49027706743693533,
+        "terminal_wealth": 1.5342296591499127
+      },
+      "4:4:0.0025": {
+        "annual_net_log": 0.042396707877728694,
+        "annual_gross_log": 0.043073078470039924,
+        "annual_fee_log": -0.0006763705923112253,
+        "annual_L1": 0.2700319057573698,
+        "annual_vol": 0.1902173714186877,
+        "max_month_end_dd": -0.4903349509294991,
+        "terminal_wealth": 1.528011288956061
+      },
+      "4:4:0.005": {
+        "annual_net_log": 0.04171773871517438,
+        "annual_gross_log": 0.043073078470039924,
+        "annual_fee_log": -0.0013553397548655421,
+        "annual_L1": 0.2700319057573698,
+        "annual_vol": 0.19026301444514243,
+        "max_month_end_dd": -0.4904314162460086,
+        "terminal_wealth": 1.5176717045197614
+      },
+      "4:5:0": {
+        "annual_net_log": 0.04747433537796634,
+        "annual_gross_log": 0.04747433537796636,
+        "annual_fee_log": -2.3695238479670698e-17,
+        "annual_L1": 0.24807702381577557,
+        "annual_vol": 0.16531177709921532,
+        "max_month_end_dd": -0.39784182167575743,
+        "terminal_wealth": 1.6076015596729816
+      },
+      "4:5:0.001": {
+        "annual_net_log": 0.04722605645006951,
+        "annual_gross_log": 0.04747433537796636,
+        "annual_fee_log": -0.00024827892789684714,
+        "annual_L1": 0.24807702381577557,
+        "annual_vol": 0.1653317032404997,
+        "max_month_end_dd": -0.3978808213068987,
+        "terminal_wealth": 1.6036151744807354
+      },
+      "4:5:0.0025": {
+        "annual_net_log": 0.04685287840385497,
+        "annual_gross_log": 0.04747433537796636,
+        "annual_fee_log": -0.000621456974111384,
+        "annual_L1": 0.24807702381577557,
+        "annual_vol": 0.16536602930950034,
+        "max_month_end_dd": -0.39793931841955765,
+        "terminal_wealth": 1.59764198694805
+      },
+      "4:5:0.005": {
+        "annual_net_log": 0.046228875738787575,
+        "annual_gross_log": 0.04747433537796636,
+        "annual_fee_log": -0.0012454596391787873,
+        "annual_L1": 0.24807702381577557,
+        "annual_vol": 0.1654350625429199,
+        "max_month_end_dd": -0.3980368073831787,
+        "terminal_wealth": 1.5877036982125579
+      }
+    },
+    "budget_opportunity_diagnostics": {
+      "1:KNOWLEDGE:0": {
+        "expected_annual_net_log": 0.05129252886463298,
+        "oracle_all": 0.05342160516661698,
+        "oracle_minus_static": 0.025353956324518406,
+        "expected_offer_loss": 0.002021891438042187,
+        "expected_selection_loss": 0.00010718486394181407,
+        "expected_positive_selected_probability": 0.9802197802197803,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "9/455",
+          "1": "0",
+          "2": "0",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0": {
+        "expected_annual_net_log": 0.043498333658171406,
+        "oracle_all": 0.05342160516661698,
+        "oracle_minus_static": 0.025353956324518406,
+        "expected_offer_loss": 0.009020139784491406,
+        "expected_selection_loss": 0.0009031317239541741,
+        "expected_positive_selected_probability": 0.8333333333333333,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "1/6",
+          "1": "0",
+          "2": "0",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0": {
+        "expected_annual_net_log": 0.030600719766928866,
+        "oracle_all": 0.05342160516661698,
+        "oracle_minus_static": 0.025353956324518406,
+        "expected_offer_loss": 0.020118527617882378,
+        "expected_selection_loss": 0.0027023577818057368,
+        "expected_positive_selected_probability": 0.5012987012987012,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "192/385",
+          "1": "0",
+          "2": "0",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "1:KNOWLEDGE:0.001": {
+        "expected_annual_net_log": 0.051059016215493996,
+        "oracle_all": 0.05318132179894493,
+        "oracle_minus_static": 0.025381278653904042,
+        "expected_offer_loss": 0.0020205799412290988,
+        "expected_selection_loss": 0.00010172564222182748,
+        "expected_positive_selected_probability": 0.9802197802197803,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "9/455",
+          "1": "0",
+          "2": "0",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0.001": {
+        "expected_annual_net_log": 0.04330316240954725,
+        "oracle_all": 0.05318132179894493,
+        "oracle_minus_static": 0.025381278653904042,
+        "expected_offer_loss": 0.009021026663269314,
+        "expected_selection_loss": 0.0008571327261283611,
+        "expected_positive_selected_probability": 0.8333333333333333,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "1/6",
+          "1": "0",
+          "2": "0",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0.001": {
+        "expected_annual_net_log": 0.0304851882306319,
+        "oracle_all": 0.05318132179894493,
+        "oracle_minus_static": 0.025381278653904042,
+        "expected_offer_loss": 0.02013141434623544,
+        "expected_selection_loss": 0.00256471922207759,
+        "expected_positive_selected_probability": 0.5012987012987012,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "192/385",
+          "1": "0",
+          "2": "0",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "1:KNOWLEDGE:0.0025": {
+        "expected_annual_net_log": 0.05070800487620416,
+        "oracle_all": 0.052820139110897904,
+        "oracle_minus_static": 0.02542226859701576,
+        "expected_offer_loss": 0.0020186126180443812,
+        "expected_selection_loss": 9.352161664936361e-05,
+        "expected_positive_selected_probability": 0.9802197802197803,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "9/455",
+          "1": "0",
+          "2": "0",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0.0025": {
+        "expected_annual_net_log": 0.04300977488753533,
+        "oracle_all": 0.052820139110897904,
+        "oracle_minus_static": 0.02542226859701576,
+        "expected_offer_loss": 0.009022358009002193,
+        "expected_selection_loss": 0.0007880062143603786,
+        "expected_positive_selected_probability": 0.8333333333333333,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "1/6",
+          "1": "0",
+          "2": "0",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0.0025": {
+        "expected_annual_net_log": 0.030311511818545578,
+        "oracle_all": 0.052820139110897904,
+        "oracle_minus_static": 0.02542226859701576,
+        "expected_offer_loss": 0.020150748957435034,
+        "expected_selection_loss": 0.0023578783349172887,
+        "expected_positive_selected_probability": 0.5012987012987012,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "192/385",
+          "1": "0",
+          "2": "0",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "1:KNOWLEDGE:0.005": {
+        "expected_annual_net_log": 0.05012099309594191,
+        "oracle_all": 0.05221613409279789,
+        "oracle_minus_static": 0.025490602372588527,
+        "expected_offer_loss": 0.0020153335382479547,
+        "expected_selection_loss": 7.980745860802352e-05,
+        "expected_positive_selected_probability": 0.9802197802197803,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "9/455",
+          "1": "0",
+          "2": "0",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0.005": {
+        "expected_annual_net_log": 0.042519102697720856,
+        "oracle_all": 0.05221613409279789,
+        "oracle_minus_static": 0.025490602372588527,
+        "expected_offer_loss": 0.00902457966050943,
+        "expected_selection_loss": 0.0006724517345676057,
+        "expected_positive_selected_probability": 0.8333333333333333,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "1/6",
+          "1": "0",
+          "2": "0",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0.005": {
+        "expected_annual_net_log": 0.030021033407295797,
+        "oracle_all": 0.05221613409279789,
+        "oracle_minus_static": 0.025490602372588527,
+        "expected_offer_loss": 0.020182985365445254,
+        "expected_selection_loss": 0.0020121153200568357,
+        "expected_positive_selected_probability": 0.5012987012987012,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "192/385",
+          "1": "0",
+          "2": "0",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "4:KNOWLEDGE:0": {
+        "expected_annual_net_log": 0.0430947211475181,
+        "oracle_all": 0.05516511234822635,
+        "oracle_minus_static": 0.0076907769702600146,
+        "expected_offer_loss": 0.007285361356027446,
+        "expected_selection_loss": 0.004785029844680804,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "4:UNIFORM:0": {
+        "expected_annual_net_log": 0.04454238447423017,
+        "oracle_all": 0.05516511234822635,
+        "oracle_minus_static": 0.0076907769702600146,
+        "expected_offer_loss": 0.004670248965734887,
+        "expected_selection_loss": 0.005952478908261301,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "4:REVERSE_PRIOR:0": {
+        "expected_annual_net_log": 0.048572741240686265,
+        "oracle_all": 0.05516511234822635,
+        "oracle_minus_static": 0.0076907769702600146,
+        "expected_offer_loss": 0.0030166273807853976,
+        "expected_selection_loss": 0.0035757437267546844,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "4:KNOWLEDGE:0.001": {
+        "expected_annual_net_log": 0.042830145774725895,
+        "oracle_all": 0.05494580739113647,
+        "oracle_minus_static": 0.007719750941066958,
+        "expected_offer_loss": 0.007313669697467643,
+        "expected_selection_loss": 0.004801991918942938,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "4:UNIFORM:0.001": {
+        "expected_annual_net_log": 0.0442923199639358,
+        "oracle_all": 0.05494580739113647,
+        "oracle_minus_static": 0.007719750941066958,
+        "expected_offer_loss": 0.004684889243603831,
+        "expected_selection_loss": 0.005968598183596845,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "4:REVERSE_PRIOR:0.001": {
+        "expected_annual_net_log": 0.048339259097333706,
+        "oracle_all": 0.05494580739113647,
+        "oracle_minus_static": 0.007719750941066958,
+        "expected_offer_loss": 0.0030240701920809833,
+        "expected_selection_loss": 0.0035824781017217804,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "4:KNOWLEDGE:0.0025": {
+        "expected_annual_net_log": 0.042432509965506716,
+        "oracle_all": 0.05461609518755445,
+        "oracle_minus_static": 0.007763216783699477,
+        "expected_offer_loss": 0.007356142987389581,
+        "expected_selection_loss": 0.004827442234658155,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "4:UNIFORM:0.0025": {
+        "expected_annual_net_log": 0.04391645703601438,
+        "oracle_all": 0.05461609518755445,
+        "oracle_minus_static": 0.007763216783699477,
+        "expected_offer_loss": 0.004706854038771934,
+        "expected_selection_loss": 0.005992784112768138,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "4:REVERSE_PRIOR:0.0025": {
+        "expected_annual_net_log": 0.04798827643957908,
+        "oracle_all": 0.05461609518755445,
+        "oracle_minus_static": 0.007763216783699477,
+        "expected_offer_loss": 0.0030352357838777204,
+        "expected_selection_loss": 0.003592582964097639,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "4:KNOWLEDGE:0.005": {
+        "expected_annual_net_log": 0.04176770940494401,
+        "oracle_all": 0.05406454862821275,
+        "oracle_minus_static": 0.007835672889425174,
+        "expected_offer_loss": 0.007426960568025707,
+        "expected_selection_loss": 0.004869878655243031,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "4:UNIFORM:0.005": {
+        "expected_annual_net_log": 0.043287962193278344,
+        "oracle_all": 0.05406454862821275,
+        "oracle_minus_static": 0.007835672889425174,
+        "expected_offer_loss": 0.004743473714736416,
+        "expected_selection_loss": 0.006033112720197998,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "4:REVERSE_PRIOR:0.005": {
+        "expected_annual_net_log": 0.04740126664809578,
+        "oracle_all": 0.05406454862821275,
+        "oracle_minus_static": 0.007835672889425174,
+        "expected_offer_loss": 0.003053848771423082,
+        "expected_selection_loss": 0.0036094332086938825,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      }
+    },
+    "knowledge_contrasts": {
+      "1:KNOWLEDGE-UNIFORM:0": {
+        "annual_delta": 0.007794195206461579,
+        "ci": [
+          -0.00581998732019111,
+          0.02131067127941196
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0": {
+        "annual_delta": -0.001447663326712071,
+        "ci": [
+          -0.015826501355237447,
+          0.013606228489865221
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0": {
+        "annual_delta": 0.0031732659398747537,
+        "ci": [
+          -0.005780732165402064,
+          0.010902775008553441
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0": {
+        "annual_delta": -0.012897613891242537,
+        "ci": [
+          -0.04243043364161231,
+          0.018928726419922354
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0": {
+        "annual_delta": 0.004030356766456095,
+        "ci": [
+          -0.008867750879981448,
+          0.017367804885947396
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0": {
+        "annual_delta": -0.004433628562393221,
+        "ci": [
+          -0.018876691821425474,
+          0.010142802226391566
+        ]
+      },
+      "1:KNOWLEDGE-UNIFORM:0.001": {
+        "annual_delta": 0.0077558538059467495,
+        "ci": [
+          -0.005831438029238736,
+          0.021300630495949793
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0.001": {
+        "annual_delta": -0.001462174189209911,
+        "ci": [
+          -0.015869042218301304,
+          0.013600918499073682
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0.001": {
+        "annual_delta": 0.0031468398083684193,
+        "ci": [
+          -0.005812624368111045,
+          0.010847614273328796
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0.001": {
+        "annual_delta": -0.012817974178915352,
+        "ci": [
+          -0.0424182154340684,
+          0.019140098392092686
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0.001": {
+        "annual_delta": 0.004046939133397901,
+        "ci": [
+          -0.008861013090262958,
+          0.017390964800986355
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0.001": {
+        "annual_delta": -0.004385517522758726,
+        "ci": [
+          -0.01886209857301988,
+          0.010165430537838808
+        ]
+      },
+      "1:KNOWLEDGE-UNIFORM:0.0025": {
+        "annual_delta": 0.007698229988668827,
+        "ci": [
+          -0.005878865952174642,
+          0.021284622753533995
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0.0025": {
+        "annual_delta": -0.001483947070507671,
+        "ci": [
+          -0.01593754578491958,
+          0.013592547018769073
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0.0025": {
+        "annual_delta": 0.003107141459080578,
+        "ci": [
+          -0.005852311149304772,
+          0.010766031092218182
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0.0025": {
+        "annual_delta": -0.012698263068989753,
+        "ci": [
+          -0.04239988717732417,
+          0.0194582240370242
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0.0025": {
+        "annual_delta": 0.0040718194035647,
+        "ci": [
+          -0.008850905637464827,
+          0.01740688970384247
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0.0025": {
+        "annual_delta": -0.004313221832712526,
+        "ci": [
+          -0.018840204941063886,
+          0.010215048689021575
+        ]
+      },
+      "1:KNOWLEDGE-UNIFORM:0.005": {
+        "annual_delta": 0.007601890398221058,
+        "ci": [
+          -0.006039892374379764,
+          0.02119327996698241
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0.005": {
+        "annual_delta": -0.001520252788334329,
+        "ci": [
+          -0.016051782026407356,
+          0.013578464236668255
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0.005": {
+        "annual_delta": 0.003040818804943364,
+        "ci": [
+          -0.005926576966636804,
+          0.010690424215673332
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0.005": {
+        "annual_delta": -0.012498069290425056,
+        "ci": [
+          -0.042259369857723786,
+          0.0199749861441639
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0.005": {
+        "annual_delta": 0.004113304454817443,
+        "ci": [
+          -0.008834057833850136,
+          0.017456161234568536
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0.005": {
+        "annual_delta": -0.004192382417803807,
+        "ci": [
+          -0.018794345520374765,
+          0.01028028212834908
+        ]
+      }
+    },
+    "conditional_gross_spreads": {
+      "size1:bm1:highOP-lowOP": {
+        "annual_delta": 0.12173999999999999,
+        "ci": [
+          0.04505025,
+          0.18495899999999996
+        ]
+      },
+      "size1:bm4:highOP-lowOP": {
+        "annual_delta": 0.006499999999999997,
+        "ci": [
+          -0.08234475000000001,
+          0.1073005
+        ]
+      },
+      "size1:conditional_interaction": {
+        "annual_delta": -0.11524000000000001,
+        "ci": [
+          -0.225416,
+          0.013031249999999994
+        ]
+      },
+      "size2:bm1:highOP-lowOP": {
+        "annual_delta": -0.002100000000000003,
+        "ci": [
+          -0.12950300000000003,
+          0.12489374999999994
+        ]
+      },
+      "size2:bm4:highOP-lowOP": {
+        "annual_delta": -0.009279999999999998,
+        "ci": [
+          -0.09763024999999997,
+          0.07660224999999998
+        ]
+      },
+      "size2:conditional_interaction": {
+        "annual_delta": -0.007179999999999997,
+        "ci": [
+          -0.1578995,
+          0.13494199999999998
+        ]
+      }
+    },
+    "primary_status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "transferred_US_selector": {
+    "budget_opportunity_diagnostics": {
+      "1:KNOWLEDGE:0": {
+        "expected_annual_net_log": 0.0513997137285748,
+        "oracle_all": 0.05342160516661698,
+        "oracle_minus_static": 0.025353956324518406,
+        "expected_offer_loss": 0.002021891438042187,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0": {
+        "expected_annual_net_log": 0.04440146538212557,
+        "oracle_all": 0.05342160516661698,
+        "oracle_minus_static": 0.025353956324518406,
+        "expected_offer_loss": 0.009020139784491406,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0": {
+        "expected_annual_net_log": 0.03330307754873461,
+        "oracle_all": 0.05342160516661698,
+        "oracle_minus_static": 0.025353956324518406,
+        "expected_offer_loss": 0.020118527617882378,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "1:KNOWLEDGE:0.001": {
+        "expected_annual_net_log": 0.05116074185771583,
+        "oracle_all": 0.05318132179894493,
+        "oracle_minus_static": 0.025381278653904042,
+        "expected_offer_loss": 0.0020205799412290988,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0.001": {
+        "expected_annual_net_log": 0.04416029513567561,
+        "oracle_all": 0.05318132179894493,
+        "oracle_minus_static": 0.025381278653904042,
+        "expected_offer_loss": 0.009021026663269314,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0.001": {
+        "expected_annual_net_log": 0.03304990745270949,
+        "oracle_all": 0.05318132179894493,
+        "oracle_minus_static": 0.025381278653904042,
+        "expected_offer_loss": 0.02013141434623544,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "1:KNOWLEDGE:0.0025": {
+        "expected_annual_net_log": 0.05080152649285352,
+        "oracle_all": 0.052820139110897904,
+        "oracle_minus_static": 0.02542226859701576,
+        "expected_offer_loss": 0.0020186126180443812,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0.0025": {
+        "expected_annual_net_log": 0.04379778110189571,
+        "oracle_all": 0.052820139110897904,
+        "oracle_minus_static": 0.02542226859701576,
+        "expected_offer_loss": 0.009022358009002193,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0.0025": {
+        "expected_annual_net_log": 0.032669390153462874,
+        "oracle_all": 0.052820139110897904,
+        "oracle_minus_static": 0.02542226859701576,
+        "expected_offer_loss": 0.020150748957435034,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "1:KNOWLEDGE:0.005": {
+        "expected_annual_net_log": 0.05020080055454993,
+        "oracle_all": 0.05221613409279789,
+        "oracle_minus_static": 0.025490602372588527,
+        "expected_offer_loss": 0.0020153335382479547,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "1994/15015",
+          "4": "12724/15015"
+        }
+      },
+      "1:UNIFORM:0.005": {
+        "expected_annual_net_log": 0.043191554432288455,
+        "oracle_all": 0.05221613409279789,
+        "oracle_minus_static": 0.025490602372588527,
+        "expected_offer_loss": 0.00902457966050943,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/3",
+          "4": "1/2"
+        }
+      },
+      "1:REVERSE_PRIOR:0.005": {
+        "expected_annual_net_log": 0.032033148727352634,
+        "oracle_all": 0.05221613409279789,
+        "oracle_minus_static": 0.025490602372588527,
+        "expected_offer_loss": 0.020182985365445254,
+        "expected_selection_loss": 0.0,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "4864/15015",
+          "4": "2663/15015"
+        }
+      },
+      "4:KNOWLEDGE:0": {
+        "expected_annual_net_log": 0.04227779908546023,
+        "oracle_all": 0.05516511234822635,
+        "oracle_minus_static": 0.0076907769702600146,
+        "expected_offer_loss": 0.007285361356027446,
+        "expected_selection_loss": 0.005601951906738689,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "862/1365",
+          "4": "68/195"
+        }
+      },
+      "4:UNIFORM:0": {
+        "expected_annual_net_log": 0.04426936798647645,
+        "oracle_all": 0.05516511234822635,
+        "oracle_minus_static": 0.0076907769702600146,
+        "expected_offer_loss": 0.004670248965734887,
+        "expected_selection_loss": 0.006225495396015021,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/2",
+          "4": "1/3"
+        }
+      },
+      "4:REVERSE_PRIOR:0": {
+        "expected_annual_net_log": 0.048540339283897914,
+        "oracle_all": 0.05516511234822635,
+        "oracle_minus_static": 0.0076907769702600146,
+        "expected_offer_loss": 0.0030166273807853976,
+        "expected_selection_loss": 0.003608145683543038,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "397/1155",
+          "4": "26/165"
+        }
+      },
+      "4:KNOWLEDGE:0.001": {
+        "expected_annual_net_log": 0.042030705205169536,
+        "oracle_all": 0.05494580739113647,
+        "oracle_minus_static": 0.007719750941066958,
+        "expected_offer_loss": 0.007313669697467643,
+        "expected_selection_loss": 0.005601432488499301,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "862/1365",
+          "4": "68/195"
+        }
+      },
+      "4:UNIFORM:0.001": {
+        "expected_annual_net_log": 0.04402514581525594,
+        "oracle_all": 0.05494580739113647,
+        "oracle_minus_static": 0.007719750941066958,
+        "expected_offer_loss": 0.004684889243603831,
+        "expected_selection_loss": 0.006235772332276706,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/2",
+          "4": "1/3"
+        }
+      },
+      "4:REVERSE_PRIOR:0.001": {
+        "expected_annual_net_log": 0.048307550517050823,
+        "oracle_all": 0.05494580739113647,
+        "oracle_minus_static": 0.007719750941066958,
+        "expected_offer_loss": 0.0030240701920809833,
+        "expected_selection_loss": 0.003614186682004665,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "397/1155",
+          "4": "26/165"
+        }
+      },
+      "4:KNOWLEDGE:0.0025": {
+        "expected_annual_net_log": 0.0416593004419464,
+        "oracle_all": 0.05461609518755445,
+        "oracle_minus_static": 0.007763216783699477,
+        "expected_offer_loss": 0.007356142987389581,
+        "expected_selection_loss": 0.005600651758218468,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "862/1365",
+          "4": "68/195"
+        }
+      },
+      "4:UNIFORM:0.0025": {
+        "expected_annual_net_log": 0.04365804933933841,
+        "oracle_all": 0.05461609518755445,
+        "oracle_minus_static": 0.007763216783699477,
+        "expected_offer_loss": 0.004706854038771934,
+        "expected_selection_loss": 0.00625119180944411,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/2",
+          "4": "1/3"
+        }
+      },
+      "4:REVERSE_PRIOR:0.0025": {
+        "expected_annual_net_log": 0.04795760827338017,
+        "oracle_all": 0.05461609518755445,
+        "oracle_minus_static": 0.007763216783699477,
+        "expected_offer_loss": 0.0030352357838777204,
+        "expected_selection_loss": 0.0036232511302965458,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "397/1155",
+          "4": "26/165"
+        }
+      },
+      "4:KNOWLEDGE:0.005": {
+        "expected_annual_net_log": 0.041038241799064,
+        "oracle_all": 0.05406454862821275,
+        "oracle_minus_static": 0.007835672889425174,
+        "expected_offer_loss": 0.007426960568025707,
+        "expected_selection_loss": 0.005599346261123048,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "9/455",
+          "3": "862/1365",
+          "4": "68/195"
+        }
+      },
+      "4:UNIFORM:0.005": {
+        "expected_annual_net_log": 0.04304417310624378,
+        "oracle_all": 0.05406454862821275,
+        "oracle_minus_static": 0.007835672889425174,
+        "expected_offer_loss": 0.004743473714736416,
+        "expected_selection_loss": 0.006276901807232552,
+        "expected_positive_selected_probability": 0.9999999999999999,
+        "expected_positive_offer_probability": 0.9999999999999999,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "1/6",
+          "3": "1/2",
+          "4": "1/3"
+        }
+      },
+      "4:REVERSE_PRIOR:0.005": {
+        "expected_annual_net_log": 0.0473723334377664,
+        "oracle_all": 0.05406454862821275,
+        "oracle_minus_static": 0.007835672889425174,
+        "expected_offer_loss": 0.003053848771423082,
+        "expected_selection_loss": 0.003638366419023258,
+        "expected_positive_selected_probability": 1.0,
+        "expected_positive_offer_probability": 1.0,
+        "selection_distribution": {
+          "0": "0",
+          "1": "0",
+          "2": "192/385",
+          "3": "397/1155",
+          "4": "26/165"
+        }
+      }
+    },
+    "knowledge_contrasts": {
+      "1:KNOWLEDGE-UNIFORM:0": {
+        "annual_delta": 0.006998248346449227,
+        "ci": [
+          -0.002613947768036735,
+          0.01645631646291709
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0": {
+        "annual_delta": -0.0019915689010162295,
+        "ci": [
+          -0.005127289207856947,
+          0.001318141176192646
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0": {
+        "annual_delta": 0.002503339722716499,
+        "ci": [
+          -0.0023242369663287743,
+          0.007125098199071265
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0": {
+        "annual_delta": -0.011098387833390969,
+        "ci": [
+          -0.02291699903161424,
+          0.0010645544260870702
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0": {
+        "annual_delta": 0.004270971297421462,
+        "ci": [
+          -0.0038859654512324077,
+          0.012623948820849835
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0": {
+        "annual_delta": -0.0034137082679847534,
+        "ci": [
+          -0.009776078932795949,
+          0.004394415768248169
+        ]
+      },
+      "1:KNOWLEDGE-UNIFORM:0.001": {
+        "annual_delta": 0.0070004467220402215,
+        "ci": [
+          -0.002608590989714272,
+          0.01645542579664279
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0.001": {
+        "annual_delta": -0.0019944406100864055,
+        "ci": [
+          -0.005132205746067707,
+          0.0013150599403046566
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0.001": {
+        "annual_delta": 0.002503003055976908,
+        "ci": [
+          -0.0023225530754335437,
+          0.007123866950545707
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0.001": {
+        "annual_delta": -0.011110387682966119,
+        "ci": [
+          -0.02293454140637704,
+          0.00105444612801072
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0.001": {
+        "annual_delta": 0.0042824047017948775,
+        "ci": [
+          -0.0038786500198022705,
+          0.01263527493995643
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0.001": {
+        "annual_delta": -0.00341399149058562,
+        "ci": [
+          -0.009774343642866308,
+          0.004390625951336264
+        ]
+      },
+      "1:KNOWLEDGE-UNIFORM:0.0025": {
+        "annual_delta": 0.007003745390957819,
+        "ci": [
+          -0.002600553113964458,
+          0.01645196305101143
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0.0025": {
+        "annual_delta": -0.001998748897392007,
+        "ci": [
+          -0.005139581440862237,
+          0.0013104373302327238
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0.0025": {
+        "annual_delta": 0.002502498246782906,
+        "ci": [
+          -0.0023200264845769907,
+          0.007122001195126682
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0.0025": {
+        "annual_delta": -0.011128390948432836,
+        "ci": [
+          -0.022960787046079272,
+          0.0010392418823207408
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0.0025": {
+        "annual_delta": 0.004299558934041767,
+        "ci": [
+          -0.0038691764895073706,
+          0.012651949659877369
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0.0025": {
+        "annual_delta": -0.0034144160071955345,
+        "ci": [
+          -0.009771739818188503,
+          0.0043849396464838005
+        ]
+      },
+      "1:KNOWLEDGE-UNIFORM:0.005": {
+        "annual_delta": 0.007009246122261481,
+        "ci": [
+          -0.0025871494280797166,
+          0.016446191724032472
+        ]
+      },
+      "4:KNOWLEDGE-UNIFORM:0.005": {
+        "annual_delta": -0.0020059313071797867,
+        "ci": [
+          -0.0051449552875664824,
+          0.0013027309623763542
+        ]
+      },
+      "EQUAL_DOMAIN:KNOWLEDGE-UNIFORM:0.005": {
+        "annual_delta": 0.002501657407540847,
+        "ci": [
+          -0.0023158134867067408,
+          0.007118768988849583
+        ]
+      },
+      "1:REVERSE_PRIOR-UNIFORM:0.005": {
+        "annual_delta": -0.011158405704935816,
+        "ci": [
+          -0.023004542499635777,
+          0.0010138929069341458
+        ]
+      },
+      "4:REVERSE_PRIOR-UNIFORM:0.005": {
+        "annual_delta": 0.004328160331522622,
+        "ci": [
+          -0.0038533846628576855,
+          0.01267975229836539
+        ]
+      },
+      "EQUAL_DOMAIN:REVERSE_PRIOR-UNIFORM:0.005": {
+        "annual_delta": -0.0034151226867065974,
+        "ci": [
+          -0.009767396533441311,
+          0.004375458257475293
+        ]
+      }
+    },
+    "primary_status_diagnostic": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "transfer_minus_local": {
+    "1:KNOWLEDGE:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": 9.352161664936718e-05,
+      "ci": [
+        -0.0019064069709762647,
+        0.001991172609658856
+      ]
+    },
+    "4:KNOWLEDGE:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": -0.0007732095235603113,
+      "ci": [
+        -0.024990439077213357,
+        0.021926757972071498
+      ]
+    },
+    "EQUAL_DOMAIN:KNOWLEDGE:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": -0.000339843953455472,
+      "ci": [
+        -0.012973667388032668,
+        0.01148737857721233
+      ]
+    },
+    "1:UNIFORM:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": 0.0007880062143603756,
+      "ci": [
+        -0.01606324392211479,
+        0.016777472914718077
+      ]
+    },
+    "4:UNIFORM:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": -0.0002584076966759761,
+      "ci": [
+        -0.008351839448547865,
+        0.007327952968096808
+      ]
+    },
+    "EQUAL_DOMAIN:UNIFORM:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": 0.00026479925884219976,
+      "ci": [
+        -0.011454708046231782,
+        0.010347035259081155
+      ]
+    },
+    "1:REVERSE_PRIOR:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": 0.0023578783349172934,
+      "ci": [
+        -0.04806456363188628,
+        0.050201685188974644
+      ]
+    },
+    "4:REVERSE_PRIOR:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": -3.066816619890923e-05,
+      "ci": [
+        -0.0009912073191683229,
+        0.0008696911214884156
+      ]
+    },
+    "EQUAL_DOMAIN:REVERSE_PRIOR:US_TRANSFER-LOCAL:0.0025": {
+      "annual_delta": 0.0011636050843591922,
+      "ci": [
+        -0.024058979608486724,
+        0.02524920391388412
+      ]
+    }
+  },
+  "train_months": 264,
+  "eval_months": 120,
+  "held_cells": 16,
+  "unused_missing_train": 0,
+  "unused_missing_eval": 0,
+  "actual_eval_economic_paths": 48,
+  "source_sha256": "de396e3966f799941c288b8d3865306a9bbe57cc6a6cd96b41d369e97fe43887",
+  "old_rf_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+  "f02_study_sha256": "3bb881e9d2b3c7fd73f07496ead3c23d523f3c9562e09abf7c0a6ed5edcb88b3",
+  "prior_us_aggregate_sha256": "807d4938d62c029daf0627c1f2143d1db80edbcaea14ddcf37db0b5cfd23e791",
+  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "locked_sha256": "1f553795885c897fb090b7724ea93d6c1b69257704ca6e64d9af8a01d834a322",
+  "identity_recipe_count": 10,
+  "scope": "later archival exUS; separate market not independent time experiment, expected log not NAV; no qualification"
+}
