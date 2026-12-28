@@ -1,0 +1,102 @@
+{
+  "schema": "DF-FR.NPORT_FUND_FLOW_2023_REPLICATION_V1",
+  "status": "PREREGISTERED_BEFORE_ECONOMIC_ROW_READ_OR_CONTROL_OR_RUN",
+  "question": "Among initial U.S.-organized corporate common-equity dominant report-complete N-PORT series, does high versus low Oct-Dec 2022 net reported dollar share flow scaled by end-Dec 2022 net assets associate positively in material size with Apr-Jun 2023 same-class reported cumulative total return after initial size and prior-return blocking?",
+  "source": {
+    "q1": {
+      "sha256": "3c970127ca2315ac35ec7e6fc2f8c1eed0dadb64a8bfb760dc6f0609d540ca87",
+      "bytes": 480447687,
+      "official_url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q1_nport.zip",
+      "header_receipt_ref": "16e587c3af0f8be58952b019e9ec2c7547edc615"
+    },
+    "q3": {
+      "sha256": "d27b2645f282b1230ca998a2fe759eca3547542f0e25c568046509152a5ad21e",
+      "bytes": 457209257,
+      "official_url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q3_nport.zip",
+      "header_receipt_ref": "16e587c3af0f8be58952b019e9ec2c7547edc615"
+    },
+    "archive_scope": "SEC public structured statutory disclosures as-filed, each obtained once via ordinary official public download; archive/header receipts confirm zero economic rows previously read here. No new GET, no API identity, no license extension. Raw/individual filing IDs/classes/values/holdings/ledgers private only. No fiscal quarter other than two fixed archives; no frozen project samples.",
+    "resource_preregistered_ref": "3bd5ad63fab010a3d034f434731d9cd09f9213f5",
+    "actual_header_receipt_path": "research/ebr-20261228/nport-fund-flow-source/2023-replication-source-preflight-actual.json",
+    "resource_selection": "First subsequent calendar year with both official Q1/Q3 compressed display <=500 MB. 2022Q3 display 690.83 MB over cap. 2023Q1 458.19 MB and Q3 436.03 MB; actual cap 525000000 bytes each. Both actual within cap; exact six table headers unchanged, 32 members (one added FUND_VAR_INFO, unused). nport_metadata.json and nport_readme.htm sizes/CRC unchanged. One ordinary official browser download each, no economic rows read."
+  },
+  "official_reference": {
+    "dataset": "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+    "dict": "https://www.sec.gov/files/nport_readme.pdf",
+    "historical_percent": "https://www.sec.gov/files/rules/final/2016/33-10231.pdf#page=585 General Instruction G explicitly percentage not decimal",
+    "historical_rule": "https://www.sec.gov/rules/final/2016/33-10231.pdf Form N-PORT Items B.1/B.5/B.6 C.2-C.5, return standardized prospectus methodology; sales/repurchases include mergers/liquidations; 60-day public release regime",
+    "form_current": "https://www.sec.gov/files/formn-port.pdf corroborates G and B.1/B.5/B.6",
+    "historical_class_ids": "https://www.sec.gov/info/edgar/specifications/edgarfm-vol2-v57.pdf#page=706 S and C followed by 9 digits",
+    "historical_code_labels": "https://www.sec.gov/Archives/edgar/data/92500/000114554921016947/primary_doc.xml official 2021 indexed XML field-code metadata Long, EC, CORP, US. No economic values of this record used; no direct record GET.",
+    "faq": "https://www.sec.gov/rules-regulations/staff-guidance/investment-company-reporting-modernization-frequently-asked-questions 2020 guidance: monthly return may exclude sales loads/redemption fees; terminated class reported N/A in later months. No assumption of total actual investor return."
+  },
+  "input_contract": {
+    "format": "UTF-8 tab separated exact headers in both fixed preflight receipts, unique expected ZIP members. Read only SUBMISSION, REGISTRANT, FUND_REPORTED_INFO, MONTHLY_TOTAL_RETURN both archives; FUND_REPORTED_HOLDING only Q1. No full extraction, no other members. SHA and bytes both pin before interpretation, repeat unchanged check end. Header shape mismatch HOLD. All data in memory program local only; no security names, holding IDs or filing values public. Candidate holding percentages only aggregated in memory; duplicate holding IDs rejected at series level.",
+    "time": "Q1 REPORT_DATE 31-DEC-2022, FILING_DATE inclusive 01-JAN..28-FEB 2023. REPORT_ENDING_PERIOD is fiscal year-end, not reference date. Keep full March buffer before April target. Q3 REPORT_DATE 30-JUN-2023, FILING_DATE inclusive 01-JUL..30-SEP 2023. Actual precise initial availability and vintage UNKNOWN; current archive reconstruct not true as-of. Return product and flow sum invariant to inversion of MON1..3 labels; no monthly directional feature or selection.",
+    "identity": "CIK normalized only leading zeroes, SERIES_ID S+9 digits. Unique original NPORT-P by key/time window, do not use NPORT-P/A or other filing as fallback, no economic values from amendments parsed; counts retained. Original duplicate/no original/missing ID held. Initial IS_LAST_FILING must be N; Y or unknown excluded prior. For initial return choose lexically lowest valid C+9 digit class ID before reading its economic value or target; duplicate same class/invalid surrogate, missing/N-A/invalid compound held with no fallback. Nonclass/no valid ID excluded; actual class ID order no economic interpretation. Target exactly same CIK + series and locked class on single original; absence/ambiguous/missing/NA/invalid retained in fixed cohort; subsequent final-filing flag observed retained, never assume actual liquidation from it. Counts only archive-observed revisions/term flags, not complete SEC history.",
+    "equity_domain": "Initial holding sum PERCENTAGE for exact EC/CORP/US/Long, percentage points, nonnegative matched amounts, >=80 and <=120 inclusive. Nonmatch holdings never forcibly considered investments in this group. Missing/invalid percentage, no holdings, duplicate or missing surrogate, blank category or unrecognized payoff and missing issuer/country on common equity hold whole candidate rather than fill. Unknown issuer geography or code not counted. US is issuer organization, not economic exposure; upper120 is a scope screen not leverage guarantee; Part D/nonpublic portions and portfolio risks remain limited.",
+    "feature": "All six declared sales and redemptions USD nonnegative, finite, missing any HOLD. Net reported share flow=(sum SALES_FLOW_MON1..3 - sum REDEMPTION_FLOW_MON1..3)/positive NET_ASSETS of end-Dec 2022. Reinvestment is separate, not deducted again; end denominator not beginning NAV, may be endogenous; merger/liquidation/omnibus effects prevent pure investor flow interpretation. Prior return from same locked class = product(1+percentage/100)-1 across 3 reported months; finite, no value below -100%, no winsorization; label same formula over target 3 months. No prediction of separate monthly returns, no shareholder-specific load/fees or actual execution.",
+    "locking": "Initial cohort, exact private group labels, prior, flow, NAV and block cutoffs are written exclusive 0600 in fresh0700 directory, fsync and exact readback; record SHA before opening any Q3 tabular entries for target. Source Q3 whole-file hash before lock only, no tar/member/row parse. No claim physically unavailable historical dataset or source-blind external OOS. Target ledger also 0600, immutable exclusive, exact readback. No public rows, accession, fund/class IDs or cutoff values."
+  },
+  "evaluation": {
+    "blocks": "Initial full-cohort equal series-weighted marginal tercile boundaries separately for size=net assets and prior return using nearest-rank ceil(n*q) integer division, assigned via strict x>cut1 + strict x>cut2 (equal values stay lower bin). 3×3 fixed blocks. Within each block fixed nearest-rank q25/q75 of initial flow, LOW strictly below q25, HIGH strictly above q75, ties/middle retained. No random tie-breaking, no target-dependent adjustment or block merging. No new model training.",
+    "primary": "For every nine block, average observed complete Q3 return in HIGH minus LOW, weighted by full initial block cohort share n_block/N, not surviving return count. Labels missing never zero. Complete-case association conditional on coverage only; missingness may be informative. No inference on all original cohort returns. Need N>=100 and each block each tail>=3 complete and >=80% labeled, otherwise HOLD_COVERAGE/unweighted diagnostics only. This is predeclared interpretability threshold, not formal DF-FR gate.",
+    "material_decimal_return": 0.005,
+    "interpretation": "Primary>=0.005 positive material descriptive; <=-0.005 negative material descriptive; otherwise NOT_SUPPORTED_MATERIAL_DESCRIPTIVE; insufficient coverage HOLD. No p-values or confidence intervals: single common calendar quarter, common underlying securities and related registrants; not independent confirmations. No causality, predictive/strategy qualification or stability claim.",
+    "baselines": "Report raw HIGH-minus-LOW complete-case unblocked; all/middle; initial high-minus-low prior return tercile descriptive benchmark; per-block groups with fixed weights, coverage/missing status, negative count, amendment and anticipated-terminal flags. Record registrant CIK count as lower-information clustering diagnostic, no claim identifies independent managers.",
+    "no_cost_model": "Reported class returns (different loads can be omitted under official staff guidance), not transaction price or NAV investment baseline available at rebalance, no actual execution, cost, cash or investment performance claim."
+  },
+  "execution": {
+    "file": "nport-flow-cohort.py",
+    "bytes": 19281,
+    "sha256": "e414d077b55e7284002407572072cc417cc23887ffa4c5de2eb426f2c3da7e8a",
+    "python": "stdlib",
+    "controls": "12 predetermined toy checks, not yet executed; run --control once after parent exact readback. Main only once with exact two pinned archive paths and fresh0700 --private-dir. Resource elapsed reported; private artifact hashes only; fail closed and preserve partial receipt, do not rerun with modified filters.",
+    "permissions": "No branch writes besides preregistered source/protocol; no source GET; zero real funds/account/orders/fees; private raw untouched; source receipt previously fixed."
+  },
+  "replication": {
+    "original_protocol_ref": "6b0c6079de8d648ec138d254d25a3357b3070853",
+    "original_source_sha256": "d19653e25a53a0ab63971fa3580c74c582198b4c0f6a3b65c63c6d7c322ec935",
+    "original_cold_review_ref": "be170128c641d7121bdf6d702a6806915c0c49c4",
+    "original_known_result": "2021 complete-case positive material conditional association; this motivated one new untouched historical quarter under the identical threshold and procedure.",
+    "exact_source_line_changes": [
+      {
+        "line": 9,
+        "before": "Q1_SHA=\"b88674c295ca8b1f25d7396d6e779dc66428bc8ba8d7d435b28e05efb9e1f0b8\"",
+        "after": "Q1_SHA=\"3c970127ca2315ac35ec7e6fc2f8c1eed0dadb64a8bfb760dc6f0609d540ca87\""
+      },
+      {
+        "line": 10,
+        "before": "Q1_BYTES=342516796",
+        "after": "Q1_BYTES=480447687"
+      },
+      {
+        "line": 11,
+        "before": "Q3_SHA=\"57900ea865f16f5fc717b0185ba7a73a0d0fb84a00441f9ccebdde0437c937a1\"",
+        "after": "Q3_SHA=\"d27b2645f282b1230ca998a2fe759eca3547542f0e25c568046509152a5ad21e\""
+      },
+      {
+        "line": 12,
+        "before": "Q3_BYTES=380417219",
+        "after": "Q3_BYTES=457209257"
+      },
+      {
+        "line": 89,
+        "before": "        funds[a]=r if when.year==2020 and subs[a][0]==\"NPORT-P\" else {\"SERIES_ID\":r[\"SERIES_ID\"]}",
+        "after": "        funds[a]=r if when.year==2022 and subs[a][0]==\"NPORT-P\" else {\"SERIES_ID\":r[\"SERIES_ID\"]}"
+      },
+      {
+        "line": 158,
+        "before": "    keys,funds=orig_index(z,dt.date(2020,12,31),dt.date(2021,1,1),dt.date(2021,2,28),c)",
+        "after": "    keys,funds=orig_index(z,dt.date(2022,12,31),dt.date(2023,1,1),dt.date(2023,2,28),c)"
+      },
+      {
+        "line": 204,
+        "before": "    keys,_=orig_index(z,dt.date(2021,6,30),dt.date(2021,7,1),dt.date(2021,9,30),c)",
+        "after": "    keys,_=orig_index(z,dt.date(2023,6,30),dt.date(2023,7,1),dt.date(2023,9,30),c)"
+      }
+    ],
+    "reverse_transform_verified_byte_identical": true,
+    "comparison_rule": "Both periods judged separately by identical predeclared classification and coverage conditions. Only if both valid and both primary >=+0.005, descriptive same-direction material repetition in two selected calendar quarters; if new valid primary below +0.005, report non-reproduction at material threshold and retain both, with exact sign/magnitude. If new coverage fails, report unresolved replication, no substitute or retune. No pooled p-values, proof of stability, independent statistical periods, causal claim or trading eligibility. All observations pre-2026, no frozen sample."
+  }
+}
