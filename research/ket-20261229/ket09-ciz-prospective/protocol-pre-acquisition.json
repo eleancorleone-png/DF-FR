@@ -1,0 +1,47 @@
+{
+  "schema": "DF_FR_KET09_CIZ_PROSPECTIVE_RANK_INFORMATION_V1",
+  "status": "PRE_REGISTERED_BEFORE_RAW_ACQUISITION_AND_FIRST_TARGET",
+  "scope": "PERSONAL_NONCOMMERCIAL_RESEARCH_PORTFOLIO_LAYER_ONLY_EXPLORATORY",
+  "as_of": "2026-12-29T01:46:00+08:00",
+  "source": {
+    "author": "Eugene F. Fama and Kenneth R. French, Kenneth French Data Library; underlying CRSP",
+    "library": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+    "details": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_10_ind_port.html",
+    "exact_csv_zip": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_CSV.zip",
+    "official_html_qualification": {
+      "http_status": 200,
+      "bytes": 246586,
+      "sha256": "94625eb857a0615be01c91a9e96e09be748130b0845e3d28a2640335299947c0",
+      "last_modified": "Mon, 14 Dec 2026 15:43:26 GMT",
+      "raw_gets": 0
+    },
+    "terms": "Author permits academic-style statistical/chart/figure summaries and forbids raw redistribution (including software); permission revocable; private local noncommercial research only; recheck terms at each authorized acquisition. No raw or per-period original source rows published, uploaded to model/cloud/GitHub/Library. Attribution retained.",
+    "dataset": "Current CIZ 10-industry monthly average value-weighted total returns; exclude daily, equal-weighted, ex-dividend and annual tables; percent monthly simple total return converted to decimal. CIZ differs FIZ (daily compounding, ex-date distributions); histories revised; exact publication time UNKNOWN; no first-publication claim."
+  },
+  "cohort": {
+    "target_months": "202701 through 202712 (12 complete UTC calendar months)",
+    "auto_renew": false,
+    "cutoff": "Each month t: use only feature months up to and including t−3; 12 consecutive monthly features, as present in legally actually received private vintage before t UTC start. Month label ≠ publication time. Lock full target and source SHA/actual acquisition timestamp before first UTC instant t; if not possible mark missing/HOLD; no retrospective targeting or repair. first received eligible outcome from later authorized legal vintage after month end; preserve first values independently, revisions separate diagnostic only, never retroactively substitute.",
+    "signal": "Rank by arithmetic mean of five cumulative compound-return windows (1,3,6,9,12 months) ending t−3 inclusive; tie by fixed original 10-industry ordinal. Reuse old Faber scores semantics; explicit lag differs original.",
+    "arms": {
+      "K_strict": "Top3 ranking by actual fixed past signal; equal 1/3; full risk.",
+      "K_hold5": "Retain prior 3 sleeves still top5 in same signal rank then fill in rank order to 3; initialize top3, equal 1/3.",
+      "N_strict": "Same top3 rule using ranking-blind deterministic full permutation instead of market signal.",
+      "N_hold5": "Same Hold5 state and fill rule but ranking-blind permutation, independent of prices; initial top3.",
+      "EW": "Static 1/10 each, monthly rebalanced common reference, not an offer."
+    },
+    "neutral_rank": "Sort asc SHA256 UTF-8 string DF-FR-KET09-CIZ-RANK-BLIND-2027-V1|YYYYMM|ordinal (ordinal 0..9 fixed by author column order); lexical tie ordinal. No seed replacement, optimization or outcome-based selection.",
+    "budget": "Two policy paths each K and N, same universe, each selects 3, same execution/cost/return contract; no best-of selection, no extra search, EW common descriptive reference. Not equal CPU, realized risk/turnover nor proof of generic autonomous recipe generation. This isolates contribution of rank information to known rule targets, not entire KET knowledge economics.",
+    "economics": "Existing Faber full-risk drift step, first L1=1, subsequent sum abs(actual pre-trade drift − target), cost rate bp/10000 × L1, net=(1-cost)*(1+gross)-1. Full ten risk sleeves, no cash/financing assumption, 0/10/25/50bps hypothetical, primary25. Author statistical portfolio layer, no claims executable instruments, actual trading slippage/fills/capacity; source itself includes underlying portfolio total returns. Any external financing/cash/return-unit mismatch refuses.",
+    "measures": [
+      "paired K_strict minus N_strict net log-return path",
+      "paired K_hold5 minus N_hold5 net log-return path",
+      "fixed arithmetic mean of two paired differences as mechanism contrast, not portfolio NAV",
+      "gross-versus-cost-versus-turnover attribution, drawdown and wealth per arm, EW reference",
+      "individual paired complete months as descriptive only if missing path; no continuous results across missing months"
+    ],
+    "inference": "12 prospective months exploratory, correlated time and limited power; no significance/robust superiority or qualification claims; no seed/week/month post hoc changes, no extending merely because results negative. Full path HOLD on gaps; do not impute unseen outcomes or reset midstream. Source/release/permission refusal stops affected source without bypass. Scope reflects information/target supply effect within same known two rules, NOT validated general KET09 strategy discovery or net economic superiority."
+  },
+  "engineering": "Current source-bound Worker d7cb7a53690f35e230f3b557fe79162d7ddbef69 hardpins old FIZ target and immediate prior existing label, must reject new CIZ/t−3. Reuse mature pure Faber scoring/policy/step and existing durable infrastructure only as exact new lawful contract permits. No unnecessary new per-source engine; fix actual compiler and local source/target lock before any acquisition/read of outcome. No new accounts, fees, formal PRD/qualification or real trade; Stage A frozen sample/experiment untouched.",
+  "readiness": "Exact URL authenticated by official HTML; no raw source retrieved or prospective target locked at protocol commit. Before any target acquisition verify terms, source scope, dates, unit, license, save private and freeze source receipt. This protocol is not an active executed trial until first valid target lock and later received outcomes."
+}
