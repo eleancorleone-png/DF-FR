@@ -1,0 +1,286 @@
+{
+  "status": "ACTUAL_FIXED_RULE_HISTORICAL_COMPARISON",
+  "source_sha256": "1eb28f260f86ea45f67271a1587e5dd2bf7739809992f34fa566683f953a028f",
+  "base_receipt_sha256": "cbcc034711cd745f704a7ff56b6edfa6b294f9dd2328538b9c3d63a3291e2fae",
+  "study_source_sha256": "c7bc6843cb51d39309ef3599b997ae1331e6f9c8b432e7afe60fb958e87d175f",
+  "source_gets": 0,
+  "checks": 15496,
+  "strict_aggregate_max_abs": 0,
+  "preflight": {
+    "status": "PASS",
+    "controls": 6
+  },
+  "results": {
+    "paper_period": {
+      "months": 984,
+      "policies": {
+        "strict:0": {
+          "months": 984,
+          "cagr": 0.1359964766439703,
+          "ann_vol_sample": 0.18491797154222292,
+          "max_month_end_dd": -0.7213850246751794,
+          "ann_total_mean_vol_ratio": 0.785503200825557,
+          "paper_style_sharpe_3_81": 0.5294048805938653,
+          "annual_gross_drift_l1": 5.759149076861375,
+          "annual_membership_oneway": 2.819938962360122
+        },
+        "strict:0.001": {
+          "months": 984,
+          "cagr": 0.1294701131042697,
+          "ann_vol_sample": 0.18487261828347937,
+          "max_month_end_dd": -0.7250231730356944,
+          "ann_total_mean_vol_ratio": 0.7542078707365749,
+          "paper_style_sharpe_3_81": 0.4942328071762629,
+          "annual_gross_drift_l1": 5.759149076861375,
+          "annual_membership_oneway": 2.819938962360122
+        },
+        "strict:0.0025": {
+          "months": 984,
+          "cagr": 0.11974039929166236,
+          "ann_vol_sample": 0.18482741051296267,
+          "max_month_end_dd": -0.7303963404701228,
+          "ann_total_mean_vol_ratio": 0.7071487465797284,
+          "paper_style_sharpe_3_81": 0.44171153545397207,
+          "annual_gross_drift_l1": 5.759149076861375,
+          "annual_membership_oneway": 2.819938962360122
+        },
+        "strict:0.005": {
+          "months": 984,
+          "cagr": 0.1036826756753062,
+          "ann_vol_sample": 0.18481296531682448,
+          "max_month_end_dd": -0.7391318002207663,
+          "ann_total_mean_vol_ratio": 0.628458531683319,
+          "paper_style_sharpe_3_81": 0.35485971215752077,
+          "annual_gross_drift_l1": 5.759149076861375,
+          "annual_membership_oneway": 2.819938962360122
+        },
+        "hold5:0": {
+          "months": 984,
+          "cagr": 0.12747889418145442,
+          "ann_vol_sample": 0.1847163186348191,
+          "max_month_end_dd": -0.7577773945741093,
+          "ann_total_mean_vol_ratio": 0.7454960426376103,
+          "paper_style_sharpe_3_81": 0.48387113191745074,
+          "annual_gross_drift_l1": 2.6765087957081235,
+          "annual_membership_oneway": 1.249237029501526
+        },
+        "hold5:0.001": {
+          "months": 984,
+          "cagr": 0.12446417521010456,
+          "ann_vol_sample": 0.18465145116612497,
+          "max_month_end_dd": -0.7588935927350525,
+          "ann_total_mean_vol_ratio": 0.731068287248946,
+          "paper_style_sharpe_3_81": 0.46771457610915546,
+          "annual_gross_drift_l1": 2.6765087957081235,
+          "annual_membership_oneway": 1.249237029501526
+        },
+        "hold5:0.0025": {
+          "months": 984,
+          "cagr": 0.11995328994818455,
+          "ann_vol_sample": 0.18456738771448095,
+          "max_month_end_dd": -0.7605595155222379,
+          "ann_total_mean_vol_ratio": 0.7093567566139866,
+          "paper_style_sharpe_3_81": 0.4434872864690951,
+          "annual_gross_drift_l1": 2.6765087957081235,
+          "annual_membership_oneway": 1.249237029501526
+        },
+        "hold5:0.005": {
+          "months": 984,
+          "cagr": 0.11246492935087327,
+          "ann_vol_sample": 0.18446263372298916,
+          "max_month_end_dd": -0.7633138487675318,
+          "ann_total_mean_vol_ratio": 0.6729978857685776,
+          "paper_style_sharpe_3_81": 0.403143595263572,
+          "annual_gross_drift_l1": 2.6765087957081235,
+          "annual_membership_oneway": 1.249237029501526
+        }
+      },
+      "paired_differences": {
+        "0": {
+          "net_log_monthly_mean_bps": -6.271788048656724,
+          "gross_log_monthly_mean_bps": -6.271788048656726,
+          "fee_log_monthly_mean_bps": 0,
+          "paired_12m_2000_percentile_ci_bp": [
+            -12.938141647265097,
+            0.17958720606219233
+          ],
+          "cagr_delta": -0.008517582462515882,
+          "equal_reference_cagr": 0.10282050739782633
+        },
+        "0.001": {
+          "net_log_monthly_mean_bps": -3.7016356622457907,
+          "gross_log_monthly_mean_bps": -6.271788048656726,
+          "fee_log_monthly_mean_bps": 2.5701523864109315,
+          "paired_12m_2000_percentile_ci_bp": [
+            -10.464870898201855,
+            2.921692565131759
+          ],
+          "cagr_delta": -0.005005937894165147,
+          "equal_reference_cagr": 0.1025097387287659
+        },
+        "0.0025": {
+          "net_log_monthly_mean_bps": 0.15842245019638068,
+          "gross_log_monthly_mean_bps": -6.271788048656726,
+          "fee_log_monthly_mean_bps": 6.430210498853062,
+          "paired_12m_2000_percentile_ci_bp": [
+            -6.946983558643675,
+            7.091529348483097
+          ],
+          "cagr_delta": 0.00021289065652219108,
+          "equal_reference_cagr": 0.10204370867044643
+        },
+        "0.005": {
+          "net_log_monthly_mean_bps": 6.604779414442786,
+          "gross_log_monthly_mean_bps": -6.271788048656726,
+          "fee_log_monthly_mean_bps": 12.876567463099525,
+          "paired_12m_2000_percentile_ci_bp": [
+            -1.0077981264794138,
+            14.14016526772147
+          ],
+          "cagr_delta": 0.008782253675567064,
+          "equal_reference_cagr": 0.10126731947943357
+        }
+      },
+      "full_exposure_months": 1968,
+      "membership_changes_strict_vs_hold5": 570
+    },
+    "later_exposed_window": {
+      "months": 120,
+      "policies": {
+        "strict:0": {
+          "months": 120,
+          "cagr": 0.14530766175388088,
+          "ann_vol_sample": 0.1259922272846006,
+          "max_month_end_dd": -0.1591613688888891,
+          "ann_total_mean_vol_ratio": 1.1453881172687095,
+          "paper_style_sharpe_3_81": 0.8509069492970567,
+          "annual_gross_drift_l1": 6.448657743494855,
+          "annual_membership_oneway": 3.1596638655462184
+        },
+        "strict:0.001": {
+          "months": 120,
+          "cagr": 0.13794245842039587,
+          "ann_vol_sample": 0.12567147454281974,
+          "max_month_end_dd": -0.16030144206075425,
+          "ann_total_mean_vol_ratio": 1.0961280142824363,
+          "paper_style_sharpe_3_81": 0.7944719259769392,
+          "annual_gross_drift_l1": 6.448657743494855,
+          "annual_membership_oneway": 3.1596638655462184
+        },
+        "strict:0.0025": {
+          "months": 120,
+          "cagr": 0.12697120437105802,
+          "ann_vol_sample": 0.12522456513706234,
+          "max_month_end_dd": -0.1620114664071587,
+          "ann_total_mean_vol_ratio": 1.021485356857976,
+          "paper_style_sharpe_3_81": 0.7096946535512869,
+          "annual_gross_drift_l1": 6.448657743494855,
+          "annual_membership_oneway": 3.1596638655462184
+        },
+        "strict:0.005": {
+          "months": 120,
+          "cagr": 0.10888832057091458,
+          "ann_vol_sample": 0.12457203486297974,
+          "max_month_end_dd": -0.1648612792207832,
+          "ann_total_mean_vol_ratio": 0.8952259576998816,
+          "paper_style_sharpe_3_81": 0.5682521012743882,
+          "annual_gross_drift_l1": 6.448657743494855,
+          "annual_membership_oneway": 3.1596638655462184
+        },
+        "hold5:0": {
+          "months": 120,
+          "cagr": 0.13710512681772902,
+          "ann_vol_sample": 0.130351158545217,
+          "max_month_end_dd": -0.1672651398699999,
+          "ann_total_mean_vol_ratio": 1.0555589598814665,
+          "paper_style_sharpe_3_81": 0.7595262514171327,
+          "annual_gross_drift_l1": 2.42792518086512,
+          "annual_membership_oneway": 1.1092436974789917
+        },
+        "hold5:0.001": {
+          "months": 120,
+          "cagr": 0.1343467204751947,
+          "ann_vol_sample": 0.13039494650433217,
+          "max_month_end_dd": -0.16893311823938995,
+          "ann_total_mean_vol_ratio": 1.0364458644386723,
+          "paper_style_sharpe_3_81": 0.7381169520399861,
+          "annual_gross_drift_l1": 2.42792518086512,
+          "annual_membership_oneway": 1.1092436974789917
+        },
+        "hold5:0.0025": {
+          "months": 120,
+          "cagr": 0.13021810201925188,
+          "ann_vol_sample": 0.13047796311134624,
+          "max_month_end_dd": -0.1714309072609983,
+          "ann_total_mean_vol_ratio": 1.0076663866073123,
+          "paper_style_sharpe_3_81": 0.7060050588055309,
+          "annual_gross_drift_l1": 2.42792518086512,
+          "annual_membership_oneway": 1.1092436974789917
+        },
+        "hold5:0.005": {
+          "months": 120,
+          "cagr": 0.12336100318768461,
+          "ann_vol_sample": 0.1306624458738948,
+          "max_month_end_dd": -0.17558275862774386,
+          "ann_total_mean_vol_ratio": 0.9594430983501,
+          "paper_style_sharpe_3_81": 0.6525287554311656,
+          "annual_gross_drift_l1": 2.42792518086512,
+          "annual_membership_oneway": 1.1092436974789917
+        }
+      },
+      "paired_differences": {
+        "0": {
+          "net_log_monthly_mean_bps": -5.9896923484494184,
+          "gross_log_monthly_mean_bps": -5.989692348449418,
+          "fee_log_monthly_mean_bps": 0,
+          "paired_12m_2000_percentile_ci_bp": [
+            -25.740219607046793,
+            13.65622935476485
+          ],
+          "cagr_delta": -0.008202534936151862,
+          "equal_reference_cagr": 0.1279769661171828
+        },
+        "0.001": {
+          "net_log_monthly_mean_bps": -2.6373850798753335,
+          "gross_log_monthly_mean_bps": -5.989692348449418,
+          "fee_log_monthly_mean_bps": 3.352307268574093,
+          "paired_12m_2000_percentile_ci_bp": [
+            -23.070050601941894,
+            17.571194864405392
+          ],
+          "cagr_delta": -0.003595737945201183,
+          "equal_reference_cagr": 0.12760196091476206
+        },
+        "0.0025": {
+          "net_log_monthly_mean_bps": 2.397450580456576,
+          "gross_log_monthly_mean_bps": -5.989692348449418,
+          "fee_log_monthly_mean_bps": 8.38714292890603,
+          "paired_12m_2000_percentile_ci_bp": [
+            -18.651877651659458,
+            23.783127722764156
+          ],
+          "cagr_delta": 0.0032468976481938583,
+          "equal_reference_cagr": 0.12703946405087185
+        },
+        "0.005": {
+          "net_log_monthly_mean_bps": 10.805905695664546,
+          "gross_log_monthly_mean_bps": -5.989692348449418,
+          "fee_log_monthly_mean_bps": 16.79559804411386,
+          "paired_12m_2000_percentile_ci_bp": [
+            -11.701398605290327,
+            33.666712247757154
+          ],
+          "cagr_delta": 0.014472682616770038,
+          "equal_reference_cagr": 0.1261019972016144
+        }
+      },
+      "full_exposure_months": 240,
+      "membership_changes_strict_vs_hold5": 73
+    }
+  },
+  "real_orders": 0,
+  "actual_exit_code": 0,
+  "private_receipt_sha256": "9dbd919f159c5418c960341bfe4d836b88ea1e61c53aac3fc2baaf6799d86303",
+  "source_commit": "573e5762a020c5b24790f25eaeafa2683c472606",
+  "protocol_commit": "3c88b6fc521236d5f0c9442e532d474eef41a53c"
+}

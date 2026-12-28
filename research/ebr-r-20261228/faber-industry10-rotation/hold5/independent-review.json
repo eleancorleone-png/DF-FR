@@ -1,0 +1,108 @@
+{
+  "base_receipt_sha256": "cbcc034711cd745f704a7ff56b6edfa6b294f9dd2328538b9c3d63a3291e2fae",
+  "checks": 26958,
+  "counts": {
+    "cost_paths": 16,
+    "endpoints": 16,
+    "intervals": 8
+  },
+  "max_absolute_error_by_metric": {
+    "later_exposed_window_ann_total_mean_vol_ratio": 1.3322676295501878e-15,
+    "later_exposed_window_ann_vol_sample": 5.551115123125783e-17,
+    "later_exposed_window_annual_gross_drift_l1": 8.881784197001252e-16,
+    "later_exposed_window_annual_membership_oneway": 0,
+    "later_exposed_window_bootstrap_endpoint": 2.646771690706373e-13,
+    "later_exposed_window_cagr": 3.0531133177191805e-16,
+    "later_exposed_window_cagr_delta": 3.0010716134398763e-16,
+    "later_exposed_window_equal_reference_cagr": 0,
+    "later_exposed_window_fee_log_monthly_mean_bps": 0,
+    "later_exposed_window_gross_log_monthly_mean_bps": 4.884981308350689e-14,
+    "later_exposed_window_max_month_end_dd": 2.220446049250313e-16,
+    "later_exposed_window_months": 0,
+    "later_exposed_window_net_log_monthly_mean_bps": 1.5276668818842154e-13,
+    "later_exposed_window_paper_style_sharpe_3_81": 2.1094237467877974e-15,
+    "old_strict": 8.881784197001252e-16,
+    "paper_period_ann_total_mean_vol_ratio": 4.440892098500626e-16,
+    "paper_period_ann_vol_sample": 2.7755575615628914e-17,
+    "paper_period_annual_gross_drift_l1": 8.881784197001252e-16,
+    "paper_period_annual_membership_oneway": 0,
+    "paper_period_bootstrap_endpoint": 9.237055564881302e-14,
+    "paper_period_cagr": 1.1102230246251565e-16,
+    "paper_period_cagr_delta": 1.7694179454963432e-16,
+    "paper_period_equal_reference_cagr": 0,
+    "paper_period_fee_log_monthly_mean_bps": 1.7763568394002505e-15,
+    "paper_period_gross_log_monthly_mean_bps": 2.930988785010413e-14,
+    "paper_period_max_month_end_dd": 1.1102230246251565e-16,
+    "paper_period_months": 0,
+    "paper_period_net_log_monthly_mean_bps": 4.440892098500626e-14,
+    "paper_period_paper_style_sharpe_3_81": 6.661338147750939e-16
+  },
+  "mismatch_categories": {},
+  "mismatches": 0,
+  "months": [
+    984,
+    120
+  ],
+  "new_receipt_sha256": "9dbd919f159c5418c960341bfe4d836b88ea1e61c53aac3fc2baaf6799d86303",
+  "sign_summary": {
+    "later_exposed_window": {
+      "0": {
+        "fee_saving_positive": false,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": true
+      },
+      "0.001": {
+        "fee_saving_positive": true,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": true
+      },
+      "0.0025": {
+        "fee_saving_positive": true,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": false
+      },
+      "0.005": {
+        "fee_saving_positive": true,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": false
+      }
+    },
+    "paper_period": {
+      "0": {
+        "fee_saving_positive": false,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": true
+      },
+      "0.001": {
+        "fee_saving_positive": true,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": true
+      },
+      "0.0025": {
+        "fee_saving_positive": true,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": false
+      },
+      "0.005": {
+        "fee_saving_positive": true,
+        "gross_negative": true,
+        "interval_crosses_zero": true,
+        "net_negative": false
+      }
+    }
+  },
+  "source_gets": 0,
+  "source_sha256": "1eb28f260f86ea45f67271a1587e5dd2bf7739809992f34fa566683f953a028f",
+  "status": "PASS",
+  "independent_exit_code": 0,
+  "private_review_source_sha256": "7e312dec1b966d0b78703bec933f8353cec96c5c390942435134df2a87f20a83",
+  "private_review_receipt_sha256": "0fa808780c236ad9ec722a559a55042e5ce826492981c2621abe740cbc903d8a",
+  "scope": "Independent Decimal45 and prefix-sum bootstrap, all16 policy-cost paths, 8 intervals. No real data re-fetch, private raw, historical exposure only."
+}
