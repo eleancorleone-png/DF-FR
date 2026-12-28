@@ -1,11 +1,11 @@
-# DF-FR｜全量科研资产与实际工程转化盘点（独立复审前固定稿）
+# DF-FR｜全量科研资产与实际工程转化盘点（独立复审限定通过）
 
 截至北京时间2026-12-29 00:10。Owner 00:01授权。**结论：科研积累明显超过普通自主策略发现系统真正消费的范围。** 已有真实科学计算、来源合同、持久Worker、组合经济核及有限反馈能力，不是只有文档。但普通生成和筛选仍受限于早期固定语法、人工数据及隔离候选，最新知识没有自动成为其可执行机制。反例、理论边界及资料不必全部代码化。219不是使用率分母中的独立科学发现数；没有已证实的全量生产知识消费率，也不能断言实际历史消费为零。
 
 ## 1. 实读范围、分母、证据
 - 固定三分支：main 78bb0cb200e0c1579eccb5b14b4742fb64acc981；研究 bf3ac357ee3ecdd3e61b97039b59874b7ac229af；C mock f4e1efaf27e4eb6a099b357bc56e8f19e52d2b27。URA manifest blob5d9b1e0ba0f5378241ce97ad458480f20a284b31。五基础、101个asset、101个evidence：**207/207实际SHA256相同**；118+101=219，ID及声明content hash分别219唯一；101/101增量身份/hash匹配且无ESA/真实授权。逐项矩阵 matrix-*.jsonl；各科研系列与主模块统计 stats.json。
 - 继承[H7原153](https://github.com/eleancorleone-png/DF-FR/blob/09548115e878f32171b2a819175d350fc70f37e3/research/sd-rca-20261228/SD-RCA-H7-153-ASSET-MAP.json)（1显式ID/hash计算、5固定族、8工程语义、86局部/反例、53未定位）和[RCA原209](https://github.com/eleancorleone-png/DF-FR/blob/022bae965e3a77f7c0aeebdad404bec7e4637437/research/rca-final-20261228/asset-path-crosswalk.json)。本轮209/209 ID/hash不变，原187文件blob均匹配原read-only-evidence-receipt。原RCA已核228/228基础原证及190增量原件（189/190相符，FDIC指针勘误另固定），不重复运行；后10资产52/52引用原件实读SHA一致。H7旧分类保留，更新的是后续实际消费证据。
-- 原74主系列/80主及补充报告、TR/PL/MSC另20、45工程证据、10组初版实验池沿固定原交付和RCA继承。原R工程系列与逆向R不同编号；R09–15原23局部ID归并3知识资产。SR01–03各一个复合URA，源无独立assets.jsonl；SR04/05/06作者6/5/5局部ID已分别接管为三复合URA，不重复计数（固定c7057eb111f65b75a5287db6e00d41c5256acd65、868024f26bd57dfd8f69d394fb1690a7d18ebeb0、ab63cf28369659bc024e90674a3fadbb7b078a2b）。本次另实际读取SR07–10的21个作者记录及其源、理论、源码、设计、README/DOT，46次SHA核对匹配作者清单：单列 supplemental-sr07-10.jsonl，尚非URA；不能把219+21冒充全历史去重知识数。SR07–10作者自复跑不等第三方冷核/真实经济验证。R08未独立冷核、非等预算、与已研究趋势重复；F04原生材料化失败（无评分）；R36原逐字稿缺失和未逐篇复审外文限制不变。未枚举到的原始私有轨迹、原件或许可保持UNKNOWN，不重造。
+- 原74主系列/80主及补充报告、TR/PL/MSC另20、45工程证据、10组初版实验池沿固定原交付和RCA继承。原R工程系列与逆向R不同编号；R09–15原23局部ID归并3知识资产。SR01–03各一个复合URA，源无独立assets.jsonl；SR04/05/06作者6/5/5局部ID已分别接管为三复合URA，不重复计数（固定c7057eb111f65b75a5287db6e00d41c5256acd65、868024f26bd57dfd8f69d394fb1690a7d18ebeb0、ab63cf28369659bc024e90674a3fadbb7b078a2b）。本次另实际读取SR07–10的21个作者记录及其源、理论、源码、设计、README/DOT，46次SHA核对（43个不同文件）匹配作者清单：单列 supplemental-sr07-10.jsonl，尚非URA；不能把219+21冒充全历史去重知识数。SR07–10作者自复跑不等第三方冷核/真实经济验证。R08未独立冷核、非等预算、与已研究趋势重复；F04原生材料化失败（无评分）；R36原逐字稿缺失和未逐篇复审外文限制不变。未枚举到的原始私有轨迹、原件或许可保持UNKNOWN，不重造。
 - 六层分列：archive/structured_knowledge/compute/integration/actual_consumption/economic_evidence，另列生产消费、资格、固定引用、旧H7分类、最新调用、限制及行动。每行primary series按ID，跨系列概念可能重叠。互斥证据分桶不是新增验收门、工程进度百分比、或经济评级；未定位不是证实不存在。
 
 ## 2. 219行互斥证据统计
@@ -56,3 +56,7 @@ main runtime/pyproject.toml L7 0.5.1（blob4a9cca33e8a93fa1562ee49728983b922f5e6
 
 ## 6. 正式边界不变
 A原PRD C–F独立前瞻HOLD，Jan3 03Z前不访问冻结；客观历史规则/实际队列不能重造。B按877d9270独立验收，正式仍NOT_RUN，W3/W4一次合成、历史研究不等持续B，Xetra/CMT既定任务不变。C v0.3及Owner批准最小消歧，C5隔离恢复已收口，真实账户/资金/执行NOT_AUTHORIZED、真实反馈NOT_RUN，局部HOLD不阻独立科研。不改PRD、不交易、不新增费用、不触冻结、不大重构。本轮不重新跑历史实验。
+
+## 7. 独立复审
+
+[独立复核](independent-review.md)在固定初稿80808e138c4f2f664e5597a3622ccc0d4e2cf054上完成。219逐行身份、原153/209分类、全部207原档SHA和101增量关系、互斥桶/系列/模块统计全部独立一致；原始计算未重跑。根据复审，仅澄清PL04、X06d、X06g三行初始普通路径未定位与后续限定复用不矛盾，分桶统计及科学结论不变。observed_path/compute可保留原基线；latest actual_consumption、later_reuse和evidence_band为更新证据，不宣称普通生产已对接。正式验收/资格不变。
