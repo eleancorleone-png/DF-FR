@@ -1,0 +1,133 @@
+{
+  "actual_evaluation": {
+    "alarms": {
+      "adwin_fast_common_days": 0,
+      "calibration_warmup": 0,
+      "evaluation_adwin": 0,
+      "evaluation_random": 0,
+      "mean_window_width": 630,
+      "missing_mature_updates": 0,
+      "random_fast_common_days": 0
+    },
+    "arms": {
+      "ADWIN_SWITCH": {
+        "mae_bp": 1.984372035573122,
+        "matched_days": 759,
+        "mean_error_bp": -0.7033871870882747,
+        "median_abs_error_bp": 1.4737750000000076,
+        "q95_abs_error_bp": 5.68997250000001
+      },
+      "EW_MEDIAN20": {
+        "mae_bp": 2.006988208168641,
+        "matched_days": 759,
+        "mean_error_bp": -0.6951066534914363,
+        "median_abs_error_bp": 1.4580000000000304,
+        "q95_abs_error_bp": 5.635130000000011
+      },
+      "RANDOM_SWITCH": {
+        "mae_bp": 1.984372035573122,
+        "matched_days": 759,
+        "mean_error_bp": -0.7033871870882747,
+        "median_abs_error_bp": 1.4737750000000076,
+        "q95_abs_error_bp": 5.68997250000001
+      },
+      "ROLL20": {
+        "mae_bp": 2.0518970355731216,
+        "matched_days": 759,
+        "mean_error_bp": -0.669152635046114,
+        "median_abs_error_bp": 1.5234999999999952,
+        "q95_abs_error_bp": 5.713607500000005
+      },
+      "ROLL60": {
+        "mae_bp": 1.984372035573122,
+        "matched_days": 759,
+        "mean_error_bp": -0.7033871870882747,
+        "median_abs_error_bp": 1.4737750000000076,
+        "q95_abs_error_bp": 5.68997250000001
+      },
+      "STATIC_CAL": {
+        "mae_bp": 1.9969283267457192,
+        "matched_days": 759,
+        "mean_error_bp": -0.8877536231884312,
+        "median_abs_error_bp": 1.4398500000000203,
+        "q95_abs_error_bp": 6.164655000000029
+      }
+    },
+    "calibration_possible": 251,
+    "calibration_valid": 251,
+    "esa": false,
+    "evaluation_label_valid": 759,
+    "evaluation_possible": 759,
+    "forecast_common": 759,
+    "hold_reason": null,
+    "independent_oos": false,
+    "members": 24,
+    "panel_sha256": "a8513d705d96b0306d20d96e7c0837d8dc07543bedecc4afde0f9ccfeed57173",
+    "primary": {
+      "ci95_bp": [
+        0,
+        0
+      ],
+      "contrast": "ROLL60_MINUS_ADWIN_SWITCH_MAE",
+      "improvement_bp": 0,
+      "relative_improvement": 0
+    },
+    "raw_rows_public": 0,
+    "real_orders": 0,
+    "schema": "ebr13-dmo-risk-result-v1",
+    "source_sha256": {
+      "2013": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+      "2014": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+      "2015": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+      "2016": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+      "calendar": "0b3741609f37adf9d1bd2d2f322e7dc494f1594f937c2dda7283c539695f2e6a",
+      "contract": "4f01c92429fac670d4705f70bc369c0a133651556ba0a3904731c03bc5ffef27",
+      "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+      "selected": "7a0f4e103d99ddc050816ee31d1e6368d518374ebbe161256154dfd85ce6366c"
+    },
+    "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "actual_science_runs": 1,
+  "capture": {
+    "full_days": 1012,
+    "invalid_member_rows": 0,
+    "members": 24,
+    "panel_bytes": 47330,
+    "panel_sha256": "a8513d705d96b0306d20d96e7c0837d8dc07543bedecc4afde0f9ccfeed57173",
+    "raw_rows_public": 0,
+    "science_main_runs": 0,
+    "status": "PRIVATE_PANEL_CAPTURED",
+    "valid_labels": 1011
+  },
+  "controls": {
+    "actual_source_reads": 0,
+    "controls": 9,
+    "river_artificial_alarm_count": 1,
+    "science_main_runs": 0,
+    "status": "PASS"
+  },
+  "evaluation_time_bash": "real\t0m4.980s\nuser\t0m5.658s\nsys\t0m1.208s",
+  "independent_review": "PENDING",
+  "new_market_data_gets": 0,
+  "preregistered_commit": "9c859984bc8c9958532b560090f1d7378ec3d005",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "EXPOSED_HISTORICAL_REFERENCE_YIELD_RISK_ONLY",
+  "wheel": {
+    "actual_import": true,
+    "actual_wheel_gets": 1,
+    "bytes": 4135545,
+    "installed_exact_file_entries": 523,
+    "isolation": "private pip no-index no-deps target only, no runtime upgrade",
+    "license": "BSD-3-Clause",
+    "license_sha256": "e87f2c8f1ba611702af10cba745e6ceb773d32310135ed55aa2722c55dd0d077",
+    "name": "river-0.24.2-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.12.16",
+    "record_verified_file_entries": 523,
+    "scipy": "1.17.0",
+    "sha256": "95f523a0417949a2ab42e75094d649ade43083dd8f0b686cd4a7970e2bae5803",
+    "xlrd": "2.0.1"
+  }
+}
