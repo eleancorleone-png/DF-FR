@@ -1,0 +1,99 @@
+{
+  "actual_sha256": "9fc37d4e8ac102f7f19b168a62a15083a55786f37ccd78c118a1d0ac7d8ad0d4",
+  "checks": 76469,
+  "cpu_seconds": 1.1282128219999998,
+  "design_ranks": {
+    "BASELINE": 26,
+    "CALENDAR": 25,
+    "DEMAND_AUGMENTED": 28
+  },
+  "eval_negative_hours": 37,
+  "eval_rows": 741,
+  "eval_zero_hours": 0,
+  "independent_ols_solver": "numpy.linalg.lstsq",
+  "mae_reduction_aud_per_mwh": 0.7736894912529907,
+  "max_abs_difference": 4.973799150320701e-14,
+  "max_rss_kib": 31060,
+  "metrics": {
+    "BASELINE": {
+      "bias_aud_per_mwh": -36.229520858851224,
+      "mae_aud_per_mwh": 68.68060458873519,
+      "rmse_aud_per_mwh": 190.4705015343095
+    },
+    "CALENDAR": {
+      "bias_aud_per_mwh": -126.77843454790818,
+      "mae_aud_per_mwh": 135.26450654665427,
+      "rmse_aud_per_mwh": 216.89241427779763
+    },
+    "DEMAND_AUGMENTED": {
+      "bias_aud_per_mwh": -33.70808360978592,
+      "mae_aud_per_mwh": 67.9069150974822,
+      "rmse_aud_per_mwh": 182.10476727179505
+    },
+    "PERSISTENCE": {
+      "bias_aud_per_mwh": 0.035569050832210514,
+      "mae_aud_per_mwh": 71.70769680611785,
+      "rmse_aud_per_mwh": 214.5725055338559
+    }
+  },
+  "new_gets": 0,
+  "numpy_version": "2.3.5",
+  "paired_calendar_block_interval_aud_per_mwh": [
+    -0.903192629976672,
+    2.5082517135280877
+  ],
+  "panel_sha256": "1bc91d91354f5b4cee3335c1358cd424e86de04705a5a9e70e1d7498f5079fd6",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "relative_mae_reduction": 0.011265036117342059,
+  "source_counts": {
+    "2024-01": {
+      "absent_intervals": 0,
+      "absent_or_invalid_hours": 0,
+      "expected_hours": 744,
+      "expected_intervals": 8928,
+      "invalid_numeric": 0,
+      "negative_rrp_intervals": 2337,
+      "non_trade": 0,
+      "source_rows": 8928,
+      "valid_hours": 744,
+      "valid_intervals": 8928,
+      "zero_rrp_intervals": 39
+    },
+    "2024-07": {
+      "absent_intervals": 0,
+      "absent_or_invalid_hours": 0,
+      "expected_hours": 744,
+      "expected_intervals": 8928,
+      "invalid_numeric": 0,
+      "negative_rrp_intervals": 420,
+      "non_trade": 0,
+      "source_rows": 8928,
+      "valid_hours": 744,
+      "valid_intervals": 8928,
+      "zero_rrp_intervals": 15
+    }
+  },
+  "source_sha256": {
+    "2024-01": "2adc1fb2e0c605be8d473a600a9885c9c54f04594e5b711274dcfba9981d25e0",
+    "2024-07": "81dcaf0aa8014060aac0a8567dc96525b133e2cf4839e47a362fbc0c22375adc"
+  },
+  "status": "NOT_SUPPORTED",
+  "train_rows": 741,
+  "wall_seconds": 0.6579653799999505,
+  "fixed_prereg": "d88014dd6c08f700c06dbe9ef163b794781a1ff6",
+  "fixed_actual": "f2a544f6bfd7b66c1eb09b9e3dab0edd00a2e41f",
+  "fixed_actual_blob": "e21c625db90b4f894b1912b28447671e8cacb7cc",
+  "actual_independent_code_sha256": "dc17b4446fbbe67e64ad5eaf1bee6f5033ac5a4d46528a9ad766de10955e9bf4",
+  "actual_independent_code_exact": true,
+  "actual_independent_exit": 0,
+  "discrepancies": 0,
+  "checks_scope": "Mostly each source row region/grid/uniqueness/shape, rational hourly averages, source counters and canonical panel identity. Independent numpy least-squares solution rather than original normal-equation solver, all four arm summaries, and 2000 shared fixed-day block draws. Source values/predictions not emitted.",
+  "limits": [
+    "AEMO National Electricity Market VIC1 current historical regional clearing-price and reported demand data, nominal AUD/MWh and MW. Not a financial instrument, executable bid/ask or trading opportunity.",
+    "Market clock UTC+10 without DST; each ended five-minute slot assigned to previous hour including midnight endpoint; H-2 and H-3 only, H-1 gap does not prove historical first availability.",
+    "Historical updates/adjustments and original ROP/intervention flags unavailable in simplified archive; no PIT or OOS proof, no causal interpretation.",
+    "Two months and one July common comparison; fixed material threshold 5 percent and positive CI lower not met; no tuning or model selection.",
+    "No new fees, orders, data requests, raw disclosure, actual funds, strategy admission or ESA."
+  ]
+}
