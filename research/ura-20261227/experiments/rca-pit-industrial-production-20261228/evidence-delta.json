@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "RCA-PIT-IPT-SECTOR-TILTS-20261228",
+  "base_assets": [
+    "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+    "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1"
+  ],
+  "new_asset_id": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+  "new_source_result_ref": "git:blob:0eb2f145abed722e94b068bd18e9b8acdc92ef01",
+  "raw_result_sha256": "c3196a4d9659eadeb992ece662724a8b9af6ddc2cb14f3ca0ec47274d61a1cd3",
+  "result_commit": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+  "disposition": "RCA后新真实经济机制研究：Philadelphia Fed RTDSM总工业生产月度vintage一个官方公开源取证，复用已暴露FIZ 10行业后版月收益（四行业事前固定，非原论文复现）。目标月t使用t−1 vintage内t−2/t−14同列同比，规避跨列基年和部分后见；固定1970–2019 600月，PIT、静态、反向、后来修订诊断、零现金五臂0/10/25/50bp假设L1成本。数据源可得性历史重建、目标先保存后读取收益，复用原Faber step；一次实际4.186s exit0。600/600共同可用，PIT上态463，后验修订与PIT分歧36月(6%)。主25bp净PIT−STATIC年log差−63.9100bp，成对12月循环块区间[−112.9725,−12.7698]；毛差−57.6466bp，费差−6.2634bp。修订−PIT+17.1887bp CI跨零；反向−静态+46.7244bp CI跨零，不能事后选反向。独立27731 checks零超容差，20条路径、12区间24端点，最大abs6.253e−13，非逐位相同。可复用历史可得性和修订敏感度诊断、真实源到权重再到既有经济内核的独立科研路径，NOT_SUPPORTED_SCOPED_DESCRIPTIVE；不重复固定族或降低资格。",
+  "retained_gaps": [
+    "RTDSM来源声明历史可得性是重建记录，历史精确发布时刻与返回数据初始vintage不完全证实；原数据私有，不公开逐期输入/权重。FIZ后来版本已暴露，非独立OOS或实际金融资格。",
+    "成本为L1代理含现金，不是实际交易费用；四固定代理行业、各臂不同风险，并非可交易净值。后验修订臂明确非可执行，不能事后选反向策略或推广至全部经济机制。",
+    "真实历史研究单独运行，未接入正式 Worker/生产，现有 Stage A/B/C 冻结、资格、费用、权限原样。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:f19cb432bc1200a969c659ee5c18214914b006ec",
+  "new_asset_content_hash": "b3a4c8d5b6e8615831b4f8571020bd3b9ccceec13543a7eecbf1ce5d6320977e"
+}
