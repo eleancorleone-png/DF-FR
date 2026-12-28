@@ -1,0 +1,9 @@
+# EBR-R reference transfer and equal-nomination comparison: descriptive only
+Actual single run after 53 preregistered synthetic checks, two previously acquired private exact ZIPs reused, no GET/install, 444 training months 1963–99, 240 exposed evaluation months 2000–19. 39 distinct training behaviors formed before scoring, exactly 96 scored candidates per each C' neutral / D author-prior / E random arm (288 total), not identical CPU or three independent market samples. Source fixed before this score [5b4a53f2](https://github.com/eleancorleone-png/DF-FR/tree/5b4a53f2f5cf31c2ec4220d2af71695b1ea6c511/research/ebr-r-20261228/moreira-muir-market-overlay/transfer-cap1/). All private nomination paths locked and held; public aggregate no per-candidate hashes or monthly rows. The original typed C cannot express continuous monthly weights; C' is explicitly a new comparable coverage adaptation.
+|10bp target-change proxy|Annualized net mean%|Vol%|Sharpe|
+|---|---:|---:|---:|
+|C'|3.21033|8.38621|.38461|
+|D|5.6635|15.0502|.37631|
+|E|3.60377|8.30529|.44209|
+|Fixed training-only author A_cap|3.39988|6.29493|.54010|
+D selected the static market every seed (identical to market baseline, zero target change); this is not discovered alpha. Fixed author capped risk overlay had the highest of these observed Sharpe ratios but different risk and lower absolute mean, not a general superiority or qualification finding. Paired mean bp/month D−C' +20.4431 CI[-9.1515,46.8116]; D−E +17.1644 [-14.3585,44.4642]; D−A_cap +18.8635 [-29.6450,61.0635]. All four gross/1/10/14bp paired intervals include zero. No comparative support for the author-prior search, nor proof that every other search fails. Preserve unchanged mature anchor and all negative results; no retrospective retuning. The prior full-sample risk normalization is deliberately NOT used here; no known first publication, actual cost or holdings/trading, no true OOS. Independent cold review underway.
