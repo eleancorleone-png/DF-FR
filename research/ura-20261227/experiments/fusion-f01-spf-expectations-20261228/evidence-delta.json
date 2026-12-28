@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "F01-SPF-EXPECTATION-RISK-ALLOCATION",
+  "base_assets": [
+    "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+    "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1",
+    "URA-R20-EBR-R-ANNUAL-RISK-BUDGET-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+  "new_source_result_ref": "git:blob:543e7fcf66d0d04e13c1a6f6b8981ea6244cb1b8",
+  "raw_result_sha256": "d95a963bc1ef16cc802f6a88b780d26f5480c50ec09c4529c5ebf7fca2654c40",
+  "result_commit": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+  "disposition": "融合F01真正新宏观经济信息来源：费城联储SPF下一季GDP负增长均值概率及官方实际发布日日历各唯一公开GET200，复用旧FIZ FF3月度market+RF，目标q−1 RECESS2，前12季q−13..q−2发布严格早于当前预测，目标先私有锁定后读收益。1996Q1–2023Q4 112季336月全覆盖，62上调/50下调股票权重；固定.6−.4*(p−prior mean)对静态、反向、同幅固定随机符号及RF-only，四费用档，季度袖自然漂移，复用Faber step，不拟合/搜索。一次0.116708s exit0/0stderr。25bp假设L1费用主净年log +6.3644bp，4季度块区间[−28.2865,+49.6801]bp跨0且低于50bp；两个时间段+28.2743、−15.5455bp，不能事后择段。毛log+8.1756、费−1.8112bp；毛算术+5.4037bp = 平均暴露−4.5684+协方差9.9721，随机/反向/PIT与两对照间增量区间均跨0。PIT波动降低.2681pp、DD点改善，风险不等价，CEQ次要+12.0035bp不能替代主结论。独立6375项0超容差、20路径/20区间40端点，最大误差1.599e−14，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。真实预期的时间可得绑定和暴露—排序/时机分解可复用；不将宏观预期当收益预测、负知识不永久排除亦不反选。不复跑固定族。",
+  "retained_gaps": [
+    "SPF当时发布日有官方史料，档案预测值可能后续修订，非当时原版签名；RECESS2为下一季负GDP增长概率，非衰退概率。原始公开研究源私存，不公开逐季路径。",
+    "FIZ后来历史收益已暴露，不是独立OOS，股市/RF代理和假设L1含现金费用不等于真实收益、成本、成交或风险等价。仅每臂一个固定策略，无搜索效应或一般化发现率证明。",
+    "净增量未获支持，风险指标是副结果不重选判据；不同历史时期不独立，不做反向/事后挑参数。隔离研究非正式Worker安装/资格，不改PRD/A冻结或真实权限。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:f429c19c1ca589c3af0c268c417d38cdea223c52",
+  "new_asset_content_hash": "2f80ca24a776fd086071dc7c5c7efc71ced3973366ccf79df24f7dc0d731554b"
+}
