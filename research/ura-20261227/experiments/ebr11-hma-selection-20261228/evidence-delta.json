@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR11/HMA07",
+  "base_assets": [
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR11-HMA07-SELECTION-20261228-1",
+  "new_source_result_ref": "git:blob:4165a6e98783a2b07f2672cfed20f7c111a5850b",
+  "raw_result_sha256": "15484c0eb4777fa378cc701992938288b1f08141d76daf6a3db7b47303db92c1",
+  "result_commit": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67",
+  "disposition": "FEDS同一205公开聚合因子，预固定2000–09/2010–19，两窗完整192；13缺失、开发272/后期861。原同月共同block maxT临界3.7783713，毛开发正/t>1.96/maxT176/54/12，后段正130/43/11，条件.25仍正73/26/7；未选后段正11/98/130、条件正4/51/70。独立50619项0差。严格规则压缩同时后段描述正比上升不等错杀/FDR，经济价值与独立资格分离。",
+  "retained_gaps": [
+    "完整病例用了后期缺失metadata，作者方向/历史已见，非严格前瞻或独立OOS。",
+    "中心化共同12月块固定SE近似，非HAC/精确FWER/FDR；未选后段正不等真实错杀或有效策略。",
+    "精确历史单位未确证，条件费用不是真实费；不发布名单/原始月度序列。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:4e129c1b7d01356a15bb54f9e265953fa54fef0e",
+  "new_asset_content_hash": "bd668fb126477768a358822a7d0d5e1babc1ea80fac75cdfdcef7926c335e7c6"
+}

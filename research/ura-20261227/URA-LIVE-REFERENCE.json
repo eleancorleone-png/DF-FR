@@ -317,6 +317,20 @@
       "evidence_file": "experiments/ebr06-hma-cadence-20261228/evidence-delta.json",
       "evidence_sha256": "0beb3374316f4c94181adbf22e7eb1b736808d27946962e7377bf7c505ce59d9",
       "result_commit": "567fba57faa36d3c61ac0c6d7235d68169a87261"
+    },
+    {
+      "asset_file": "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "asset_sha256": "6dd4df809e7f0689024175e06acde5505238a38c8b499056a90b160c2e2af0e1",
+      "evidence_file": "experiments/ebr11-hma-selection-20261228/evidence-delta.json",
+      "evidence_sha256": "0082cc32e3df4034509cfb97d047b43b3dc0f1e7fa6714e0ef74e7d209ca7026",
+      "result_commit": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67"
+    },
+    {
+      "asset_file": "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "asset_sha256": "d95d8d7e544ccc748636c65c4aa3eb8224b5178751bdd127251cdd77c32b772c",
+      "evidence_file": "experiments/hma-horizon-taskstore-profile-20261228/evidence-delta.json",
+      "evidence_sha256": "ce0e0f962a51976a31de9d649da8cd1dbdf22466fc8a1adaa03c7f238981116d",
+      "result_commit": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0"
     }
   ],
   "limits": [

@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA01/02",
+  "base_assets": [
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-HORIZON-PROFILE-TASKSTORE-20261228-1",
+  "new_source_result_ref": "git:blob:850504e8e77fad0874d56d9ef7d0e330d03d54bc",
+  "raw_result_sha256": "c570de26162b8aaad2d4ade98eb69e057f34b1cce015cfb87d2ee31e565ef96d",
+  "result_commit": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0",
+  "disposition": "原机post4隔离受控手控17/17（13拒绝4正控），7核心源SHA前后一致，2h/4h真实连续人工窗[23,-5]/[9,4,23,-5]，1h/2h cadence5/3，实际2 pending/2幂等、只读重开、0receipt/worker执行。独立40核验零差。绑定profile/sidecar/RunSpec/task身份与feature因果可得，不重写核心，但label/hold/mark/execution时长仅声明，无实盘/收益。",
+  "retained_gaps": [
+    "外部薄适配 sidecar，不是原生TaskStore profile schema、绕过compiler不保证因果性。",
+    "连续UTC人工标量非真实交易日历/OHLC/可执行数据；持有/标签/标价/执行节奏仅绑定声明。",
+    "现有生产未升级、两pending不声称计算/worker运行或候选通过，未动冻结、无真实权力。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:cb99c230e4328d9c7e43936632fb348cfb904697",
+  "new_asset_content_hash": "71b3b3e351206e92d1f9269a4aef33d392384a9fcf9c211d88b0e7984fa2dbf1"
+}
