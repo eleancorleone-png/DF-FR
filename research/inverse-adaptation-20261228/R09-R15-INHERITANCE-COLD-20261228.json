@@ -1,0 +1,285 @@
+{
+  "scope": "LIMITED_FIXED_ARCHIVE_INHERITANCE_NOT_RAW_REPRODUCTION",
+  "fixed": [
+    {
+      "series": "R09",
+      "commit": "39b0ef6c3627f1c3c50ddd0fe43d27290790abc1",
+      "asset_ids": [
+        "R09-01",
+        "R09-02",
+        "R09-03",
+        "R09-04",
+        "R09-05"
+      ],
+      "asset_path": "research/inverse-adaptation-20261228/R09/assets.jsonl",
+      "asset_blob": "8ddfe56957b7d315d9321ec5b65de82c5cbef4de",
+      "refs": [
+        {
+          "path": "research/inverse-adaptation-20261228/R09/README.md",
+          "blob": "a9c1e8832893251099bbc1df4886cdd659ccc7f6"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09/unique/tests.csv",
+          "blob": "465d42275c58968b2d2ad8ca11dae4375f52a60b"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09/unique/priors.csv",
+          "blob": "b48192cde0d92fc29e92b5355cd0d720e1b1b21d"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09/breadth.json",
+          "blob": "9a1b808e20b7a2f077e90e01c18ec3648f591812"
+        }
+      ]
+    },
+    {
+      "series": "R10",
+      "commit": "f30cfb05842c810ef6fdcc2be2f8a90c5e5322ef",
+      "asset_ids": [
+        "R10-1",
+        "R10-2",
+        "R10-3"
+      ],
+      "asset_path": "research/inverse-adaptation-20261228/R10/assets.jsonl",
+      "asset_blob": "4d6acba1a5e4e2fd87d6bdfb644ef09410065085",
+      "refs": [
+        {
+          "path": "research/inverse-adaptation-20261228/R10/README.md",
+          "blob": "af8a7bf2e375ee8132a3c60477c5bc061ce51ffd"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R10/diagnosis.csv",
+          "blob": "9ae945278bdff7c1b7f2269dfb30d16d0624052d"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R10/paired.csv",
+          "blob": "e5d8b0bed6cbdb64855f5620a10c27df68a35aa7"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R10/contrasts.csv",
+          "blob": "54f16eb1ca3baa1b03031b4e1316776f63343cd3"
+        }
+      ]
+    },
+    {
+      "series": "R11",
+      "commit": "547108086c59029d04616c1904545a8995fa71ff",
+      "asset_ids": [
+        "R11-01",
+        "R11-02",
+        "R11-03"
+      ],
+      "asset_path": "research/inverse-adaptation-20261228/R11/assets.jsonl",
+      "asset_blob": "b7981d1540fe4392d0ef9a23adcd439651e59efc",
+      "refs": [
+        {
+          "path": "research/inverse-adaptation-20261228/R11/README.md",
+          "blob": "0fd8ee0456c8d2be8e2ab3ac46228b366327f811"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R11/contrasts.csv",
+          "blob": "1582d496a791629e2b893ed8660a1bc377c7b25b"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R11/direct_tests.csv",
+          "blob": "c5d3ebb5fe79928e674d5679f664af3920eb8439"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R11/replacement.csv",
+          "blob": "8f2816fe75e0ab23e1887f1beed28c19ed340d7d"
+        }
+      ]
+    },
+    {
+      "series": "R12",
+      "commit": "0b5aa505f3394dcdfe2bbd0fa6555c92e8b39896",
+      "asset_ids": [
+        "R12-01",
+        "R12-02",
+        "R12-03"
+      ],
+      "asset_path": "research/inverse-adaptation-20261228/R12/assets.jsonl",
+      "asset_blob": "b2e337480a9539f46c4517788f0be2608cc39adc",
+      "refs": [
+        {
+          "path": "research/inverse-adaptation-20261228/R12/README.md",
+          "blob": "c02232d84cc26bed585c9a28dce6d3a26dd573fa"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R12/tests.csv",
+          "blob": "51b47713dfc92d9f29fd12d396bd0c0f80e74bf8"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R12/diagnostics.csv",
+          "blob": "991d309e105b39b537d64fdf975cab303de03cb0"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R12/complement.csv",
+          "blob": "47becf72dedb7722fef8235abd26176770df0b84"
+        }
+      ]
+    },
+    {
+      "series": "R13",
+      "commit": "ff21c8f67407532a2aa0d82ecb0f939118b7c24d",
+      "asset_ids": [
+        "R13-01",
+        "R13-02",
+        "R13-03"
+      ],
+      "asset_path": "research/inverse-adaptation-20261228/R13/assets.jsonl",
+      "asset_blob": "9b94bc16a113fc00086677627911f1d938d50dbb",
+      "refs": [
+        {
+          "path": "research/inverse-adaptation-20261228/R13/README.md",
+          "blob": "d5581c1539b2ccbe92c133d7eae882d6fec242b9"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R13/tests.csv",
+          "blob": "8fa8dd499ce70dca24b2d95173c8d3abb03076cd"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R13/matched_adjusted.csv",
+          "blob": "effb514a45f45667550b71496089a4c5beaa05b4"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R13/decomposition.csv",
+          "blob": "ed54db3aabaf6fda062b834aed31636af6e8493e"
+        }
+      ]
+    },
+    {
+      "series": "R14",
+      "commit": "dbb9bfe955bf45884f564f8b4eeb9f336a39bf24",
+      "asset_ids": [
+        "R14-01",
+        "R14-02",
+        "R14-03"
+      ],
+      "asset_path": "research/inverse-adaptation-20261228/R14/assets.jsonl",
+      "asset_blob": "b870453324a158798498354603bcc69d59923880",
+      "refs": [
+        {
+          "path": "research/inverse-adaptation-20261228/R14/README.md",
+          "blob": "9238d3043f0f4346ce9472b6e93bfbcee2787d30"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R14/limits.csv",
+          "blob": "651ee4d1e9a9a7d38fef448159a88ae6a0de8138"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R14/scope.csv",
+          "blob": "a3ea01a7963c86954fc7023abc3a38007fe345b9"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R14/tests.csv",
+          "blob": "295da0f99d4c654b77283a8972bc9413db7a34d6"
+        }
+      ]
+    },
+    {
+      "series": "R15",
+      "commit": "137807baf7add06c667b8f24826e287546bf9d5c",
+      "asset_ids": [
+        "R15-01",
+        "R15-02",
+        "R15-03"
+      ],
+      "asset_path": "research/inverse-adaptation-20261228/R15/assets.jsonl",
+      "asset_blob": "cb6d0c16376d682b01198d024fb5bdfdb823fd06",
+      "refs": [
+        {
+          "path": "research/inverse-adaptation-20261228/R15/README.md",
+          "blob": "9d7e11e00e9ca7f4164c9807b7cfdeb8b41f08a6"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R15/core_bounds.csv",
+          "blob": "2e533cfe88c7991ba665bc61f70e286aa86acc37"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R15/core_movement.csv",
+          "blob": "0ab727a034cca6f5afb11eb4c22ac8a5a7b9671b"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R15/core_opportunity.csv",
+          "blob": "c0723077c3a1711291106a2f104b2925617d2171"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R15/tests.csv",
+          "blob": "3d9356d6e33cb95200c8f6d843efa1af6326ed31"
+        }
+      ]
+    }
+  ],
+  "source_assets": 23,
+  "independent_audit": {
+    "fixed_files_read": 66,
+    "manifest_members_read_and_matching": 59,
+    "checks": 10450,
+    "discrepancies": 0,
+    "holm_rows": 4061,
+    "max_abs_difference": 3.175237850427948e-14,
+    "details": "4061 original p group Holm and finite/range checks; R10 six-window attribution, R11 224 local/whole decomposition; R12 192 economic attribution,192 pooling identity,13 leave-one-out; R13 exact matched-count decomposition and MSE/counts; R14 1008 pair/3-action comparisons; R15 cost/movement/fixed candidate aggregate. No raw/returns/bootstrap/model fit/search replay. Original per-round internal audit remains internal, not promoted to external cold result."
+  },
+  "assets": [
+    {
+      "id": "KNOWLEDGE-VS-ECONOMIC-VALUE",
+      "series": [
+        "R09",
+        "R10"
+      ],
+      "source_ids": [
+        "R09-01",
+        "R09-02",
+        "R09-03",
+        "R09-04",
+        "R09-05",
+        "R10-1",
+        "R10-2",
+        "R10-3"
+      ],
+      "summary": "知识迁移的拟合/重建保真不保证净经济贡献；保持原champion、固定初始候选、同有效预算、等成本、盲对照；将成员单独收益、组合作用与完整路径成本分开。R09 304 Holm最低.152；ETH D−A+46.43bp却边际−1.03，LTC边际−21.56；NPORT构成/组内差−3.613/−39.713bp，2023低于50bp，删最大格近消失；UK gilt正边际+.271bp但绝对均值−17.567；区域HML替代三地后段皆负。R10六窗MSE降29.8–36.2%，四窗经济比较为负、四主校正1；资格/形式/提案重选混杂，交替团队优势未证。"
+    },
+    {
+      "id": "LOCAL-REPLACEMENT-VS-JOINT-UTILITY",
+      "series": [
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "source_ids": [
+        "R11-01",
+        "R11-02",
+        "R11-03",
+        "R12-01",
+        "R12-02",
+        "R12-03",
+        "R13-01",
+        "R13-02",
+        "R13-03"
+      ],
+      "summary": "局部替换价值需要当前和下一期费用，连续多月替换须重新定价完整路径；固定 fallback 和同数量拒绝对照。R11 Signed仅4/16换赢家、主证失败，Direct后验七窗正非独立；R12固定迁移4/12正、平均−.486bp，四主检验失败，多教师择优比同触发合并−2.685bp。R13 Guard保留1068/7321建议、总覆盖3.09%、126/192从不放行，较Direct+.713但较学生−.070bp，主检验无通过；MSE比原低8.41%比历史均值高.92%，与同次数随机差−.082bp校正.192。拒绝少亏≠主动择时有效，保留静态基准。"
+    },
+    {
+      "id": "OPPORTUNITY-BOUND-VS-SELECTION",
+      "series": [
+        "R14",
+        "R15"
+      ],
+      "source_ids": [
+        "R14-01",
+        "R14-02",
+        "R14-03",
+        "R15-01",
+        "R15-02",
+        "R15-03"
+      ],
+      "summary": "有限动作集事后最优是诊断上界非事前可得收益；与静态、现金、匹配敞口/完整费用对照。R14 25bp全知双动作月均−5.047bp，较事后固定+11.452，加入现金+33.896；日特征/树主效应不成立，DT比各半−1.290 Holm .0052。R15五动作较三动作+.027bp；Hyst较Base+6.702=暴露+4.529、择时−.860、曲率+.416、费用+2.617，仍落后现金−11.007 Holm .0132；Cover正值候选221/320，实际选正17/320。候选排序失败已由R16独立承接, 不重复同一资产或重跑搜索。"
+    }
+  ],
+  "limitations": [
+    "七轮既有已暴露历史月均现货/价格代理、研究许可源（Coin Metrics CC BY-NC / PDDL等）按原文边界使用；第一可得性、修订时点、实际交易、完整利差、现金息、资金和真实成本未证。",
+    "统计p生成、真实月度路径、原始源、原模型训练、搜索没有重算；仅限固定聚合一致性、独立算术和源代码核对，不能升级为前瞻/正式资格。",
+    "不为增加资产数量逐条重建，保留23原资产ID与固定原件引用，三复合知识提供明确负证据。R16独立研究另保留。"
+  ]
+}
