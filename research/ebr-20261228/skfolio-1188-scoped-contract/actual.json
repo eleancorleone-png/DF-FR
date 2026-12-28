@@ -1,0 +1,166 @@
+{
+  "package": "1.18.8",
+  "cases": {
+    "fixed_periodized": {
+      "status": "PASS_SCOPED",
+      "evidence": {
+        "cost": 0.009000000000000001,
+        "turnover": 0.6000000000000001,
+        "returns": [
+          0.041,
+          0.091,
+          -0.009000000000000001
+        ]
+      }
+    },
+    "one_time_distinct": {
+      "status": "PASS_SCOPED",
+      "evidence": {
+        "single_cost_sum": 0.141,
+        "period_cost_sum": 0.123,
+        "difference": 0.018,
+        "note": "different accounting models; not ledger"
+      }
+    },
+    "gross_drift": {
+      "status": "PASS_SCOPED",
+      "evidence": {
+        "gross_wealth": 1.155,
+        "ending_weights": [
+          0.4285714285714286,
+          0.5714285714285714
+        ],
+        "returns_after_per_period_proxy": [
+          0.04100000000000004,
+          0.08623809523809511,
+          -0.004652173913043282
+        ]
+      }
+    },
+    "excluded_liquidation": {
+      "status": "PASS_SCOPED",
+      "evidence": {
+        "turnover": 0.4,
+        "cost": 0.008,
+        "excluded_C_full_liquidation": true
+      }
+    },
+    "asset_cap_not_global": {
+      "status": "PASS_SCOPED",
+      "evidence": {
+        "weights": [
+          0.7000000000096145,
+          0.2999999999903857
+        ],
+        "total_l1": 0.4000000000192288,
+        "per_asset_cap": 0.2,
+        "not_global_cap": true
+      }
+    },
+    "walk_four_folds": {
+      "status": "PASS_SCOPED",
+      "evidence": [
+        {
+          "train": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "test": [
+            4,
+            5
+          ],
+          "weights": [
+            0.6999999997650488,
+            0.30000000023495116
+          ],
+          "prior": [
+            0.5,
+            0.5
+          ],
+          "end": [
+            0.7102830815070855,
+            0.2897169184929146
+          ],
+          "cost": 0.00039999999953009764
+        },
+        {
+          "train": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "test": [
+            6,
+            7
+          ],
+          "weights": [
+            0.9102830814449061,
+            0.08971691855509398
+          ],
+          "prior": [
+            0.7102830815070855,
+            0.2897169184929146
+          ],
+          "end": [
+            0.9052940054053796,
+            0.09470599459462038
+          ],
+          "cost": 0.0003999999998756412
+        },
+        {
+          "train": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "test": [
+            8,
+            9
+          ],
+          "weights": [
+            0.7052941278605875,
+            0.29470587213941246
+          ],
+          "prior": [
+            0.9052940054053796,
+            0.09470599459462038
+          ],
+          "end": [
+            0.7094152257714249,
+            0.29058477422857504
+          ],
+          "cost": 0.0003999997550895842
+        },
+        {
+          "train": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "test": [
+            10,
+            11
+          ],
+          "weights": [
+            0.509415225894797,
+            0.490584774105203
+          ],
+          "prior": [
+            0.7094152257714249,
+            0.29058477422857504
+          ],
+          "end": [
+            0.5168731702318331,
+            0.483126829768167
+          ],
+          "cost": 0.0003999999997532558
+        }
+      ]
+    }
+  }
+}

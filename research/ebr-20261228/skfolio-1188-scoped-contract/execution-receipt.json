@@ -1,0 +1,165 @@
+{
+  "schema": "scoped_synthetic_dependency_contract/1",
+  "status": "PASS_SCOPED",
+  "scope": "independent research comparator only; no trading or formal qualification",
+  "upstream": {
+    "version": "1.18.8",
+    "source_commit": "f8fc0d5b76d07523d86283146d8f5dd5aa916d66",
+    "wheel_sha256": "862868bd65b1aa6120e815e3156fb5d3440adc6d717808710999b1d0aaa5b052",
+    "license": "BSD-3-Clause",
+    "source": "https://pypi.org/project/skfolio/1.18.8/"
+  },
+  "environment": {
+    "os": "Linux x86_64 cloud",
+    "python": "3.12.16",
+    "pip": "26.3",
+    "reused": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0"
+    },
+    "isolation": "system-site-packages venv; seven locally installed wheels, no global changes",
+    "initial_venv_disk_approx_MiB": 14,
+    "final_venv_disk_bytes": 167112660,
+    "free_workspace_bytes_after": 19675541504,
+    "CPU_and_peak_RSS": "NOT_MEASURED",
+    "exact_external_install_and_compute_elapsed": "NOT_MEASURED; tool session wall times are not an isolated benchmark"
+  },
+  "actions": [
+    {
+      "stage": "create isolated venv",
+      "initial": "default filesystem read-only, mkdir exit 1",
+      "resolution": "approved narrow private scratch write; venv creation exit 0; no permission or global interpreter change"
+    },
+    {
+      "stage": "dependency metadata",
+      "exit": 0,
+      "count": 7,
+      "official_wheel_HEAD_total_bytes": 31099900,
+      "no_source_build": true
+    },
+    {
+      "stage": "install",
+      "exit": 0,
+      "pin": "exact HTTPS files.pythonhosted.org URL + required SHA256; --no-deps --no-index --only-binary=:all: --require-hashes",
+      "packages": [
+        {
+          "name": "skfolio",
+          "version": "1.18.8"
+        },
+        {
+          "name": "clarabel",
+          "version": "0.11.1"
+        },
+        {
+          "name": "cvxpy-base",
+          "version": "1.10.0"
+        },
+        {
+          "name": "sparsediffpy",
+          "version": "0.10.0"
+        },
+        {
+          "name": "plotly",
+          "version": "7.3.0"
+        },
+        {
+          "name": "narwhals",
+          "version": "2.31.0"
+        },
+        {
+          "name": "qdldl",
+          "version": "0.1.9.post1"
+        }
+      ],
+      "log": "Successfully installed all 7 packages"
+    },
+    {
+      "stage": "pip check",
+      "exit": 0,
+      "stdout": "No broken requirements found."
+    },
+    {
+      "stage": "frozen experiment",
+      "exit": 0,
+      "executions": 1,
+      "case_count": 6,
+      "passed": 6,
+      "failed": 0,
+      "stderr_bytes": 0,
+      "main_command": "env PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python contract.py",
+      "network": "no networking logic or external requests in test; network isolation not independently measured"
+    }
+  ],
+  "file_receipts": {
+    "protocol.md": {
+      "sha256": "dd821e08f6342807e99d7f1539f1691517b68b7ee26e9ac5a6fc85bd4d05c369",
+      "bytes": 1348,
+      "archived": true
+    },
+    "contract.py": {
+      "sha256": "cb3dbe30b6b593830653d2a179d78b9e2b226c0857bf11a218756cee247f8d16",
+      "bytes": 5213,
+      "archived": true
+    },
+    "wheel-lock.json": {
+      "sha256": "59f39e73d3854c02946b5986f4a67e7a46804e10845761317286c7d27f97ab19",
+      "bytes": 2385,
+      "archived": true
+    },
+    "requirements.lock": {
+      "sha256": "371a20a7344c145404a5e5619f41d8f15d18af9305eed7955a102a5d811cd99b",
+      "bytes": 1783,
+      "archived": true
+    },
+    "actual.json": {
+      "sha256": "6bc98fc72ea148a43aa3277170351a40fe1f8d90c731d70bef2b37d8ef0b6a5a",
+      "bytes": 3493,
+      "archived": true
+    },
+    "actual.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "archived": false
+    },
+    "install.log": {
+      "sha256": "c134e7612fb042dbfb257548b94cb0bb104d849dc072b201dba9ef16060be641",
+      "bytes": 3310,
+      "archived": false
+    },
+    "pip-check.log": {
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "bytes": 30,
+      "archived": false
+    },
+    "dry-run.log": {
+      "sha256": "4ca72d3fd92ae2843667afc3d2df12eb50aa601986a3a81155e987cf8a8775e9",
+      "bytes": 3343,
+      "archived": false
+    },
+    "dry-run.json": {
+      "sha256": "4cd3528ab2ac1631a71999b4a5d4e82f9fced77a74f8ef310dc25837a3625b88",
+      "bytes": 88485,
+      "archived": false
+    }
+  },
+  "boundaries": {
+    "source_raw_data_acquisition": 0,
+    "frozen_data_access": 0,
+    "real_orders": 0,
+    "real_accounts": 0,
+    "real_funds": 0,
+    "incremental_fees": 0,
+    "existing_runtime_modified": false,
+    "whole_suite_repeated": false,
+    "independent_cold_review": "PENDING",
+    "known_unverified": [
+      "all missing-data cases",
+      "real transaction effects/venue rules",
+      "multi-asset production capacity",
+      "out of sample returns",
+      "all dependency wheel security beyond official checksums"
+    ]
+  }
+}
