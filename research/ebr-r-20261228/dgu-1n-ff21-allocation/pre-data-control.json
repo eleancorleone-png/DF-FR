@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SYNTHETIC_PRE_SOURCE",
+  "checks": 76,
+  "market_data_gets": 0,
+  "prior_toy_only_hold": "METRIC_VARIANCE",
+  "r1_toy_change": "one artificial second return .03 to .04, production score no change",
+  "max_synthetic_kkt_gap": 9.99e-16,
+  "pins": {
+    "score.py": "a3df980305a4561776454908632234008da4638375a2fc9ec73e22cd09f23242",
+    "protocol_r1.json": "97dfd32053d3ca78316a9e8f81078ea4aedf4afaedf405eac189b60dc68ee1f1",
+    "synthetic_controls_r1.py": "dcf64d916345cb9f26f73047eb4747c5da040f02ce850caa38f6e67adb4c5bfb",
+    "protocol.json": "acc6474c2417a76346a4caca6fcec0c55b0feac250675ba6da4557db3a74cac8",
+    "synthetic_controls.py": "2a756e43cc86aac48f3cf6b835ccc66c160f6ec77be2f4590c4d5da933ccb8db"
+  }
+}

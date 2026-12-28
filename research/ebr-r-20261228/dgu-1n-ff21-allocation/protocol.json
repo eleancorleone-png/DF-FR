@@ -1,0 +1,34 @@
+{
+  "status": "PRE_SOURCE_ACQUISITION_AND_SCORE_FREEZE",
+  "paper": {
+    "doi": "10.1093/rfs/hhm075",
+    "primary_pdf": "https://moodle.novasbe.pt/pluginfile.php/664905/mod_folder/content/0/Articles/DeMiguel_Garlappi_Uppal_2009.pdf?forcedownload=1",
+    "scope": "Table2 FF-1-factor N21 only, Table3/4/5 author printed statistics descriptive comparator not calibration targets. Appendix A.5 ends December2004 while Table2 497 months implies November2004; freeze Table2 count. Eq6 and §1.5 min-c/g-min-c, Eq14–17 metrics and costs. Original companion data/code Dropbox license/manifest unknown HOLD."
+  },
+  "source": {
+    "archive": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library_202412_archive.html",
+    "portfolio25_csv_zip": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp_202412/25_Portfolios_5x5_CSV.zip",
+    "ff3_reused_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "scope": "Official December2024 FIZ later vintage, one portfolio25 GET only after fixed protocol; no redirects/retries/bypass, exact content hash + ZIP member before parse; FF3 existing exact private raw no reGET. Academic summary only, no raw redistribution, Library or model ingestion. Historical vintages/availability unknown."
+  },
+  "panel": {
+    "months": "July1963–November2004 497 exact, rolling estimation previous120 only, 377 evaluation July1973–Nov2004. All 20 size quintiles1-4 × BM1-5, strictly exclude largest size quintile5, + Mkt-RF as 21st. Value-weighted portfolio25 monthly section only; exact header, unique chronological months; reject selected missing sentinel. Total portfolio returns percent/100 minus FF3 RF/100, market directly Mkt-RF/100. FF3 RF/100 for total-cash lane."
+  },
+  "strategies": {
+    "equal": "1/N every month",
+    "min_c": "Minimize w' sample covariance w under sum1 and w>=0",
+    "g_min_c": "Same covariance objective floor w>=1/(2N) =1/42; no extra tunable strategies.",
+    "covariance": "Sample excess covariance ddof1, no regularization or ridge; strict PD relative eigen threshold1e-12, fail closed if singular. Deterministic active-set equality KKT solve on free face, first-boundary step, release most violating component; at most1000 iterations. Certify normalized covariance linear minimization global gap<=1e-9, primal<=1e-10, stationarity<=1e-8; no hidden relaxation. 378 windows per strategy including terminal next weight, 756 optimizer calls."
+  },
+  "cost": {
+    "fixed_bps": 50,
+    "terminal": "377 realized return periods each followed by target rebalancing, terminal next target from previous120 including Nov2004 only, never December realized data. No initial entry and no liquidation.",
+    "paper_literal_A": "Infer from paper R definition excess: wplus=w*(1+X)/(1+w'X), turnover sum abs(w_next-wplus), net excess proxy=(1+w'X)*(1-.005*L1)-1.",
+    "total_cash_B": "Add RF to each asset excess; drift via corresponding total gross, same fixed weights/turnover definition, net total=(1+w'T)*(1-.005*L1)-1 then subtract RF. Separate financially consistent accounting sensitivity, not proof author exact original code/real funds/trade."
+  },
+  "metrics": "Monthly arithmetic excess mean, sample SD ddof1, monthly Sharpe, CEQ=mean−variance/2 gamma1, gross and net both lanes; turnover L1 mean and ratio to 1/N; Eq17 relative 1/N net Sharpe × target net SD − target net mean. No inference or tuning to printed values.",
+  "scope": "Later-vintage exposed historical methodological trial, not OOS/strategy qualification or actual execution, no fee/order/account. No new search. No per-month weights, returns or raw rows emitted.",
+  "source_sha256": "a3df980305a4561776454908632234008da4638375a2fc9ec73e22cd09f23242",
+  "synthetic_controls_sha256": "2a756e43cc86aac48f3cf6b835ccc66c160f6ec77be2f4590c4d5da933ccb8db",
+  "runtime": "Existing isolated NumPy2.3.5 from fixed prior MM wheel no new dependency/install."
+}
