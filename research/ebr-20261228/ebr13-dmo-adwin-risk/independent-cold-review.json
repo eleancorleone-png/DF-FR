@@ -1,0 +1,77 @@
+{
+  "actual_sha256": "5a8ca2d3fd203283a222986eb01e5a1946f7e202d6a0a228dcdda7109303b783",
+  "alarms": {
+    "adwin_fast_common_days": 0,
+    "calibration_warmup": 0,
+    "evaluation_adwin": 0,
+    "evaluation_random": 0,
+    "mean_window_width": 630,
+    "missing_mature_updates": 0,
+    "random_fast_common_days": 0
+  },
+  "arm_mae_bp": {
+    "ADWIN_SWITCH": 1.9843720355731218,
+    "EW_MEDIAN20": 2.0069882081686417,
+    "RANDOM_SWITCH": 1.9843720355731218,
+    "ROLL20": 2.0518970355731216,
+    "ROLL60": 1.9843720355731218,
+    "STATIC_CAL": 1.9969283267457192
+  },
+  "calibration_valid": 251,
+  "checks": 260510,
+  "cpu_seconds": 16.047970661,
+  "full_days": 1012,
+  "initial_contracts": 33,
+  "matched": 759,
+  "max_abs_difference": 3.552713678800501e-15,
+  "max_rss_kib": 176896,
+  "members": 24,
+  "new_gets": 0,
+  "panel_sha256": "a8513d705d96b0306d20d96e7c0837d8dc07543bedecc4afde0f9ccfeed57173",
+  "primary": {
+    "ci95_bp": [
+      0,
+      0
+    ],
+    "contrast": "ROLL60_MINUS_ADWIN_SWITCH_MAE",
+    "improvement_bp": 0,
+    "relative_improvement": 0
+  },
+  "raw_rows_public": 0,
+  "source_sha256": {
+    "2013": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+    "2014": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+    "2015": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+    "2016": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+    "calendar": "0b3741609f37adf9d1bd2d2f322e7dc494f1594f937c2dda7283c539695f2e6a",
+    "contract": "4f01c92429fac670d4705f70bc369c0a133651556ba0a3904731c03bc5ffef27",
+    "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+    "selected": "7a0f4e103d99ddc050816ee31d1e6368d518374ebbe161256154dfd85ce6366c"
+  },
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "valid_labels": 1011,
+  "wall_seconds": 14.13718351700004,
+  "cold_review": "PASS_SCOPED_NUMERICAL_ONLY",
+  "fixed_prereg": "9c859984bc8c9958532b560090f1d7378ec3d005",
+  "fixed_actual": "3adb53bad23ab8f6b8c4a065af7f0e9318c6d736",
+  "fixed_actual_blob": "7aaa274c9dea6a15949db6c72e6008bb6c21b951",
+  "actual_independent_code_sha256": "f025c07ee20b47274acfa174d416b2b9e266236840505ce660ebf77a2492c61f",
+  "actual_independent_code_exact": true,
+  "actual_independent_process_exit": 0,
+  "discrepancies": 0,
+  "checks_scope": "Independent source hash, date and identity uniqueness checks (most checks are per-row guards), calendar/cohort, exact Fraction accrual and yield difference, canonical panel hash, lagged six-arm stats, exact paired zero differences. Same installed River algorithm, independently called, not independent reimplementation of ADWIN. No bootstrap draws needed because all 759 paired differences are exactly zero.",
+  "public_actual_matches": {
+    "panel": true,
+    "primary": true,
+    "alarms": true,
+    "six_maes_within_1e_11": true
+  },
+  "limits": [
+    "No original main runner invocation or private panel read. No source rows or local paths archived.",
+    "Reference gross redemption yield change proxy, not executable quotes, alpha, real PnL, true volatility or trading cost.",
+    "Source historical publication/first availability and revisions unknown; exposed old dates, no independent OOS.",
+    "No detector alarm on this particular frozen configuration/history; neither proof of no drift nor proof of general failure.",
+    "Original River is shared algorithm, artifact integrity of pinned installed distribution is primary author's separately archived evidence; independent run checked import path and exact dependency versions.",
+    "No strategy qualification, ESA, market GET, account/order or frozen sample."
+  ]
+}
