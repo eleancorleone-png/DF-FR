@@ -1,0 +1,144 @@
+{
+  "schema": "DF-FR.C5.R1.ACTUAL_SCOPE_AND_CUSTODY.v1",
+  "status": "PASS_SCOPED_NEW_C5_MOCK_ENGINEERING",
+  "owner_authorization": {
+    "local_time": "2026-12-28T14:34:58+08:00",
+    "scope": "Fresh full no-funds C5 actual experiment; preserve historical HOLD and original standards; old original DB recovery no longer required."
+  },
+  "fixed_candidate": "83896ba03a9a1fcbc34f1c07ace30e96af3d904b",
+  "old_hold": {
+    "commit": "4630f5e03873f737443e947f1c06862d624ad41e",
+    "status": "HOLD_PERSISTENCE_LOST_SCOPE_ACTUAL_PRECAPTURE",
+    "preserved": true,
+    "old_database_recreated": false
+  },
+  "actual": {
+    "status": "PASS_SCOPED_C5_R1_MOCK_ONLY",
+    "run_id": "DF-FR-C5-R1-20261228",
+    "executions": 1,
+    "exit_code": 0,
+    "elapsed_seconds": 3.5391537519999474,
+    "child_processes": 47,
+    "exits": {
+      "0": 39,
+      "2": 7,
+      "71": 1
+    },
+    "check_count": 73,
+    "stdout_bytes": 90446,
+    "stdout_sha256": "9c5d992bb1d833f2628752d0a8bff9071750b48bf36a3f5d0486407d3c67a1be",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_db_sha256": {
+      "pool-final": "de03da5cc636b913703f2e93f879c4ebe8953e0be9185f7d6642fa42907fe0a9",
+      "unknown-final": "a9492038d438fce0065fbbb37c90cf1ce845081a3ca1927366138477268e39b3",
+      "unknown-postcommit": "a6356cb212f838578ad30fee3ad9b4865f469babc22fd0d0428f070b16add983",
+      "unknown-waiting": "a46083ac981b4d345e096c583a4b62053e414841f2f81f452e868403da796d60"
+    },
+    "feedback_sha256": {
+      "pool-final-restored.json": "4105f755981e1e34a0685ec18f571ab928322aef933914858cfb9ee8fbce5967",
+      "pool-final.json": "9695081583b24f996d7d71e5eb6db4913c142538504905190872886c35b64b31",
+      "unknown-final-restored.json": "b8910408d8fe693e6fb1d5e1a41704ecf5e50a78c4714b62ac5f98b4d1ae4163",
+      "unknown-final.json": "ee22dc4caf4168b7d184d30fea20c508e318e5c8dc574711ae8af58f75ac46aa",
+      "unknown-postcommit-restored.json": "d49d322307ce47b81a67378c88802d1a3b71f5e9af14f79df3df38f97e37ddad",
+      "unknown-postcommit.json": "0d5cb2336475edc5438534888faa11c8d577a581a86d83e82df7532b129a2d13",
+      "unknown-waiting-restored.json": "23302f87037c256601b161d1dd37208c21df5049342cb8f67ae1fb94641cd097",
+      "unknown-waiting.json": "fee433747e48d8bcf7f08d3f97df609c6453408dc4af279cab3f552468bf89fc"
+    },
+    "research_receipt_sha256": {
+      "160d090835487ebc6c47191d35e9486e989c368a55fb64678cc9fb1754d8ae2f.json": "caa6cb6211064ca3f6920a6ed7ca21a44938c2de40ada497e0b4cea5285509b1",
+      "5c32e35eb8e96d0544d5d6f8e95337d9e66bd78bf2754f69668797fadf7003a4.json": "74c801ad963fd455349d43ab6a13f26a585fa8f01513f2055e2caa548e9ccbae",
+      "891003c571a9b38952aa1b0668bb0993f644daed8f65e0efdf2ded8480e5576b.json": "9d0f649d080c0718769bc26c0225314a1b6d7a513915fc26bdc38efc06a6f05d",
+      "a1e3a7bb74570be9b597993365571215fef50daf439ffd48f356844f2306d5f1.json": "9604589d7b013edd3383d0909b2e51b6d71f2441240d6a856f48b703c89b4c79"
+    },
+    "actual_artificial_states": {
+      "pool-final": {
+        "facts": 9,
+        "ledger_events": 4,
+        "postings": 16,
+        "cash_paper_ticks": 921,
+        "holding_coupon_ticks": 3,
+        "reserve_paper_ticks": 78,
+        "remaining_coupon_ticks": 3,
+        "fee_paper_ticks": 4,
+        "unresolved_external": true
+      },
+      "unknown-waiting": {
+        "facts": 4,
+        "ledger_events": 1,
+        "postings": 4,
+        "cash_paper_ticks": 1000,
+        "holding_coupon_ticks": 0,
+        "reserve_paper_ticks": 78,
+        "remaining_coupon_ticks": 3
+      },
+      "unknown-postcommit": {
+        "facts": 5,
+        "ledger_events": 2,
+        "postings": 9,
+        "cash_paper_ticks": 949,
+        "holding_coupon_ticks": 2,
+        "reserve_paper_ticks": 26,
+        "remaining_coupon_ticks": 1,
+        "fee_paper_ticks": 1
+      },
+      "unknown-final": {
+        "facts": 7,
+        "ledger_events": 2,
+        "postings": 9,
+        "cash_paper_ticks": 949,
+        "holding_coupon_ticks": 2,
+        "reserve_paper_ticks": 0,
+        "remaining_coupon_ticks": 0,
+        "fee_paper_ticks": 1
+      }
+    },
+    "separate_economic_partitions": true,
+    "combined_account": false,
+    "source_fact_time": "UNKNOWN",
+    "real_authority": false
+  },
+  "custody": {
+    "archive_is_fully_artificial": true,
+    "private_user_library_backup_verified": true,
+    "private_exact_version_re_materialized": true,
+    "archive_bytes": 208705,
+    "archive_sha256": "e95e15c219ef6fb46f71d365cab1fdf0f85d9d00d2c42e999ca066b10075bfdd",
+    "manifest_sha256": "84f940c59d6437209daf9d3c178da77e1e42e425d5175981f2300770fd6aed20",
+    "members": 184,
+    "individual_original_files_exact": 183,
+    "new_db_and_recovery_artifacts_exact": 8,
+    "source_original_bytes_unchanged": true,
+    "old_original_db_recovered": false,
+    "private_location_or_library_id_public": false
+  },
+  "scope": {
+    "engineering_c5_current_blocker": "CLEARED_SCOPED_NEW_CURRENT_MOCK_EVIDENCE",
+    "actual_economic_feedback": "NOT_RUN",
+    "formal_stage_C": "NOT_ACCEPTED",
+    "real_orders": 0,
+    "real_funds": false,
+    "external_dispatches": 0,
+    "new_fees": false,
+    "esa_granted": false,
+    "formal_AB_registry_or_frozen_changed": false,
+    "production_or_ui_deployed": false,
+    "historical_old_hold_unchanged": true
+  },
+  "evidence_limits": [
+    "The current scope is an intentionally finite artificial ledger/profile. A/B side actual isolated reader uses immutable research receipts; does not execute a search, alter registry, use real funds or provide genuine real economic feedback.",
+    "Fault is local process termination after the existing fixed partial commit, before receipt; no live venue, production failover/fencing or real market external-state claim.",
+    "Historical old C5 raw database loss remains documented and is not restored. New DBs and actual evidence are separately preserved.",
+    "Only synthetic execution transcript is published; new DB artifacts and exact archive remain private. No actual account, credentials, market data, or real personal data in this scoped run."
+  ],
+  "independent_cold": {
+    "fixed_commit": "192c838f81348ffac9051732cb5f4956e3e19320",
+    "receipt_blob": "aee4c6900add4348b40c8ebf56f495d39d5b9094",
+    "status": "PASS_SCOPED_C5_R1_INDEPENDENT_READONLY",
+    "core_checks": 1232,
+    "supplemental_checks": 30,
+    "discrepancies": 0,
+    "source_db_unchanged": true,
+    "exact_independent_sources_archived": true
+  }
+}
