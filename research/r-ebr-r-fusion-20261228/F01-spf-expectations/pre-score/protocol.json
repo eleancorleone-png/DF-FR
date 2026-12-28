@@ -1,0 +1,43 @@
+{
+  "study_id": "F01-SPF-EXPECTATION-RISK-ALLOCATION",
+  "scope": "New mechanism exploration, not formal strategy qualification; no frozen A, live trading, new fee, actual accounts, production change",
+  "inheritance": {
+    "roadmap": "86013011981c27649b887b2a46aaa165018a7d89",
+    "ura212": "8310afdf78b07381ee7263aa3053157f863aa98e",
+    "prior_r18": "f17f078a378195f329e30ca07daf84039a688582",
+    "prior_r19": "8bff3b1c221fcb4d4c35a25712e48ad229761ac4",
+    "prior_r20": "7867368c5394a1720d066f0f23c0f55c550808a9",
+    "prior_pit": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+    "faber_kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
+  },
+  "source": {
+    "spf_sha256": "57492debe6cb742e9456a6b930f5a798a4ade7a58ffca7d68f19a865666abf16",
+    "calendar_sha256": "b5dd7c4c4b9114e455c3cce4aa55f6d90283e10b6fd34d781e46f2533812f390",
+    "fiz_ff3_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "forecast_def": "SPF mean RECESS2 percent /100, probability of quarter-over-quarter negative real GNP/GDP growth next quarter, NOT recession probability",
+    "market": "FF3 monthly Mkt-RF + RF simple total proxy and RF as rolling 1-month T-bill proxy, compounded separately within quarter; later exposed Dec2024 FIZ; not actual executable vehicle"
+  },
+  "period": {
+    "first": "1996Q1",
+    "last": "2023Q4",
+    "count": 112,
+    "subperiods": [
+      "1996Q1–2009Q4",
+      "2010Q1–2023Q4"
+    ],
+    "training": "prior 12 quarterly surveys through q−2 only, release before q−1 prediction release"
+  },
+  "data_contract": "Use only q−1 RECESS2 published before q begins and trailing 12 predictions dated before q−1 release. Explicit date calendar and bounded exact percent conversion. Unknown/missing date or forecast -> all dynamic neutral, record unknown; no interpolation/other vintage. Missing market data -> HOLD rather than drop. Four-digit year/quarter exact; no forecast values or target returns to evaluate before pre-score fixation. Save private targets before reading return file.",
+  "policies": {
+    "PIT": "equity w=0.6−0.4*(p_{q−1}−mean(p_{q−13:q−2})); RF 1−w, p in [0,1], no clamp needed. Prior knowledge risk reduction when expected contraction increases relative to past.",
+    "STATIC": "equity0.6 RF0.4",
+    "REVERSE": "equity w=0.6+0.4*(p−prior_mean), same tilt amplitude, no posthoc selection",
+    "RANDOM_SIGN": "equity w=0.6+fixed seed 20261228 sign coin *0.4*abs(p−prior_mean), same absolute deviation per quarter; seed no search; risk exposure and realized turnover not guaranteed equal",
+    "RF": "equity0 RF1, transparent cash return baseline, different risk"
+  },
+  "budget": "one deterministic recipe per arm, zero fitted parameters or selection, only fixed controls; not evidence optimizing generators or wider cumulative experiment",
+  "engine": "exact Faber step first=False from 100% RF, quarterly target, drift buy and hold through compounded quarter, 0/10/25/50bp per L1 model cost including cash/RF, not actual fee or liquidity",
+  "primary": "PIT minus static mean annualized net log return (4×mean quarterly delta) at 25bp. Descriptive fixed threshold +50bp/year and 95% circular block (4 quarters, 2000 draws, seed 20261228) lower bound>0. No multiple testing inference from secondary contrasts.",
+  "secondary": "gross excess return decomposition E[(w−.6)x]=E[w−.6]E[x]+Cov(w−.6,x). Net log split gross/cost, annual vol, max quarter-end DD, CEQ gamma3=4(mean(net)−1.5*samplevar(net)) as descriptive risk proxy, mean equity and L1. Pair contrasts reverse, random sign vs static and PIT vs each, retain negative and subperiod results without reselecting.",
+  "limitations": "SPF current aggregate archive may include corrections not captured by old publication date; no original release version/correction history assurance, no claim exact historical value timestamp; genuine economic opportunity and independent OOS not established. Macro forecast is not return prediction; elevated risk may coincide with risk compensation. Same data/cost/budget but realized risk not matched. Return historical vintage and fee proxies; no real deployment or qualifications."
+}
