@@ -1,0 +1,296 @@
+{
+  "domains": {
+    "arena": [
+      {
+        "key": "qualified",
+        "label": "\u5408\u683c\u7b56\u7565",
+        "source": "scope",
+        "status": "NOT_ENABLED",
+        "unit": "\u9879",
+        "value": 0
+      },
+      {
+        "key": "arena-status",
+        "label": "\u91d1\u878d\u7ade\u6280",
+        "source": "scope",
+        "status": "NOT_ENABLED",
+        "unit": "",
+        "value": "NOT_ENABLED"
+      }
+    ],
+    "attention": [
+      {
+        "key": "authorization",
+        "label": "\u672c\u8fd0\u884c\u5305\u771f\u5b9e\u6267\u884c",
+        "source": "scope",
+        "status": "NOT_ENABLED",
+        "unit": "",
+        "value": "NOT_AUTHORIZED"
+      },
+      {
+        "key": "registry-state",
+        "label": "\u767b\u8bb0\u8868\u72b6\u6001",
+        "source": "registry",
+        "status": "NOT_INITIALIZED",
+        "unit": "",
+        "value": "NOT_INITIALIZED"
+      },
+      {
+        "key": "catalog-state",
+        "label": "\u884c\u60c5\u76ee\u5f55\u72b6\u6001",
+        "source": "catalog",
+        "status": "NOT_INITIALIZED",
+        "unit": "",
+        "value": "NOT_INITIALIZED"
+      },
+      {
+        "key": "worker-state",
+        "label": "\u8ba1\u7b97\u9886\u53d6\u72b6\u6001\u8868",
+        "source": "worker",
+        "status": "NOT_INITIALIZED",
+        "unit": "",
+        "value": "NOT_INITIALIZED"
+      },
+      {
+        "key": "ura-execution",
+        "label": "URA\u6267\u884c\u8d44\u683c",
+        "source": "ura-reference",
+        "status": "NOT_ENABLED",
+        "unit": "",
+        "value": "RESEARCH_ONLY_NO_ESA"
+      }
+    ],
+    "controls": [
+      {
+        "key": "claimed",
+        "label": "\u5df2\u9886\u53d6\u5408\u6210\u4efb\u52a1",
+        "source": "worker",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u9879",
+        "value": null
+      },
+      {
+        "key": "fenced",
+        "label": "\u5df2\u9694\u79bb\u9886\u53d6",
+        "source": "worker",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u9879",
+        "value": null
+      },
+      {
+        "key": "committed",
+        "label": "\u9886\u53d6\u540e\u63d0\u4ea4",
+        "source": "worker",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u9879",
+        "value": null
+      },
+      {
+        "key": "control-interface",
+        "label": "\u672c\u6295\u5f71\u63a7\u5236\u6743\u9650",
+        "source": "scope",
+        "status": "READ_ONLY",
+        "unit": "",
+        "value": "READ_ONLY"
+      }
+    ],
+    "market": [
+      {
+        "key": "bars",
+        "label": "\u89c4\u8303\u5316\u5408\u6210\u884c\u60c5",
+        "source": "catalog",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u6761",
+        "value": null
+      },
+      {
+        "key": "observation-count",
+        "label": "\u5408\u6210\u6765\u6e90\u89c2\u6d4b",
+        "source": "catalog",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u6761",
+        "value": null
+      },
+      {
+        "key": "real-orders",
+        "label": "\u771f\u5b9e\u8ba2\u5355",
+        "source": "scope",
+        "status": "NOT_ENABLED",
+        "unit": "\u9879",
+        "value": 0
+      },
+      {
+        "key": "virtual-control-receipts",
+        "label": "\u5408\u6210\u865a\u62df\u6267\u884c\u7ed3\u679c\u51ed\u8bc1",
+        "source": "tasks",
+        "status": "OBSERVED_SCOPED",
+        "unit": "\u9879",
+        "value": 0
+      },
+      {
+        "key": "virtual-ledger",
+        "label": "\u6b63\u5f0f\u5e02\u573a\u865a\u62df\u8d26\u672c",
+        "source": "scope",
+        "status": "NOT_INTEGRATED",
+        "unit": "",
+        "value": "NOT_INTEGRATED"
+      }
+    ],
+    "overview": [
+      {
+        "key": "run-scope",
+        "label": "\u5f53\u524d\u8fd0\u884c\u8303\u56f4",
+        "source": "scope",
+        "status": "SCOPED",
+        "unit": "",
+        "value": "SYNTHETIC_ENGINEERING_ONLY"
+      },
+      {
+        "key": "task-count",
+        "label": "\u4efb\u52a1\u6570\u91cf",
+        "source": "tasks",
+        "status": "OBSERVED_SCOPED",
+        "unit": "\u9879",
+        "value": 0
+      },
+      {
+        "key": "completed",
+        "label": "\u5df2\u63d0\u4ea4\u5408\u6210\u7ed3\u679c",
+        "source": "tasks",
+        "status": "OBSERVED_SCOPED",
+        "unit": "\u9879",
+        "value": 0
+      },
+      {
+        "key": "pending",
+        "label": "\u7b49\u5f85\u4efb\u52a1",
+        "source": "tasks",
+        "status": "OBSERVED_SCOPED",
+        "unit": "\u9879",
+        "value": 0
+      }
+    ],
+    "research": [
+      {
+        "key": "rka",
+        "label": "\u5408\u6210\u7814\u7a76\u8d44\u4ea7\u5f15\u7528",
+        "source": "registry",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u9879",
+        "value": null
+      },
+      {
+        "key": "revocations",
+        "label": "\u5408\u6210\u64a4\u9500\u8bb0\u5f55",
+        "source": "registry",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u9879",
+        "value": null
+      },
+      {
+        "key": "receipt-count",
+        "label": "\u4efb\u52a1\u7ed3\u679c\u51ed\u8bc1",
+        "source": "tasks",
+        "status": "OBSERVED_SCOPED",
+        "unit": "\u9879",
+        "value": 0
+      },
+      {
+        "key": "ura-base-assets",
+        "label": "URA\u56fa\u5b9a\u79d1\u7814\u5f15\u7528",
+        "source": "ura-reference",
+        "status": "READ_ONLY",
+        "unit": "\u9879",
+        "value": 118
+      },
+      {
+        "key": "ura-additive-assets",
+        "label": "URA\u589e\u91cf\u79d1\u7814\u5f15\u7528",
+        "source": "ura-reference",
+        "status": "READ_ONLY",
+        "unit": "\u9879",
+        "value": 52
+      },
+      {
+        "key": "ura-experiments",
+        "label": "URA\u56fa\u5b9a\u5b9e\u9a8c\u6761\u76ee",
+        "source": "ura-reference",
+        "status": "READ_ONLY",
+        "unit": "\u9879",
+        "value": 10
+      }
+    ],
+    "resources": [
+      {
+        "key": "source-count",
+        "label": "\u5408\u6210\u6765\u6e90",
+        "source": "catalog",
+        "status": "NOT_INITIALIZED",
+        "unit": "\u9879",
+        "value": null
+      },
+      {
+        "key": "cpu",
+        "label": "\u5b9e\u9645\u8ba1\u7b97\u8d44\u6e90",
+        "source": "scope",
+        "status": "UNKNOWN",
+        "unit": "",
+        "value": null
+      },
+      {
+        "key": "fees",
+        "label": "\u5b9e\u9645\u8d26\u5355",
+        "source": "scope",
+        "status": "UNKNOWN",
+        "unit": "",
+        "value": null
+      }
+    ]
+  },
+  "next_cursor": null,
+  "read_at": "2026-12-28T03:18:28.261573Z",
+  "runtime_version": "0.5.14.post3+ura170.1",
+  "scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_SEPARATE_URA_REFERENCE_STATUS",
+  "sources": {
+    "catalog": {
+      "logical_table": "fixture_sources/fixture_bars/fixture_observations",
+      "read_at": "2026-12-28T03:18:28.261573Z",
+      "source_type": "LOCAL_SQLITE_RUNTIME",
+      "state": "NOT_INITIALIZED"
+    },
+    "registry": {
+      "logical_table": "research_assets/research_revocations",
+      "read_at": "2026-12-28T03:18:28.261573Z",
+      "source_type": "LOCAL_SQLITE_RUNTIME",
+      "state": "NOT_INITIALIZED"
+    },
+    "scope": {
+      "read_at": "2026-12-28T03:18:28.261573Z",
+      "runtime_version": "0.5.14.post3+ura170.1",
+      "source_type": "RUNTIME_CAPABILITY"
+    },
+    "tasks": {
+      "logical_table": "tasks/receipts",
+      "read_at": "2026-12-28T03:18:28.261573Z",
+      "source_type": "LOCAL_SQLITE_RUNTIME"
+    },
+    "ura-reference": {
+      "delivery_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "esa_granted": false,
+      "manifest_sha256": "4f11d1e9a088ce813344ba4be829a91e5f6a551774bd6d6b3229a135b22a7e28",
+      "read_at": "2026-12-28T03:18:28.289052Z",
+      "registry_admission": false,
+      "scope": "RESEARCH_ONLY_NO_ESA",
+      "source_type": "FIXED_PUBLIC_URA_RESEARCH_REFERENCE",
+      "topic_catalog_sha256": "332feea90d5d87e1bcbf13d03895e7baa37b90cd9f26709798aaee5c889c9d6b"
+    },
+    "worker": {
+      "logical_table": "fixture_worker_claims",
+      "read_at": "2026-12-28T03:18:28.261573Z",
+      "source_type": "LOCAL_SQLITE_RUNTIME",
+      "state": "NOT_INITIALIZED"
+    }
+  },
+  "task_history": [],
+  "version": "df-fr/runtime-seven-domain/v0.1"
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "df-fr-runtime"
+version = "0.5.14.post3+ura170.1"
+description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[project.optional-dependencies]
+native = ["nautilus-trader==2.0.0rc11"]
+fast = ["numpy==2.3.5"]
+
+[project.scripts]
+df-fr = "df_fr_runtime.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+df_fr_runtime = ["knowledge_scale_prior_freeze.json", "typed_rank_protocol.json", "typed_rank_batch_protocol.json", "match_fixture_protocol.json", "reviewed-topic-catalog.json"]

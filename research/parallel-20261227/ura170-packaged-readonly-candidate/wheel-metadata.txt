@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: df-fr-runtime
+Version: 0.5.14.post3+ura170.1
+Summary: DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)
+Requires-Python: <3.14,>=3.12
+Provides-Extra: native
+Requires-Dist: nautilus-trader==2.0.0rc11; extra == "native"
+Provides-Extra: fast
+Requires-Dist: numpy==2.3.5; extra == "fast"

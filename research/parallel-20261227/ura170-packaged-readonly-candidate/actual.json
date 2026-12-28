@@ -1,0 +1,185 @@
+{
+  "all_prior_unchanged": true,
+  "build_dependencies": {
+    "packaging-26.3-py3-none-any.whl": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+    "pip-26.3.1-py3-none-any.whl": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+    "setuptools-84.2.1-py3-none-any.whl": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "wheel-0.48.0-py3-none-any.whl": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab"
+  },
+  "catalog_sha256": "332feea90d5d87e1bcbf13d03895e7baa37b90cd9f26709798aaee5c889c9d6b",
+  "controls": [
+    "locked_build_tools",
+    "one_wheel",
+    "wheel_all_package_sources",
+    "wheel_catalog_pin",
+    "metadata_version_and_base_dependencies",
+    "installed_all_package_sources",
+    "old153_exact",
+    "new170_lookup",
+    "wrong_catalog_refuses",
+    "old_default_shape_exact_excluding_clock_version",
+    "old_153_status_unchanged_excluding_clock_version",
+    "seven_domains",
+    "read_only_reference_counts",
+    "explicit_source_provenance_and_no_esa",
+    "missing_topic_pin_fail_closed",
+    "wrong_topic_pin_fail_closed",
+    "pin_without_reference_fail_closed",
+    "db_unchanged_no_tasks",
+    "all_prior_unchanged"
+  ],
+  "db_unchanged": true,
+  "fees": 0,
+  "manifest_170": "4f11d1e9a088ce813344ba4be829a91e5f6a551774bd6d6b3229a135b22a7e28",
+  "market_rows": 0,
+  "maxrss_child_kib": 47236,
+  "old153_stdout_sha256": "25cf72bec13d00a1f1ffc46232a9186f395e7342405cfcb4d6902d7f97707779",
+  "real_orders": 0,
+  "scope": "ISOLATED_POST3_DERIVATIVE_NOT_POST4_OR_PRODUCTION",
+  "status": "PASS_SCOPED_PACKAGED_URA170_READONLY",
+  "steps": [
+    {
+      "exit": 0,
+      "name": "build_tool_versions",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 26,
+      "stdout_sha256": "effb6178fa93aace9e33ef582249f60abd4261c10afe8c0dbfd3026b3ffb02b8"
+    },
+    {
+      "exit": 0,
+      "name": "offline_build",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 670,
+      "stdout_sha256": "e5123bc500d3dd9f7aee441c9ada73fd8bcc4c2b3e06a9b15d0bda85f4f77517"
+    },
+    {
+      "exit": 0,
+      "name": "isolated_venv",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "name": "offline_install",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 175,
+      "stdout_sha256": "d7c66f700eb000359b81c50acc6f5762dc57e726867f8a9454dca5790e104fe9"
+    },
+    {
+      "exit": 0,
+      "name": "old153_baseline",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3482,
+      "stdout_sha256": "25cf72bec13d00a1f1ffc46232a9186f395e7342405cfcb4d6902d7f97707779"
+    },
+    {
+      "exit": 0,
+      "name": "installed153",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3482,
+      "stdout_sha256": "25cf72bec13d00a1f1ffc46232a9186f395e7342405cfcb4d6902d7f97707779"
+    },
+    {
+      "exit": 0,
+      "name": "installed170",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4126,
+      "stdout_sha256": "5e4919a419528aeef6b39b9dd329ba788418a215315bbc375a74aee71f73766d"
+    },
+    {
+      "exit": 2,
+      "name": "installed170_wrong_catalog",
+      "stderr_bytes": 89,
+      "stderr_sha256": "93a08b4c18133bb250f1a298d2d7d71223af2139f20a8375a909539fec68c585",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "name": "new_empty_task_store",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 66,
+      "stdout_sha256": "ff96fa5cbbdfc540b68711cbd7f13605bc80e1aab10769caf12a69aa4e6b1371"
+    },
+    {
+      "exit": 0,
+      "name": "old_status_no_reference",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4580,
+      "stdout_sha256": "f56b678bbc6b08be20871fb00853f933bd3e5e7bab6b9d5df4cf7ffa36220bc6"
+    },
+    {
+      "exit": 0,
+      "name": "new_status_no_reference",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4598,
+      "stdout_sha256": "4d3ffe0489dec87d4fd885aaaeefd11b6da9cb74db199bf440f735feb4eead79"
+    },
+    {
+      "exit": 0,
+      "name": "old_status153",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5552,
+      "stdout_sha256": "380820ba00e1793ec9f30bc5eaf661f3eee0a6c5ee6eab1baf82af9ae0498602"
+    },
+    {
+      "exit": 0,
+      "name": "new_status153",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5570,
+      "stdout_sha256": "63c98f56ad7201ff43304614d3284e964e53af168f40ac263cd82d687069ea1a"
+    },
+    {
+      "exit": 0,
+      "name": "new_status170",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5660,
+      "stdout_sha256": "8e61ad1bfb2341b74d2c9f5db47d124a7aa98cd8ae2428d0ec4dbd6c45a2eeaa"
+    },
+    {
+      "exit": 2,
+      "name": "missing_topic_pin",
+      "stderr_bytes": 80,
+      "stderr_sha256": "710ca604dd6b077f60c09a5c82085d94237a8a7364f6774e487aee4f002b8838",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 2,
+      "name": "wrong_topic_pin",
+      "stderr_bytes": 89,
+      "stderr_sha256": "93a08b4c18133bb250f1a298d2d7d71223af2139f20a8375a909539fec68c585",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 2,
+      "name": "pin_without_reference",
+      "stderr_bytes": 84,
+      "stderr_sha256": "a75fa6b22abf1488c9dd3069eacda668753c3fe24578c4dc968f03c89ce86b2b",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "version": "0.5.14.post3+ura170.1",
+  "wall_s": 2.2148126130000065,
+  "wheel_bytes": 175008,
+  "wheel_name": "df_fr_runtime-0.5.14.post3+ura170.1-py3-none-any.whl",
+  "wheel_package_file_count": 59,
+  "wheel_sha256": "904731d8987e311a11cc1bfb8bd9c4016480c3255954b396267fac5fe242915b",
+  "worker_runs": 0
+}

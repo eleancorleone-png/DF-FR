@@ -1,0 +1,69 @@
+--- before/pyproject.toml
++++ after/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3"
++version = "0.5.14.post3+ura170.1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+@@ -20,4 +20,4 @@
+ where = ["src"]
+ 
+ [tool.setuptools.package-data]
+-df_fr_runtime = ["knowledge_scale_prior_freeze.json", "typed_rank_protocol.json", "typed_rank_batch_protocol.json", "match_fixture_protocol.json"]
++df_fr_runtime = ["knowledge_scale_prior_freeze.json", "typed_rank_protocol.json", "typed_rank_batch_protocol.json", "match_fixture_protocol.json", "reviewed-topic-catalog.json"]
+--- before/src/df_fr_runtime/__init__.py
++++ after/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3"
++__version__ = "0.5.14.post3+ura170.1"
+--- before/src/df_fr_runtime/cli.py
++++ after/src/df_fr_runtime/cli.py
+@@ -29,7 +29,7 @@
+     sub.add_parser('catalog-init').add_argument('database',type=Path)
+     p=sub.add_parser('catalog-ingest');p.add_argument('database',type=Path);p.add_argument('source_file',type=Path)
+     p=sub.add_parser('catalog-observe');p.add_argument('database',type=Path);p.add_argument('series');p.add_argument('decision_us',type=int)
+-    p=sub.add_parser('runtime-status');p.add_argument('database',type=Path);p.add_argument('--limit',type=int,default=20);p.add_argument('--after');p.add_argument('--historical-db',type=Path);p.add_argument('--historical-db-sha256');p.add_argument('--ura-root',type=Path);p.add_argument('--ura-manifest-sha256');p.add_argument('--ecb-reference-root',type=Path);p.add_argument('--ecb-reference-result-sha256');p.add_argument('--capture-progress-index',type=Path);p.add_argument('--capture-progress-directory',type=Path);p.add_argument('--capture-progress-index-sha256')
++    p=sub.add_parser('runtime-status');p.add_argument('database',type=Path);p.add_argument('--limit',type=int,default=20);p.add_argument('--after');p.add_argument('--historical-db',type=Path);p.add_argument('--historical-db-sha256');p.add_argument('--ura-root',type=Path);p.add_argument('--ura-manifest-sha256');p.add_argument('--ura-topic-catalog-sha256');p.add_argument('--ecb-reference-root',type=Path);p.add_argument('--ecb-reference-result-sha256');p.add_argument('--capture-progress-index',type=Path);p.add_argument('--capture-progress-directory',type=Path);p.add_argument('--capture-progress-index-sha256')
+     p=sub.add_parser('snapshot-create');p.add_argument('database',type=Path);p.add_argument('bundle',type=Path)
+     sub.add_parser('snapshot-verify').add_argument('bundle',type=Path)
+     p=sub.add_parser('snapshot-restore');p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path)
+@@ -100,7 +100,7 @@
+         elif ns.action == 'catalog-observe':
+             out=catalog.observe(ns.database,ns.series,ns.decision_us)
+         elif ns.action == 'runtime-status':
+-            out=projection.project(ns.database,ns.limit,ns.after,ns.historical_db,ns.historical_db_sha256,ns.ura_root,ns.ura_manifest_sha256,ns.ecb_reference_root,ns.ecb_reference_result_sha256,ns.capture_progress_index,ns.capture_progress_directory,ns.capture_progress_index_sha256)
++            out=projection.project(ns.database,ns.limit,ns.after,ns.historical_db,ns.historical_db_sha256,ns.ura_root,ns.ura_manifest_sha256,ns.ecb_reference_root,ns.ecb_reference_result_sha256,ns.capture_progress_index,ns.capture_progress_directory,ns.capture_progress_index_sha256,ura_topic_catalog_pin=ns.ura_topic_catalog_sha256)
+         elif ns.action == 'ura-reference':
+             out=ura_reference.lookup(ns.root,ns.selector,ns.manifest_sha256,ns.topic_catalog_sha256)
+         elif ns.action in ('capture-index-build','capture-index-asof'):
+--- before/src/df_fr_runtime/projection.py
++++ after/src/df_fr_runtime/projection.py
+@@ -47,9 +47,10 @@
+     source_types.update(reference['sources'])
+     for domain,rows in reference['domains'].items():domains[domain].extend(rows)
+ 
+-def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ura_root=None,ura_pin=None,ecb_reference_root=None,ecb_reference_result_pin=None,capture_progress_index=None,capture_progress_directory=None,capture_progress_pin=None):
++def project(path,limit=20,after=None,historical_path=None,historical_pin=None,ura_root=None,ura_pin=None,ecb_reference_root=None,ecb_reference_result_pin=None,capture_progress_index=None,capture_progress_directory=None,capture_progress_pin=None,ura_topic_catalog_pin=None):
+     if sum(x is not None for x in (capture_progress_index,capture_progress_directory,capture_progress_pin)) not in (0,3):raise ProjectionError("CAPTURE_PROGRESS_ALL_ARGUMENTS_REQUIRED")
+     if (ecb_reference_root is None)!=(ecb_reference_result_pin is None):raise ProjectionError('REFERENCE_RESULT_PIN_REQUIRED')
++    if ura_topic_catalog_pin is not None and ura_root is None:raise ProjectionError('URA_CATALOG_REQUIRES_REFERENCE')
+     if (ura_root is None)!=(ura_pin is None):raise ProjectionError('URA_MANIFEST_PIN_REQUIRED')
+     if (historical_path is None)!=(historical_pin is None):raise ProjectionError('HISTORICAL_CATALOG_PIN_REQUIRED')
+     if type(limit) is not int or not 1<=limit<=100:raise ProjectionError('INVALID_PAGE_LIMIT')
+@@ -183,9 +184,10 @@
+     ura_updates=None
+     if ura_root is not None:
+         from .ura_reference import load,_summary
+-        m,a,_,p,_,_,d,ura_updates=load(ura_root,ura_pin)
++        m,a,_,p,_,_,d,ura_updates=load(ura_root,ura_pin,ura_topic_catalog_pin)
+         ura=_summary(m,a,p,d,ura_pin)
+         source_types['ura-reference']={'source_type':'FIXED_PUBLIC_URA_RESEARCH_REFERENCE','manifest_sha256':ura['manifest_sha256'],'delivery_commit':ura['delivery_commit'],'read_at':datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),'scope':ura['scope'],'esa_granted':False,'registry_admission':False}
++        if ura_topic_catalog_pin is not None:source_types['ura-reference']['topic_catalog_sha256']=ura_topic_catalog_pin
+         domains['research'] += [row('ura-base-assets','URA固定科研引用',ura['base_asset_count'],'ura-reference','项','READ_ONLY'),row('ura-additive-assets','URA增量科研引用',ura['additive_asset_count'],'ura-reference','项','READ_ONLY'),row('ura-experiments','URA固定实验条目',ura['experiment_count'],'ura-reference','项','READ_ONLY')]
+         domains['attention'] += [row('ura-execution','URA执行资格','RESEARCH_ONLY_NO_ESA','ura-reference',status='NOT_ENABLED')]
+         scope += '_PLUS_SEPARATE_URA_REFERENCE_STATUS'
