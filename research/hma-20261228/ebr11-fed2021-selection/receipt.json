@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_HISTORICAL_SELECTION_STABILITY_DESCRIPTION",
+  "freeze_commit": "53f91aa6850c1c84c888b7a9051490c6483a2b8a",
+  "freeze_verified": "2/2 exact fixed readback before any control/main execution",
+  "actual_control": {
+    "checks": 4,
+    "raw_reads": 0,
+    "exit": 0
+  },
+  "actual_main": {
+    "runs": 1,
+    "exit": 0,
+    "source_sha256": "4a4bcdf5694c254b2c372d9694a28a8581103a0dcdf10fc36b60231edee8984d",
+    "source_bytes": 3055917,
+    "resource": {
+      "cpu_sec": 0.562532557,
+      "rss_kib": 31104,
+      "wall_sec": 0.562728917999948
+    },
+    "network_gets": 0,
+    "public_output": "Original computed output had column-name metadata but no selected identity or raw monthly data; public result replaces all original names with zero-based ordered column ordinals. Not original stdout bytes; all other numerical aggregate values unchanged."
+  },
+  "independent_v8_audit": {
+    "checks": 461,
+    "bad": [],
+    "scope": "Original 205 unique column names, missing cells and reasons, count conservation, group weighted mean invariance, selected intersections, maxT critical quantile consistency. No monthly data or bootstrap reconstruction.",
+    "public_audit_source": "CLI wrapper of actual in-memory arithmetic body, public variant changes column label uniqueness to ordinal uniqueness; CLI not separately executed."
+  },
+  "limits": "Historical exposed data; later completeness used as inclusion metadata; raw/selected identities withheld, actual first availability and revisions UNKNOWN; no exact FWER/HAC or true error rate claims, no formal OOS or ESA."
+}
