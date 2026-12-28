@@ -1,0 +1,429 @@
+{
+  "archives": {
+    "2023q1_nport.zip": {
+      "bytes": 480447687,
+      "header_matches_2021": {
+        "EXPLANATORY_NOTE.tsv": true,
+        "FUND_REPORTED_HOLDING.tsv": true,
+        "FUND_REPORTED_INFO.tsv": true,
+        "MONTHLY_TOTAL_RETURN.tsv": true,
+        "REGISTRANT.tsv": true,
+        "SUBMISSION.tsv": true
+      },
+      "member_listing": [
+        {
+          "compressed": 7760,
+          "crc32": 2027474133,
+          "name": "nport_metadata.json",
+          "size": 129058
+        },
+        {
+          "compressed": 9461,
+          "crc32": 344711659,
+          "name": "nport_readme.htm",
+          "size": 86528
+        },
+        {
+          "compressed": 59427,
+          "crc32": 3095716321,
+          "name": "SUBMISSION.tsv",
+          "size": 851627
+        },
+        {
+          "compressed": 414455,
+          "crc32": 769284613,
+          "name": "REGISTRANT.tsv",
+          "size": 1925243
+        },
+        {
+          "compressed": 1814474,
+          "crc32": 1384802390,
+          "name": "FUND_REPORTED_INFO.tsv",
+          "size": 4131007
+        },
+        {
+          "compressed": 490187,
+          "crc32": 1212275419,
+          "name": "INTEREST_RATE_RISK.tsv",
+          "size": 1169556
+        },
+        {
+          "compressed": 522734,
+          "crc32": 643440909,
+          "name": "BORROWER.tsv",
+          "size": 2714904
+        },
+        {
+          "compressed": 28925,
+          "crc32": 3306862410,
+          "name": "BORROW_AGGREGATE.tsv",
+          "size": 84673
+        },
+        {
+          "compressed": 614292,
+          "crc32": 2341130976,
+          "name": "MONTHLY_TOTAL_RETURN.tsv",
+          "size": 1842185
+        },
+        {
+          "compressed": 1226813,
+          "crc32": 906717307,
+          "name": "MONTHLY_RETURN_CAT_INSTRUMENT.tsv",
+          "size": 17753954
+        },
+        {
+          "compressed": 56621,
+          "crc32": 39148680,
+          "name": "FUND_VAR_INFO.tsv",
+          "size": 250929
+        },
+        {
+          "compressed": 297132414,
+          "crc32": 158567180,
+          "name": "FUND_REPORTED_HOLDING.tsv",
+          "size": 1007042150
+        },
+        {
+          "compressed": 100440104,
+          "crc32": 3791689947,
+          "name": "IDENTIFIERS.tsv",
+          "size": 286468405
+        },
+        {
+          "compressed": 39232421,
+          "crc32": 2234180356,
+          "name": "DEBT_SECURITY.tsv",
+          "size": 169091029
+        },
+        {
+          "compressed": 411829,
+          "crc32": 2740582124,
+          "name": "DEBT_SECURITY_REF_INSTRUMENT.tsv",
+          "size": 1803146
+        },
+        {
+          "compressed": 113509,
+          "crc32": 3367530796,
+          "name": "CONVERTIBLE_SECURITY_CURRENCY.tsv",
+          "size": 341049
+        },
+        {
+          "compressed": 67192,
+          "crc32": 364899939,
+          "name": "REPURCHASE_AGREEMENT.tsv",
+          "size": 464027
+        },
+        {
+          "compressed": 86528,
+          "crc32": 2780929038,
+          "name": "REPURCHASE_COUNTERPARTY.tsv",
+          "size": 469470
+        },
+        {
+          "compressed": 186808,
+          "crc32": 3681154869,
+          "name": "REPURCHASE_COLLATERAL.tsv",
+          "size": 493008
+        },
+        {
+          "compressed": 3103956,
+          "crc32": 3877521866,
+          "name": "DERIVATIVE_COUNTERPARTY.tsv",
+          "size": 45524493
+        },
+        {
+          "compressed": 397896,
+          "crc32": 3225600720,
+          "name": "SWAPTION_OPTION_WARNT_DERIV.tsv",
+          "size": 1477963
+        },
+        {
+          "compressed": 214343,
+          "crc32": 2687567482,
+          "name": "DESC_REF_INDEX_BASKET.tsv",
+          "size": 1095332
+        },
+        {
+          "compressed": 1747650,
+          "crc32": 2108325614,
+          "name": "DESC_REF_INDEX_COMPONENT.tsv",
+          "size": 5204723
+        },
+        {
+          "compressed": 2158617,
+          "crc32": 3491793614,
+          "name": "DESC_REF_OTHER.tsv",
+          "size": 8637897
+        },
+        {
+          "compressed": 442557,
+          "crc32": 2328155417,
+          "name": "FUT_FWD_NONFOREIGNCUR_CONTRACT.tsv",
+          "size": 1316066
+        },
+        {
+          "compressed": 1613600,
+          "crc32": 1235403447,
+          "name": "FWD_FOREIGNCUR_CONTRACT_SWAP.tsv",
+          "size": 4276341
+        },
+        {
+          "compressed": 1817380,
+          "crc32": 2651982789,
+          "name": "NONFOREIGN_EXCHANGE_SWAP.tsv",
+          "size": 6732075
+        },
+        {
+          "compressed": 425543,
+          "crc32": 3647121715,
+          "name": "FLOATING_RATE_RESET_TENOR.tsv",
+          "size": 1755542
+        },
+        {
+          "compressed": 4921,
+          "crc32": 2194879994,
+          "name": "OTHER_DERIV.tsv",
+          "size": 16558
+        },
+        {
+          "compressed": 5060,
+          "crc32": 2763304151,
+          "name": "OTHER_DERIV_NOTIONAL_AMOUNT.tsv",
+          "size": 12053
+        },
+        {
+          "compressed": 25397319,
+          "crc32": 2273938761,
+          "name": "SECURITIES_LENDING.tsv",
+          "size": 113817918
+        },
+        {
+          "compressed": 198935,
+          "crc32": 386503434,
+          "name": "EXPLANATORY_NOTE.tsv",
+          "size": 3427979
+        }
+      ],
+      "members": 32,
+      "sha256": "3c970127ca2315ac35ec7e6fc2f8c1eed0dadb64a8bfb760dc6f0609d540ca87",
+      "total_uncompressed_bytes": 1690406888
+    },
+    "2023q3_nport.zip": {
+      "bytes": 457209257,
+      "header_matches_2021": {
+        "EXPLANATORY_NOTE.tsv": true,
+        "FUND_REPORTED_HOLDING.tsv": true,
+        "FUND_REPORTED_INFO.tsv": true,
+        "MONTHLY_TOTAL_RETURN.tsv": true,
+        "REGISTRANT.tsv": true,
+        "SUBMISSION.tsv": true
+      },
+      "member_listing": [
+        {
+          "compressed": 7760,
+          "crc32": 2027474133,
+          "name": "nport_metadata.json",
+          "size": 129058
+        },
+        {
+          "compressed": 9461,
+          "crc32": 344711659,
+          "name": "nport_readme.htm",
+          "size": 86528
+        },
+        {
+          "compressed": 65215,
+          "crc32": 3963903583,
+          "name": "SUBMISSION.tsv",
+          "size": 880457
+        },
+        {
+          "compressed": 427534,
+          "crc32": 2349362271,
+          "name": "REGISTRANT.tsv",
+          "size": 1992480
+        },
+        {
+          "compressed": 1840312,
+          "crc32": 121819139,
+          "name": "FUND_REPORTED_INFO.tsv",
+          "size": 4198542
+        },
+        {
+          "compressed": 511488,
+          "crc32": 3777337466,
+          "name": "INTEREST_RATE_RISK.tsv",
+          "size": 1207773
+        },
+        {
+          "compressed": 518555,
+          "crc32": 4007874649,
+          "name": "BORROWER.tsv",
+          "size": 2665440
+        },
+        {
+          "compressed": 26088,
+          "crc32": 2225387751,
+          "name": "BORROW_AGGREGATE.tsv",
+          "size": 76505
+        },
+        {
+          "compressed": 608791,
+          "crc32": 3646884206,
+          "name": "MONTHLY_TOTAL_RETURN.tsv",
+          "size": 1847854
+        },
+        {
+          "compressed": 1252615,
+          "crc32": 1013069010,
+          "name": "MONTHLY_RETURN_CAT_INSTRUMENT.tsv",
+          "size": 18362316
+        },
+        {
+          "compressed": 60060,
+          "crc32": 2900211152,
+          "name": "FUND_VAR_INFO.tsv",
+          "size": 265700
+        },
+        {
+          "compressed": 281519240,
+          "crc32": 2700132216,
+          "name": "FUND_REPORTED_HOLDING.tsv",
+          "size": 972504905
+        },
+        {
+          "compressed": 95909070,
+          "crc32": 3575930469,
+          "name": "IDENTIFIERS.tsv",
+          "size": 276720761
+        },
+        {
+          "compressed": 36669545,
+          "crc32": 2518460633,
+          "name": "DEBT_SECURITY.tsv",
+          "size": 156847725
+        },
+        {
+          "compressed": 349610,
+          "crc32": 1071027245,
+          "name": "DEBT_SECURITY_REF_INSTRUMENT.tsv",
+          "size": 1800665
+        },
+        {
+          "compressed": 114014,
+          "crc32": 2659961586,
+          "name": "CONVERTIBLE_SECURITY_CURRENCY.tsv",
+          "size": 347460
+        },
+        {
+          "compressed": 68790,
+          "crc32": 144693392,
+          "name": "REPURCHASE_AGREEMENT.tsv",
+          "size": 418412
+        },
+        {
+          "compressed": 75530,
+          "crc32": 2362133107,
+          "name": "REPURCHASE_COUNTERPARTY.tsv",
+          "size": 408688
+        },
+        {
+          "compressed": 175567,
+          "crc32": 1974180259,
+          "name": "REPURCHASE_COLLATERAL.tsv",
+          "size": 469735
+        },
+        {
+          "compressed": 3510987,
+          "crc32": 1782350095,
+          "name": "DERIVATIVE_COUNTERPARTY.tsv",
+          "size": 49326234
+        },
+        {
+          "compressed": 424517,
+          "crc32": 1836611335,
+          "name": "SWAPTION_OPTION_WARNT_DERIV.tsv",
+          "size": 1592728
+        },
+        {
+          "compressed": 227160,
+          "crc32": 1327001471,
+          "name": "DESC_REF_INDEX_BASKET.tsv",
+          "size": 1106245
+        },
+        {
+          "compressed": 1653262,
+          "crc32": 2214087536,
+          "name": "DESC_REF_INDEX_COMPONENT.tsv",
+          "size": 4499995
+        },
+        {
+          "compressed": 1987820,
+          "crc32": 1696134002,
+          "name": "DESC_REF_OTHER.tsv",
+          "size": 8892796
+        },
+        {
+          "compressed": 472328,
+          "crc32": 2761339031,
+          "name": "FUT_FWD_NONFOREIGNCUR_CONTRACT.tsv",
+          "size": 1412085
+        },
+        {
+          "compressed": 1698608,
+          "crc32": 1568117062,
+          "name": "FWD_FOREIGNCUR_CONTRACT_SWAP.tsv",
+          "size": 4694699
+        },
+        {
+          "compressed": 1629526,
+          "crc32": 3961090655,
+          "name": "NONFOREIGN_EXCHANGE_SWAP.tsv",
+          "size": 6693066
+        },
+        {
+          "compressed": 426511,
+          "crc32": 1914034492,
+          "name": "FLOATING_RATE_RESET_TENOR.tsv",
+          "size": 1745786
+        },
+        {
+          "compressed": 5966,
+          "crc32": 63602977,
+          "name": "OTHER_DERIV.tsv",
+          "size": 20146
+        },
+        {
+          "compressed": 5742,
+          "crc32": 1399783786,
+          "name": "OTHER_DERIV_NOTIONAL_AMOUNT.tsv",
+          "size": 14379
+        },
+        {
+          "compressed": 24754781,
+          "crc32": 2878043214,
+          "name": "SECURITIES_LENDING.tsv",
+          "size": 111057672
+        },
+        {
+          "compressed": 198848,
+          "crc32": 3669665713,
+          "name": "EXPLANATORY_NOTE.tsv",
+          "size": 3399781
+        }
+      ],
+      "members": 32,
+      "sha256": "d27b2645f282b1230ca998a2fe759eca3547542f0e25c568046509152a5ad21e",
+      "total_uncompressed_bytes": 1635686616
+    }
+  },
+  "downloads_each": 1,
+  "official_urls": [
+    "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q1_nport.zip",
+    "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2023q3_nport.zip"
+  ],
+  "preregistered_commit": "3bd5ad63fab010a3d034f434731d9cd09f9213f5",
+  "raw_economic_rows_read": 0,
+  "raw_rows_public": 0,
+  "status": "PASS_SCOPED_TWO_ARCHIVES_HEADERS_ONLY"
+}
