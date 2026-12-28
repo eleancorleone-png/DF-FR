@@ -1,0 +1,137 @@
+{
+  "schema": "DF-FR.EBR-FX-CFTC-ECB.RELATIVE-POSITIONING.HISTORICAL.V1",
+  "status": "PREREGISTERED_BEFORE_OUTCOME_NOT_RUN",
+  "scientific_question": "Does conservatively delayed relative leveraged positioning and its previsible volatility interaction add material predictive-association value to a simple lag-only model of historical GBP/JPY ECB reference-rate change? No causal or tradability claim.",
+  "nonduplicate": [
+    "URA-X02-ECB-CLOCK-20261227-1 and URA-X02-ECB-NUMERAIRE-20261227-1 measured time and quote basis not delayed positioning",
+    "URA-X01C-R1-PHYSICAL-INVENTORY-LAG-20261227-1 used physical WTI inventory and Disaggregated COT, not cross-currency TFF",
+    "No new mechanism selection, no formal qualification, no fitting to frozen/current data"
+  ],
+  "source": {
+    "ecb": {
+      "fixed_receipt": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+      "zip_bytes": 29588,
+      "zip_sha256": "1a3137de6553ef01b9189aaeca0f6cb8ecdbbdf69b3b63df52db8ead3b0f4293",
+      "member": "reference.csv",
+      "member_bytes": 984088,
+      "member_sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+      "license": [
+        "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+        "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+      ],
+      "attribution": "Source: ECB statistics; derived calculations by DF-FR, original unmodified and kept private",
+      "method": "https://www.ecb.europa.eu/stats/pdf/exchange/Frameworkfortheeuroforeignexchangereferencerates.en.pdf",
+      "availability": "Historical first publication UNKNOWN; no ECB GET or alternate source"
+    },
+    "cftc": {
+      "official_dataset": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if/about_data",
+      "metadata": {
+        "url": "https://publicreporting.cftc.gov/api/views/gpe5-46if.json",
+        "bytes": 152853,
+        "sha256": "cae7d85014456afbe4055b4722c3094b532a1e2294ef86824c31ec0da4f9e7a2",
+        "actual_metadata_only_get_authorized_original_host": true
+      },
+      "legal": "https://www.cftc.gov/WebPolicy/index.htm",
+      "historical_identity": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2019/futures/financial_lf022619.htm",
+      "rename": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalSpecialAnnouncements/index.htm",
+      "codes": {
+        "096742": "GBP 62500 contract, long GBP",
+        "097741": "JPY 12500000 contract, long JPY"
+      },
+      "exchange": "Chicago Mercantile Exchange",
+      "futonly": "FutOnly",
+      "field_list": [
+        "id",
+        "market_and_exchange_names",
+        "report_date_as_yyyy_mm_dd",
+        "contract_market_name",
+        "cftc_contract_market_code",
+        "cftc_market_code",
+        "open_interest_all",
+        "lev_money_positions_long",
+        "lev_money_positions_short",
+        "lev_money_positions_spread",
+        "futonly_or_combined"
+      ],
+      "api": "https://publicreporting.cftc.gov/resource/gpe5-46if.csv",
+      "query": {
+        "$select": "id,market_and_exchange_names,report_date_as_yyyy_mm_dd,contract_market_name,cftc_contract_market_code,cftc_market_code,open_interest_all,lev_money_positions_long,lev_money_positions_short,lev_money_positions_spread,futonly_or_combined",
+        "$where": "cftc_contract_market_code in ('096742','097741') AND report_date_as_yyyy_mm_dd >= '2016-12-01T00:00:00' AND report_date_as_yyyy_mm_dd < '2023-01-01T00:00:00'",
+        "$order": "report_date_as_yyyy_mm_dd,cftc_contract_market_code,id",
+        "$limit": 1000
+      },
+      "request_count": 1,
+      "hard_cap_bytes": 524288,
+      "redirects": false,
+      "network_retries": 0,
+      "scope": "Only requested historical codes/date; exact headers; no alternate endpoint, credentials or fees; fail closed if limit reached, denied, malformed, or identity ambiguous. Verify source bytes/local receipt and independent historical identity using known code+full CME alias, original British Pound Sterling and renamed British Pound; cftc_market_code nonempty and same for both, not assumed from field names; long+spread and short+spread each <=OI. No COT economic GET performed before this preregistration.",
+      "attribution": "Commodity Futures Trading Commission, TFF Futures Only, government public source",
+      "availability": "Historical report label and actual publication differ; current revised table not PIT."
+    }
+  },
+  "literature": [
+    {
+      "ref": "https://www.newyorkfed.org/research/epr/04v10n1/0405klit.html",
+      "finding": "Contemporaneous relationship does not establish lagged predictability."
+    },
+    {
+      "ref": "https://www.bundesbank.de/resource/blob/703976/fcd518354ae96703103d929dfea7582e/mL/2015-11-30-dkp-41-data.pdf",
+      "finding": "Leading evidence weakens under multiple testing."
+    },
+    {
+      "ref": "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/analytical-notes/2018/an2018-03.pdf",
+      "finding": "Contemporaneous positioning relation; limited predictive evidence."
+    }
+  ],
+  "dates": {
+    "f_anchor": "Every calendar Friday F in 2017-01-01 through 2022-12-31 with F+7 before 2023-01-01; omit cross-boundary training anchor",
+    "train": "F and F+7 in 2017–19",
+    "eval": "F in 2020–22 with target endpoint in range, already exposed historical comparison not independent OOS",
+    "ecb_features": "Exact Friday dates F−7,−14,−21,−28,−35; no asof substitutions or interpolation, complete common series. F−7 through F+7 full week gap before label start.",
+    "cot_feature": "Latest same-report label common to both codes with F−31 <= label <= F−24; no carry outside window or alternate date after a predetermined exclusion.",
+    "release_delays": {
+      "notice": "https://www.cftc.gov/PressRoom/PressReleases/7864-19",
+      "excluded_label_intervals": [
+        [
+          "2018-12-24",
+          "2019-03-31"
+        ],
+        [
+          "2020-12-21",
+          "2020-12-21"
+        ],
+        [
+          "2021-06-15",
+          "2021-06-15"
+        ]
+      ],
+      "note": "Conservative shutdown/catch-up and documented special release labels (general 24+ day assumed buffer is not proof of actual old availability). No fallback if chosen label is excluded."
+    }
+  },
+  "science": {
+    "quote": "X(t)=ln(JPY per EUR)−ln(GBP per EUR)=ln(JPY per GBP), GBP strengthening positive; USD common denominator cancels, currencies/periods not independent.",
+    "target": "Y_F=X(F+7)−X(F), disjoint consecutive weekly intervals apart from common boundary",
+    "feature": "r=X(F−7)−X(F−14), v=RMS of four last available complete Friday changes through F−7, p=(GBP leveraged long−short)/GBP OI−(JPY leveraged long−short)/JPY OI. h=1[v>=median of training v for complete rows], threshold never reported or tuned. Baseline [r,v,h], augmented [r,v,h,p,p*h]. Each model OLS with intercept and training-only mean/pstdev normalization, fixed partial pivot rank reject, no hyperparameters/selection.",
+    "missing": "Count calendar denominators including missing/disallowed; same train/eval complete rows both, no imputation or currency choice. >=100 and >=70% calendar each plus >=20 high/low each on complete train and eval. Zero variance, singular, incomplete, unknown contract source => HOLD. No missing target-as-zero. No evaluation-based reclassification. Earliest F feature gaps remain denominator.",
+    "comparators": "Zero change and prior weekly change are secondary diagnostics; high/low conditional errors secondary, no separate primary multiple comparisons.",
+    "primary": "MAE(base)−MAE(aug), material relative improvement >=5% and paired two-sided 95% percentile CI lower>0; otherwise NOT_SUPPORTED unless missing/rank/coverage HOLD. 2000 common circular 13-calendar-week block bootstrap seed20171228, retain missing slots and average only observed within draw, no resampling train, descriptive uncertainty not independent tested strategy.",
+    "evidence": "One official CFTC GET after capture and science controls pass; one fixed science actual. All eval predictions computed before looking up eval outcomes but historical input fully loaded; no physical blind/PIT/OOS. Report only aggregate and source hashes, no data rows, coefficients, feature threshold or per-date predictions. Raw/derived per-date privately kept. No economic trade PnL/fills/cost/account/credentials."
+  },
+  "files": {
+    "capture_fx_cot.py": {
+      "len": 4163,
+      "sha": "cc455020f67e4bede53741c11135a3d4a38d6e5f97c041f049cc96b358e09dc2"
+    },
+    "fx_cot_association.py": {
+      "len": 11604,
+      "sha": "5ca32b9e8f8a43d224b28efa52e25e51047c45bfb188068ff7d61f29b8e7ea7a"
+    }
+  },
+  "controls": "Before actual: run `python -B capture_fx_cot.py --controls` and `python -B fx_cot_association.py --controls`; artificial only, not run yet. Host new empty0700 directories for capture and aggregate; root executes `python -B capture_fx_cot.py --execute-approved-once <capture-dir>` then only if PASS `python -B fx_cot_association.py --execute-approved-once <pinned-ECB-ZIP> <capture-dir> <fresh-output-dir>`; one actual attempt per entry, no retries; failure preserve HOLD.",
+  "limits": [
+    "No fees, no credentials, no real trading, no program deployment, no frozen Stage A evidence read.",
+    "ECB reference rates information only; CFTC aggregated positions do not distinguish trader intent, spot market causation or futures rolling economic returns.",
+    "Training/eval history revised and available at time of present study; conservative date gap not verified vintage or first-publication data.",
+    "One relative GBP/JPY series, shared macro shocks/market calendars, historical descriptive effect only. No asset-level trading results or formal authorization."
+  ]
+}
