@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-DGU-FF21-TEMPORAL-TRANSFER",
+  "base_assets": [
+    "URA-EBR-R-DGU-FF21-EQUAL-COVARIANCE-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-DGU-FF21-TIME-TRANSFER-20261228-1",
+  "new_source_result_ref": "git:blob:e92155faad14308a9aa917616d35e6de5fb22d91",
+  "raw_result_sha256": "a0ed579c6000521a65077eeca3a599d35b5baee104e8aa798dd5c8f2de124c0a",
+  "result_commit": "fac99e1d148bc8587b4661d40b87dc746cd3ce0c",
+  "disposition": "DGU FF21固定成熟配置模型的时间迁移诊断：原1973–2004实验已结束且已知，单独事前固定1995–2019输入300月、120滚动、2005–19已暴露180评价和末期下一目标（不读Jan2020收益），原Dec2024两数据原件完全复用0GET。14人工控、唯一实际exit0，181窗362凸QP证书、12项B净收益独立聚合核对。相同50bp条件成本B等权/min-c/g-min-c，月净SR .139605/.154300/.145518，点估计相对前段排名反转；CEQ .00590865/.00577023/.00578071，净mean .00726137/.00671804/.00690725，SD .05201384/.04353871/.04746664。共同2000次12月循环区块，min-c−equal CEQ−.000138421 CI[−.00238651,.00210704]、SR+.0146958 [−.0389014,.0888809]、mean−.000543331 [−.00280923,.00172857]；g-min-c CEQ−.000127936 [−.00145191,.00112288]、SR+.00591353 [−.0242233,.0446111]、mean−.000354115 [−.00165981,.000880352]。六区间均含0，未证稳健时间迁移优势，CEQ与绝对净均值仍较低；不称优化无用或所有市场无优势。独立标准库Cholesky、pair-transfer362凸解、78汇总、6点/12bootstrap端点逐项2807/0=max差4.17e−10；独立首次读旧字段own KeyError保留，R1只修审计读侧，原数据和科学不变。结束该固定机制重复实验，不强制引入复杂新参数。",
+  "retained_gaps": [
+    "同一市场历史、同一作者构成研究组合，已暴露历史不是独立OOS；原论文数据版本和PIT仍未知。区间仅同一180月时间依赖诊断，非多个独立市场或统计资格。",
+    "共同50bp条件费用，真实证券权重/现金实际执行和底层费用均不知；两漂移公式区分，Sharpe改善点估计并非净收益或经济效用一定提高。",
+    "原数据学术摘要许可，ZIP和逐期权重留私有原机，公开限聚合；独立审计原始源码私有精确hash、第一次审计读字段失败保留，未重算原主特征值condition number。无新增GET、真实资金、订单、费用、冻结或ESA。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:beca71105f4de85894ce292429cc4ceb53a0c7fc",
+  "new_asset_content_hash": "e3b49f28cbe756b45bb0f158e3bd0a66645a86057ab3b7bf8e4c8415d15ae0f8"
+}
