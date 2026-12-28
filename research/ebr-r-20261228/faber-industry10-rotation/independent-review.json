@@ -1,0 +1,51 @@
+{
+  "checks": 216873,
+  "grid_cells": 480,
+  "max_absolute_error_by_metric": {
+    "author_cagr": 1.454392162258955e-14,
+    "author_vol": 5.717648576819556e-15,
+    "later_exposed_window_ann_total_mean_vol_ratio": 2.55351295663786e-15,
+    "later_exposed_window_ann_vol_sample": 8.326672684688674e-17,
+    "later_exposed_window_annual_gross_drift_l1": 3.552713678800501e-15,
+    "later_exposed_window_annual_membership_oneway": 4.440892098500626e-16,
+    "later_exposed_window_best_year": 1.3877787807814457e-15,
+    "later_exposed_window_cagr": 4.440892098500626e-16,
+    "later_exposed_window_fraction_years_beat_ew": 0,
+    "later_exposed_window_max_month_end_dd": 1.1657341758564144e-15,
+    "later_exposed_window_months": 0,
+    "later_exposed_window_paper_style_sharpe_3_81": 3.3306690738754696e-15,
+    "later_exposed_window_worst_year": 1.1796119636642288e-15,
+    "paper_period_ann_total_mean_vol_ratio": 1.4432899320127035e-15,
+    "paper_period_ann_vol_sample": 5.551115123125783e-17,
+    "paper_period_annual_gross_drift_l1": 1.7763568394002505e-15,
+    "paper_period_annual_membership_oneway": 8.881784197001252e-16,
+    "paper_period_best_year": 1.4432899320127035e-15,
+    "paper_period_cagr": 3.0531133177191805e-16,
+    "paper_period_fraction_years_beat_ew": 0,
+    "paper_period_max_month_end_dd": 3.3306690738754696e-16,
+    "paper_period_months": 0,
+    "paper_period_paper_style_sharpe_3_81": 1.5543122344752192e-15,
+    "paper_period_worst_year": 6.106226635438361e-16
+  },
+  "mismatch_categories": {},
+  "mismatches": 0,
+  "months": [
+    984,
+    120
+  ],
+  "receipt_sha256": "cbcc034711cd745f704a7ff56b6edfa6b294f9dd2328538b9c3d63a3291e2fae",
+  "source_gets": 0,
+  "source_member_bytes": 487373,
+  "source_member_sha256": "fac671771ff8d2e88399c1f081146b28afbd34eab90338fb4cb04ec1e6ecd321",
+  "source_sha256": "1eb28f260f86ea45f67271a1587e5dd2bf7739809992f34fa566683f953a028f",
+  "status": "PASS",
+  "study_source_sha256": "c7bc6843cb51d39309ef3599b997ae1331e6f9c8b432e7afe60fb958e87d175f",
+  "tie_boundary_count": {
+    "later_exposed_window": 8,
+    "paper_period": 54
+  },
+  "independent_exit_code": 0,
+  "review_source_sha256": "e1bde5447d0437ba67841ae8bdd83b3b6f950c75dc54a41e5cd908429b1c2960",
+  "private_review_receipt_sha256": "55a1b8c57514ff0389cab71b6f6f6e3aa85e0724841ab432444d1d360eb0f425",
+  "scope": "Decimal45 independent all 480 grid, 984/120 historical months, no provider GET or raw disclosure. Historical later vintage not true OOS/live/ESA."
+}
