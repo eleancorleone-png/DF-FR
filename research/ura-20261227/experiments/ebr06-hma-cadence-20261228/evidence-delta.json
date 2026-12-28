@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NO_RELIABLE_CADENCE_GAIN_SCOPED_HISTORICAL",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR06/HMA",
+  "base_assets": [
+    "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+    "URA-HMA-HORIZON-COST-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR06-HMA-CADENCE-20261228-1",
+  "new_source_result_ref": "git:blob:517bcddb30884cd2def62686d157aca23ec37a34",
+  "raw_result_sha256": "e37a669766985de6e0a691e82da7ffa322c1c1422c985f04e3f4454a81433277",
+  "result_commit": "567fba57faa36d3c61ac0c6d7235d68169a87261",
+  "disposition": "FEDS2021旧作者聚合三因子，共216月2002–19，同12月t−14..t−3信号窗口、月/季/半年更新、静态单/等权/cash；实际L1 74/46/36，变更38/22/17，25bp条件均.118060/.146136/.097584原单位，季度−月+.0280755 CI[−.148501,.214837]，半年−月−.0204758 CI[−.405520,.365705]，都未建立可靠改善。真实历史描述独立3086检查及28配对CI零差。时间尺度放慢降低目标变更，不保证经济净价值。",
+  "retained_gaps": [
+    "聚合股票长短收益非可投资资产，目标L1非实际资金换手、未计算真实复合NAV及底层费用、风险、成交。",
+    "精确旧字典单位未知，成本按假设百分比条件；历史首次可得与修订未知，已暴露不是独立OOS。",
+    "预跑hash工具内报告、固定归档事后，无物理封存或真实资金证据；不改变ESA、PRD、冻结。",
+    "保留静态点估计较高但未验证显著，不能认定特定更新策略优胜。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:1f5d2723a95f72ed0162b2eb67241b25d3f16fb1",
+  "new_asset_content_hash": "926a08b5affa676af252758f4d788541b356cba4eac32b8bbc432c19e6c0af85"
+}
