@@ -1,0 +1,87 @@
+{
+  "schema": "DF-FR.HMA.DMO.MATCHED.ROLL-DOWN.EXPOSED.v1",
+  "status": "FIXED_PREOUTCOME_NEW_FEATURE_NOT_RUN",
+  "question": "Does adding a prespecified local cross-sectional coupon-bond yield slope to a yield-only prioritization change enough matched selection opportunities and materially improve net-conditional reference-ticket comparisons, on the same historical matched risk and calendar slots?",
+  "scope": "Research-only rule generation/ranking on previously exposed UK conventional-gilt reference marks. Not actual PnL, precise no-arbitrage roll-down, coupon carry strategy, true costs, independent OOS, live trading or ESA.",
+  "literature": {
+    "paper": "Koijen, Moskowitz, Pedersen, Vrugt, Carry (2018), DOI:10.1016/j.jfineco.2017.11.002; original https://www.nber.org/papers/w19325",
+    "principle": "Bond carry under unchanged yield curve includes yield and roll-down. We only test a local coupon-bond YTM slope proxy; no zero-coupon term structure, no financing/risk-free rate, no replication of the original carry study.",
+    "dmo_formula": "https://www.dmo.gov.uk/media/1sljygul/yldeqns.pdf",
+    "dmo_yield_definition": "https://www.dmo.gov.uk/responsibilities/gilt-market/about-gilts/",
+    "accepted_manuscript": "https://research-api.cbs.dk/ws/files/57294842/lasse_heje_pedersen_et_al_carry_acceptedmanuscript.pdf#page=14"
+  },
+  "nonduplicate": {
+    "original_hma": "c652f7c5040e35a5fb3058c99f70e3483cf20d54; matched HIGH vs EQUAL pure-yield, 43/46 complete, 242 locked pairs. This experiment tests YIELD+ROLL vs YIELD on fixed jointly-feature-observable pair subset, not a rerun of old outcome or parameter tuning.",
+    "ebr07": "a58e99381ecf0808f81b30a69da6d60e38d2e046 fixed weekly duration-basket timing, not per-pair local slope feature.",
+    "hma_h7": "Existing H7 synthetic ROC/time profile and prior risk model; now a new interpretable fixed real-contract reference feature, not formal mechanism qualification.",
+    "worker": "63d3d02b84953328791d3f93ffdd8c37a1840e28 EBR05 sealed spec/compute/receipt; actual 0.5.14.post3+ura170.1.ebr05 candidate evidence not current production install. No production Worker, TaskStore, registry, DB or generic dispatch modifications. New panel+pure compute separate so root may decide one actual static sealed integration only if existing authorized candidate and 131072B full spec fit are proved, otherwise fixed standalone CLI once. No standalone followed by repeat worker just for attachment."
+  },
+  "source": {
+    "data_owner": "UK Debt Management Office, GEMMA historical gilt reference prices (2013–2016); contains public sector information licensed under OGL v3.0",
+    "official": [
+      "https://www.dmo.gov.uk/data/gilt-market/historical-prices-and-yields/",
+      "https://www.dmo.gov.uk/terms-of-use/"
+    ],
+    "pins": {
+      "2013": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+      "2014": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+      "2015": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+      "2016": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+      "contract": "4f01c92429fac670d4705f70bc369c0a133651556ba0a3904731c03bc5ffef27",
+      "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+      "calendar": "0b3741609f37adf9d1bd2d2f322e7dc494f1594f937c2dda7283c539695f2e6a",
+      "selected": "7a0f4e103d99ddc050816ee31d1e6368d518374ebbe161256154dfd85ce6366c"
+    },
+    "custody": "Root actually recovered four exact prior owner-private ZIPs, verified CRC/outer identity and eight original components (seven archived members plus fixed contract source), no actual prices parsed, 0 new GET. Existing xlrd2.0.1 observed; prior public receipt identities retained. Current private paths not published. Reverify all original pins in program; no dependency install, fee, credential, source changes or frozen input; any mismatch HOLD.",
+    "prior_driver": {
+      "commit": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+      "blob": "96a301ca3f06ca996e65c700f74100ca35b5bee8",
+      "sha256": "c4dcbfaa4dc82b5795f3588e232b55ed4bcf0f15731df586684030457dade053"
+    },
+    "limits": "Historical reference first publication/revision and actual executable quotes/cost unknown, all original periods previously exposed."
+  },
+  "clock_and_contract": "Use original driver source capture prefix through source loading/price chart, all exact pin, 33 initial conventional cohort (all calendar admitted, five original irregular first coupon excluded); 46 fixed monthly signal/entry/exit Feb2013–Nov2016, planned settlement hold day count; signal first business day, entry reference second business day after signal, next business settlement and next month equivalent exit. Maturity guard >=30d after exit settlement known from initial. 253 actual official dates each year. Same scheduling, ex-date, coupon entitlement, paid and receivable separate, Decimal36 and reference clean/dirty/AI consistency tolerance. No maturity/principal, no mark interpolation. Original 242 pair slots must reconstruct preselection exactly. All data may reside in memory before evaluation, not physically blinded.",
+  "feature": {
+    "candidate_pool": "At each signal use exact original contract/calendar/maturity candidates with YTM percent and positive modified duration (years). For each candidate use strictly shorter and longer candidates by known remaining maturity, exclude self, each distance in [90,1095] days inclusive. Pick nearest eligible neighbor by maturity-day distance then canonical identifier; no extrapolation, no smoothing, no out-of-family substitution; if either missing slope unavailable. Slopes from current same signal candidate pool only, not future/target or separately purchased zero curve.",
+    "slope": "s=(y_long−y_short)/100 × 365.25/(m_long−m_short), decimal yield change per year of maturity. Original YTM percentage points/100, modified duration years. h=(exit settlement−entry settlement).days/365.25 is pre-known planned horizon. YIELD score=y/100×h; YIELD_ROLL score=(y/100 + modified_duration×s)×h. Positive slope predicts positive first-order roll under unchanged local YTM, not exact curve carry; no risk-free adjustment. Tie canonical first ID. Neither slope coefficients nor economic values tuned.",
+    "matching": "Reuse old exact greedy disjoint matching: absolute duration gap≤0.5yr, maturity gap≤730d; discard yield gap<.01 percentage points and consume both IDs as old. Freeze all prior original matches; only paired initially signal-observable both slopes retained for all four arms, no re-pair, no replenishment. Record all prefeature slots and excluded count. Canonical pair private token, fixed original hash-random endpoint seed20261228, no raw ID in output. Four rules YIELD/YIELD_ROLL/EQUAL/RANDOM share same candidate and outcomes, one locked decision slot per pair per arm. EQUAL half exposure to both, other three one endpoint; equal hypothetical capital and total entry/exit fee on each leg, not equal physical order count. No search or fitted parameters.",
+    "return": "Unchanged old `ret` applied to both legs and all scenarios once: (exitDirty-entryDirty+paid+receivable−(bps/10000)(entryDirty+exitDirty))/entryDirty; 0,5,10,25bp one way. Each monthly ticket is independent reset, no compounding, financing, netting or actual fees. All four arms share complete month opportunities. Any missing selected or unselected locked pair endpoint => entire month None, no substitution/drop only in losing arm; zero matches None, not cash. Counts retained."
+  },
+  "panel": {
+    "schema": "df-fr/dmo-matched-roll-down-panel/v1",
+    "privacy": "Separate capture creates compact immutable local derived panel; contains private per-pair signal features and outcomes, not raw marks/identifiers. Scope locked before endpoint lookup, no final science calculation in capture. Panel mandatory canonical SHA and private mode0600; 262144B cap, no truncation. Size≤130000 is only rough precheck, not proof full sealed worker payload≤131072. Compute validates original 242 slots, 46 months, 33 initial, 253/year, same cost and per-pair duration/maturity/yield constraints, no duplicate tokens, finite Decimal values, missing-leg counts, cost linearity; raw source correctness separately via pin and independent cold reviewer. No public panel or monthly return sequence.",
+    "pure_compute": "compute(panel) deterministic source-only bounded scorer; no network, capture/engine import or writes. It can later be wired with existing sealed TaskStore contract only after explicit actual adapter/receipt validation, not present or claimed here."
+  },
+  "primary": {
+    "coverage": "Prefeature slope-pair slots/242 >=70%; >=30 whole complete months; reject if six-month block interval undefined. Scientific identifiability: >=12 whole complete months with different YIELD_ROLL vs YIELD nominees and >=20% complete locked pair decisions differ. Otherwise HOLD_NO_IDENTIFIABLE_FEATURE_INCREMENT, not negative or equivalence. Report all-signal differences separately; no re-tuning.",
+    "criterion": "YIELD_ROLL−YIELD at 5bp each side average monthly fraction >=.0005 (5bp/month) and paired common 6-month circular block 2000 draws lower bound>0; original seed28062016, full 46 calendar positions including None, skip missing observations in draws, HOLD if empty; original order statistics 49/1949. Else NOT_SUPPORTED_SCOPED_DESCRIPTIVE. No formal acceptance or statistical independence.",
+    "diagnostics": "Gross and 10/25bp scenario summary, negative/worst months, EQUAL and RANDOM common opportunities, average selected duration difference and absolute, feature/coverage counts, tie, no real risk-adjusted PnL or true continuous drawdown."
+  },
+  "program": {
+    "capture": {
+      "len": 20797,
+      "sha": "884f74a79cb14259f85e2747290db65bbca46d79ebab5476f26bbe6ea56d08ea"
+    },
+    "compute": {
+      "len": 13041,
+      "sha": "c4d8869191e520868becb592aa06cdaa877fb40ddb9f45ce60066bb8daf84f5d"
+    },
+    "static_check": {
+      "actual_ast_parse_three_modules": true,
+      "original_and_new_capture_13_inherited_top_functions_exact": true,
+      "source_sha256": [
+        "884f74a79cb14259f85e2747290db65bbca46d79ebab5476f26bbe6ea56d08ea",
+        "c4d8869191e520868becb592aa06cdaa877fb40ddb9f45ce60066bb8daf84f5d",
+        "c4dcbfaa4dc82b5795f3588e232b55ed4bcf0f15731df586684030457dade053"
+      ],
+      "actual_controls_run": false,
+      "actual_data_reads": 0
+    }
+  },
+  "controls": "Before real capture run new capture --new-controls (6 checks nearest/ties/order, range/no-neighbor, flat slope, 8 pins/4 costs) + compute --controls (6 deterministic artificial known reversal/invariance/missing whole month/match/cost guards). These construct artificial panels only, no actual data/GET. Original old controls already independently executed; not rerun as new proof. One source capture `python -B capture_roll_down.py --contract ... --d1a ... --calendar ... --selected ... --p2013 ... --p2014 ... --p2015 ... --p2016 ... --private-dir <fresh empty0700>`; verify input byte pins. Only if captured exact, one primary score `python -B compute_roll_down.py --execute-approved-once <private panel path> <exact panel SHA> <new empty0700 output dir>` or separately pre-fixed sealed worker (choose one, never run both for same study). No repeat if HOLD; keep failures and source/replay boundaries. All private source/per-pair derived values remain local; only aggregation and allowed attribution/receipt public.",
+  "limits": [
+    "This is a local coupon-bond YTM interpolation/slope, not a bootstrapped zero curve or real carry including funding; maturity/duration matching does not eliminate convexity, coupon and liquidity differences.",
+    "Already seen history and revised marks, not causal/executable, actual market costs unknown; no formal OOS, strategy or live authorization.",
+    "Budget equal in pair rule evaluation slots, not necessarily actual CPU or trades. No new search scope, actual account/funds/fee/Stage A PRD changes."
+  ]
+}
