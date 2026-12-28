@@ -1,0 +1,46 @@
+{
+  "common_2017_issue_dates": 52,
+  "common_fully_matured_horizon": true,
+  "comparison": "COMPARABLE_SAME_ELAPSED",
+  "fees_taxes_actual_allocation": "UNKNOWN",
+  "fixed_face_usd": "10000.00",
+  "formal_qualification": "NONE",
+  "initial_virtual_cash_usd": "10000.00",
+  "population_rows": 312,
+  "pricing_scope": "historical auction price; hypothetical allocation only",
+  "receipt": {
+    "bytes": 65740,
+    "etag": null,
+    "last_modified": null,
+    "received_at": "2026-12-28T09:23:29.692645+00:00",
+    "sha256": "94ad22ea0f113a790ff0feec54dcf6926240c2e0f10b484cd12691e4076e42b9",
+    "status": 200
+  },
+  "results": {
+    "13-Week": {
+      "all_positions_matured": true,
+      "elapsed_days": 728,
+      "gross_cash_gain_usd": "270.60",
+      "legs": 8,
+      "net_cash_oracle": true,
+      "nominal_return_pct": "2.7060",
+      "principal_redeemed_usd": "80000.00",
+      "scheduled_max_legs": 8,
+      "status": "MAX_SCHEDULE_COMPLETED",
+      "terminal_cash_usd": "10270.60"
+    },
+    "26-Week": {
+      "all_positions_matured": true,
+      "elapsed_days": 728,
+      "gross_cash_gain_usd": "274.01",
+      "legs": 4,
+      "net_cash_oracle": true,
+      "nominal_return_pct": "2.7401",
+      "principal_redeemed_usd": "40000.00",
+      "scheduled_max_legs": 4,
+      "status": "MAX_SCHEDULE_COMPLETED",
+      "terminal_cash_usd": "10274.01"
+    }
+  },
+  "status": "PASS_SCOPED_HISTORICAL_CASH_CONTRACT"
+}

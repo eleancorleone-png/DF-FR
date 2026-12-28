@@ -1,0 +1,5 @@
+{
+  "attempt": 1,
+  "start": "2026-12-28T09:23:28.537711+00:00",
+  "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=record_date%2Ccusip%2Csecurity_type%2Csecurity_term%2Cauction_date%2Cissue_date%2Cmaturity_date%2Cprice_per100&filter=issue_date%3Agte%3A2017-01-01%2Cissue_date%3Alte%3A2019-12-31%2Csecurity_type%3Aeq%3ABill%2Csecurity_term%3Ain%3A%2813-Week%2C26-Week%29&sort=issue_date%2Csecurity_term%2Cauction_date%2Ccusip&format=json&page%5Bnumber%5D=1&page%5Bsize%5D=1000"
+}

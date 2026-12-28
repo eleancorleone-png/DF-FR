@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SCOPED_HISTORICAL_CASH_CONTRACT",
+  "previous_launch_hold": "d9b8922ebb307fc1b6f5aed9757123f205f872d5",
+  "precommit": "a8a8d0869164143315a60afeaac79aec11b6ca6a",
+  "actual_original_process_exit": "UNKNOWN_TRANSPORT_DISCONNECTED",
+  "actual_durable_result_readback": true,
+  "read_only_reconnect_exit": 0,
+  "initial_attempt_count": 1,
+  "initial_receipt_status": 200,
+  "new_GETs_after_reconnect": 0,
+  "new_main_runs_after_reconnect": 0,
+  "raw_bytes": 65740,
+  "raw_sha256": "94ad22ea0f113a790ff0feec54dcf6926240c2e0f10b484cd12691e4076e42b9",
+  "private_dir_mode": "0700",
+  "private_file_mode": "0600",
+  "original_source_pins_match": true,
+  "aggregate_bytes": 1422,
+  "aggregate_sha256": "cfccf555a4d63ce7507a04f29729bde97a4cbde344face791c20ff9ffb22464f",
+  "scope": "Actual initial transport failure preserved. Durable original raw and attempt/receipt/aggregate evidence recovered naturally after original desktop reconnect. This proves scoped calculation output; cannot reconstruct terminal's lost exit-code or stdout. No real allocation, credentials or orders."
+}
