@@ -1,0 +1,136 @@
+{
+  "all_nine_coverage": true,
+  "checks": 4434083,
+  "cohort": 1060,
+  "complete": 1036,
+  "cpu_seconds": 84.58305728699999,
+  "feature_counts": {
+    "FUND_REPORTED_HOLDING.tsv": 4263146,
+    "FUND_REPORTED_INFO.tsv": 11920,
+    "MONTHLY_TOTAL_RETURN.tsv": 31191,
+    "REGISTRANT.tsv": 11920,
+    "SUBMISSION.tsv": 11920,
+    "feature_HOLD_CLASS_AMBIGUOUS": 1,
+    "feature_HOLD_CLASS_RETURN_MISSING_OR_NA": 2,
+    "feature_HOLD_flow_or_nav": 492,
+    "feature_HOLD_holding_unknown_or_invalid": 142,
+    "feature_HOLD_original_count_2": 3,
+    "feature_HOLD_terminal_or_unknown": 10,
+    "feature_OUTSIDE_equity_domain": 3347,
+    "feature_cohort": 1060,
+    "feature_cohort_other_filing_present": 3,
+    "feature_keys_total": 5057,
+    "identity_missing_NPORT-P": 248,
+    "identity_missing_NPORT-P/A": 2,
+    "matching_NPORT-P": 5308,
+    "matching_NPORT-P/A": 13,
+    "matching_outside_filing_window": 1053
+  },
+  "groups": {
+    "HIGH": {
+      "complete": 260,
+      "coverage": 0.9923664122137404,
+      "initial": 262,
+      "mean_target_decimal_return": 0.06527696822068865,
+      "missing": 2,
+      "negative_complete": 9,
+      "target_amendment_present": 0,
+      "target_status": {
+        "CLASS_RETURN_MISSING_OR_NA": 1,
+        "NO_ORIGINAL_TARGET": 1,
+        "OK": 260
+      },
+      "target_termination_observed": 0
+    },
+    "LOW": {
+      "complete": 248,
+      "coverage": 0.9575289575289575,
+      "initial": 259,
+      "mean_target_decimal_return": 0.05745979414718821,
+      "missing": 11,
+      "negative_complete": 12,
+      "target_amendment_present": 0,
+      "target_status": {
+        "NO_ORIGINAL_TARGET": 11,
+        "OK": 248
+      },
+      "target_termination_observed": 0
+    },
+    "MIDDLE_TIES": {
+      "complete": 528,
+      "coverage": 0.9795918367346939,
+      "initial": 539,
+      "mean_target_decimal_return": 0.06571547491612204,
+      "missing": 11,
+      "negative_complete": 15,
+      "target_amendment_present": 0,
+      "target_status": {
+        "LOCKED_CLASS_ABSENT": 1,
+        "NO_ORIGINAL_TARGET": 10,
+        "OK": 528
+      },
+      "target_termination_observed": 0
+    }
+  },
+  "independent_selection_digest": "e3c48a682441ba20b68a960bf5c9094d85a6d69930d77cf4568f6759914aaf32",
+  "local_aggregate_sha256": "f3688d496fe778e70684a1d46f4c924a6e0aeaa806824b7883f4a05858c55feb",
+  "max_abs_difference": 0,
+  "max_rss_kib": 205192,
+  "new_gets": 0,
+  "primary_fixed_weight_high_minus_low": 0.007875368563042072,
+  "prior_return_tercile_difference": -0.022154112183512698,
+  "raw_high_minus_low": 0.007817174073500447,
+  "raw_rows_public": 0,
+  "registrant_cik_count": 249,
+  "source_q1": {
+    "bytes": 342516796,
+    "sha256": "b88674c295ca8b1f25d7396d6e779dc66428bc8ba8d7d435b28e05efb9e1f0b8"
+  },
+  "source_q3": {
+    "bytes": 380417219,
+    "sha256": "57900ea865f16f5fc717b0185ba7a73a0d0fb84a00441f9ccebdde0437c937a1"
+  },
+  "status": "SUPPORTED_DESCRIPTIVE_POSITIVE_MATERIAL",
+  "target_counts": {
+    "FUND_REPORTED_INFO.tsv": 12286,
+    "MONTHLY_TOTAL_RETURN.tsv": 31648,
+    "REGISTRANT.tsv": 12286,
+    "SUBMISSION.tsv": 12286,
+    "identity_missing_NPORT-P": 356,
+    "identity_missing_NPORT-P/A": 4,
+    "matching_NPORT-P": 6363,
+    "matching_NPORT-P/A": 17
+  },
+  "wall_seconds": 84.93413308000004,
+  "fixed_prereg": "6b0c6079de8d648ec138d254d25a3357b3070853",
+  "fixed_actual": "82ad72fa4dcf61fe8184851955bd81ebaa06aefa",
+  "fixed_actual_blob": "e96884a2bb5ad6f7009e13280f0cde77e6a25c5e",
+  "actual_independent_code_sha256": "d2564c988aed6de20e70ce29dce2af636b39cf3406e528bec7aa9118a00c3667",
+  "actual_independent_code_exact": true,
+  "actual_independent_exit": 0,
+  "discrepancies": 0,
+  "checks_scope": "4.43 million checks mostly each TSV row shape; all feature/target counts and per-group/per-block coverage, return, weight, outcome and primary arithmetic compared exact. Independent Fraction flow, compound and arithmetic, exact Decimal holding percentages. Source ZIPs streamed without extraction, source pins checked before and after. Independent in-memory selection identity hashed before target contents parsed; independently reconstructed selection digest excludes private values and differs from original lock encoding. Original private locks/ledgers not read or reconstructed.",
+  "post_outcome_sensitivity": {
+    "status": "EXPLORATORY_AGGREGATE_ARITHMETIC_ONLY_NOT_PREREG_GATE",
+    "positive_blocks": 8,
+    "total_blocks": 9,
+    "middle_minus_high": 0.0004385066954333827,
+    "assumption": "Assign missing HIGH its own block observed mean, assign each missing LOW a common hypothetical r, retain fixed weights.",
+    "formula": "Dprime = D - r*sum(w*mL/nL) + sum(w*mL/nL*low_observed_mean)",
+    "coefficient": 0.04254431003502084,
+    "additive_term": 0.0024390936078151097,
+    "r_to_primary_0_005": 0.12491593274124134,
+    "r_to_primary_zero": 0.24244046177659748,
+    "limitations": "Not factual imputation, missing target remains unknown; no finite upper bound or causal/statistical inference."
+  },
+  "limits": [
+    "Single common historical quarter, 249 registrants not independent 1036 observations and no independent time blocks.",
+    "Conditional observed complete-case comparison. HIGH 2/262 missing vs LOW 11/259, mainly no original filing. No claim missing-at-random or correction.",
+    "Middle mean exceeds high, so no monotonic flow effect. Prior-return tercile comparator negative; no posthoc mechanism selection.",
+    "Official filing reported flow divided by end-period NAV, not execution flow or actual fund inflows measured independently. Holdings filter is a reported 80–120 percent long U.S. corporate equity proxy.",
+    "Locked class comparison is reported historical share-class compound return, not investable portfolio, strategy alpha, transaction costs or execution.",
+    "Filing windows rule is not first-vintage/PIT proof; original filing and amendments may differ. No independent OOS, strategy eligibility or formal acceptance."
+  ],
+  "real_orders": 0,
+  "esa": false
+}
