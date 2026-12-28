@@ -1,0 +1,144 @@
+{
+  "acquisition": {
+    "raw_rows_public": 0,
+    "records": [
+      {
+        "attempts": 1,
+        "bytes": 408883,
+        "content_length": "408883",
+        "content_type": "text/csv",
+        "etag": null,
+        "expected_bytes": 408883,
+        "http_status": 200,
+        "last_modified": "Thu, 19 Nov 2026 02:22:01 GMT",
+        "retrieval_utc": "2026-12-28T05:53:37.837042+00:00",
+        "sha256": "2adc1fb2e0c605be8d473a600a9885c9c54f04594e5b711274dcfba9981d25e0",
+        "status": "PASS_BYTES_ONLY",
+        "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202401_VIC1.CSV"
+      },
+      {
+        "attempts": 1,
+        "bytes": 412875,
+        "content_length": "412875",
+        "content_type": "text/csv",
+        "etag": null,
+        "expected_bytes": 412875,
+        "http_status": 200,
+        "last_modified": "Thu, 19 Nov 2026 02:22:09 GMT",
+        "retrieval_utc": "2026-12-28T05:53:41.420377+00:00",
+        "sha256": "81dcaf0aa8014060aac0a8567dc96525b133e2cf4839e47a362fbc0c22375adc",
+        "status": "PASS_BYTES_ONLY",
+        "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202407_VIC1.CSV"
+      }
+    ],
+    "science_runs": 0,
+    "status": "PASS_TWO_PRIVATE_SOURCES"
+  },
+  "actual": {
+    "block_days": 7,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20240107,
+    "elapsed_seconds": 0.303303,
+    "eval_common_rows": 741,
+    "eval_coverage": 1,
+    "eval_days_observed": 31,
+    "eval_target_negative_hours": 37,
+    "eval_target_zero_hours": 0,
+    "mae_reduction_aud_per_mwh": 0.7736894912529948,
+    "metrics": {
+      "BASELINE": {
+        "bias_aud_per_mwh": -36.22952085885126,
+        "mae_aud_per_mwh": 68.68060458873519,
+        "rmse_aud_per_mwh": 190.4705015343095
+      },
+      "CALENDAR": {
+        "bias_aud_per_mwh": -126.77843454790822,
+        "mae_aud_per_mwh": 135.2645065466543,
+        "rmse_aud_per_mwh": 216.89241427779766
+      },
+      "DEMAND_AUGMENTED": {
+        "bias_aud_per_mwh": -33.70808360978597,
+        "mae_aud_per_mwh": 67.9069150974822,
+        "rmse_aud_per_mwh": 182.10476727179505
+      },
+      "PERSISTENCE": {
+        "bias_aud_per_mwh": 0.035569050832208994,
+        "mae_aud_per_mwh": 71.70769680611787,
+        "rmse_aud_per_mwh": 214.57250553385592
+      }
+    },
+    "orders": 0,
+    "paired_calendar_block_interval_aud_per_mwh": [
+      -0.9031926299766619,
+      2.508251713528097
+    ],
+    "panel_sha256": "1bc91d91354f5b4cee3335c1358cd424e86de04705a5a9e70e1d7498f5079fd6",
+    "potential_each": 741,
+    "raw_rows_public": 0,
+    "relative_mae_reduction": 0.01126503611734212,
+    "status": "NOT_SUPPORTED",
+    "train_common_rows": 741,
+    "train_coverage": 1
+  },
+  "attribution": "Australian Energy Market Operator (AEMO), NEM Aggregated Price and Demand Data, Victoria VIC1, 2024-01 and 2024-07",
+  "capture": {
+    "panel": {
+      "bytes": 130362,
+      "sha256": "1bc91d91354f5b4cee3335c1358cd424e86de04705a5a9e70e1d7498f5079fd6"
+    },
+    "raw_rows_public": 0,
+    "sources": {
+      "2024-01": {
+        "bytes": 408883,
+        "counts": {
+          "absent_intervals": 0,
+          "absent_or_invalid_hours": 0,
+          "expected_hours": 744,
+          "expected_intervals": 8928,
+          "invalid_numeric": 0,
+          "negative_rrp_intervals": 2337,
+          "non_trade": 0,
+          "source_rows": 8928,
+          "valid_hours": 744,
+          "valid_intervals": 8928,
+          "zero_rrp_intervals": 39
+        },
+        "sha256": "2adc1fb2e0c605be8d473a600a9885c9c54f04594e5b711274dcfba9981d25e0",
+        "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202401_VIC1.CSV"
+      },
+      "2024-07": {
+        "bytes": 412875,
+        "counts": {
+          "absent_intervals": 0,
+          "absent_or_invalid_hours": 0,
+          "expected_hours": 744,
+          "expected_intervals": 8928,
+          "invalid_numeric": 0,
+          "negative_rrp_intervals": 420,
+          "non_trade": 0,
+          "source_rows": 8928,
+          "valid_hours": 744,
+          "valid_intervals": 8928,
+          "zero_rrp_intervals": 15
+        },
+        "sha256": "81dcaf0aa8014060aac0a8567dc96525b133e2cf4839e47a362fbc0c22375adc",
+        "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202407_VIC1.CSV"
+      }
+    },
+    "status": "PASS_SCOPED_SOURCE_PANEL"
+  },
+  "capture_controls": {
+    "checks": 4,
+    "status": "PASS_OFFLINE_CAP_CONTROLS"
+  },
+  "fixed_preregistered_commit": "d88014dd6c08f700c06dbe9ef163b794781a1ff6",
+  "independent_review": "PENDING",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "science_controls": {
+    "checks": 7,
+    "status": "PASS_OFFLINE_SCI_CONTROLS"
+  },
+  "science_runs": 1,
+  "scope": "REVISED_HISTORICAL_WHOLESALE_ELECTRICITY_PRICE_ASSOCIATION_NOT_TRADE"
+}
