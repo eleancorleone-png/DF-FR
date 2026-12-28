@@ -1,0 +1,2 @@
+# F05 独立实际冷核
+独立原机一次18,095检查零超容差。六固定Value-weight sleeve及FF3源sha精确，588训练/120评价月完整；独立4×4 Fraction 带截距OLS 三组exact正规方程残差0，beta最大差5.55e−17，评价只扣锁定beta·F不扣训练截距。24成本路径，20经济差以及Jan/nonJan贡献，9因子/size spread诊断，共29区间/58端点，独立Fraction monthly drift/L1、Decimal45 log/wealth、共同12月prefix block bootstrap；max wealth差5.329e−15、CI3.47e−16。锁与原实际聚合精确；NOT_SUPPORTED_SCOPED_DESCRIPTIVE。0新GET、主评分重跑、数据改动或逐期值披露。later history、因子/季节诊断不等可执行alpha、独立OOS或真实成本，底层重构未建模。
