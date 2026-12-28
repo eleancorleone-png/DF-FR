@@ -1,0 +1,3 @@
+# SD-RCA-E1 pre-outcome freeze
+
+Only new synthetic parent-objective diagnosis; no previous X06-family or typed-rank main rerun. Initial actual domain-only check on all 240 fixed paths passed (0 candidates/metrics/native), official CP312 NumPy/DEAP hashes verified, existing post3 source pinned. Final driver added only material-effect and validation-negative reporting after domain control and before any score. Do not change the protocol, seeds, objective, engine, budget, thresholds or prior evidence. For main use exactly one new exclusive output path, fixed control digest and ordinary isolated venv; set single-thread BLAS/OpenMP settings. If failed, preserve all real partial evidence, no retry. This is not formal strategy qualification/production Stage B.

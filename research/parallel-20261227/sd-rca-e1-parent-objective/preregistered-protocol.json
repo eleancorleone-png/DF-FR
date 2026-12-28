@@ -1,0 +1,110 @@
+{
+  "schema": "DF-FR-SD-RCA-E1-PRE_REGISTERED-v1",
+  "status": "PRE_OUTCOME_NO_PRIMARY_COMPUTATION",
+  "question": "Does replacing only the existing GP parent second objective improve selected candidate synthetic held-out net economic value under equal proposal budgets?",
+  "source_commit": "e40f62703ad7a354598745af6107b5003e24897e",
+  "recovered_source_commit": "0750f7c824ca52db31472ef0c85a44385f726d96",
+  "runtime": "0.5.14.post3",
+  "runtime_wheel_sha256": "021593d1299ec21009fcdfa8d8e2733721bd943b3c6b5f578c8fa91924ba165b",
+  "driver_sha256": "5f7956172f548e5bc55f63da7dabec9f36111c0f3ad342e36d3522b48eb74e16",
+  "prior_precontrol_driver_sha256": "4ad50b818a39880856dae17063de6029add14541b56e16fc7afb13466c9555d4",
+  "precontrol_reporting_only_change": "Added material diagnostic and negative validation counts before any candidate generation or metric; domain/control logic unchanged.",
+  "control": {
+    "control": "a2f5a526756259196b0781e88d901b043641d38d88a3237c9c54c82c1bc69f06",
+    "file": "cdf5b3aa527295343f45329258b20252b5b83864c068ebc669708fb6ef4a2aa3",
+    "bytes": 40682,
+    "paths": 240,
+    "min": 928,
+    "max": 1071,
+    "status": "PASS_DOMAIN_AND_SOURCE_ONLY",
+    "attempts": 0,
+    "metric_calls": 0,
+    "native": 0
+  },
+  "dependencies": [
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "requires_python": ">=3.11",
+      "requires_dist": null,
+      "official_wheel": {
+        "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "size": 16606086,
+        "digests": {
+          "blake2b_256": "b6232a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb",
+          "md5": "de782dd125ea5f41fca0290526dcac03",
+          "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
+        },
+        "url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "yanked": false
+      }
+    },
+    {
+      "name": "deap",
+      "version": "1.4.3",
+      "requires_python": null,
+      "requires_dist": [
+        "numpy"
+      ],
+      "official_wheel": {
+        "filename": "deap-1.4.3-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "size": 135963,
+        "digests": {
+          "blake2b_256": "b034cba79381bccf50a24294c6a74e397b1c0163f347cf0d402bce7e83484358",
+          "md5": "d0f8cb73805bd2bdaaa26a3a58b664ea",
+          "sha256": "c34f5d132ac23f7554c3a71b6e9c0c402505c0e0b3bcacabd211ddc6283043b8"
+        },
+        "url": "https://files.pythonhosted.org/packages/b0/34/cba79381bccf50a24294c6a74e397b1c0163f347cf0d402bce7e83484358/deap-1.4.3-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "yanked": false
+      }
+    }
+  ],
+  "pinned_old_source": {
+    "generator": "6f407641fe2fb2108a8ee7e3dc4abb977dd82281f7dd0ac212a798e4fef734ed",
+    "fast_kernel": "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+    "contract": "8e3400b1da165da973e1484edb79cac87fa8112c0f1619a77c6f9eafeef06baa",
+    "compute": "7ff5443d7c628fc6e39b5a748e1d4d2698a3a53bfbe7f83630ab845357569878",
+    "native_source_present_not_called": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61"
+  },
+  "design": {
+    "worlds": [
+      "trend persistent paired run steps",
+      "reversal pair alternating sign steps",
+      "null independent symmetric increments"
+    ],
+    "slots_per_world": 16,
+    "paired_gp_seeds": "8400+slot=8400..8415, all arms same",
+    "segment_seeds": "2026122900+world_index*10000+slot*10+segment_index; generation,dev1,dev2,validation1,validation2",
+    "bars_per_segment": 120,
+    "bar_clock": "Inherited artificial synthetic contract minute timestamps; not actual historical data",
+    "paths": 240,
+    "arms": [
+      "ACTIVITY unchanged two objective complexity and generation true_count",
+      "ECONOMIC same DEAP exact code except second objective min(dev net return)-max(dev max drawdown), on identical two dev paths",
+      "RANDOM same initial genHalfAndHalf depth1–2 48 independent draws, no second/third generation operator schedule"
+    ],
+    "attempt_slots_per_arm": 48,
+    "total_attempts": 6912,
+    "sidecar": "Identical economic sidecar actual fast metric two dev paths each structurally unique valid AST, all accepted AST before behavior dedup including later duplicate behaviors; rejected/structural duplicate attempts consume budget, no replacement. Actual metric calls/CPU/wall separately, equal proposals not necessarily equal realized evaluations or runtime.",
+    "seed_pairing": "ACTIVITY and ECONOMIC identical first 16 and fixed RNG seed; differing later parent selection is treatment. RANDOM no reproduction. Rotate arm order by slot.",
+    "selection": "All accepted pool identical final selector (not final NSGA2 population), first exact dev behavior representative, reject non-dynamic; eligible min(dev return)>0 and min(dev return)-max(dev DD)>0. Highest score, earliest attempt tie; cash if none. All 144 nominations locked before any validation metrics.",
+    "evaluation": "Two independent synthetic validation paths; evaluate only locked one nominee or cash, static long and horizon-specific oracle comparator trend delta1>0, reversal delta1<0, null cash. Oracle not injected and realized positivity not assumed; retain all blocks even oracle fails. FR040 cost/cash/depth/sizing/mark same for all, no forced liquidation. No causal claim for AST or market.",
+    "metrics": "All attempt/generation/status/lineage; structural and behavior duplicate distinct; exact financial proxy net/DD, fee/spread/gross mid decomposition, filled/partial/zero actions, requested/filled lot, exposure and intent mismatch, coverage, null noncash and negative returns; not actual execution."
+  },
+  "primary": {
+    "contrast": "ECONOMIC−ACTIVITY paired per seed worst of two validation returns (cumulative 120bar proxy, no annualization)",
+    "material_threshold": "1/1000 (10 basis points)",
+    "cross_world_support": "Separate trend and reversal percentile block bootstrap lower bounds both strictly above threshold; otherwise unresolved or not supported, never qualification.",
+    "random_comparison": "secondary ECONOMIC−RANDOM, same paired reporting",
+    "null_diagnostics": "noncash development nomination count and negative held-out worst net count; null martingale by construction, false discovery proxy, not all strategy truth",
+    "interval": "2000 seed-paired percentile resamples using fixed random.Random 2026122990+world_index*10+comparison_index; 49/1949 index sorted; descriptive initial sixteen seeds; no optional stopping/extension"
+  },
+  "limits": {
+    "cpu_seconds": 900,
+    "wall_seconds": 1800,
+    "processes": 1,
+    "numpy_threads": "set OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1 in launch environment",
+    "failure": "Strict domain/seed separation, no clipping/reroll; any terminal error retains completed exclusive files and emits HOLD; no repeated computation or post-outcome change.",
+    "scientific_scope": "new synthetic economic proxy only; no real or frozen data, fees, ESA, actual funds/orders, no native replay, no existing worker/runtime change."
+  }
+}
