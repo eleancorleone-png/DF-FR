@@ -1,0 +1,105 @@
+{
+  "schema": "DF-FR.C0.C2.READ_ONLY_INSTALLED_EVIDENCE_PREMAIN.v1",
+  "status": "PREPARED_NOT_RUN",
+  "base_ref": "c0e5f12282a183c11c5833df1e48d4167c5cdf34",
+  "owner_scope": "Independent isolated pure read-only installation and actual installed CLI evidence readback; no real market, strategy, order, account, control, service or other private DB access. No new fees or online packages.",
+  "prior": {
+    "original_observer_package": "stage-c/packaged-observer/package/pyproject.toml at c0e5f122… blob f63dc19d956071c8e5ef9a2afb65b403dfdfea40; existing distribution df-fr-c-mock 0.1.1 includes fixture writer and legacy observer and remains unchanged.",
+    "c2_actual": "dd856a0332d6c1a8aa6a755fe71b48bab2145f8d stage-c/c2-c5-local-observation/actual-engineering-acceptance.json blobd66055ffb85a822f7367ea994e7f7cc5fdd4060d; C2 local 3 historical snapshots, original double-table receiver, 37 actual/410 independent; no fresh producer/TTL rerun.",
+    "c5_actual": "f51d1c4b621f74cae3fece9be8aa6d209a5a872d; exact economic source/feedback already proven artificial, no new C5 projector/consumer or DB read required."
+  },
+  "source": {
+    "existing_sync": {
+      "ref": "dd856a0332d6c1a8aa6a755fe71b48bab2145f8d",
+      "path": "stage-c/observation-persistence/sync_contract.py",
+      "blob": "1e9b7931a9341ce88843baac61d970547d79a879",
+      "sha256": "c338f6eef856a68068d06252f3e1edc207879a6877c99904f430a118b3dca8be",
+      "adaptation": "Remove original write/producer functions from_projection, initialize, put as a single contiguous span; only adapt in-view c_profile import to relative package name. Preserve original remaining read view/validation functions and TTL actual clock."
+    },
+    "existing_profile": {
+      "ref": "6968480a7d9ccf118b29e64f0cdb0480425701bc",
+      "path": "stage-c/c2-c5-local-observation/c_profile.py",
+      "blob": "45d065f33a1e7b75040f4f80c315587b8301de32",
+      "sha256": "000ea19630e96f684780b96908af14b5d422d38978768d141057c3d1612d3603",
+      "adaptation": "Only relative import to packaged read-only sync."
+    },
+    "source_pins": {
+      "ref": "6968480a7d9ccf118b29e64f0cdb0480425701bc",
+      "path": "stage-c/c2-c5-local-observation/source-pins.json",
+      "blob": "7cddc0ba41e4c38ff4512eb8d85957c95353b076",
+      "sha256": "51f84359cbfe50f8dfb2400038fd53094ef2c34dea1cf8c82ead326c77f81fe6",
+      "adaptation": "Exact byte-identical package resource."
+    },
+    "package_file_pins": {
+      "pyproject.toml": {
+        "bytes": 518,
+        "sha256": "0810ec35447450d7708b85f5b440761e5927d466ce524451e215b22bb680da1b"
+      },
+      "src/df_fr_c_observe_evidence/__init__.py": {
+        "bytes": 99,
+        "sha256": "14b77135bc073fdeb1237b9a9839a6a22ce02d1f71d7f9169b627836b195e7cb"
+      },
+      "src/df_fr_c_observe_evidence/sync_contract.py": {
+        "bytes": 8247,
+        "sha256": "8d0c8eaa32456bfb569d39496450749aa2665885414f49ffda70fdcc0b53d764"
+      },
+      "src/df_fr_c_observe_evidence/c_profile.py": {
+        "bytes": 4222,
+        "sha256": "7dfcdc6711ea695729e5864ee194ec07e9eaf2c2b87fd3e7dcfa7fd70e0d9546"
+      },
+      "src/df_fr_c_observe_evidence/source-pins.json": {
+        "bytes": 5946,
+        "sha256": "51f84359cbfe50f8dfb2400038fd53094ef2c34dea1cf8c82ead326c77f81fe6"
+      },
+      "src/df_fr_c_observe_evidence/entry.py": {
+        "bytes": 7690,
+        "sha256": "a0ac49aa5eb3d9e3b0d19bcc1a67b698c4610b6430251183f0fa8c31a462edb6"
+      }
+    },
+    "test_runner": {
+      "file": "test_installed.py",
+      "bytes": 9272,
+      "sha256": "07323321e0daf8d5dd520bf6d825f88d749c1cfb9c8097e6410eacaa2154607b"
+    }
+  },
+  "package": {
+    "distribution": "df-fr-c-observe-evidence",
+    "version": "0.1.0",
+    "entrypoint": "df-fr-c-observe-evidence",
+    "python": ">=3.12,<3.14",
+    "runtime_dependencies": [],
+    "build_tools": {
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0",
+      "pip": "26.3"
+    },
+    "scope": "Separate isolated new distribution, not replacement/upgrade of old df-fr-c-mock 0.1.1, includes no economic ledger or fixture writer, no runtime subprocess, Node, server, HTTP or arbitrary executable. Only local fixed read-only identity/status/archive entrypoint. No old venv writes."
+  },
+  "db": {
+    "expected_sha256": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+    "source_ref": "dd856a0332d6c1a8aa6a755fe71b48bab2145f8d",
+    "expected_tables": [
+      "display_binding",
+      "display_snapshots"
+    ],
+    "binding_count": 1,
+    "revisions": [
+      1,
+      2,
+      3
+    ],
+    "state": "Closed artificial C2 display receiver, owner-approved existing private input, no C5/original other DB needed. Pin equality required before file open, exact hash before/after, SQLite mode=ro/query_only, no sidecars. No new database, no mutation or cache."
+  },
+  "execution": {
+    "host": "Same authorized cloud normal writable project root; build tools must already be exactly present. Subagent actual ordinary mkdir returned Read-only file system, no escalation or package execution performed; root actual ordinary workspace write and tool versions independently observed.",
+    "command": "python3 -I -B test_installed.py --source <package directory> --database <explicit existing C2 display.sqlite> --workdir <NEW_ABSENT_PRIVATE_ROOT>",
+    "build": "Source pins verify, copy fixed input into new workdir only; offline pip wheel --no-index --no-deps --no-build-isolation; inspect all exact wheel source members/entry/metadata/RECORD incl package resource; new venv with local ensurepip and pip install --no-index --no-deps exact wheel. No network package, no new dependency installer. Unexpected missing tool/venv/install/call failure HOLD; no retry or alternate host.",
+    "tests": [
+      "Installed identity proves distribution name/version/venv/source paths/pins, one entrypoint, zero dependency, no write/producer functions.",
+      "Actual installed status on exact existing C2 display receiver real wall-clock -> EXPIRED/UNKNOWN no rows; no re-wait or fake current clock.",
+      "Actual archive validates all three existing historical envelopes with current fixed C5 source/evidence/profile identity, existing receiver binding, row hashes and original clock; output archival not current, separate pool reserve78/HOLD throughout, historical unknown reserve78→26→0, no combined accounts or real authority.",
+      "Separate installed reopen archive byte-identical; wrong explicit pin refused before open, missing exact input fails without creating file; DB/source bytes unchanged. No old full test suite, C2 TTL trial or C5 lifecycle/project rerun. Preserve actual build/install/CLI outputs and wheel exact, new private evidence only, root separate verified backup if warranted."
+    ]
+  },
+  "limits": "No actual data/account/risk/real execution, no publication, real Owner auth or UI; not operational control, production or formal C0/Stage C acceptance. Source fact time/currentness UNKNOWN; actual C5 feedback NOT_RUN. Only after one actual offline build/install/CLI and separate cold readback can claim scoped installation."
+}

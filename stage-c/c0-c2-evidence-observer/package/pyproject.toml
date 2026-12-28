@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "df-fr-c-observe-evidence"
+version = "0.1.0"
+description = "DF-FR isolated fixed artificial closed evidence reader; no execution"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[project.scripts]
+df-fr-c-observe-evidence = "df_fr_c_observe_evidence.entry:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+df_fr_c_observe_evidence = ["source-pins.json"]
