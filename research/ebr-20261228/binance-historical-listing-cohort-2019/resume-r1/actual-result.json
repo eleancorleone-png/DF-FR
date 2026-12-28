@@ -1,0 +1,103 @@
+{
+  "schema": "DF-FR.BINANCE.VISION.SEVEN_SPOT.CAPTURE_RESUME_R1_ACTUAL.v1",
+  "capture_status": "PASS_SCOPED_LOCAL_CAPTURE_RESUMED",
+  "science_status": "NOT_SUPPORTED",
+  "fixed_resume_commit": "cb438b329af0d93c33ea24697c0fa665499fa5c4",
+  "original_protocol_commit": "1ab5c6295a2603c51e7d0dc42c0df0e58b4b9d5c",
+  "original_actual_hold_commit": "fcbecb958bd65fe15c1207b5e5b010ecb2d5513d",
+  "original_actual_hold_blob": "9dcc17a8b12029526898ca2f4a44a516928c6cf7",
+  "original_actual_hold_status_unchanged": "HOLD_CAPTURE_NO_RETRY",
+  "attribution": "Binance Vision Official Public Dataset https://data.binance.vision/ ; CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ ; Vision Dataset Terms v1.1 2026-12-21. This receipt describes program completion, source integrity and status only, not raw or derived economic observations.",
+  "source_verification": {
+    "scope": "Fixed candidate exact bytes transferred to separate original-host private directory; ordinary authorized WSL user, Python3.12.3, no urllib proxy configured. SHA-256 and Git blobs matched. Original science source SHA checked and retained unchanged.",
+    "capture_r1": {
+      "file": "capture-seven-spot-resume-r1.py",
+      "bytes": 21507,
+      "sha256": "1e5beee47dda4417fabe1940266978f2fcdc07e9892938973d61a1fe35f1093d",
+      "git_blob": "7357c88bbe602d8b9726ddf23987b23e85e6ced1"
+    },
+    "protocol": {
+      "file": "resume-r1-protocol.json",
+      "bytes": 6546,
+      "sha256": "97cee57547714cd4f5af96bb03e288fc9c7c5d9e73e637b1a4a18d04bcbb718c",
+      "git_blob": "4cbeb0aaa33a3133fa03c3e70cc70a53f19f9e16"
+    },
+    "readme": {
+      "file": "README.md",
+      "bytes": 2022,
+      "sha256": "3e6acd56fdc94cf8044d55f7ae10647ed1afd0e4f27eb86ea51ed90ebfcb7c75",
+      "git_blob": "3e8ac4985366f0aaf9427dd4e1ce5f9c80e1f5a9"
+    },
+    "original_science": {
+      "file": "weekly-imbalance-association.py",
+      "bytes": 13517,
+      "sha256": "519ac7e9927d9e58164f49bfc8014aee59dc8c918c670357413d0b4a3e408ad7",
+      "git_blob": "3440cbde045be7423093b2b1703bb7e7f1bdce6a",
+      "sha_checked_before_local_execution": true
+    }
+  },
+  "actual_offline_controls": {
+    "actual_runs": 1,
+    "status": "PASS_OFFLINE_RESUME_CONTROLS",
+    "legacy_controls": 8,
+    "new_control_groups": 24,
+    "exit_code": 0,
+    "network_requests": 0,
+    "did_not_read_original_market_sources": true
+  },
+  "prior_receipt_reuse": {
+    "slots": 229,
+    "original_http_attempts": 458,
+    "journal_records": 916,
+    "journal_bytes": 223385,
+    "journal_sha256": "e69bf499119e5a63b8457183b3c3469e019b212f9b3214a69da7cbe73524d2b9",
+    "original_regular_files": 458,
+    "sorted_file_manifest_sha256": "302fa6f14d7d7fbfa3ed396a1c97fa45a2dddb01d14575f6e5bfcad4f2b3ea04",
+    "original_http_repeated": 0,
+    "all_prior_contracts_revalidated_before_new_opener": true,
+    "original_custody_revalidated_at_completion_by_fixed_program": true,
+    "original_journal_sha_independently_readback_matches_after_completion": true
+  },
+  "actual_capture": {
+    "actual_execution_count": 1,
+    "started_utc": "2026-12-28T06:29:25Z",
+    "finished_utc": "2026-12-28T06:39:29Z",
+    "exit_code": 0,
+    "fixed_slots": 471,
+    "verified_slots": 471,
+    "archive_404": 0,
+    "checksum_404": 0,
+    "total_requests": 942,
+    "reused_prior_requests": 458,
+    "new_requests": 484,
+    "network_retries": 0,
+    "new_http_status_counts": {
+      "200": 484
+    },
+    "new_transport_failures": 0,
+    "global_first_sequence": 459,
+    "global_last_sequence": 942,
+    "new_journal_records": 968,
+    "new_journal_bytes": 236180,
+    "new_journal_sha256": "e29d4cf8780c3261e22ac045d7ef9522391b2d1e43717d0f234dae9abe290fba",
+    "new_raw_regular_mode0600_files": 484,
+    "new_sorted_file_manifest_sha256": "012f9255b038fa53d1dfc5177e5851883013fb7da528424ce672eb69151ae8f3",
+    "sorted_manifest_encoding": "ASCII canonical JSON list sorted by name, object keys bytes,name,sha256 sorted; compact separators; allow_nan false; single trailing LF",
+    "panel_integrity_verified_local_readback": true,
+    "raw_rows_public": 0
+  },
+  "actual_science": {
+    "actual_execution_count": 1,
+    "source": "Original fixed scientific source, unchanged.",
+    "started_utc": "2026-12-28T06:39:29Z",
+    "finished_utc": "2026-12-28T06:39:29Z",
+    "exit_code": 0,
+    "status": "NOT_SUPPORTED",
+    "private_aggregate_bytes": 2663,
+    "private_aggregate_sha256": "c3d96c6e2e90fab6b14648ee096b61d66117ccef5c2cd8fc76e29a44a5949f60",
+    "raw_rows_public": 0,
+    "orders": 0,
+    "scope": "Program scientific disposition only. No economic results are published in this receipt. Original fixed historical research question, features, split, comparator, material threshold, and bootstrap unchanged; no retuning. Archive availability and revision are not verified contemporaneous observations. No genuine independent prospective OOS, execution, formal ESA, or strategy qualification."
+  },
+  "custody_and_limits": "All original and continuation raw ZIP/checksum files, journals, combined manifest/panel and derived outputs remain original host private. Original receipt not overwritten. Neither raw nor economic derivatives, parameters, scores, rows, logs, or private paths transmitted to cloud/AI/Git; no cloud backup or external data share. No third-party account, new fee, trading, frozen sample access, or deployment. Source legal and data processor limitations remain. Independent cold review of local receipts/results is a separate task, not asserted here."
+}
