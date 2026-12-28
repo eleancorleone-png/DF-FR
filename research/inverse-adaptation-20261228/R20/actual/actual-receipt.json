@@ -1,0 +1,24 @@
+{
+  "actual_wrapper_runs": 1,
+  "aggregate_bytes": 12181,
+  "aggregate_sha256": "e6127d87f7301e0ea748e9f458094a6140384baef18b90d86710b10484b1e068",
+  "elapsed_s": 0.10491752499999052,
+  "exit": 0,
+  "finished_utc": "2026-12-28T12:19:02.140818+00:00",
+  "fixed_inputs": {
+    "integrate.py": "67b9f87b12b1f951c105af0cda9dd1ca3225f8ff534559d86e29c125cef4a752",
+    "protocol-frozen.json": "0facfedce4e9d3190b12a9e2b92a6999c0c7edd37360775309e52ca5151f29e5",
+    "r20-source-parser.py": "9e4b9aec5fe85d23a47076d2d8ffe098f1c57c7f1c2632fb9a99b28ea4bb2d52",
+    "r20.py": "1e8960c2d489bef6daf54cfed91c687d39989b89180ea0ccf31410411319a033",
+    "source.html": "127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647"
+  },
+  "pins_before_after_identical": true,
+  "real_orders": 0,
+  "source_gets": 0,
+  "started_utc": "2026-12-28T12:19:02.033217+00:00",
+  "status": "ACTUAL_COMPLETED",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 207,
+  "stdout_sha256": "f1b07fe0e548d52cb5578c705d054630a0a13caf9d95bc9e4a760b001732626b"
+}
