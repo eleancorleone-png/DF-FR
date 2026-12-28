@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "F02-VALUE-PROFITABILITY-FIXED-DOMAIN-SLATE",
+  "base_assets": [
+    "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+    "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1"
+  ],
+  "new_asset_id": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+  "new_source_result_ref": "git:blob:36f0b24edb743304a4e5dc6600c493405f06ec74",
+  "raw_result_sha256": "807d4938d62c029daf0627c1f2143d1db80edbcaea14ddcf37db0b5cfd23e791",
+  "result_commit": "af1a82a267e56cd89ec214cffcd392c281acd105",
+  "disposition": "F02融合/RCA条件域实验：同一FIZ Dec2024 Size×BM×OP 32公开研究联合组合源唯一GET，16必要cell完整，旧RF复用，588月开发1964-07–2013-06，12月gap，120月2014-07–2024-06。先验低/高BM两个固定域、每域4个OP配对size候选，等2次不重复offer，精确6无序slate概率（knowledge [1,2,4,8]、uniform、reverse）；开发25bp净log排名与RF拒绝在评价读取前锁定，年度July持仓后自然漂移。离线完整4候选仅计算搜索期望和oracle诊断，不等实际2次CPU或可执行NAV。主两域等权知识−均匀25bp年净−18.4965bp CI[−102.385,+71.701]，低BM−63.5779、高BM+26.5849bp均CI跨0，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。重要新证据：同限定池事后固定最优−静态低/高BM+300.75/+484.63bp，存在后验材料机会。知识全池−选中：低BM供给181.82+选择137.86，高BM供给123.64+选择395.88bp；uniform低BM144.18+111.92，高BM167.78+378.33。同域不同损失机制，不能简单把所有失败归为无机会/过严资格。高BM知识选中历史相对RF正概率65.13% vs uniform66.67%；非真实资格。两size的高/低OP×BM条件交互点负且区间跨0，保留局部差异，不后验反选。一次实际0.2085s exit0，独立29483项0超容差、48 eval路径、12 train、24诊断恒等式+30区间60端点，最大abs7.55e−15。知识先验必须与实际供给/排序分离，正负知识按域且可修订；不再调同固定族，无正式部署或资格。",
+  "retained_gaps": [
+    "later FIZ未证明原始as-filed或当时可成交，OP/book equity不等Novy-Marx gross profits/assets。学术汇总用途，原ZIP私有、不公开逐月值。",
+    "概率期望与机会界是限定候选/域历史诊断，不是组合净值、事前可实现、实际CPU节约或独立OOS；两个域共享市场，不独立。RF超额为研究门槛，不等ESA。",
+    "假设L1外层漂移费用非真实交易及底层再构/借券/税；风险不同，条件交互描述非因果，CI共时依赖；不事后反选、优化同固定族或降低资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:10eeaf02e4d1748cd3a30b29af307e6f08a2488f",
+  "new_asset_content_hash": "b282ee29f124cb1dd6ce51a65fa8f17e4e358023a7e2602899e44456f0bcc3ff"
+}
