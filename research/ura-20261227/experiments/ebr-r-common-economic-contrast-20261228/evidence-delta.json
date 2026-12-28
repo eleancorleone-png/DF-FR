@@ -1,0 +1,31 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-COMMON-ECONOMIC-CONTRAST-20261228",
+  "base_assets": [
+    "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1",
+    "URA-EBR-R-GROBYS-KOLARI-INDUSTRY48-20261228-1",
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+    "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1",
+    "URA-EBR-R-DGU-FF21-TIME-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+  "new_source_result_ref": "git:blob:62bcf282613c54a526342d699138cc6bd4d4adf0",
+  "raw_result_sha256": "000fd0bf7edb80c6dd0079abae6a837a0d164dad8eb5ac95d6af7eb4b3820cf3",
+  "result_commit": "f510ecb43e96047561470793a3b91d6bf0cda3da",
+  "disposition": "EBR-R成熟原型10固定公开聚合直接消费，纯读侧economicContrast，208结构数值+6坏输入拒绝、独立387零差（max2.82e−13）；十源SHA/blob/协议一致。三跨机制可证伪经济假设：①风险下降不必然创造经济优势，DGU原/后窗min-c/g-min-c历史等CEQ γ*=4.6395/3.4130及1.3419/1.5656、γ1均净CEQ点负，后段净SR点正；MM受限A_cap 10bp均值3.3999%/波动6.2949%/SR.5401 vs market 5.6635%/15.0502%/.3763，39固定族四成本无人联合超过原型或market。②低换手只有实际毛机会损失小于费节省才使同域净值增加，Faber三固定窗Hold5−Strict在前2窗10–25bp相邻观察点符号翻转，2020–24未翻转，全12主配对CI跨0及Worker其他8亦跨0（不是连续成本界/真实费用）；GK固定线性单位价差假设平衡12.85084/35.63552/80.02312bp，50bp短/中形成负、12月+.255%但最差月−62.78%且借贷真实资金未得。③有限候选经济机会离散与选择退化分离，R16 oracle−uniform 11.940/11.745bp，与uniform−winner 3.155/3.964bp 分解但Random赢家正率4.375%胜均匀3.633%；FF5组合层2712精确、HML后段负等表明结构重构不保证经济边际；现金合同固定历史期限不能移植到不同窗口。三项是共同研究问题与反例，不是独立普适规律。可复用读侧输出明确域、窗口、单位、费用、风险、gross/net和机会分解，保持既有资格不变，不是生产集成或通用认证器。",
+  "retained_gaps": [
+    "仅10已暴露、固定研究聚合的内域比较；US权益资产源与时期相关不能作为独立市场证据，不新统计显著性或正式资格。γ*、线性成本盈亏、oracle分解是代数或历史诊断，不是偏好阈值、策略资格或可预测机会。",
+    "Faber漂移L1、GK双腿target L1、DGU B费漂移、MM目标L1、R16现货proxy、FF5毛组合与Treasury真实合同具有不同经济单位，严禁跨来源净收益排名或错配现金，原PIT、借券、费用、容量和真实执行未知。",
+    "纯函数仅解释已认证固定聚合，不认证任意输入、不是通用安全层或新门控。外层源hash与scope严格绑定，MM joint upper bound和6反例不代表完整防篡改。独立387核验原月度path/重采样/候选不重算，6反例静态源读及实际回执非独立复演。无数据GET、交易/冻样/费用/资格变化。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:98b1e964567e08d6d599c90c6c664343b960bfb2",
+  "new_asset_content_hash": "48b328494d3de880af70dcf2e75825a7b4df1b92321f772098d6ca7b07cf0f11"
+}
