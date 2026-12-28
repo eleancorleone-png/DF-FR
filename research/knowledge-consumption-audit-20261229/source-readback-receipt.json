@@ -1,0 +1,2710 @@
+{
+  "scope": "READ_ONLY_NO_EXPERIMENT_REEXECUTION",
+  "fixed_heads": {
+    "main": "78bb0cb200e0c1579eccb5b14b4742fb64acc981",
+    "research": "bf3ac357ee3ecdd3e61b97039b59874b7ac229af",
+    "stage_c": "f4e1efaf27e4eb6a099b357bc56e8f19e52d2b27"
+  },
+  "manifest_blob": "5d9b1e0ba0f5378241ce97ad458480f20a284b31",
+  "prior_H7_blob": "ec9949e933db4f7884c80cc19ebd10763e797f3a",
+  "prior_RCA_crosswalk_blob": "9fb5f0437993299939ed5df29234e395e86a2cdc",
+  "prior_RCA_receipt_blob": "f3a773a4c2f12aedc75fcc37763ef44be0d409fa",
+  "prior_187_artifacts_all_match": true,
+  "files": [
+    {
+      "p": "URA-ASSETS.jsonl",
+      "h": "136f406672e57b3d7943f63782d916b92ce0fc1002d4dcd764c0b8d8d3803b41",
+      "kind": "base",
+      "blob": "79e65307984e2d294bcfd63c36a7e463d22f3fcd",
+      "actual": "136f406672e57b3d7943f63782d916b92ce0fc1002d4dcd764c0b8d8d3803b41",
+      "exact": true
+    },
+    {
+      "p": "URA-EVIDENCE-MATRIX.json",
+      "h": "0e5940fffa713467e25526a1bc6d0ff04a770b55c0d0acbb4a611d9312739605",
+      "kind": "base",
+      "blob": "01b07e8400a79a24ca13bcab7f11245f5dd9c067",
+      "actual": "0e5940fffa713467e25526a1bc6d0ff04a770b55c0d0acbb4a611d9312739605",
+      "exact": true
+    },
+    {
+      "p": "URA-EXPERIMENT-POOL.json",
+      "h": "8562862f799c599b29d5e958ffb824213a599271c4cc564cd031e417130f70af",
+      "kind": "base",
+      "blob": "46243a225ae25edc4d2ab081136a37e69e4a7bab",
+      "actual": "8562862f799c599b29d5e958ffb824213a599271c4cc564cd031e417130f70af",
+      "exact": true
+    },
+    {
+      "p": "URA-INDEX.json",
+      "h": "6bf97fbff7424225dd8d3db0a33b80d782340836a31325bf264cb0fcbfa0031d",
+      "kind": "base",
+      "blob": "8980c8c8feae8afcaa34931c6a77586dd74c0256",
+      "actual": "6bf97fbff7424225dd8d3db0a33b80d782340836a31325bf264cb0fcbfa0031d",
+      "exact": true
+    },
+    {
+      "p": "URA-TRANSFER.md",
+      "h": "dde7bc8e5fc402fcf4fae7c3eb4c1566f9af7102062d23e85c0893d58bbde471",
+      "kind": "base",
+      "blob": "f7d79df610592dcadcba5137f276f897b2791ce9",
+      "actual": "dde7bc8e5fc402fcf4fae7c3eb4c1566f9af7102062d23e85c0893d58bbde471",
+      "exact": true
+    },
+    {
+      "p": "experiments/x05-dependency-peeking-20261227/asset-delta.jsonl",
+      "h": "cac12ba24f6f8a37701a5a5a610aae9dd2187d2635b79d6fbce9028614c907f1",
+      "kind": "asset",
+      "result": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+      "blob": "d8f43eea5cb3cd69e6d33a2317501a1f4c59b544",
+      "actual": "cac12ba24f6f8a37701a5a5a610aae9dd2187d2635b79d6fbce9028614c907f1",
+      "exact": true
+    },
+    {
+      "p": "experiments/x05-dependency-peeking-20261227/evidence-delta.json",
+      "h": "57acc390e194d992a348c47e4f8e5f733d87508642740da79388fd5f8d738cfa",
+      "kind": "evidence",
+      "result": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+      "blob": "43601da67947ca9695a566ad87d4bf89e55c5fbf",
+      "actual": "57acc390e194d992a348c47e4f8e5f733d87508642740da79388fd5f8d738cfa",
+      "exact": true
+    },
+    {
+      "p": "experiments/x05-actual-development-description-20261227/asset-delta.jsonl",
+      "h": "c5818aaf9b198084917445d1355feee7caf97f64c31bd5a053a6ffc557aeff4d",
+      "kind": "asset",
+      "result": "90747bfb745eef143cfc57d68590fc837eadc46c",
+      "blob": "a7f2c7137cd4fec2d48b1ea2c894b71e26cebfed",
+      "actual": "c5818aaf9b198084917445d1355feee7caf97f64c31bd5a053a6ffc557aeff4d",
+      "exact": true
+    },
+    {
+      "p": "experiments/x05-actual-development-description-20261227/evidence-delta.json",
+      "h": "c421ee7837a97f0e12a15fd8409a99eae86155420307f88ab55625710c0ffd83",
+      "kind": "evidence",
+      "result": "90747bfb745eef143cfc57d68590fc837eadc46c",
+      "blob": "9871570aa546b2147801f371005d24bb6431df4d",
+      "actual": "c421ee7837a97f0e12a15fd8409a99eae86155420307f88ab55625710c0ffd83",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06a-parallel-20261227/asset-delta.jsonl",
+      "h": "0d6b75068df4ea3b7baf545240851e3f48be193bafe3a72390e9365b6ae41bf6",
+      "kind": "asset",
+      "result": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+      "blob": "159a9ae1d2369b3619fc20a2d42898f007c7a5e0",
+      "actual": "0d6b75068df4ea3b7baf545240851e3f48be193bafe3a72390e9365b6ae41bf6",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06a-parallel-20261227/evidence-delta.json",
+      "h": "d9f1d25dbd8ed65b77945418ec892704202d7448bb5db5a5b34b672c2341ef41",
+      "kind": "evidence",
+      "result": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+      "blob": "09baa41892cf77769457f17ba3802316dd94273a",
+      "actual": "d9f1d25dbd8ed65b77945418ec892704202d7448bb5db5a5b34b672c2341ef41",
+      "exact": true
+    },
+    {
+      "p": "experiments/x01a-parallel-20261227/asset-delta.jsonl",
+      "h": "3eef4079d70429b0c1bbf5637bd3651c414bad6a821b6a552dfda557bd7ceade",
+      "kind": "asset",
+      "result": "db5f099100f64c3c6f0ba46ba906974a898d4cd4",
+      "blob": "dc28586c45853f4f8b65b148e8965e986babb1ea",
+      "actual": "3eef4079d70429b0c1bbf5637bd3651c414bad6a821b6a552dfda557bd7ceade",
+      "exact": true
+    },
+    {
+      "p": "experiments/x01a-parallel-20261227/evidence-delta.json",
+      "h": "1bb9ecc07556a08dbbe670fa2fdd3ebe131c4561473dcf8e28defff0a476f359",
+      "kind": "evidence",
+      "result": "db5f099100f64c3c6f0ba46ba906974a898d4cd4",
+      "blob": "5d5f376baf672d069a65be3e716f269e2b540b0a",
+      "actual": "1bb9ecc07556a08dbbe670fa2fdd3ebe131c4561473dcf8e28defff0a476f359",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06a-evaluation-audit-20261227/asset-delta.jsonl",
+      "h": "2bcef5f50fdcf2989f1bcf9ca6f88a8a99c5b7b1fb49ab67a55f9dabf64f04eb",
+      "kind": "asset",
+      "result": "ef39abad2e6a126b5d5411dc743d26541ff0d182",
+      "blob": "9b67a2d16aa09d1ffaffeab6bc081812bf02fd62",
+      "actual": "2bcef5f50fdcf2989f1bcf9ca6f88a8a99c5b7b1fb49ab67a55f9dabf64f04eb",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06a-evaluation-audit-20261227/evidence-delta.json",
+      "h": "010927e1e40a2115ff7965bc2989f0ef6455532c84d50802eca6dec96c8426e8",
+      "kind": "evidence",
+      "result": "ef39abad2e6a126b5d5411dc743d26541ff0d182",
+      "blob": "ce588f6a9d109e44f8621b1ce8a0fe51bbf31295",
+      "actual": "010927e1e40a2115ff7965bc2989f0ef6455532c84d50802eca6dec96c8426e8",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-conditional-scope-20261227/asset-delta.jsonl",
+      "h": "f42dab613a99896bf373b52881ec6955c24f181ae7dca4e53e136f431c81eb5e",
+      "kind": "asset",
+      "result": "fc420128527d22621cfe23fb041cebd69f3621b3",
+      "blob": "835ac5e1c68cbe0eca2f79648ccc107132bfeadb",
+      "actual": "f42dab613a99896bf373b52881ec6955c24f181ae7dca4e53e136f431c81eb5e",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-conditional-scope-20261227/evidence-delta.json",
+      "h": "4436fa7a226a2e09eefde08b3e7cab57447439e250b271c9dcb8327a6c0318e6",
+      "kind": "evidence",
+      "result": "fc420128527d22621cfe23fb041cebd69f3621b3",
+      "blob": "640493d05dcc6e4000b11612134c9d646c8887ea",
+      "actual": "4436fa7a226a2e09eefde08b3e7cab57447439e250b271c9dcb8327a6c0318e6",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-knowledge-scale-prior-20261227/asset-delta.jsonl",
+      "h": "00dc636bebfca5d28464c2a2d35dca972d2440bcc5123f9e17eb409fb6aebb40",
+      "kind": "asset",
+      "result": "697fff4d867e167dcf630073eb46754393703b39",
+      "blob": "6455a89efff06b88ef4d0ce1e69570c86f2b2c3a",
+      "actual": "00dc636bebfca5d28464c2a2d35dca972d2440bcc5123f9e17eb409fb6aebb40",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-knowledge-scale-prior-20261227/evidence-delta.json",
+      "h": "d211601a2f9a30d2bd71398d3889b5961261fe7c154b45216d8a4b850167e189",
+      "kind": "evidence",
+      "result": "697fff4d867e167dcf630073eb46754393703b39",
+      "blob": "2a9a1e0c3873a25d5aed60a9a70beeac0f994ed5",
+      "actual": "d211601a2f9a30d2bd71398d3889b5961261fe7c154b45216d8a4b850167e189",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06b-generator-evaluation-interaction-20261227/asset-delta.jsonl",
+      "h": "db94e14110e6e7baca6d0d734ad4bd088c6bdff7563255cfa3381d9fb0df044f",
+      "kind": "asset",
+      "result": "71f3ba1fd27255c041346a9099910964f8199edf",
+      "blob": "bcd78ad7240a02fc5b741558ca04e191d3e05598",
+      "actual": "db94e14110e6e7baca6d0d734ad4bd088c6bdff7563255cfa3381d9fb0df044f",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06b-generator-evaluation-interaction-20261227/evidence-delta.json",
+      "h": "3199347ea82560319de2f20eea44fe063f8d4824912a8cbe8a110bd22a3b59eb",
+      "kind": "evidence",
+      "result": "71f3ba1fd27255c041346a9099910964f8199edf",
+      "blob": "861259dad1a91172c5b6a911391317dfd7b741e6",
+      "actual": "3199347ea82560319de2f20eea44fe063f8d4824912a8cbe8a110bd22a3b59eb",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02a-state-measurement-20261227/asset-delta.jsonl",
+      "h": "ed5b5636dee051d14b08c01845176bca71c790104b114bf8d2c4a9778f1892b5",
+      "kind": "asset",
+      "result": "b1f787af455b5757c6d0f14a1783153fb747eab3",
+      "blob": "bf60041ff3f2d1dafcedd8fa512214054175c9de",
+      "actual": "ed5b5636dee051d14b08c01845176bca71c790104b114bf8d2c4a9778f1892b5",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02a-state-measurement-20261227/evidence-delta.json",
+      "h": "f79abb70875b9bd7d4d326b69b0026e3e50fffbba858aa020cf457ecdd180263",
+      "kind": "evidence",
+      "result": "b1f787af455b5757c6d0f14a1783153fb747eab3",
+      "blob": "9ce6c0812570854888e7f79c00c7762ec2e410f4",
+      "actual": "f79abb70875b9bd7d4d326b69b0026e3e50fffbba858aa020cf457ecdd180263",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-sr01-exploratory-transfer-20261227/asset-delta.jsonl",
+      "h": "0514b8e9764fe2109c813ff719101d474de309b94e92fd6b95b9febd1520b6e5",
+      "kind": "asset",
+      "result": "e1e56d35556a34a4d85fb81e64dd900f40e7c91d",
+      "blob": "942e4eecc9bc29731eaf91ad1fccdcf80796e901",
+      "actual": "0514b8e9764fe2109c813ff719101d474de309b94e92fd6b95b9febd1520b6e5",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-sr01-exploratory-transfer-20261227/evidence-delta.json",
+      "h": "e0e77c456576bbd77d85ee647f694fc5152a73399fccd4f46f05a2a10b4e23d4",
+      "kind": "evidence",
+      "result": "e1e56d35556a34a4d85fb81e64dd900f40e7c91d",
+      "blob": "71d8a74dff369a758ec8081edbe3591eabde436f",
+      "actual": "e0e77c456576bbd77d85ee647f694fc5152a73399fccd4f46f05a2a10b4e23d4",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr02-exploratory-transfer-20261227/asset-delta.jsonl",
+      "h": "e98023d25f33059cd860c98cc11ae6f4d1d5565cc217c75babcc57146115ae6f",
+      "kind": "asset",
+      "result": "e4f0d576efddec55c43bd33af2ff8946e6060b28",
+      "blob": "6e325f423ec9d496f718be657828fd2a7a9ae8bd",
+      "actual": "e98023d25f33059cd860c98cc11ae6f4d1d5565cc217c75babcc57146115ae6f",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr02-exploratory-transfer-20261227/evidence-delta.json",
+      "h": "e18ca6371a6c8553c7f3749e225e878b8a0d8a2cc702e5ea450f334e7ed78b5d",
+      "kind": "evidence",
+      "result": "e4f0d576efddec55c43bd33af2ff8946e6060b28",
+      "blob": "2c5ad1cb15674b99edf062881455aab184ab9b93",
+      "actual": "e18ca6371a6c8553c7f3749e225e878b8a0d8a2cc702e5ea450f334e7ed78b5d",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr03-exploratory-transfer-20261227/asset-delta.jsonl",
+      "h": "87ded9a2fcd0343c848fd65a968fc797b9c79425d6ddc4c1e8a1769b86e466eb",
+      "kind": "asset",
+      "result": "9a8c38048013edb9254bcf777458e05894c934a9",
+      "blob": "366e45340488abc89d565e6bbd268e9792661ec6",
+      "actual": "87ded9a2fcd0343c848fd65a968fc797b9c79425d6ddc4c1e8a1769b86e466eb",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr03-exploratory-transfer-20261227/evidence-delta.json",
+      "h": "f211e73441d63d43648b9f03fd229b8665c045f5a086c8df09e5fd13dd2af89a",
+      "kind": "evidence",
+      "result": "9a8c38048013edb9254bcf777458e05894c934a9",
+      "blob": "2371d5a470237d70e35099965da5f9840f2e8edc",
+      "actual": "f211e73441d63d43648b9f03fd229b8665c045f5a086c8df09e5fd13dd2af89a",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-random-audit-20261227/asset-delta.jsonl",
+      "h": "d3c6cea618f9490d21462d9a29ba113244d8457fdda998135295a571d8e99403",
+      "kind": "asset",
+      "result": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+      "blob": "6867cf0b25aac8caf878ab21cb0f4e72c203b733",
+      "actual": "d3c6cea618f9490d21462d9a29ba113244d8457fdda998135295a571d8e99403",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-random-audit-20261227/evidence-delta.json",
+      "h": "8ea4860856a3227285e2942171e405951682e66ea8d714c048a449cf45a98513",
+      "kind": "evidence",
+      "result": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+      "blob": "da4945c9b3e5d2641ca6c44aa0a792b17939dce8",
+      "actual": "8ea4860856a3227285e2942171e405951682e66ea8d714c048a449cf45a98513",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-ecb-clock-description-20261227/asset-delta.jsonl",
+      "h": "084b6babb43264fa85e76160aa8b0e9416941d52a79141a88329f077948ea8d7",
+      "kind": "asset",
+      "result": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+      "blob": "236ebc55596865448df76900f63987fae50acbf6",
+      "actual": "084b6babb43264fa85e76160aa8b0e9416941d52a79141a88329f077948ea8d7",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-ecb-clock-description-20261227/evidence-delta.json",
+      "h": "67113d86240363389e651b166423d798c1960bb137bd134c393ffe86590f1e89",
+      "kind": "evidence",
+      "result": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+      "blob": "2fd12aa2580d9c6d7c4fb8ff2c0343647ef5f36b",
+      "actual": "67113d86240363389e651b166423d798c1960bb137bd134c393ffe86590f1e89",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-ecb-numeraire-description-20261227/asset-delta.jsonl",
+      "h": "b5df3e9e64a4bbdef4d5a6cd865c57a6d74083eed6954cbfde28695b1dd0411d",
+      "kind": "asset",
+      "result": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+      "blob": "e3be28d5658b1cda09f7ec5359f7f3c896281d29",
+      "actual": "b5df3e9e64a4bbdef4d5a6cd865c57a6d74083eed6954cbfde28695b1dd0411d",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-ecb-numeraire-description-20261227/evidence-delta.json",
+      "h": "49e4b754a603fe9963b17dbaa1e332cbde1c5c04df4042d47d4896affb59e37b",
+      "kind": "evidence",
+      "result": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+      "blob": "435568433b9a627aef807b0e62b9fad761961444",
+      "actual": "49e4b754a603fe9963b17dbaa1e332cbde1c5c04df4042d47d4896affb59e37b",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02b-historical-run-continuity-20261227/asset-delta.jsonl",
+      "h": "1874e64fbc6bab377ef5a65239a4a74cb28fbd8ed19505ddf3d834e152be5624",
+      "kind": "asset",
+      "result": "5e3f569ecadb5b6d8adbc0f13014f51971ff3b58",
+      "blob": "284293da6af5c1e6755276c87fa34e6241774bf0",
+      "actual": "1874e64fbc6bab377ef5a65239a4a74cb28fbd8ed19505ddf3d834e152be5624",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02b-historical-run-continuity-20261227/evidence-delta.json",
+      "h": "2cc9450b0de5a68fac6e4f29a8e5aca36e90a066037e27dda63550e2b1c76bb5",
+      "kind": "evidence",
+      "result": "5e3f569ecadb5b6d8adbc0f13014f51971ff3b58",
+      "blob": "5ef44d74a52dc92e5bc0598eb0f8c4f139942a9f",
+      "actual": "2cc9450b0de5a68fac6e4f29a8e5aca36e90a066037e27dda63550e2b1c76bb5",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02c-rv-sampling-sensitivity-20261227/asset-delta.jsonl",
+      "h": "63196e6a703c8f68a660390e02f219bd55f8a6008ead35d6430498e50bb453ce",
+      "kind": "asset",
+      "result": "54c170213e979b84fb6135f28b2736e2f1e61fb1",
+      "blob": "0cd12c22801a45f109d5b9268a28c92714409937",
+      "actual": "63196e6a703c8f68a660390e02f219bd55f8a6008ead35d6430498e50bb453ce",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02c-rv-sampling-sensitivity-20261227/evidence-delta.json",
+      "h": "55110fb7362cd640a3288c27a661bd9acba044b990ad34cde6d6eaef47bce0df",
+      "kind": "evidence",
+      "result": "54c170213e979b84fb6135f28b2736e2f1e61fb1",
+      "blob": "560307f3ded0b277f81e7a60c2210687ffdb77d9",
+      "actual": "55110fb7362cd640a3288c27a661bd9acba044b990ad34cde6d6eaef47bce0df",
+      "exact": true
+    },
+    {
+      "p": "experiments/x07a-real-real-fidelity-20261227/asset-delta.jsonl",
+      "h": "e45e2ff48acf02247239082c863348447a624150e653ace5438e1f1de17a9771",
+      "kind": "asset",
+      "result": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+      "blob": "a526073e26dd180ce0b643032859c0305af843c8",
+      "actual": "e45e2ff48acf02247239082c863348447a624150e653ace5438e1f1de17a9771",
+      "exact": true
+    },
+    {
+      "p": "experiments/x07a-real-real-fidelity-20261227/evidence-delta.json",
+      "h": "2e701b9a834c45c9ae4a342af71e82a90a3633ae0d08dcc65a3770db016dc42e",
+      "kind": "evidence",
+      "result": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+      "blob": "f789b82df0c7b12a830ab5b5240e3becdbeac616",
+      "actual": "2e701b9a834c45c9ae4a342af71e82a90a3633ae0d08dcc65a3770db016dc42e",
+      "exact": true
+    },
+    {
+      "p": "experiments/x07b-reference-donor-selection-20261227/asset-delta.jsonl",
+      "h": "1073b73995534a0aff5b701d447c8e1b7bea7dc460b27939cf3d7012b5a95eda",
+      "kind": "asset",
+      "result": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+      "blob": "c92070bb7a8bc2f1f3b1372e5fcc3d75e95c37f7",
+      "actual": "1073b73995534a0aff5b701d447c8e1b7bea7dc460b27939cf3d7012b5a95eda",
+      "exact": true
+    },
+    {
+      "p": "experiments/x07b-reference-donor-selection-20261227/evidence-delta.json",
+      "h": "949cdad88a17152bb129b784b61c316c9a872c885ed6009b2ed5535aa57a109d",
+      "kind": "evidence",
+      "result": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+      "blob": "f98a2be91edab78778bb4d122f4d46ad369e95ad",
+      "actual": "949cdad88a17152bb129b784b61c316c9a872c885ed6009b2ed5535aa57a109d",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06c-active-mechanism-probes-20261227/asset-delta.jsonl",
+      "h": "71dc704f8ecf6cafc9eff64a36d1c7998103bcde8b8a29610c0dee2dbfb1ed8d",
+      "kind": "asset",
+      "result": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+      "blob": "ac28d14fdbad3b361f715878c62a89c4a7be1705",
+      "actual": "71dc704f8ecf6cafc9eff64a36d1c7998103bcde8b8a29610c0dee2dbfb1ed8d",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06c-active-mechanism-probes-20261227/evidence-delta.json",
+      "h": "f09e8f8edf49697639486bab4894b47317f18958fc046ab4c9e0dafb5d21b78f",
+      "kind": "evidence",
+      "result": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+      "blob": "275650ed3e3ea85acf7d3a14feaa00a47b9723c4",
+      "actual": "f09e8f8edf49697639486bab4894b47317f18958fc046ab4c9e0dafb5d21b78f",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06d-exposed-reference-candidate-screen-20261227/asset-delta.jsonl",
+      "h": "76c85d4f21456ca2089ee523bc7fecfcb3e2b7648471d8a858b0e446014f3fa4",
+      "kind": "asset",
+      "result": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+      "blob": "e2e908e5d1990f243e9ec193c291ce81e4039d5b",
+      "actual": "76c85d4f21456ca2089ee523bc7fecfcb3e2b7648471d8a858b0e446014f3fa4",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06d-exposed-reference-candidate-screen-20261227/evidence-delta.json",
+      "h": "43503f28a369100815414df3a7581a5c08281f611b757b4704ea74bee0b450c5",
+      "kind": "evidence",
+      "result": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+      "blob": "bb0e0069ea6c2d9f537acdcc1880a43a7df3a5d1",
+      "actual": "43503f28a369100815414df3a7581a5c08281f611b757b4704ea74bee0b450c5",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-synthetic-typed-fast-native-loop-20261227/asset-delta.jsonl",
+      "h": "ac2c4e9956cf386e5446208712dadfd95e01089025ddb0502aabefbc5663d063",
+      "kind": "asset",
+      "result": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+      "blob": "c0e786b5bb3ea0c2aaed91af07b92fc8c0c27177",
+      "actual": "ac2c4e9956cf386e5446208712dadfd95e01089025ddb0502aabefbc5663d063",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-synthetic-typed-fast-native-loop-20261227/evidence-delta.json",
+      "h": "96fc3ae693f998178fee2f5264663b6e46f9b19356cbb15eb812cf563bcb9a78",
+      "kind": "evidence",
+      "result": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+      "blob": "ebd75cb1bc9fd6d81b8ac3436021574cd5c73306",
+      "actual": "96fc3ae693f998178fee2f5264663b6e46f9b19356cbb15eb812cf563bcb9a78",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-synthetic-pressure-rank-worker-20261227/asset-delta.jsonl",
+      "h": "a0b18c9302a3e646da9e2d19eb248014d116a2113b826d38d2aaabf24ef5feb7",
+      "kind": "asset",
+      "result": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+      "blob": "6c0a1222740c50fe26040ffb5f7a89753d802cda",
+      "actual": "a0b18c9302a3e646da9e2d19eb248014d116a2113b826d38d2aaabf24ef5feb7",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-synthetic-pressure-rank-worker-20261227/evidence-delta.json",
+      "h": "3f528d5cee149df03dc971e372e14d5e503b776e1738e942413ce5c43ee9821d",
+      "kind": "evidence",
+      "result": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+      "blob": "628ad532715144ab57dba943472ac2eaae79d4af",
+      "actual": "3f528d5cee149df03dc971e372e14d5e503b776e1738e942413ce5c43ee9821d",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06e-conditional-combination-20261227/asset-delta.jsonl",
+      "h": "69026238c59e7c4f53e8220169cfd9496e50561d2e648f2ffdf5c0fea6c8f5bb",
+      "kind": "asset",
+      "result": "585e0065685f9a7eec30d5416da264c787a3805f",
+      "blob": "ec055e2b13b5268705409bf98f61205af29f90e4",
+      "actual": "69026238c59e7c4f53e8220169cfd9496e50561d2e648f2ffdf5c0fea6c8f5bb",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06e-conditional-combination-20261227/evidence-delta.json",
+      "h": "a115fc58acbd5cf443ed84a53b4716ac79362d28cdc17c4f172b92e2d4b9c5d3",
+      "kind": "evidence",
+      "result": "585e0065685f9a7eec30d5416da264c787a3805f",
+      "blob": "955af2f0a9d53d1f3ec2a9792e055785ddcc3ee9",
+      "actual": "a115fc58acbd5cf443ed84a53b4716ac79362d28cdc17c4f172b92e2d4b9c5d3",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-synthetic-pressure-rank-batch16-20261227/asset-delta.jsonl",
+      "h": "98f78a63181f39fb9b59908e9716e232c28a2391bf007bee5448efb652c15ac8",
+      "kind": "asset",
+      "result": "aa210ee22d018bae69c1175f102f02fd586353c7",
+      "blob": "1ae7d8bf5d5ffc3a041de99730ae648a1d27281a",
+      "actual": "98f78a63181f39fb9b59908e9716e232c28a2391bf007bee5448efb652c15ac8",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-synthetic-pressure-rank-batch16-20261227/evidence-delta.json",
+      "h": "06e04dcd24d7b43ae91d898b7b0ae5b643c427d41045a4603a10b8828063a652",
+      "kind": "evidence",
+      "result": "aa210ee22d018bae69c1175f102f02fd586353c7",
+      "blob": "8c185e31881b0def8c037f0eecca5a3f331bf803",
+      "actual": "06e04dcd24d7b43ae91d898b7b0ae5b643c427d41045a4603a10b8828063a652",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06f-bounded-event-memory-20261227/asset-delta.jsonl",
+      "h": "dabba05adefda7e2ec6b09a17eda3bd5c8c45b4a5a5b21435819dd11d2db72a3",
+      "kind": "asset",
+      "result": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+      "blob": "d5ea6b20b61401b19cbee2df1c563e059dd5cc2d",
+      "actual": "dabba05adefda7e2ec6b09a17eda3bd5c8c45b4a5a5b21435819dd11d2db72a3",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06f-bounded-event-memory-20261227/evidence-delta.json",
+      "h": "1b19b9bec825a24535076d9490a50447f24b61cf252ec995115f46fc8536826d",
+      "kind": "evidence",
+      "result": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+      "blob": "8d7dd7f9b765d250f1658bb5328d43ee9f2e21c5",
+      "actual": "1b19b9bec825a24535076d9490a50447f24b61cf252ec995115f46fc8536826d",
+      "exact": true
+    },
+    {
+      "p": "experiments/x08a-scenario-budget-replay-20261227/asset-delta.jsonl",
+      "h": "b6508e6212d03489af6b092c31fa5c097369bdbdfcd67f669a540662dd9291a1",
+      "kind": "asset",
+      "result": "27593ad9e82722a4e60ef77495c90df6fb596197",
+      "blob": "36cdb64f4552db094c78b99fca1e5ff642335e40",
+      "actual": "b6508e6212d03489af6b092c31fa5c097369bdbdfcd67f669a540662dd9291a1",
+      "exact": true
+    },
+    {
+      "p": "experiments/x08a-scenario-budget-replay-20261227/evidence-delta.json",
+      "h": "6b23b63282125a4e23908c929f2bad6e31f13d40447e78f14feab5604acd0406",
+      "kind": "evidence",
+      "result": "27593ad9e82722a4e60ef77495c90df6fb596197",
+      "blob": "809ededcac03bcf500f691a95228fbf580dd7814",
+      "actual": "6b23b63282125a4e23908c929f2bad6e31f13d40447e78f14feab5604acd0406",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-us-cmt-curve-description-20261227/asset-delta.jsonl",
+      "h": "ff25eae3a6677620a7ac024e2d281d4630b007f4777abb3145feec1c5a8ebfe9",
+      "kind": "asset",
+      "result": "c6c08f7497ad746342cd9375ab785a34903fd783",
+      "blob": "9c2b4b6383e0d6b8e4693ea35f98e1f0c284fd1d",
+      "actual": "ff25eae3a6677620a7ac024e2d281d4630b007f4777abb3145feec1c5a8ebfe9",
+      "exact": true
+    },
+    {
+      "p": "experiments/x02-us-cmt-curve-description-20261227/evidence-delta.json",
+      "h": "42d31843ddf35fc83fdbf7e7bfed92af0f2c07326af89ed4f8913e0e4ae899cd",
+      "kind": "evidence",
+      "result": "c6c08f7497ad746342cd9375ab785a34903fd783",
+      "blob": "e3113f1289fdfa2433c93aca0319e05f57f0979d",
+      "actual": "42d31843ddf35fc83fdbf7e7bfed92af0f2c07326af89ed4f8913e0e4ae899cd",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr04-economic-friction-20261227/asset-delta.jsonl",
+      "h": "e2b8b9a2c5c9a8eb3a89aca609766fa6bf90d2c5eaf69dd5bfbbdc2a83194562",
+      "kind": "asset",
+      "result": "c7057eb111f65b75a5287db6e00d41c5256acd65",
+      "blob": "74d3ac5b19ec655252e4a57a38c21d3a10259eaa",
+      "actual": "e2b8b9a2c5c9a8eb3a89aca609766fa6bf90d2c5eaf69dd5bfbbdc2a83194562",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr04-economic-friction-20261227/evidence-delta.json",
+      "h": "23d2ad029ffe26dbf44ca53e5b2719858d93c86e7e5399940529cb81c75db9cf",
+      "kind": "evidence",
+      "result": "c7057eb111f65b75a5287db6e00d41c5256acd65",
+      "blob": "7e518224cdd1322a307765573469f19125ec0fcb",
+      "actual": "23d2ad029ffe26dbf44ca53e5b2719858d93c86e7e5399940529cb81c75db9cf",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr04-x06f-target-movement-20261227/asset-delta.jsonl",
+      "h": "abf2ecaf0933109cfad1b62c311a3b1126dcc61917e1c97dd6305c1c0d283345",
+      "kind": "asset",
+      "result": "9e43e4377bd0abba014bca2d24c5dac4feb2a0cc",
+      "blob": "abfd4ce44453cf4d4d6365a58433975ebb843e8e",
+      "actual": "abf2ecaf0933109cfad1b62c311a3b1126dcc61917e1c97dd6305c1c0d283345",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr04-x06f-target-movement-20261227/evidence-delta.json",
+      "h": "5b9e505269214e946fac2e81f20cc476eea407f14ca6c61b2fd518774cf417b0",
+      "kind": "evidence",
+      "result": "9e43e4377bd0abba014bca2d24c5dac4feb2a0cc",
+      "blob": "a4378c43f5ec92dfe3c1c1cff088fcca53544d4a",
+      "actual": "5b9e505269214e946fac2e81f20cc476eea407f14ca6c61b2fd518774cf417b0",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr05-credit-team-20261227/asset-delta.jsonl",
+      "h": "a170a84863359f6632fc3a23549cbedba097471f73b6e0479934512151ab8594",
+      "kind": "asset",
+      "result": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+      "blob": "cd6907b24735080ef8a9098f13fb746e9fa5fd41",
+      "actual": "a170a84863359f6632fc3a23549cbedba097471f73b6e0479934512151ab8594",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr05-credit-team-20261227/evidence-delta.json",
+      "h": "f1cbb5145ffce6b0904569a5697e6eca63b2abde65935a0ad418ffffc043ea57",
+      "kind": "evidence",
+      "result": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+      "blob": "9055404de51e928ac1a2d3ab1f80afa90337c12c",
+      "actual": "f1cbb5145ffce6b0904569a5697e6eca63b2abde65935a0ad418ffffc043ea57",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr06-bounded-population-20261227/asset-delta.jsonl",
+      "h": "606b9f9095568fa3957d924df3728a0d178a2a0acadd39dff340654dbecf9d5b",
+      "kind": "asset",
+      "result": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+      "blob": "dde861a32abab190232215f318d32c6baf64c628",
+      "actual": "606b9f9095568fa3957d924df3728a0d178a2a0acadd39dff340654dbecf9d5b",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sr06-bounded-population-20261227/evidence-delta.json",
+      "h": "085fc3b0d98e7d9158e56508292f32c6af4721a9442b9774393389a6e69fb149",
+      "kind": "evidence",
+      "result": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+      "blob": "5b50e0b28fcd7536768d5b1382aa5d796077a3fc",
+      "actual": "085fc3b0d98e7d9158e56508292f32c6af4721a9442b9774393389a6e69fb149",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-ae01-dormancy-forgetting-20261227/asset-delta.jsonl",
+      "h": "6178ebcaabff598aec741157e1efecacda4bde91790c2adfd53bb34027250b7f",
+      "kind": "asset",
+      "result": "c60635ce1d5bc8aecfef78d3e4c086baa15b1418",
+      "blob": "8fbc337b30e297f6f18fe94c48ec45922732aa98",
+      "actual": "6178ebcaabff598aec741157e1efecacda4bde91790c2adfd53bb34027250b7f",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-ae01-dormancy-forgetting-20261227/evidence-delta.json",
+      "h": "d687ef3f4278d61507ed5564c4f9d366a4846932d36a038b310e48ef6600734f",
+      "kind": "evidence",
+      "result": "c60635ce1d5bc8aecfef78d3e4c086baa15b1418",
+      "blob": "cad55862e5bc686b69649c9c801f752057afed19",
+      "actual": "d687ef3f4278d61507ed5564c4f9d366a4846932d36a038b310e48ef6600734f",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06g-relative-reference-allocation-20261227/asset-delta.jsonl",
+      "h": "864eff4bd71272f04a5d3c5f4a8e830b3cbeacc90389f5caf1506263a04f235b",
+      "kind": "asset",
+      "result": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+      "blob": "3e0bb8527e5db7c79911e7f2951eb13c7d39359d",
+      "actual": "864eff4bd71272f04a5d3c5f4a8e830b3cbeacc90389f5caf1506263a04f235b",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06g-relative-reference-allocation-20261227/evidence-delta.json",
+      "h": "8821a4b1339c49ae722039b02cc1be9fb3be2f42724a693d1c86de1c9f1a6a35",
+      "kind": "evidence",
+      "result": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+      "blob": "6899ff93a549208f404420848f5f4884133a0084",
+      "actual": "8821a4b1339c49ae722039b02cc1be9fb3be2f42724a693d1c86de1c9f1a6a35",
+      "exact": true
+    },
+    {
+      "p": "experiments/x01c-r1-physical-inventory-lag-20261227/asset-delta.jsonl",
+      "h": "6f48856314747630414227b653233740019effc74b1269c8d434db13e3a93454",
+      "kind": "asset",
+      "result": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "d0ef740fb1f9c1a0fb5f5baec2ea99b736355979",
+      "actual": "6f48856314747630414227b653233740019effc74b1269c8d434db13e3a93454",
+      "exact": true
+    },
+    {
+      "p": "experiments/x01c-r1-physical-inventory-lag-20261227/evidence-delta.json",
+      "h": "2a1687a4d66045eeddfcd310bb18d2a4d6eaf10b3fcbeaca604b40325f148748",
+      "kind": "evidence",
+      "result": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "blob": "a1caf6d8042f5ac932f1bff60dfe126d6f56719d",
+      "actual": "2a1687a4d66045eeddfcd310bb18d2a4d6eaf10b3fcbeaca604b40325f148748",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sd-rca-e1-parent-objective-20261228/asset-delta.jsonl",
+      "h": "a1937d4cccbec9b76422ab8206b17032c68f7f843821d3dffb603cc3e7acf2ef",
+      "kind": "asset",
+      "result": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+      "blob": "104a287b0ed24d59b2101e7126aaeed9b28d4a7e",
+      "actual": "a1937d4cccbec9b76422ab8206b17032c68f7f843821d3dffb603cc3e7acf2ef",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sd-rca-e1-parent-objective-20261228/evidence-delta.json",
+      "h": "60c884689916be96380da98f4cd7012741886f6d1a81112513123d2629bc5da8",
+      "kind": "evidence",
+      "result": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+      "blob": "c8bd9f430f34b4d66a86ce2e714e25b0ea0d838d",
+      "actual": "60c884689916be96380da98f4cd7012741886f6d1a81112513123d2629bc5da8",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/asset-delta.jsonl",
+      "h": "2b4665f0263bc0fffdc622cf981a00b5df42fb9e0dee5d0dc6e8046441da0311",
+      "kind": "asset",
+      "result": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+      "blob": "60c991fd649894bc2ea13534a5213685a3bb7dd9",
+      "actual": "2b4665f0263bc0fffdc622cf981a00b5df42fb9e0dee5d0dc6e8046441da0311",
+      "exact": true
+    },
+    {
+      "p": "experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/evidence-delta.json",
+      "h": "4267abf5c9ccfb79ffa6c81b62da4078d47dad738969db5bfe1b658fbbaee5e8",
+      "kind": "evidence",
+      "result": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+      "blob": "ab0687a103d299c0d01c741ec3db20bd21798ba7",
+      "actual": "4267abf5c9ccfb79ffa6c81b62da4078d47dad738969db5bfe1b658fbbaee5e8",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "h": "920e1535517f8bf84b15d216445a069293d2a621a8d9bfa6de37427306017e63",
+      "kind": "asset",
+      "result": "27fc2add4e04f1173b0ab0b126882bf859fe87d3",
+      "blob": "814831ac93c555a23e2ea653c62dcd736c140559",
+      "actual": "920e1535517f8bf84b15d216445a069293d2a621a8d9bfa6de37427306017e63",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr00-historical-transfer-20261228/evidence-delta.json",
+      "h": "9aa40bb21f219edcdca10d1177a76e8389fdfc9671269194be7185dc334b6606",
+      "kind": "evidence",
+      "result": "27fc2add4e04f1173b0ab0b126882bf859fe87d3",
+      "blob": "202c1c4329b9f1bc9d93f37d7fbd329ed355fa93",
+      "actual": "9aa40bb21f219edcdca10d1177a76e8389fdfc9671269194be7185dc334b6606",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+      "h": "810909770e59c3f5804b1f9514750090758cc98701dfeef209d196823ac2d1bb",
+      "kind": "asset",
+      "result": "39e79e98f1423d332699a77d2fdbee8295b22eec",
+      "blob": "23b0cc4227f9537c796248df04ee81c5c98a8af4",
+      "actual": "810909770e59c3f5804b1f9514750090758cc98701dfeef209d196823ac2d1bb",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr03-ff-vintage-20261228/evidence-delta.json",
+      "h": "b611fdae64de63a67a7eed5c7516de8e72636265da8cf6dc4a046d191b5c3ac0",
+      "kind": "evidence",
+      "result": "39e79e98f1423d332699a77d2fdbee8295b22eec",
+      "blob": "2248cee9ad6dc6a237dbfd08ed32e438bcedb6f3",
+      "actual": "b611fdae64de63a67a7eed5c7516de8e72636265da8cf6dc4a046d191b5c3ac0",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+      "h": "42e5af44f0031fbbf522b6025f95af74e036a7944b082d42b020f2a6f8358357",
+      "kind": "asset",
+      "result": "1b7400867c2d3150840ced3040bc4ef2e655c7ef",
+      "blob": "aa2e6022436cb9b43a7c64e736b8d0b8ed9321d3",
+      "actual": "42e5af44f0031fbbf522b6025f95af74e036a7944b082d42b020f2a6f8358357",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-initial-horizon-cost-20261228/evidence-delta.json",
+      "h": "25021385b25bf4374dc731c0f521545bea31f471090ba07e79b0bc43c9d13629",
+      "kind": "evidence",
+      "result": "1b7400867c2d3150840ced3040bc4ef2e655c7ef",
+      "blob": "e8597ec6fb2f06b8739df7b790666a2fdfd72ce9",
+      "actual": "25021385b25bf4374dc731c0f521545bea31f471090ba07e79b0bc43c9d13629",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "h": "8c18aa013b035530d13f31a70f1aa5e71dea258a2f4b3db8e8e4f9f588541fb3",
+      "kind": "asset",
+      "result": "60090ae38851292fceff040060708da3e75461ec",
+      "blob": "61e8ba0140a373838275a799cc80e5d1abf53b92",
+      "actual": "8c18aa013b035530d13f31a70f1aa5e71dea258a2f4b3db8e8e4f9f588541fb3",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr03-fed2021-aggregate-20261228/evidence-delta.json",
+      "h": "5a225c5f9d28151044c5ffe348031076e1c2299892e3952f8046e64d7bc1412d",
+      "kind": "evidence",
+      "result": "60090ae38851292fceff040060708da3e75461ec",
+      "blob": "8d5b30f170ffa241526a0a0e0ab1bda4d6f50d53",
+      "actual": "5a225c5f9d28151044c5ffe348031076e1c2299892e3952f8046e64d7bc1412d",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "h": "cb58c723321c8e616724ed665d4707693ed4ce5a99e13c344b1871c52657be63",
+      "kind": "asset",
+      "result": "60090ae38851292fceff040060708da3e75461ec",
+      "blob": "f0cb5d584bca8c7bb63a45d9ec4a2549bc10c2e3",
+      "actual": "cb58c723321c8e616724ed665d4707693ed4ce5a99e13c344b1871c52657be63",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr01-joint-factor-mechanism-20261228/evidence-delta.json",
+      "h": "f8a38e905fb0f7bf0a87ce5c02a4b43c60743c5f4284063ad820aba39b42b1b7",
+      "kind": "evidence",
+      "result": "60090ae38851292fceff040060708da3e75461ec",
+      "blob": "bcd33fd001035c5cf89d5b7642ddaf120fac4dd0",
+      "actual": "f8a38e905fb0f7bf0a87ce5c02a4b43c60743c5f4284063ad820aba39b42b1b7",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "h": "e4a14efd7da083adcab2bfba50908df2885886018bf24dbaaaab1293b57879de",
+      "kind": "asset",
+      "result": "7e7aaff0ead1393169096f10cee48343f78f6887",
+      "blob": "b0d0fb71b411c48263b3b6564942fc92a77a167b",
+      "actual": "e4a14efd7da083adcab2bfba50908df2885886018bf24dbaaaab1293b57879de",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-external-component-contracts-20261228/evidence-delta.json",
+      "h": "ccce588d8c598576ab14cd6d46150c299bd53c77c04950fddc679e8df70001c6",
+      "kind": "evidence",
+      "result": "7e7aaff0ead1393169096f10cee48343f78f6887",
+      "blob": "01ea68be90fb475e76587b643687d21ffea00c1b",
+      "actual": "ccce588d8c598576ab14cd6d46150c299bd53c77c04950fddc679e8df70001c6",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+      "h": "a7226b3888e40fc83819b2c885ecc491dfd524f43d5f99c4906a66530cbe2e09",
+      "kind": "asset",
+      "result": "567fba57faa36d3c61ac0c6d7235d68169a87261",
+      "blob": "4feb833a97100629cb4d9c9d9c1daf3c04e070f0",
+      "actual": "a7226b3888e40fc83819b2c885ecc491dfd524f43d5f99c4906a66530cbe2e09",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr06-hma-cadence-20261228/evidence-delta.json",
+      "h": "0beb3374316f4c94181adbf22e7eb1b736808d27946962e7377bf7c505ce59d9",
+      "kind": "evidence",
+      "result": "567fba57faa36d3c61ac0c6d7235d68169a87261",
+      "blob": "4843a2b897086dca1092e0bfc070c0c87fbb4abd",
+      "actual": "0beb3374316f4c94181adbf22e7eb1b736808d27946962e7377bf7c505ce59d9",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "h": "6dd4df809e7f0689024175e06acde5505238a38c8b499056a90b160c2e2af0e1",
+      "kind": "asset",
+      "result": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67",
+      "blob": "93a288e4f63e15dbed346e819bed16e68998edd5",
+      "actual": "6dd4df809e7f0689024175e06acde5505238a38c8b499056a90b160c2e2af0e1",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr11-hma-selection-20261228/evidence-delta.json",
+      "h": "0082cc32e3df4034509cfb97d047b43b3dc0f1e7fa6714e0ef74e7d209ca7026",
+      "kind": "evidence",
+      "result": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67",
+      "blob": "f4853b397dc41328e849335585eb38647d07fa73",
+      "actual": "0082cc32e3df4034509cfb97d047b43b3dc0f1e7fa6714e0ef74e7d209ca7026",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "h": "d95d8d7e544ccc748636c65c4aa3eb8224b5178751bdd127251cdd77c32b772c",
+      "kind": "asset",
+      "result": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0",
+      "blob": "06b6a4caa245bd8cc26f791a5da83da559b6b48f",
+      "actual": "d95d8d7e544ccc748636c65c4aa3eb8224b5178751bdd127251cdd77c32b772c",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-horizon-taskstore-profile-20261228/evidence-delta.json",
+      "h": "ce0e0f962a51976a31de9d649da8cd1dbdf22466fc8a1adaa03c7f238981116d",
+      "kind": "evidence",
+      "result": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0",
+      "blob": "26e8bb5bea685f56e814884baaee7321126474ee",
+      "actual": "ce0e0f962a51976a31de9d649da8cd1dbdf22466fc8a1adaa03c7f238981116d",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "h": "5bc0f777a862c80554c7ac51f8485c82c4ed20166abd39368d6e5824ff942968",
+      "kind": "asset",
+      "result": "e9e854b4a92951aebec518023a77d58f7a84de18",
+      "blob": "79fd4db7a0071990098b06c1f314cf0cb35cfc21",
+      "actual": "5bc0f777a862c80554c7ac51f8485c82c4ed20166abd39368d6e5824ff942968",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr09-sec-published-summary-20261228/evidence-delta.json",
+      "h": "74fdf9c1f4a9911e496d6c495a115f21b3f60f6907968ae8d970807c9d37e4a3",
+      "kind": "evidence",
+      "result": "e9e854b4a92951aebec518023a77d58f7a84de18",
+      "blob": "8f72b569666ceacac85eda7c2d80e964285654d6",
+      "actual": "74fdf9c1f4a9911e496d6c495a115f21b3f60f6907968ae8d970807c9d37e4a3",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "h": "205d4b067d652de652142f2978e37a4ac41f7d59c482306bd5f6e3ad2520cb1e",
+      "kind": "asset",
+      "result": "4022fb85782e28178373f69f5e8543727fbfef59",
+      "blob": "8544a3dd18ddd3614d2f548e6cb8c8b0f93cce4d",
+      "actual": "205d4b067d652de652142f2978e37a4ac41f7d59c482306bd5f6e3ad2520cb1e",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr12-intl-ff-20261228/evidence-delta.json",
+      "h": "dd059e6d2ff1a767d8dba2ac4fa4b45741bccd4080c19ab6d61365a46d6821ca",
+      "kind": "evidence",
+      "result": "4022fb85782e28178373f69f5e8543727fbfef59",
+      "blob": "b98f0a8d47e78a0d9d1e60dd5e634cbaedb2b5e2",
+      "actual": "dd059e6d2ff1a767d8dba2ac4fa4b45741bccd4080c19ab6d61365a46d6821ca",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+      "h": "8e7febca4bc75ce5f7a7c82d5caf43ff2eb06d457e4fdedad7019110cd347264",
+      "kind": "asset",
+      "result": "6da7629c29bf98e26d24493f26ce77233efb74f9",
+      "blob": "ff059d24c899a39aebb0db84c4de179eb9799b6a",
+      "actual": "8e7febca4bc75ce5f7a7c82d5caf43ff2eb06d457e4fdedad7019110cd347264",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-horizon-consumer-20261228/evidence-delta.json",
+      "h": "2175f6c4708abb9432a6f91040bbb0ab7fe738cf8f32aae3bfd9d85bcb12c774",
+      "kind": "evidence",
+      "result": "6da7629c29bf98e26d24493f26ce77233efb74f9",
+      "blob": "1420cbfab94da3782849d5ae9781589b1a185de4",
+      "actual": "2175f6c4708abb9432a6f91040bbb0ab7fe738cf8f32aae3bfd9d85bcb12c774",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+      "h": "d48a0af6b83b3dd2a375671e5febf498890d5380bba723b109bf7e28c1676d1d",
+      "kind": "asset",
+      "result": "9f797b17399aa971a4e55e6b1c0a00071c0992f2",
+      "blob": "f25d95296dabb40fec93f2d352c318605122cfdf",
+      "actual": "d48a0af6b83b3dd2a375671e5febf498890d5380bba723b109bf7e28c1676d1d",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-h7-mechanism-recipe-20261228/evidence-delta.json",
+      "h": "c956e9e3ae85b2911a8f22140358c86d00b43c9a09dff35dd1147fbfea20f448",
+      "kind": "evidence",
+      "result": "9f797b17399aa971a4e55e6b1c0a00071c0992f2",
+      "blob": "186e31cd07b6e1b1971964fcf4f7eec882590c42",
+      "actual": "c956e9e3ae85b2911a8f22140358c86d00b43c9a09dff35dd1147fbfea20f448",
+      "exact": true
+    },
+    {
+      "p": "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+      "h": "ef273f10bb8570c458cd84ca5ab806679f2d65a4ddc67dd1b67c45053fe6df73",
+      "kind": "asset",
+      "result": "e57bd0da68c9826520bd134b6981966949af790c",
+      "blob": "a392c69a5a7de0e79afafd068eed4e96a04801d1",
+      "actual": "ef273f10bb8570c458cd84ca5ab806679f2d65a4ddc67dd1b67c45053fe6df73",
+      "exact": true
+    },
+    {
+      "p": "experiments/ura167-reference-compatibility-20261228/evidence-delta.json",
+      "h": "69dacc945acf6582ed6467f55bb8f97f398a15a6a88960a688471bf8618ba879",
+      "kind": "evidence",
+      "result": "e57bd0da68c9826520bd134b6981966949af790c",
+      "blob": "6e330d9af949217cb343d32ec88c750d8ef2b858",
+      "actual": "69dacc945acf6582ed6467f55bb8f97f398a15a6a88960a688471bf8618ba879",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
+      "h": "4daa5aa9844d2d3d115d20150417931a53697dddac5f77b29397eede085d9d37",
+      "kind": "asset",
+      "result": "78a1c59bd3a27edc40cfe242927f0850ee37e557",
+      "blob": "15146acd999dbf278a365058778ee0de9b960dfd",
+      "actual": "4daa5aa9844d2d3d115d20150417931a53697dddac5f77b29397eede085d9d37",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-long-reference-trend-20261228/evidence-delta.json",
+      "h": "23e40af4c4cb3c36cbf332d4a0a2e21597d79a24905bbbd57cc95642c11d6cdd",
+      "kind": "evidence",
+      "result": "78a1c59bd3a27edc40cfe242927f0850ee37e557",
+      "blob": "de1b09ce7908e2c1aac6c8091f14dde8f0f9f55d",
+      "actual": "23e40af4c4cb3c36cbf332d4a0a2e21597d79a24905bbbd57cc95642c11d6cdd",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+      "h": "49dc3c61777238361302828a3745940ddc321157a434399513dfc6ef589ee8dd",
+      "kind": "asset",
+      "result": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+      "blob": "88a037cf3a491b77367a7aff119b3d62f130e0ef",
+      "actual": "49dc3c61777238361302828a3745940ddc321157a434399513dfc6ef589ee8dd",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-treasury-bill-contract-20261228/evidence-delta.json",
+      "h": "94f464d906cff507f644a760cabbbf8c90d18627c227da90612d7d81dddfc063",
+      "kind": "evidence",
+      "result": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+      "blob": "2092152be80176764d028d37cd17eb6c51051df6",
+      "actual": "94f464d906cff507f644a760cabbbf8c90d18627c227da90612d7d81dddfc063",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+      "h": "2ffbcee174483ff1ba49f6afae78778d1b708e1cebb669e3187e499e1dcc1d3c",
+      "kind": "asset",
+      "result": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+      "blob": "f022526421df31e65924691720b2b2c4af314eb3",
+      "actual": "2ffbcee174483ff1ba49f6afae78778d1b708e1cebb669e3187e499e1dcc1d3c",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr12-dmo-reference-data-20261228/evidence-delta.json",
+      "h": "2e1742171cbfa22febf2c7b1ce50f5cf6fe37ea619918d6cce8679a1eb62f6a8",
+      "kind": "evidence",
+      "result": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+      "blob": "20cb7f7b85c1ef5c868670060f5aff212b87c204",
+      "actual": "2e1742171cbfa22febf2c7b1ce50f5cf6fe37ea619918d6cce8679a1eb62f6a8",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+      "h": "714c3dd592ada02c66d54ac23caf1b2dc59141ac2eab88bec8b2cdb437c23c52",
+      "kind": "asset",
+      "result": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+      "blob": "37ba52fe5bbfcf41e6dc16000a4d0dab720a659c",
+      "actual": "714c3dd592ada02c66d54ac23caf1b2dc59141ac2eab88bec8b2cdb437c23c52",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-d1a-join-20261228/evidence-delta.json",
+      "h": "263e3fda17ba4ab182d949d01bb643f23d5ed1d4565c8f313917bd6b3677d026",
+      "kind": "evidence",
+      "result": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+      "blob": "21a199d81ff49cca53c8f387fe6a96eb63c2c3a5",
+      "actual": "263e3fda17ba4ab182d949d01bb643f23d5ed1d4565c8f313917bd6b3677d026",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+      "h": "6ae50b12a069bf549711ec5c8e9afbb01b6e259df4b48e7a4cc5ea8d36d0c41b",
+      "kind": "asset",
+      "result": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+      "blob": "e7141326ef600c2c4e094978e2402a884dc0b289",
+      "actual": "6ae50b12a069bf549711ec5c8e9afbb01b6e259df4b48e7a4cc5ea8d36d0c41b",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-accrued-contract-20261228/evidence-delta.json",
+      "h": "954929443405e0055c642a8a2b57647ab8ed41d35645f3a2d1614219264cd83b",
+      "kind": "evidence",
+      "result": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+      "blob": "c2e769840c02fa855c176fa242de2b23d3016edf",
+      "actual": "954929443405e0055c642a8a2b57647ab8ed41d35645f3a2d1614219264cd83b",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+      "h": "67a975e86225841d6ed79e5d93d6d6645bfef8b31648db59eb189012d55d7047",
+      "kind": "asset",
+      "result": "90283640cd04e770534d3273b9ac076c78d02a67",
+      "blob": "7b4703151ad1899847fa2fb16e60693ec8602f3d",
+      "actual": "67a975e86225841d6ed79e5d93d6d6645bfef8b31648db59eb189012d55d7047",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-calendar-20261228/evidence-delta.json",
+      "h": "8671a349d620f72a65f1052cc6c72625e4ce2ce2702b984f2817c8dcabe33b37",
+      "kind": "evidence",
+      "result": "90283640cd04e770534d3273b9ac076c78d02a67",
+      "blob": "59c8cff4942dc076264ae879e303f15881a9bcb0",
+      "actual": "8671a349d620f72a65f1052cc6c72625e4ce2ce2702b984f2817c8dcabe33b37",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+      "h": "51e03ae7ec3e70abb53f08ba6d960e0c454ecfce00fe0024a9a08d9f909d668d",
+      "kind": "asset",
+      "result": "311e95107e2b11e43619505e50dd05360a6490da",
+      "blob": "e5514ee564a585c41e1f5ea773350c0dcbad4521",
+      "actual": "51e03ae7ec3e70abb53f08ba6d960e0c454ecfce00fe0024a9a08d9f909d668d",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-frozen-carry-net-negative-20261228/evidence-delta.json",
+      "h": "ea9a273e242cbabae33e67baeb00b1f6c95ffcc0420b9d2ccc5f7b10c5dcbe2d",
+      "kind": "evidence",
+      "result": "311e95107e2b11e43619505e50dd05360a6490da",
+      "blob": "16ff49116566c38ee8d235b17883328b5b21d920",
+      "actual": "ea9a273e242cbabae33e67baeb00b1f6c95ffcc0420b9d2ccc5f7b10c5dcbe2d",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+      "h": "e21cc074024b2355eb85e49278fba07e21206d231322508e3f8c4e698ffc8524",
+      "kind": "asset",
+      "result": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+      "blob": "0f2a648b3b822010fa4ef9a8e08c4e390277cabe",
+      "actual": "e21cc074024b2355eb85e49278fba07e21206d231322508e3f8c4e698ffc8524",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-monthly-matched-20261228/evidence-delta.json",
+      "h": "1de441efb9d2627baea36fafcb4c6a267dd82484098f0736056da1f8216870b3",
+      "kind": "evidence",
+      "result": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+      "blob": "00c6a1a25de838269d37096bf97f736e108a4bf0",
+      "actual": "1de441efb9d2627baea36fafcb4c6a267dd82484098f0736056da1f8216870b3",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
+      "h": "9c0a0a58512b4bea98377b54751bcafb066eb8c9f290b3921a58ef41ffdd3d52",
+      "kind": "asset",
+      "result": "e876a64773061024e777ac963b613c2c7fc0f538",
+      "blob": "f2a8a5a27703e72cca594053eb4d1a263d59ebf6",
+      "actual": "9c0a0a58512b4bea98377b54751bcafb066eb8c9f290b3921a58ef41ffdd3d52",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr05-persistent-state-routing-20261228/evidence-delta.json",
+      "h": "54e7bc4e8b49d2c49d09e36b1c1d80992c3bb4144090e463c63ca3c843a30172",
+      "kind": "evidence",
+      "result": "e876a64773061024e777ac963b613c2c7fc0f538",
+      "blob": "0484391a86c3cc58f26456b46ebe6e5f993e05aa",
+      "actual": "54e7bc4e8b49d2c49d09e36b1c1d80992c3bb4144090e463c63ca3c843a30172",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+      "h": "cf4c599387258e697d6069f2a92b4f99d8e542aaf81f9c55297e0c9466fbfb63",
+      "kind": "asset",
+      "result": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6",
+      "blob": "daf0cc58d15f7d4fe375fc85f91f9318a9a31c8f",
+      "actual": "cf4c599387258e697d6069f2a92b4f99d8e542aaf81f9c55297e0c9466fbfb63",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr13-dmo-adwin-risk-20261228/evidence-delta.json",
+      "h": "6dca43c0261c411bb51a721f99ce76d9198aa35069773004353841af8af2539a",
+      "kind": "evidence",
+      "result": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6",
+      "blob": "cb686a506a33b17c47e6eb4e6ad78cc95430aa8c",
+      "actual": "6dca43c0261c411bb51a721f99ce76d9198aa35069773004353841af8af2539a",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+      "h": "ba9466073ddf0ff0d0aebbed8a019b039a662003e25cc68a4e2cf4f23badb134",
+      "kind": "asset",
+      "result": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+      "blob": "651b8fb3eeac8c19da9d8c2df05de0bfb5258aaf",
+      "actual": "ba9466073ddf0ff0d0aebbed8a019b039a662003e25cc68a4e2cf4f23badb134",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr07-dmo-duration-generation-20261228/evidence-delta.json",
+      "h": "2d2cff3abeb19e1b1b45cdbf8ecbac60026763d556d0d7253ad466c2058f71cb",
+      "kind": "evidence",
+      "result": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+      "blob": "86de5c738ee5ad7d50618959c76e4980f1b66b9e",
+      "actual": "2d2cff3abeb19e1b1b45cdbf8ecbac60026763d556d0d7253ad466c2058f71cb",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+      "h": "2c25becf98aaf39ce0d76e4da3c39b89e779ebf6e9336f0bdb1d0eb713778807",
+      "kind": "asset",
+      "result": "fa22ec7eee9224125cddd829693fe76550abc337",
+      "blob": "59cb19df831ac8ba35d79894b0a901d3c626c69d",
+      "actual": "2c25becf98aaf39ce0d76e4da3c39b89e779ebf6e9336f0bdb1d0eb713778807",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-tips-initial-adjustment-20261228/evidence-delta.json",
+      "h": "20182fdd28b9e8e1d4c4110b83a8406e3b3739100fd282c03ff8fd8f9650fd4d",
+      "kind": "evidence",
+      "result": "fa22ec7eee9224125cddd829693fe76550abc337",
+      "blob": "ddfee48c5794217c735a30420e0fd65688683df7",
+      "actual": "20182fdd28b9e8e1d4c4110b83a8406e3b3739100fd282c03ff8fd8f9650fd4d",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+      "h": "da11a5078908ce1419806d4f6af29c552a8c6ba15573a2756f7685c2ac2e48e1",
+      "kind": "asset",
+      "result": "be170128c641d7121bdf6d702a6806915c0c49c4",
+      "blob": "7e36eea013fe07c9c00d95ab1e07680519bb1215",
+      "actual": "da11a5078908ce1419806d4f6af29c552a8c6ba15573a2756f7685c2ac2e48e1",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-nport-fund-flow-2021-20261228/evidence-delta.json",
+      "h": "9f662dcc5e2d8d8f238d0ab380628af35b2ae5864ff9ed55fa8e20819c674952",
+      "kind": "evidence",
+      "result": "be170128c641d7121bdf6d702a6806915c0c49c4",
+      "blob": "f21b5f3d430667462b573d20b2d075a2faf5b8ba",
+      "actual": "9f662dcc5e2d8d8f238d0ab380628af35b2ae5864ff9ed55fa8e20819c674952",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+      "h": "ab201c1bef019de7aea353ad7cb5e2705faf822a8e079e5eafa98f0805f4c886",
+      "kind": "asset",
+      "result": "236964492246b57047bf39beccac50074d97c648",
+      "blob": "d10151b6bb31d88fe84492cf3432e98984b4150a",
+      "actual": "ab201c1bef019de7aea353ad7cb5e2705faf822a8e079e5eafa98f0805f4c886",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-nport-fund-flow-2023-replication-20261228/evidence-delta.json",
+      "h": "c55ff1b9aadd03c75e28b3bec98fc7f77f5f8a0ee1c01b77d7110577b9b5b53b",
+      "kind": "evidence",
+      "result": "236964492246b57047bf39beccac50074d97c648",
+      "blob": "fcdd857829e711d2364dd052a5d8b8adaaff0f42",
+      "actual": "c55ff1b9aadd03c75e28b3bec98fc7f77f5f8a0ee1c01b77d7110577b9b5b53b",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+      "h": "57d309c98d340d768f5491a12dce7c6d7715281a146491c759c9da45a3ffe85e",
+      "kind": "asset",
+      "result": "b2369436d29d5206602d7329575dfd38d0143469",
+      "blob": "06b6b0bf280701b2b3cda29a0d955f9e3b8c8867",
+      "actual": "57d309c98d340d768f5491a12dce7c6d7715281a146491c759c9da45a3ffe85e",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-aemo-vic1-lagged-demand-20261228/evidence-delta.json",
+      "h": "25f1f5c154597fbc639285d05143b908eab69741fb2b464a5975d459930ad2d5",
+      "kind": "evidence",
+      "result": "b2369436d29d5206602d7329575dfd38d0143469",
+      "blob": "ed6c1aa3bb66f85aebcac854834b54e6f68888d6",
+      "actual": "25f1f5c154597fbc639285d05143b908eab69741fb2b464a5975d459930ad2d5",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl",
+      "h": "fc462fd127d395afc036e84996fb8d2875d7d5d35cb50468b3e85bf2357c186e",
+      "kind": "asset",
+      "result": "d80a6918bc325d3adb77769cd8d8ccaa9f651b14",
+      "blob": "06c00215ca7ef64636048cc184723666634e81de",
+      "actual": "fc462fd127d395afc036e84996fb8d2875d7d5d35cb50468b3e85bf2357c186e",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r06-r07-state-conditionality-20261228/evidence-delta.json",
+      "h": "3517e8e35cc5bc3ea7baee6896fab5b1e1117c3232a52b82ca3ff982044354bf",
+      "kind": "evidence",
+      "result": "d80a6918bc325d3adb77769cd8d8ccaa9f651b14",
+      "blob": "c739487eeb21ab655f020c15d9997147c11da897",
+      "actual": "3517e8e35cc5bc3ea7baee6896fab5b1e1117c3232a52b82ca3ff982044354bf",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-binance-seven-spot-r1-20261228/asset-delta.jsonl",
+      "h": "9e87cdfdb68710fa13622705e3f479a4d8f939053c0904b9954c899d6a9fe928",
+      "kind": "asset",
+      "result": "b09a2074e132b3f401970909feb45d799496c819",
+      "blob": "60aa14fe57130b0709bdae0c0275a2c6c7b0cc18",
+      "actual": "9e87cdfdb68710fa13622705e3f479a4d8f939053c0904b9954c899d6a9fe928",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-binance-seven-spot-r1-20261228/evidence-delta.json",
+      "h": "2ec406b6cfd43141a253eca853a1498f97ab17933c053553713b492a17696aec",
+      "kind": "evidence",
+      "result": "b09a2074e132b3f401970909feb45d799496c819",
+      "blob": "c53271271500e510989c24a2aa6d4e6e63e8f924",
+      "actual": "2ec406b6cfd43141a253eca853a1498f97ab17933c053553713b492a17696aec",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
+      "h": "e1ab20a58820d3e47120a90ad7e981ef99a636c31c1b32d2da66ad54111d36f1",
+      "kind": "asset",
+      "result": "d303bf17ababcd9eda5ede49eddb9f2a608715be",
+      "blob": "780c1670490b90637c33897543958cbad6a1bc41",
+      "actual": "e1ab20a58820d3e47120a90ad7e981ef99a636c31c1b32d2da66ad54111d36f1",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/evidence-delta.json",
+      "h": "ac16d3ad1c19f7ac781518b100f447dc209e09c329c04b867e97965d6e1a58ad",
+      "kind": "evidence",
+      "result": "d303bf17ababcd9eda5ede49eddb9f2a608715be",
+      "blob": "5f77d160ad25a017efc662da03db17d5b2989d6b",
+      "actual": "ac16d3ad1c19f7ac781518b100f447dc209e09c329c04b867e97965d6e1a58ad",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+      "h": "6bb41d4b3a246b6b143e50cfe9b4542433dca47d78685e1481206889901badc7",
+      "kind": "asset",
+      "result": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+      "blob": "0aee4a0f25b7008f64850abfe59c91497a94b0f7",
+      "actual": "6bb41d4b3a246b6b143e50cfe9b4542433dca47d78685e1481206889901badc7",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-fdic-funding-risk-20261228/evidence-delta.json",
+      "h": "f8a1a05edce2d772864a1d784fdb4943b1eed16214b72903e4eb8d08a4bdf894",
+      "kind": "evidence",
+      "result": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+      "blob": "cc9eb197cccb1989ce405d61f49de8b27e88d0cd",
+      "actual": "f8a1a05edce2d772864a1d784fdb4943b1eed16214b72903e4eb8d08a4bdf894",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
+      "h": "ec9c41a95aa67664af419fb1cd3125888fe25c750c85be8536464f01bbaf915f",
+      "kind": "asset",
+      "result": "67bc28664302679a02bf1450eb0ee44734586064",
+      "blob": "a5e98c5407ca329af774e62c2e0091caf2362e18",
+      "actual": "ec9c41a95aa67664af419fb1cd3125888fe25c750c85be8536464f01bbaf915f",
+      "exact": true
+    },
+    {
+      "p": "experiments/hma-dmo-matched-roll-down-20261228/evidence-delta.json",
+      "h": "1b4d4d16a9fe281031f1560beed97595fa3b3c3c4e4b4c0b9ac06fd79abc691f",
+      "kind": "evidence",
+      "result": "67bc28664302679a02bf1450eb0ee44734586064",
+      "blob": "efe52c112dc4f90d06f3a745b00f95cd00838f89",
+      "actual": "1b4d4d16a9fe281031f1560beed97595fa3b3c3c4e4b4c0b9ac06fd79abc691f",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl",
+      "h": "8b658966b7cd6e09db87846d797c9c6f00f54dd5797d8c0969bfb0fbb7eca773",
+      "kind": "asset",
+      "result": "fbc58a7db0042f2cffd1b2985cae5f1b33a31f31",
+      "blob": "d7fd92f61f8b99e605d770ecf5be4dde21ba82ec",
+      "actual": "8b658966b7cd6e09db87846d797c9c6f00f54dd5797d8c0969bfb0fbb7eca773",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-ff5-portfolio-identity-20261228/evidence-delta.json",
+      "h": "47aea59f05534d925e92f4b5253db794ebe718d4c6baa5523a8063de51026dc8",
+      "kind": "evidence",
+      "result": "fbc58a7db0042f2cffd1b2985cae5f1b33a31f31",
+      "blob": "7ac2f345cca63d575e87886b1234240997a18dab",
+      "actual": "47aea59f05534d925e92f4b5253db794ebe718d4c6baa5523a8063de51026dc8",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-moreira-muir-overlay-20261228/asset-delta.jsonl",
+      "h": "dc6ef637c917deea454be35f4e69993b0d25c80099784d9f8bf42c866e3b2e28",
+      "kind": "asset",
+      "result": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+      "blob": "4d65981f211373c445c43886c12983699bbe2a8a",
+      "actual": "dc6ef637c917deea454be35f4e69993b0d25c80099784d9f8bf42c866e3b2e28",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-moreira-muir-overlay-20261228/evidence-delta.json",
+      "h": "5bc3bcd0d6135685513791b2f638312a0882b71adbe52cdd9448d4f67efd9784",
+      "kind": "evidence",
+      "result": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+      "blob": "489edcbe73132cc46bfcf3428f1cd53ea669a812",
+      "actual": "5bc3bcd0d6135685513791b2f638312a0882b71adbe52cdd9448d4f67efd9784",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-mm-fixed-family-envelope-20261228/asset-delta.jsonl",
+      "h": "068e54f97cbcd33b27ac64295e77ed4ed820960252bf36e988a7cec149824269",
+      "kind": "asset",
+      "result": "6c69662df816d9ff8f1c90df11da5c93dfcf122c",
+      "blob": "2f865c1bbe3cf9a2847ec4fc45dc22a974115325",
+      "actual": "068e54f97cbcd33b27ac64295e77ed4ed820960252bf36e988a7cec149824269",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-mm-fixed-family-envelope-20261228/evidence-delta.json",
+      "h": "8e1ec5e23e968e7c8612bd2fb1c050e0ba0a22cf76d00356f1262ed8a7a69e54",
+      "kind": "evidence",
+      "result": "6c69662df816d9ff8f1c90df11da5c93dfcf122c",
+      "blob": "f32865486d8cafaf2c900b6e9d1ef4e60844de09",
+      "actual": "8e1ec5e23e968e7c8612bd2fb1c050e0ba0a22cf76d00356f1262ed8a7a69e54",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl",
+      "h": "7cf3f32dadd31324e182063492f209910b0a02647226a6e0f28f7c98599cccf5",
+      "kind": "asset",
+      "result": "743f1a4450984365629e9265a9198e6dea57ba0c",
+      "blob": "202fd5b4eee89fb07e9560184cdbef9b2f1927b3",
+      "actual": "7cf3f32dadd31324e182063492f209910b0a02647226a6e0f28f7c98599cccf5",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-tbill-cash-roll-20261228/evidence-delta.json",
+      "h": "8f4f1357f270b52264fdaf0bfda7edf15eca2d4e6a4bc4556bb40d3943b32bb4",
+      "kind": "evidence",
+      "result": "743f1a4450984365629e9265a9198e6dea57ba0c",
+      "blob": "150b5d1f754068382a50822294b5a8f88f640d2b",
+      "actual": "8f4f1357f270b52264fdaf0bfda7edf15eca2d4e6a4bc4556bb40d3943b32bb4",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl",
+      "h": "0f051893acb499c715b37a500a51b7e6d6930d9ab8bbf417a4df1fab3eb55d2f",
+      "kind": "asset",
+      "result": "d14a66205ccc81f4648a437b0b075bc3d7a5393f",
+      "blob": "766786456d5b89402534cbdb5de40317f7b41e06",
+      "actual": "0f051893acb499c715b37a500a51b7e6d6930d9ab8bbf417a4df1fab3eb55d2f",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-dgu-ff21-allocation-20261228/evidence-delta.json",
+      "h": "3941090be09336e2ce612fd9884e51f6e007a35e2dcb3133544caf1e3bdbafcc",
+      "kind": "evidence",
+      "result": "d14a66205ccc81f4648a437b0b075bc3d7a5393f",
+      "blob": "8756f472c50d7be808258ac832151a2361796c80",
+      "actual": "3941090be09336e2ce612fd9884e51f6e007a35e2dcb3133544caf1e3bdbafcc",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-dgu-ff21-time-transfer-20261228/asset-delta.jsonl",
+      "h": "bc638648b7b39966f70672a631d34d80a8d938bc8e0a881e6fe638f6ba9659e5",
+      "kind": "asset",
+      "result": "fac99e1d148bc8587b4661d40b87dc746cd3ce0c",
+      "blob": "c05c4118e6f6a66fc2b021bfdb6478b8ac373036",
+      "actual": "bc638648b7b39966f70672a631d34d80a8d938bc8e0a881e6fe638f6ba9659e5",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-dgu-ff21-time-transfer-20261228/evidence-delta.json",
+      "h": "13323b3d1ede5b0a7359ffb8ba4862d19f2c0a88d17a592facb952cc49d87b0e",
+      "kind": "evidence",
+      "result": "fac99e1d148bc8587b4661d40b87dc746cd3ce0c",
+      "blob": "56213aa96d6dcf05fdbad9f99855b01e93bed3e3",
+      "actual": "13323b3d1ede5b0a7359ffb8ba4862d19f2c0a88d17a592facb952cc49d87b0e",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl",
+      "h": "4379d93d69631497202d8a3b3f2f9be1e8291d9da2fdfb4b6e51a0304e24dcaa",
+      "kind": "asset",
+      "result": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+      "blob": "9b34dd2082b2762d0698eda933ccbbc3fbcc7fe6",
+      "actual": "4379d93d69631497202d8a3b3f2f9be1e8291d9da2fdfb4b6e51a0304e24dcaa",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r16-fixed-slate-selection-20261228/evidence-delta.json",
+      "h": "55b4a1233f6b1b69d2f0840f07abb975160e6df692e2f93ea54c1e50a4ba4cd4",
+      "kind": "evidence",
+      "result": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+      "blob": "26d8c6698882aecc034bee2bdfb238bef3e7f604",
+      "actual": "55b4a1233f6b1b69d2f0840f07abb975160e6df692e2f93ea54c1e50a4ba4cd4",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-faber-industry10-rotation-20261228/asset-delta.jsonl",
+      "h": "9d9fa40ce370e7562bb5efc6a1419c1e27ed124d34ea1ec5ac5ea950e4417f99",
+      "kind": "asset",
+      "result": "aec63fa3ff264431e66f42f9e51179bb24f700b1",
+      "blob": "4fb2b531324696e1705c3cf07d4b7cfc70d44869",
+      "actual": "9d9fa40ce370e7562bb5efc6a1419c1e27ed124d34ea1ec5ac5ea950e4417f99",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-faber-industry10-rotation-20261228/evidence-delta.json",
+      "h": "f3548dc1a3c6824445570d6be37bcd8a3abd3a5b60d01feee5af866c837af803",
+      "kind": "evidence",
+      "result": "aec63fa3ff264431e66f42f9e51179bb24f700b1",
+      "blob": "28f142971cbf347909b4c4a80e168b6ccbe9679e",
+      "actual": "f3548dc1a3c6824445570d6be37bcd8a3abd3a5b60d01feee5af866c837af803",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-faber-industry10-hold5-20261228/asset-delta.jsonl",
+      "h": "ff23993b69e7e2b907505a2e95d75646f061429c124a238f87a4e600dda5992c",
+      "kind": "asset",
+      "result": "4bad1c499fb442f4c73116ce0caae63cef5ca93d",
+      "blob": "17906e3de621c2bf3be83b7f2a1f4accab3df0c8",
+      "actual": "ff23993b69e7e2b907505a2e95d75646f061429c124a238f87a4e600dda5992c",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-faber-industry10-hold5-20261228/evidence-delta.json",
+      "h": "21d75f4b42706606ac15273de85c6fbb5c8460c6effe609d447fbe7b07fb1f96",
+      "kind": "evidence",
+      "result": "4bad1c499fb442f4c73116ce0caae63cef5ca93d",
+      "blob": "52a7759037939d4a8e0bcf13b48f2f3c59304e83",
+      "actual": "21d75f4b42706606ac15273de85c6fbb5c8460c6effe609d447fbe7b07fb1f96",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-grobys-kolari-industry48-20261228/asset-delta.jsonl",
+      "h": "84c0c9e442f3335dd7ae2740391f47987b11f34a9764265a478a4197c2f17f2e",
+      "kind": "asset",
+      "result": "29bce67bac67bad64705cf033bff7516c6650f51",
+      "blob": "534b674112bb6c5d8ce8a290d13571df72af93fb",
+      "actual": "84c0c9e442f3335dd7ae2740391f47987b11f34a9764265a478a4197c2f17f2e",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-grobys-kolari-industry48-20261228/evidence-delta.json",
+      "h": "e90c3f6f7bb199e6a835871143651fcdac39acd0810ae91d9685604abe1d771b",
+      "kind": "evidence",
+      "result": "29bce67bac67bad64705cf033bff7516c6650f51",
+      "blob": "f995248db18632b35ba8ba0aeb213bc14876e5ea",
+      "actual": "e90c3f6f7bb199e6a835871143651fcdac39acd0810ae91d9685604abe1d771b",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
+      "h": "160c2b8d940708a9bd8ef0d6142d7938fa204c65a1d65f7669b7ba19b8f90108",
+      "kind": "asset",
+      "result": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "blob": "7a5778dbadb4691d6f9650e86c2c2031c92e85ec",
+      "actual": "160c2b8d940708a9bd8ef0d6142d7938fa204c65a1d65f7669b7ba19b8f90108",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r09-r15-inheritance-1-20261228/evidence-delta.json",
+      "h": "c7e519c261ac25c429f7f9ee446f9c3dcc4797fc1b82c8cce9f6465808711b51",
+      "kind": "evidence",
+      "result": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "blob": "2704b2a10899ccbb21ae0851e38a3db118774d1b",
+      "actual": "c7e519c261ac25c429f7f9ee446f9c3dcc4797fc1b82c8cce9f6465808711b51",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
+      "h": "e2fda13d2e99914ae465d8ea04466cd36089d6630080bedf586a0fb4e49dcdef",
+      "kind": "asset",
+      "result": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "blob": "17bae4caae8dd13b524c0d5c0fa56ce988251fa9",
+      "actual": "e2fda13d2e99914ae465d8ea04466cd36089d6630080bedf586a0fb4e49dcdef",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r09-r15-inheritance-2-20261228/evidence-delta.json",
+      "h": "f7df1b8b1f05f66018ba58a095d8bf20187e42872ceb3f5857e0866410206e78",
+      "kind": "evidence",
+      "result": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "blob": "3bf0f7c1c1e54a469eeb937cb723a6f3c614216b",
+      "actual": "f7df1b8b1f05f66018ba58a095d8bf20187e42872ceb3f5857e0866410206e78",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
+      "h": "b766c50e0534e38a251985ee2c0cec39198648d1185942d92b08ea2cab82bd6b",
+      "kind": "asset",
+      "result": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "blob": "609d81fb194c2e70a39192a37a85fd1650fed339",
+      "actual": "b766c50e0534e38a251985ee2c0cec39198648d1185942d92b08ea2cab82bd6b",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r09-r15-inheritance-3-20261228/evidence-delta.json",
+      "h": "f1f2a612548a30938177763c7087748ee13f2d531fefdcd4e542286c8d246c48",
+      "kind": "evidence",
+      "result": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "blob": "cf22337317720b186f5c44611cb02f777cd8822d",
+      "actual": "f1f2a612548a30938177763c7087748ee13f2d531fefdcd4e542286c8d246c48",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl",
+      "h": "9c5d692453202586cfb580d0e4be8714219c2f16d27979235fe15efcc3868fd4",
+      "kind": "asset",
+      "result": "b456018efd9c962202169856e8b7c4e114e29f59",
+      "blob": "82797ea728c333648a9c4e5a4b3e8448ef05e28f",
+      "actual": "9c5d692453202586cfb580d0e4be8714219c2f16d27979235fe15efcc3868fd4",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-faber-sealed-worker-transfer-20261228/evidence-delta.json",
+      "h": "2f4ca24fb35950883404962c7c43278fb5528130ae8789ba7329bb3e757e3e56",
+      "kind": "evidence",
+      "result": "b456018efd9c962202169856e8b7c4e114e29f59",
+      "blob": "d2ef5b4c69126f42e6951825542423f238af888f",
+      "actual": "2f4ca24fb35950883404962c7c43278fb5528130ae8789ba7329bb3e757e3e56",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl",
+      "h": "955ebb6d265137a23ce0a63409efad294d94f895f01e2134588aae8834a8f7d0",
+      "kind": "asset",
+      "result": "f510ecb43e96047561470793a3b91d6bf0cda3da",
+      "blob": "e62dbb5b147d7e923af3a6b0c509509d3b77bbf7",
+      "actual": "955ebb6d265137a23ce0a63409efad294d94f895f01e2134588aae8834a8f7d0",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-common-economic-contrast-20261228/evidence-delta.json",
+      "h": "f5a668cfad0c30f4aba18f046302cc05f631570e7fec5c55424b098c942ee3a0",
+      "kind": "evidence",
+      "result": "f510ecb43e96047561470793a3b91d6bf0cda3da",
+      "blob": "d42b155ba4ad8fc3c4838f81a374b70410b9230c",
+      "actual": "f5a668cfad0c30f4aba18f046302cc05f631570e7fec5c55424b098c942ee3a0",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-za-industry48-data-hold-20261228/asset-delta.jsonl",
+      "h": "e408e0ae82f1406a1a38bbb1e04c92daaae234d375c4108b6f00e2765fc2fdad",
+      "kind": "asset",
+      "result": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+      "blob": "9b08421ffbbd4b4be177ba289046a845450bae2d",
+      "actual": "e408e0ae82f1406a1a38bbb1e04c92daaae234d375c4108b6f00e2765fc2fdad",
+      "exact": true
+    },
+    {
+      "p": "experiments/ebr-r-za-industry48-data-hold-20261228/evidence-delta.json",
+      "h": "47d3c0e91781d94a0d2d6d0a55cc75b045eeb421f18c190fca3d624da0e71593",
+      "kind": "evidence",
+      "result": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+      "blob": "0506ce4ee4e0e58ea2f3b74343fd07d8c6126d91",
+      "actual": "47d3c0e91781d94a0d2d6d0a55cc75b045eeb421f18c190fca3d624da0e71593",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r17-exante-information-value-20261228/asset-delta.jsonl",
+      "h": "96d55890f95972871dc0d6ad0916028d343475f2b11d78042dd03aa2d081db05",
+      "kind": "asset",
+      "result": "f02679579ced1518c05fa814ea3e33b8f8ab4bbf",
+      "blob": "1fd6297901e5f563759b64aa3943dda1e20922eb",
+      "actual": "96d55890f95972871dc0d6ad0916028d343475f2b11d78042dd03aa2d081db05",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r17-exante-information-value-20261228/evidence-delta.json",
+      "h": "471354adec7035a7bc6227e99b81539fc39a7442f6884d50ff40b02862128411",
+      "kind": "evidence",
+      "result": "f02679579ced1518c05fa814ea3e33b8f8ab4bbf",
+      "blob": "2e942615e48b64f2f19a5abd62eb611fe4693637",
+      "actual": "471354adec7035a7bc6227e99b81539fc39a7442f6884d50ff40b02862128411",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r18-structure-convergence-20261228/asset-delta.jsonl",
+      "h": "b58c0826a26bd1d5df7d6dc8ab79989d3addc24dbf69cdad3811b0a1e19f70db",
+      "kind": "asset",
+      "result": "30e2842201aa54d6e9fc758dc02b08bcdf20927e",
+      "blob": "7f064fe0da69173e956b56e61ef6c5fcd6942994",
+      "actual": "b58c0826a26bd1d5df7d6dc8ab79989d3addc24dbf69cdad3811b0a1e19f70db",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r18-structure-convergence-20261228/evidence-delta.json",
+      "h": "6f47e4a19f519585769e76c7150264ef15005848c6c951f8bdedd1e1202b444b",
+      "kind": "evidence",
+      "result": "30e2842201aa54d6e9fc758dc02b08bcdf20927e",
+      "blob": "803e3fd94a82d20540d35971c6c7c90518040e2f",
+      "actual": "6f47e4a19f519585769e76c7150264ef15005848c6c951f8bdedd1e1202b444b",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r19-factor-matched-20261228/asset-delta.jsonl",
+      "h": "02ef899d1c6ca6ed32ffeb6359c8fcbe402f4749ca32014a456f4aa1306dc5f7",
+      "kind": "asset",
+      "result": "b1593d59709fa1150da5bc2f292ff413c22a8149",
+      "blob": "3acfa88a51a3ad3b9cc11a2b94e3b5209dcae2db",
+      "actual": "02ef899d1c6ca6ed32ffeb6359c8fcbe402f4749ca32014a456f4aa1306dc5f7",
+      "exact": true
+    },
+    {
+      "p": "experiments/inverse-r19-factor-matched-20261228/evidence-delta.json",
+      "h": "b6f14f2c353448cca6fdda53ac3bf34e7a13135a5099b9ccfbc9e9ff3e248178",
+      "kind": "evidence",
+      "result": "b1593d59709fa1150da5bc2f292ff413c22a8149",
+      "blob": "7ec1d84692eda2a31354226879172dd9500124eb",
+      "actual": "b6f14f2c353448cca6fdda53ac3bf34e7a13135a5099b9ccfbc9e9ff3e248178",
+      "exact": true
+    },
+    {
+      "p": "experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl",
+      "h": "68c3b62578d53e0bb29b097bfd8046f60ffdd7843fb2379c89ab699041580b13",
+      "kind": "asset",
+      "result": "d4811c4acb57b0658ac9050b36a767a78d182290",
+      "blob": "a80d0859b5f48da8809d18a39a8ea4876fc91f73",
+      "actual": "68c3b62578d53e0bb29b097bfd8046f60ffdd7843fb2379c89ab699041580b13",
+      "exact": true
+    },
+    {
+      "p": "experiments/r20-ebr-r-annual-risk-budget-20261228/evidence-delta.json",
+      "h": "2a9bc922a4d6c3db2c317195df7490cbdd96c536bc7f264d63f7d744ee2f7ffe",
+      "kind": "evidence",
+      "result": "d4811c4acb57b0658ac9050b36a767a78d182290",
+      "blob": "dc40a090d6dcaa3338a540ed060452598d582915",
+      "actual": "2a9bc922a4d6c3db2c317195df7490cbdd96c536bc7f264d63f7d744ee2f7ffe",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-final-representability-20261228/asset-delta.jsonl",
+      "h": "7dc3e5e670985aebc2d38441435fa94148725cd522c9f6ab71cc15b0ccacdcd0",
+      "kind": "asset",
+      "result": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+      "blob": "859f1bfabe5f71bd8671dfcf3a6e7628bb8f5333",
+      "actual": "7dc3e5e670985aebc2d38441435fa94148725cd522c9f6ab71cc15b0ccacdcd0",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-final-representability-20261228/evidence-delta.json",
+      "h": "8e80a44ebd1abcef11f62db906278ac9558f1e629c1ec9b7d7e739089f9f1603",
+      "kind": "evidence",
+      "result": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+      "blob": "5b9c7e54f200d5367f12ae13babe8b1e388b6178",
+      "actual": "8e80a44ebd1abcef11f62db906278ac9558f1e629c1ec9b7d7e739089f9f1603",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl",
+      "h": "93e44ba7187fc896ce9977506e5f1c155938168b009a91c218233e35f29b47e3",
+      "kind": "asset",
+      "result": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+      "blob": "60276556ddac496a94d2c12ebb035fc26a864b0b",
+      "actual": "93e44ba7187fc896ce9977506e5f1c155938168b009a91c218233e35f29b47e3",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-portfolio-target-expression-20261228/evidence-delta.json",
+      "h": "b06919bc3f7efce7a6083067f274943e66f0416dc8c88914877eff45472db60d",
+      "kind": "evidence",
+      "result": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+      "blob": "7d1c0a8de33938b82618319cc7f9c56bd6a78b92",
+      "actual": "b06919bc3f7efce7a6083067f274943e66f0416dc8c88914877eff45472db60d",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl",
+      "h": "d272c19303bd5749717761c4d848cab8927ab289db8b2072d5e8d738ba4b7fd5",
+      "kind": "asset",
+      "result": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+      "blob": "8d4f9378fe7af950a3c8f210896a0253addc49d0",
+      "actual": "d272c19303bd5749717761c4d848cab8927ab289db8b2072d5e8d738ba4b7fd5",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-pit-industrial-production-20261228/evidence-delta.json",
+      "h": "8baa74dc8cf976cd1fae1914be51f706e79f4af4ad141d320aa43351218447eb",
+      "kind": "evidence",
+      "result": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+      "blob": "5c224cd89461f179a2ca4dd54174ac16c537571c",
+      "actual": "8baa74dc8cf976cd1fae1914be51f706e79f4af4ad141d320aa43351218447eb",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl",
+      "h": "3517667fd13750f1d1fe3e1b0960ee6c3bb6b9732b660212b442fc3a4a3da427",
+      "kind": "asset",
+      "result": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+      "blob": "5af4a99c5e38dc33c97cdfddc88693c1e02bc923",
+      "actual": "3517667fd13750f1d1fe3e1b0960ee6c3bb6b9732b660212b442fc3a4a3da427",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f01-spf-expectations-20261228/evidence-delta.json",
+      "h": "3697f7046d15b98771d921ea4c1f088fb26dce99492a1d49ef3f4edcbfa56759",
+      "kind": "evidence",
+      "result": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+      "blob": "4435756e1127b323ea6dddd2583eb5d0d660ec8c",
+      "actual": "3697f7046d15b98771d921ea4c1f088fb26dce99492a1d49ef3f4edcbfa56759",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl",
+      "h": "a2c94ab14e484b6972708d80a8585cc3a17554a365b54a4da91946069d4e6962",
+      "kind": "asset",
+      "result": "af1a82a267e56cd89ec214cffcd392c281acd105",
+      "blob": "3a0edcdb84efa5fe4cdac57378248a247f27c4d4",
+      "actual": "a2c94ab14e484b6972708d80a8585cc3a17554a365b54a4da91946069d4e6962",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f02-conditional-opportunity-20261228/evidence-delta.json",
+      "h": "a9a4df145add852da989f75e0cb7ca1049318dbeb88a437b27e8ab261c9a8a33",
+      "kind": "evidence",
+      "result": "af1a82a267e56cd89ec214cffcd392c281acd105",
+      "blob": "e09ff54bb8f12aa618bd3791477f22591fea9522",
+      "actual": "a9a4df145add852da989f75e0cb7ca1049318dbeb88a437b27e8ab261c9a8a33",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-f01-source-bound-worker-20261228/asset-delta.jsonl",
+      "h": "6e4c577bfba300888e0106db4e0b068a6f46cd1b3aa28736e988c1bf723478fa",
+      "kind": "asset",
+      "result": "0b9c25d7035809069460257ec5e59d128ce7467b",
+      "blob": "8e31b5f13d4bc19d55fde164ca03f7823ae67c89",
+      "actual": "6e4c577bfba300888e0106db4e0b068a6f46cd1b3aa28736e988c1bf723478fa",
+      "exact": true
+    },
+    {
+      "p": "experiments/rca-f01-source-bound-worker-20261228/evidence-delta.json",
+      "h": "7437f366cddc395b7ca446edcc5e4e49025f253189c5636de03bfd6fa5f62db0",
+      "kind": "evidence",
+      "result": "0b9c25d7035809069460257ec5e59d128ce7467b",
+      "blob": "889f40b9eaf82bc416335fb764f5bd5724c05ae2",
+      "actual": "7437f366cddc395b7ca446edcc5e4e49025f253189c5636de03bfd6fa5f62db0",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f03-exus-contextual-transfer-20261228/asset-delta.jsonl",
+      "h": "9d3225efbb707f98489dd79f99e81c569cfae3be934162d2c6751f673e906e36",
+      "kind": "asset",
+      "result": "0d757de4f593a9fefd875a001bcf29136cc1c85d",
+      "blob": "1d4f99a1d99c52b7471a18ff0a515964939fb6f1",
+      "actual": "9d3225efbb707f98489dd79f99e81c569cfae3be934162d2c6751f673e906e36",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f03-exus-contextual-transfer-20261228/evidence-delta.json",
+      "h": "781e891f2130bc5ea51a86ce1c88dbb5054225e2f050c1406557de26e6ee39d8",
+      "kind": "evidence",
+      "result": "0d757de4f593a9fefd875a001bcf29136cc1c85d",
+      "blob": "1a17796e494d17ea735b1653bab0f3df08ee5bb0",
+      "actual": "781e891f2130bc5ea51a86ce1c88dbb5054225e2f050c1406557de26e6ee39d8",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f05-long-reversal-risk-20261228/asset-delta.jsonl",
+      "h": "1f03376f9c59ca7ae01e73c83b61b8f3798026631394365952706adb32d36cfc",
+      "kind": "asset",
+      "result": "70ce34cf6fa441f20ad363d19fb2db5beac9b87e",
+      "blob": "30877dae0c2cf64df1aab04285913f67c28f23cd",
+      "actual": "1f03376f9c59ca7ae01e73c83b61b8f3798026631394365952706adb32d36cfc",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f05-long-reversal-risk-20261228/evidence-delta.json",
+      "h": "cc43cb696d43ce36177722acbaa88898a54ded0468d0bf57ada4f9dd93b84b40",
+      "kind": "evidence",
+      "result": "70ce34cf6fa441f20ad363d19fb2db5beac9b87e",
+      "blob": "92aab70d6545fb6aa896a09693d070ae514e9d1f",
+      "actual": "cc43cb696d43ce36177722acbaa88898a54ded0468d0bf57ada4f9dd93b84b40",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
+      "h": "59421bd8135fd8251924c211c8b3892980f9a5fa022a90dc985e1e701370fc20",
+      "kind": "asset",
+      "result": "eb5f79611ded2cb24a1cc3f3460871b962935bf6",
+      "blob": "8673de2e46f274bd0623fba8a75411822124bd05",
+      "actual": "59421bd8135fd8251924c211c8b3892980f9a5fa022a90dc985e1e701370fc20",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f06-policy-event-timing-20261228/evidence-delta.json",
+      "h": "48771934f2dd9acb74048427944dce3c07878afb12dda4a3f06607d5a1e1c30b",
+      "kind": "evidence",
+      "result": "eb5f79611ded2cb24a1cc3f3460871b962935bf6",
+      "blob": "31f730fcb112e92ce0830ebef25aec042e395378",
+      "actual": "48771934f2dd9acb74048427944dce3c07878afb12dda4a3f06607d5a1e1c30b",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f07-fx-carry-universe-20261228/asset-delta.jsonl",
+      "h": "91ecce8aa2c3d17973e472bbe197dae3a626afdd4eac1cffed086db1b3247230",
+      "kind": "asset",
+      "result": "633e58ce54ab350e0b09aa52a7e04631fb3d9978",
+      "blob": "04cd924201dc9c0afda1a1dda73c8ae68d0a81be",
+      "actual": "91ecce8aa2c3d17973e472bbe197dae3a626afdd4eac1cffed086db1b3247230",
+      "exact": true
+    },
+    {
+      "p": "experiments/fusion-f07-fx-carry-universe-20261228/evidence-delta.json",
+      "h": "d4439a773abe0e85097258f9133d452a73fff75a30b67e530940a428c87c3609",
+      "kind": "evidence",
+      "result": "633e58ce54ab350e0b09aa52a7e04631fb3d9978",
+      "blob": "ee3fdb082c7d7b2b8525d25ddc285d79530d158d",
+      "actual": "d4439a773abe0e85097258f9133d452a73fff75a30b67e530940a428c87c3609",
+      "exact": true
+    }
+  ],
+  "new_10_evidence_refs": [
+    {
+      "asset": "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+      "ref": "git:blob:da9ea7dc7043a3aa159428e5bd28bc5837330e21",
+      "role": "raw_result",
+      "scope_note": "实际隔离原机一次普通固定parser四输入接受/拒绝观测，无评分",
+      "sha256": "ff69c903a07f6760a912ab1824f246045e2de5cd4fa6669d0bdbf58bef0cf838",
+      "actual": "ff69c903a07f6760a912ab1824f246045e2de5cd4fa6669d0bdbf58bef0cf838",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+      "ref": "git:blob:96f968eba7159685622ba87c6504b673ffed730b",
+      "role": "source",
+      "scope_note": "运算席模板+70固定源map逐字重建与实际执行SHA一致",
+      "sha256": "3459dcbb8da15ebdaf776479b9375914b44bb78f5c38f37622218688e0d539ba",
+      "actual": "3459dcbb8da15ebdaf776479b9375914b44bb78f5c38f37622218688e0d539ba",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+      "ref": "git:blob:a6c9057b4981d6017855f57419be1b7ce5bb409f",
+      "role": "review",
+      "scope_note": "多席固定证据综合审计",
+      "sha256": "bac98b99102167deaa404a20d678c219dddc88e0521c12e953eedc8dcdbdc391",
+      "actual": "bac98b99102167deaa404a20d678c219dddc88e0521c12e953eedc8dcdbdc391",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+      "ref": "git:blob:9fb5f0437993299939ed5df29234e395e86a2cdc",
+      "role": "supporting",
+      "scope_note": "209项原证据与实际路径交叉映射，非利用率",
+      "sha256": "64864be9c39deaa99a1f67b02b4d846d73c2801b3f014dbda15d8894c99c7305",
+      "actual": "64864be9c39deaa99a1f67b02b4d846d73c2801b3f014dbda15d8894c99c7305",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+      "ref": "git:blob:0c66337c8c6a0d262edca98c68b80845490a89c9",
+      "role": "raw_result",
+      "scope_note": "实际两固定合成任务COMMITTED，经只读投影修复17/17、原DB不变",
+      "sha256": "d7ff49f47584e853bea2d48fd7c10b5f378750e1740d563178a1432f4e0069e6",
+      "actual": "d7ff49f47584e853bea2d48fd7c10b5f378750e1740d563178a1432f4e0069e6",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+      "ref": "git:blob:90225aea69bc116d06c1e8ec3b9278a8c9bcb489",
+      "role": "review",
+      "scope_note": "主控实际只读独立有理数104检查，最大误差2.22e−16",
+      "sha256": "8bbbbe3802f1bb8540a6efe39f9fa1b94ae50ea52ad0b124134ae16a0274ffa2",
+      "actual": "8bbbbe3802f1bb8540a6efe39f9fa1b94ae50ea52ad0b124134ae16a0274ffa2",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+      "ref": "git:blob:2d2a53449091bd4a7a6b6c746347f3f4b4843acf",
+      "role": "source",
+      "scope_note": "实际候选固定差异，复用原Faber step、TaskStore、Worker",
+      "sha256": "c2eaccfa42599c5bae3bc2b6352d1099d80bec804e18f45fb4fd495b0b35bc68",
+      "actual": "c2eaccfa42599c5bae3bc2b6352d1099d80bec804e18f45fb4fd495b0b35bc68",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+      "ref": "git:blob:c4d0176d01b4a194e8ff9ddc99ec6e6b7d099434",
+      "role": "source",
+      "scope_note": "限定只读投影漏计修复，未重复计算",
+      "sha256": "c6e34c43abadf57ee98e1db3265b8730336991572beb2b51cfb6572bc5f99d06",
+      "actual": "c6e34c43abadf57ee98e1db3265b8730336991572beb2b51cfb6572bc5f99d06",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+      "ref": "git:blob:17f348bbc812fdcb16e046328e5fd1759a5ef427",
+      "role": "supporting",
+      "scope_note": "范围、原失败、实际边界和后续证据需要",
+      "sha256": "b9eff9437b1e6b4979ccd3c91c930107229b744b5ee9da255aa6bf20ec608564",
+      "actual": "b9eff9437b1e6b4979ccd3c91c930107229b744b5ee9da255aa6bf20ec608564",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+      "ref": "git:blob:0eb2f145abed722e94b068bd18e9b8acdc92ef01",
+      "role": "raw_result",
+      "scope_note": "600月真实历史研究安全实际聚合",
+      "sha256": "c3196a4d9659eadeb992ece662724a8b9af6ddc2cb14f3ca0ec47274d61a1cd3",
+      "actual": "c3196a4d9659eadeb992ece662724a8b9af6ddc2cb14f3ca0ec47274d61a1cd3",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+      "ref": "git:blob:f19cb432bc1200a969c659ee5c18214914b006ec",
+      "role": "review",
+      "scope_note": "独立27731检查/20成本路径/12区间，0超容差",
+      "sha256": "62b6850d6d184aebe2ea847693775b5e630a521ffb7d5ad79723690f27bd6251",
+      "actual": "62b6850d6d184aebe2ea847693775b5e630a521ffb7d5ad79723690f27bd6251",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+      "ref": "git:blob:aab49ebcf42816bd2cb02a0c780fde6442be33e0",
+      "role": "execution_receipt",
+      "scope_note": "一次实际评分 exit0/0stderr",
+      "sha256": "9c65582988c0cc85dac364958b0cafc952824fbf48a0459bd17d4c6b38b71a6e",
+      "actual": "9c65582988c0cc85dac364958b0cafc952824fbf48a0459bd17d4c6b38b71a6e",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+      "ref": "git:blob:c5c367255ef22bb4fb1bc25008ae0f7c468ba629",
+      "role": "protocol",
+      "scope_note": "实际评分前固定600月和研究规则",
+      "sha256": "887f9d062cb974837ff90fb8806ab173fd4b3ef82b49b93c9090653eb05c8b0c",
+      "actual": "887f9d062cb974837ff90fb8806ab173fd4b3ef82b49b93c9090653eb05c8b0c",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+      "ref": "git:blob:51c6194b1b1f36bc8d0440d53b4030f04bd8e9ef",
+      "role": "source_receipt",
+      "scope_note": "官方RTDSM一次公开来源GET及SHA",
+      "sha256": "9d1d67dc30d0e0f8d820b95d085998ade122ee17352fc2348dc107c17c2e85e6",
+      "actual": "9d1d67dc30d0e0f8d820b95d085998ade122ee17352fc2348dc107c17c2e85e6",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+      "ref": "git:blob:543e7fcf66d0d04e13c1a6f6b8981ea6244cb1b8",
+      "role": "raw_result",
+      "scope_note": "112季真实历史安全聚合",
+      "sha256": "d95a963bc1ef16cc802f6a88b780d26f5480c50ec09c4529c5ebf7fca2654c40",
+      "actual": "d95a963bc1ef16cc802f6a88b780d26f5480c50ec09c4529c5ebf7fca2654c40",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+      "ref": "git:blob:f429c19c1ca589c3af0c268c417d38cdea223c52",
+      "role": "review",
+      "scope_note": "独立6375项零超容差，20成本路径和20区间",
+      "sha256": "43078372a917fbc8e9dbfdb01195d3d8e084b5f570fe5c2c52a244a2584b3c1e",
+      "actual": "43078372a917fbc8e9dbfdb01195d3d8e084b5f570fe5c2c52a244a2584b3c1e",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+      "ref": "git:blob:ced7e23958726a97f1bb2eb36beeb44c1968c6a0",
+      "role": "execution_receipt",
+      "scope_note": "一次真实历史score exit0",
+      "sha256": "efbe94c4d3d99cfe699e762bd6b817d6ffc0d48ce011fab5088ec1056a6b46eb",
+      "actual": "efbe94c4d3d99cfe699e762bd6b817d6ffc0d48ce011fab5088ec1056a6b46eb",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+      "ref": "git:blob:f9652dd8487d91f0cf4bae3541bb0af43804c3dd",
+      "role": "protocol",
+      "scope_note": "主评分前固定范围及规则",
+      "sha256": "372ecffdeb5ff74627bff98c7695cf3c75f9d5d7786d4d05510b28d595d14a20",
+      "actual": "372ecffdeb5ff74627bff98c7695cf3c75f9d5d7786d4d05510b28d595d14a20",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+      "ref": "git:blob:951391d4df16c2f181eedd900078af7a460d1b31",
+      "role": "source_receipt",
+      "scope_note": "官方不同源各一次GET，SHA及许可范围",
+      "sha256": "7f8ce5841d8369e130e4e35440d8899fb26267d666e54607f29d8fa789c25c91",
+      "actual": "7f8ce5841d8369e130e4e35440d8899fb26267d666e54607f29d8fa789c25c91",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+      "ref": "git:blob:36f0b24edb743304a4e5dc6600c493405f06ec74",
+      "role": "raw_result",
+      "scope_note": "588开发/120评价历史安全实际聚合",
+      "sha256": "807d4938d62c029daf0627c1f2143d1db80edbcaea14ddcf37db0b5cfd23e791",
+      "actual": "807d4938d62c029daf0627c1f2143d1db80edbcaea14ddcf37db0b5cfd23e791",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+      "ref": "git:blob:10eeaf02e4d1748cd3a30b29af307e6f08a2488f",
+      "role": "review",
+      "scope_note": "独立29483检查0超容差",
+      "sha256": "9ab50f0569a39c4cd99d2497992f3c5b0380619b85ecd6a19f1baeda5fe57713",
+      "actual": "9ab50f0569a39c4cd99d2497992f3c5b0380619b85ecd6a19f1baeda5fe57713",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+      "ref": "git:blob:21b5e7e3bb2059218a385a81dba55aabce784761",
+      "role": "execution_receipt",
+      "scope_note": "唯一实际score exit0",
+      "sha256": "ec7289a9aa6e6d473a5d62036b6ef851fb0ecf98213cfb16be529a91451b3edf",
+      "actual": "ec7289a9aa6e6d473a5d62036b6ef851fb0ecf98213cfb16be529a91451b3edf",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+      "ref": "git:blob:33f79fc9841ac37f4f0f7c5365b9d445954524d1",
+      "role": "protocol",
+      "scope_note": "评分前固定条件域及等机会预算",
+      "sha256": "cffec6ff0bc984e9971fe1254cc836692e444423a0f68ed15e1e93421acc46f2",
+      "actual": "cffec6ff0bc984e9971fe1254cc836692e444423a0f68ed15e1e93421acc46f2",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+      "ref": "git:blob:1936def11b145fada562d2201b18bbe967d2a228",
+      "role": "source_receipt",
+      "scope_note": "官方FIZ32源一次GET，私有原件SHA",
+      "sha256": "f61e6689f31ba2314a06ed3c7bfe4a49717df328da133c8e57034dee05a574a9",
+      "actual": "f61e6689f31ba2314a06ed3c7bfe4a49717df328da133c8e57034dee05a574a9",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+      "ref": "git:blob:a6c86b0ec6cc70788214c551291d3338598f512a",
+      "role": "execution_receipt",
+      "scope_note": "真实单Worker迁移与源/数据库回执",
+      "sha256": "86858cdd9892b6ee3e09efe7a68d353359a21d86256b49927257e2c41ac28e61",
+      "actual": "86858cdd9892b6ee3e09efe7a68d353359a21d86256b49927257e2c41ac28e61",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+      "ref": "git:blob:cbc7accb824e3bd8690bf4bcb14046824bfe1ca7",
+      "role": "raw_result",
+      "scope_note": "真实已提交回执与七域只读安全聚合",
+      "sha256": "e1e452eca9145c3ccd41b1eade1934d3a7e0eb352f3e74b1e6129477337b28aa",
+      "actual": "e1e452eca9145c3ccd41b1eade1934d3a7e0eb352f3e74b1e6129477337b28aa",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+      "ref": "git:blob:86396971e7cc8538defe40d47b4f66a974121e2a",
+      "role": "review",
+      "scope_note": "主控独立读侧132/132，原metric与Fraction/Decimal核对",
+      "sha256": "8332cf2eaf9ddace71148d1fde429c298e0fad4afb158a6564c75dd3b54310a1",
+      "actual": "8332cf2eaf9ddace71148d1fde429c298e0fad4afb158a6564c75dd3b54310a1",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+      "ref": "git:blob:2550a47c4ac4993caabede8165aac44547a37061",
+      "role": "review",
+      "scope_note": "真实捕获、private target与pending DB133/133读侧",
+      "sha256": "70bfc80472beb7e2a8be3d098e8f0f25fa802ec4ef353178e19b7faa029335da",
+      "actual": "70bfc80472beb7e2a8be3d098e8f0f25fa802ec4ef353178e19b7faa029335da",
+      "exact": true
+    },
+    {
+      "asset": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+      "ref": "git:blob:ee26b54f7cc6d5eb9eb18c218f2a7d5ac887517f",
+      "role": "protocol",
+      "scope_note": "事前固定历史工程单路径范围",
+      "sha256": "a99acfdde2c5f65b1744514893c9a57231c018bc6414ab17d510ad99e6550845",
+      "actual": "a99acfdde2c5f65b1744514893c9a57231c018bc6414ab17d510ad99e6550845",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+      "ref": "git:blob:170f382eb2df056ae62868497b8291ac154bf14a",
+      "role": "raw_result",
+      "scope_note": "实际新市场固定迁移安全聚合",
+      "sha256": "3f50f271ffd40e665d65755bb08309518b3686c21f0e1bc02d156d42ac91d725",
+      "actual": "3f50f271ffd40e665d65755bb08309518b3686c21f0e1bc02d156d42ac91d725",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+      "ref": "git:blob:26a128a3601edd51d69529a17bf5d375705275bd",
+      "role": "review",
+      "scope_note": "独立19950项0超容差",
+      "sha256": "6ac12549967f12930de056a3aeb4dc068b0c3a075845830e2039e92b4de6334b",
+      "actual": "6ac12549967f12930de056a3aeb4dc068b0c3a075845830e2039e92b4de6334b",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+      "ref": "git:blob:cb70e6686f0f901c1ecc3d207e5d0f88be6de4fd",
+      "role": "execution_receipt",
+      "scope_note": "实际唯一评分exit0",
+      "sha256": "554a246cc58d71a57ad34e47c80d972043c23cd98b501c119705cd06cbe65ae5",
+      "actual": "554a246cc58d71a57ad34e47c80d972043c23cd98b501c119705cd06cbe65ae5",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+      "ref": "git:blob:b416890bbe1761d02049311e7e061c3311aa7db7",
+      "role": "protocol",
+      "scope_note": "评分前固定新市场及语义ID/选择迁移",
+      "sha256": "b44f27c40fac5f32edc27dbef4a76370886eeeafb13ccf94645e89b6f9d70162",
+      "actual": "b44f27c40fac5f32edc27dbef4a76370886eeeafb13ccf94645e89b6f9d70162",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+      "ref": "git:blob:61012893c7585fab9beac0209295850fd0fcaeb1",
+      "role": "source_receipt",
+      "scope_note": "官方新market一次GET，原件私有",
+      "sha256": "0957fddd9b874b6be319f1d997781c4c86bfd1f45b044bacc2337a19cbdc0715",
+      "actual": "0957fddd9b874b6be319f1d997781c4c86bfd1f45b044bacc2337a19cbdc0715",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+      "ref": "git:blob:0bccde8921ee504f8139e97550b689f6c1da8058",
+      "role": "raw_result",
+      "scope_note": "实际固定长期反转组合安全聚合",
+      "sha256": "867710ee64737479e10c280e3be3ae6c579ecb9ca3e745edcd8440453ed620a1",
+      "actual": "867710ee64737479e10c280e3be3ae6c579ecb9ca3e745edcd8440453ed620a1",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+      "ref": "git:blob:3705c298880d9cb2a2e84b9af9fde8fa73195d65",
+      "role": "review",
+      "scope_note": "独立18095项0超容差",
+      "sha256": "060b7353f29dad2046003ca6780ea67064fac3d55b5bd67c2585799979b17547",
+      "actual": "060b7353f29dad2046003ca6780ea67064fac3d55b5bd67c2585799979b17547",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+      "ref": "git:blob:5f279ad0e46d14617f3a0b1b25c4662fc54b52aa",
+      "role": "execution_receipt",
+      "scope_note": "唯一实际score exit0",
+      "sha256": "826290f13d635da5a4be3c4139136f8bb556439d0cceed912548f8280d9fe5ff",
+      "actual": "826290f13d635da5a4be3c4139136f8bb556439d0cceed912548f8280d9fe5ff",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+      "ref": "git:blob:9d28bf3e13d7542f095070a18ae424f576ccd707",
+      "role": "protocol",
+      "scope_note": "评分前固定机制/风险归因",
+      "sha256": "177c42d84a051ff8f2a4e0e84f40ba1b84f93da861eea69ea432eaba88508bb6",
+      "actual": "177c42d84a051ff8f2a4e0e84f40ba1b84f93da861eea69ea432eaba88508bb6",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+      "ref": "git:blob:9137130b016ebdf15a854ef58f8ec351b77d77af",
+      "role": "source_receipt",
+      "scope_note": "官方FIZ六长期反转组合一次GET",
+      "sha256": "6d849492c99cddd2b84ab2f730af8e0a9a1359ea9c6b1ea303158e22cbd7ab35",
+      "actual": "6d849492c99cddd2b84ab2f730af8e0a9a1359ea9c6b1ea303158e22cbd7ab35",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "ref": "git:blob:4d335dcd3793619e8ab4f9a5658156d91c4b4796",
+      "role": "raw_result",
+      "scope_note": "实际聚合结果",
+      "sha256": "7fddbd5d5ebbcaab01e2541d29640e914d28296a03622ad61782ee456e205500",
+      "actual": "7fddbd5d5ebbcaab01e2541d29640e914d28296a03622ad61782ee456e205500",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "ref": "git:blob:ff7ebfed8a5950d1cc6eac8d7fcbfcefaed70799",
+      "role": "review",
+      "scope_note": "独立7533/0",
+      "sha256": "4c23e800fcb7975c505194cf75c3b1622fb6a7852b558569fb461a1a7d92063e",
+      "actual": "4c23e800fcb7975c505194cf75c3b1622fb6a7852b558569fb461a1a7d92063e",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "ref": "git:blob:09e1ccf3337a5db7dd50ce86c8b97b7da360fce7",
+      "role": "execution_receipt",
+      "scope_note": "唯一实际评分",
+      "sha256": "ce2ee6574eef706895b9822439bca857ba96e3a36b4d1d57918e9786294ebe8f",
+      "actual": "ce2ee6574eef706895b9822439bca857ba96e3a36b4d1d57918e9786294ebe8f",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "ref": "git:blob:cc07b6f6a91770364e23ec17bc9f8f1165fc1638",
+      "role": "protocol",
+      "scope_note": "固定前置研究与时钟",
+      "sha256": "a372b8d472d753b72bcbe6b418d0239c343219b3be89dad42ca90b1e5b65e398",
+      "actual": "a372b8d472d753b72bcbe6b418d0239c343219b3be89dad42ca90b1e5b65e398",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "ref": "git:blob:a45cac5b2f240241086908794a4dfea585c76cfa",
+      "role": "source_receipt",
+      "scope_note": "官方唯一GET及源元数据",
+      "sha256": "2121239f3a04c646d3ce3f26e872b6d67776d48be5bf65fd5331d824d13d3a29",
+      "actual": "2121239f3a04c646d3ce3f26e872b6d67776d48be5bf65fd5331d824d13d3a29",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "ref": "git:blob:dda876054ccec75610528c7f038e15ceb878e46b",
+      "role": "review",
+      "scope_note": "RCA独立语义审查",
+      "sha256": "a4913ea741ea79283ef8e031e0e12ce96831296141d9a06c9e0d181887106ebf",
+      "actual": "a4913ea741ea79283ef8e031e0e12ce96831296141d9a06c9e0d181887106ebf",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "ref": "git:blob:ab7c20e67473be9159f05e6252f4b34c8770c0a6",
+      "role": "raw_result",
+      "scope_note": "实际安全聚合",
+      "sha256": "277528f97947ceddafaf3db4d6d170fb2e091edaa606bf13f8fbed6c40a8aff4",
+      "actual": "277528f97947ceddafaf3db4d6d170fb2e091edaa606bf13f8fbed6c40a8aff4",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "ref": "git:blob:d94fe94f93883119db242a8d0f04e540d6fb3f79",
+      "role": "review",
+      "scope_note": "独立96343/0",
+      "sha256": "6608bfeed0139c70074d03c4e69995e4e0475591fa18dc8a19e38564c5e25804",
+      "actual": "6608bfeed0139c70074d03c4e69995e4e0475591fa18dc8a19e38564c5e25804",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "ref": "git:blob:190c5c87a145a5b6465b51a0c1cf4542f5fe8b24",
+      "role": "execution_receipt",
+      "scope_note": "唯一实际score",
+      "sha256": "a7e22efe2552c86da2022781bd456e921fc95494c0f8abde181341612bf3c08e",
+      "actual": "a7e22efe2552c86da2022781bd456e921fc95494c0f8abde181341612bf3c08e",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "ref": "git:blob:152157df588dd6fe1010be68511ce288ebfe35b8",
+      "role": "protocol",
+      "scope_note": "固定前置域/成本及材料性",
+      "sha256": "732528d60eb3b2c6d8dd274b3282b2c273211fad083dba84281416c11d93a52a",
+      "actual": "732528d60eb3b2c6d8dd274b3282b2c273211fad083dba84281416c11d93a52a",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "ref": "git:blob:00381020b2f7602c1632394ca1e3adb7ec7ea760",
+      "role": "source_receipt",
+      "scope_note": "公开gross一次GET",
+      "sha256": "7314f7db8e839dee089e7feaa0e212466f55cd0eda97040bdfddbfb32f6e9470",
+      "actual": "7314f7db8e839dee089e7feaa0e212466f55cd0eda97040bdfddbfb32f6e9470",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "ref": "git:blob:1616be7d24fdc9a77b538a8dbffdb64638e5cc29",
+      "role": "source_receipt",
+      "scope_note": "公开net一次GET",
+      "sha256": "43ad1c70143ed1ae8df6f67c5a4d26e8c73bda8dbf674ad369f2e6a3c822abcf",
+      "actual": "43ad1c70143ed1ae8df6f67c5a4d26e8c73bda8dbf674ad369f2e6a3c822abcf",
+      "exact": true
+    },
+    {
+      "asset": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "ref": "git:blob:144457e92742e370c4103975a361b9dba7255543",
+      "role": "review",
+      "scope_note": "RCA excess/funded contract scope",
+      "sha256": "bdccbbeed7af0d58651ae91d2cb475272fa79775f97b11bf23c57f659241d000",
+      "actual": "bdccbbeed7af0d58651ae91d2cb475272fa79775f97b11bf23c57f659241d000",
+      "exact": true
+    }
+  ],
+  "supplemental_author_checksum_checks": [
+    {
+      "sr": 7,
+      "p": "README.md",
+      "blob": "147055f9536ded43f4c55f344e588c887459e674",
+      "sha": "3c0f12063597ec955112a6f6cce5a220a92274f990a915c736c1c27920242ada",
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "DOT.md",
+      "blob": "ab618705e18bfa4de831ad664e84b5a28587a418",
+      "sha": "d124c64e991de667e224183d3512386c7976a40c96a8b70fdca27803d8e4a4b7",
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "assets.jsonl",
+      "blob": "d40727fb324edc857724bd427ea7a62dd9dac95f",
+      "sha": "6c305f68102cffb2ea13277c2ca25d91d378f11e4d525309ff45b6b0366f23fb",
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "DESIGN.md",
+      "blob": "31b65123a58273f9074f6e8690b96cdfb2dc4610",
+      "sha": "9622dc56b367acf67e0192d4a4809ff2f7b0da60c6a5956d1964a31d605895b5",
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "THEORY.md",
+      "blob": "7f6634d2bdecc3e53ca6254188802a06e3ca7ca6",
+      "sha": "84f2937e399f6cd49c15e068465513bb6ae925d0ed6fec2b7648d1ee082fc48e",
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "run.py",
+      "blob": "0588f7574ccd61d3b910de7ae038c22cfdcad62e",
+      "sha": "cfaaaaed3db4ce027e2fd9933ccc63c1e04c49259e29d4e60afaf651021f4d95",
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "check.py",
+      "blob": "c85552241fa7bb87ad084ac64d51790580d7d6e8",
+      "sha": "416919a02154f0ab7c8cf1e58f9f3249f6377a7c0ffaf7e78029b3e10bb623a4",
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "THEORY.md",
+      "blob": "7f6634d2bdecc3e53ca6254188802a06e3ca7ca6",
+      "sha": "84f2937e399f6cd49c15e068465513bb6ae925d0ed6fec2b7648d1ee082fc48e",
+      "length": 1589,
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "bridge_summary.csv",
+      "blob": "03e6536c32ec6c2ecceb12ae1794d05664972123",
+      "sha": "a8c43e19ef11bddfe23ba55e88e5efbdd7a0d08d4e1d9248a0159c4f35d996fc",
+      "length": 3523,
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "contrasts.csv",
+      "blob": "bfe8a03e333eb58272f7bdaff71985e41a57f810",
+      "sha": "c7efc3599413c16fae4f1a76087255547ad147eae8aebc0faeae08f342875270",
+      "length": 497,
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "summary.csv",
+      "blob": "3af419046babe99e58ba29b89c5bdd541a2afb3f",
+      "sha": "873ee9594abde78f23bd26f299706e233751c20a253f5b0fa7e0c06e2ab99fe6",
+      "length": 23570,
+      "match": true
+    },
+    {
+      "sr": 7,
+      "p": "failure.csv",
+      "blob": "4a2ad3ddafdc2084a3e58c0df6125ccf15189ec9",
+      "sha": "25601881c9e170cf25310ddf9b5dfd3c5031455c5d704388e78cc0f32ac037ff",
+      "length": 504,
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "README.md",
+      "blob": "0acb0d0b8198304ec3894d60c98e9aaab56228dc",
+      "sha": "2279ec4e25ef3143232fe4df71cb5606045d89d4eb779c7d31b3ee8ec5447062",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "DOT.md",
+      "blob": "602d816e295532403201d677a6a5b232d4664eea",
+      "sha": "e6af7354e9aad2b9b43785a7db14abfcc49651e04c1c487bd15795e6f508e254",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "assets.jsonl",
+      "blob": "1c8fa814f3447a994600cc8d98e19bed8c783e1b",
+      "sha": "49315058ef67403d8d264e34adca5d576fe1f9e36b5000c131530223e613d788",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "DESIGN.md",
+      "blob": "e8a5beab7b06829035bf4469fbeec767ddab8847",
+      "sha": "37657e5683aeab880c0f37f4aab3b51de217bc4615f6c62b84a9117ac46cbdb9",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "THEORY.md",
+      "blob": "1882484d7515b562b721782886594bddeab8bf9f",
+      "sha": "bfc17356b40ca4b1c5116997e140557094c5c3f44c8ce8c2581ab6fab65d9ad1",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "model.py",
+      "blob": "20ebca6f73eb0c4ee0b2a93e1f1c6bfd6a7f2dca",
+      "sha": "b79e6d1cbb73ef25d928c7c71402937b6dac952da9d59c788e5abb5e6b35e075",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "simulate.py",
+      "blob": "2126237fa73086a228d5036ae71d88ef15c1db3a",
+      "sha": "eefd6f9474410b4918fc81b2bff42bf79187afb34df79f45a7e8f0828c4a2437",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "verify.py",
+      "blob": "3417d3b4db93e84523ab4545700416d0198d087b",
+      "sha": "a5f547250400be8a46e9644eeba0bd6adbe89b20b18fda7a5e674f34f3f7c793",
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "THEORY.md",
+      "blob": "1882484d7515b562b721782886594bddeab8bf9f",
+      "sha": "bfc17356b40ca4b1c5116997e140557094c5c3f44c8ce8c2581ab6fab65d9ad1",
+      "length": 2032,
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "exact.csv",
+      "blob": "827accd72df1cb99a8a2cc45194a77cd8fc3c084",
+      "sha": "789c336983fea80fe652cb125a9766dee254616e430070b6686eaca578efc7c0",
+      "length": 10138,
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "contrasts.csv",
+      "blob": "7ca120ce111bbd17dd549145e37038f6e2849950",
+      "sha": "6d83bf1160a66585adb32de587ed05093ed7fe3d2a8edffc43e5e2786d01227f",
+      "length": 1846,
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "sensitivity.csv",
+      "blob": "428640b9f695bd5c9bc9b32d6f7449adb16e62fb",
+      "sha": "7923a0187f34a647e7be067c2ff5b6affb4e03a9023e7b4eb0530f278b27cad2",
+      "length": 1010,
+      "match": true
+    },
+    {
+      "sr": 8,
+      "p": "spillover.csv",
+      "blob": "ce56810221cf13d268f6c4b0020a9297beebcec0",
+      "sha": "8c434481b5c692d5cc480d8b4d4fb4fadb5fbdb766b9235f2b6f7d7369f0f6b1",
+      "length": 650,
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "README.md",
+      "blob": "90c3a68da2a8adb52fc9610d2d1d34598073b657",
+      "sha": "112f8ed2270e703a9974764300e1586da61347c63a5a857b5e8f31a7029747bc",
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "DOT.md",
+      "blob": "4ae34aa3c2c00d5a2d29438c9f7b564bc64be9bd",
+      "sha": "8fa61c6457e96aad966a73172a5ed33e446ecab9685487fb88da2959fde4581d",
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "assets.jsonl",
+      "blob": "b1260bab2ba147efcc8e43d7ab29b306204eeee5",
+      "sha": "b868031e70ced9e050652962ae81e26b0464799988b767d1db437fe6c4148439",
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "DESIGN.md",
+      "blob": "c4383f445c5f542ad7a70a32959912f9fa6fdb36",
+      "sha": "61da2200c3376bdf29e313db4ca7e44f0dc2a1d3cf1b8a943a6a35d92a8b856b",
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "THEORY.md",
+      "blob": "48cd1610f760ebd566ab7d3083de46aff8b242db",
+      "sha": "8b2f9a00ebe6c2b73bfda15818b242d71752acfd80806bc055dbbaa189137933",
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "run.py",
+      "blob": "794c48039b914858a9728eb247e6f748afb3d130",
+      "sha": "5c260142e888ed01855af097dda423f51aeb8495c640d007fe1d3d2b12717f36",
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "check.py",
+      "blob": "61503212f02054e39fac6a2c6627e0c709aa98e8",
+      "sha": "99eec408f43ba3da1a6f069519de295b4de9f12fd3360855970d15770cb29706",
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "THEORY.md",
+      "blob": "48cd1610f760ebd566ab7d3083de46aff8b242db",
+      "sha": "8b2f9a00ebe6c2b73bfda15818b242d71752acfd80806bc055dbbaa189137933",
+      "length": 1781,
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "summary.csv",
+      "blob": "c50e33f5c20c9c9d054c4a11951d207dbffb6045",
+      "sha": "94c171f13db0c6138563302b958331e52486263fcc066e64b5e555a14fbe7b64",
+      "length": 10388,
+      "match": true
+    },
+    {
+      "sr": 9,
+      "p": "follow.csv",
+      "blob": "a5ac1d97a901d63d342ece9c1af3212d21654902",
+      "sha": "934e99a86e79b0a729f8dfeed67930b1987412ab8e0ba85103d2e7f25f44a177",
+      "length": 3653,
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "README.md",
+      "blob": "32064da29a3e9655a71697f36e5a12d0e5701df6",
+      "sha": "536627752caad5f8d1c7386c06da81bc5c8b8b0981f09e39eadfc0cf097401af",
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "DOT.md",
+      "blob": "2d679196314e0a4dcdb3f4143bf599b1ce7aaf99",
+      "sha": "d829a7a10e5dd9e0c7df84c32b2e14809b12142bd9dcdf6151e21b0058507756",
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "assets.jsonl",
+      "blob": "9ef08fde645c3cdf0cb8174f593ad05c5589bb4d",
+      "sha": "38354a7164edd104e9208dd8c1e0486d9c77bdd19c931f7f28484c56df2acf2e",
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "DESIGN.md",
+      "blob": "0cafa8a449d92e5beaedd93cf1c185a1ec42b2d1",
+      "sha": "64fe2d7f995e66ed6b897cafa551d98e50b58ad64e65dd94cbd48183e45f3828",
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "THEORY.md",
+      "blob": "5b7a2c6f913c3ac0396fd1ed732fee86e70b2aac",
+      "sha": "b49d2457563e595a44ea3b8ce5b8bfac4ebeb3f0d5e996e54724a5f8330b47ee",
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "run.py",
+      "blob": "29bf41fc1593c34b8550dd354c211265733c2f7e",
+      "sha": "919b7589054caac8bea7262613b2e7c7bd51ef9975cc6ba8eed0aaf030485a77",
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "check.py",
+      "blob": "8469921009fdafa263797e8a20fa3fb1545684c0",
+      "sha": "f139f03f86f9ddd584e3357cb910a1a6dfe2abd0648b3bea9ebc2f077a8126a6",
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "paired.csv",
+      "blob": "2e604fcd7e1e0b5606457c63abc2b382702cf292",
+      "sha": "1f791e33a6504e807716a89950bf3e59b4520832f402e7126fe5958deb413b8e",
+      "length": 3714,
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "effects.csv",
+      "blob": "a64c2a85c1b8f4c2d09475ca11215341105f2266",
+      "sha": "3568ae5be199bb1c1617cf8089fe3a54f172a9edd21f0aee0fe61e8c4bc613c3",
+      "length": 12846,
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "follow.csv",
+      "blob": "64fdebea29987652cb4f1c4ed38f770d9f0e2bd6",
+      "sha": "121482a8d053aa2f01a6440556cf68c6320db7a09012fcd5e1f76b22bf0d080f",
+      "length": 2840,
+      "match": true
+    },
+    {
+      "sr": 10,
+      "p": "population.csv",
+      "blob": "da0dabb83e501af9f9f371fb95b212a3617a605c",
+      "sha": "f10324e041e6d8489e4ae61c451c1ea6d1a9edb563eafc185b4fc030a046ce09",
+      "length": 3489,
+      "match": true
+    }
+  ],
+  "original_machine_readonly": {
+    "observed_utc": "2026-12-28T16:04:29Z–16:05:13Z",
+    "main_version": "0.5.1",
+    "F01_Faber_candidate": "0.5.14.post3+ura170.1.ebr05.faber1",
+    "F01_pyproject_sha": "eaef08806547a28cc9ebb4ad3fda35b5eceb90975bfeb5ffe853fcfd3f6a3878",
+    "entry": "df_fr_runtime.cli:main",
+    "candidate_scope_install_metadata": "NOT_FOUND",
+    "default_WSL_Python": "3.12.3",
+    "default_distribution": "NOT_FOUND",
+    "default_PATH_entry": "NOT_FOUND",
+    "F01_final_db_counts": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "F01_verify_sha": "e1e452eca9145c3ccd41b1eade1934d3a7e0eb352f3e74b1e6129477337b28aa",
+    "Faber_bounded_prior_processes": "all 3 exit0",
+    "formal_persistent_worker": "UNKNOWN",
+    "scope_limit": "No global scan, no raw market/frozen reads; actual current original-machine candidate scopes and default metadata only."
+  },
+  "no_PRD_changes": true,
+  "no_market_GET": true,
+  "no_frozen_read": true,
+  "no_new_fees": true,
+  "no_trading": true
+}

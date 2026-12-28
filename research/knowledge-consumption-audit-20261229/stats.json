@@ -1,0 +1,219 @@
+{
+  "schema": "DF_FR_KNOWLEDGE_ACTUAL_CONSUMPTION_AUDIT_V1",
+  "as_of": "2026-12-29T00:08:00+08:00",
+  "fixed_heads": {
+    "main": "78bb0cb200e0c1579eccb5b14b4742fb64acc981",
+    "research": "bf3ac357ee3ecdd3e61b97039b59874b7ac229af",
+    "stage_c": "f4e1efaf27e4eb6a099b357bc56e8f19e52d2b27"
+  },
+  "manifest_blob": "5d9b1e0ba0f5378241ce97ad458480f20a284b31",
+  "denominators": {
+    "base": 118,
+    "append": 101,
+    "unique_id": 219,
+    "unique_content_hash": 219,
+    "prior_H7": 153,
+    "prior_RCA": 209,
+    "supplemental_sr07_10_author_records": 21,
+    "unmerged_supplement": "separate IDs, potential conceptual overlap, not sum into unique knowledge count"
+  },
+  "counts": {
+    "ENGINEERING_SEMANTIC_ONLY": 7,
+    "UNLOCATED_CURRENT_COMPUTE_UNKNOWN": 53,
+    "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 111,
+    "BOUND_CONTEXT_CONSTRAINT": 2,
+    "LATER_METHOD_REUSE": 1,
+    "FIXED_FAMILY_OR_WORKER": 10,
+    "BOUND_FORMULA_OR_PROPOSAL": 3,
+    "OTHER_SCOPED_EXECUTION_OR_CONTROL": 25,
+    "SOURCE_ADMISSION_OR_LOOKUP_ONLY": 3,
+    "LATER_EXACT_CODE_SOURCE_REUSE": 3,
+    "HOLD": 1
+  },
+  "by_series": {
+    "R": {
+      "total": 50,
+      "bands": {
+        "ENGINEERING_SEMANTIC_ONLY": 7,
+        "UNLOCATED_CURRENT_COMPUTE_UNKNOWN": 30,
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 12,
+        "BOUND_CONTEXT_CONSTRAINT": 1
+      }
+    },
+    "TR": {
+      "total": 11,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 11
+      }
+    },
+    "PL": {
+      "total": 5,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 4,
+        "LATER_METHOD_REUSE": 1
+      }
+    },
+    "FSR": {
+      "total": 23,
+      "bands": {
+        "UNLOCATED_CURRENT_COMPUTE_UNKNOWN": 9,
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 14
+      }
+    },
+    "ER": {
+      "total": 9,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 7,
+        "UNLOCATED_CURRENT_COMPUTE_UNKNOWN": 2
+      }
+    },
+    "BSR": {
+      "total": 15,
+      "bands": {
+        "UNLOCATED_CURRENT_COMPUTE_UNKNOWN": 12,
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 3
+      }
+    },
+    "MSC": {
+      "total": 5,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 5
+      }
+    },
+    "X": {
+      "total": 27,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 20,
+        "FIXED_FAMILY_OR_WORKER": 5,
+        "BOUND_FORMULA_OR_PROPOSAL": 2
+      }
+    },
+    "SR01–06": {
+      "total": 7,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 6,
+        "BOUND_FORMULA_OR_PROPOSAL": 1
+      }
+    },
+    "AE": {
+      "total": 1,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 1
+      }
+    },
+    "SD-RCA": {
+      "total": 2,
+      "bands": {
+        "OTHER_SCOPED_EXECUTION_OR_CONTROL": 2
+      }
+    },
+    "EBR": {
+      "total": 20,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 14,
+        "OTHER_SCOPED_EXECUTION_OR_CONTROL": 3,
+        "SOURCE_ADMISSION_OR_LOOKUP_ONLY": 2,
+        "FIXED_FAMILY_OR_WORKER": 1
+      }
+    },
+    "HMA": {
+      "total": 13,
+      "bands": {
+        "BOUND_CONTEXT_CONSTRAINT": 1,
+        "SOURCE_ADMISSION_OR_LOOKUP_ONLY": 1,
+        "FIXED_FAMILY_OR_WORKER": 1,
+        "OTHER_SCOPED_EXECUTION_OR_CONTROL": 7,
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 3
+      }
+    },
+    "逆向R": {
+      "total": 9,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 4,
+        "OTHER_SCOPED_EXECUTION_OR_CONTROL": 5
+      }
+    },
+    "EBR-R": {
+      "total": 12,
+      "bands": {
+        "ARCHIVAL_OR_LOCAL_EVIDENCE_ONLY": 7,
+        "OTHER_SCOPED_EXECUTION_OR_CONTROL": 2,
+        "LATER_EXACT_CODE_SOURCE_REUSE": 1,
+        "FIXED_FAMILY_OR_WORKER": 1,
+        "HOLD": 1
+      }
+    },
+    "RCA-FINAL/后续": {
+      "total": 4,
+      "bands": {
+        "OTHER_SCOPED_EXECUTION_OR_CONTROL": 2,
+        "FIXED_FAMILY_OR_WORKER": 2
+      }
+    },
+    "R×EBR-R": {
+      "total": 6,
+      "bands": {
+        "LATER_EXACT_CODE_SOURCE_REUSE": 2,
+        "OTHER_SCOPED_EXECUTION_OR_CONTROL": 4
+      }
+    }
+  },
+  "by_primary_module": {
+    "DATA_CLOCK": 18,
+    "MODEL_FIDELITY": 10,
+    "EXEC_COST": 39,
+    "RESEARCH_RESOURCE": 18,
+    "MARKET_MATCH": 32,
+    "GENERATOR": 27,
+    "EVALUATION": 41,
+    "PORTFOLIO": 27,
+    "SOURCE_MECHANISMS": 7
+  },
+  "historical_H7": {
+    "C_ENGINEERING_SEMANTIC": 8,
+    "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED": 53,
+    "D_LOCAL_RESULT_OR_COUNTEREXAMPLE": 86,
+    "B_SEALED_FAMILY_REUSE": 5,
+    "A_ID_AND_HASH_BOUND_COMPUTE": 1
+  },
+  "asset_types": {
+    "method": 24,
+    "claim": 36,
+    "failure_case": 24,
+    "experiment_result": 133,
+    "dataset_descriptor": 2
+  },
+  "epistemic_status": {
+    "hypothesis": 24,
+    "supported": 36,
+    "falsified": 8,
+    "observation": 151
+  },
+  "actual_production_asset_consumption": {
+    "verified_general_production_rows": 0,
+    "unknown_current_deployment_rows": 219,
+    "interpretation": "not proof of 0 historical/local use; isolated actual receipt and source semantics separately counted"
+  },
+  "formal_qualification": {
+    "new_ESA": 0,
+    "real_execution_authority": 0
+  },
+  "direct_binding_summary": {
+    "formula_or_proposal": 3,
+    "supporting_identity_constraints": 2,
+    "exact_source_code_later_reuse": 3,
+    "later_method_reuse_not_id_binding": 1
+  },
+  "evidence_delta_bind": {
+    "all": 101,
+    "id_match": 101,
+    "hash_match": 101,
+    "no_esa": 101,
+    "no_real": 101
+  },
+  "notes": [
+    "Evidence bands are mutually exclusive audit classification, not maturity score or economic utilization rate. Local computation does not prove current installed or actual production consumption.",
+    "219 rows include historical H7+209 inherited, later 10 row original evidence additions and explicit newer use crosswalks; preserve original epistemic classification and limitations.",
+    "Primary series based on ID, cross-series source references may overlap; assets count distinct record not independent scientific discovery. Supplemental SR author record identities separate."
+  ]
+}

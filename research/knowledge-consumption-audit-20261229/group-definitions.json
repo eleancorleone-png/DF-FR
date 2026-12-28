@@ -1,0 +1,74 @@
+{
+  "DATA_CLOCK": {
+    "module": "数据、PIT、事件时钟与合同",
+    "priority": "P0",
+    "component": "capture_index/registry known/effective time; HMA profile; F01Capture/F01Spec",
+    "dependency": "合法来源、时钟、单位与信息角色完整；冻结样本不可用",
+    "cost": "小至中，复用原合同和固定来源",
+    "benefit": "避免未到/无事件/真零、后来修订及超额收益被误作可用事实"
+  },
+  "EXEC_COST": {
+    "module": "执行、经济账本、摩擦与风险",
+    "priority": "P1",
+    "component": "Nautilus/独立核算器、Faber step、C5隔离恢复、SR04/HMA诊断",
+    "dependency": "真实成本/市场规则与可用深度；历史反事实和真实账户仍HOLD",
+    "cost": "小型诊断；真实校准另需证据",
+    "benefit": "区分毛优势与交易和转换成本，保护经济语义"
+  },
+  "MODEL_FIDELITY": {
+    "module": "模拟保真、验证及基准",
+    "priority": "P2",
+    "component": "native/fast matched checker、X07固定research family",
+    "dependency": "同一源和真实可核反事实范围；不复跑旧fixture",
+    "cost": "低，下一真实对照复用",
+    "benefit": "避免计算一致≠模型真实、边际拟合掩盖时序偏差"
+  },
+  "GENERATOR": {
+    "module": "生成器、机制表达与行为去重",
+    "priority": "P0",
+    "component": "H7 ROC recipe、typed_rank_generator、Faber/portfolio_target/F01 source contract，DEAP已有资产",
+    "dependency": "真实新机制的合法输入与可表达目标；固定域和时间，禁止绕过资格",
+    "cost": "中：有限一个可逆科研纵切；非重写生成器",
+    "benefit": "真正增大经济机制供给，不把参数变体当机制"
+  },
+  "EVALUATION": {
+    "module": "评价器、统计功效、条件筛选与机会归因",
+    "priority": "P1",
+    "component": "typed_rank_compute/contract、post4 funnel、F02/R16/R18/R19、SR01/SR07-10证据",
+    "dependency": "新等预算同口径候选池，预先定义适用域、评价反馈与独立数据；不重旧池",
+    "cost": "小至中，绑定现有读侧/评分；新证据到时才测",
+    "benefit": "分离供给、排序、机会不足、选择偏差和验证未覆盖"
+  },
+  "MARKET_MATCH": {
+    "module": "市场状态、适用域、反馈漂移与匹配",
+    "priority": "P1",
+    "component": "registry.match、EBR05 fixed router、catalog_feedback、AE/SR状态诊断",
+    "dependency": "合法可在事前辨认的状态、成熟标签与切换全成本；不能用事后域",
+    "cost": "中，有限条件对照，非新模型常驻",
+    "benefit": "以净价值而非分类准确度验证动态匹配，让对不上域的知识拒用"
+  },
+  "PORTFOLIO": {
+    "module": "组合配置、持仓漂移、经济原型与边际贡献",
+    "priority": "P0",
+    "component": "Faber exact step/portfolio_target、F01固定Worker、skfolio验证、ERC/DGU/FF基准",
+    "dependency": "同定义可比较投资域、真实时间、收益种类、流动性/成本、现金、风险预算",
+    "cost": "中，复用成熟核、首个新研究纵切",
+    "benefit": "避免独立因子成功却在组合/摩擦后失效，支持完整原型"
+  },
+  "RESEARCH_RESOURCE": {
+    "module": "科研编排、资源分配、认知消费与负知识",
+    "priority": "P1",
+    "component": "TaskStore/Worker、catalog_feedback、URA read-only resolver、已有回执与预算读侧",
+    "dependency": "实际需要该知识的研究任务、可信成熟反馈；安装/部署需单独核",
+    "cost": "小，先任务级证据复用；不造新平台",
+    "benefit": "通过条件化负知识避免重复低价值研究，不能把归档数量当能力"
+  },
+  "SOURCE_MECHANISMS": {
+    "module": "外部真实经济机制、数据源与可移植边界",
+    "priority": "P2",
+    "component": "来源合同+现有独立研究函数/固定候选/负知识索引",
+    "dependency": "合法新机制数据及同口径可实现收益；历史关联/参考价与经济贡献分离",
+    "cost": "源资格与最小验证，中；缺许可则HOLD",
+    "benefit": "扩大真实可表达机制，新信息优先于旧池调参"
+  }
+}
