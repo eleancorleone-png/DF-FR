@@ -1,0 +1,26 @@
+{
+  "fxm": {
+    "repo": "datasets/exchange-rates",
+    "path": "data/monthly.csv",
+    "blob": "2e5a5d40fe999eddf95f1410b2f18c01755c3bf1",
+    "package_blob": "44a4ed6eed3e434fbdd4248f692fa1259f31411a"
+  },
+  "gold": {
+    "repo": "datasets/gold-prices",
+    "path": "data/monthly.csv",
+    "blob": "bec76fa7d5b27248ec6ea30e732b9da337978662",
+    "package_blob": "ddbe8562c1e86095efae44796a721bc73e763692"
+  },
+  "wti": {
+    "repo": "datasets/oil-prices",
+    "path": "data/wti-monthly.csv",
+    "blob": "080678d082550d610ea7f74fbf659273646956f7",
+    "package_blob": "b4b504c21e5dd9bc799d533012a3b67b7a17e6d4"
+  },
+  "gas": {
+    "repo": "datasets/natural-gas",
+    "path": "data/monthly.csv",
+    "blob": "bc8f0b203d1b472c79568a18361c5fd456a6e2b1",
+    "package_blob": "1085b4cfe6d33776f84805c450a572822d86abea"
+  }
+}
