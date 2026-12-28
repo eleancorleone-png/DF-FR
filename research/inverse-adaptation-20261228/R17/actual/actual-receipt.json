@@ -1,0 +1,25 @@
+{
+  "actual_wrapper_runs": 1,
+  "aggregate_bytes": 25229,
+  "aggregate_sha256": "c03587f71a5ba923cef3016b3158d7ddbe127ee499084c51547192fb6c7f22ef",
+  "elapsed_s": 0.12461661100000043,
+  "exit": 0,
+  "finished_utc": "2026-12-28T11:52:35.797701+00:00",
+  "fixed_inputs": {
+    "cpi-source.csv": "7dcdcd53d05d3b24f6a1fb348480969bff29dcca7d24cf0823785ee33be1e925",
+    "integrate.py": "9fd61fe042b011191d721c7d1bd8fccc4c5a89c1b8d522c5813e1853e7c7424b",
+    "protocol-frozen.json": "40b1a171737d12053609a94326b2e01087802be45c79f906f683c32fd94b6278",
+    "r17.py": "5721b28e2fe369fe6ca16816bbbeef437738bee8d3c020fbb71423aa9ecaba99",
+    "source-parser.py": "04a6f6b9a8d91767f21531622e499e667268d86d991b1dc6edf268479987b7de",
+    "source.html": "127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647"
+  },
+  "pins_before_after_identical": true,
+  "real_orders": 0,
+  "source_gets": 0,
+  "started_utc": "2026-12-28T11:52:35.670065+00:00",
+  "status": "ACTUAL_COMPLETED",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 207,
+  "stdout_sha256": "ed469717198a30aa76b041f75929fc7f64675f9655a2d4cc1d0248e97c31a83e"
+}
