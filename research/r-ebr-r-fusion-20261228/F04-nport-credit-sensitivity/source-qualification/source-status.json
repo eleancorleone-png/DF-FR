@@ -1,0 +1,31 @@
+{
+  "status": "HOLD_LIBRARY_MATERIALIZATION_NATIVE_AUTH",
+  "prior_nport_sources": {
+    "source_2021q1": "342516796B",
+    "q3": "380417219B",
+    "source_2023q1": "480447687B",
+    "q3_2023": "457209257B",
+    "prior_preflight_2021": "fd48b738e5ac46ead7a99849207757225f516f3e",
+    "prior_preflight_2023": "16e587c3af0f8be58952b019e9ec2c7547edc615"
+  },
+  "backup_sizes": [
+    242159201,
+    326349683
+  ],
+  "source_contract": "Old 13 necessary research members plus 2 ledgers, not supplier full archives; IR member availability UNKNOWN",
+  "original_machine": "restricted project-specific paths not found; no assertion of deletion",
+  "restore_attempt": {
+    "time_utc": "2026-12-28T14:27:45Z",
+    "exit": 1,
+    "stdout_bytes": 0,
+    "stderr_bytes": 100,
+    "files_created": 0,
+    "redacted_error": "Native library download authentication unavailable"
+  },
+  "raw_rows_read": 0,
+  "new_sec_gets": 0,
+  "financial_scores": 0,
+  "actual_orders": 0,
+  "scientific_result": "NOT_RUN",
+  "action": "Preserve source availability HOLD, stop failed restore route. Continue independent research."
+}
