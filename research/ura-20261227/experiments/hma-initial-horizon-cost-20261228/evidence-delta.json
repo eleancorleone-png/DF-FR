@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_HORIZON_AND_COST_DIAGNOSIS",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA",
+  "base_assets": [
+    "URA-EBR03-FF-VINTAGE-20261228-1",
+    "URA-X06-SD-RCA-E2-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-HORIZON-COST-20261228-1",
+  "new_source_result_ref": "git:blob:22c5bf8091e368126d14d9331f6a73393b918e7b",
+  "raw_result_sha256": "431899ff8bccafb47f12551395bc145f8bc647ed164db1cd034e5268ba3962e3",
+  "result_commit": "1b7400867c2d3150840ced3040bc4ef2e655c7ef",
+  "disposition": "实际typed core固定120人工60s标签bar、5bar预热、价差短特征、无持有期限；E1反转ACTIVITY/ECON48闭合/222人工bar间隔=4.625，非真实持有分钟；E2 visible746闭合/27残路径、1430零fill、人工成本及不补深度。PRD允许≥1m且偏好中低频，旧6h趋势/小时决策/分钟估值可复用，不是违约或整个系统只支持1m。独立8064计数、3696SR04成本、1990闭合算术恒等式零实质差；真实旧A滞回769降换手仍无双费通过，EBR03后期长期价值毛均负。明确尺度错配和经济弱两者均可能，后续同机制多时钟/可得性/成本研究，不以延长持仓保证优势。",
+  "retained_gaps": [
+    "人工bar有标签但无真实场所映射；暴露合计/闭合均值不能恢复逐笔持仓分布，右删失保留。",
+    "现有人工深度、不补流动性、费用基数及名义换手不是实际中低频成本；不能据其降费、改资格或声称真实收益。",
+    "HMA06假设a>0,0<rho<=1,c>=0,独立机会立即刷新，无风险/融资/其他成本；数学实例非实际持仓建议。",
+    "中低频机构公开实证与DF-FR资产、风险、数据不同；真实源成本、持有、收益、识别与工程转化仍待验证。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:e1e412226c766036191998f05b482f8814b12718",
+  "new_asset_content_hash": "6a3f79082d79fa47263d2bc1ec8c6a57af1f1afc560e1ce67213e9384b615ae4"
+}
