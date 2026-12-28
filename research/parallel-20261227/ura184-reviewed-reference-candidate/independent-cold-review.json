@@ -1,0 +1,88 @@
+{
+  "status": "PASS_SCOPED_SOURCE_ONLY_INDEPENDENT_COLD_REVIEW",
+  "fixed_candidate": "9f07fe2e5202c64d435d0c1370acde2c61b68e9b",
+  "fixed_actual": "dcb9dcceb8439ab9f63425ffe3fb323c155bf0fb",
+  "baseline": "d7af50f23ab3b6dc222dc51eb9563059d289ca17",
+  "independently_executed_static_checks": {
+    "structure_identity_content_evidence_bindings": 115,
+    "structure_discrepancies": 0,
+    "source_artifact_sha_checks": 5,
+    "delta_file_sha_checks": 28,
+    "old_resolver_reverse_edit_byte_equal": true,
+    "old_resolver_sha256": "077199f5efc7bc300c892b4b694823e9c63ece2b1108007bb692bbbd7d233d51",
+    "new_resolver_sha256": "ddbd4f474ee694182c2a7a7b208f492d34681f72ee8ab7d12e4e977eecd3a91e",
+    "package_map_entries": 59,
+    "package_map_changes": [
+      "ura_reference.py",
+      "reviewed-topic-catalog.json"
+    ],
+    "old_15_topic_entries_equal": true,
+    "old_2_manifest_entries_equal": true,
+    "manifest_prefix52_and_five_base_anchors_equal": true,
+    "independent_public_result_commit_blob_sha_size_matches": 4,
+    "public_results_checked": [
+      "NPORT 2021",
+      "NPORT 2023 replication",
+      "TIPS Stage2",
+      "AEMO VIC1"
+    ]
+  },
+  "actual_stdout": {
+    "bytes": 5702,
+    "sha256": "9b84fbc939bdf5042109d18220be66c84f94a27136f884691662b9452b0c1b00",
+    "stderr_bytes": 0,
+    "author_process_exit": 0,
+    "author_controls": 11,
+    "author_success": 6,
+    "author_refusals": 5,
+    "author_wall_seconds": 1.3997026099999914,
+    "author_child_max_rss_kib": 29312
+  },
+  "independent_output_reconstruction": {
+    "success_stdout_matches": 5,
+    "success_cases": [
+      "new NPORT 2021",
+      "new NPORT 2023 replication",
+      "new TIPS",
+      "new AEMO",
+      "old170 topic"
+    ],
+    "refusal_stderr_matches": 5,
+    "refusal_cases": [
+      "legacy limit 66",
+      "wrong catalog pin",
+      "topic as experiment",
+      "unreviewed manifest",
+      "explicit over128"
+    ],
+    "old153_stdout_digest_matches_prior_fixed_pin": true,
+    "scope": "Independent JavaScript canonical JSON serialization from fixed public asset/catalog/bundle, with ASCII JSON escaping and newline for successful CLI outputs; canonical sorted-key default-spaced JSON for refusal stderr. Both byte lengths and SHA256 match archived child output references. This is not repeated CLI execution; exact prior interactive static snippets were not retained as a standalone source artifact."
+  },
+  "bounds": {
+    "base_assets": 118,
+    "additive_deltas": 66,
+    "experiment_pool": 10,
+    "reviewed_topics": 29,
+    "reviewed_manifests": 3,
+    "legacy_delta_limit": 64,
+    "explicit_catalog_reviewed_delta_limit": 128,
+    "topic_catalog_entry_limit": 64,
+    "manifest_max_bytes": 65536,
+    "reference_max_bytes": 1048576,
+    "manifest_sha256": "0620ce91229f7b953ea4e240e2a4c6086b8b4b0828e697268e62a3ea388b8b74",
+    "catalog_sha256": "34a456b2bb04e7e1f372ba8f626510a1026e787f5c24e647bcf266eccae6e99f"
+  },
+  "conclusion": "Only capacity branch and package-local catalog data changed. Increased bound requires explicit catalog digest and exact pre-reviewed manifest membership before delta reads. Prior legacy default and read-only research-only scope remain. Catalog digest is not authority; trusted reviewed package provenance remains required. Finite reference root/path checks, no arbitrary catalog location, no pool admission.",
+  "limits": [
+    "Author actual original-host 59 source pin checks, unchanged original/isolated trees and process observations are recorded, not independently re-executed or re-read on original host.",
+    "The independent reviewer re-read four new result aggregates at fixed commit/blob, not the other ten historical result bytes; 14/14 result validation in source-result-verification.json is author evidence.",
+    "No raw market, frozen samples, private identities, worker/strategy execution, registry/task admission, ESA, new installed wheel, deployment or production switch.",
+    "No new capacity governance or formal strategy qualification."
+  ],
+  "worker_runs": 0,
+  "market_rows": 0,
+  "real_orders": 0,
+  "registry_admission": false,
+  "task_admission": false,
+  "esa_granted": false
+}
