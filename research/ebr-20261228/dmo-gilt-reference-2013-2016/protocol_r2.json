@@ -1,0 +1,61 @@
+{
+  "scope": "R2 only document footer classification; preserve original and R1 HOLD and all unchanged controls",
+  "fixed_r1": "ce006a39dcdbe5d5b32fb960839ad44bb788f048",
+  "r1_actual_and_footer": "db9f380e164dc1631903bb417ac5d1c5fe71379f",
+  "fixed_original_distribution": "52bb6aeed6186e164262f148de27e314958757ff",
+  "retained_2013": {
+    "size": 9341440,
+    "sha256": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+    "rows": 60829,
+    "valid_rows": 60534,
+    "valid_isin": 285,
+    "dates": 253,
+    "blank": 288
+  },
+  "footer": {
+    "note": {
+      "row": "nrows-3",
+      "label": "Note:",
+      "types": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "second_cell_utf8_sha256": "6b1f9841f239c134c443051ae355545ca3348351b014bbb0aef52bb4d696e11b"
+    },
+    "gap": {
+      "row": "nrows-2",
+      "types": "all empty/blank"
+    },
+    "page": {
+      "row": "nrows-1",
+      "label": "Page -1 of 1",
+      "types": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "require_exact": true,
+    "exclude_only": [
+      "note",
+      "page"
+    ],
+    "any_difference": "HOLD"
+  },
+  "remaining_requests": "2014–2016 exact original pins, once each only after retained 2013 structure, no retry, no new 2013",
+  "economic_status": "HOLD: Note distinguishes index-linked/nominal and assumed first redemption for double-dated; no type/coupon or entitlement inferred",
+  "source_sha256": "e579b7fe5a1e85ba2067cce34ee88878832e1e38d98156c754fad46ed60935d4"
+}
