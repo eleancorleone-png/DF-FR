@@ -471,6 +471,13 @@
       "evidence_file": "experiments/ebr-aemo-vic1-lagged-demand-20261228/evidence-delta.json",
       "evidence_sha256": "25f1f5c154597fbc639285d05143b908eab69741fb2b464a5975d459930ad2d5",
       "result_commit": "b2369436d29d5206602d7329575dfd38d0143469"
+    },
+    {
+      "asset_file": "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl",
+      "asset_sha256": "fc462fd127d395afc036e84996fb8d2875d7d5d35cb50468b3e85bf2357c186e",
+      "evidence_file": "experiments/inverse-r06-r07-state-conditionality-20261228/evidence-delta.json",
+      "evidence_sha256": "3517e8e35cc5bc3ea7baee6896fab5b1e1117c3232a52b82ca3ff982044354bf",
+      "result_commit": "d80a6918bc325d3adb77769cd8d8ccaa9f651b14"
     }
   ],
   "limits": [

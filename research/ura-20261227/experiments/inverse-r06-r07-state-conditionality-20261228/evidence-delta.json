@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "INVERSE-R06-R07-STATE-CONDITIONALITY",
+  "base_assets": [
+    "URA-X02-SCOPE-20261227-1",
+    "URA-X06C-ACTIVE-MECHANISM-PROBE-20261227-1",
+    "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1"
+  ],
+  "new_asset_id": "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1",
+  "new_source_result_ref": "git:blob:76bc3e457d43f1d4909142d2632b45d42dfd2777",
+  "raw_result_sha256": "53c4a0e7d909ba920da2f102bcb10c5eb24cd9f1c66d4cfc10975316e8a1cbcb",
+  "result_commit": "d80a6918bc325d3adb77769cd8d8ccaa9f651b14",
+  "disposition": "R06已保留合成证据：条件世界使用外给正确状态条件法相对single +4.017902bp，配对CI[3.103117,4.969125]，43机制正确与44接受；稳定世界cross +1.349128bp [0.739524,2.056701]，40接受，条件法−2.367734bp；100个NULL seed零任一接受（95%单侧上界2.9513%），弱边际未支持。R07学习代理在visible相对static +6.272054bp [4.336233,8.301557]，31接受中29 pair正确；wrong/hidden无正向支持、NULL学习/固定各1偶然接受、stable −21.536746bp [−24.025686,−18.854852]。同48槽不同有效结构预算（24.1/39.88/24.1），可见真实代理一致率约85%，wrong确认/测试降至约50%，hidden始终约50%。两原ZIP真实读取、hash/CRC匹配，独立原始冷核限定通过；只支持按适用域区分机制证据、经济接受和稳定反例，不构成普适动态优势。",
+  "retained_gaps": [
+    "R06依赖外给奇偶环境映射，R07依赖人工给定6二元特征、4代理和有限候选空间；并非自主发明金融特征、因果识别、市场状态预测或跨市场迁移。",
+    "R06冷核1200记录、115200作者记录段评估、10000配对重采样、聚合精确，未重算原始轨迹。R07冷核45551检查，重算1500锁定dev/confirm及接受者test、记录argmax与10000配对bootstrap，未运行原DGP或全部72000候选；原私有ZIP不公开。",
+    "R07同48抽样不等有效结构预算：static/fixed平均24.1、learned39.88；配对正确忽略方向与代理；NULL无真实pair。人工成本、每段从零仓起步、无强制末清算；跨世界共享路径/噪声。",
+    "两次合成结果探索性、非预登记独立真实OOS或经济策略资格；保留失败、错配、现金和拒绝，不能普遍宣称动态优于静态，不能据R07降低现行资格。R08未冷核且旧已暴露历史/非等预算不在此资产内。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:61c9719a12f54827ec866f51c399bfa01735695b",
+  "new_asset_content_hash": "91022d15f11ea616ff12b4797efdf54bbe0be68e73d8e3e71d6a0493cb7ab03a"
+}
