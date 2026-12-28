@@ -1,0 +1,64 @@
+{
+  "base_files_exact": 71,
+  "candidate_files_exact": 73,
+  "capture_calls": 1,
+  "counts": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "db_sha256": "019fb1a8655450cd9be9b29921192aeb6c533d5fdf9590fda6b9ebc6145299a5",
+  "files": {
+    "history-run/tasks.sqlite": {
+      "bytes": 81920,
+      "mode": "0o600",
+      "sha256": "019fb1a8655450cd9be9b29921192aeb6c533d5fdf9590fda6b9ebc6145299a5"
+    },
+    "history-run/verify-receipt.json": {
+      "bytes": 11780,
+      "mode": "0o644",
+      "sha256": "e1e452eca9145c3ccd41b1eade1934d3a7e0eb352f3e74b1e6129477337b28aa"
+    },
+    "history-verify-process.json": {
+      "bytes": 398,
+      "mode": "0o644",
+      "sha256": "099d9a03e35de7dae5eeb44aa6f7b3aaf5ab30b64ae4f1fec715c438b1ed8432"
+    },
+    "history-verify.stderr": {
+      "bytes": 0,
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history-verify.stdout": {
+      "bytes": 12452,
+      "mode": "0o644",
+      "sha256": "e6257a7a743dff3da8193787d2b6a5de98ccaae795649fe9eadc2bfcbdb57164"
+    },
+    "history-worker-process.json": {
+      "bytes": 346,
+      "mode": "0o600",
+      "sha256": "1ba9c26c1f0e3b50e4485c0412a39d72d2bdae7a572777b79a4cc43a5768d082"
+    },
+    "history-worker.stderr": {
+      "bytes": 0,
+      "mode": "0o600",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history-worker.stdout": {
+      "bytes": 443,
+      "mode": "0o600",
+      "sha256": "6ea91cb5b41e0fe37bb573b7e220ae1bc85b54b908105adb1a5571e80c747229"
+    }
+  },
+  "five_original_source_pins_exact": true,
+  "generation": 1,
+  "historical_new_scientific_results": 0,
+  "original_targets_and_aggregate_unchanged": true,
+  "primary_reopen_calls": 0,
+  "private_capture_spec_unchanged": true,
+  "real_orders": 0,
+  "result_sha256": "ebc953135e4e234c5b9beae14816bc42dfe0df5e1bce1617adc86f45c6918c29",
+  "status": "PASS_SCOPED_F01_PIT25_ENGINEERING_REPLAY_ONLY",
+  "worker_calls": 1
+}

@@ -1,0 +1,15 @@
+{
+  "status": "HOLD",
+  "checks": 132,
+  "failed": [
+    "task_receipt"
+  ],
+  "quarters": 112,
+  "metrics": 10,
+  "max_abs_error": 1.7763568394002505e-15,
+  "src_prior_aggregate_sha256": "d95a963bc1ef16cc802f6a88b780d26f5480c50ec09c4529c5ebf7fca2654c40",
+  "db_sha256": "019fb1a8655450cd9be9b29921192aeb6c533d5fdf9590fda6b9ebc6145299a5",
+  "receipt_sha256": "1bd398cb94a7056f839d5865a7a1dda5704576fd79c86915f67ffccd3bbc3ff8",
+  "nested_result_sha256": "ebc953135e4e234c5b9beae14816bc42dfe0df5e1bce1617adc86f45c6918c29",
+  "scope": "independent root read-only ledger arithmetic+DB binding, no primary worker/reopen/score"
+}
