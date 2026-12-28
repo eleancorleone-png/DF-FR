@@ -1,0 +1,30 @@
+{
+  "candidate_qlike_better": true,
+  "candidate_squared_error_better": true,
+  "fixed_forecast_restore_verified": true,
+  "forecast_sha256": "a6077d9238a217d1a3bc6f5a402282a2266ce29ea20056a1b21de49cc7a15e3a",
+  "formal_stage_qualification": false,
+  "licensing_note": "Kraken official developer docs explicitly describe public OHLC for historical backtesting/research; global terms section 9 restrict third-party making available and automation generally. No explicit raw transfer to external storage established; no Library transfer or raw sharing. Scope limited to the existing independently frozen read-only protocol.",
+  "private_raw_backup_status": "HOLD_LIBRARY_TRANSFER_LICENSE_UNCLEAR",
+  "private_raw_retained_local": true,
+  "private_result_sha256": "f396bc3c3f597d6dfb9a2e7daf8c5fdeb990afd2214bdbe63536c318ba57f3fa",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "rows": 24,
+  "scope": "Single precommitted volatility proxy observation; no statistical or live trading efficacy claim.",
+  "scorer_commit": "5aabb1075574d99372e12122a1a481295b70927c",
+  "scorer_git_blob": "637b8794eba6f70e1405ef46e852c3623e7f1cd3",
+  "source_bytes": 59897,
+  "source_docs": [
+    "https://docs.kraken.com/exchange/guides/general/historical-data",
+    "https://www.kraken.com/legal/global-terms"
+  ],
+  "source_get_count": 1,
+  "source_http_status": 200,
+  "source_saved_utc": "2026-12-28T02:02:13.340677+00:00",
+  "source_sha256": "16b87a84c232e4639f7f4ad2cca42455f5ed151600c69c7c0208851fe7d3b9e0",
+  "status": "ONE_PROSPECTIVE_OBSERVATION_SCORED",
+  "strategy_oos": false,
+  "target_end_utc": "2026-12-28T00:00:00+00:00",
+  "target_start_utc": "2026-12-27T00:00:00+00:00"
+}
