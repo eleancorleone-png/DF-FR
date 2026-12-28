@@ -1,0 +1,725 @@
+{
+  "calendar_counts": {
+    "2013": 253,
+    "2014": 253,
+    "2015": 253,
+    "2016": 253
+  },
+  "complete_month_aggregate_returns": {
+    "0": {
+      "high_minus_equal_block_ci": [
+        3.6837849567767346e-05,
+        0.00022860351175351038
+      ],
+      "high_minus_equal_mean": 0.000134373461494859,
+      "mean": {
+        "EQUAL": 0.0032162147153182133,
+        "HIGH": 0.003350588176813072,
+        "LOW": 0.0030818412538233535,
+        "RANDOM": 0.0032545867515417475
+      },
+      "negative_months": {
+        "EQUAL": 14,
+        "HIGH": 15,
+        "LOW": 14,
+        "RANDOM": 15
+      }
+    },
+    "10": {
+      "high_minus_equal_block_ci": [
+        3.744924829774036e-05,
+        0.00022896299421847275
+      ],
+      "high_minus_equal_mean": 0.00013476542861012557,
+      "mean": {
+        "EQUAL": 0.0012162363908687801,
+        "HIGH": 0.0013510018194789056,
+        "LOW": 0.0010814709622586547,
+        "RANDOM": 0.001253920201506328
+      },
+      "negative_months": {
+        "EQUAL": 19,
+        "HIGH": 18,
+        "LOW": 20,
+        "RANDOM": 18
+      }
+    },
+    "25": {
+      "high_minus_equal_block_ci": [
+        3.836634639270053e-05,
+        0.00022950221791591638
+      ],
+      "high_minus_equal_mean": 0.00013535337928302578,
+      "mean": {
+        "EQUAL": -0.001783731095805369,
+        "HIGH": -0.0016483777165223433,
+        "LOW": -0.0019190844750883948,
+        "RANDOM": -0.0017470796235468007
+      },
+      "negative_months": {
+        "EQUAL": 21,
+        "HIGH": 21,
+        "LOW": 25,
+        "RANDOM": 23
+      }
+    },
+    "5": {
+      "high_minus_equal_block_ci": [
+        3.714354893275387e-05,
+        0.00022878325298599138
+      ],
+      "high_minus_equal_mean": 0.00013456944505249217,
+      "mean": {
+        "EQUAL": 0.0022162255530934964,
+        "HIGH": 0.002350794998145989,
+        "LOW": 0.002081656108041004,
+        "RANDOM": 0.002254253476524037
+      },
+      "negative_months": {
+        "EQUAL": 18,
+        "HIGH": 18,
+        "LOW": 18,
+        "RANDOM": 18
+      }
+    }
+  },
+  "complete_months": 43,
+  "coupon_events_checked_endpoint_legs_including_incomplete_months": {
+    "paid_coupon_events": 9,
+    "receivable_coupon_events": 73
+  },
+  "esa": false,
+  "incomplete_months": 3,
+  "independent_oos": false,
+  "initial_calendar_admitted": 33,
+  "initial_calendar_exclusions": {},
+  "initial_fixed_33": 33,
+  "initial_prior_exclusions": {
+    "first_coupon_regular_not_established": 5
+  },
+  "locked_pairs_total": 242,
+  "matched_duration_difference_mean_years": 0.2712809917355372,
+  "matched_maturity_difference_mean_days": 226.41322314049586,
+  "matched_yield_gap_mean_percentage_points": 0.06986919008264461,
+  "month_coverage": [
+    {
+      "complete_pairs": 9,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 9,
+      "low_yield_gap_pairs": 1,
+      "month": "2013-02",
+      "signal_candidates": 32,
+      "signal_exclusions": {
+        "known_maturity_buffer": 1
+      },
+      "unmatched_identities": 12,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 1,
+      "month": "2013-03",
+      "signal_candidates": 32,
+      "signal_exclusions": {
+        "known_maturity_buffer": 1
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 6,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 6,
+      "low_yield_gap_pairs": 2,
+      "month": "2013-04",
+      "signal_candidates": 32,
+      "signal_exclusions": {
+        "known_maturity_buffer": 1
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 3,
+      "month": "2013-05",
+      "signal_candidates": 32,
+      "signal_exclusions": {
+        "known_maturity_buffer": 1
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 2,
+      "month": "2013-06",
+      "signal_candidates": 32,
+      "signal_exclusions": {
+        "known_maturity_buffer": 1
+      },
+      "unmatched_identities": 14,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 3,
+      "month": "2013-07",
+      "signal_candidates": 32,
+      "signal_exclusions": {
+        "known_maturity_buffer": 1
+      },
+      "unmatched_identities": 12,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 6,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 6,
+      "low_yield_gap_pairs": 3,
+      "month": "2013-08",
+      "signal_candidates": 31,
+      "signal_exclusions": {
+        "known_maturity_buffer": 2
+      },
+      "unmatched_identities": 13,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 6,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 6,
+      "low_yield_gap_pairs": 1,
+      "month": "2013-09",
+      "signal_candidates": 31,
+      "signal_exclusions": {
+        "known_maturity_buffer": 2
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2013-10",
+      "signal_candidates": 31,
+      "signal_exclusions": {
+        "known_maturity_buffer": 2
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 6,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 6,
+      "low_yield_gap_pairs": 1,
+      "month": "2013-11",
+      "signal_candidates": 31,
+      "signal_exclusions": {
+        "known_maturity_buffer": 2
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 1,
+      "month": "2013-12",
+      "signal_candidates": 31,
+      "signal_exclusions": {
+        "known_maturity_buffer": 2
+      },
+      "unmatched_identities": 15,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-01",
+      "signal_candidates": 30,
+      "signal_exclusions": {
+        "known_maturity_buffer": 3
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-02",
+      "signal_candidates": 30,
+      "signal_exclusions": {
+        "known_maturity_buffer": 3
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-03",
+      "signal_candidates": 30,
+      "signal_exclusions": {
+        "known_maturity_buffer": 3
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-04",
+      "signal_candidates": 30,
+      "signal_exclusions": {
+        "known_maturity_buffer": 3
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-05",
+      "signal_candidates": 30,
+      "signal_exclusions": {
+        "known_maturity_buffer": 3
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-06",
+      "signal_candidates": 30,
+      "signal_exclusions": {
+        "known_maturity_buffer": 3
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 7,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 7,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-07",
+      "signal_candidates": 30,
+      "signal_exclusions": {
+        "known_maturity_buffer": 3
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 6,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 6,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-08",
+      "signal_candidates": 29,
+      "signal_exclusions": {
+        "known_maturity_buffer": 4
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 6,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 6,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-09",
+      "signal_candidates": 29,
+      "signal_exclusions": {
+        "known_maturity_buffer": 4
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 6,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 6,
+      "low_yield_gap_pairs": 0,
+      "month": "2014-10",
+      "signal_candidates": 29,
+      "signal_exclusions": {
+        "known_maturity_buffer": 4
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 1,
+      "month": "2014-11",
+      "signal_candidates": 29,
+      "signal_exclusions": {
+        "known_maturity_buffer": 4
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 4,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 1,
+      "month": "2014-12",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 18,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 0,
+      "month": "2015-01",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 18,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 0,
+      "month": "2015-02",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 18,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 1,
+      "month": "2015-03",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 1,
+      "month": "2015-04",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 1,
+      "month": "2015-05",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 4,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 1,
+      "month": "2015-06",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 18,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 0,
+      "month": "2015-07",
+      "signal_candidates": 28,
+      "signal_exclusions": {
+        "known_maturity_buffer": 5
+      },
+      "unmatched_identities": 18,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 0,
+      "month": "2015-08",
+      "signal_candidates": 27,
+      "signal_exclusions": {
+        "known_maturity_buffer": 6
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 4,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 2,
+      "month": "2015-09",
+      "signal_candidates": 27,
+      "signal_exclusions": {
+        "known_maturity_buffer": 6
+      },
+      "unmatched_identities": 15,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 5,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 5,
+      "low_yield_gap_pairs": 1,
+      "month": "2015-10",
+      "signal_candidates": 27,
+      "signal_exclusions": {
+        "known_maturity_buffer": 6
+      },
+      "unmatched_identities": 15,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 3,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 3,
+      "low_yield_gap_pairs": 2,
+      "month": "2015-11",
+      "signal_candidates": 26,
+      "signal_exclusions": {
+        "known_maturity_buffer": 7
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 3,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 3,
+      "low_yield_gap_pairs": 1,
+      "month": "2015-12",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 3,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 3,
+      "low_yield_gap_pairs": 1,
+      "month": "2016-01",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 3,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 3,
+      "low_yield_gap_pairs": 1,
+      "month": "2016-02",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 4,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 1,
+      "month": "2016-03",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 15,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 3,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 3,
+      "low_yield_gap_pairs": 2,
+      "month": "2016-04",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 15,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 3,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 3,
+      "low_yield_gap_pairs": 2,
+      "month": "2016-05",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 15,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 3,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 3,
+      "low_yield_gap_pairs": 1,
+      "month": "2016-06",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 4,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 0,
+      "month": "2016-07",
+      "signal_candidates": 25,
+      "signal_exclusions": {
+        "known_maturity_buffer": 8
+      },
+      "unmatched_identities": 17,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 4,
+      "incomplete_endpoint_legs": {},
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 0,
+      "month": "2016-08",
+      "signal_candidates": 24,
+      "signal_exclusions": {
+        "known_maturity_buffer": 9
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": true
+    },
+    {
+      "complete_pairs": 1,
+      "incomplete_endpoint_legs": {
+        "endpoint_calendar_or_contract_unknown": 5
+      },
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 0,
+      "month": "2016-09",
+      "signal_candidates": 24,
+      "signal_exclusions": {
+        "known_maturity_buffer": 9
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": false
+    },
+    {
+      "complete_pairs": 1,
+      "incomplete_endpoint_legs": {
+        "endpoint_calendar_or_contract_unknown": 5
+      },
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 0,
+      "month": "2016-10",
+      "signal_candidates": 24,
+      "signal_exclusions": {
+        "known_maturity_buffer": 9
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": false
+    },
+    {
+      "complete_pairs": 1,
+      "incomplete_endpoint_legs": {
+        "endpoint_calendar_or_contract_unknown": 5
+      },
+      "locked_pairs": 4,
+      "low_yield_gap_pairs": 0,
+      "month": "2016-11",
+      "signal_candidates": 24,
+      "signal_exclusions": {
+        "known_maturity_buffer": 9
+      },
+      "unmatched_identities": 16,
+      "whole_month_complete": false
+    }
+  ],
+  "monthly_ticket_return_unit": "fraction, no compounding, no reinvestment, reference dirty marks",
+  "planned_months": 46,
+  "raw_rows_output": 0,
+  "real_orders": 0,
+  "source_sha256": {
+    "2013": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+    "2014": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+    "2015": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+    "2016": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+    "calendar": "0b3741609f37adf9d1bd2d2f322e7dc494f1594f937c2dda7283c539695f2e6a",
+    "contract": "4f01c92429fac670d4705f70bc369c0a133651556ba0a3904731c03bc5ffef27",
+    "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+    "selected": "7a0f4e103d99ddc050816ee31d1e6368d518374ebbe161256154dfd85ce6366c"
+  },
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+}
