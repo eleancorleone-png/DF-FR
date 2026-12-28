@@ -1,0 +1,70 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_R2",
+  "actual_main_commit": "75991344b63661410db4a0d9876dd8f1653748e4",
+  "fixed_pre_score_commit": "c2abe4f69da12073f94cba79f0085afb3b3838a0",
+  "r0": {
+    "status": "HOLD_INDEPENDENT",
+    "exception_type": "ValueError",
+    "checks": 10,
+    "mismatches": 1,
+    "categories": {
+      "receipt_scope": 1
+    },
+    "source_sha256": "c59d06bcd91872e319c3f0064273be43f8bfe781bf1bdbdc8d85b1fc8b7fb467",
+    "receipt_sha256": "b50f046332033369eab2110fee58ff6e3436c18ce1ec5b2b2b4a6180f91842bf",
+    "disposition": "Independent audit mistook public envelope and receipt scope names for identical; correct separation independently confirmed. No main change or numerical run."
+  },
+  "r1": {
+    "status": "HOLD_INDEPENDENT",
+    "exception_type": "ValueError",
+    "checks": 2916,
+    "mismatches": 1,
+    "categories": {
+      "window_coverage": 1
+    },
+    "source_sha256": "2f4696d529a570b09fea262f6a4085a2e82303ce54ba9168295d8aee015fe081",
+    "receipt_sha256": "7aaccc950ae672659be392580f824ed9506b2aa33bc50dd0e517650f44145060",
+    "disposition": "Scope predicate corrected; independent parser continued past first value-weighted monthly table, producing coverage mismatch. No main change or economic numeric score."
+  },
+  "r2": {
+    "actual_worker_main_runs": 1,
+    "aggregate_sha256": "c8ca78b19f921b53a5cd78602baab2426ca901e74044d8a3b5207aa2ac68ffff",
+    "categories": {},
+    "checks": 2247,
+    "db_counts": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "db_read_only_unchanged": true,
+    "db_sha256": "59b4a3eaa67d7f3e7e1f7fd9725436bb441f70afafe941be5a0720e658f3938c",
+    "endpoints": 24,
+    "generation": 1,
+    "intervals": 12,
+    "max_absolute_error_by_metric": {
+      "ann_total_mean_vol_ratio": 5.551115123125783e-16,
+      "ann_vol_sample": 8.326672684688674e-17,
+      "annual_gross_drift_l1": 8.881784197001252e-16,
+      "annual_membership_oneway": 4.440892098500626e-16,
+      "bootstrap_endpoint": 3.552713678800501e-13,
+      "cagr": 2.7755575615628914e-16,
+      "cagr_delta": 3.608224830031759e-16,
+      "fee_log_monthly_mean_bps": 1.7763568394002505e-15,
+      "gross_log_monthly_mean_bps": 5.684341886080802e-14,
+      "max_month_end_dd": 1.6653345369377348e-16,
+      "months": 0,
+      "net_log_monthly_mean_bps": 1.5987211554602254e-13,
+      "paper_style_sharpe_3_81": 1.2212453270876722e-15
+    },
+    "mismatches": 0,
+    "panel_identity_sha256": "7fa562c804a89a16663177f9e65c65b236012535e5d9f127fedb94a3b9d60ab2",
+    "policy_cost_paths": 12,
+    "source_gets": 0,
+    "status": "PASS",
+    "source_sha256": "e4eb5347bcec7b492543cdc143b3b3a1bac6d35d2526d2a7c93e0b2ee0b33831",
+    "private_receipt_sha256": "bf4a4205d60a18ed7852b56fde34b4e2f395a72f42fd87da5e242b14d110c322",
+    "independent_process_exit": 0,
+    "disposition": "Only independent first-monthly-block boundary and exactly72 unique months corrected. Independent Decimal45 reconstructs 12 cost/policy paths, 12 intervals/24 endpoints; immutable readonly DB and process hashes, 1/1/1/0 unique gen1, raw panel canonical hash exact. Original worker not executed by reviewer. No GET/raw/actual trade/frozen/independence or qualification."
+  }
+}
