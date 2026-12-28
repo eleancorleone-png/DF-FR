@@ -1,0 +1,352 @@
+--- /dev/null
++++ b/src/df_fr_runtime/f01_transfer.py
+@@ -0,0 +1,126 @@
++"""F01 single sealed PIT 25bp historical engineering migration, not new science."""
++from dataclasses import dataclass
++from datetime import date
++from pathlib import Path
++from hashlib import sha256
++from fractions import Fraction as F
++from decimal import Decimal as D,localcontext
++import math,json,statistics as st
++from .contract import canonical,digest,_fields,LIMIT_BYTES
++from .research_experiment import ExperimentSpec,ResearchExperimentError
++SCHEMA="df-fr/f01-fixed-pit25-transfer-spec/v0.1"
++SCOPE="FIXED_EXPOSED_F01_PIT25_ENGINEERING_REPLAY_ONLY"
++FIXTURE_SCOPE="SYNTHETIC_F01_PIT25_TRANSFER_FIXTURE_ONLY"
++ADAPTER="f01_fixed_pit25_transfer_v1"
++KERNEL_SHA="8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
++CAPTURE_SHA="d6f1146f450fbf8b682e6336c167090c81f19c514a08a3ad1df161eece459960"
++SOURCE={"spf_sha256":"57492debe6cb742e9456a6b930f5a798a4ade7a58ffca7d68f19a865666abf16","calendar_sha256":"b5dd7c4c4b9114e455c3cce4aa55f6d90283e10b6fd34d781e46f2533812f390","market_sha256":"fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2","targets_sha256":"f91af80d207dd04d48f28b4f6c9d9d5392f4eb3062c075a1e69beed85e78f649","prior_aggregate_sha256":"d95a963bc1ef16cc802f6a88b780d26f5480c50ec09c4529c5ebf7fca2654c40"}
++PRIOR={"annual_net_log":0.06760110970213423,"annual_gross_log":0.06822520065470943,"annual_fee_log":-0.0006240909525751981,"annual_vol":0.1034933894384967,"quarter_end_dd":-0.26144042433826453,"annual_L1":0.24954712132962079,"mean_equity":0.5947876220238095,"annual_ceq_gamma3":0.057430664958376614,"terminal_wealth":6.638135140182406,"worst_quarter":-0.11408263470162072}
++BUDGET={"arm":"PIT","cost_bp":25,"quarters":112,"months":336,"paths":1,"bootstrap":0}
++Q0=1996*4;Q1=2023*4+3;QS=list(range(Q0,Q1+1))
++CLOCK="ORIGINAL_TARGET_LOCK_BEFORE_RETURN_OPEN_RELEASE_DATE_KNOWN_VINTAGE_UNKNOWN"
++def need(ok,msg):
++    if not ok:raise ResearchExperimentError(msg)
++def qstart(q):
++    y,i=divmod(q,4);return date(y,i*3+1,1)
++def pin():
++    p=Path(__file__).resolve().with_name("faber_kernel.py")
++    need(p.is_file() and not p.is_symlink() and sha256(p.read_bytes()).hexdigest()==KERNEL_SHA,"F01_KERNEL_PIN")
++    c=p.with_name("f01_capture.py");need(c.is_file() and not c.is_symlink() and sha256(c.read_bytes()).hexdigest()==CAPTURE_SHA,"F01_CAPTURE_PIN")
++def module_sha():return sha256(Path(__file__).read_bytes()).hexdigest()
++def fixture():
++    return {"kind":FIXTURE_SCOPE,"source":None,"target_projection_sha256":None,"rows":[
++      {"quarter":Q0,"survey_quarter":Q0-1,"release":"1995-11-15","w":[.6,.4],"r":[.1,.01]},
++      {"quarter":Q0+1,"survey_quarter":Q0,"release":"1996-02-15","w":[.4,.6],"r":[-.05,.02]}]}
++def number(x):return type(x) in (int,float) and math.isfinite(x)
++def target_row(x,q):
++    _fields(x,("quarter","survey_quarter","release","w"),"F01_TARGET_FIELDS")
++    need(type(x["quarter"]) is int and x["quarter"]==q and type(x["survey_quarter"]) is int and x["survey_quarter"]==q-1,"F01_TARGET_QUARTER")
++    need(type(x["release"]) is str and qstart(q-1)<=date.fromisoformat(x["release"])<qstart(q),"F01_RELEASE_CLOCK")
++    w=x["w"];need(type(w) is list and len(w)==2 and all(number(v) and 0<=v<=1 for v in w) and abs(sum(w)-1)<1e-12,"F01_SIMPLEX")
++def project_targets(p):
++    return [{k:r[k] for k in ("quarter","survey_quarter","release","w")} for r in p["rows"]]
++def validate_panel(p):
++    _fields(p,("kind","source","target_projection_sha256","rows"),"F01_PANEL_FIELDS")
++    rows=p["rows"];need(type(rows) is list,"F01_ROWS")
++    if p["kind"]==FIXTURE_SCOPE:need(p==fixture(),"F01_FIXED_FIXTURE")
++    else:
++        need(p["kind"]==SCOPE and p["source"]==SOURCE and len(rows)==112,"F01_PANEL_SCOPE")
++        need(p["target_projection_sha256"]==digest(project_targets(p)),"F01_TARGET_PROJECTION_PIN")
++    qs=QS[:2] if p["kind"]==FIXTURE_SCOPE else QS
++    for q,r in zip(qs,rows):
++        _fields(r,("quarter","survey_quarter","release","w","r"),"F01_ROW_FIELDS");target_row({k:r[k] for k in ("quarter","survey_quarter","release","w")},q)
++        ret=r["r"];need(type(ret) is list and len(ret)==2 and all(number(v) and -1<v<=10 for v in ret),"F01_RETURNS_DOMAIN")
++    return digest(p)
++def base_object(p):
++    pin();h=validate_panel(p);fix=p["kind"]==FIXTURE_SCOPE
++    protocol=digest({"schema":SCHEMA,"source":SOURCE,"kernel":KERNEL_SHA,"capture":CAPTURE_SHA,"clock":CLOCK,"budget":BUDGET,"prior":PRIOR})
++    return {"schema":SCHEMA,"scope":p["kind"],"adapter":ADAPTER,"branch":"B","experiment_id":"F01_PIT25_FIXTURE" if fix else "F01_PIT25_TRANSFER","run_id":"f01-pit25-fixture-001" if fix else "f01-pit25-transfer-001",
++            "protocol_sha256":protocol,"implementation_sha256":module_sha(),"budget_sha256":digest(BUDGET),"panel_sha256":h,"panel":p}
++@dataclass(frozen=True)
++class F01Spec(ExperimentSpec):
++    panel_bytes:bytes
++    panel_sha256:str
++    @property
++    def fixture(self):return self.experiment_id=="F01_PIT25_FIXTURE"
++    @property
++    def source_sha256(self):return self.panel_sha256
++    @property
++    def market_id(self):return "SYNTHETIC.F01.FIXTURE" if self.fixture else "REFERENCE.FIZ.F01.PIT25.RESEARCH_ONLY"
++    def panel(self):return json.loads(self.panel_bytes)
++    def plan(self):
++        p=self.panel()
++        return {**super().plan(),"schema":"df-fr/f01-fixed-pit25-transfer-plan/v0.1","scope":p["kind"],"adapter":ADAPTER,
++                "source_sha256":self.source_sha256,"panel_sha256":self.panel_sha256,"source_pins":p["source"],"target_projection_sha256":p["target_projection_sha256"],
++                "kernel_sha256":KERNEL_SHA,"capture_sha256":CAPTURE_SHA,"clock":CLOCK,"historical_data_access":not self.fixture,"independent_oos":False,"decision_eligible":False,"new_scientific_result":False}
++def parse_obj(o):
++    _fields(o,("schema","scope","adapter","branch","experiment_id","run_id","protocol_sha256","implementation_sha256","budget_sha256","panel_sha256","panel"),"F01_SPEC_FIELDS")
++    need(canonical(o)==canonical(base_object(o["panel"])),"F01_SPEC_BINDING")
++    return F01Spec(o["experiment_id"],o["run_id"],"B",o["protocol_sha256"],o["implementation_sha256"],0,"NONE_FIXED","F01_PIT25_FIXED",o["budget_sha256"],digest(o),canonical(o["panel"]),o["panel_sha256"])
++def capture(p):
++    raw=canonical(base_object(p));need(len(raw)<=LIMIT_BYTES,"F01_SPEC_LIMIT");parse_obj(json.loads(raw));return raw
++def spec_panel(s):
++    need(type(s) is F01Spec and s==parse_obj(base_object(s.panel())),"F01_SPEC_TYPE");return s.panel()
++def aggregate(net,gross,turn,eq,wealth,dd):
++    ln=[math.log1p(v) for v in net];gln=[math.log1p(v) for v in gross]
++    return {"annual_net_log":4*st.mean(ln),"annual_gross_log":4*st.mean(gln),"annual_fee_log":4*st.mean([a-b for a,b in zip(ln,gln)]),
++        "annual_vol":2*st.stdev(net),"quarter_end_dd":dd,"annual_L1":4*st.mean(turn),"mean_equity":st.mean(eq),
++        "annual_ceq_gamma3":4*(st.mean(net)-1.5*st.variance(net)),"terminal_wealth":wealth,"worst_quarter":min(net)}
++def actual(s):
++    p=spec_panel(s)
++    from .faber_kernel import step
++    prev=[0.,1.];wealth=peak=1.;dd=0.;net=[];gross=[];turn=[];eq=[]
++    for r in p["rows"]:
++        w,ret=r["w"],r["r"];need(len(prev)==len(w)==len(ret)==2,"F01_DIMENSION")
++        n,t,prev=step(w,prev,ret,.0025,False);g=sum(a*b for a,b in zip(w,ret))
++        net.append(n);gross.append(g);turn.append(t);eq.append(w[0]);wealth*=1+n;peak=max(peak,wealth);dd=min(dd,wealth/peak-1)
++    return {"status":"COMPLETED_F01_PIT25_TRANSFER","quarters":len(p["rows"]),"metrics":aggregate(net,gross,turn,eq,wealth,dd),"new_scientific_result":False,"real_orders":0}
++def oracle(p):
++    """Independent exact Fraction cash, L1, drift; Decimal45 log/wealth."""
++    prev=[F(0),F(1)];net=[];gross=[];turn=[];eq=[]
++    with localcontext() as ctx:
++        ctx.prec=45
++        dec=lambda f:D(f.numerator)/D(f.denominator)
++        wealth=peak=D(1);dd=D(0);ln=[];gln=[]
++        for r in p["rows"]:
++            w=[F(str(x)) for x in r["w"]];ret=[F(str(x)) for x in r["r"]]
++            t=sum(abs(w[j]-prev[j]) for j in range(2));g=sum(w[j]*ret[j] for j in range(2));n=(1-F(25,10000)*t)*(1+g)-1
++            prev=[w[j]*(1+ret[j])/(1+g) for j in range(2)]
++            net.append(float(n));gross.append(float(g));turn.append(float(t));eq.append(float(w[0]));m=dec(1+n);wealth*=m;peak=max(peak,wealth);dd=min(dd,wealth/peak-1);ln.append(m.ln());gln.append(dec(1+g).ln())
++        return {"annual_net_log":float(4*sum(ln)/len(ln)),"annual_gross_log":float(4*sum(gln)/len(gln)),"annual_fee_log":float(4*sum(a-b for a,b in zip(ln,gln))/len(ln)),
++            "annual_vol":2*st.stdev(net),"quarter_end_dd":float(dd),"annual_L1":4*st.mean(turn),"mean_equity":st.mean(eq),
++            "annual_ceq_gamma3":4*(st.mean(net)-1.5*st.variance(net)),"terminal_wealth":float(wealth),"worst_quarter":min(net)}
++def metrics_equal(x,y):
++    return type(x) is dict and set(x)==set(y) and all(number(x[k]) and math.isclose(x[k],y[k],rel_tol=2e-10,abs_tol=2e-11) for k in y)
++def valid_result(s,r):
++    try:
++        p=spec_panel(s);_fields(r,("status","quarters","metrics","new_scientific_result","real_orders"),"F01_RESULT_FIELDS")
++        return (r["status"]=="COMPLETED_F01_PIT25_TRANSFER" and type(r["quarters"]) is int and r["quarters"]==len(p["rows"]) and r["new_scientific_result"] is False and type(r["real_orders"]) is int and r["real_orders"]==0
++                and metrics_equal(r["metrics"],oracle(p)) and (s.fixture or metrics_equal(r["metrics"],PRIOR)))
++    except (ValueError,TypeError,KeyError,OSError,OverflowError,ArithmeticError,RecursionError):return False
++def wrap(s,r):return {"status":"COMPLETED_F01_RESEARCH_TRANSFER_ONLY",**s.plan(),"result":r,"result_sha256":digest(r)}
++def run(s):
++    r=actual(s);need(valid_result(s,r),"F01_AGGREGATE_PARITY");return wrap(s,r)
++def verified_receipt(s,r):
++    try:return valid_result(s,r["result"]) and canonical(r)==canonical(wrap(s,r["result"]))
++    except (ValueError,TypeError,KeyError,OSError,OverflowError,RecursionError):return False
+--- /dev/null
++++ b/src/df_fr_runtime/f01_capture.py
+@@ -0,0 +1,94 @@
++"""F01 private bounded capture; exact known sources, zero network.
++Reuses original F01 calendar and return parser source slices, no main/calc.
++"""
++import csv,datetime as dt,hashlib,io,json,math,os,re,zipfile
++from decimal import Decimal as D
++from pathlib import Path
++from .f01_transfer import SOURCE,SCOPE,Q0,Q1,QS,target_row,validate_panel
++from .contract import canonical,digest
++def need(x,msg):
++    if not x:raise ValueError(msg)
++def sha(b):return hashlib.sha256(b).hexdigest()
++def pin(p,h):
++    p=Path(p);need(p.is_file() and not p.is_symlink(),"F01_INPUT_REGULAR")
++    b=p.read_bytes();need(sha(b)==h,"F01_INPUT_PIN");return b
++def parse_cal(b):
++ out={};y=None
++ for l in b.decode('ascii').splitlines():
++  m=re.match(r'^\s*(?:(\d{4})\s+)?Q([1-4])\s+(\d{1,2}/\d{1,2}/\d{2,4})\**\s+(\d{1,2}/\d{1,2}/\d{2,4})\**\s*$',l)
++  if not m:continue
++  if m[1]:y=int(m[1])
++  if y is None:raise ValueError('calendar year')
++  q=y*4+int(m[2])-1
++  if q<Q0-13 or q>Q1-1:continue
++  if q in out:raise ValueError('duplicate calendar')
++  def date(v):
++   a,b,c=map(int,v.split('/'));return dt.date(c if c>=100 else 1900+c if c>=90 else 2000+c,a,b)
++  release=date(m[4]);deadline=date(m[3])
++  if release<deadline:raise ValueError('release precedes deadline')
++  out[q]=release
++ return out
++def returns(raw):
++ with zipfile.ZipFile(io.BytesIO(raw)) as z:
++  xs=z.infolist()
++  if len(xs)!=1 or xs[0].file_size>32*1024*1024:raise ValueError('return archive')
++  txt=z.read(xs[0]).decode('ascii')
++ rows={};header=False;started=False
++ month_min=199601;month_max=202312
++ for row in csv.reader(io.StringIO(txt)):
++  r=[x.strip() for x in row]
++  if r==['','Mkt-RF','SMB','HML','RF']:
++   if header:break
++   header=True;continue
++  if not r or not re.fullmatch(r'\d{6}',r[0]):
++   if started:break
++   continue
++  if not header or len(r)!=5:raise ValueError('market structure')
++  started=True;m=int(r[0])
++  if m>month_max:break
++  if m<month_min:continue
++  if m in rows:raise ValueError('duplicate market month')
++  x,rf=D(r[1]),D(r[4])
++  if any(not v.is_finite() or v in (D('-99.99'),D(-999)) for v in (x,rf)):raise ValueError('market missing')
++  a,b=(x+rf)/100,rf/100
++  if min(a,b)<=-1:raise ValueError('market bad return')
++  rows[m]=(a,b)
++ out={}
++ for q in QS:
++  y,z=divmod(q,4);m=[y*100+z*3+j for j in (1,2,3)]
++  if any(i not in rows for i in m):raise ValueError('incomplete target quarter')
++  out[q]=[float(math.prod(1+rows[i][j] for i in m)-1) for j in (0,1)]
++ if len(rows)!=3*len(QS):raise ValueError('monthly count')
++ return out
++def locked_targets(raw,cal):
++    need(sha(raw)==SOURCE["targets_sha256"],"F01_TARGET_SOURCE_PIN")
++    a=json.loads(raw);need(type(a) is list and len(a)==112,"F01_TARGET_COUNT")
++    out=[]
++    for q,r in zip(QS,a):
++        need(r["active"] is True and r["quarter"]==q and r["survey_quarter"]==q-1,"F01_TARGET_IDENTITY")
++        pred=q-1;need(pred in cal and r["release"]==cal[pred].isoformat() and cal[pred]<dt.date(q//4,3*(q%4)+1,1),"F01_RELEASE_PIN")
++        need(all(h in cal and cal[h]<cal[pred] for h in range(q-13,q-1)),"F01_TWELVE_PRIOR_CLOCKS")
++        x={"quarter":q,"survey_quarter":pred,"release":r["release"],"w":r["targets"]["PIT"]}
++        target_row(x,q);out.append(x)
++    return out
++def save_exclusive(p,b):
++    with p.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
++    need(p.read_bytes()==b,"F01_LOCK_READBACK")
++def capture_private(spf,calpath,targets,prior,market,out):
++    """Pass only exact authorized local source paths and fresh isolated directory."""
++    out=Path(out);out.mkdir(mode=0o700,exist_ok=False)
++    # Confirm source identity, earlier aggregate and target lock before opening market.
++    pin(spf,SOURCE["spf_sha256"]);cal=parse_cal(pin(calpath,SOURCE["calendar_sha256"]))
++    prior_bytes=pin(prior,SOURCE["prior_aggregate_sha256"])
++    prev=json.loads(prior_bytes);need(prev["targets_sha256"]==SOURCE["targets_sha256"] and prev["market_sha256"]==SOURCE["market_sha256"],"F01_PRIOR_BINDING")
++    target_bytes=pin(targets,SOURCE["targets_sha256"]);sch=locked_targets(target_bytes,cal)
++    lock={"source":SOURCE,"scope":SCOPE,"target_projection_sha256":digest(sch),"quarters":112,"prior_clock_checks":1344,"targets":sch}
++    lockbytes=canonical(lock);save_exclusive(out/"targets-locked-private.json",lockbytes)
++    # Only now read exact authorized private return ZIP.
++    rr=returns(pin(market,SOURCE["market_sha256"]))
++    need(len(rr)==112,"F01_MARKET_QUARTERS")
++    panel={"kind":SCOPE,"source":SOURCE,"target_projection_sha256":digest(sch),"rows":[{**r,"r":rr[r["quarter"]]} for r in sch]}
++    ph=validate_panel(panel);save_exclusive(out/"panel-private.json",canonical(panel))
++    receipt={"status":"F01_PIT25_CAPTURED_PRIVATE_PANEL","panel_sha256":ph,"target_projection_sha256":digest(sch),"target_lock_sha256":sha(lockbytes),"source":SOURCE,"quarters":112,"months":336,"prior_clock_checks":1344,"target_lock_before_market_open":True,"source_gets":0,"new_scientific_scores":0}
++    save_exclusive(out/"capture-receipt.json",canonical(receipt))
++    return receipt
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -123,6 +123,11 @@
+         from .research_experiment import _verify_fixed_added_family
+         _verify_fixed_added_family('active_probe.py')
+         from .active_probe import parse_obj
++        return parse_obj(obj)
++    if type(obj) is dict and obj.get('schema')=='df-fr/f01-fixed-pit25-transfer-spec/v0.1':
++        from .research_experiment import _verify_fixed_added_family
++        _verify_fixed_added_family('f01_transfer.py')
++        from .f01_transfer import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/synthetic-portfolio-target-expression/v0.1':
+         from .research_experiment import _verify_fixed_added_family
+--- a/src/df_fr_runtime/research_experiment.py
++++ b/src/df_fr_runtime/research_experiment.py
+@@ -106,7 +106,8 @@
+                          "reference_donor.py":"e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4",
+                          "ebr05_fixed.py":"830a957d9e554e866d224788c2ce1893b24baf1c1c5eab6b7d9cc87eb3f3351d",
+                          "faber_fixed.py":"880ff301b7981d4e92426984fa983077497d140dd2bceaca57f489b529c96c53",
+-                         "portfolio_target.py":"f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71"}
++                         "portfolio_target.py":"f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71",
++                         "f01_transfer.py":"6f2754d89df44fb6c93a7a4787dc2cb0196b66182a9ab8a9de4c9939f93efa97"}
+ 
+ def _verify_fixed_added_family(filename):
+     need(filename in _FIXED_ADDED_FAMILIES,"ADDED_FAMILY_NOT_ALLOWED")
+@@ -116,6 +117,11 @@
+     need(len(raw)<=65536 and sha256(raw).hexdigest()==_FIXED_ADDED_FAMILIES[filename],"ADDED_FAMILY_PIN")
+ 
+ def run(spec):
++    if type(spec).__module__==__package__+".f01_transfer":
++        _verify_fixed_added_family("f01_transfer.py")
++        from .f01_transfer import F01Spec,run as run_f01
++        need(type(spec) is F01Spec,"ADDED_FAMILY_SPEC")
++        return run_f01(spec)
+     if type(spec).__module__==__package__+".portfolio_target":
+         _verify_fixed_added_family("portfolio_target.py")
+         from .portfolio_target import PortfolioSpec,run as run_portfolio
+@@ -156,6 +162,12 @@
+     return wrap(spec,result)
+ 
+ def verified_receipt(spec,receipt):
++    if type(spec).__module__==__package__+".f01_transfer":
++        try:
++            _verify_fixed_added_family("f01_transfer.py")
++            from .f01_transfer import F01Spec,verified_receipt as verify_f01
++            return type(spec) is F01Spec and verify_f01(spec,receipt)
++        except (ValueError,OSError):return False
+     if type(spec).__module__==__package__+".portfolio_target":
+         try:
+             _verify_fixed_added_family("portfolio_target.py")
+--- a/src/df_fr_runtime/batch_worker.py
++++ b/src/df_fr_runtime/batch_worker.py
+@@ -19,6 +19,14 @@
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    if type(spec).__module__==__package__+".f01_transfer":
++        try:
++            from .research_experiment import _verify_fixed_added_family
++            _verify_fixed_added_family("f01_transfer.py")
++            from .f01_transfer import F01Spec,pin
++            pin()
++            if type(spec) is F01Spec:return None
++        except (ValueError,OSError):return "FIXED_RESEARCH_FAMILY_PIN_MISMATCH"
+     if type(spec).__module__==__package__+".portfolio_target":
+         try:
+             from .research_experiment import _verify_fixed_added_family
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -28,6 +28,8 @@
+ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
+ 
+ def kind(spec):
++    from .f01_transfer import F01Spec,SCOPE as F01_SCOPE,FIXTURE_SCOPE as F01_FIXTURE
++    if type(spec) is F01Spec:return F01_FIXTURE if spec.fixture else F01_SCOPE
+     from .portfolio_target import PortfolioSpec,SCOPE as PORTFOLIO_SCOPE
+     if type(spec) is PortfolioSpec:return PORTFOLIO_SCOPE
+     from .faber_fixed import FaberSpec,SCOPE as FABER_SCOPE,FIXTURE_SCOPE as FABER_FIXTURE_SCOPE
+@@ -63,6 +65,9 @@
+ def summary(spec,receipt):
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
++    from .f01_transfer import F01Spec
++    if type(spec) is F01Spec:
++        return {"status":r["status"],"scientific_result":False,"quarters":r["quarters"],"new_scientific_result":False,"metrics":r["metrics"],"decision_eligible":False,"real_orders":0}
+     from .portfolio_target import PortfolioSpec
+     if type(spec) is PortfolioSpec:
+         return {"status":r["status"],"scientific_result":False,"periods":len(r["rows"]),"cost_scope":r["cost_scope"],"decision_eligible":False,"real_orders":0}
+@@ -120,6 +125,10 @@
+         if k in p:info[k]=p[k]
+     info["limits"]=["local task/receipt identity and bounded internal consistency, not provenance against hostile storage",
+                     "read-only projection; no market access, synthetic research or search execution by this read"]
++    if classification in ("FIXED_EXPOSED_F01_PIT25_ENGINEERING_REPLAY_ONLY","SYNTHETIC_F01_PIT25_TRANSFER_FIXTURE_ONLY"):
++        info["limits"]+=["fixed captured F01 historical engineering replay or synthetic fixture; no new science, qualification or actual trading; original survey vintage UNKNOWN"]
++        for k in ("panel_sha256","kernel_sha256","capture_sha256","target_projection_sha256"):
++            info[k]=p[k]
+     if classification in ("FIXED_EXPOSED_FABER_TRANSFER_RESEARCH_ONLY","SYNTHETIC_FABER_WORKER_FIXTURE_ONLY"):
+         info["limits"]+=["fixed captured research panel; fixture or exposed historical source, first availability UNKNOWN; no current or formal strategy/ESA; bounded invariant verification not independent re-score"]
+         for k in ("panel_sha256","compute_sha256","capture_sha256","kernel_sha256"):
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -77,6 +77,8 @@
+         experiment_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_RESEARCH_EXPERIMENT_ONLY'").fetchone()[0]
+         probe_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-active-mechanism-probe-spec/v0.1'").fetchone()[0]
+         probe_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY'").fetchone()[0]
++        f01_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/f01-fixed-pit25-transfer-spec/v0.1'").fetchone()[0]
++        f01_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope') IN ('FIXED_EXPOSED_F01_PIT25_ENGINEERING_REPLAY_ONLY','SYNTHETIC_F01_PIT25_TRANSFER_FIXTURE_ONLY')").fetchone()[0]
+         portfolio_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/synthetic-portfolio-target-expression/v0.1'").fetchone()[0]
+         portfolio_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY'").fetchone()[0]
+         faber_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-faber-transfer-spec/v0.1'").fetchone()[0]
+@@ -192,8 +194,12 @@
+         scope += "_PLUS_SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION"
+         domains["overview"][0]["value"]="SYNTHETIC_PORTFOLIO_TARGET_EXPRESSION_RESEARCH_ONLY"
+         domains["research"].append(row("portfolio-target-expression-receipts","固定合成组合目标表达凭证",portfolio_receipts,"tasks","项"))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks))>1:
++    if f01_tasks:
++        scope += "_PLUS_FIXED_F01_PIT25_TRANSFER"
++        domains["overview"][0]["value"]="FIXED_F01_PIT25_ENGINEERING_REPLAY_OR_FIXTURE_ONLY"
++        domains["research"].append(row("f01-pit25-transfer-receipts","固定F01科研工程迁移凭证",f01_receipts,"tasks","项"))
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status

@@ -1,0 +1,37 @@
+{
+  "status": "PRE_HISTORICAL_ENGINEERING_REPLAY_FREEZE",
+  "scope": "One previously computed F01 PIT 25bp 112-quarter path only, new durable research task not scientific discovery or qualification",
+  "baseline": {
+    "ref": "RCA portfolio target R1 actual candidate source map 3531ac8601aebeadcf0352e34c3fd19ccf33d65522a4095ab74497795cebb7e2",
+    "files": 71,
+    "unchanged_kernel": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
+  },
+  "original": {
+    "actual": "f5a5adcc791ad8842d3659b4860cabd5e33f845f",
+    "independent": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+    "source": "71867a9c405f8773d0830895e28180b963cedbd2",
+    "original_scope": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE, 6375/0 cold checks; no independent OOS",
+    "sources": {
+      "spf": "57492debe6cb742e9456a6b930f5a798a4ade7a58ffca7d68f19a865666abf16",
+      "calendar": "b5dd7c4c4b9114e455c3cce4aa55f6d90283e10b6fd34d781e46f2533812f390",
+      "market": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+      "targets": "f91af80d207dd04d48f28b4f6c9d9d5392f4eb3062c075a1e69beed85e78f649",
+      "aggregate": "d95a963bc1ef16cc802f6a88b780d26f5480c50ec09c4529c5ebf7fca2654c40"
+    }
+  },
+  "capture": "Prior exact SPF/calendar/aggregate/targets bytes pins. No recompute entire schedule; verify actual q−1 release and 12 previous publication clocks, exact112 PIT target projection, lock exclusive fsync and readback before opening FF3 ZIP; exact original calendar/return parser source slices. 336 monthly simple proxies compounded separately in each quarter. Original survey value revision and actual first-known UNKNOWN. All raw/panel/spec/DB remain private.",
+  "compute": "Same old Faber step first=False from RF100%, target drift L1 including RF/cash 25bp fee proxy, RF return not zero, one arm only, 10 prior published metrics parity and independent Fraction/Decimal45 verifier. No bootstrap/counterfactual/selection/sweep. One private captured ExperimentSpec and actual bounded worker; readback verifies without primary compute.",
+  "pins": {
+    "module": "6f2754d89df44fb6c93a7a4787dc2cb0196b66182a9ab8a9de4c9939f93efa97",
+    "capture": "d6f1146f450fbf8b682e6336c167090c81f19c514a08a3ad1df161eece459960",
+    "synthetic_control": "a2f727af94099edbd2b7af4b6733d89db8f39ccec54079c422b59c2ba215a73a",
+    "admit": "b4aa682eb4b708cdc162a736447347162a42d46e9291d99bbd7ffd32ce418d68",
+    "verify": "01db1e87de755cff27a91578490e9e7949fba8b0f03636dcdc4721064437c9a8",
+    "patch": "599cc9fc29cd47ebf1f951547df795420efa05cd22bcbe9c66aef740de8d66f5",
+    "source_map": "417efa7e8c0bde4f75f610180e525a693fd4ed57a8e227ea39e7dee21e896a30"
+  },
+  "build_note": "Two AST-only pre-materialization failures caused by JS replacement interpolation in original regex source; no historical or fixture computation, fixed exact source slices before candidate freeze. No change to original scientific semantics.",
+  "prohibitions": [
+    "no GET, arbitrary source, new fee, historical rescore beyond one explicit engineering transfer, Stage A frozen input, real order/account, production install or qualification"
+  ]
+}
