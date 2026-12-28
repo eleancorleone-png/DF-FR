@@ -1,0 +1,89 @@
+{
+  "schema": "df-fr/independent-local-cold-review/v1",
+  "study": "DMO fixed matched-panel hindsight opportunity bound",
+  "candidate_commit": "f1153e7f0c79a332fc15aa3bdc6730b57c3046ea",
+  "primary_receipt_commit": "cfb7b877794664382ac26a66aeaac2197e60980c",
+  "review_status": "PASS_SCOPED_POSTHOC_ORACLE_IDENTITY",
+  "scientific_scope": "POSTHOC_ORACLE_BOUND_DIAGNOSTIC_ONLY",
+  "actual_checks": 746,
+  "mismatches": 0,
+  "pair_cost_identity_checks": 696,
+  "artifact_identity": {
+    "private_panel": {
+      "bytes": 113575,
+      "sha256": "dc75bb64247962c405738488c30439f78d67d9063ff4e20d16a6119b3991594f"
+    },
+    "primary_diagnostic_stdout": {
+      "bytes": 3838,
+      "sha256": "7c460bde54b356b238d620dc9c563e74213f124179b7392d0a5d086ed2c4bc8e"
+    },
+    "candidate_source_sha256": "ad75d2170d430689a6df354e4620462ef59b3c09201c73804a4f2df6037dfd4a",
+    "independent_actual_inline_source": {
+      "bytes": 3207,
+      "sha256": "10aa83dd125e80b88dc57949958e806b435d81a9687179140334fcc2cc8004b6",
+      "exact_source_publication": "NOT_PUBLISHED_CONTAINS_PRIVATE_LOCAL_LOCATION"
+    }
+  },
+  "method": {
+    "actual_execution": "Independent read-only Fraction arithmetic, using only the fixed private panel, diagnostic stdout and candidate source hash. No original source workbooks reread or candidate invocation.",
+    "weighting": "Instead of primary two-stage means, calculate each pair's exact rational weight as 1/(43 * number of pairs in that complete month) and accumulate all outcomes directly; independently derive YIELD and YIELD_ROLL choices; derive oracle-minus-equal from half of absolute pair spread.",
+    "comparisons": "For all four cost scenarios, each of 174 complete pairs tested against oracle upper-bound identities and then weighted aggregation checked against all seven reported measures; exact rational numerator and denominator for oracle-minus-yield independently matched at every cost; float comparison rel 1e-13, abs 1e-15. Verified 27 wins,31 losses,0 ties in 58 changed pairs, 37 changed months at each cost."
+  },
+  "scope_counts": {
+    "original_pairs": 242,
+    "feature_pairs": 183,
+    "planned_months": 46,
+    "complete_months": 43,
+    "complete_pairs": 174,
+    "changed_pairs": 58,
+    "changed_months": 37
+  },
+  "per_cost": {
+    "0": {
+      "oracle_minus_yield_below_5bp": true,
+      "wins": 27,
+      "losses": 31,
+      "ties": 0,
+      "oracle_mean_negative": false,
+      "exact_rational_bound_matched": true
+    },
+    "5": {
+      "oracle_minus_yield_below_5bp": true,
+      "wins": 27,
+      "losses": 31,
+      "ties": 0,
+      "oracle_mean_negative": false,
+      "exact_rational_bound_matched": true
+    },
+    "10": {
+      "oracle_minus_yield_below_5bp": true,
+      "wins": 27,
+      "losses": 31,
+      "ties": 0,
+      "oracle_mean_negative": false,
+      "exact_rational_bound_matched": true
+    },
+    "25": {
+      "oracle_minus_yield_below_5bp": true,
+      "wins": 27,
+      "losses": 31,
+      "ties": 0,
+      "oracle_mean_negative": true,
+      "exact_rational_bound_matched": true
+    }
+  },
+  "interpretation": "Within these fixed complete paired reference tickets, all four hindsight maxima relative to pure YTM remain below the original 5 basis point monthly materiality target. This is a post-outcome upper bound on choosing one endpoint per existing pair under fixed equal-pair, equal-month, cost and reset assumptions; not a deployable predictor or evidence about different universes, horizons, weighting, financing, long-short or true execution economics. No new OOS or formal qualification; original scientific result unchanged.",
+  "source_attribution": "UK Debt Management Office reference prices and calendar, Open Government Licence v3.0; computed descriptive aggregate only.",
+  "effects": {
+    "new_source_gets": 0,
+    "candidate_executions": 0,
+    "original_source_workbook_rereads": 0,
+    "raw_rows_public": 0,
+    "private_identifier_public": 0,
+    "per_month_economic_outputs_public": 0,
+    "original_artifact_mutations": 0,
+    "frozen_samples_accessed": 0,
+    "real_orders": 0,
+    "esa": false
+  }
+}
