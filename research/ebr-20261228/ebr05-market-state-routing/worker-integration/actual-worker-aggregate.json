@@ -1,0 +1,870 @@
+{
+  "admission": {
+    "admission": {
+      "real_orders": 0,
+      "spec_sha256": "a62b28db923fc146dd3705beb4ac41fccb5fed81ee26fd8f1943ea52bf693d79",
+      "state": "PENDING",
+      "status": "ADMITTED",
+      "task_key": "2c9e8bf0b6466e8fd812970bb791d4df949d09972ef9b4bf3badf312c7ba5a29"
+    },
+    "capture": {
+      "first": "2000-01",
+      "last": "2019-12",
+      "new_gets": 0,
+      "panel_bytes": 27373,
+      "panel_sha256": "6c4cbdb1b742c473dc39f6ab066e39ef3bf5257a56d698b881711625519af2fb",
+      "raw_rows_public": 0,
+      "science_main_runs": 0,
+      "shared_labels": 240,
+      "source_bytes": {
+        "fama_french": 12929,
+        "feds2021": 3055917
+      },
+      "source_sha256": {
+        "fama_french": "0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06",
+        "feds2021": "4a4bcdf5694c254b2c372d9694a28a8581103a0dcdf10fc36b60231edee8984d"
+      },
+      "status": "CAPTURED_PRIVATE_PANEL"
+    },
+    "counts": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "dependency": "STDLIB",
+    "payload_sha256": "a62b28db923fc146dd3705beb4ac41fccb5fed81ee26fd8f1943ea52bf693d79",
+    "real_orders": 0,
+    "repeat": {
+      "real_orders": 0,
+      "spec_sha256": "a62b28db923fc146dd3705beb4ac41fccb5fed81ee26fd8f1943ea52bf693d79",
+      "state": "PENDING",
+      "status": "ALREADY_ADMITTED",
+      "task_key": "2c9e8bf0b6466e8fd812970bb791d4df949d09972ef9b4bf3badf312c7ba5a29"
+    },
+    "science_main_runs": 0,
+    "spec_bytes": 28406,
+    "status": "ONE_FIXED_EBR05_TASK_PENDING"
+  },
+  "admission_controls": {
+    "actual_source_reads": 0,
+    "control_count": 5,
+    "controls": [
+      "exact_three_science_artifact_pins",
+      "fixture_never_real_panel",
+      "missing_spec_fields",
+      "global_size_gate",
+      "malformed_refused_no_tasks_receipts_claims_assets"
+    ],
+    "counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "real_orders": 0,
+    "status": "PASS_SCOPED_EBR05_PREOUTCOME_ADMISSION",
+    "worker_runs": 0
+  },
+  "candidate_base_map_sha256": "83ad8a37bf8e87b5ab85b6455968f28be6788b57828206f12a226a79a56a198d",
+  "candidate_file_count": 65,
+  "capture_controls": {
+    "actual_source_reads": 0,
+    "controls": 11,
+    "science_main_runs": 0,
+    "status": "PASS"
+  },
+  "fixed_integration_commit": "63d3d02b84953328791d3f93ffdd8c37a1840e28",
+  "fixed_science_commit": "27abd5ae93726953bb61c4113ee02d29b019098f",
+  "independent_review": "PENDING",
+  "pre_execution_refusal": {
+    "real_orders": 0,
+    "reason": "PRIVATE_FRESH_WORKDIR",
+    "status": "HOLD"
+  },
+  "projection_domain_names": [
+    "arena",
+    "attention",
+    "controls",
+    "market",
+    "overview",
+    "research",
+    "resources"
+  ],
+  "projection_runtime": "0.5.14.post3+ura170.1.ebr05",
+  "projection_scope": "LOCAL_SYNTHETIC_RUNTIME_READ_MODEL_PLUS_FIXED_EXPOSED_EBR05_REFERENCE_STATE",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "science_result": {
+    "arms": {
+      "BMdec": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.16995181118851152,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.494045554744688
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.0016666666666666668,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.17161847785517817,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.4912970207803866
+            },
+            "total_cost_native": 0.2
+          },
+          "25": {
+            "mean_cost_native": 0.004166666666666667,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.17411847785517817,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.4872931107048144
+            },
+            "total_cost_native": 0.5
+          },
+          "50": {
+            "mean_cost_native": 0.008333333333333333,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.17828514452184485,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.480938659924517
+            },
+            "total_cost_native": 1
+          }
+        },
+        "gross": {
+          "max": 6.13063082740558,
+          "mean": -0.16995181118851152,
+          "min": -5.89405781446433,
+          "negative_months": 66,
+          "q05": -3.9706653592583043,
+          "sample_sd": 2.494045554744688
+        },
+        "l1_total": 2,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 0,
+        "zero_exposure_months": 0
+      },
+      "CASH": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "negative_months": 0,
+              "q05": 0,
+              "sample_sd": 0
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "negative_months": 0,
+              "q05": 0,
+              "sample_sd": 0
+            },
+            "total_cost_native": 0
+          },
+          "25": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "negative_months": 0,
+              "q05": 0,
+              "sample_sd": 0
+            },
+            "total_cost_native": 0
+          },
+          "50": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 0,
+              "mean": 0,
+              "min": 0,
+              "negative_months": 0,
+              "q05": 0,
+              "sample_sd": 0
+            },
+            "total_cost_native": 0
+          }
+        },
+        "gross": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "negative_months": 0,
+          "q05": 0,
+          "sample_sd": 0
+        },
+        "l1_total": 0,
+        "mean_gross_exposure": 0,
+        "target_changes_internal": 0,
+        "zero_exposure_months": 120
+      },
+      "EQUAL3": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 4.449350689980326,
+              "mean": 0.5068938160445065,
+              "min": -6.2154336049528265,
+              "negative_months": 42,
+              "q05": -2.5690353047560173,
+              "sample_sd": 1.8751475922527723
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.0016666666666666668,
+            "net": {
+              "max": 4.449350689980326,
+              "mean": 0.5052271493778397,
+              "min": -6.2154336049528265,
+              "negative_months": 42,
+              "q05": -2.5690353047560173,
+              "sample_sd": 1.8769951673519032
+            },
+            "total_cost_native": 0.2
+          },
+          "25": {
+            "mean_cost_native": 0.004166666666666667,
+            "net": {
+              "max": 4.449350689980326,
+              "mean": 0.5027271493778398,
+              "min": -6.2154336049528265,
+              "negative_months": 42,
+              "q05": -2.5690353047560173,
+              "sample_sd": 1.8799279652311425
+            },
+            "total_cost_native": 0.5
+          },
+          "50": {
+            "mean_cost_native": 0.008333333333333333,
+            "net": {
+              "max": 4.449350689980326,
+              "mean": 0.4985604827111731,
+              "min": -6.2154336049528265,
+              "negative_months": 42,
+              "q05": -2.5690353047560173,
+              "sample_sd": 1.8852441864425338
+            },
+            "total_cost_native": 1
+          }
+        },
+        "gross": {
+          "max": 4.449350689980326,
+          "mean": 0.5068938160445065,
+          "min": -6.2154336049528265,
+          "negative_months": 42,
+          "q05": -2.5690353047560173,
+          "sample_sd": 1.8751475922527723
+        },
+        "l1_total": 2,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 0,
+        "zero_exposure_months": 0
+      },
+      "GP": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 5.50879530167213,
+              "mean": 0.4449085425343152,
+              "min": -5.64229941763977,
+              "negative_months": 51,
+              "q05": -3.452475859959016,
+              "sample_sd": 2.2998124563456894
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.0016666666666666668,
+            "net": {
+              "max": 5.50879530167213,
+              "mean": 0.4432418758676485,
+              "min": -5.64229941763977,
+              "negative_months": 51,
+              "q05": -3.452475859959016,
+              "sample_sd": 2.3011972135133547
+            },
+            "total_cost_native": 0.2
+          },
+          "25": {
+            "mean_cost_native": 0.004166666666666667,
+            "net": {
+              "max": 5.50879530167213,
+              "mean": 0.44074187586764857,
+              "min": -5.64229941763977,
+              "negative_months": 51,
+              "q05": -3.452475859959016,
+              "sample_sd": 2.3034073207010173
+            },
+            "total_cost_native": 0.5
+          },
+          "50": {
+            "mean_cost_native": 0.008333333333333333,
+            "net": {
+              "max": 5.50879530167213,
+              "mean": 0.4365752092009819,
+              "min": -5.64229941763977,
+              "negative_months": 51,
+              "q05": -3.452475859959016,
+              "sample_sd": 2.3074442706348983
+            },
+            "total_cost_native": 1
+          }
+        },
+        "gross": {
+          "max": 5.50879530167213,
+          "mean": 0.4449085425343152,
+          "min": -5.64229941763977,
+          "negative_months": 51,
+          "q05": -3.452475859959016,
+          "sample_sd": 2.2998124563456894
+        },
+        "l1_total": 2,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 0,
+        "zero_exposure_months": 0
+      },
+      "HARD": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.5589723751211244,
+              "min": -16.1720308322238,
+              "negative_months": 53,
+              "q05": -4.725756892480561,
+              "sample_sd": 3.9697312912086384
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.011666666666666667,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.5473057084544577,
+              "min": -16.1720308322238,
+              "negative_months": 53,
+              "q05": -4.725756892480561,
+              "sample_sd": 3.9691291348965847
+            },
+            "total_cost_native": 1.4000000000000001
+          },
+          "25": {
+            "mean_cost_native": 0.029166666666666667,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.5298057084544577,
+              "min": -16.1720308322238,
+              "negative_months": 53,
+              "q05": -4.725756892480561,
+              "sample_sd": 3.9691931180706415
+            },
+            "total_cost_native": 3.5
+          },
+          "50": {
+            "mean_cost_native": 0.058333333333333334,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.5006390417877911,
+              "min": -16.1720308322238,
+              "negative_months": 53,
+              "q05": -4.725756892480561,
+              "sample_sd": 3.971878237153415
+            },
+            "total_cost_native": 7
+          }
+        },
+        "gross": {
+          "max": 15.3604982415187,
+          "mean": 0.5589723751211244,
+          "min": -16.1720308322238,
+          "negative_months": 53,
+          "q05": -4.725756892480561,
+          "sample_sd": 3.9697312912086384
+        },
+        "l1_total": 14,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 6,
+        "zero_exposure_months": 0
+      },
+      "Mom12m": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 1.2457247167877157,
+              "min": -16.2615902240999,
+              "negative_months": 42,
+              "q05": -7.679556560522113,
+              "sample_sd": 5.300022869574858
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.0016666666666666668,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 1.244058050121049,
+              "min": -16.2615902240999,
+              "negative_months": 42,
+              "q05": -7.774556560522113,
+              "sample_sd": 5.302675797829174
+            },
+            "total_cost_native": 0.2
+          },
+          "25": {
+            "mean_cost_native": 0.004166666666666667,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 1.241558050121049,
+              "min": -16.2615902240999,
+              "negative_months": 42,
+              "q05": -7.917056560522113,
+              "sample_sd": 5.306711096628737
+            },
+            "total_cost_native": 0.5
+          },
+          "50": {
+            "mean_cost_native": 0.008333333333333333,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 1.2373913834543824,
+              "min": -16.2615902240999,
+              "negative_months": 42,
+              "q05": -8.154556560522112,
+              "sample_sd": 5.3135852994451085
+            },
+            "total_cost_native": 1
+          }
+        },
+        "gross": {
+          "max": 15.3604982415187,
+          "mean": 1.2457247167877157,
+          "min": -16.2615902240999,
+          "negative_months": 42,
+          "q05": -7.679556560522113,
+          "sample_sd": 5.300022869574858
+        },
+        "l1_total": 2,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 0,
+        "zero_exposure_months": 0
+      },
+      "RANDOM": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.5285753417755367,
+              "min": -16.2615902240999,
+              "negative_months": 55,
+              "q05": -5.478516348261898,
+              "sample_sd": 4.207026866505759
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.1,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.42857534177553663,
+              "min": -16.2615902240999,
+              "negative_months": 58,
+              "q05": -5.478516348261898,
+              "sample_sd": 4.203611103632232
+            },
+            "total_cost_native": 12
+          },
+          "25": {
+            "mean_cost_native": 0.25,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.27857534177553667,
+              "min": -16.2615902240999,
+              "negative_months": 59,
+              "q05": -5.478516348261898,
+              "sample_sd": 4.202908286787635
+            },
+            "total_cost_native": 30
+          },
+          "50": {
+            "mean_cost_native": 0.5,
+            "net": {
+              "max": 15.3604982415187,
+              "mean": 0.028575341775536677,
+              "min": -16.2615902240999,
+              "negative_months": 64,
+              "q05": -5.478516348261898,
+              "sample_sd": 4.213519984363076
+            },
+            "total_cost_native": 60
+          }
+        },
+        "gross": {
+          "max": 15.3604982415187,
+          "mean": 0.5285753417755367,
+          "min": -16.2615902240999,
+          "negative_months": 55,
+          "q05": -5.478516348261898,
+          "sample_sd": 4.207026866505759
+        },
+        "l1_total": 120,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 59,
+        "zero_exposure_months": 0
+      },
+      "SOFT_RANK": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 7.613774864092815,
+              "mean": 0.5511947778539779,
+              "min": -9.52868480595122,
+              "negative_months": 44,
+              "q05": -3.484823618351424,
+              "sample_sd": 2.724891147689922
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.009769503546099291,
+            "net": {
+              "max": 7.613774864092815,
+              "mean": 0.5414252743078786,
+              "min": -9.532940125100156,
+              "negative_months": 44,
+              "q05": -3.4876959587769556,
+              "sample_sd": 2.7267789602104666
+            },
+            "total_cost_native": 1.172340425531915
+          },
+          "25": {
+            "mean_cost_native": 0.024423758865248228,
+            "net": {
+              "max": 7.613774864092815,
+              "mean": 0.5267710189887297,
+              "min": -9.53932310382356,
+              "negative_months": 44,
+              "q05": -3.4920044694152534,
+              "sample_sd": 2.729815677932586
+            },
+            "total_cost_native": 2.9308510638297873
+          },
+          "50": {
+            "mean_cost_native": 0.048847517730496455,
+            "net": {
+              "max": 7.613774864092815,
+              "mean": 0.5023472601234815,
+              "min": -9.549961401695901,
+              "negative_months": 44,
+              "q05": -3.499185320479083,
+              "sample_sd": 2.7354214740894833
+            },
+            "total_cost_native": 5.861702127659575
+          }
+        },
+        "gross": {
+          "max": 7.613774864092815,
+          "mean": 0.5511947778539779,
+          "min": -9.52868480595122,
+          "negative_months": 44,
+          "q05": -3.484823618351424,
+          "sample_sd": 2.724891147689922
+        },
+        "l1_total": 11.72340425531915,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 78,
+        "zero_exposure_months": 0
+      },
+      "STATIC_BEST": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.16995181118851152,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.494045554744688
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.0016666666666666668,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.17161847785517817,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.4912970207803866
+            },
+            "total_cost_native": 0.2
+          },
+          "25": {
+            "mean_cost_native": 0.004166666666666667,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.17411847785517817,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.4872931107048144
+            },
+            "total_cost_native": 0.5
+          },
+          "50": {
+            "mean_cost_native": 0.008333333333333333,
+            "net": {
+              "max": 6.13063082740558,
+              "mean": -0.17828514452184485,
+              "min": -5.89405781446433,
+              "negative_months": 66,
+              "q05": -3.9706653592583043,
+              "sample_sd": 2.480938659924517
+            },
+            "total_cost_native": 1
+          }
+        },
+        "gross": {
+          "max": 6.13063082740558,
+          "mean": -0.16995181118851152,
+          "min": -5.89405781446433,
+          "negative_months": 66,
+          "q05": -3.9706653592583043,
+          "sample_sd": 2.494045554744688
+        },
+        "l1_total": 2,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 0,
+        "zero_exposure_months": 0
+      },
+      "STATIC_MIX": {
+        "costs": {
+          "0": {
+            "mean_cost_native": 0,
+            "net": {
+              "max": 5.96180530000312,
+              "mean": 0.5378864527996021,
+              "min": -9.84522904853635,
+              "negative_months": 46,
+              "q05": -3.253712161909357,
+              "sample_sd": 2.4336516625450297
+            },
+            "total_cost_native": 0
+          },
+          "10": {
+            "mean_cost_native": 0.0016666666666666668,
+            "net": {
+              "max": 5.96180530000312,
+              "mean": 0.5362197861329354,
+              "min": -9.84522904853635,
+              "negative_months": 46,
+              "q05": -3.253712161909357,
+              "sample_sd": 2.4351331220993475
+            },
+            "total_cost_native": 0.2
+          },
+          "25": {
+            "mean_cost_native": 0.004166666666666667,
+            "net": {
+              "max": 5.96180530000312,
+              "mean": 0.5337197861329355,
+              "min": -9.84522904853635,
+              "negative_months": 46,
+              "q05": -3.253712161909357,
+              "sample_sd": 2.4374807551753443
+            },
+            "total_cost_native": 0.5
+          },
+          "50": {
+            "mean_cost_native": 0.008333333333333333,
+            "net": {
+              "max": 5.96180530000312,
+              "mean": 0.5295531194662687,
+              "min": -9.84522904853635,
+              "negative_months": 46,
+              "q05": -3.253712161909357,
+              "sample_sd": 2.44172690434919
+            },
+            "total_cost_native": 1
+          }
+        },
+        "gross": {
+          "max": 5.96180530000312,
+          "mean": 0.5378864527996021,
+          "min": -9.84522904853635,
+          "negative_months": 46,
+          "q05": -3.253712161909357,
+          "sample_sd": 2.4336516625450297
+        },
+        "l1_total": 2,
+        "mean_gross_exposure": 1,
+        "target_changes_internal": 0,
+        "zero_exposure_months": 0
+      }
+    },
+    "esa": false,
+    "evaluation": {
+      "high_n": 74,
+      "low_n": 46,
+      "n": 120,
+      "random_high_n": 61,
+      "random_low_n": 59
+    },
+    "independent_oos": false,
+    "n_panel": 240,
+    "panel_sha256": "6c4cbdb1b742c473dc39f6ab066e39ef3bf5257a56d698b881711625519af2fb",
+    "primary": {
+      "all_costs": {
+        "0": {
+          "ci95": [
+            -0.5954410324668503,
+            0.6167898504237507
+          ],
+          "mean": 0.02108592232152234,
+          "negative_months": 61
+        },
+        "10": {
+          "ci95": [
+            -0.602107699133517,
+            0.6065524394142562
+          ],
+          "mean": 0.011085922321522342,
+          "negative_months": 61
+        },
+        "25": {
+          "ci95": [
+            -0.6121076991335169,
+            0.5891280975241703
+          ],
+          "mean": -0.003914077678477659,
+          "negative_months": 61
+        },
+        "50": {
+          "ci95": [
+            -0.6310964766494145,
+            0.5558030510049141
+          ],
+          "mean": -0.02891407767847766,
+          "negative_months": 62
+        }
+      },
+      "conditional_cost_25bps": {
+        "ci95": [
+          -0.6121076991335169,
+          0.5891280975241703
+        ],
+        "mean": -0.003914077678477659,
+        "negative_months": 61
+      },
+      "contrast": "HARD_MINUS_STATIC_MIX",
+      "material_native": 0.05,
+      "support": false
+    },
+    "raw_rows_public": 0,
+    "real_orders": 0,
+    "research_only": true,
+    "schema": "ebr05-market-state-aggregate-v1",
+    "source_sha256": {
+      "fama_french": "0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06",
+      "feds2021": "4a4bcdf5694c254b2c372d9694a28a8581103a0dcdf10fc36b60231edee8984d"
+    },
+    "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+    "train": {
+      "high_endpoint": "BMdec",
+      "high_means": [
+        1.2073270792788162,
+        -2.3379856634804987,
+        0.8667920918373043
+      ],
+      "high_n": 47,
+      "low_endpoint": "Mom12m",
+      "low_means": [
+        0.8921853286012602,
+        1.2878150859033093,
+        -0.47167954332793327
+      ],
+      "low_n": 47,
+      "n": 94,
+      "overall_endpoint": "BMdec",
+      "overall_means": [
+        1.049756203940038,
+        -0.5250852887885947,
+        0.19755627425468555
+      ]
+    }
+  },
+  "scope": "EXPOSED_HISTORICAL_RESEARCH_ONLY",
+  "verified": {
+    "counts": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "db_sha256": "9db0b62edb2a7e0bfbf66bf68bd549903c947466c343dba158ccd2ab71699285",
+    "db_unchanged": true,
+    "generation": 1,
+    "primary_compute_replay": false,
+    "real_orders": 0,
+    "receipt_sha256": "9085acf524a6f94299706b78307cc9aef092493fb75614564482c5e806dbef32",
+    "registry_admission": false,
+    "result_sha256": "07c6e587a9e801f4f043b3031d19b37fe5bff6fe70bfffa043795b76d1e3e363",
+    "status": "VERIFIED_LOCAL_EBR05_SCIENTIFIC_RECEIPT_ONLY",
+    "task_key": "2c9e8bf0b6466e8fd812970bb791d4df949d09972ef9b4bf3badf312c7ba5a29"
+  },
+  "worker": {
+    "additional_candidates_not_scanned": false,
+    "attempted": 1,
+    "max_tasks": 1,
+    "next_cursor": null,
+    "outcomes": [
+      {
+        "generation": 1,
+        "result_sha256": "07c6e587a9e801f4f043b3031d19b37fe5bff6fe70bfffa043795b76d1e3e363",
+        "status": "COMMITTED",
+        "task_key": "2c9e8bf0b6466e8fd812970bb791d4df949d09972ef9b4bf3badf312c7ba5a29"
+      }
+    ],
+    "real_market_requests": 0,
+    "real_orders": 0,
+    "scanned": 1,
+    "status": "BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE",
+    "worker_id": "ebr05-worker"
+  }
+}
