@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR12/HMA",
+  "base_assets": [
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR12-INTERNATIONAL-FF-20261228-1",
+  "new_source_result_ref": "git:blob:cfb8546102d1ad5c96970489ab65764df6b02e98",
+  "raw_result_sha256": "679c3ebfaaf02a3277da8bac6ff8b6fb3e195bceaa60e6a36c1707c26ea50893",
+  "result_commit": "4022fb85782e28178373f69f5e8543727fbfef59",
+  "disposition": "事前固定6官方ZIP，都与HEAD metadata吻合，末月2026-10，实际2000–19共同240月2窗；后期Europe HML−.246083/WML+.954583/mix+.35425，日本−.1485/+.044583/−.051958，APAC exJP+.315/+1.086/+.70050原单位。三地区共同负月HML7→22/WML17→20/mix10→21。450独立aggregate检查0差；源仅私有进程内存未保存，不能独立原月/CI复算。地区与机制均非普适互补，勿外推投资。",
+  "retained_gaps": [
+    "USD作者研究多空聚合不是可交易跨境投资，真实融资/交易成本未知，原单位不换算、无净收益或年化。",
+    "WML元数据首月199011 vs文档199012，选定窗不受影响；历史首次发布/修订未知。",
+    "同一作者学术摘要许可，不分发raw、不训练/实盘，无独立真实OOS；源未持久保留，不重GET。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:00299b9a8811c3a738e289ea6fb376d67f025691",
+  "new_asset_content_hash": "139ccdf68c1ffab8989eb3a5900c60a201d5713e3b3269ffa9fe1901b69eeda4"
+}

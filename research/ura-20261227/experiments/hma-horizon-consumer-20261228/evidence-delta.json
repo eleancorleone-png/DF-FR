@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA02",
+  "base_assets": [
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-HORIZON-WORKER-CONSUMPTION-20261228-1",
+  "new_source_result_ref": "git:blob:0180b64bb971b1d38a2578c5c77aa53979c0b057",
+  "raw_result_sha256": "97083bc5839cdbd5fc6dd90404a9fb286039fa1a5ff3426ed90fc6b8dee3d473",
+  "result_commit": "6da7629c29bf98e26d24493f26ce77233efb74f9",
+  "disposition": "原机post4新隔离两人工任务15/15实际控制，TaskStore 2 generation1 claims/commits/receipts，重开重复同回执，旧运行/DB不动。两个实际窗口[19,29] mean24 vs[17,11,19,29] mean19；后验分别08:02/10:05成熟标签31/23，误差7/4。独立73检查零差及两个完整receipt identity核验；真实worker消费时间尺度，不是只准入，持有/标价/执行与金融作用仍未实证。",
+  "retained_gaps": [
+    "预装人工label在协议内存，未传worker，逻辑时钟成熟外部诊断，不是实际盲封或native formal qualification。",
+    "人工scalar window/mean不是市场预测或策略收益；HOLD真实市场数据/持仓/标价/执行。",
+    "外部sidecar compiler/consumer，非生产核心替换，不改原TaskStore或冻结。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:305e02fa082ae13a31cdb1cf21d43b5998fede7d",
+  "new_asset_content_hash": "fb1e324e551a14412b1a29c14f61268d3547a861276316c44697f1940fb44864"
+}

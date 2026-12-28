@@ -331,6 +331,27 @@
       "evidence_file": "experiments/hma-horizon-taskstore-profile-20261228/evidence-delta.json",
       "evidence_sha256": "ce0e0f962a51976a31de9d649da8cd1dbdf22466fc8a1adaa03c7f238981116d",
       "result_commit": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0"
+    },
+    {
+      "asset_file": "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "asset_sha256": "5bc0f777a862c80554c7ac51f8485c82c4ed20166abd39368d6e5824ff942968",
+      "evidence_file": "experiments/ebr09-sec-published-summary-20261228/evidence-delta.json",
+      "evidence_sha256": "74fdf9c1f4a9911e496d6c495a115f21b3f60f6907968ae8d970807c9d37e4a3",
+      "result_commit": "e9e854b4a92951aebec518023a77d58f7a84de18"
+    },
+    {
+      "asset_file": "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "asset_sha256": "205d4b067d652de652142f2978e37a4ac41f7d59c482306bd5f6e3ad2520cb1e",
+      "evidence_file": "experiments/ebr12-intl-ff-20261228/evidence-delta.json",
+      "evidence_sha256": "dd059e6d2ff1a767d8dba2ac4fa4b45741bccd4080c19ab6d61365a46d6821ca",
+      "result_commit": "4022fb85782e28178373f69f5e8543727fbfef59"
+    },
+    {
+      "asset_file": "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+      "asset_sha256": "8e7febca4bc75ce5f7a7c82d5caf43ff2eb06d457e4fdedad7019110cd347264",
+      "evidence_file": "experiments/hma-horizon-consumer-20261228/evidence-delta.json",
+      "evidence_sha256": "2175f6c4708abb9432a6f91040bbb0ab7fe738cf8f32aae3bfd9d85bcb12c774",
+      "result_commit": "6da7629c29bf98e26d24493f26ce77233efb74f9"
     }
   ],
   "limits": [

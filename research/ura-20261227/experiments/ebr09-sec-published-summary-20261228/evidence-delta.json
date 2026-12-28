@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR09/HMA04",
+  "base_assets": [
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR09-SEC-PUBLISHED-COST-20261228-1",
+  "new_source_result_ref": "git:blob:fcde09ae211d5ad6a97b0e50226576b23baf35ca",
+  "raw_result_sha256": "ea585ddca00f766983ff18fef3bfc0b2137764905a23432da4d34d19c28e2a01",
+  "result_commit": "e9e854b4a92951aebec518023a77d58f7a84de18",
+  "disposition": "官方2018 Tick Size Pilot Table1/2/3/8公开摘要；原发布后固定算术424，独立298数值cell审查和500聚合hash/算术0差。T8 adjusted effective spread增量20–25.8/18.2–26.7/19.5–29bp，假设pooled IQR5.9–30.4 +增量为spread-only往返25.9–56.2/24.1–57.1/25.4–59.4。有效价差2×单边mid偏离，不能买卖各扣完整E或再加realized/impact。真实完整执行成本UNKNOWN。",
+  "retained_gaps": [
+    "T1 pooled基准与Table8调整增量组合是预定假设情景，不是观测绝对成本或置信区间；Table2不混加。",
+    "作者工作论文非Commission policy，底层TAQ/CRSP未获取，无原回归重估、非实盘费用。",
+    "订单最高分组caption>10000 vs body≥10000不一致，保留边界；佣金融资与未成交机会成本未知。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:a3e6b792efd8a25963f78b8782ff0743f4a03093",
+  "new_asset_content_hash": "a234c98a7bd8d5b9c1f61833e944c03d6ba11af078835556b3e084c0c5768b61"
+}
