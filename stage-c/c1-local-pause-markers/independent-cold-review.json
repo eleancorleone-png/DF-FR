@@ -1,0 +1,90 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_ACTUAL_READ_ONLY",
+  "candidate_commit": "9b23663959b5e0958f616dbe4a12fee70a01a728",
+  "independent_program": {
+    "path": "independent-cold-review.py",
+    "sha256": "b1d3d0b9ea6fe195c93c7fd532fb0556d78f7b33dc1d1f55a52e7b0a20f08b15",
+    "bytes": 7682,
+    "invocation": "python3 -B - <actual-run directory> (exact script supplied on stdin)",
+    "checks": 770,
+    "failures": 0,
+    "first_assessor_attempt": "769 checks reached; final nonzero-balance comparison wrongly reused historical pause snapshot accumulator. Corrected assessor alone to sum entire literal final postings; subsequent independent read-only audit passed 770/0. Candidate, lifecycle and database were never re-executed or modified."
+  },
+  "actual": {
+    "stdout_bytes": 29621,
+    "stdout_sha256": "4bbc493b9ee37c9cf4a7c364bde1da35a7b43699b3f8860a03c56d06de83799b",
+    "stderr_bytes": 0,
+    "processes": 21,
+    "exit_counts": {
+      "0": 19,
+      "2": 2
+    },
+    "all_receipts_stdout_stderr_timestamps_verified": true,
+    "author_assertions": 45,
+    "materialized_source_pins_verified": 7,
+    "closed_database_sha256_before_equals_after": {
+      "pause-effect.sqlite": "ee5bc2975119cf472495db0921035e4879067b26fa9c5733e139017ed718ee62",
+      "pause-state.sqlite": "b6d59f8908b7eef43cc859882c1e6984569e4cb8c102c34ccef4bd5d66735e90"
+    },
+    "database_integrity_foreign_keys_app_id_version_verified": true,
+    "tables": [
+      "events",
+      "postings",
+      "balances",
+      "source_facts"
+    ],
+    "new_tables": 0
+  },
+  "independent_economic_checks": {
+    "historical_pause": {
+      "facts": 3,
+      "ledger_events": 1,
+      "postings": 4,
+      "cash": 1000,
+      "holding": 0,
+      "reservation_units": 3,
+      "reserve": 78
+    },
+    "final": {
+      "facts": 9,
+      "ledger_events": 2,
+      "postings": 9,
+      "cash": 949,
+      "holding": 2,
+      "fee": 1,
+      "reservation_units": 0,
+      "reserve": 0,
+      "local_pause": true,
+      "local_stop_marker": true
+    },
+    "reserve_sequence": [
+      78,
+      78,
+      26,
+      0
+    ],
+    "numeric_without_pause": "ACCEPTED_MOCK",
+    "local_probe_result": "REFUSED_STOPPED",
+    "source_ack_missing_retains_reserve": true,
+    "premature_artificial_cancel_refused": true,
+    "late_artificial_partial_linked": true,
+    "confirmed_artificial_remainder_only_released": true,
+    "replay_no_effect": true,
+    "conflicting_pause_refused": true,
+    "independent_fraction_postings_and_per_unit_balance_verified": true
+  },
+  "scope": {
+    "artificial_local_markers_only": true,
+    "owner_identity_verified": false,
+    "external_control": "NOT_RUN",
+    "external_stop_confirmation": "UNKNOWN",
+    "actual_account_risk": "UNKNOWN",
+    "real_execution_authorized": false,
+    "external_dispatches": 0,
+    "real_funds": false,
+    "real_orders": 0,
+    "production_pause_or_stop_not_verified": true,
+    "no_candidate_or_lifecycle_rerun": true,
+    "no_database_write": true
+  }
+}
