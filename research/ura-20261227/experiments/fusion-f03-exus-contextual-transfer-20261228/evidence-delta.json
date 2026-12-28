@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "F03-EXUS-CONDITIONAL-KNOWLEDGE-TRANSFER",
+  "base_assets": [
+    "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+    "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1"
+  ],
+  "new_asset_id": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+  "new_source_result_ref": "git:blob:170f382eb2df056ae62868497b8291ac154bf14a",
+  "raw_result_sha256": "3f50f271ffd40e665d65755bb08309518b3686c21f0e1bc02d156d42ac91d725",
+  "result_commit": "0d757de4f593a9fefd875a001bcf29136cc1c85d",
+  "disposition": "F03将固定F02真实条件域先验/选择知识迁移至新Developed ex US联合size/BM/OP源，唯一合法GET200，原始学术私有，复用 exact F02 study、Faber step、旧USD RF，264训练月/12gap/120评价月、16 held cells，两个BM域6slates、2distinct effective offers，固定10上下文ID按新source/条件/OP/权重/cadence/risk/费用绑定，原US固定rank映射不等同资产；本地+US两套选择先锁再读exUS评价。48评价经济路径缓存一次共享，零US重跑/额外搜索。唯一0.262s exit0，25bp本地知识−均匀两域年期望净log+31.0714bp CI[−58.5231,+107.6603]跨0低于50，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。低BM+76.9823、高BM−14.8395bp各CI跨0，与US F02点方向相反。固定US selector−local knowledge−3.3984bp CI[−129.7367,+114.8738]，uniform+2.6480/reverse+11.6361均跨0；后验机会低/高BM+254.22/+77.63bp，知识offer+selection loss低20.19+.94/high73.56+48.27bp，与US不同，不归因单一地理或训练差异。独立19950检查0超容差，48经济路径/12train、48机会诊断、63区间126端点，max财富误差3.33e−15，原US聚合hash及本地/US lock与context ID一致。可复用新资产上下文身份与候选迁移锁，不将rank套在不同市场视为同资产，不在共同历史上调后验先验，期望收益非真实NAV。",
+  "retained_gaps": [
+    "国际source大size top90% cap / 小10%，区域BM/OP，与US median及不同训练长度、不同收益vintage不可纯地理归因。共同评价同期并非独立时间/OOS，原始as-filed时点和实际可交易性不明。",
+    "旧FIZ USD RF代理、wrapper L1费含RF，不含真实底层重构/成本，概率期望不是可执行真实NAV或CPU节约。原始数据、锁私有，学术汇总限用。",
+    "独立研究路径能执行上下文ID与选择锁，不等通用生产Worker、资格或新真实订单。无主经济增量证据，不因局部点差反选/重复同族。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:26a128a3601edd51d69529a17bf5d375705275bd",
+  "new_asset_content_hash": "c1017f89a9d65b9193d15b3ed43999667eda26a86777631841da38864d6f25f7"
+}
