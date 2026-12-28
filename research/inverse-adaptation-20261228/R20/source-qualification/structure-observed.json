@@ -1,0 +1,33 @@
+{
+  "receipt_scope": "Tool observed structural summary, not exact persisted stdout",
+  "source_sha256": "127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647",
+  "source_bytes": 656121,
+  "prior_source_receipt_ref": "11790fcb96581cea55ff370dd8047c24db56d427",
+  "annual_labels": [
+    1975,
+    2025
+  ],
+  "annual_rows": 51,
+  "exact_annual_clock": true,
+  "percent_format_counts": {
+    "stock": 51,
+    "bond": 51,
+    "gold": 51
+  },
+  "columns": [
+    "S&P 500 (includes dividends)",
+    "US T. Bond (10-year)",
+    "Gold*"
+  ],
+  "visible_title": "Historical Returns on Stocks, Bonds and Bills: 1928-2024",
+  "visible_update": "January 5, 2026",
+  "gold_footnote_links_found": 0,
+  "visible_gold_explanatory_note": false,
+  "underlying_gold_definition": "UNKNOWN",
+  "parser_sha256": "9e4b9aec5fe85d23a47076d2d8ffe098f1c57c7f1c2632fb9a99b28ea4bb2d52",
+  "parser_bytes": 3200,
+  "parser_ast_checked": true,
+  "actual_numeric_parser_run": false,
+  "new_data_gets": 0,
+  "scoring_runs": 0
+}
