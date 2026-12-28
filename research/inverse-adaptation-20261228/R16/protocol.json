@@ -1,0 +1,39 @@
+{
+  "title": "R16 | fixed-slate selection diagnosis with development-exposure controls",
+  "parent": "137807baf7add06c667b8f24826e287546bf9d5c",
+  "status": "EXPLORATORY_POSTHOC_EXPOSED_HISTORY_ONLY",
+  "date": "2026-12-28",
+  "question": "Within R15's existing fixed slates, distinguish a scarce positive economic opportunity from a failed development-to-evaluation rank transfer. Quantify whether negative selection lift relative to uniform still appears against development-exposure/turnover matched alternatives, and whether a fixed residualized development-score comparator changes the descriptive result.",
+  "knowledge_before_freeze": "R15 README and core summaries already exposed, including negative rank correlations and winner fractions. CHF first two candidate/diagnosis rows inspected for schema. No complete candidate-level evaluation files read before this protocol. This is prospective specification of a new archival analysis, NOT scientific independent preregistration or novel out-of-sample evidence.",
+  "sources": [
+    "https://escholarship.org/uc/item/4w1110bb (Bailey et al., The Probability of Backtest Overfitting; motivates selection degradation, not CSCV/PBO estimate here)",
+    "https://www.nber.org/papers/w20592 (Harvey, Liu, Zhu, multiple testing; do not treat positive slates as true alpha)",
+    "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1376199 (DeMiguel et al., simple baselines vs optimization; no claim of same return universe)"
+  ],
+  "core_markets": [
+    "BRL",
+    "CNY",
+    "DKK",
+    "HKD",
+    "INR",
+    "MYR",
+    "MXN",
+    "SGD",
+    "ZAR",
+    "KRW",
+    "THB",
+    "EUR",
+    "GBP",
+    "CAD",
+    "JPY",
+    "CHF",
+    "AUD",
+    "NZD",
+    "SEK",
+    "NOK"
+  ],
+  "inputs": "Fixed R15 candidates/<market>.csv (development), diagnosis/<market>.csv (evaluation), opportunity.csv/jobs.csv/core_opportunity.csv, rules.csv. Only derivative public aggregate scores and descriptors; no source prices, returns by month, credentials, live/frozen data, new GET to providers, or new strategy valuation. 20 markets × 16 lineages ×2 arms ×48 = 30720 rows. Require exact one-to-one lineage/arm/slot/rule key, 48 slots 0–47, original 24 shared rule IDs, distinct rules and development path hashes; assert finite scores, ex/turn in [0,1], no missing; deviations reject that market and report HOLD, not substitute. Reconstruct original argmax (ties choose first slot) and opportunity aggregates from scores. Use independently written reducer checking original opportunity and winner job lines to 1e-10 absolute.",
+  "comparators": "For each fixed 48 slate compute: original development maximum; exact random selection expectation uniform over 48 (not a portfolio); nearest five non-winners by d=|exposure_i-exposure_win|/.15+|turn_i-turn_win|/.07 (tie slot), average evaluation scores, positive probability and absolute development descriptor differences; development residual selector: center developer scores, exposure/.15, turnover/.07; ridge least squares 2 variables with fixed penalty 1 to SUM squared error (intercept unpenalized), rank residual dev scores descending, tie slot; bottom dev quartile and top dev quartile (12 each, diagnostic only); uniform selection expectation excluding winner, evaluation oracle maximum (diagnostic only), cash=0. Calculate positive candidate fraction, any-positive slate, selected-positive, winner+oracle gap, uniform+oracle gap, winner percentile as mean midrank, within-slate covariance/correlation. Exact identity oracle-winner=(oracle-uniform)+(uniform-winner).",
+  "aggregation": "First equal-weight 16 lineages for each arm/market, then 20 core markets equal. Report both arms separately, per-market contrast ranges and counts, aggregate basis points per month (multiply score by 10000), probability in proportions. Uniform and matched are expectation of selecting one fixed strategy, not blended portfolio. No independent confidence interval or significance: no per-month rows and correlated USD/time/lineages. No cross-market independent sample count. Do not infer causal timing because matching uses development descriptors, not evaluation exposures/turnover. No posthoc change or new variants; stop if no material incremental evidence. Synthetic checks for joins/ties/matching/ridge/constant/identity. Second independent calculation via alternative reducer/cell math and exact count check before reporting. All results research-only, not ESA, not PRD, fractional turnover proxy cost not actual costs.",
+  "boundary": "A/B/C and frozen evidence unchanged. Original series evidence unchanged. Archive source, aggregate receipt, per-market non-reconstructing summaries, fixed source hashes and readback; no republishing existing candidate raw files. URA intake scoped only once independent checks pass."
+}
