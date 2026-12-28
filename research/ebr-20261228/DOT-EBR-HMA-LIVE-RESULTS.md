@@ -60,3 +60,6 @@ Stage A 原冻结及独立资格不动，B真实来源等待已定12/29窗口、
 ## 11:54+08 独立原件结构核验与官方历史逐券合同连接
 - [DMO四年独立原件冷核](https://github.com/eleancorleone-png/DF-FR/blob/5589d9c8daadfbf317ead6df5047a9d58ed532bf/research/ebr-20261228/dmo-gilt-reference-2013-2016/INDEPENDENT-COLD-REVIEW.md)：独立程序实际读取四份同授权私有原件，全部物理hash、234670身份日期、1012日期、8非数据页脚一致。公开lineage 122/123一致，余一R1汇报SHA漏写字符，原结果正确并现已明确更正；没有重GET、价格行或收益计算。
 - [D1A实际2013-01-02合同身份](https://github.com/eleancorleone-png/DF-FR/tree/5589d9c8daadfbf317ead6df5047a9d58ed532bf/research/hma-20261228/dmo-d1a-historical-contract-preflight)：原生官网正常验证/一次历史Excel导出32,768B，报告日期精确匹配、私有源备份逐字恢复。69官方债券全部匹配同日241参考身份，38传统、16/6指数、1 undated、8 rump；172未匹配不猜类型。传统券38/38发行、赎回、dividend与当时next ex-div字段。独立contract算术准备中：历史2009 DMO明确常规券官方名称表示coupon和maturity，旧2005公式及官方发行文件正负反例；仅在真实可验证票息/半年周期及排除特殊情形后测试应计和dirty/clean差，尚不算持有收益、净EV或策略资格。首日D1A非全四年宇宙。
+
+## 12:03+08 固定跨市场carry前瞻结果
+[原定单日前瞻carry实际评分](https://github.com/eleancorleone-png/DF-FR/blob/f7bd2659c0c464035946a81217c648ba0efb06d6/research/l1-cross-market-carry-20261226/carry-target-score-public.json)：精确恢复冻结预测，BTC/ETH各23真实付费时间标签/24完成永续小时、官方spot日OHLC。两资产basis、funding和gross均为正，但原预定4.5bp和10bp摩擦代理下两者都为负；五项先前经验范围2/2覆盖。一次日、两个相关市场结果，不能断言长期正EV、真实费用、对冲可成交或策略资格。源原始/精确评分本地私存，转存许可HOLD，未重取。该负结果与长期持仓研究互不替代。

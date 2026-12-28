@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-28T03:03:10.747Z",
+  "updated_utc": "2026-12-28T04:03:02.727Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -776,6 +776,12 @@
       "ref": "bf378dd41324b1c7ceaa496d699069f49ba434d3",
       "path": "research/l1-prospective-risk-ensemble-20261226/hl-variance-20261227-score.json",
       "scope": "24 completed hourly observations each, recent better than geometric and prior in both aggregate QLIKE/MAE. Two correlated asset-days only, no strategy qualification; private raw not transferred."
+    },
+    {
+      "name": "Actual frozen structural carry one-day component prediction",
+      "ref": "f7bd2659c0c464035946a81217c648ba0efb06d6",
+      "path": "research/l1-cross-market-carry-20261226/carry-target-score-public.json",
+      "scope": "Both asset-day basis/funding/gross positive; both negative under fixed 4.5bp and 10bp turnover friction proxies. One frozen day, two correlated outcomes only; no independent strategy qualification, private transfer HOLD."
     }
   ],
   "active": [
@@ -839,9 +845,11 @@
     },
     {
       "name": "Structural carry daily component proxy",
-      "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
+      "status": "ACTUAL_TARGET_SCORED_TWO_CORRELATED_ASSET_DAYS_NO_QUALIFICATION",
       "target_end_utc": "2026-12-28T00:00:00Z",
-      "ref": "911e049812edb41ac4bf4335f8922f46452b77c4"
+      "ref": "911e049812edb41ac4bf4335f8922f46452b77c4",
+      "result_ref": "f7bd2659c0c464035946a81217c648ba0efb06d6",
+      "private_raw_custody": "LOCAL_ONLY_LIBRARY_TRANSFER_LICENSE_HOLD"
     },
     {
       "name": "Stage A convergence",
