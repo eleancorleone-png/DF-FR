@@ -1,0 +1,92 @@
+{
+  "schema": "DF-FR.C1.FIXED_ARTIFICIAL_PAUSE_MARKERS_PREMAIN.v1",
+  "status": "PREPARED_NOT_RUN",
+  "base_ref": "dd856a0332d6c1a8aa6a755fe71b48bab2145f8d",
+  "scope": "Owner authorized no-funds isolated artificial local read/write marker fixture only, no actual Owner identity, no external controls, no request to any external endpoint, no order generating/sending/canceling, no actual account/funds/market/strategy/service.",
+  "requirements": {
+    "prd": "Stage C approved v0.3 §6/7: local pause/stop request, unknown external state, remaining economic responsibility and confirmed effects distinct; no proof real authorization or real economic result.",
+    "approved_base_blob": "f99b778bace31974a3d6ee0a6c3dc071dce80913",
+    "draft_path": "stage-c/DF-FR-STAGE-C-PRD-REAL-EXECUTION-V0.3-DRAFT-20261227.md",
+    "draft_blob": "30c42570d07165815f812840ac9b49df965a36af",
+    "global_deadlock_ref": "a39fd0721f07e8fe81d89a9cd63d4b233c9e0c5d"
+  },
+  "prior_evidence": {
+    "old_stop": "stage-c/mock/c_mock.py at dd856… blob3514f1608d18a918efe7354a266bc2c6e29f1c10; old halted gate, existing fill continues, not same current exact-ledger source schema.",
+    "base_unknown": "stage-c/unknown-exact-effect at dcb84cf889bffda877127a62825a36e154de008d; current exact ledger source_facts and unknown risk check with halted=False; no present local paused marker.",
+    "pool": "stage-c/pool-attribution at fa7588426406115500df9a1231461ee2faac6b91; account risk check has halted=False, no owner pause marker; prior unrelated version responsibility/external unknown evidence remains.",
+    "c5_actual": "f51d1c4b621f74cae3fece9be8aa6d209a5a872d; exact recovery and read-only feedback already proven; no C5 fault/recovery test repeated.",
+    "c2_actual": "dd856a0332d6c1a8aa6a755fe71b48bab2145f8d; local historical readview and expiry already proven, no repeat."
+  },
+  "source": {
+    "recovery_base": "Exact previously reconstructed unknown package at 83896ba03a9a1fcbc34f1c07ace30e96af3d904b stage-c/c5-r1-economic-feedback/fixture-source-bundle.json, SHA aca591c5c7cd810bd2e28f399aab51fd9bae6013b5d8a34501c1e919f1809579; old candidate source map already fixed dcb84cf8… and actual C5 independent 12/12. Copy only original __init__, ledger_mock, ledger_oracle, mock_contract, unknown_effect_oracle.",
+    "old_file_pins": {
+      "unknown/df_fr_c/__init__.py": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea",
+      "unknown/df_fr_c/ledger_mock.py": "6d8b5b3eb0d5c8f815df2f7fe91b2b5c06c3ec83c9921dc3717584f1c134a749",
+      "unknown/df_fr_c/ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+      "unknown/df_fr_c/mock_contract.py": "7dc0c286717269d087608aff2980124660f60c8a88107f7035311969fdeab2f3",
+      "unknown/df_fr_c/unknown_effect.py": "b6acf5d14f9db8e0c4cefdbaed9651df9aab8ff76e5a8d91a93782981d272edd",
+      "unknown/df_fr_c/unknown_effect_oracle.py": "97768c224a9ff2a59c31fef999fb48a2176b3e2721acb406f1dcdc0324cd23eb"
+    },
+    "identity_only_changes": "Existing copied ledger_mock.py references UNKNOWN_EFFECT_APP renamed PAUSE_EFFECT_APP. Copied mock_contract.py references UNKNOWN_EFFECT_APP and UNKNOWN_EFFECT_SCOPE renamed; old app integer 0x44464355 becomes 0x44464350, old scope becomes STAGE_C_FIXED_ARTIFICIAL_PAUSE_EFFECT_ONLY. Existing risk function, ledger normalize/audit/project/write transaction and four original tables unchanged. No change to any installed source or old DB. Old scope cannot be selected via this new fixture entrypoint. Other unchanged base files byte exact. New pause_effect.py is one fixed literal trajectory reusing audit_prefix, event_disposition, transaction, exact ledger kernel, coupon reserve/cost, and existing independent economic oracle. pause_oracle.py only fixed new state/status/links, imports old economic literals unchanged.",
+    "candidate_pins": {
+      "df_fr_c/__init__.py": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea",
+      "df_fr_c/ledger_mock.py": "6f648e8048795638432ce2067fc4e4c7af62db562290fb9f7df5f27fe7d965cf",
+      "df_fr_c/ledger_oracle.py": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1",
+      "df_fr_c/mock_contract.py": "a1dac1d027318edb140d28176529593107bb4ce1f56e761d796e07cccc73350a",
+      "df_fr_c/unknown_effect_oracle.py": "97768c224a9ff2a59c31fef999fb48a2176b3e2721acb406f1dcdc0324cd23eb",
+      "df_fr_c/pause_effect.py": "8d529e41529969270902310fa1a137c6ecf52d9fef9c19a72dd7662f79e96cae",
+      "df_fr_c/pause_oracle.py": "d0d16058a21331e7aa797a8bba436992bbedcda93a667448dcbe7b5306e24ccb"
+    },
+    "bundle": {
+      "file": "fixture-source-bundle.json",
+      "bytes": 35145,
+      "sha256": "848f42fc9636653146bf8930fa98ca58b9fab5f96319f5d65c0d09add69bb7c9"
+    },
+    "driver": {
+      "file": "c1_pause_trial.py",
+      "bytes": 11408,
+      "sha256": "d4dbf59f1d8b1b1791906dd8062ce71e5c321f190c9433533c3497f4342c449a"
+    }
+  },
+  "trajectory": [
+    {
+      "step": "opening",
+      "expected": "1 source,1 ledger event,4 postings, cash1000 PAPER, holdings0 COUPON."
+    },
+    {
+      "step": "preexisting-reservation",
+      "expected": "Fixed historical artificial reservation source3, not admission/order generation; reserve78 and remaining3, known artificial state."
+    },
+    {
+      "step": "pause-request",
+      "expected": "Artificial local request marker, gate paused=true HOLD, no new economic event, reserve78, source risk external UNKNOWN; separate actual read/process reopen, immutable pause replay/changed same ID rejected."
+    },
+    {
+      "step": "stop-request",
+      "expected": "Artificial local stop-request marker, no external response or dispatch, still known state, reserve78. Distinct external stop confirmation UNKNOWN."
+    },
+    {
+      "step": "risk-known-paused",
+      "expected": "Predetermined hypothetical probe q1, same prior fixed risk_decision gives ACCEPTED_MOCK ignoring pause but REFUSED_STOPPED with actual local halted flag; no risk command/order or ledger effect."
+    },
+    {
+      "step": "cancel-ack-absent",
+      "expected": "Predeclared observation with no external request, no inferred cancellation; remaining3 reserve78 UNKNOWN. Premature confirmed cancellation source out-of-order refuses and DB unchanged."
+    },
+    {
+      "step": "late-partial",
+      "expected": "Predeclared fixed independent artificially confirmed fact2 fee1, exact one new ledger effect, total2 events/9 postings, cash949 holding2 remaining1 reserve26. Paused/stop requested still true, external stop confirmation UNKNOWN. Replay no effect."
+    },
+    {
+      "step": "confirmed-cancel",
+      "expected": "Predeclared independent synthetic confirmation of remainder1 only, reserve0; cash949 holding2 fee1 retained. External stop confirmation UNKNOWN, local pause stays HOLD; no venue acknowledgement or actual risk authority."
+    },
+    {
+      "step": "risk-final-paused",
+      "expected": "Predetermined hypothetical numeric passes and old halted gate refuses, even after synthetic remainder confirmation. Final9 source facts,2 ledger events,9 postings, one ledger only."
+    }
+  ],
+  "checks": "One fixed profile new DB, separate actual CLI subprocess writes only predetermined artificial markers/facts and separate read-only reconciliation at key boundaries, reopens retained pause state, exact replay/conflict, premature cancellation denial and late fact replay, final independent literal source/economic links/postings/balances integrity and original four table schema. New pause-state SQLite copy retained privately plus final DB; no C5 postcommit fault rerun, no C2 observer/TTL rerun, no new order/strategy/service. Exact source package hashes verified before and after, 0 fee/no real data. Preserve raw actual child stdout/stderr/receipts, aggregate and private DB artifacts on success or HOLD; private backup separately verified only if actually completed.",
+  "execution": "After independent source/protocol release, ordinary authorized cloud, one Python3 stdlib SQLite only execution. Place c1_pause_trial.py and fixture-source-bundle.json together, hash exact before launch. `python3 -I -B c1_pause_trial.py --root <new-absent-private-dir>`; fresh0700/0600 files only, no old DB reads, no host/service changes. No network or actual endpoint. Stop on unexpected error, no retry/reconfiguration. No new installation/dependency/fees/credentials/actual orders. Formal C and actual external Owner controls remain HOLD/NOT_RUN.",
+  "limits": "This proves only fixed local artificial marker semantics and preservation of exact existing economic responsibilities. It is not a real authenticated Owner action, stop command dispatch, actual venue cancellation, permission or real authority; source fact time and real external state UNKNOWN. Even when synthetic remainder resolved, holding exists and local risk gate remains paused. No arbitrary input, resume command, risk model, automatic liquidation, real account, economic performance or financial qualification; no new production control state machine."
+}
