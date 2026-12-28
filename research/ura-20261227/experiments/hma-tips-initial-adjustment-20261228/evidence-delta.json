@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA-TIPS-INITIAL-ADJUSTMENT",
+  "base_assets": [
+    "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+    "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-TIPS-INITIAL-ADJUSTMENT-20261228-1",
+  "new_source_result_ref": "git:blob:f398a60e37ce76c182906b89a1f245bb4119caf3",
+  "raw_result_sha256": "7689c601ad395ef60ed6097a57c8797fc2747ab3d86ed52ab023dc058c2e05dc",
+  "result_commit": "fa22ec7eee9224125cddd829693fe76550abc337",
+  "disposition": "官方旧auction API两次有限独立阶段：初始131真实身份行，123原发(11 TIPS/112名义)，6续发排除2闰日HOLD，同月11对issue差0–3/到期15–16日，1820独立结构核验零差。仅锁定11 TIPS原发一次实际结算字段，所有dated与issue异日，CFR截6并round5 IR、q6调整价及q5每千面值AI共33真实字段11×3精确零差，price_per100十一例均等调整价仅观察映射，不替代；441独立核零差。两个真实源与私有ledger备份并精确恢复，不公开原始行。",
+  "retained_gaps": [
+    "旧官方CPI两个端点查询HTTP404，历史per-CUSIP首已知链接HEAD404，最早候选末两支付月未能确认。完整到期coupon、floor/IRR和通胀策略表现HOLD，不选择后期债券规避。",
+    "实际合同初始参考字段及公式，不代表真实资金支付/竞标获配、已知事前报价、市场交易、实际成本或持有期收益。名义对照仅时间/身份，期限错日保留。",
+    "price_per100映射观察限定11原始发行，不可外推所有旧API场景或替代缺值；原始发表时点及完整枚举未知，无资格或真实执行授权。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:8ff52800e86ea75b8e7e29a6031e23a01b88d0e1",
+  "new_asset_content_hash": "992312daa2556a9e808357d6a6c21f182452a191f58be37bbc9578ca8f6ba3f6"
+}
