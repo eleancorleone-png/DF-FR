@@ -1,0 +1,133 @@
+{
+  "all_nine_coverage": true,
+  "checks": 6429089,
+  "cohort": 1028,
+  "complete": 1013,
+  "cpu_seconds": 197.826885261,
+  "feature_counts": {
+    "FUND_REPORTED_HOLDING.tsv": 6255353,
+    "FUND_REPORTED_INFO.tsv": 12519,
+    "MONTHLY_TOTAL_RETURN.tsv": 31484,
+    "REGISTRANT.tsv": 12519,
+    "SUBMISSION.tsv": 12519,
+    "feature_HOLD_CLASS_RETURN_MISSING_OR_NA": 4,
+    "feature_HOLD_flow_or_nav": 257,
+    "feature_HOLD_holding_unknown_or_invalid": 120,
+    "feature_HOLD_original_count_2": 3,
+    "feature_HOLD_terminal_or_unknown": 22,
+    "feature_OUTSIDE_equity_domain": 2881,
+    "feature_cohort": 1028,
+    "feature_cohort_other_filing_present": 1,
+    "feature_keys_total": 4315,
+    "identity_missing_NPORT-P": 216,
+    "matching_NPORT-P": 4534,
+    "matching_NPORT-P/A": 1,
+    "matching_outside_filing_window": 903
+  },
+  "groups": {
+    "HIGH": {
+      "complete": 254,
+      "coverage": 1,
+      "initial": 254,
+      "mean_target_decimal_return": 0.05721238843049719,
+      "missing": 0,
+      "negative_complete": 25,
+      "target_amendment_present": 2,
+      "target_status": {
+        "OK": 254
+      },
+      "target_termination_observed": 1
+    },
+    "LOW": {
+      "complete": 246,
+      "coverage": 0.9800796812749004,
+      "initial": 251,
+      "mean_target_decimal_return": 0.05361619891669981,
+      "missing": 5,
+      "negative_complete": 14,
+      "target_amendment_present": 2,
+      "target_status": {
+        "NO_ORIGINAL_TARGET": 5,
+        "OK": 246
+      },
+      "target_termination_observed": 1
+    },
+    "MIDDLE_TIES": {
+      "complete": 513,
+      "coverage": 0.9808795411089866,
+      "initial": 523,
+      "mean_target_decimal_return": 0.06297405729303984,
+      "missing": 10,
+      "negative_complete": 16,
+      "target_amendment_present": 0,
+      "target_status": {
+        "AMBIGUOUS_ORIGINAL_TARGET": 1,
+        "LOCKED_CLASS_ABSENT": 1,
+        "NO_ORIGINAL_TARGET": 8,
+        "OK": 513
+      },
+      "target_termination_observed": 1
+    }
+  },
+  "independent_selection_digest": "c112ca4c1d195fa6021e693df0fc92457d37c714ae920ff18d569cf9fd092a93",
+  "local_aggregate_sha256": "92dbf863978c3c1df62ede491cb24b709e8c2a9fd09e201b185b34ff00dd81c5",
+  "max_abs_difference": 0,
+  "max_rss_kib": 175492,
+  "new_gets": 0,
+  "primary_fixed_weight_high_minus_low": 0.0035428263831156163,
+  "prior_return_tercile_difference": -0.038405902422863646,
+  "raw_high_minus_low": 0.003596189513797381,
+  "raw_rows_public": 0,
+  "registrant_cik_count": 238,
+  "source_q1": {
+    "bytes": 480447687,
+    "sha256": "3c970127ca2315ac35ec7e6fc2f8c1eed0dadb64a8bfb760dc6f0609d540ca87"
+  },
+  "source_q3": {
+    "bytes": 457209257,
+    "sha256": "d27b2645f282b1230ca998a2fe759eca3547542f0e25c568046509152a5ad21e"
+  },
+  "status": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE",
+  "target_counts": {
+    "FUND_REPORTED_INFO.tsv": 12937,
+    "MONTHLY_TOTAL_RETURN.tsv": 32080,
+    "REGISTRANT.tsv": 12937,
+    "SUBMISSION.tsv": 12937,
+    "identity_missing_NPORT-P": 381,
+    "identity_missing_NPORT-P/A": 3,
+    "matching_NPORT-P": 6501,
+    "matching_NPORT-P/A": 108
+  },
+  "wall_seconds": 209.34830283300016,
+  "fixed_prereg": "af06b9f428922fa7cbfb2e7dffda2edbb9bf5fe4",
+  "fixed_actual": "2aecfba7cef9d8c16b89ef5041120418d15100d2",
+  "fixed_actual_blob": "5d43cfa390c729c3cde231bdaad5cd6af4c39988",
+  "actual_independent_code_sha256": "8df4b28ad4247b383eaeec635d91a7555c56db9fde8d912b1ceface28d3434a7",
+  "actual_independent_code_exact": true,
+  "actual_independent_exit": 0,
+  "discrepancies": 0,
+  "checks_scope": "6.43 million checks mostly each TSV row shape; all feature/target counts, per-group/per-block coverage, return, weight, target status and primary arithmetic exactly match. Independent Fraction flow/compound/return and exact Decimal holding percentages, same audit method as 2021. Source ZIPs streamed without extraction, pins before and after. Independent in-memory selection identity hash unchanged before/after Q3 target parse. No original private locks or ledgers read.",
+  "transfer": {
+    "previous_2021_actual": "82ad72fa4dcf61fe8184851955bd81ebaa06aefa",
+    "previous_2021_independent": "be170128c641d7121bdf6d702a6806915c0c49c4",
+    "primary_2021": 0.007875368563042072,
+    "primary_2023": 0.0035428263831156163,
+    "material_threshold": 0.005,
+    "positive_sign_both": true,
+    "material_replication": false,
+    "positive_blocks_2021": 8,
+    "positive_blocks_2023": 5,
+    "source_changes_only_7_lines": true,
+    "source_changes": "Four exact source size/hash pins, one feature-year predicate, two fixed filing/report windows."
+  },
+  "limits": [
+    "Two nonoverlapping historical common quarters, not many independent time blocks or prospective independent OOS.",
+    "Complete-case descriptive comparison; HIGH 0/254 missing vs LOW 5/251 and middle 10/523. No missing-at-random claim.",
+    "Middle mean exceeds high in both years, no monotonic flow effect. Prior-return tercile comparator negative.",
+    "Reported flow divided by end-period NAV, selected share-class compound returns, holdings proxy. No actual trading, NAV, alpha, portfolio costs, strategy qualification or execution.",
+    "Original filing windows do not establish historical first availability or immutable PIT. Amendments/terminal observations retained as counts, not assumed resolved."
+  ],
+  "public_aggregate_primary_matches": true,
+  "real_orders": 0,
+  "esa": false
+}
