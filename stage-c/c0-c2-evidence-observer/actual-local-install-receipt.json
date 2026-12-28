@@ -1,0 +1,67 @@
+{
+  "schema": "DF-FR.C0.C2.READ_ONLY_INSTALLED_ACTUAL.v1",
+  "candidate": "ddca7c96309ddae479e587b55217f1a82bffa6f5",
+  "status": "PASS_SCOPED_ACTUAL_PENDING_INDEPENDENT_REVIEW",
+  "actual_run_exit": 0,
+  "actual_run_stdout": {
+    "bytes": 8517,
+    "sha256": "26202ec6b5f45a2242e4022ce606d9889970abfd285f680eab92dafd964160e5",
+    "path": "actual-process-receipt.json"
+  },
+  "root_stderr_bytes": 0,
+  "actual_check_count": 19,
+  "child_calls": 9,
+  "child_successes": 7,
+  "expected_refusals": 2,
+  "warning": "Both pip calls exit 0 and have identical 264-byte stderr: non-writable pip cache disabled. No escalation or cache modification.",
+  "elapsed_s": 5.366441033000001,
+  "wheel": {
+    "bytes": 12365,
+    "members": 10,
+    "sha256": "dcca5d210a1b980768dc3745cf457e0ba9176b6d2977a51a84283ec419690283",
+    "source_files": {
+      "df_fr_c_observe_evidence/__init__.py": "14b77135bc073fdeb1237b9a9839a6a22ce02d1f71d7f9169b627836b195e7cb",
+      "df_fr_c_observe_evidence/c_profile.py": "7dfcdc6711ea695729e5864ee194ec07e9eaf2c2b87fd3e7dcfa7fd70e0d9546",
+      "df_fr_c_observe_evidence/entry.py": "a0ac49aa5eb3d9e3b0d19bcc1a67b698c4610b6430251183f0fa8c31a462edb6",
+      "df_fr_c_observe_evidence/source-pins.json": "51f84359cbfe50f8dfb2400038fd53094ef2c34dea1cf8c82ead326c77f81fe6",
+      "df_fr_c_observe_evidence/sync_contract.py": "8d0c8eaa32456bfb569d39496450749aa2665885414f49ffda70fdcc0b53d764"
+    },
+    "zero_dependencies": true
+  },
+  "original_artificial_receiver_unchanged": true,
+  "original_receiver_sha256": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+  "retained_prior_c2": "dd856a0332d6c1a8aa6a755fe71b48bab2145f8d",
+  "observations": {
+    "status": "UNKNOWN",
+    "reason": "EXPIRED",
+    "current_rows": 0,
+    "historical_records": 3,
+    "artificial_pool_reserves": [
+      78,
+      78,
+      78
+    ],
+    "artificial_unknown_reserves": [
+      78,
+      26,
+      0
+    ],
+    "combined_account": false
+  },
+  "scope": {
+    "actual_installation": true,
+    "read_only_closed_evidence": true,
+    "runtime_dependencies": 0,
+    "old_lifecycle_reruns": 0,
+    "external_service": false,
+    "owner_auth_verified": false,
+    "actual_C5_feedback": "NOT_RUN",
+    "real_orders": 0,
+    "real_funds": false,
+    "real_execution_authorized": false,
+    "new_fees": false,
+    "formal_C0": "NOT_ESTABLISHED",
+    "production": "NOT_RUN"
+  },
+  "preparation_note": "First local source materialization hash-check failed before writing candidate files due incorrect NUL separator in verifier; corrected to Git blob byte separator, 9 fixed source files read back. No actual installation retry."
+}
