@@ -63,3 +63,10 @@ Stage A 原冻结及独立资格不动，B真实来源等待已定12/29窗口、
 
 ## 12:03+08 固定跨市场carry前瞻结果
 [原定单日前瞻carry实际评分](https://github.com/eleancorleone-png/DF-FR/blob/f7bd2659c0c464035946a81217c648ba0efb06d6/research/l1-cross-market-carry-20261226/carry-target-score-public.json)：精确恢复冻结预测，BTC/ETH各23真实付费时间标签/24完成永续小时、官方spot日OHLC。两资产basis、funding和gross均为正，但原预定4.5bp和10bp摩擦代理下两者都为负；五项先前经验范围2/2覆盖。一次日、两个相关市场结果，不能断言长期正EV、真实费用、对冲可成交或策略资格。源原始/精确评分本地私存，转存许可HOLD，未重取。该负结果与长期持仓研究互不替代。
+
+## 12:10+08 实际合约正对照、官方工作日与真实前瞻冷核
+- [D1A独立68项验证](https://github.com/eleancorleone-png/DF-FR/blob/b5ecf4cbaa80ac34aa0903090fbf137470e8f249/research/hma-20261228/dmo-d1a-historical-contract-preflight/INDEPENDENT-COLD-REVIEW.md)：物理两原件实际核对，69全匹配，38传统，余172保持未知。
+- [真实33传统券应计/全价正对照](https://github.com/eleancorleone-png/DF-FR/tree/3074c81f229b900f9102ae5f3ef759eefea4dc63/research/hma-20261228/dmo-2013-contract-arithmetic)及[独立真实Fraction冷核](https://github.com/eleancorleone-png/DF-FR/blob/1e4a315a747e4199c9f5346515eaa29671ce7558/research/hma-20261228/dmo-2013-contract-arithmetic/INDEPENDENT-COLD-REVIEW.md)：9官方/人工控制，33/38准入，5首期不规律未证，33×3真实应计/全价核对99/99，最大误差2e−16/1e−14；独立原件算术完全一致，clean精度33/33。全为cum，实际ex未证，不能跳到收益/资格。
+- [官方DMO真实历史日历](https://github.com/eleancorleone-png/DF-FR/tree/899729e35b4df46b1cb25290df8a2f864d4eb29d/research/hma-20261228/dmo-historical-calendar)及[独立原件工作日核验](https://github.com/eleancorleone-png/DF-FR/blob/90283640cd04e770534d3273b9ac076c78d02a67/research/hma-20261228/dmo-historical-calendar/INDEPENDENT-COLD-REVIEW.md)：一次限定57,344B GET、2013–16各8假日，253/年营业日与价档日期集合完全一致，1012日零缺/额外。首发vintage不知；名义quasi、真实付款顺延、除息权益必须分离。下一实际46月同期限/久期匹配高yield对照设计，不替代未来动态组合，不宣称真实净EV。
+- [固定单日carry实际独立190检查](https://github.com/eleancorleone-png/DF-FR/blob/311e95107e2b11e43619505e50dd05360a6490da/research/l1-cross-market-carry-20261226/carry-target-independent-cold-review.md)：独立8原件Fraction，毛正两摩擦代理净负，两相关资产日、无资格。
+- [URA研究归档118+58=176](https://github.com/eleancorleone-png/DF-FR/blob/2d0e920e0986492ab73c26a1433f0e582219f214/research/ura-20261227/URA-LIVE-REFERENCE.json)：新增Bill合同、DMO四年数据、D1A身份、真实应计、日历及carry前瞻负结果六项。原52增量与5基础pin保持，六项schema/canonical/先序父引用及13文件固定逐字回读成功。已实装隔离候选仍170（旧正式153未动），新档案176不自动进入目录、调度或ESA，不为增长反复开发包。
