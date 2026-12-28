@@ -1,0 +1,21 @@
+# FD08 — consolidated zero-budget handoff
+2026-12-28. Fixed full reads FD02 4d076537217c3ad21ecf87624b51797e96e81147; FD03 b4adde5f85568849b791e738e9da26682421b9f4; FD04 6479e69590550c4431681785d1e473e8f339e9ce; FD06 939df13e5778dbae76281683c811e66cfd298f76; FD07 d27b2026166d71debb5d2fdad17f559722306c24. FD05 original not recovered; this is partial supplement, not reconstructed original.
+New official evidence: https://uncomtrade.org/docs/re-dissemination-of-data/ explicitly internal research/modelling/AI permitted; external original records sharing restricted except joint projects, commercial API requires distribution arrangement, free extraction up to 100k records subject terms; substantial transformation not mere format conversion. https://uncomtrade.org/docs/subscriptions/ free individual key 500 calls/day 100k rows/call. Cloud processor status and vintage unresolved. https://www.oecd.org/en/about/terms-conditions.html broad commercial reuse with attribution except third-party restrictions; https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html free SDMX rate limited. https://data.worldbank.org/summary-terms-of-use default CC BY4.0 with additional terms and exceptions; https://datahelpdesk.worldbank.org/knowledgebase/articles/889392 keyless ~16000 indicators, many >50 years. IMF specific terms not resolved.
+## Queue (priority is research value, not admission)
+P0 Treasury Fiscal Data: prior HMA real GET, contract cashflow; extend notes/bonds only after schema/rights check, no secondary prices or vintage proof.
+P0 TWSE licensed specific datasets: Swagger only; bounded daily quote query, validate units/IDs, listing and delisting coverage; prospective liquidity/momentum.
+P0 World Bank WDI and OECD: check individual metadata then bounded indicator query, preserve release/vintage unknown; macro demand/debt/industry; descriptive only until PIT.
+P0 Comtrade: free key after owner/account eligibility, internal AI explicit, local only pending cloud terms; one reporter/partner/commodity/month; trade demand, supply chains, revisions unknown.
+P1 SEC EDGAR/NPORT: fair access, original filing rights pending; accession/acceptance and historical identity; profitability/holdings not flow; no matched prices.
+P1 USDA PSD, CFTC/EIA: supply/positioning; reuse existing evidence, verify specific rights and release archives before expansion.
+P1 Canada/Fed GSW: zero curves, term premium; rights and vintage pending, not trade prices.
+P1 Frankfurter/BIS: FX reference, source-specific rights and fixing time, no executable carry.
+HOLD FRED/ALFRED, ECB curve, ICE, TRACE, CME, Cboe, B3, JPX until specific use permitted; IMF unresolved. No raw data redistribution by default; code licenses separate.
+## Actual FD08 checks
+World Bank historical JSON open failed in web tool, no HTTP status or rows. Container module discovery: duckdb/openbb absent, requests present, SQLite 3.46.1. No package retry. Actual synthetic SQLite multi-series query:
+CREATE TABLE obs(s text,p text,a text,r int,v real);
+Rows A,2020-01,2020-02-01,1,1; A,2020-01,2020-03-01,2,2; B,2020-01,2020-02-01,1,3; B,2020-02,NULL,1,4.
+SELECT s,p,v FROM (SELECT *,row_number() OVER(PARTITION BY s,p ORDER BY a DESC,r DESC) n FROM obs WHERE a<=?) WHERE n=1 ORDER BY s,p;
+Three actual assertions PASS: Jan31 empty; Feb1 A1 B3; Mar1 A2 B3; unknown availability excluded. Not native TaskStore, no duplicate tie test or real vintage. Retain SQLite/requests, OpenBB/Frankfurter conditional, DuckDB optional. No claim native component execution.
+## Handoff
+Reuse existing worker and authority store; first verify rights, bounded raw fetch, hash and retain only permitted data, normalize source/ID/unit/observation/release/retrieval/revision, test PIT and independent upstream comparisons, then mechanism experiment with matching lawful prices/costs. No new governance, no new series, no deployment. Existing HMA DMO/Bill evidence inherited via FD06; not new market observations. FD05 original, IMF/BIS/USDA details, native adapters, full rights/vintage, executable futures/options and global delist history remain open. Zero spend, no PRD/frozen/runtime changes or Dot instructions.
