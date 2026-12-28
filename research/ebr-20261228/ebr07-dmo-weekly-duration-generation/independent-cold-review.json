@@ -1,0 +1,109 @@
+{
+  "cold_review": "PASS_SCOPED_NUMERICAL_ONLY",
+  "fixed_prereg": "06561c87c9e122a61b204f49add0b0230fbf3299",
+  "fixed_actual": "aa4d98ce33c98a804e13dd6eb6abe93a74d84aca",
+  "fixed_actual_blob": "56af7fbc9520aa2bc53ed7d582494208f8491f83",
+  "source_sha256": {
+    "2013": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+    "2014": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+    "2015": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+    "2016": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+    "calendar": "0b3741609f37adf9d1bd2d2f322e7dc494f1594f937c2dda7283c539695f2e6a",
+    "contract": "4f01c92429fac670d4705f70bc369c0a133651556ba0a3904731c03bc5ffef27",
+    "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+    "holding_module": "c4dcbfaa4dc82b5795f3588e232b55ed4bcf0f15731df586684030457dade053",
+    "selected": "7a0f4e103d99ddc050816ee31d1e6368d518374ebbe161256154dfd85ce6366c"
+  },
+  "actual_sha256": "f66142d32eafc5b4e0b468a04be91a0cdb44042ccc67aa59ee87b89b344212ce",
+  "panel_sha256": "d979cba64d2d542071d6e9bbd2e1044d4e9fcc71dc21ed32dd33c10499a8f359",
+  "actual_independent_code_sha256": "46d51209b3c92474323a74424b49cc2b4de7dc6ea6f3b437f339b0684d3dbddb",
+  "actual_independent_code_exact": true,
+  "actual_independent_exit": 0,
+  "checks": 272339,
+  "discrepancies": 0,
+  "max_abs_difference": 4.336808689942018e-19,
+  "checks_scope": "Mostly per-row calendar checks and fixed-member uniqueness, plus exact Fraction contract, coupon and return reconstruction, 16 nomination records, 28 arm-cost summary cells, target L1, 8000 block-coverage checks and four common-block intervals. Original runner not imported or executed.",
+  "resource": {
+    "wall_seconds": 15.640899088999987,
+    "cpu_seconds": 15.619484036,
+    "max_rss_kib": 102908
+  },
+  "initial_contracts": 33,
+  "members": 24,
+  "basket_counts": {
+    "LONG": 12,
+    "SHORT": 12
+  },
+  "planned": {
+    "dev": 35,
+    "eval": 152
+  },
+  "complete": {
+    "dev": 35,
+    "eval": 137
+  },
+  "coupon_counts": {
+    "coupon_cash_events": 2174,
+    "coupon_receivable_events": 546
+  },
+  "invalid_quotes": {},
+  "invalid_mark_and_ticket_reasons": {
+    "mark_calendar_outside": 250
+  },
+  "fixed_holder": {
+    "return": null,
+    "missing_entry_marks": 0,
+    "missing_exit_marks": 23,
+    "scope": "23 of 24 terminal marks lack sufficient future coupon-calendar span under the frozen calendar; preserve NULL, do not extend calendar or change endpoint. 250 counts unique cached mark validation failures, not 250 missing source dates or prices. Coupon event counts are computed across cached tickets, including some incomplete basket attempts, not observed bank payments."
+  },
+  "unique_cached": 59,
+  "same_nominees": 6,
+  "primary": {
+    "all_costs": {
+      "0": {
+        "ci95": [
+          -0.0004704199536551209,
+          0.00007116475464030252
+        ],
+        "mean": -0.0002078646256175203
+      },
+      "5": {
+        "ci95": [
+          -0.0003413668691818014,
+          0.0001964777219970028
+        ],
+        "mean": -0.00008191503476844953
+      },
+      "10": {
+        "ci95": [
+          -0.00021691835146232726,
+          0.0003275370758390739
+        ],
+        "mean": 0.00004403455608062124
+      },
+      "25": {
+        "ci95": [
+          0.00016073023457745307,
+          0.0007176830531850458
+        ],
+        "mean": 0.0004218833286278334
+      }
+    },
+    "contrast": "KNOWLEDGE_MINUS_UNIFORM",
+    "material_fraction_per_week": 0.0005,
+    "support": false
+  },
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "public_fixed_panel_match": true,
+  "limits": [
+    "Same exposed historical reference data; release/vintage unknown; no independent OOS.",
+    "12/12 groups fixed using initial modified duration only, both long exposures; no short selling or pure zero-coupon carry.",
+    "Weekly discrete reset and hypothetical two-leg costs, not continuous portfolio NAV or actual fees. Holder comparison unavailable under fixed scope.",
+    "Correlated eight seeds and common market calendar; no independent trials or strategy eligibility.",
+    "Any positive 25bp contrast below explicit material threshold and primary five-bp negative; gross negative. No re-tuning."
+  ],
+  "raw_rows_public": 0,
+  "new_gets": 0,
+  "real_orders": 0,
+  "esa": false
+}
