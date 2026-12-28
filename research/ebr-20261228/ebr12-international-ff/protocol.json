@@ -1,0 +1,18 @@
+{
+  "study": "EBR12 non-commercial international factor descriptive mechanisms",
+  "source": {
+    "author": "Kenneth French Data Library, citation Fama and French 2012 Size, Value, and Momentum in International Stock Returns, JFE 105:457–472",
+    "permission": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html academic summary only, no redistribution in any form, no commercial deployment/model training/trade",
+    "method_hml": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_3developed.html",
+    "method_wml": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_developed_mom.html",
+    "window_end": "October 2026 official current publication; each six real HEAD 200 no redirects, modified Nov30 2026, exact lengths/ETags frozen in selection source. Not old July US archive; not historical vintage proof.",
+    "acquisition": "six exact official ZIPs once each in source order; no redirect, check HTTP200, response type/size/last-modified/ETag match HEAD before body, capped length; private local process memory only, no raw distribution or raw upload. Stop on any mismatch; no retry."
+  },
+  "scope": "REGIONS Europe/Japan/Asia Pacific ex Japan; HML high book-to-market minus low, WML winners minus losers, publisher-signed USD simple returns; no unit conversion or fees, source native scale, explicit conflicting unit or currency HOLD. Use only corresponding official monthly headers and common240 complete dates, reject post-Oct2026 monthly or post2025 annual, no parse numeric returns outside 2000–19, no A target overlap.",
+  "windows": [
+    "2000-01..2009-12",
+    "2010-01..2019-12"
+  ],
+  "method": "Six native factor series and equal 50/50 HML/WML arithmetic within each region, no compounding; nine series same 120 months each window. Mean/SD, negative/zero/positive counts; common circular contiguous 12-month block starts 2000 draws seed202612281200/202612281201 and 95% percentile mean intervals, dependence and multiple comparison caveat. Pairwise correlations, same sign and joint negative counts, all 3 regions simultaneous negative for HML/WML/MIX. No significance claims, no selection best region, no predictive test, no exposure to new independent evidence; historical availability/revision unknown. Missing data or schema/source conflict HOLD entire comparison.",
+  "limits": "Published long-short factor spreads not directly investable assets, not cross-currency execution returns, no NAV, slippage, financing, actual costs, strategy search, funds/accounts, qualification/ESA, real orders, or formal OOS. Raw ZIP/CSV contents stay in private local memory; publicly only hash/metadata and aggregated stats. No external packages."
+}
