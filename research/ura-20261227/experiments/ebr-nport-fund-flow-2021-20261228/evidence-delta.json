@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-NPORT-2021-FUND-FLOW",
+  "base_assets": [
+    "URA-EBR03-FF-VINTAGE-20261228-1",
+    "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+  "new_source_result_ref": "git:blob:e96884a2bb5ad6f7009e13280f0cde77e6a25c5e",
+  "raw_result_sha256": "c9cdf558da372e2731c4ce3736a1748615985184c8d8c2eca57e790eb73ed1fa",
+  "result_commit": "be170128c641d7121bdf6d702a6806915c0c49c4",
+  "disposition": "SEC合法两实际历史档723MB、仅2020-12-31原始公示期固定1060基金系列/249 CIK，锁定源端同类持仓80–120%、份额ID、规模/既往回报9分块及外部净申赎标签，独立March缓冲；2021Apr–Jun真实申报份额复利目标1036完整。9块均达到覆盖，固定加权高−低+.00787537（+0.788pp）超过事前.005，8/9差正，raw+.00781717。高2/262缺、低11/259缺、中11/539；middle均.065715高于high .065277，非单调；仅同一季度已暴露complete-case描述关联。独立实际4434083检查零差（多数源逐行形状、4263146持仓流式），统计聚合完全复算。",
+  "retained_gaps": [
+    "实际申报NAV总回报非可执行交易收益，部分申赎负载可能不扣，净申赎包含并购/清算且期末分母内生；非纯投资者信息或因果。单共同季度市场/管理人相关、未严格证实首发时间或独立OOS。",
+    "条件完整样本且尾部缺失不对称，中间组超过高组；不强制建立单调信号或全体收益。后验敏感性仅假设而非插补，若高缺失用自身块均、低缺失共12.49%使材料性降至门槛，24.24%使差为零。",
+    "单期正描述不授予策略、资金或ESA；另一预固定历史时期用相同口径复验，不能以正结果调整分组、阈值或遗漏处理。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:6163663b30102a1ad70f39def82fd47e703787f9",
+  "new_asset_content_hash": "073a7f2c69b01a0ca09ff5fd67403a1430e4c32901a4e0fdfa5466ce529780b3"
+}
