@@ -1,0 +1,58 @@
+{
+  "actual": {
+    "arithmetic_ledger_bytes": 14185,
+    "arithmetic_ledger_sha256": "5b3fce0908ddc85d7ab7283f3be90040d1ac66cda7079d328aa1c81fddcbc2ca",
+    "attempts": 1,
+    "complete_component_sum_count": 11,
+    "complete_holding_status": "HOLD_CPI_ARCHIVE",
+    "endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query",
+    "esa": false,
+    "http_status": 200,
+    "identity_rows": 11,
+    "identity_set_verified": true,
+    "issue_equals_dated_count": 0,
+    "max_absolute_displayed_arithmetic_errors": {
+      "accrued": "0E-10",
+      "price": "0E-10",
+      "ratio": "0.000000"
+    },
+    "price_per100_semantic_status": "CONDITIONAL_EQUALITY_ONLY",
+    "query_sha256": "3eaee0f8526a0f25aa610524fbc32e196b023bbe8af5d428568b91c60b9de3a0",
+    "raw_rows_public": 0,
+    "real_bids": 0,
+    "real_orders": 0,
+    "requested_identities": 11,
+    "source_bytes": 9117,
+    "source_sha256": "1962e9e21c2cfbc259790c05adb2d98a210f0ef79056e7365057b5fcb5fe4b3b",
+    "stage1_ledger_sha256": "ca7a35a62537f712ed6b22d937bdb51c1f36e1f3557a455d8991629f6472c4a5",
+    "stage1_source_sha256": "bf697d1164759cd429e403ab29b55604406dd2cfae88f6c5584c7d8b0ec03914",
+    "status": "PASS_SCOPED_EXACT_FIELDS",
+    "test_counts": {
+      "accrued": {
+        "EXACT": 11
+      },
+      "alias": {
+        "EQUALS_ADJUSTED_ONLY": 11
+      },
+      "price": {
+        "EXACT": 11
+      },
+      "ratio": {
+        "EXACT": 11
+      }
+    }
+  },
+  "controls": {
+    "controls": 12,
+    "raw_rows_public": 0,
+    "real_gets": 0,
+    "status": "PASS"
+  },
+  "fixed_preregistered_commit": "e42b99b236b8de65d2b5cd95f60eb7c5e95a90c4",
+  "full_holding_status": "HOLD_CPI_ARCHIVE",
+  "new_ratio_archive_gets": 0,
+  "private_ledger_readback": true,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "source_readback": true
+}
