@@ -1,0 +1,388 @@
+{
+  "status": "ACTUAL_LATER_VINTAGE_PLAIN_INDUSTRY_SPREAD_REPRODUCTION",
+  "source": {
+    "http_status": 200,
+    "bytes": 473290,
+    "sha256": "2c4117d02543f66882ce3abd7f83cf07f44a4ec77caf2701b8b6d4662df117cd",
+    "last_modified": "Thu, 22 May 2025 18:59:34 GMT",
+    "received_utc": "2026-12-28T10:44:58.618033+00:00"
+  },
+  "parsed_months": 1100,
+  "industry_count": 48,
+  "preflight": {
+    "status": "PASS",
+    "controls": 9
+  },
+  "checks": 13044,
+  "eligibility": {
+    "1-0-1": {
+      "eligible_min": 41,
+      "eligible_max": 48,
+      "eligible_mean": 45.88040478380865,
+      "ties_at_boundary_count": 38,
+      "no_formation": 0,
+      "missing_selected_outcome": 0,
+      "unknown_turnover": 0,
+      "gross_valid_months": 1087
+    },
+    "6-1-1": {
+      "eligible_min": 40,
+      "eligible_max": 48,
+      "eligible_mean": 45.831646734130636,
+      "ties_at_boundary_count": 0,
+      "no_formation": 0,
+      "missing_selected_outcome": 0,
+      "unknown_turnover": 0,
+      "gross_valid_months": 1087
+    },
+    "12-1-1": {
+      "eligible_min": 40,
+      "eligible_max": 48,
+      "eligible_mean": 45.78196872125115,
+      "ties_at_boundary_count": 0,
+      "no_formation": 0,
+      "missing_selected_outcome": 0,
+      "unknown_turnover": 0,
+      "gross_valid_months": 1087
+    }
+  },
+  "full_window_192708_201802": {
+    "summary": {
+      "1-0-1": {
+        "gross": {
+          "n": 1087,
+          "monthly_mean_pct": 0.39660865787590716,
+          "monthly_sd_pct": 4.113970624539362,
+          "annualized_spread_mean_sd_ratio": 0.33395782753781345,
+          "min_month_pct": -40.066250000000004,
+          "max_month_pct": 21.015
+        },
+        "long_leg_mean_pct": 1.202926249616682,
+        "short_underlying_mean_pct": 0.8063175917407748,
+        "target_L1_mean": 3.0862465501379943,
+        "cost_proxy": {
+          "0": {
+            "n": 1087,
+            "monthly_mean_pct": 0.39660865787590716,
+            "monthly_sd_pct": 4.113970624539362,
+            "annualized_spread_mean_sd_ratio": 0.33395782753781345,
+            "min_month_pct": -40.066250000000004,
+            "max_month_pct": 21.015
+          },
+          "0.001": {
+            "n": 1087,
+            "monthly_mean_pct": 0.08798400286210771,
+            "monthly_sd_pct": 4.116837658540503,
+            "annualized_spread_mean_sd_ratio": 0.07403389487283409,
+            "min_month_pct": -40.36625,
+            "max_month_pct": 20.715
+          },
+          "0.0025": {
+            "n": 1087,
+            "monthly_mean_pct": -0.3749529796585915,
+            "monthly_sd_pct": 4.122206610454418,
+            "annualized_spread_mean_sd_ratio": -0.31509221763458783,
+            "min_month_pct": -40.816250000000004,
+            "max_month_pct": 20.265
+          },
+          "0.005": {
+            "n": 1087,
+            "monthly_mean_pct": -1.14651461719309,
+            "monthly_sd_pct": 4.133990862505131,
+            "annualized_spread_mean_sd_ratio": -0.9607285718069722,
+            "min_month_pct": -41.566250000000004,
+            "max_month_pct": 19.515
+          }
+        }
+      },
+      "6-1-1": {
+        "gross": {
+          "n": 1087,
+          "monthly_mean_pct": 0.44402343350710416,
+          "monthly_sd_pct": 4.752970538298891,
+          "annualized_spread_mean_sd_ratio": 0.3236170476498427,
+          "min_month_pct": -53.080000000000005,
+          "max_month_pct": 19.995555555555555
+        },
+        "long_leg_mean_pct": 1.2416968210160482,
+        "short_underlying_mean_pct": 0.7976733875089441,
+        "target_L1_mean": 1.2460134927936215,
+        "cost_proxy": {
+          "0": {
+            "n": 1087,
+            "monthly_mean_pct": 0.44402343350710416,
+            "monthly_sd_pct": 4.752970538298891,
+            "annualized_spread_mean_sd_ratio": 0.3236170476498427,
+            "min_month_pct": -53.080000000000005,
+            "max_month_pct": 19.995555555555555
+          },
+          "0.001": {
+            "n": 1087,
+            "monthly_mean_pct": 0.31942208422774193,
+            "monthly_sd_pct": 4.7522605154315745,
+            "annualized_spread_mean_sd_ratio": 0.2328387836253757,
+            "min_month_pct": -53.18000000000001,
+            "max_month_pct": 19.92888888888889
+          },
+          "0.0025": {
+            "n": 1087,
+            "monthly_mean_pct": 0.13252006030869873,
+            "monthly_sd_pct": 4.751917406042661,
+            "annualized_spread_mean_sd_ratio": 0.0966058362819521,
+            "min_month_pct": -53.33,
+            "max_month_pct": 19.828888888888887
+          },
+          "0.005": {
+            "n": 1087,
+            "monthly_mean_pct": -0.17898331288970667,
+            "monthly_sd_pct": 4.753270860983241,
+            "annualized_spread_mean_sd_ratio": -0.13043994365086214,
+            "min_month_pct": -53.580000000000005,
+            "max_month_pct": 19.662222222222223
+          }
+        }
+      },
+      "12-1-1": {
+        "gross": {
+          "n": 1087,
+          "monthly_mean_pct": 0.6792722068895022,
+          "monthly_sd_pct": 5.020989312615563,
+          "annualized_spread_mean_sd_ratio": 0.46864627715734714,
+          "min_month_pct": -62.782500000000006,
+          "max_month_pct": 17.51625
+        },
+        "long_leg_mean_pct": 1.34937071961566,
+        "short_underlying_mean_pct": 0.6700985127261576,
+        "target_L1_mean": 0.8488449350914852,
+        "cost_proxy": {
+          "0": {
+            "n": 1087,
+            "monthly_mean_pct": 0.6792722068895022,
+            "monthly_sd_pct": 5.020989312615563,
+            "annualized_spread_mean_sd_ratio": 0.46864627715734714,
+            "min_month_pct": -62.782500000000006,
+            "max_month_pct": 17.51625
+          },
+          "0.001": {
+            "n": 1087,
+            "monthly_mean_pct": 0.5943877133803536,
+            "monthly_sd_pct": 5.021966296481519,
+            "annualized_spread_mean_sd_ratio": 0.41000263967950284,
+            "min_month_pct": -62.8325,
+            "max_month_pct": 17.46625
+          },
+          "0.0025": {
+            "n": 1087,
+            "monthly_mean_pct": 0.4670609731166309,
+            "monthly_sd_pct": 5.02388116206318,
+            "annualized_spread_mean_sd_ratio": 0.3220511431597405,
+            "min_month_pct": -62.907500000000006,
+            "max_month_pct": 17.39125
+          },
+          "0.005": {
+            "n": 1087,
+            "monthly_mean_pct": 0.25484973934375954,
+            "monthly_sd_pct": 5.028269349137311,
+            "annualized_spread_mean_sd_ratio": 0.1755724151550508,
+            "min_month_pct": -63.0325,
+            "max_month_pct": 17.26625
+          }
+        }
+      }
+    },
+    "pair_correlation": {
+      "1-0-1|6-1-1": {
+        "n": 1087,
+        "pearson": 0.13012061001301858
+      },
+      "1-0-1|12-1-1": {
+        "n": 1087,
+        "pearson": 0.15684265059860106
+      },
+      "6-1-1|12-1-1": {
+        "n": 1087,
+        "pearson": 0.8074078768552554
+      }
+    }
+  },
+  "fixed_subgroup_197001_201802": {
+    "summary": {
+      "1-0-1": {
+        "gross": {
+          "n": 578,
+          "monthly_mean_pct": 0.5956535947712418,
+          "monthly_sd_pct": 3.882672643538209,
+          "annualized_spread_mean_sd_ratio": 0.5314392350701308,
+          "min_month_pct": -16.595555555555553,
+          "max_month_pct": 14.92
+        },
+        "long_leg_mean_pct": 1.2193021914648212,
+        "short_underlying_mean_pct": 0.6236485966935793,
+        "target_L1_mean": 3.0784313725490193,
+        "cost_proxy": {
+          "0": {
+            "n": 578,
+            "monthly_mean_pct": 0.5956535947712418,
+            "monthly_sd_pct": 3.882672643538209,
+            "annualized_spread_mean_sd_ratio": 0.5314392350701308,
+            "min_month_pct": -16.595555555555553,
+            "max_month_pct": 14.92
+          },
+          "0.001": {
+            "n": 578,
+            "monthly_mean_pct": 0.2878104575163398,
+            "monthly_sd_pct": 3.8846394010243963,
+            "annualized_spread_mean_sd_ratio": 0.25665308097142153,
+            "min_month_pct": -16.795555555555552,
+            "max_month_pct": 14.608888888888888
+          },
+          "0.0025": {
+            "n": 578,
+            "monthly_mean_pct": -0.17395424836601306,
+            "monthly_sd_pct": 3.888761651380586,
+            "annualized_spread_mean_sd_ratio": -0.15495811951109087,
+            "min_month_pct": -17.095555555555553,
+            "max_month_pct": 14.142222222222223
+          },
+          "0.005": {
+            "n": 578,
+            "monthly_mean_pct": -0.9435620915032679,
+            "monthly_sd_pct": 3.898745750569552,
+            "annualized_spread_mean_sd_ratio": -0.8383708952248892,
+            "min_month_pct": -17.595555555555553,
+            "max_month_pct": 13.364444444444445
+          }
+        }
+      },
+      "6-1-1": {
+        "gross": {
+          "n": 578,
+          "monthly_mean_pct": 0.3968300653594771,
+          "monthly_sd_pct": 4.453755583184271,
+          "annualized_spread_mean_sd_ratio": 0.30865179839171925,
+          "min_month_pct": -32.32888888888889,
+          "max_month_pct": 19.995555555555555
+        },
+        "long_leg_mean_pct": 1.1370626682045366,
+        "short_underlying_mean_pct": 0.7402326028450595,
+        "target_L1_mean": 1.2629757785467128,
+        "cost_proxy": {
+          "0": {
+            "n": 578,
+            "monthly_mean_pct": 0.3968300653594771,
+            "monthly_sd_pct": 4.453755583184271,
+            "annualized_spread_mean_sd_ratio": 0.30865179839171925,
+            "min_month_pct": -32.32888888888889,
+            "max_month_pct": 19.995555555555555
+          },
+          "0.001": {
+            "n": 578,
+            "monthly_mean_pct": 0.2705324875048058,
+            "monthly_sd_pct": 4.4513905239201135,
+            "annualized_spread_mean_sd_ratio": 0.21053017520631512,
+            "min_month_pct": -32.39555555555555,
+            "max_month_pct": 19.92888888888889
+          },
+          "0.0025": {
+            "n": 578,
+            "monthly_mean_pct": 0.08108612072279892,
+            "monthly_sd_pct": 4.448651935505818,
+            "annualized_spread_mean_sd_ratio": 0.06314060210448114,
+            "min_month_pct": -32.495555555555555,
+            "max_month_pct": 19.828888888888887
+          },
+          "0.005": {
+            "n": 578,
+            "monthly_mean_pct": -0.23465782391387932,
+            "monthly_sd_pct": 4.446248992812957,
+            "annualized_spread_mean_sd_ratio": -0.1828234424429986,
+            "min_month_pct": -32.662222222222226,
+            "max_month_pct": 19.662222222222223
+          }
+        }
+      },
+      "12-1-1": {
+        "gross": {
+          "n": 578,
+          "monthly_mean_pct": 0.7268800461361015,
+          "monthly_sd_pct": 4.702033190624249,
+          "annualized_spread_mean_sd_ratio": 0.5355101165283741,
+          "min_month_pct": -34.209999999999994,
+          "max_month_pct": 17.087777777777777
+        },
+        "long_leg_mean_pct": 1.3061207227989233,
+        "short_underlying_mean_pct": 0.579240676662822,
+        "target_L1_mean": 0.845444059976932,
+        "cost_proxy": {
+          "0": {
+            "n": 578,
+            "monthly_mean_pct": 0.7268800461361015,
+            "monthly_sd_pct": 4.702033190624249,
+            "annualized_spread_mean_sd_ratio": 0.5355101165283741,
+            "min_month_pct": -34.209999999999994,
+            "max_month_pct": 17.087777777777777
+          },
+          "0.001": {
+            "n": 578,
+            "monthly_mean_pct": 0.6423356401384083,
+            "monthly_sd_pct": 4.705120391943673,
+            "annualized_spread_mean_sd_ratio": 0.4729137074311533,
+            "min_month_pct": -34.276666666666664,
+            "max_month_pct": 17.043333333333333
+          },
+          "0.0025": {
+            "n": 578,
+            "monthly_mean_pct": 0.5155190311418686,
+            "monthly_sd_pct": 4.7101899481415295,
+            "annualized_spread_mean_sd_ratio": 0.3791376415971108,
+            "min_month_pct": -34.37666666666666,
+            "max_month_pct": 16.976666666666667
+          },
+          "0.005": {
+            "n": 578,
+            "monthly_mean_pct": 0.3041580161476355,
+            "monthly_sd_pct": 4.719804921917013,
+            "annualized_spread_mean_sd_ratio": 0.22323682703525197,
+            "min_month_pct": -34.54333333333333,
+            "max_month_pct": 16.865555555555556
+          }
+        }
+      }
+    },
+    "pair_correlation": {
+      "1-0-1|6-1-1": {
+        "n": 578,
+        "pearson": 0.17261985019809817
+      },
+      "1-0-1|12-1-1": {
+        "n": 578,
+        "pearson": 0.19665352015321372
+      },
+      "6-1-1|12-1-1": {
+        "n": 578,
+        "pearson": 0.7813064715137061
+      }
+    }
+  },
+  "paper_table2_differences": {
+    "1-0-1": {
+      "mean_pct_diff": -0.22339134212409284,
+      "sd_pct_diff": -0.276029375460638
+    },
+    "6-1-1": {
+      "mean_pct_diff": -0.1259765664928958,
+      "sd_pct_diff": 0.6129705382988915
+    },
+    "12-1-1": {
+      "mean_pct_diff": -0.12072779311049786,
+      "sd_pct_diff": -0.009010687384437333
+    }
+  },
+  "source_gets": 1,
+  "real_orders": 0,
+  "actual_exit_code": 0,
+  "private_receipt_sha256": "a2b6feb7ff3de1728841d0ff619e965ffbd1d7c8a67151c56b98fd0454ec17f1",
+  "private_receipt_bytes": 13111,
+  "protocol_commit": "b435ade47a485c7591ae83bfa2537ba43cb36655",
+  "source_commit": "2bd374f6116364a73be00028fa7a0db4a82502db"
+}
