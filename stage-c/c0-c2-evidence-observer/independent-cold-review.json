@@ -1,0 +1,79 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_ACTUAL_READ_ONLY",
+  "candidate_commit": "ddca7c96309ddae479e587b55217f1a82bffa6f5",
+  "independent_script": {
+    "path": "independent-cold-review.py",
+    "sha256": "f93ca3e72921003d1c567bb8f972937b85d3e8dab4a961f746a823722d5cc490",
+    "bytes": 8158,
+    "invocation": "python3 -B - <isolated installation root> <fixed C2 display database> (script on stdin)",
+    "checks": 315,
+    "failures": 0,
+    "first_assessor_attempt": "At check 181 the independent assessor rounded an observation timestamp to nearest millisecond while the fixed receiver truncates milliseconds. Corrected the assessor to integer truncation; subsequent read-only audit passed 315/0. No candidate/installation/CLI/TTL/old lifecycle rerun, no database or venv write."
+  },
+  "actual": {
+    "wheel_sha256": "dcca5d210a1b980768dc3745cf457e0ba9176b6d2977a51a84283ec419690283",
+    "wheel_bytes": 12365,
+    "wheel_members": 10,
+    "wheel_record_and_installed_record_verified": true,
+    "installed_entrypoint_verified": true,
+    "runtime_dependencies": 0,
+    "candidate_source_sha256": {
+      "README.md": "dcd5814835ce320af898e86ea8b60d402c504857f240374d0daeda15b6445569",
+      "package/pyproject.toml": "0810ec35447450d7708b85f5b440761e5927d466ce524451e215b22bb680da1b",
+      "package/src/df_fr_c_observe_evidence/__init__.py": "14b77135bc073fdeb1237b9a9839a6a22ce02d1f71d7f9169b627836b195e7cb",
+      "package/src/df_fr_c_observe_evidence/c_profile.py": "7dfcdc6711ea695729e5864ee194ec07e9eaf2c2b87fd3e7dcfa7fd70e0d9546",
+      "package/src/df_fr_c_observe_evidence/entry.py": "a0ac49aa5eb3d9e3b0d19bcc1a67b698c4610b6430251183f0fa8c31a462edb6",
+      "package/src/df_fr_c_observe_evidence/source-pins.json": "51f84359cbfe50f8dfb2400038fd53094ef2c34dea1cf8c82ead326c77f81fe6",
+      "package/src/df_fr_c_observe_evidence/sync_contract.py": "8d0c8eaa32456bfb569d39496450749aa2665885414f49ffda70fdcc0b53d764",
+      "pre-main-protocol.json": "3f4fd95a10407f5edbdaf285f54572edd63a1f361675f3f776a14527f868ee90",
+      "test_installed.py": "07323321e0daf8d5dd520bf6d825f88d749c1cfb9c8097e6410eacaa2154607b"
+    },
+    "source_files_verified": 9,
+    "stdout_sha256": "26202ec6b5f45a2242e4022ce606d9889970abfd285f680eab92dafd964160e5",
+    "stdout_bytes": 8517,
+    "stderr_bytes": 0,
+    "author_checks": 19,
+    "process_receipts_verified": 9,
+    "exits": {
+      "0": 7,
+      "2": 2
+    },
+    "pip_cache_warnings_only": true
+  },
+  "receiver": {
+    "sha256_before_equals_after": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+    "integrity_and_two_table_lineage_verified": true,
+    "canonical_content_and_evidence_hashes_verified": true,
+    "history_revisions": 3,
+    "history_reopen_byte_identical": true,
+    "unknown_historical_reserve": [
+      78,
+      26,
+      0
+    ],
+    "pool_reserve": 78,
+    "pool_hold": "HOLD_EXTERNAL_UNKNOWN",
+    "current_status": "UNKNOWN",
+    "current_reason": "EXPIRED",
+    "current_rows": [],
+    "expired_source_age_ms": 1784244,
+    "expired_received_age_ms": 1784081,
+    "wrong_pin_and_missing_db_refused": true,
+    "source_fact_time": "UNKNOWN",
+    "source_currentness": "UNKNOWN"
+  },
+  "scope": {
+    "fixed_artificial_closed_evidence_only": true,
+    "not_replacement_of_old_C0_distribution": true,
+    "real_owner_identity_verified": false,
+    "live_service": false,
+    "actual_C5_feedback": "NOT_RUN",
+    "controls": "READ_ONLY",
+    "real_execution_authorized": false,
+    "real_funds": false,
+    "real_orders": 0,
+    "combined_account": false,
+    "no_new_candidate_execution": true,
+    "no_db_or_venv_write": true
+  }
+}
