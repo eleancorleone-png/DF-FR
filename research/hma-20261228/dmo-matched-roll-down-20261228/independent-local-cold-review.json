@@ -1,0 +1,78 @@
+{
+  "schema": "df-fr/independent-local-cold-review/v1",
+  "study": "DMO historical monthly matched YTM versus YTM plus slope feature",
+  "candidate_commit": "66315e5c71c3aaeb2874dc86497ea1c40ca4602a",
+  "actual_result_commit": "979f79d9b1db50fb5d1c0804eab9de8a1514d6a6",
+  "review_status": "PASS_SCOPED_INDEPENDENT_RECONSTRUCTION",
+  "scientific_status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "actual_cold_checks": 242209,
+  "mismatches": 0,
+  "source_identity": {
+    "capture_sha256": "884f74a79cb14259f85e2747290db65bbca46d79ebab5476f26bbe6ea56d08ea",
+    "compute_sha256": "c4d8869191e520868becb592aa06cdaa877fb40ddb9f45ce60066bb8daf84f5d",
+    "all_eight_preregistered_source_input_hashes_matched": true,
+    "independent_executed_inline_source": {
+      "bytes": 13452,
+      "sha256": "b3e10520e699002482d79027575c01ffd843df1eecccc9dd5f4b2b9e48180d6a",
+      "publication": "NOT_PUBLISHED_EXACT_SOURCE_CONTAINS_PRIVATE_LOCATION; no altered substitute is claimed to have executed"
+    }
+  },
+  "private_artifact_identity": {
+    "panel": {
+      "bytes": 113575,
+      "sha256": "dc75bb64247962c405738488c30439f78d67d9063ff4e20d16a6119b3991594f"
+    },
+    "aggregate": {
+      "bytes": 14724,
+      "sha256": "29683d425825dd919513887db5d2a887eebbbc64b28dd20da41d2b7bcf1237ce"
+    },
+    "receipt_identity_consistent": true,
+    "verification": "Whole-file exact hashes separately read and verified; independent reconstruction compares mathematical semantics, not independently regenerated identical serialized bytes."
+  },
+  "method": {
+    "execution": "Actual independent deterministic Python inline program, local authorized read-only cloud workspace; did not import or invoke candidate code or original driver",
+    "arithmetic": "Fraction exact rational math, alternative business-calendar bisect, independent half-up coupon accrual arithmetic, distinct greedy edge enumeration, independently derived hash pair tokens and random choices, comparison of all actual panel features and leg outcomes with absolute tolerance 1e-30",
+    "statistics": "Independent statistics.mean and 2,000 circular six-month common-calendar block resamples with fixed seed 28062016. Four cost scenarios and four arms, mean/worst-month/negative-month counts, paired mean difference and confidence interval, duration contrast, month completeness and coverage/reversal counts; float comparison absolute 2e-12/relative 2e-10",
+    "checks": "Eight pinned inputs, two candidate hashes, calendar and ex-date bound, D1A initial 69 identities/38 conventional/33 admitted/5 irregular first coupons, initial snapshot 241 quotes, four years each 253 official business dates, date/identity uniqueness, maturity buffer, original matching and nearest same-signal slopes, canonical pair/random locks, both-leg endpoint and coupon arithmetic, same coverage and all-arm whole-month omission, costs and primary decision"
+  },
+  "counts": {
+    "planned_months": 46,
+    "original_pairs": 242,
+    "double_slope_pairs": 183,
+    "complete_months": 43,
+    "complete_pairs": 174,
+    "complete_changed_pairs": 58,
+    "complete_changed_months": 37,
+    "signal_changed_pairs": 61,
+    "score_ties": 0,
+    "paid_coupon_events": 6,
+    "receivable_coupon_events": 55
+  },
+  "primary": {
+    "one_way_cost_bp": 5,
+    "feature_coverage": 0.756198347107438,
+    "changed_pair_fraction": 0.3333333333333333,
+    "mean_roll_minus_yield": -0.00007700780331794059,
+    "paired_block_interval": [
+      -0.0001643472799586612,
+      -1.707206488106464e-7
+    ],
+    "required_material_mean": 0.0005,
+    "interpretation": "Coverage and identifiable-feature gates passed; incremental mean does not meet material threshold and lower confidence bound is not positive. Negative scoped outcome, not a coverage HOLD."
+  },
+  "limitations": [
+    "Previously exposed historical UK DMO reference-ticket observations; not untouched OOS or prospective evidence.",
+    "Nearest-maturity reference-yield slope is a first-order descriptive feature, not actual zero-coupon carry, financing, executable quotes, or realized economics.",
+    "No claim of population-wide inference, future profit, strategy qualification, or production capability.",
+    "Alternative parser operates on the exact historical source scope; no new sources or broader contract coverage established.",
+    "No raw rows, identifiers, private paths or monthly economic returns published. No frozen samples, new GETs, real accounts, order, funds, or trade activity."
+  ],
+  "effects": {
+    "source_gets": 0,
+    "original_artifact_mutations": 0,
+    "candidate_reexecutions": 0,
+    "raw_rows_public": 0,
+    "formal_qualification": false,
+    "real_orders": 0
+  }
+}
