@@ -1,0 +1,40 @@
+{
+  "schema": "DF_FR_EBR03_OSAP_FED_2021_PUBLISHED_FACTOR_DESCRIPTIVE_V1",
+  "status": "PRE_DATA_FROZEN",
+  "source": {
+    "publication": "Chen/Zimmermann Federal Reserve FEDS 2021-037 June 2021 fixed separate publisher attachment, not HF 2024 inaccessible artifact; old named publication exact 2021 release",
+    "url": "https://www.federalreserve.gov/econres/feds/files/PredictorLSretWide-feds-2021037.csv",
+    "metadata_page": "https://www.federalreserve.gov/econres/feds/open-source-cross-sectional-asset-pricing.htm",
+    "dictionary": "https://www.federalreserve.gov/econres/feds/files/data-dictionary-feds-2021037.pdf",
+    "paper": "https://www.federalreserve.gov/econres/feds/files/2021-037pap.pdf",
+    "project_author_data_permission": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/blob/main/README.md",
+    "metadata_head": {
+      "status": 200,
+      "modified": "Wed, 23 Jun 2021 14:37:14 GMT",
+      "length": 3055917,
+      "etag": "\"34e53b423d68d71:0\""
+    },
+    "allowed": "published author aggregate returns, noncommercial scholarly description; no CRSP access, no raw redistribution, no model training or trade. exact standalone 2021 old publisher publication; do not retry HF2024 denied route",
+    "check": "one GET only exact URL, require HTTP200 same last-modified/length/ETag (if unavailable HOLD before scoring), no redirect to unrelated host. 2021 file date <= 20210623, never target timeframe. Private no raw upload."
+  },
+  "mechanisms": [
+    {
+      "field": "BMdec",
+      "definition": "December book-to-market Fama French 1992"
+    },
+    {
+      "field": "Mom12m",
+      "definition": "12-month momentum Jegadeesh Titman 1993"
+    },
+    {
+      "field": "GP",
+      "definition": "gross profits to assets Novy-Marx 2013"
+    }
+  ],
+  "method": "fixed author-signed long-short monthly aggregation; common 200001–201912, two predeclared calendar subwindows 200001–201312 and 201401–201912. Calendar windows not cause test, no selection. Report individual means, sd, positive fraction, sample t under naive IID explicitly descriptive only, 12mo circular block CI 2000 seeded common draw, fixed equally-weighted arithmetic mix, pair correlations and common coverage. No imputation, any missing common month HOLD for prespecified comparison, if missing state metadata only. No annualization, no market qualification, no formula reproduction. Raw returns not printed. Wide data current author documentation percent; exact 2021 federal dictionary does not explicitly state unit, hence retain native units and *only conditional* 0,0.10,0.25,0.50 native deductions if native unit percent; not actual turnover, slippage, or execution. No selection by outcomes. Placebo group not included in Fed 205 file; no fake null.",
+  "predeclared_seeds": [
+    2026122803,
+    2026122804
+  ],
+  "cutoff": "Old dataset FEDS 2021 immutable availability is based on official HEAD; not true PIT, no previously unexposed formal OOS."
+}
