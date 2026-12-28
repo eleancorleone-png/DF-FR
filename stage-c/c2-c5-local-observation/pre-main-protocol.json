@@ -1,0 +1,87 @@
+{
+  "schema": "DF-FR.C2.C5_R1_LOCAL_HISTORICAL_OBSERVATION_PREMAIN.v1",
+  "status": "PREPARED_NOT_RUN",
+  "base_ref": "f51d1c4b621f74cae3fece9be8aa6d209a5a872d",
+  "actual_C5_receipt": {
+    "path": "stage-c/c5-r1-economic-feedback/actual-engineering-acceptance.json",
+    "blob": "a027b83e6ced324488c36b273308268648162764"
+  },
+  "actual_C5_independent": {
+    "path": "stage-c/c5-r1-economic-feedback/independent-cold-review.json",
+    "blob": "aee4c6900add4348b40c8ebf56f495d39d5b9094"
+  },
+  "source": {
+    "fixed_projector": {
+      "path": "stage-c/c5-r1-economic-feedback/c5_acceptance.py",
+      "ref": "83896ba03a9a1fcbc34f1c07ace30e96af3d904b",
+      "blob": "ca9842620d5fe575d6bbb2f7db4b3565c678bef8",
+      "sha256": "de7caf82c53c72bd9f56a43d982d9823b745c810c80262f3d8ae6313342b3127"
+    },
+    "fixed_unmodified_sync": {
+      "path": "stage-c/observation-persistence/sync_contract.py",
+      "ref": "f51d1c4b621f74cae3fece9be8aa6d209a5a872d",
+      "blob": "1e9b7931a9341ce88843baac61d970547d79a879",
+      "sha256": "c338f6eef856a68068d06252f3e1edc207879a6877c99904f430a118b3dca8be",
+      "materialization": "Place exact existing file alongside candidate files; do not patch, copy into production, or replace old profile."
+    },
+    "source_pins_file": "source-pins.json",
+    "source_pins_sha256": "51f84359cbfe50f8dfb2400038fd53094ef2c34dea1cf8c82ead326c77f81fe6",
+    "source_pins_from": "C5 exact actual-process-receipts.json fixed project_ result lines; only safe artificial summary/evidence/DB/profile pins, no private locations or data."
+  },
+  "candidate_files": {
+    "c_profile.py": {
+      "bytes": 4215,
+      "sha256": "000ea19630e96f684780b96908af14b5d422d38978768d141057c3d1612d3603"
+    },
+    "c5-readview.mjs": {
+      "bytes": 5623,
+      "sha256": "992d8a93fc88197e10f902556f4ba4a769df88f8aee065d4f332e3178ad96fff"
+    },
+    "c2_trial.py": {
+      "bytes": 11448,
+      "sha256": "a5a6db70d6952047fe6f3bf3b3e03640fadc0bb525ed9defd5b0b18a5ceb696d"
+    },
+    "source-pins.json": {
+      "bytes": 5946,
+      "sha256": "51f84359cbfe50f8dfb2400038fd53094ef2c34dea1cf8c82ead326c77f81fe6"
+    }
+  },
+  "execution": "One ordinary approved cloud trial after source freeze/independent review. Python3 stdlib SQLite plus existing Node (no installation/network). New ABSENT private workdir 0700, and existing exact C5 private root & fixed projector path supplied explicitly. Command: python3 -B c2_trial.py run --workdir NEW_ABSENT_PRIVATE_DIR --c5-root EXISTING_C5_ACTUAL_ROOT --c5-projector FIXED_C5_ACCEPTANCE_PY. No old lifecycle or science or C5 run/consume/step calls, only six actual separate-process C5 project reads (pool-final and one selected unknown historical state in each of 3 revisions). Preserve private raw synthetic outputs and call receipts. Actual TTL wait at most61s; no daemon.",
+  "sequence": [
+    {
+      "revision": 1,
+      "unknown": "unknown-waiting",
+      "reserve": 78,
+      "remaining": 3,
+      "phase": "UNKNOWN_CANCEL",
+      "state": "HOLD",
+      "pool_always": "HOLD_EXTERNAL_UNKNOWN; reserve78"
+    },
+    {
+      "revision": 2,
+      "unknown": "unknown-postcommit",
+      "reserve": 26,
+      "remaining": 1,
+      "phase": "PARTIAL_UNKNOWN_REMAINDER",
+      "state": "HOLD",
+      "pool_always": "HOLD_EXTERNAL_UNKNOWN; reserve78"
+    },
+    {
+      "revision": 3,
+      "unknown": "unknown-final",
+      "reserve": 0,
+      "remaining": 0,
+      "phase": "CONFIRMED_CANCELLED_REMAINDER",
+      "state": "OBSERVED_SCOPED, no authority",
+      "pool_always": "HOLD_EXTERNAL_UNKNOWN; reserve78"
+    }
+  ],
+  "semantics": "Historical selection progression only, not new economic event or true source freshness. Closed DB byte and evidence pins verified against f51 C5 originals, immutable evidence and per-read observer timestamps separately; source read timestamp earliest actual independent read of the pair, fact time/currentness/producer liveness remain UNKNOWN. Source profile version/lineage explicit, same C_LOCAL_OBSERVATION_ONLY origin for unmodified sync existing import dispatch, separate isolated c_profile.py with new contract+lineage. Original two display tables and transactional insert-only sequential receiver used unchanged. Node readview is an isolated local adapter preserving existing row vocabulary, no new HTML/Site or actual Owner auth; no cross-partition combined accounts.",
+  "controls": [
+    "Each of 3 actual records through separate process and fresh receiver view+Node render; compare exact unknown reserve78/26/0 and constant pool unresolved/78, separate pins and no real authority.",
+    "Exact original envelope replay no refresh/no DB mutation; changed observer timestamp at same revision is explicitly synthetic negative control, rejected VERSION_CONFLICT_NO_CHANGE; wrong-source envelope rejected before mutation and wrong identity injected into local reader returns UNKNOWN rows[].",
+    "Disconnected local view clears rows, retains old stored evidence; real wall-clock wait until earliest source read >60s then independent view returns EXPIRED and Node clears rows; no fabricated future currentness.",
+    "Three history rows and original two table names; actual receiver integrity and stable SHA during read/negative controls; exact four original C5 DB SHA before/after and original projector SHA. No write to C5 source, no raw source transfer or old receipt rewrite."
+  ],
+  "limits": "No real markets, venue, account, balance, funds, actual execution feedback, trade or controls. No public endpoint, host authority, live daemon/source/SLA, actual Owner auth, phone/desktop UI, new package/fees, PRD/frozen changes. This is local read-side historical C5 integration, not formal C2 or C5 real feedback/production/C acceptance. Unknown/late actual economic semantics from fixed source remain untouched. Stop on unexpected failure, no retry or reconfiguration."
+}
