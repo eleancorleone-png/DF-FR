@@ -639,6 +639,13 @@
       "evidence_file": "experiments/inverse-r19-factor-matched-20261228/evidence-delta.json",
       "evidence_sha256": "b6f14f2c353448cca6fdda53ac3bf34e7a13135a5099b9ccfbc9e9ff3e248178",
       "result_commit": "b1593d59709fa1150da5bc2f292ff413c22a8149"
+    },
+    {
+      "asset_file": "experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl",
+      "asset_sha256": "68c3b62578d53e0bb29b097bfd8046f60ffdd7843fb2379c89ab699041580b13",
+      "evidence_file": "experiments/r20-ebr-r-annual-risk-budget-20261228/evidence-delta.json",
+      "evidence_sha256": "2a9bc922a4d6c3db2c317195df7490cbdd96c536bc7f264d63f7d744ee2f7ffe",
+      "result_commit": "d4811c4acb57b0658ac9050b36a767a78d182290"
     }
   ],
   "limits": [

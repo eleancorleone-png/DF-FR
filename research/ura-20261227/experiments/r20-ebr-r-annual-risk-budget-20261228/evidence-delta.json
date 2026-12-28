@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "R20-THREE-SLEEVE-ANNUAL-ERC-20261228",
+  "base_assets": [
+    "URA-PL04-1",
+    "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+    "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1"
+  ],
+  "new_asset_id": "URA-R20-EBR-R-ANNUAL-RISK-BUDGET-TRANSFER-20261228-1",
+  "new_source_result_ref": "git:blob:a16c325d7ebb045394cf557bf1f1b24943ab7a9c",
+  "raw_result_sha256": "e6127d87f7301e0ea748e9f458094a6140384baef18b90d86710b10484b1e068",
+  "result_commit": "d4811c4acb57b0658ac9050b36a767a78d182290",
+  "disposition": "R20/EBR-R独立成熟风险预算方法年度迁移：1975–2025作者已获研究用历史股权含股息、10年国债参考TR、Gold*年价收益代理，1991–2025 35评价年，各期15年t−16..t−2估计协方差。等权、IVOL、Maillard–Roncalli–Teiletche ERC三臂，0/10/25/50bp假设真实目标漂移L1费，固定主ERC−IVOL，复用PL04已验证log barrier数学与Faber step；无DGU重演/新依赖。20合成控；35年SPD及coordinate ERC全部通过,max relative RC残差9.94624e−10/29 sweeps。唯一实际0.1049s exit0，5pin不变、0新GET；独立35 Newton最大6步/relative residual3.78847e−12，420精确路径/12区间、232字段0超出abs2e−9/rel1e−8容差,max abs6.77549e−10，非逐字浮点相同。25bp 主年净log差+1.4861bp低于50bp且CI[−33.3036,+37.3331]跨0，毛+1.7981/费−.3120bp，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。ERC和IVOL相对等权净−28.03/−29.52bp且区间跨0；年净波动ERC8.390/IVOL8.404/等权8.657%，年末DD−14.87/−13.16/−11.80%，年L1 .13790/.12543/.11395。事前ERC风险贡献三等份不等于真实实现贡献；样本实际Cov(w_i r_i,gross)/Var(gross) ERC35.01/31.81/33.18%、IVOL33.96/30.86/35.18%、等权40.14/13.39/46.46%，较均衡并未证明净经济增量。可复用估计风险预算证书和独立实际归因函数，将风险目标与净经济目标分开，不在同历史上继续优化或设资格门控。",
+  "retained_gaps": [
+    "非原论文日/月度完整历史复现，仅作者后来版本三袖年度配置方法迁移；Gold*脚注、底层原系列方法/权利/原vintage、国债构造、金价交易及存储成本未知，作者授权仅研究署名/不转售，原件私有。没有实际成本/成交、真实风险等价/可交易性、独立样本外或ESA。",
+    "估计RC相等是优化定义和数值证据，不是经济优势，后验协方差归因使实际样本贡献可不等（或负），非独立风险估计/同风险比较。固定35年依赖，CI描述性；主增量无支持不代表ERC无任何金融用途，勿从样本收益直接建议投资。",
+    "独立Newton结果在事前明确容差内吻合，迭代次数和数值残差仅核边界不要求同求解器，也不冒称独立市场的实证。纯研究函数实际隔离运行，非生产Worker部署或新增门槛；不追加参数、市场或风险费搜索。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:f5fd34c12b6fe4d02f090b776810deb863790efa",
+  "new_asset_content_hash": "96281eddfac7f3851c5d678020e86da99a9da07397c1eaacc02b5260448b33aa"
+}
