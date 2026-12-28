@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "F06-USMPD-EVENT-TIMING",
+  "base_assets": [
+    "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1"
+  ],
+  "new_asset_id": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+  "new_source_result_ref": "git:blob:4d335dcd3793619e8ab4f9a5658156d91c4b4796",
+  "raw_result_sha256": "7fddbd5d5ebbcaab01e2541d29640e914d28296a03622ad61782ee456e205500",
+  "result_commit": "eb5f79611ded2cb24a1cc3f3460871b962935bf6",
+  "disposition": "F06新真实经济信息：SF Fed公开USMPD研究衍生事件源唯一GET200，281日期至2026-12-09，固定MP2原始下一次政策预期变动（pp）及同窗口SP500价格反应，不用全样本PCA。210开发月仅覆盖/即时诊断、120评价月，前一完整Eastern月事件sign锁定目标后读取旧FF3，NO_RECORDED_EVENT/真实ZERO/REFUSE各自保存（中性权重不等数据补零）。实际一次.1455s exit0，评价36NEG/28POS/14ZERO/39无记录/3拒绝；即时scheduled关联斜率开发−5.1992、评价−16.0659%/pp（140/79对），非因果或可执行收益。25bp滞后动态−静态年净−197.7062bp，95% CI[-296.05,-107.27]bp，毛log−101.287bp、额外费用−96.419bp；零费用仍负，反向和同active mask随机在25bp净近零且区间跨0，不后验反选。L1 4.1797对.3256，风险不等价。独立7533/0，20路径12区间24端点，Fee/Cov核验，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。RCA独立指出原状态与锁哈希未丢失、旧合成RunSpec拒绝不同合同正确，无新增适配；复用已有receipt和明确reason/mask。直接区分瞬时市场机制与延迟可用经济优势，不能把已被报价吸收的关联视为策略机会。",
+  "retained_gaps": [
+    "USMPD研究衍生数据公开并限定非商业私有使用；LSEG底层tick无授权、原始数据不分发；晚发布数据库历史首发时点未知、历史暴露非独立OOS。",
+    "即时SP500是价格窗口收益，不是可实现总收益；MP2同事件关联不能证明因果、可交易或次月方向，NO_RECORDED_EVENT不是实际所有事件缺失证明。",
+    "外层月度L1及RF参考收益代理不含底层交易摩擦、风险不等价；固定候选不证明搜索增量，无反向选择/实时交易/资格或PRD冻结改变。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:ff7ebfed8a5950d1cc6eac8d7fcbfcefaed70799",
+  "new_asset_content_hash": "bd830e905df849dc875b9ad0266ca020c3a4a363e0704a75f5da1eb9e7ab8b54"
+}

@@ -702,6 +702,13 @@
       "evidence_file": "experiments/fusion-f05-long-reversal-risk-20261228/evidence-delta.json",
       "evidence_sha256": "cc43cb696d43ce36177722acbaa88898a54ded0468d0bf57ada4f9dd93b84b40",
       "result_commit": "70ce34cf6fa441f20ad363d19fb2db5beac9b87e"
+    },
+    {
+      "asset_file": "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
+      "asset_sha256": "59421bd8135fd8251924c211c8b3892980f9a5fa022a90dc985e1e701370fc20",
+      "evidence_file": "experiments/fusion-f06-policy-event-timing-20261228/evidence-delta.json",
+      "evidence_sha256": "48771934f2dd9acb74048427944dce3c07878afb12dda4a3f06607d5a1e1c30b",
+      "result_commit": "eb5f79611ded2cb24a1cc3f3460871b962935bf6"
     }
   ],
   "limits": [
