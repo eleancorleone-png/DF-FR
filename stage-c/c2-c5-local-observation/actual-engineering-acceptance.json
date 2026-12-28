@@ -1,0 +1,85 @@
+{
+  "schema": "DF-FR.C2.C5_R1.LOCAL_OBSERVATION_ACTUAL_ACCEPTANCE.v1",
+  "status": "PASS_SCOPED_NEW_C2_C5_LOCAL_HISTORICAL_READ_ONLY",
+  "fixed_candidate": "6968480a7d9ccf118b29e64f0cdb0480425701bc",
+  "c5_fixed_actual": "f51d1c4b621f74cae3fece9be8aa6d209a5a872d",
+  "actual": {
+    "executions": 1,
+    "exit": 0,
+    "child_processes": 23,
+    "exits": {
+      "0": 22,
+      "2": 1
+    },
+    "check_count": 37,
+    "source_project_calls": 6,
+    "history_revisions": 3,
+    "existing_double_table_receiver": true,
+    "actual_expiry_wait_seconds": 59.249,
+    "elapsed_seconds": 61.47594224699998,
+    "unknown_historical_reserve": [
+      78,
+      26,
+      0
+    ],
+    "pool_external_hold_reserve": [
+      78,
+      78,
+      78
+    ],
+    "old_c5_source_hashes_unchanged": true,
+    "source_db_pins": {
+      "pool-final": "de03da5cc636b913703f2e93f879c4ebe8953e0be9185f7d6642fa42907fe0a9",
+      "unknown-final": "a9492038d438fce0065fbbb37c90cf1ce845081a3ca1927366138477268e39b3",
+      "unknown-postcommit": "a6356cb212f838578ad30fee3ad9b4865f469babc22fd0d0428f070b16add983",
+      "unknown-waiting": "a46083ac981b4d345e096c583a4b62053e414841f2f81f452e868403da796d60"
+    },
+    "closed_receiver_sha256": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+    "stdout_bytes": 18532,
+    "stdout_sha256": "258ce5b653a296e9eb93a63bb50b0f592216f59ad19ddef6a8b506d78bed2636",
+    "stderr_bytes": 0
+  },
+  "independent_cold": {
+    "fixed_commit": "eb6d387cfbd8c2c0f0b87fcf39fe56e37e5bf085",
+    "blob": "df473ff8ffbbc6c06d31ca9ca17259a44880ac61",
+    "checks": 410,
+    "discrepancies": 0,
+    "source_exact": true,
+    "observed_expired_age_ms": 60115,
+    "observed_fresh_ages_ms": [
+      287,
+      249,
+      237
+    ],
+    "no_lifecycle_or_ttl_rerun": true
+  },
+  "custody": {
+    "private_user_library_backup_verified": true,
+    "private_exact_version_re_materialized": true,
+    "archive_bytes": 102527,
+    "archive_sha256": "0541196f459f9327add79b7771c5a30cfbbe2bc22b2c891eb8309f2551dd9a89",
+    "manifest_sha256": "938fc9acc33b91c1095caab0c78b1c7f62d96b34af0129c3a66cd3a411439263",
+    "members": 87,
+    "individual_original_files_exact": 86,
+    "receiver_db_exact": 1,
+    "originals_unchanged": true,
+    "private_location_or_library_id_public": false
+  },
+  "scope": {
+    "source_fact_time": "UNKNOWN",
+    "source_currentness": "UNKNOWN",
+    "real_orders": 0,
+    "real_funds": false,
+    "execution_authorized": false,
+    "actual_C5_feedback": "NOT_RUN",
+    "owner_identity_verified": false,
+    "live_service": false,
+    "controls": "READ_ONLY",
+    "formal_C2_acceptance": "NOT_ESTABLISHED",
+    "formal_stage_C": "NOT_ACCEPTED"
+  },
+  "limits": [
+    "New locally observed historical/artificial C5 selections are not a running source or report of new economic activity; no aggregate accounts, current risk release, actual authentication, real control, hosted Site or device UI validation.",
+    "Reuse existing receiver and reference vocabulary through separate isolated fixed profile, no deployment or new persistent service. Source ages distinguish observation from real facts."
+  ]
+}
