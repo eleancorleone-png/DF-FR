@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_HISTORICAL_DESCRIPTIVE_NO_RELIABLE_CADENCE_GAIN",
+  "pre_run": {
+    "source_sha256": "6b457caeecd987f1c8a0410207df30bfaeca21f5bcbb3372a520fa6a451bb57f",
+    "protocol_sha256": "0b70872fec78ee90d2214da653e0e24e8c132f036ed2cf23415ce775711f7bc8",
+    "binding": "Fixed in tool memory with both hashes transmitted to root before control and one main execution; not pre-run GitHub commit."
+  },
+  "control": {
+    "actual": {
+      "checks": 6,
+      "raw_reads": 0
+    },
+    "exit_code": 0
+  },
+  "main": {
+    "exit": 0,
+    "actual_runs": 1,
+    "resource": {
+      "cpu_sec": 0.9567597059999999,
+      "rss_kib": 29056,
+      "wall_sec": 0.9568469660000574
+    },
+    "source_identity": "Strict loader SHA and bytes, source matched; existing private source only; no GET",
+    "result_capture": "Executor JSON line retained, normalized trailing LF."
+  },
+  "audit": {
+    "runtime": "V8 JS in-memory",
+    "checks": 192,
+    "violations": [],
+    "scope": "Aggregate counts, runs, gross arithmetic, conditional L1 fees, net arithmetic, pair mean differences, interval finite/order; not bootstrap quantile recomputation or monthly lookback reconstruction.",
+    "audit_cli": "Standalone wrapper of original executed body; CLI not separately executed."
+  },
+  "privacy": "No raw or private location/selection sequence public, no frozen sample, real funds, orders, or formal OOS."
+}
