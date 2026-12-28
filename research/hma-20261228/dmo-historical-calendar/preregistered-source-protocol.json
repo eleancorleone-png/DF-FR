@@ -1,0 +1,26 @@
+{
+  "study": "DMO calendar prerequisite only",
+  "source_catalogue": "https://www.dmo.gov.uk/publications/gilt-market/formulae-and-examples/",
+  "source": "https://www.dmo.gov.uk/media/3lgd2zqc/ukbankholidays-nov23a.xls",
+  "license": {
+    "owner": "UK Debt Management Office; official dmo.gov.uk host, Crown copyright; Open Government Licence except where stated otherwise; retain source privately and attribute DMO",
+    "terms": "https://www.dmo.gov.uk/terms-of-use/",
+    "scope": "No market observations; only calendar dates needed for current study. Do not infer first publication/version of historical dates or redistribute original workbook."
+  },
+  "head_actual": {
+    "http": 200,
+    "content_type": "application/vnd.ms-excel",
+    "bytes": 57344,
+    "last_modified": "Tue, 28 Nov 2023 13:14:12 GMT",
+    "etag": "\"1da21fcc74c8a00\"",
+    "redirect": false,
+    "body_gets": 0,
+    "source_catalogue_size": "56KB; official DMO title UK Bank Holiday series",
+    "xlrd_import_available": true,
+    "schema": "UNKNOWN until local workbook read; HEAD only, no historical values read."
+  },
+  "acquisition": "One ordinary official HTTPS GET exact URL after this pre-registration. No redirects, no repeats, status200, exact HEAD content-length/type/Last-Modified/ETag and 57344-byte OLE XLS magic; cap 57344; mismatch or denial HOLD. Save bytes to authorized private exclusive directory mode0600 and compute SHA256; no raw source transferred to assistant/public repo. If private custody unavailable do not GET.",
+  "parsing": "Use existing xlrd local read-only, not new dependencies. Identify workbook sheet and explicit labelled holiday date column(s); precision dates must be exact Excel date cells or documented unambiguous complete date text. First inspect structure/header-only; then on same fixed bytes parse only calendar date identity to select 2013-01-01..2016-12-31 inclusive plus January 2017 necessary post-ex payment/settlement boundary; no export or analysis of other years. Distinguish UK/London market holidays from other jurisdictions if labelled; reject unsupported ambiguity, duplicate or missing calendar regions, unclear date labels, unresolved weekend substitutions. Do not infer holidays from missing raw price rows, no forward fill or externally guessed dates. Validate date range, unique sorted dates, weekday/substitution semantics, per-year counts, known required year coverage; retain schema/aggregate only, actual date calendar may be privately stored for verified consumer. If calendar data cannot be bound to DMO UK business days HOLD; no alternate source or second request.",
+  "consumer": "Historical D3B rules identify UK business days and point to this DMO calendar. Historical 2005 formulae https://www.dmo.gov.uk/media/1sljygul/yldeqns.pdf use nominal quasi coupon dates (no bump) and actual/actual; GEMMA https://www.dmo.gov.uk/media/qf1domtl/gemref.pdf uses next business day settlement mark. 2009 issuer guide https://www.dmo.gov.uk/media/rtciokiu/mb250609.pdf p20 and DMO FAQ https://www.dmo.gov.uk/help/faqs/ specify seven business days for conventional ex-date, actual payment normally rolls next business day. Registered holder at close of ex-date gets coupon; settlement on ex date included in buyer entitlement; later exit before payment retained receivable. Verify initial D1A observed ex dates against calendar reconstruction before using any theoretical future ex dates; mismatch scope HOLD. No return, valuation, strategy, real eligibility, orders or trading rights in this calendar study.",
+  "known_unknown": "Official calendar file Last-Modified2023 is later than study dates; historical first availability, corrections, true payment/settlement, executable quotes not established. Exact calendar schema and dated observations not yet accessed. Existing four private price XLS and 33 verified conventional contracts remain unchanged; no price input read."
+}
