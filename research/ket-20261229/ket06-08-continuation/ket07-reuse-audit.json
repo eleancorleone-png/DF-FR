@@ -1,0 +1,97 @@
+{
+  "status": "STOP_DUPLICATE_ENGINEERING_SCOPED_EXISTING",
+  "scope": "KET07/08 qualitative read-only audit of actual fixed synthetic maturity/identity and repeat execution evidence; no new run, no generalized scientific selection claim",
+  "fixed_runtime": {
+    "commit": "99fe6ac4eeef7e9f6565f4d0bfa6c943e3aea22c",
+    "directory": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/",
+    "files": {
+      "research_catalog.py": "41bc2f21306fd4a8f8e4abf4e6869a20eb435381",
+      "task_store.py": "e2bc65e2af64b7cc683e71a43f87ce7d9c27708b",
+      "catalog_feedback_child_binding.py": "b93d35833c79defeee8502073ec855fe138282fe",
+      "catalog_feedback_child_family.py": "26d183137b5b4d0596551363de4d8cfc413dd498"
+    }
+  },
+  "evidence": [
+    {
+      "commit": "4b4443ec96b3631dd73d91b1bd3f8bf32e18fe4a",
+      "path": "research/parallel-20261227/runtime-0.5.7-feedback/execute-summary.json",
+      "blob": "8108250acfe4436c1f92c264cddeef649d037ebe",
+      "actual": {
+        "proposal_slots": 72,
+        "scoring_calls": 36,
+        "mature_events": 6,
+        "missing_events": 2,
+        "immature_events": 4,
+        "first_attempted": 1,
+        "repeat_attempted": 0
+      }
+    },
+    {
+      "commit": "f619dbb60c0631a5fee70dc5a08e40cbeebd0571",
+      "path": "research/parallel-20261227/feedback-continuation/feedback-continuation-actual-receipt.json",
+      "blob": "4d592cd16fb2bc63bed8394086ec1bb377301d04",
+      "actual": {
+        "parent_task": "b475816115154a10ca3449aceb69e60a820280f042b9abf7c56895b52794b010",
+        "parent_receipt": "2ff8bf30e8703a2be5c5e0e8d214fe883edc00e1bb2a464cdd8f5fea4f710213",
+        "state_fingerprint": "16fc85ae6ccac0ca8d9d88e3525519afd4cfc5046e9120fa2aeb1ba0d79c9298",
+        "prior_applied": 6,
+        "unobserved": 6,
+        "cutoff": 5,
+        "planned_next": 6,
+        "tests": 7,
+        "new_scores": 0
+      }
+    },
+    {
+      "commit": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+      "path": "research/parallel-20261227/runtime-0.5.9-feedback-child/execute-summary.json",
+      "blob": "a3a386d7d9d8a271a5708e83d57f68497faee1b8",
+      "actual": {
+        "child_task": "31c794286f1f6b97a123038a411238669e572bac07a0ddf9d4e8524cf572f885",
+        "child_receipt": "5589b05fb96836a334f7ce7194a1a3f49686da2eaee1449440c76faa67007276",
+        "logical_step": 6,
+        "mature_origin": 4,
+        "new_mature_events": 2,
+        "scoring_calls": 12,
+        "candidate_rows": 864,
+        "new_proposals_unscored": 12,
+        "remaining_unobserved": 4,
+        "old_reapplied": 0,
+        "first_attempted": 1,
+        "repeat_attempted": 0,
+        "old_rows_exact": true,
+        "reopen_exact": true
+      }
+    },
+    {
+      "commit": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+      "path": "research/parallel-20261227/runtime-0.5.9-feedback-child/cold-audit.json",
+      "blob": "544d55518e67bd3750e869c06fc38b8bfdfb3cc0",
+      "actual": {
+        "prior_identities": 6,
+        "old_reapplied": 0,
+        "common_candidate_error_counts_equal": 5,
+        "decimal_posterior": "exact",
+        "repeat_worker_attempted": 0,
+        "tests": 7
+      }
+    },
+    {
+      "commit": "496ce6edca88a23c056e0d165d429c9e9e97d6ee",
+      "path": "vision/side-tracks/DF-FR-OWNER-PARALLEL-AUTHORIZATION-20261227.md",
+      "blob": "adae5c1008f570197e1fdfe91b1bc4142e6019a9",
+      "actual": {
+        "same_AST_across_new_context": true,
+        "distinct_scene_digests": 18,
+        "old_score_input": false,
+        "explicit_dormancy_resurrection": false
+      }
+    }
+  ],
+  "decision": "Reuse exact completed receipt and state for identical profile. Newly matured fixed source may proceed through existing parent binding and TaskStore; prior evidence not applied twice; changed scope/scene is not automatically excluded by old result. Existing KET04 authenticates the bounded trusted decision lock before capture. No additional orchestration necessary for declared cases. General new hypothesis selection and real financial availability remain UNKNOWN; no new case justified before qualified distinct source.",
+  "new_db": 0,
+  "new_worker": 0,
+  "new_scoring": 0,
+  "new_data": 0,
+  "real_orders": 0
+}
