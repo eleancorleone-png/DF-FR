@@ -1,0 +1,41 @@
+{
+  "study": "DMO historical contract identity preflight only",
+  "prior_price_archive": "37f65733cc51f47e4905fb157b479904844f4ae5",
+  "date_requested": "02/01/2013",
+  "date_expected": "2013-01-02",
+  "source": {
+    "form": "https://www.dmo.gov.uk/data/pdfdatareport?reportCode=D1A",
+    "catalogue": "https://dmo.gov.uk/data/gilt-market/gilts-in-issue/",
+    "terms": "https://www.dmo.gov.uk/terms-of-use/",
+    "license": "DMO Crown copyright Open Government Licence unless specific contrary terms or third-party rights; private source retention only, publish aggregate and provenance.",
+    "actual_form_metadata": {
+      "http": 200,
+      "bytes": 46083,
+      "sha256": "4a23f6ced6d8c17dff1b1e90bdd9bf73255c22b69839627d2d005acf266558e5",
+      "id": "pdfDataReport",
+      "action": null,
+      "method": null,
+      "date_name": "COBDate",
+      "date_format": "dd/mm/yyyy",
+      "export_choices": [
+        "PDF",
+        "Excel",
+        "Word"
+      ],
+      "excel_handler": "GenerateDownloadDataReport('xls')"
+    },
+    "actual_public_js_metadata": {
+      "url": "https://www.dmo.gov.uk/dist/scripts/reports/PDFData.js",
+      "bytes": 2866,
+      "sha256": "10fa34c34402c9c3272a86c2c66fb7807e0c0446e2139642d6dd4598a2db6a67",
+      "validation": "validateParameters on serialized pdfDataReport before standard browser navigation",
+      "scope": "Only metadata checked; no historical or current report submitted; direct programmatic API behavior and permissions not verified."
+    },
+    "historical_valuation": "https://www.dmo.gov.uk/media/1sljygul/yldeqns.pdf (3rd ed 2005-03-16)",
+    "historical_reference_method": "https://www.dmo.gov.uk/media/qf1domtl/gemref.pdf",
+    "historical_ex_dividend": "https://dmo.gov.uk/media/rtciokiu/mb250609.pdf#page=20"
+  },
+  "execution": "Exactly one standard official UI Excel export after visible requested date 02/01/2013 is verified; no default-date report, no direct guessed endpoint, no repeat, no login or extra permission, no circumventing site verification. Before any export require ability to save official download in authorized private storage and inspect it locally; otherwise HOLD without submission. Any ambiguous date, missing schema, unsupported format, access refusal, download/persistence failure HOLD; preserve receipts. Actual response COB date must exactly equal 2013-01-02, because DMO otherwise backtracks to prior UK working day.",
+  "output": "Only aggregate count of rows, ISIN validity/uniqueness, observed explicit type/classification labels and field names, issue/redemption/dividend date presence/counts, explicit coupon numeric field or absence; no individual IDs, coupons, dates or source rows; no raw disclosure. If source only labels and names, do not infer numeric coupon or classification without verified issuer terms. Retain download byte/hash privately and report response metadata. No link to raw storage.",
+  "scientific_boundary": "Historical issue, coupon, redemption and dividend labels are not first publication or availability timestamps. Official next-business-day dirty reference settlement convention and separate contractual quasi-coupon dates (no bump for formula; normal actual payment may bump) require own evidence, no return calculation. Exclude index-linked, strips, perpetual/double-dated, atypical or unverified first coupon, War Loan and unknown terms; exact coverage and actual dividend/ex-div dates are future checks, not inferred. No strategy, return, real trade, qualified or OOS. Other prices 2013–16 remain separately archived; no current or frozen sample."
+}
