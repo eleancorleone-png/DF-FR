@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR05-REAL-EXPOSED-STATE-ROUTING",
+  "base_assets": [
+    "URA-EBR03-FF-VINTAGE-20261228-1",
+    "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+    "URA-EBR06-HMA-CADENCE-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+  "new_source_result_ref": "git:blob:aefd3430199a2722384bddfe8983f51b1d0910ef",
+  "raw_result_sha256": "311d211a7dc5a80396196420255827154e0ec216d341ecd2b16b11457bb010b2",
+  "result_commit": "e876a64773061024e777ac963b613c2c7fc0f538",
+  "disposition": "两个已暴露真实源固定240共同月、训练94和评估120；实际持久Worker一次generation1提交、回读无重算、1/1/1/0任务回执claim资产，七域投影。HARD−STATIC_MIX毛+.0210859原单位/月，25bp条件−.0039141，CI[−.612108,.589128]，低于.05材料性且跨零，NOT_SUPPORTED。独立Fraction 1664项零差，max1.78e−15；不强行选择策略。",
+  "retained_gaps": [
+    "既有暴露美国相关市场历史；FEDS2021原单位和首次发布未知，25bp仅条件解释，目标暴露L1非真实交易换手或成本。",
+    "无独立OOS、合法可成交P&L或ESA；科学计算、源面板清晰但固定研究适配器只在隔离源副本运行，非当前正式部署。",
+    "独立实际1664项运行的临时stdin原字节未留存，归档方法为明确未执行重建版；不得将其冒充原执行文件。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:5f310d49aa83aeed1dbe7932f7f8f02398dffc1f",
+  "new_asset_content_hash": "d51661173bd1b22b4f297ed3bc125834d95017dee8ac49fd2066dbc02b3fdf08"
+}

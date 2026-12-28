@@ -422,6 +422,13 @@
       "evidence_file": "experiments/hma-dmo-monthly-matched-20261228/evidence-delta.json",
       "evidence_sha256": "1de441efb9d2627baea36fafcb4c6a267dd82484098f0736056da1f8216870b3",
       "result_commit": "c652f7c5040e35a5fb3058c99f70e3483cf20d54"
+    },
+    {
+      "asset_file": "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
+      "asset_sha256": "9c0a0a58512b4bea98377b54751bcafb066eb8c9f290b3921a58ef41ffdd3d52",
+      "evidence_file": "experiments/ebr05-persistent-state-routing-20261228/evidence-delta.json",
+      "evidence_sha256": "54e7bc4e8b49d2c49d09e36b1c1d80992c3bb4144090e463c63ca3c843a30172",
+      "result_commit": "e876a64773061024e777ac963b613c2c7fc0f538"
     }
   ],
   "limits": [
