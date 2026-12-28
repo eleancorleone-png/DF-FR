@@ -352,6 +352,27 @@
       "evidence_file": "experiments/hma-horizon-consumer-20261228/evidence-delta.json",
       "evidence_sha256": "2175f6c4708abb9432a6f91040bbb0ab7fe738cf8f32aae3bfd9d85bcb12c774",
       "result_commit": "6da7629c29bf98e26d24493f26ce77233efb74f9"
+    },
+    {
+      "asset_file": "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+      "asset_sha256": "d48a0af6b83b3dd2a375671e5febf498890d5380bba723b109bf7e28c1676d1d",
+      "evidence_file": "experiments/hma-h7-mechanism-recipe-20261228/evidence-delta.json",
+      "evidence_sha256": "c956e9e3ae85b2911a8f22140358c86d00b43c9a09dff35dd1147fbfea20f448",
+      "result_commit": "9f797b17399aa971a4e55e6b1c0a00071c0992f2"
+    },
+    {
+      "asset_file": "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+      "asset_sha256": "ef273f10bb8570c458cd84ca5ab806679f2d65a4ddc67dd1b67c45053fe6df73",
+      "evidence_file": "experiments/ura167-reference-compatibility-20261228/evidence-delta.json",
+      "evidence_sha256": "69dacc945acf6582ed6467f55bb8f97f398a15a6a88960a688471bf8618ba879",
+      "result_commit": "e57bd0da68c9826520bd134b6981966949af790c"
+    },
+    {
+      "asset_file": "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
+      "asset_sha256": "4daa5aa9844d2d3d115d20150417931a53697dddac5f77b29397eede085d9d37",
+      "evidence_file": "experiments/hma-long-reference-trend-20261228/evidence-delta.json",
+      "evidence_sha256": "23e40af4c4cb3c36cbf332d4a0a2e21597d79a24905bbbd57cc95642c11d6cdd",
+      "result_commit": "78a1c59bd3a27edc40cfe242927f0850ee37e557"
     }
   ],
   "limits": [

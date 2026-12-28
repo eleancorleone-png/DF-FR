@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR14-HMA-URA",
+  "base_assets": [
+    "URA-HMA-HORIZON-WORKER-CONSUMPTION-20261228-1",
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-HMA-REFERENCE-COMPATIBILITY-20261228-1",
+  "new_source_result_ref": "git:blob:3b1dc34e76be48061a0e3e3fbdd95b62e1130827",
+  "raw_result_sha256": "050cb2abe34e4342f40333231eaf9d108aa3e12fb31a04cfceb9e1c14875a742",
+  "result_commit": "e57bd0da68c9826520bd134b6981966949af790c",
+  "disposition": "旧post3 CLI实际DELTA_BINDING，104文件167canonical结构无误。只读候选原153两查询字节等同、新167两旧选择与12专题读通、10负控拒绝；独立1612项零差，原10可调度组不变。",
+  "retained_gaps": [
+    "隔离source clone，未部署正式安装；旧负面回执保留，不能把读取等同自动知识使用。",
+    "固定12-topic catalog只允许明确版本，新主题仍需显式固定；不影响ESA/调度/资金授权。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:b84dc8d60a93f0ddb058ddf395c2ae31a19d9c02",
+  "new_asset_content_hash": "8e5a1ac026c1c8fb855fc05445d24cfe2d8f70903a26ddb2ae20710f5c13764b"
+}

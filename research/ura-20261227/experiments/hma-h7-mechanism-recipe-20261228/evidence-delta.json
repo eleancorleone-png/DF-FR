@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA02-H7",
+  "base_assets": [
+    "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1",
+    "URA-X06D-EXPOSED-REFERENCE-CANDIDATE-SCREEN-20261227-1",
+    "URA-HMA-HORIZON-COST-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-H7-MECHANISM-RECIPE-20261228-1",
+  "new_source_result_ref": "git:blob:67422a0caab1cbc356ac5da41ff8ceaca613a9e0",
+  "raw_result_sha256": "eacb67e5bf4054647f89ae469c60a4ae59a5423847c5e4cc9f45ccbe6aae0852",
+  "result_commit": "9f797b17399aa971a4e55e6b1c0a00071c0992f2",
+  "disposition": "四项URA源记录实际重哈希绑定人工20/5日两天滞后ROC候选，精确±1/5，17项实际控制和229独立冷核通过。缺少账面/市值或资金费有效时间规则时HOLD。",
+  "retained_gaps": [
+    "原X06d量化死区与简单ROC仅未量化符号一致，非原策略或AQR复现。",
+    "仅人工连续日历及固定协议，不是受信运行时授权、无真实持仓预测收益或worker消费。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:b37fb2eee27efdc83de216c3cbcd90ec4f19aec6",
+  "new_asset_content_hash": "661d6560ae776acdfb2aa8ff7f3fa45593dd350a94556769e942a27d5b686475"
+}

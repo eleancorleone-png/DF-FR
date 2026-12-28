@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA09-EBR03",
+  "base_assets": [
+    "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1",
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-HMA-H7-MECHANISM-RECIPE-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-LONG-REFERENCE-TREND-20261228-1",
+  "new_source_result_ref": "git:blob:da7f4925ead01b625afdbd030e40f3daa1e062ed",
+  "raw_result_sha256": "227d42756362d17941ce4f02e38c16079e16e327d30cef9500a55b83d9e99785",
+  "result_commit": "78a1c59bd3a27edc40cfe242927f0850ee37e557",
+  "disposition": "既有授权两资产2017–2025源实际hash一致，95月12月绝对趋势月持有，BTC L1 8、ETH14，25bp假设净log proxy 1.545/-0.087。BTC低于hold且DD更高、ETH低于half/hold；共同paired月优势−.000619 CI[−.020312,.022386]，成本情景区间跨0。6控制、独立1908核验零差。",
+  "retained_gaps": [
+    "已见历史、参考价非可执行NAV；实际首发vintage未知；假设L1成本/零现金收益，不是真实EV。",
+    "两相关资产不能否定广义长期动量；Git事后归档、工具预hash非独立OOS；区间原作者值未单独复算。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:1da1dbd53cc8cb34c2144fad3def87bd396472b9",
+  "new_asset_content_hash": "f1b4ecde088dd8ebb676310509faa3daf4ffdc9acd1a207215732efdd2124d62"
+}
