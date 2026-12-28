@@ -27,3 +27,7 @@ EBR01/02/03/04/06/09/11/12已有限定实际（部分真实公开统计，部分
 - [H7实际配方转化](https://github.com/eleancorleone-png/DF-FR/tree/a3325bbd505ff69bf62b3dd939e9f613bb9957a5/research/hma-20261228/h7-ura-mechanism-recipe-scoped)及[229项独立冷核](https://github.com/eleancorleone-png/DF-FR/blob/9f797b17399aa971a4e55e6b1c0a00071c0992f2/research/hma-20261228/h7-ura-mechanism-recipe-scoped/INDEPENDENT-COLD-REVIEW.md)：4项URA源记录实际进入机制身份，生成20日/5日滞后简单ROC候选，人工端点恰为+1/5、−1/5；原量化死区并不等价，非AQR复现。17项执行控制通过，未接worker、不具有真实金融EV、资格或实际策略表现。
 - [URA167实际隔离接管核验与旧CLI拒绝](https://github.com/eleancorleone-png/DF-FR/tree/e3916b30d46d94e64bda996277237fb580046e78/research/parallel-20261227/ura167-reference-compatibility)：104个实际文件、167个canonical哈希、原10组、全部新增父引用均核对；旧post3 resolver唯一一次实际调用DELTA_BINDING，未返回结果。原153未改；不把结构通过称运行时已实现，隔离固定目录read-only最小兼容候选开发中，原10可调度组和资格边界保持。没有重复查询或放开任意专题。
 - 下一真实中长线独立实验候选：既有经授权 Coin Metrics BTC/ETH 日参考价历史，固定12月同标的绝对趋势与月度持有、恒定曝险及现金对照，区别X06g跨标的相对20日配置；原机WSL在只读检查时停止，当前原文件存在性和实际首发vintage未核，未重取或运行。参考价非成交，非AQR期货原版、独立样本或真实交易。
+
+## 10:57+08 真实兼容候选与真实开发源恢复核验
+- [URA167保留原10组的只读兼容候选](https://github.com/eleancorleone-png/DF-FR/tree/77b40d57f46411274b453c099e409e1ac72787d2/research/parallel-20261227/ura167-topic-compatibility-candidate)：原153的两代表查询字节一致、新167两原查询及12新专题全部可读；10项错误控制均拒绝；新研究专题不进入旧池调度、不会取得ESA。12新结果真实源blob/commit membership逐一核验；只复制候选58源文件、单文件改动，未升级正式安装。独立冷核进行中。原旧CLI拒绝记录保留，不代表旧运行器已能读167。
+- 同一授权普通原机WSL刚实际核验已存 X06g 固定BTC/ETH历史源size与完整SHA两份完全吻合，未输出原始行或新GET。以预固定协议推进不同的12月同标的绝对趋势/固定月度持有研究，不碰2026/冻结样本、不是正式策略、没有真实订单。
