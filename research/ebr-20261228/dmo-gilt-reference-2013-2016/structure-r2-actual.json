@@ -1,0 +1,50 @@
+{
+  "2013_get": 0,
+  "active_year": "2013",
+  "files": [
+    {
+      "acquisition": "RETAINED_BYTES_READ_ONLY",
+      "sha256": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+      "size": 9341440,
+      "structure": {
+        "classification": "UNKNOWN_NO_EXPLICIT_TYPE_OR_COUPON",
+        "contract_entitlement": "NOT_VERIFIED",
+        "economic_returns": "HOLD",
+        "first_publication_vintage": "UNKNOWN",
+        "footer_status": "HOLD_EXACT_FOOTER",
+        "return_calculations": 0,
+        "sheets": [
+          {
+            "columns": 9,
+            "header_fields": [
+              "Gilt Name",
+              "ISIN Code",
+              "Redemption Date",
+              "Close of Business Date",
+              "Clean Price (\u00a3)",
+              "Dirty Price (\u00a3)",
+              "Accrued Interest (\u00a3)",
+              "Yield (%)",
+              "Modified Duration"
+            ],
+            "header_row_zero_based": 4,
+            "index": 0,
+            "recognized_header_candidates": 1,
+            "rows": 60829,
+            "sheet_name": "Sheet1"
+          }
+        ],
+        "status": "HOLD_STRUCTURE"
+      },
+      "year": "2013"
+    }
+  ],
+  "original_2013_preserved": true,
+  "raw_rows_output": 0,
+  "real_orders": 0,
+  "reason": "RETAINED_2013_STRUCTURE",
+  "remaining_get_attempts": 0,
+  "returns": "NOT_RUN",
+  "scope": "FIXED_FOUR_YEARS_EXACT_FOOTER_ONLY",
+  "status": "HOLD"
+}
