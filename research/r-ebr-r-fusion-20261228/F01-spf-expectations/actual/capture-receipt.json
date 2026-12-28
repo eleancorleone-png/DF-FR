@@ -1,0 +1,29 @@
+{
+  "scope": "Private noncommercial research; metadata only; no market return or forecast value scoring",
+  "attempts": [
+    {
+      "file": "spf.xlsx",
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/files/Mean_RECESS_Level.xlsx?hash=177B473A08F05FE5EF62292B36352526&sc_lang=en",
+      "utc": "2026-12-28T13:39:43.548823+00:00",
+      "attempt": 1,
+      "redirects_allowed": false,
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 16327,
+      "sha256": "57492debe6cb742e9456a6b930f5a798a4ade7a58ffca7d68f19a865666abf16",
+      "zip_integrity": true,
+      "members": 11
+    },
+    {
+      "file": "release-dates.txt",
+      "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/spf-release-dates.txt?hash=673DDAC864F629E70FEF0DCB88934863&la=en&sc_lang=en",
+      "utc": "2026-12-28T13:39:44.246881+00:00",
+      "attempt": 1,
+      "redirects_allowed": false,
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 8346,
+      "sha256": "b5dd7c4c4b9114e455c3cce4aa55f6d90283e10b6fd34d781e46f2533812f390"
+    }
+  ]
+}
