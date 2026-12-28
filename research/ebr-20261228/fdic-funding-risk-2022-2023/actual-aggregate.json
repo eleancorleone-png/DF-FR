@@ -1,0 +1,504 @@
+{
+  "boundary_ties": {
+    "asset_rank": 0,
+    "capital_rank": 0
+  },
+  "cohort": {
+    "admitted": 987,
+    "asset_below_scope": 3808,
+    "initial_asset_missing": 0,
+    "initial_deposit_nonpositive": 5,
+    "initial_other_missing": 13,
+    "initial_response": 4813
+  },
+  "first_historical_availability": "UNKNOWN",
+  "initial_lock_sha256": "dc7adb3b2cfbcd123379304c0b0c42c104afccbf82a93694ca9f6654645f4136",
+  "invalid_strata": [],
+  "layer_count": 6,
+  "no_ESA": true,
+  "no_real_orders": true,
+  "primary": {
+    "material_descriptive": false,
+    "material_threshold": 0.1,
+    "missing_bound": [
+      -0.004077396397064274,
+      0.10979316480094892
+    ],
+    "missing_robust_direction": false,
+    "point": 0.04864741924802559,
+    "positive_strata": 4,
+    "symmetric_contrast_diagnostic": -0.005216642436174827,
+    "symmetric_missing_bound_diagnostic": [
+      -0.11900875584538934,
+      0.10873236655063705
+    ],
+    "unit": "fraction of banks; multiply by 100 for percentage points, not percentage loss of balances"
+  },
+  "raw_rows_public": 0,
+  "scope": "Historical quarterly domestic deposit-stock contraction occurrence, not bank runs/causality/financial returns",
+  "source": "Federal Deposit Insurance Corporation (FDIC), Research Information System (RIS) BankFind financials; DF-FR derived aggregate",
+  "source_counts": {
+    "20220930": 4813,
+    "20221231": 4773,
+    "20230331": 4740
+  },
+  "source_revisions": "UNKNOWN",
+  "source_sha256": {
+    "20220930": "aa2c4b3d39da3e253f0e8e747236cfc8ac7d5c647cae74991df83dbbcbdee698",
+    "20221231": "48a2a1d47bc0520db4c44f356119c5ea3c3258be83ce0aead83ac83373b0698f",
+    "20230331": "3bda528f5aae3355ce1963abc85f42836266b4dfabc463c914e1e326cde63241"
+  },
+  "status": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE",
+  "strata": [
+    {
+      "capital_rank": 1,
+      "contrast": -0.3282051282051282,
+      "high": {
+        "coverage": 0.975609756097561,
+        "decline_rate_change": -0.2,
+        "decline_rate_change_missing_bound": [
+          -0.21951219512195122,
+          -0.17073170731707318
+        ],
+        "missing": {
+          "any_missing": 1,
+          "q1_absent": 1,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 1,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 40,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.7,
+        "ordinary_stock_growth_median": -0.020428597766285733,
+        "stress_decline_rate": 0.5,
+        "stress_stock_growth_median": -0.0012894666899226739,
+        "symmetric_change_mean": -0.03570859782495166,
+        "symmetric_change_missing_bound": [
+          -0.08361814421946503,
+          0.013942831390291064
+        ],
+        "symmetric_ordinary_mean": 0.03258523539557063,
+        "symmetric_stress_mean": -0.0031233624293810327
+      },
+      "low": {
+        "coverage": 0.9512195121951219,
+        "decline_rate_change": 0.1282051282051282,
+        "decline_rate_change_missing_bound": [
+          0.07317073170731707,
+          0.17073170731707318
+        ],
+        "missing": {
+          "any_missing": 2,
+          "q1_absent": 2,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 2,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 39,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.5128205128205128,
+        "ordinary_stock_growth_median": -0.0005988728433490387,
+        "stress_decline_rate": 0.6410256410256411,
+        "stress_stock_growth_median": -0.0077282602196400456,
+        "symmetric_change_mean": 0.0021998746134586364,
+        "symmetric_change_missing_bound": [
+          -0.09546841195305154,
+          0.09965353926646066
+        ],
+        "symmetric_ordinary_mean": 0.00048519563005445154,
+        "symmetric_stress_mean": 0.002685070243513088
+      },
+      "lower_boundary_ties": 0,
+      "middle": 82,
+      "missing_bound": [
+        -0.3902439024390244,
+        -0.24390243902439024
+      ],
+      "n_initial": 164,
+      "size_rank": 1,
+      "symmetric_contrast": -0.03790847243841029,
+      "symmetric_missing_bound": [
+        -0.18327168348592568,
+        0.10941124334334261
+      ],
+      "upper_boundary_ties": 0,
+      "weight": 0.1661600810536981
+    },
+    {
+      "capital_rank": 2,
+      "contrast": 0.19136960600375236,
+      "high": {
+        "coverage": 0.9512195121951219,
+        "decline_rate_change": -0.07692307692307693,
+        "decline_rate_change_missing_bound": [
+          -0.12195121951219512,
+          -0.024390243902439025
+        ],
+        "missing": {
+          "any_missing": 2,
+          "q1_absent": 2,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 0,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 39,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.48717948717948717,
+        "ordinary_stock_growth_median": 0.00724048560283599,
+        "stress_decline_rate": 0.41025641025641024,
+        "stress_stock_growth_median": 0.014658123182877292,
+        "symmetric_change_mean": -0.004808997526603582,
+        "symmetric_change_missing_bound": [
+          -0.1021353878911595,
+          0.09298656332835269
+        ],
+        "symmetric_ordinary_mean": -0.0033259870932815004,
+        "symmetric_stress_mean": -0.008134984619885082
+      },
+      "low": {
+        "coverage": 1.0,
+        "decline_rate_change": -0.2682926829268293,
+        "decline_rate_change_missing_bound": [
+          -0.2682926829268293,
+          -0.2682926829268293
+        ],
+        "missing": {
+          "any_missing": 0,
+          "q1_absent": 0,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 0,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 41,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.5853658536585366,
+        "ordinary_stock_growth_median": -0.007921911183225949,
+        "stress_decline_rate": 0.3170731707317073,
+        "stress_stock_growth_median": 0.014362187787659198,
+        "symmetric_change_mean": 0.001301421250006764,
+        "symmetric_change_missing_bound": [
+          0.001301421250006764,
+          0.001301421250006764
+        ],
+        "symmetric_ordinary_mean": -0.0008985371428364715,
+        "symmetric_stress_mean": 0.00040288410717029266
+      },
+      "lower_boundary_ties": 1,
+      "middle": 83,
+      "missing_bound": [
+        0.14634146341463414,
+        0.24390243902439024
+      ],
+      "n_initial": 165,
+      "size_rank": 1,
+      "symmetric_contrast": -0.006110418776610346,
+      "symmetric_missing_bound": [
+        -0.10343680914116626,
+        0.09168514207834592
+      ],
+      "upper_boundary_ties": 1,
+      "weight": 0.16717325227963525
+    },
+    {
+      "capital_rank": 1,
+      "contrast": 0.14390243902439023,
+      "high": {
+        "coverage": 0.975609756097561,
+        "decline_rate_change": -0.1,
+        "decline_rate_change_missing_bound": [
+          -0.12195121951219512,
+          -0.07317073170731707
+        ],
+        "missing": {
+          "any_missing": 1,
+          "q1_absent": 1,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 1,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 40,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.575,
+        "ordinary_stock_growth_median": -0.005373508655366546,
+        "stress_decline_rate": 0.475,
+        "stress_stock_growth_median": 0.003355414814180736,
+        "symmetric_change_mean": -0.0008819902531888353,
+        "symmetric_change_missing_bound": [
+          -0.049640966100672035,
+          0.047920009509084066
+        ],
+        "symmetric_ordinary_mean": 0.006276202116517978,
+        "symmetric_stress_mean": 0.005394211863329143
+      },
+      "low": {
+        "coverage": 1.0,
+        "decline_rate_change": -0.24390243902439024,
+        "decline_rate_change_missing_bound": [
+          -0.24390243902439024,
+          -0.24390243902439024
+        ],
+        "missing": {
+          "any_missing": 0,
+          "q1_absent": 0,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 0,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 41,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.5365853658536586,
+        "ordinary_stock_growth_median": -0.002230545560493943,
+        "stress_decline_rate": 0.2926829268292683,
+        "stress_stock_growth_median": 0.01299583180698401,
+        "symmetric_change_mean": -0.010259611654240377,
+        "symmetric_change_missing_bound": [
+          -0.010259611654240377,
+          -0.010259611654240377
+        ],
+        "symmetric_ordinary_mean": 0.0016298431736206155,
+        "symmetric_stress_mean": -0.00862976848061976
+      },
+      "lower_boundary_ties": 0,
+      "middle": 82,
+      "missing_bound": [
+        0.12195121951219512,
+        0.17073170731707318
+      ],
+      "n_initial": 164,
+      "size_rank": 2,
+      "symmetric_contrast": 0.009377621401051542,
+      "symmetric_missing_bound": [
+        -0.039381354446431656,
+        0.05817962116332444
+      ],
+      "upper_boundary_ties": 0,
+      "weight": 0.1661600810536981
+    },
+    {
+      "capital_rank": 2,
+      "contrast": -0.06225930680359435,
+      "high": {
+        "coverage": 0.926829268292683,
+        "decline_rate_change": -0.18421052631578946,
+        "decline_rate_change_missing_bound": [
+          -0.24390243902439024,
+          -0.0975609756097561
+        ],
+        "missing": {
+          "any_missing": 3,
+          "q1_absent": 3,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 1,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 38,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.6052631578947368,
+        "ordinary_stock_growth_median": -0.014204494506814018,
+        "stress_decline_rate": 0.42105263157894735,
+        "stress_stock_growth_median": 0.018685759773626517,
+        "symmetric_change_mean": -0.012202788826780175,
+        "symmetric_change_missing_bound": [
+          -0.15765136525408893,
+          0.13503156157517934
+        ],
+        "symmetric_ordinary_mean": 0.0009192284175705875,
+        "symmetric_stress_mean": -0.011283560409209586
+      },
+      "low": {
+        "coverage": 1.0,
+        "decline_rate_change": -0.12195121951219512,
+        "decline_rate_change_missing_bound": [
+          -0.12195121951219512,
+          -0.12195121951219512
+        ],
+        "missing": {
+          "any_missing": 0,
+          "q1_absent": 0,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 0,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 41,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.5121951219512195,
+        "ordinary_stock_growth_median": -4.800930673044998e-05,
+        "stress_decline_rate": 0.3902439024390244,
+        "stress_stock_growth_median": 0.013537622217577374,
+        "symmetric_change_mean": -0.014620124926053324,
+        "symmetric_change_missing_bound": [
+          -0.014620124926053324,
+          -0.014620124926053324
+        ],
+        "symmetric_ordinary_mean": -0.0021686985029477196,
+        "symmetric_stress_mean": -0.016788823429001044
+      },
+      "lower_boundary_ties": 1,
+      "middle": 83,
+      "missing_bound": [
+        -0.12195121951219512,
+        0.024390243902439025
+      ],
+      "n_initial": 165,
+      "size_rank": 2,
+      "symmetric_contrast": 0.00241733609927315,
+      "symmetric_missing_bound": [
+        -0.14303124032803563,
+        0.14965168650123267
+      ],
+      "upper_boundary_ties": 1,
+      "weight": 0.16717325227963525
+    },
+    {
+      "capital_rank": 1,
+      "contrast": 0.324577861163227,
+      "high": {
+        "coverage": 0.9512195121951219,
+        "decline_rate_change": 0.15384615384615385,
+        "decline_rate_change_missing_bound": [
+          0.0975609756097561,
+          0.1951219512195122
+        ],
+        "missing": {
+          "any_missing": 2,
+          "q1_absent": 2,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 0,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 39,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.5641025641025641,
+        "ordinary_stock_growth_median": -0.012480492654041605,
+        "stress_decline_rate": 0.717948717948718,
+        "stress_stock_growth_median": -0.019030819360297147,
+        "symmetric_change_mean": 0.0123953378650964,
+        "symmetric_change_missing_bound": [
+          -0.08577028837222538,
+          0.10935166284728683
+        ],
+        "symmetric_ordinary_mean": 0.013308900379681902,
+        "symmetric_stress_mean": 0.025704238244778303
+      },
+      "low": {
+        "coverage": 1.0,
+        "decline_rate_change": -0.17073170731707318,
+        "decline_rate_change_missing_bound": [
+          -0.17073170731707318,
+          -0.17073170731707318
+        ],
+        "missing": {
+          "any_missing": 0,
+          "q1_absent": 0,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 0,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 41,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.5609756097560976,
+        "ordinary_stock_growth_median": -0.008262781446134116,
+        "stress_decline_rate": 0.3902439024390244,
+        "stress_stock_growth_median": 0.0063052156244646305,
+        "symmetric_change_mean": -0.00027211841380477643,
+        "symmetric_change_missing_bound": [
+          -0.00027211841380477643,
+          -0.00027211841380477643
+        ],
+        "symmetric_ordinary_mean": -0.0023416529883384996,
+        "symmetric_stress_mean": -0.0026137714021432757
+      },
+      "lower_boundary_ties": 0,
+      "middle": 82,
+      "missing_bound": [
+        0.2682926829268293,
+        0.36585365853658536
+      ],
+      "n_initial": 164,
+      "size_rank": 3,
+      "symmetric_contrast": 0.012667456278901177,
+      "symmetric_missing_bound": [
+        -0.0854981699584206,
+        0.1096237812610916
+      ],
+      "upper_boundary_ties": 0,
+      "weight": 0.1661600810536981
+    },
+    {
+      "capital_rank": 2,
+      "contrast": 0.022464698331193838,
+      "high": {
+        "coverage": 0.926829268292683,
+        "decline_rate_change": -0.02631578947368421,
+        "decline_rate_change_missing_bound": [
+          -0.0975609756097561,
+          0.04878048780487805
+        ],
+        "missing": {
+          "any_missing": 3,
+          "q1_absent": 3,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 2,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 38,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.5526315789473685,
+        "ordinary_stock_growth_median": -0.00532515237770718,
+        "stress_decline_rate": 0.5263157894736842,
+        "stress_stock_growth_median": -0.001903557753895616,
+        "symmetric_change_mean": 0.014362722185852494,
+        "symmetric_change_missing_bound": [
+          -0.1330296721204294,
+          0.1596532547088389
+        ],
+        "symmetric_ordinary_mean": -0.011345123787572907,
+        "symmetric_stress_mean": 0.003017598398279588
+      },
+      "low": {
+        "coverage": 1.0,
+        "decline_rate_change": -0.04878048780487805,
+        "decline_rate_change_missing_bound": [
+          -0.04878048780487805,
+          -0.04878048780487805
+        ],
+        "missing": {
+          "any_missing": 0,
+          "q1_absent": 0,
+          "q1_invalid_deposit": 0,
+          "q4_absent": 0,
+          "q4_invalid_deposit": 0
+        },
+        "n_complete": 41,
+        "n_initial": 41,
+        "ordinary_decline_rate": 0.4146341463414634,
+        "ordinary_stock_growth_median": 0.016458898629462936,
+        "stress_decline_rate": 0.36585365853658536,
+        "stress_stock_growth_median": 0.015340333491282823,
+        "symmetric_change_mean": 0.02610739310922749,
+        "symmetric_change_missing_bound": [
+          0.02610739310922749,
+          0.02610739310922749
+        ],
+        "symmetric_ordinary_mean": -0.032805539734458676,
+        "symmetric_stress_mean": -0.0066981466252311874
+      },
+      "lower_boundary_ties": 1,
+      "middle": 83,
+      "missing_bound": [
+        -0.04878048780487805,
+        0.0975609756097561
+      ],
+      "n_initial": 165,
+      "size_rank": 3,
+      "symmetric_contrast": -0.011744670923374997,
+      "symmetric_missing_bound": [
+        -0.1591370652296569,
+        0.1335458615996114
+      ],
+      "upper_boundary_ties": 1,
+      "weight": 0.16717325227963525
+    }
+  ]
+}

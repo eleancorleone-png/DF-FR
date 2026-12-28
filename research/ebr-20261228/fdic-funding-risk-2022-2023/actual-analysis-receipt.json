@@ -1,0 +1,37 @@
+{
+  "schema": "DF-FR.EBR.FDIC.ACTUAL.v1",
+  "candidate": "9e5d19e7887780718510b2d8bd7574134ba87333",
+  "official_source": "FDIC RIS BankFind financials; Data.gov unrestricted public domain source",
+  "status": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE",
+  "controls": 12,
+  "actual_gets": 3,
+  "actual_http_status": [
+    200,
+    200,
+    200
+  ],
+  "redirects": 0,
+  "retries": 0,
+  "actual_analysis_exit": 0,
+  "actual_analysis_stderr_bytes": 0,
+  "aggregate_bytes": 16347,
+  "aggregate_sha256": "614ad4f96db3df3802be5047fc5200f61dbe897d2c469c597d062bd095bc7d8a",
+  "source_counts": {
+    "20220930": 4813,
+    "20221231": 4773,
+    "20230331": 4740
+  },
+  "admitted_initial_cohort": 987,
+  "point_percentage_points": 4.864741924802559,
+  "material_threshold_percentage_points": 10,
+  "positive_strata": 4,
+  "missing_bounds_percentage_points": [
+    -0.40773963970642746,
+    10.97931648009489
+  ],
+  "interpretation": "High-versus-low pre-event uninsured exposure/asset proxy difference in change in the proportion with deposit-stock reduction from prior to stress period. It is not a percentage of deposits lost, liquidity cost, cash flow, bank run, investment return, financial strategy or causal estimate. Symmetric magnitude diagnostic is distinct; historical current vintage unknown. Not independent unseen sample or ESA.",
+  "actual_stage_a_b_frozen_unchanged": true,
+  "real_orders": 0,
+  "raw_rows_public": 0,
+  "independent_review": "PENDING"
+}
