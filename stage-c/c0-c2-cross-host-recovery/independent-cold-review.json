@@ -1,0 +1,86 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_ACTUAL_CROSS_HOST_READ_ONLY",
+  "candidate_commit": "8e2fc9bcd78b1f25d9575efe8624f04f46446f57",
+  "driver_sha256": "62d3ae879d14eedb59b70fb2d7e6688b256986440212d87e56d01eb4af1c26c6",
+  "driver_exact_fixed_git_and_actual_windows_bytes_verified": true,
+  "independent_program": {
+    "path": "independent-cold-review.py",
+    "sha256": "c4bc9b1cd84803b85bb4c0c1918263370d78054391a53aa2151742157f472d6e",
+    "bytes": 6955,
+    "invocation": "python3 -B - <isolated actual recovery root> <transferred evidence directory> (script on stdin)",
+    "checks": 284,
+    "failures": 0,
+    "original_executed_source_exact": true
+  },
+  "actual": {
+    "platform_scope": "ordinary WSL uid 1000, CPython 3.12",
+    "archives": [
+      {
+        "bytes": 63580,
+        "sha256": "3e02fc16ce425d6e5ea383c44bcfbe13f5710be8347d66e3c8b61ff777e78dac",
+        "members": 55
+      },
+      {
+        "bytes": 102527,
+        "sha256": "0541196f459f9327add79b7771c5a30cfbbe2bc22b2c891eb8309f2551dd9a89",
+        "members": 87
+      }
+    ],
+    "archive_crc_members_verified": 142,
+    "transfer_xattrs_version_0_and_nonempty_id_verified_without_disclosure": true,
+    "archives_before_after_sha_equal": true,
+    "selected_member_bytes_match_recovered_wheel_and_db": true,
+    "wheel_sha256": "dcca5d210a1b980768dc3745cf457e0ba9176b6d2977a51a84283ec419690283",
+    "wheel_bytes": 12365,
+    "wheel_members": 10,
+    "wheel_and_new_installed_record_verified": true,
+    "new_venv_has_no_pip": true,
+    "new_entrypoint_verified": true,
+    "stdout_bytes": 6731,
+    "stdout_sha256": "137ab08c582b08377e77ab3fee82f52f9e1cdeecb336368586df61db84352112",
+    "stderr_bytes": 0,
+    "author_checks": 18,
+    "actual_process_receipts_verified": 5,
+    "exit_counts": {
+      "0": 5
+    },
+    "all_process_stdout_stderr_sha_verified": true
+  },
+  "receiver": {
+    "sha256_before_equals_after": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+    "integrity_lineage_and_two_tables_verified": true,
+    "canonical_envelopes_and_content_evidence_source_pins_verified": true,
+    "historical_revisions": 3,
+    "unknown_historical_reserve": [
+      78,
+      26,
+      0
+    ],
+    "pool_reserve": 78,
+    "pool_state": "HOLD_EXTERNAL_UNKNOWN",
+    "current_status": "UNKNOWN",
+    "current_reason": "EXPIRED",
+    "current_rows": [],
+    "source_age_ms": 2689988,
+    "received_age_ms": 2689825,
+    "source_fact_time": "UNKNOWN",
+    "source_currentness": "UNKNOWN"
+  },
+  "old_pip_environment": {
+    "three_metadata_module_pins_unchanged": "ROOT_OBSERVED_ONLY",
+    "independent_old_environment_read": false,
+    "entire_old_venv_unchanged": "UNKNOWN"
+  },
+  "scope": {
+    "artificial_fixed_closed_evidence_only": true,
+    "no_build_install_cli_lifecycle_or_ttl_rerun": true,
+    "no_database_or_environment_write": true,
+    "no_actual_owner_identity_verification": true,
+    "real_execution_authorized": false,
+    "real_funds": false,
+    "real_orders": 0,
+    "actual_C5_feedback": "NOT_RUN",
+    "live_service": false,
+    "production_HA": "NOT_RUN"
+  }
+}
