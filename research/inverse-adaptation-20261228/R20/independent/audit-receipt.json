@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT",
+  "primary_result": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "pre_score_commit": "001326e8f694f825733fdf247eb5f07a10f80da1",
+  "source_qualification_commit": "16903dbad8c70bfc24ce5f7c70b29bfe7716f179",
+  "primary": {
+    "commit": "7867368c5394a1720d066f0f23c0f55c550808a9",
+    "path": "research/inverse-adaptation-20261228/R20/actual/aggregate.json",
+    "blob": "a16c325d7ebb045394cf557bf1f1b24943ab7a9c",
+    "bytes": 12181,
+    "sha256": "e6127d87f7301e0ea748e9f458094a6140384baef18b90d86710b10484b1e068"
+  },
+  "independent_source": {
+    "file": "cold.py",
+    "bytes": 11875,
+    "sha256": "31e60239b35b85a873d7c7cc246f9801d3f354653ce5b9a468e765e1a7507d15"
+  },
+  "actual_stdout": {
+    "file": "cold.stdout",
+    "bytes": 486,
+    "sha256": "c8e9bb5b777c4372348b641553de540c900f08dfe1b12edd8b7ba35d70184b73"
+  },
+  "control": {
+    "checks": 5,
+    "exit": 0,
+    "aggregate_leaves": 232,
+    "actual_data_reads": 0,
+    "original_engine_runs": 0
+  },
+  "actual": {
+    "start_utc": "2026-12-28T12:20:49Z",
+    "end_utc": "2026-12-28T12:20:49Z",
+    "exit": 0,
+    "ordinary_original_wsl": true,
+    "aggregate_leaves": 232,
+    "discrepancies": 0,
+    "exact_path_steps": 420,
+    "independent_newton_formations": 35,
+    "newton_max_iterations": 6,
+    "newton_max_relative_rc_residual": 3.788469538079653e-12,
+    "paired_intervals": 12,
+    "max_abs_error": 6.775486838250799e-10,
+    "max_scaled_error": 3.3027836021659596e-10,
+    "abs_comparison_tolerance": 2e-9,
+    "relative_comparison_tolerance": 1e-8,
+    "primary_solver_diagnostics": "Bounds only: 1..10000 sweeps and relative RC residual <=1e-9; independent algorithm iteration counts are not equivalent.",
+    "source_unchanged": true,
+    "raw_and_aggregate_permissions_0600": true,
+    "original_engine_runs": 0,
+    "source_gets": 0,
+    "raw_or_per_year_values_disclosed": false
+  },
+  "method": [
+    "Exact Fraction covariance from raw moment identity and Sylvester determinants, independent from primary centered covariance implementation.",
+    "Positive-domain convex Newton with Hessian, pivoted Gaussian elimination, backtracking sufficient descent / near-optimum residual reduction; independent ERC residual <5e-12; 35 formations.",
+    "Rational normalized weights from separate numerical solver, exact portfolio arithmetic, gross drift, cost/wealth/fee/drawdown paths, exact realized covariance risk attribution; 12 paired intervals via directly enumerated shared circular sample indices. 232 aggregate leaves compared; tolerances account for primary numerical solver error rather than require bit equality."
+  ],
+  "limits": [
+    "Author table is historical revised-vintage US annual nominal proxy; stock dividends included, Treasury return construction and Gold* footnote/storage unresolved. Same source, no independent OOS, realised market risk equivalence or actual costs/order evidence.",
+    "Attribution Aswath Damodaran / NYU Stern; private academic research, no resale or raw redistribution. Original source privately retained only.",
+    "No material ERC net advantage support at prespecified 25bp condition; this is separate model verification, not general no-opportunity theorem or formal qualification."
+  ],
+  "formal_qualification": "NONE"
+}
