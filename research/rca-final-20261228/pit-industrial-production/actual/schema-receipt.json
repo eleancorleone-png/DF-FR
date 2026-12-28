@@ -1,0 +1,90 @@
+{
+  "dimension": {
+    "ref": "A1:ACP1295"
+  },
+  "nonempty_rows": 1295,
+  "header_count": 770,
+  "header_first": [
+    [
+      "A1",
+      "DATE"
+    ],
+    [
+      "B1",
+      "IPT62M11"
+    ],
+    [
+      "C1",
+      "IPT62M12"
+    ],
+    [
+      "D1",
+      "IPT63M1"
+    ],
+    [
+      "E1",
+      "IPT63M2"
+    ],
+    [
+      "F1",
+      "IPT63M3"
+    ],
+    [
+      "G1",
+      "IPT63M4"
+    ],
+    [
+      "H1",
+      "IPT63M5"
+    ]
+  ],
+  "header_last": [
+    [
+      "ACL1",
+      "IPT26M7"
+    ],
+    [
+      "ACM1",
+      "IPT26M8"
+    ],
+    [
+      "ACN1",
+      "IPT26M9"
+    ],
+    [
+      "ACO1",
+      "IPT26M10"
+    ],
+    [
+      "ACP1",
+      "IPT26M11"
+    ]
+  ],
+  "date_labels": [
+    [
+      "2",
+      "1919:01"
+    ],
+    [
+      "3",
+      "1919:02"
+    ],
+    [
+      "4",
+      "1919:03"
+    ],
+    [
+      "1293",
+      "2026:08"
+    ],
+    [
+      "1294",
+      "2026:09"
+    ],
+    [
+      "1295",
+      "2026:10"
+    ]
+  ],
+  "initial_read_error": "IndexError on formatting-only blank row; R1 filters non-value cells; no scoring"
+}

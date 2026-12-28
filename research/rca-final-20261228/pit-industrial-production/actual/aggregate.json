@@ -1,0 +1,280 @@
+{
+  "months": 600,
+  "active": 600,
+  "pit_up_active": 463,
+  "revised_pit_disagree_active": 36,
+  "stats": {
+    "PIT:0": {
+      "ann_net_log": 0.09901044486358454,
+      "ann_gross_log": 0.09901044486358458,
+      "ann_cost_log": -3.404177981169987e-17,
+      "ann_vol": 0.15014975095296937,
+      "max_month_end_dd": -0.500131775405785,
+      "ann_L1": 0.5243911731831679,
+      "terminal_wealth": 141.24871083869866
+    },
+    "PIT:0.001": {
+      "ann_net_log": 0.0984859312710559,
+      "ann_gross_log": 0.09901044486358458,
+      "ann_cost_log": -0.0005245135925286764,
+      "ann_vol": 0.15015761386600346,
+      "max_month_end_dd": -0.5011849982355783,
+      "ann_L1": 0.5243911731831679,
+      "terminal_wealth": 137.5925199994842
+    },
+    "PIT:0.0025": {
+      "ann_net_log": 0.09769870101325977,
+      "ann_gross_log": 0.09901044486358458,
+      "ann_cost_log": -0.001311743850324813,
+      "ann_vol": 0.15017210361450942,
+      "max_month_end_dd": -0.5027616318637185,
+      "ann_L1": 0.5243911731831679,
+      "terminal_wealth": 132.28187343530044
+    },
+    "PIT:0.005": {
+      "ann_net_log": 0.09638541999474243,
+      "ann_gross_log": 0.09901044486358458,
+      "ann_cost_log": -0.0026250248688421537,
+      "ann_vol": 0.15020343843232656,
+      "max_month_end_dd": -0.5053808364794946,
+      "ann_L1": 0.5243911731831679,
+      "terminal_wealth": 123.87475312814428
+    },
+    "STATIC:0": {
+      "ann_net_log": 0.10477510660311856,
+      "ann_gross_log": 0.10477510660311858,
+      "ann_cost_log": -2.0353727384070377e-17,
+      "ann_vol": 0.14680266000646908,
+      "max_month_end_dd": -0.5136860321677896,
+      "ann_L1": 0.2740537159143399,
+      "terminal_wealth": 188.43541650225515
+    },
+    "STATIC:0.001": {
+      "ann_net_log": 0.1045010095898452,
+      "ann_gross_log": 0.10477510660311858,
+      "ann_cost_log": -0.00027409701327336966,
+      "ann_vol": 0.14681793358717926,
+      "max_month_end_dd": -0.5139130830984313,
+      "ann_L1": 0.2740537159143399,
+      "terminal_wealth": 185.87055294028056
+    },
+    "STATIC:0.0025": {
+      "ann_net_log": 0.10408970120139824,
+      "ann_gross_log": 0.10477510660311858,
+      "ann_cost_log": -0.0006854054017203372,
+      "ann_vol": 0.1468417495402179,
+      "max_month_end_dd": -0.5142534798835194,
+      "ann_L1": 0.2740537159143399,
+      "terminal_wealth": 182.08708471257384
+    },
+    "STATIC:0.005": {
+      "ann_net_log": 0.10340375019926402,
+      "ann_gross_log": 0.10477510660311858,
+      "ann_cost_log": -0.0013713564038545477,
+      "ann_vol": 0.14688385636047996,
+      "max_month_end_dd": -0.5148203291999771,
+      "ann_L1": 0.2740537159143399,
+      "terminal_wealth": 175.9478263615437
+    },
+    "REVERSE:0": {
+      "ann_net_log": 0.11010772937339006,
+      "ann_gross_log": 0.11010772937339008,
+      "ann_cost_log": -3.8301610147395413e-17,
+      "ann_vol": 0.14637387139364935,
+      "max_month_end_dd": -0.5276260762790408,
+      "ann_L1": 0.5379123356905009,
+      "terminal_wealth": 246.01351382450866
+    },
+    "REVERSE:0.001": {
+      "ann_net_log": 0.10956968782119288,
+      "ann_gross_log": 0.11010772937339008,
+      "ann_cost_log": -0.0005380415521972109,
+      "ann_vol": 0.14638389370403274,
+      "max_month_end_dd": -0.5286706973246105,
+      "ann_L1": 0.5379123356905009,
+      "terminal_wealth": 239.48346889352044
+    },
+    "REVERSE:0.0025": {
+      "ann_net_log": 0.10876214009678525,
+      "ann_gross_log": 0.11010772937339008,
+      "ann_cost_log": -0.0013455892766048333,
+      "ann_vol": 0.14640187053470433,
+      "max_month_end_dd": -0.5302343292554659,
+      "ann_L1": 0.5379123356905009,
+      "terminal_wealth": 230.00637014890836
+    },
+    "REVERSE:0.005": {
+      "ann_net_log": 0.10741492835966596,
+      "ann_gross_log": 0.11010772937339008,
+      "ann_cost_log": -0.00269280101372414,
+      "ann_vol": 0.14643967752320608,
+      "max_month_end_dd": -0.5328316012005201,
+      "ann_L1": 0.5379123356905009,
+      "terminal_wealth": 215.0233050819558
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC:0": {
+      "ann_net_log": 0.10097973529600705,
+      "ann_gross_log": 0.10097973529600707,
+      "ann_cost_log": -2.476100921522395e-17,
+      "ann_vol": 0.14972065706970977,
+      "max_month_end_dd": -0.48395023750995025,
+      "ann_L1": 0.6244795731622734,
+      "terminal_wealth": 155.86445709628444
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC:0.001": {
+      "ann_net_log": 0.10035510110990209,
+      "ann_gross_log": 0.10097973529600707,
+      "ann_cost_log": -0.000624634186104986,
+      "ann_vol": 0.14975488884789637,
+      "max_month_end_dd": -0.4844925554055193,
+      "ann_L1": 0.6244795731622734,
+      "terminal_wealth": 151.0717750737846
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC:0.0025": {
+      "ann_net_log": 0.09941756910859903,
+      "ann_gross_log": 0.10097973529600707,
+      "ann_cost_log": -0.001562166187408052,
+      "ann_vol": 0.1498095731913133,
+      "max_month_end_dd": -0.48530532459157016,
+      "ann_L1": 0.6244795731622734,
+      "terminal_wealth": 144.15346416008376
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC:0.005": {
+      "ann_net_log": 0.09785346222943733,
+      "ann_gross_log": 0.10097973529600707,
+      "ann_cost_log": -0.003126273066569747,
+      "ann_vol": 0.14990960054946226,
+      "max_month_end_dd": -0.48665805456765965,
+      "ann_L1": 0.6244795731622734,
+      "terminal_wealth": 133.3094492103807
+    },
+    "ALL_CASH:0": {
+      "ann_net_log": 0.0,
+      "ann_gross_log": 0.0,
+      "ann_cost_log": 0.0,
+      "ann_vol": 0.0,
+      "max_month_end_dd": 0.0,
+      "ann_L1": 0.0,
+      "terminal_wealth": 1.0
+    },
+    "ALL_CASH:0.001": {
+      "ann_net_log": 0.0,
+      "ann_gross_log": 0.0,
+      "ann_cost_log": 0.0,
+      "ann_vol": 0.0,
+      "max_month_end_dd": 0.0,
+      "ann_L1": 0.0,
+      "terminal_wealth": 1.0
+    },
+    "ALL_CASH:0.0025": {
+      "ann_net_log": 0.0,
+      "ann_gross_log": 0.0,
+      "ann_cost_log": 0.0,
+      "ann_vol": 0.0,
+      "max_month_end_dd": 0.0,
+      "ann_L1": 0.0,
+      "terminal_wealth": 1.0
+    },
+    "ALL_CASH:0.005": {
+      "ann_net_log": 0.0,
+      "ann_gross_log": 0.0,
+      "ann_cost_log": 0.0,
+      "ann_vol": 0.0,
+      "max_month_end_dd": 0.0,
+      "ann_L1": 0.0,
+      "terminal_wealth": 1.0
+    }
+  },
+  "contrasts": {
+    "PIT-STATIC:0": {
+      "ann_delta": -0.005764661739534016,
+      "ci": [
+        -0.010672514699288033,
+        -0.0006980255998742231
+      ]
+    },
+    "PIT-STATIC:0.001": {
+      "ann_delta": -0.006015078318789309,
+      "ci": [
+        -0.010906338631344343,
+        -0.0009527344205911541
+      ]
+    },
+    "PIT-STATIC:0.0025": {
+      "ann_delta": -0.006391000188138478,
+      "ci": [
+        -0.011297252329862863,
+        -0.001276984516226938
+      ]
+    },
+    "PIT-STATIC:0.005": {
+      "ann_delta": -0.007018330204521608,
+      "ci": [
+        -0.011997049712956637,
+        -0.001887353413365446
+      ]
+    },
+    "REVERSE-STATIC:0": {
+      "ann_delta": 0.005332622770271489,
+      "ci": [
+        0.0002475878373975322,
+        0.010217785969885448
+      ]
+    },
+    "REVERSE-STATIC:0.001": {
+      "ann_delta": 0.005068678231347667,
+      "ci": [
+        -6.852047849767365e-05,
+        0.009911354902215324
+      ]
+    },
+    "REVERSE-STATIC:0.0025": {
+      "ann_delta": 0.004672438895387012,
+      "ci": [
+        -0.00043206411999221805,
+        0.00958129407700313
+      ]
+    },
+    "REVERSE-STATIC:0.005": {
+      "ann_delta": 0.0040111781604019155,
+      "ci": [
+        -0.0011598147969666035,
+        0.008966629947134699
+      ]
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC-PIT:0": {
+      "ann_delta": 0.001969290432422516,
+      "ci": [
+        -0.0007811083871367277,
+        0.004929185069654638
+      ]
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC-PIT:0.001": {
+      "ann_delta": 0.0018691698388461969,
+      "ci": [
+        -0.0009009284774918375,
+        0.00482420015539191
+      ]
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC-PIT:0.0025": {
+      "ann_delta": 0.0017188680953392674,
+      "ci": [
+        -0.0010388611906174553,
+        0.004666140854740975
+      ]
+    },
+    "REVISED_LOOKAHEAD_DIAGNOSTIC-PIT:0.005": {
+      "ann_delta": 0.0014680422346949134,
+      "ci": [
+        -0.0013946813490512966,
+        0.004462482163761579
+      ]
+    }
+  },
+  "primary_status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "targets_sha256": "ddea67c9c166c830028afba28f6762b9f13c54b722c37c6b81d6f2b7bdedcaf4",
+  "source_sha256": "8bb59c9c1632fe78f2c6910abe38295adba288ae6f7e0f074189c3da8996eaa4",
+  "return_sha256": "1eb28f260f86ea45f67271a1587e5dd2bf7739809992f34fa566683f953a028f",
+  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "scope": "historical exploratory; revised leakage diagnostic, later return vintage, no qualification"
+}
