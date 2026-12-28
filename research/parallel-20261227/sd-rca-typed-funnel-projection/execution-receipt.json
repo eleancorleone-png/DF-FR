@@ -1,0 +1,60 @@
+{
+  "status": "PASS_SCOPED_INSTALLED_READ_ONLY_FUNNEL",
+  "base_source_commit": "e40f62703ad7a354598745af6107b5003e24897e",
+  "source_changes_sha256": {
+    "pyproject.toml": {
+      "base": "2055357a0fb26f4bc5682004e535fc574395a531f99bd80871bfc4c49c364d25",
+      "new": "e62039670f4ec4691890561f4645b0202871bccb6f4ad53193490a3a0dae5f37"
+    },
+    "src/df_fr_runtime/__init__.py": {
+      "base": "2b73f58f4c4ecded0d9744ac318302f97bf00f562e50704b6cc1cb45fd02446f",
+      "new": "59b86f606b5f54f8718cced16e97fbc4d9895b4be466180ca975c44c412a6462"
+    },
+    "src/df_fr_runtime/projection.py": {
+      "base": "1dec1c6938e008b8e57adba661402f569741b65de53c41cc06eface6cc66efb8",
+      "new": "9aba95e8c7956a2bdda2339d8166835a96a81ae07aa9dfbfb714b9e004b76b0b"
+    },
+    "src/df_fr_runtime/research_projection.py": {
+      "base": "08bc72818c5a2e6096761f197dde10d7b4830f78266a5ba38ab75dd767565792",
+      "new": "c669ce5a41eb514e4d2be1153c1fa77e7cbcf3b1fcd6dba6cd685969a38ddc3d"
+    }
+  },
+  "unchanged_source_files": 55,
+  "wheel": {
+    "filename": "df_fr_runtime-0.5.14.post4-py3-none-any.whl",
+    "size_bytes": 169733,
+    "sha256": "32a6bab9611c284cbbd7e23a470709eb6f2b3e3dad6ce990e5164e8b78798963",
+    "archived": false
+  },
+  "build_scope": "same existing pinned four build wheels, no new downloads; isolated ordinary CP312 venv, no global/system change",
+  "package_exact": 58,
+  "record_hashes": 62,
+  "first_failure": {
+    "exit_code": 1,
+    "actual_stdout_stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 20, in <module>\n  File \"<stdin>\", line 5, in cli\nAssertionError: b'usage: df-fr typed-prepare-submit [-h] --control-sha256 CONTROL_SHA256\\n                                  database\\ndf-fr typed-prepare-submit: error: the following arguments are required: --control-sha256\\n'\n",
+    "scope": "initial pending DB initialized, CLI caller omitted mandatory flag, zero admitted or computed; no source defect; corrected caller only"
+  },
+  "corrected_pass": {
+    "exit_code": 0,
+    "actual_stdout": "{\"status\": \"PASS_SCOPED_TYPED_FUNNEL_READ_ONLY\", \"version\": \"0.5.14.post4\", \"old_archive_ref\": \"c5d3856270af5e5c7a7d0256d708884fcc68ab40\", \"old_archive_raw_sha256\": \"50377a4fe725e51aeb60c4ada48d29d848dbeaa0e4b74ec8ff7531e00387f8a0\", \"receipt_sha256\": \"276b6693c51dcb0af6f6b713ffd267b48ec75709bdc53b1dfc4681a4e1c321a0\", \"old_result_sha256\": \"f317c3adb8500488b45eebf7555076e78f35f9b9102d463bc7ce4dcf37b1110c\", \"old_summary_identical_without_funnel\": true, \"old_metrics_ranking_nomination_identical\": true, \"bad_representative_refused\": true, \"pending_db_counts\": [2, 0, 0], \"pending_projection_classifications\": [\"SYNTHETIC_TYPED_RANK_BATCH_PREPARE_RESEARCH_ONLY\", \"SYNTHETIC_TYPED_RANK_PREPARE_RESEARCH_ONLY\"], \"pending_db_unchanged\": true, \"empty_shape_unchanged_except_version_time\": true, \"package_files_exact\": 58, \"wheel_record_files\": 62, \"old_main_replay_count\": 0, \"new_research_scores\": 0, \"real_orders\": 0, \"esa_granted\": false}\nFUNNEL_COUNTS {'NON_DYNAMIC': 2, 'BEHAVIOR_DUPLICATE': 21, 'SCORED': 5, 'GENERATION_DUPLICATE': 20} 1\n",
+    "scope": "same new empty pending DB, old source untouched"
+  },
+  "actual_prior_public_receipt": {
+    "commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+    "file": "research/parallel-20261227/synthetic-pressure-rank-worker/prepare-worker-actual.json.gzip-base64-1.part",
+    "blob": "86775d384b85dbcd2e458c48bdc2118f06a1e2d7",
+    "encoded_sha256": "53b14bde7be79d9b73383fc0fa2cba0e77bf945055be738b70f18a29bb9cdd31",
+    "raw_sha256": "50377a4fe725e51aeb60c4ada48d29d848dbeaa0e4b74ec8ff7531e00387f8a0",
+    "receipt_sha256": "276b6693c51dcb0af6f6b713ffd267b48ec75709bdc53b1dfc4681a4e1c321a0"
+  },
+  "original_missing_projection_evidence": {
+    "commit": "aa210ee22d018bae69c1175f102f02fd586353c7",
+    "file": "research/parallel-20261227/synthetic-pressure-rank-batch/runtime-status-actual.json",
+    "blob": "07d722f074e723c7c38660e90c318a45f35ec4b1"
+  },
+  "limits": [
+    "Read-only derivation of exact prior public completed receipt, no old DB reconstructed or actual scoring replay",
+    "New two captured pending synthetic profiles only; batch pending control-hash shape is artificial, not successful old control or science",
+    "No new completed typed task, production deployment, real market data, orders, ESA or change to existing 0.5.14.post3 installation/worker/strategy/qualification"
+  ]
+}
