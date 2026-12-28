@@ -1,0 +1,264 @@
+{
+  "status": "PASS_SCOPED_B_W4_LOCAL_POST3_NEW_INTEGRATION",
+  "runtime_version": "0.5.14.post3",
+  "fixture": {
+    "schema": "df-fr/runspec/v0.1",
+    "experiment_id": "B-W4-POST3-DURABLE-20261228",
+    "run_id": "new-scoped-integration-001",
+    "branch": "B",
+    "scope": "synthetic_fixture",
+    "adapter": "synthetic_receipt_v1",
+    "source": {
+      "id": "ARTIFICIAL-B-W4-SIX-SIGNED-ROWS",
+      "sha256": "9aaf796acf8c64accb0d6a563e7fe8af325265416bc0580438893cd5d3d5dc41",
+      "classification": "SYNTHETIC_FIXTURE",
+      "effective_at": "2020-02-01T00:00:00Z"
+    },
+    "market": {
+      "id": "SYNTHETIC.B-W4-POST3",
+      "timeframe_seconds": 120,
+      "rule_version": "fixture-v1"
+    },
+    "window": {
+      "start": "2020-02-01T00:00:00Z",
+      "end": "2020-02-01T00:12:00Z"
+    },
+    "decision_at": "2020-02-01T00:12:00Z",
+    "strategy": {
+      "id": "NOT_APPLICABLE",
+      "version": "NOT_APPLICABLE",
+      "feature_version": "NOT_APPLICABLE",
+      "model_version": "NOT_APPLICABLE",
+      "state_version": "NOT_APPLICABLE"
+    },
+    "accounting": {
+      "capital_minor_units": 0,
+      "currency": "NONE",
+      "policy_version": "NOT_APPLICABLE"
+    },
+    "budget": {
+      "max_rows": 6,
+      "max_workers": 1
+    },
+    "seed": 20261228,
+    "rows": [
+      {
+        "event_time": "2020-02-01T00:00:00Z",
+        "available_time": "2020-02-01T00:00:30Z",
+        "value": 7
+      },
+      {
+        "event_time": "2020-02-01T00:02:00Z",
+        "available_time": "2020-02-01T00:02:30Z",
+        "value": -3
+      },
+      {
+        "event_time": "2020-02-01T00:04:00Z",
+        "available_time": "2020-02-01T00:04:30Z",
+        "value": 0
+      },
+      {
+        "event_time": "2020-02-01T00:06:00Z",
+        "available_time": "2020-02-01T00:06:30Z",
+        "value": 11
+      },
+      {
+        "event_time": "2020-02-01T00:08:00Z",
+        "available_time": "2020-02-01T00:08:30Z",
+        "value": -8
+      },
+      {
+        "event_time": "2020-02-01T00:10:00Z",
+        "available_time": "2020-02-01T00:10:30Z",
+        "value": 4
+      }
+    ]
+  },
+  "literal_oracle": {
+    "fixture_count": 6,
+    "fixture_sum": 11,
+    "fixture_min": -8,
+    "fixture_max": 11
+  },
+  "task_id": "af6d437853f9f2a1cd8c954e367407785fb7fdb3430df3026420d71ba87cc1da",
+  "spec_sha256": "70362005c74c0e5fc6cb198b8e591eee86f69a4a92542115e3e56d19a43af063",
+  "result_sha256": "5624b9fd04ef759bc5185e166c8e52985938dd43fa4c8253b480c77dfc80e63c",
+  "receipt_sha256": "e59c66ef141233d5f340f63768993a9b7e5204c6cc605990974e0f4f03dc2df3",
+  "primary_drain": {
+    "additional_candidates_not_scanned": false,
+    "attempted": 1,
+    "max_tasks": 1,
+    "next_cursor": null,
+    "outcomes": [
+      {
+        "generation": 1,
+        "result_sha256": "5624b9fd04ef759bc5185e166c8e52985938dd43fa4c8253b480c77dfc80e63c",
+        "status": "COMMITTED",
+        "task_key": "af6d437853f9f2a1cd8c954e367407785fb7fdb3430df3026420d71ba87cc1da"
+      }
+    ],
+    "real_market_requests": 0,
+    "real_orders": 0,
+    "scanned": 1,
+    "status": "BOUNDED_SYNTHETIC_DRAIN_COMPLETE",
+    "worker_id": "w4-post3-fixture"
+  },
+  "worker_status": {
+    "claim": {
+      "generation": 1,
+      "state": "COMMITTED",
+      "worker_id": "w4-post3-fixture"
+    },
+    "real_orders": 0,
+    "status": "FOUND",
+    "task_key": "af6d437853f9f2a1cd8c954e367407785fb7fdb3430df3026420d71ba87cc1da",
+    "task_state": "COMPLETED"
+  },
+  "independent_reopen_drain": {
+    "additional_candidates_not_scanned": false,
+    "attempted": 0,
+    "max_tasks": 1,
+    "next_cursor": null,
+    "outcomes": [],
+    "real_market_requests": 0,
+    "real_orders": 0,
+    "scanned": 0,
+    "status": "BOUNDED_SYNTHETIC_DRAIN_COMPLETE",
+    "worker_id": "w4-post3-reopen"
+  },
+  "replay_receipt_equal": true,
+  "projection_counts": [
+    1,
+    0,
+    1,
+    1,
+    118,
+    35,
+    10,
+    0,
+    0
+  ],
+  "domain_names": [
+    "arena",
+    "attention",
+    "controls",
+    "market",
+    "overview",
+    "research",
+    "resources"
+  ],
+  "ura_manifest_sha256": "4f61a4a151603e185777da1d8e6fa6c23e2e60a528304df278734ae9b163cf0e",
+  "db_integrity": "ok",
+  "tasks_receipts_committed_generation1": [
+    1,
+    1,
+    1
+  ],
+  "authority_db_unchanged_after_completion": true,
+  "prior_two_isolated_test_databases_unchanged": true,
+  "snapshot": {
+    "application_id": 1145459249,
+    "bytes": 57344,
+    "created_at": "2026-12-28T00:06:57.406070Z",
+    "file": "snapshot.sqlite",
+    "real_orders": 0,
+    "role": "VERIFICATION_ONLY",
+    "schema": "df-fr/synthetic-verification-snapshot/v0.1",
+    "sha256": "1527fd72120577d5a0b46ee7bdae2fb51eae43e4ca79dc20b77a72d1c7d8cec8",
+    "table_counts": {
+      "fixture_snapshot_role": 1,
+      "fixture_worker_claims": 1,
+      "receipts": 1,
+      "research_assets": 0,
+      "research_registry_meta": 1,
+      "research_revocations": 0,
+      "tasks": 1
+    },
+    "user_version": 1
+  },
+  "restored_receipt_equal": true,
+  "restored_write_rejection": "SNAPSHOT_READ_ONLY",
+  "trace": [
+    {
+      "action": "validate",
+      "exit_code": 0
+    },
+    {
+      "action": "task-init",
+      "exit_code": 0
+    },
+    {
+      "action": "worker-init",
+      "exit_code": 0
+    },
+    {
+      "action": "registry-init",
+      "exit_code": 0
+    },
+    {
+      "action": "task-submit",
+      "exit_code": 0
+    },
+    {
+      "action": "runtime-status",
+      "exit_code": 0
+    },
+    {
+      "action": "worker-batch",
+      "exit_code": 0
+    },
+    {
+      "action": "task-status",
+      "exit_code": 0
+    },
+    {
+      "action": "worker-status",
+      "exit_code": 0
+    },
+    {
+      "action": "runtime-status",
+      "exit_code": 0
+    },
+    {
+      "action": "worker-batch",
+      "exit_code": 0
+    },
+    {
+      "action": "worker-run",
+      "exit_code": 0
+    },
+    {
+      "action": "snapshot-create",
+      "exit_code": 0
+    },
+    {
+      "action": "snapshot-verify",
+      "exit_code": 0
+    },
+    {
+      "action": "snapshot-restore",
+      "exit_code": 0
+    },
+    {
+      "action": "task-status",
+      "exit_code": 0
+    },
+    {
+      "action": "worker-claim",
+      "exit_code": 2
+    }
+  ],
+  "wall_seconds": 1.2337432910000006,
+  "real_orders": 0,
+  "real_market_requests": 0,
+  "previous_science_runs": 0,
+  "formal_B_started": false,
+  "runtime_source_commit": "e40f62703ad7a354598745af6107b5003e24897e",
+  "installed_wheel_sha256_prior_verified": "021593d1299ec21009fcdfa8d8e2733721bd943b3c6b5f578c8fa91924ba165b",
+  "scope_limitations": [
+    "Only one new bounded artificial integer fixture, not research efficacy or market simulation.",
+    "One local SQLite authority only; snapshot restore is offline verification-only, not failover or distributed authority.",
+    "Actual separate CLI process replay of committed task and zero new eligible compute; not crash recovery or unbounded continuous production.",
+    "Existing source identities, qualification0 and no real market requests or trading; installed post3 is not production release."
+  ]
+}
