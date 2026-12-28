@@ -1,0 +1,119 @@
+{
+  "status": "PASS_SCOPED_INSTALLED_URA35_CANDIDATE",
+  "checks": {
+    "wheel_record_entries": 60,
+    "package_source_exact": 56,
+    "version": "0.5.14.post1 0.5.14.post1",
+    "reference_files_before": 76,
+    "negative_research_asset_group_and_direct_lookup": 2,
+    "seven_domains_counts": [
+      118,
+      35,
+      10,
+      0,
+      0
+    ],
+    "db_unchanged": true,
+    "wrong_pin": "MANIFEST_HASH_OR_PATH_MISMATCH",
+    "unknown_selector": "REFERENCE_NOT_FOUND",
+    "prepatch_latest_refusal": "DELTA_LIMIT",
+    "old_two_delta_exact": true,
+    "old_no_option_shape_except_version_time": true,
+    "reference_files_after": 76
+  },
+  "wall_seconds": 1.2314569110000093,
+  "scientific_runs": 0,
+  "real_orders": 0,
+  "production_deploy": false,
+  "host_scope": "Ordinary original WSL CPython3.12.3 uid1000; fresh private project directory, no live replacement",
+  "source_commit": "0750f7c824ca52db31472ef0c85a44385f726d96",
+  "repair_commit": "7a8e9202b80df9e390041e7e5b8f34ca8a718dc9",
+  "source_base_count": 58,
+  "source_base_hash_matches": 58,
+  "changed_source_sha256": {
+    "pyproject.toml": "20dc2c0366670a7e9b77cc2e7ced32fea3e582c8dadbaded4363919a801b7a2a",
+    "src/df_fr_runtime/__init__.py": "0c2fe7248888262e4b7916d5085239f1b57b2cfdfe1ca3906bb3168f8efcdb95",
+    "src/df_fr_runtime/ura_reference.py": "57a94a3d591f1211a4fa29344bcc2257735adc7213bf10e206cf923aeae38be4"
+  },
+  "wheel": {
+    "filename": "df_fr_runtime-0.5.14.post1-py3-none-any.whl",
+    "bytes": 158321,
+    "sha256": "da41fb835be7df36f966d2c9630153f2c5946cf6a3bec133743376cc2407c59f",
+    "archived": false
+  },
+  "official_dependency_wheels": {
+    "total_wheel_bytes": 2990698,
+    "packages": [
+      {
+        "name": "setuptools",
+        "version": "84.2.1",
+        "size_bytes": 876263,
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "requires_python": ">=3.10",
+        "metadata_url": "https://pypi.org/pypi/setuptools/84.2.1/json",
+        "wheel_tag": "py3-none-any"
+      },
+      {
+        "name": "wheel",
+        "version": "0.48.0",
+        "size_bytes": 33320,
+        "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+        "requires_python": ">=3.9",
+        "metadata_url": "https://pypi.org/pypi/wheel/0.48.0/json",
+        "wheel_tag": "py3-none-any"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "size_bytes": 129956,
+        "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+        "requires_python": ">=3.9",
+        "metadata_url": "https://pypi.org/pypi/packaging/26.3/json",
+        "wheel_tag": "py3-none-any"
+      },
+      {
+        "name": "pip",
+        "version": "26.3.1",
+        "size_bytes": 1951159,
+        "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+        "requires_python": ">=3.10",
+        "metadata_url": "https://pypi.org/pypi/pip/26.3.1/json",
+        "wheel_tag": "py3-none-any"
+      }
+    ],
+    "note": "Official PyPI metadata consulted only; no wheels acquired or executed. wheel requires packaging>=24. Pins indicate expected bytes, not source provenance."
+  },
+  "dependency_actual": {
+    "verified": 4,
+    "bytes": 2990698,
+    "installation": "fresh venv --without-pip; bootstrap pinned pip via wheel PYTHONPATH; install --no-index --no-deps; wheel --no-index --no-deps --no-build-isolation; install candidate --no-index --no-deps; no global install"
+  },
+  "old_unified_top_level": {
+    "before_after_hashes_identical": 45,
+    "old_only": [
+      "src/df_fr_runtime/reference_donor.py",
+      "src/df_fr_runtime/active_probe.py"
+    ],
+    "common_changed": [
+      "src/df_fr_runtime/engine.py",
+      "src/df_fr_runtime/batch_worker.py",
+      "src/df_fr_runtime/research_projection.py",
+      "src/df_fr_runtime/__init__.py",
+      "src/df_fr_runtime/research_experiment.py",
+      "src/df_fr_runtime/worker.py",
+      "src/df_fr_runtime/contract.py",
+      "src/df_fr_runtime/task_store.py",
+      "src/df_fr_runtime/cli.py"
+    ],
+    "native_or_research_extra_status": "not independently requalified; X06c/X07b old unified dispatch not merged, don't replace existing runtime"
+  },
+  "unverified": [
+    "formal Stage B startup",
+    "production runtime",
+    "CP313 native execution",
+    "new research task selection",
+    "hosted Owner UI"
+  ],
+  "scientific_experiment_reruns": 0,
+  "fees": 0
+}
