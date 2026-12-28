@@ -1,0 +1,32 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_FIXED_AGGREGATE_REVIEW",
+  "fixed_protocol_commit": "484f59342964164202a855f014f02233c9eb8bcc",
+  "fixed_code_commit": "d8d01fd4796ce63b300e805c980c42d2e926bdf2",
+  "fixed_actual_commit": "3fceb7f32ba734ce83803ff8779d3d1ac71f995c",
+  "readback": {
+    "protocol_blob": "4c82dbd5…",
+    "module_blob": "a37e3d51…",
+    "readme_blob": "8c3375b7a39348ae6972bc49ad3cefd376b1363a",
+    "result_blob": "62bcf282613c54a526342d699138cc6bd4d4adf0",
+    "ten_source_blobs_exact": 10,
+    "ten_source_sha256_exact": 10,
+    "ten_protocol_actual_pins_exact": 10
+  },
+  "independent_checks": 387,
+  "failures": 0,
+  "max_absolute_difference": 2.815525590449397e-13,
+  "coverage": {
+    "DGU": 20,
+    "Faber": 240,
+    "GK": 27,
+    "R16": 24,
+    "MM": 36,
+    "FF5": 16,
+    "Cash": 4,
+    "source_sha256": 10,
+    "protocol_actual_pins": 10,
+    "source_blobs_separate": 10
+  },
+  "method": "Independent hosted V8 on ten fixed public aggregates. Reconstruct CEQ/variance/SR and gamma via alternate formulas, Faber all 20 cost differences from CAGR log relationship and turnover, check 40 original interval endpoints (not bootstrap generation); GK cost zero-point and 12 linear fee identities; R16 two opportunity vs selection decompositions and hit rate counterexample. MM prior joint-superiority counts, FF5 2712 original checks and bootstrap archived endpoints only verified by source read, not recreated raw histories. Six negative controls read as actual main test outputs, source guard existence inspected without executing main module; not independent reproduction of six controls.",
+  "limitations": "No real provider data, per-period returns, worker, or search reruns; all evidence exposed and overlapping, no new statistical significance or independent market replicates. No executable net results, actual fees, borrow or qualification. Module economicContrast(v) interprets authenticated fixed aggregates, not standalone source-authenticator; outer verified pin and explicit scope required; MM joint count only bounds according to domains (not comprehensive integer validation for arbitrary input). Existing correct fixed inputs verified. No need more code or permanent rule."
+}
