@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR07-04-DMO-WEEKLY-DURATION",
+  "base_assets": [
+    "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+    "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+    "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+    "URA-EBR13-DMO-ADWIN-RISK-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR07-DMO-DURATION-GENERATION-20261228-1",
+  "new_source_result_ref": "git:blob:56af7fbc9520aa2bc53ed7d582494208f8491f83",
+  "raw_result_sha256": "ac1bda0149f0d765f31b0f8dc6596055ee3d8cd40597272e4f1e6b3f11886408",
+  "result_commit": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+  "disposition": "原始33券按初期固定到期及久期分两组24券12/12，35/35开发、137/152评估；72有限结构、两臂8种子各12预算，59唯一实评分，6/8同提名。5bp每边知识−均匀−.0000819150周分数CI[−.000341367,.000196478]，毛−.000207865；25bp相对正+.000421883仍低于.0005材料性且毛负，NOT_SUPPORTED。固定长久期参考5bp+.00260506优于两探索臂；非独立金融有效。九源Fraction独立272339检查零差、最大4.34e−19，多数检查逐源行日期/身份及抽样非空。",
+  "retained_gaps": [
+    "YTM曲线变化不是真实零息curve，利率局部久期关系不预测未来。两篮子均为long-only、现金零参考；已暴露同一市场，PIT、实际成本/资金、机会和可成交NAV未知。",
+    "每周独立票据假设reset双边成本，不是实际连续持仓；固定持有末端23/24因准付息超日期范围，保留null，15缺失评估周不改日期、不事后扩展。",
+    "八seed相关、单有限结构集且无DEAP/GP实际外部优化器；知识优先失败不是所有知识或机制无效，未授予ESA。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:989ae37b2d13aa7b3f05c4edd6247bf7fa4c8a6a",
+  "new_asset_content_hash": "bb622b2769766295ec9c3a746d3daccb5de875400d1a734b6154781122a3c723"
+}
