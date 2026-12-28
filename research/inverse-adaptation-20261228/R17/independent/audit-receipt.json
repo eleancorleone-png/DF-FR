@@ -1,0 +1,57 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT",
+  "pre_score_commit": "aac686f3deb8c763a9fe517ea902bf413a3b26cc",
+  "source_qualification_commit": "11790fcb96581cea55ff370dd8047c24db56d427",
+  "primary": {
+    "commit": "530b5f8d9f1b081fa609b73ab47d0bf17fc6acad",
+    "path": "research/inverse-adaptation-20261228/R17/actual/aggregate.json",
+    "blob": "a9ae63e3d81ff49f79c573641baf174dde4fc384",
+    "bytes": 25229,
+    "sha256": "c03587f71a5ba923cef3016b3158d7ddbe127ee499084c51547192fb6c7f22ef"
+  },
+  "independent_source": {
+    "file": "cold.py",
+    "bytes": 10741,
+    "sha256": "3f59645a7f8bd651f5a0906eb3810c21b3ef59975bb64559c5d8b016c1d43ca0"
+  },
+  "actual_stdout": {
+    "file": "cold.stdout",
+    "bytes": 301,
+    "sha256": "6d86041986560fa33fe6fbf99f19d204915f92db615c5dbbc178e6a1cb10339c"
+  },
+  "control": {
+    "actual_checks": 3,
+    "aggregate_leaves": 459,
+    "exit": 0,
+    "actual_data_reads": 0,
+    "original_engine_runs": 0
+  },
+  "actual": {
+    "started_utc": "2026-12-28T11:53:24Z",
+    "ended_utc": "2026-12-28T11:53:24Z",
+    "exit": 0,
+    "ordinary_original_wsl": true,
+    "raw_files_mode_0600": true,
+    "aggregate_leaves": 459,
+    "discrepancies": 0,
+    "exact_path_steps": 1200,
+    "paired_intervals": 20,
+    "worst_abs_error": 1.8474111129762605e-13,
+    "original_engine_runs": 0,
+    "source_gets": 0,
+    "original_source_pins_unchanged": true,
+    "raw_data_disclosed": false,
+    "primary_result": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "method": [
+    "Independent HTML/csv readers with exact raw pins; independent CPI cross-product sign; exact rational weights, drift, arithmetic information decomposition and multiplicative wealth, costs and drawdown; independent log and sample variance calculations.",
+    "Common fixed RNG, directly enumerate each circular 5-year paired bootstrap index instead of reusing primary block-sum implementation; verify 20 interval pairs.",
+    "Compare 459 aggregate leaves, numerical tolerance abs 5e-12 and rel 2e-12. Controls verify fixed synthetic calculation and year mutation detection."
+  ],
+  "limits": [
+    "Same historical source, not independent economic sample or primary engine replication. No point-in-time data vintage proof, real fees, fills, portfolio risk equivalence or actual qualification.",
+    "Damodaran source research attribution and no resale; BLS CPIAUCNS via FRED citation requested; originals private only and no raw/row values archived.",
+    "Protocol uses annual calendar and t-2/t-3 lag, not proof historical release availability. Eligibility bound applies only to masked sign arms, not unmasked static alternatives."
+  ],
+  "formal_qualification": "NONE"
+}
