@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "INVERSE-R09-R15-INHERITANCE-3",
+  "base_assets": [
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+  ],
+  "original_external_asset_ids": [
+    "R14-01",
+    "R14-02",
+    "R14-03",
+    "R15-01",
+    "R15-02",
+    "R15-03"
+  ],
+  "new_asset_id": "URA-INVERSE-R09-R15-OPPORTUNITY-BOUND-VS-SELECTION-20261228-1",
+  "new_source_result_ref": "git:blob:cdda00a37c9ea4cd618943aea8d2b1e475c0fbaf",
+  "raw_result_sha256": "34a9d563adf5c90fa0089ce69a0d3bafad7364d1478d9dff35d1bec09003a762",
+  "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+  "disposition": "有限动作集事后最优是诊断上界非事前可得收益；与静态、现金、匹配敞口/完整费用对照。R14 25bp全知双动作月均−5.047bp，较事后固定+11.452，加入现金+33.896；日特征/树主效应不成立，DT比各半−1.290 Holm .0052。R15五动作较三动作+.027bp；Hyst较Base+6.702=暴露+4.529、择时−.860、曲率+.416、费用+2.617，仍落后现金−11.007 Holm .0132；Cover正值候选221/320，实际选正17/320。候选排序失败已由R16独立承接, 不重复同一资产或重跑搜索。；来源资产原ID：R14-01,R14-02,R14-03,R15-01,R15-02,R15-03。R09–15整体验证范围：66固定文件、59/59 SHA一致、10450/0（4061原p的分族Holm等），非原始月度数据或模型/搜索/区间生成的完整独立复现。R16已独立登记，不重复计算或重复赋予资格。",
+  "retained_gaps": [
+    "七轮既有已暴露历史月均现货/价格代理、研究许可源（Coin Metrics CC BY-NC / PDDL等）按原文边界使用；第一可得性、修订时点、实际交易、完整利差、现金息、资金和真实成本未证。",
+    "统计p生成、真实月度路径、原始源、原模型训练、搜索没有重算；仅限固定聚合一致性、独立算术和源代码核对，不能升级为前瞻/正式资格。",
+    "不为增加资产数量逐条重建，保留23原资产ID与固定原件引用，三复合知识提供明确负证据。R16独立研究另保留。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:2f2cfd91983db518198c4a0000ae7de6b4d54c0f",
+  "new_asset_content_hash": "2e59c69f09a4f1a3f891869d914c7cc5d9b2614d0daed660c174eca8c5c3e34c"
+}

@@ -576,6 +576,27 @@
       "evidence_file": "experiments/ebr-r-grobys-kolari-industry48-20261228/evidence-delta.json",
       "evidence_sha256": "e90c3f6f7bb199e6a835871143651fcdac39acd0810ae91d9685604abe1d771b",
       "result_commit": "29bce67bac67bad64705cf033bff7516c6650f51"
+    },
+    {
+      "asset_file": "experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
+      "asset_sha256": "160c2b8d940708a9bd8ef0d6142d7938fa204c65a1d65f7669b7ba19b8f90108",
+      "evidence_file": "experiments/inverse-r09-r15-inheritance-1-20261228/evidence-delta.json",
+      "evidence_sha256": "c7e519c261ac25c429f7f9ee446f9c3dcc4797fc1b82c8cce9f6465808711b51",
+      "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18"
+    },
+    {
+      "asset_file": "experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
+      "asset_sha256": "e2fda13d2e99914ae465d8ea04466cd36089d6630080bedf586a0fb4e49dcdef",
+      "evidence_file": "experiments/inverse-r09-r15-inheritance-2-20261228/evidence-delta.json",
+      "evidence_sha256": "f7df1b8b1f05f66018ba58a095d8bf20187e42872ceb3f5857e0866410206e78",
+      "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18"
+    },
+    {
+      "asset_file": "experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
+      "asset_sha256": "b766c50e0534e38a251985ee2c0cec39198648d1185942d92b08ea2cab82bd6b",
+      "evidence_file": "experiments/inverse-r09-r15-inheritance-3-20261228/evidence-delta.json",
+      "evidence_sha256": "f1f2a612548a30938177763c7087748ee13f2d531fefdcd4e542286c8d246c48",
+      "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18"
     }
   ],
   "limits": [
