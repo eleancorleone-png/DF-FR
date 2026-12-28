@@ -555,6 +555,13 @@
       "evidence_file": "experiments/inverse-r16-fixed-slate-selection-20261228/evidence-delta.json",
       "evidence_sha256": "55b4a1233f6b1b69d2f0840f07abb975160e6df692e2f93ea54c1e50a4ba4cd4",
       "result_commit": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74"
+    },
+    {
+      "asset_file": "experiments/ebr-r-faber-industry10-rotation-20261228/asset-delta.jsonl",
+      "asset_sha256": "9d9fa40ce370e7562bb5efc6a1419c1e27ed124d34ea1ec5ac5ea950e4417f99",
+      "evidence_file": "experiments/ebr-r-faber-industry10-rotation-20261228/evidence-delta.json",
+      "evidence_sha256": "f3548dc1a3c6824445570d6be37bcd8a3abd3a5b60d01feee5af866c837af803",
+      "result_commit": "aec63fa3ff264431e66f42f9e51179bb24f700b1"
     }
   ],
   "limits": [
