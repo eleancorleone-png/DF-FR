@@ -1,0 +1,15 @@
+{
+  "scope": "last correction, exact Note label trim only",
+  "r2_fixed": "aad3f7849341586c2a352bec66bb873c735ef096",
+  "r2_actual_and_independent_metadata": "1146ffd04c52bcbc4126b7d0b65f8fc0e5666947",
+  "one_line_before": "s.cell_value(note_i,0)!=\"Note:\"",
+  "one_line_after": "s.cell_value(note_i,0).strip()!=\"Note:\"",
+  "r2_sha256": "e579b7fe5a1e85ba2067cce34ee88878832e1e38d98156c754fad46ed60935d4",
+  "r3_sha256": "7b2bb5ab880f5a0924887bfb5222ef7e70b7fa2d5aa5cf588a840fd8949aa862",
+  "all_other_source_bytes_unchanged": true,
+  "retained_2013_get": 0,
+  "remaining_original_pins": "2014–2016 only once per unrequested year after valid retained structure; no retry or alternative",
+  "new_problem": "HOLD_STOP_NO_FURTHER_REPAIR_OR_GET",
+  "economic_status": "HOLD; no calculation; no change to other structure checks or custody",
+  "precontrol": "AST_OK; no data processing or GET"
+}
