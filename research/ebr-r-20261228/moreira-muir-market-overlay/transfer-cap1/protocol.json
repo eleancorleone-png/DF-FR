@@ -1,0 +1,85 @@
+{
+  "status": "PRE_SCORE_FREEZE",
+  "source_prior_commit": "b6e3acfabe22f97570a9f87e1a8e3a614c18e800",
+  "study": "EBR-R Moreira-Muir reference transfer and candidate-generation comparative diagnostic",
+  "source": {
+    "vintage": "Dec2024 FIZ archived FF3 monthly and daily exact prior private files only; no GET",
+    "daily_sha256": "2ea687afb4b1b8f75c67bcb8b414a6bc5510e42d36b8671335b0fced2ae3b985",
+    "monthly_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "first_availability": "UNKNOWN",
+    "data_scope": "No raw output, redistribution, Library transfer or AI ingestion. Existing files remain on original machine."
+  },
+  "sample": {
+    "input": "1962-09 through 2019-12 (older data only for calendar lag and initial target)",
+    "development": "1963-01 through 1999-12 444 months",
+    "evaluation": "2000-01 through 2019-12 240 exposed historical months, NOT OOS",
+    "source_units": "Native percent excess return, no borrowing/leverage or underlying holdings; cash excess 0."
+  },
+  "family": {
+    "p": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "lag": [
+      1,
+      2,
+      3
+    ],
+    "cap": [
+      0.5,
+      0.75,
+      1
+    ],
+    "p_zero_lag": "Canonical lag1 only",
+    "parameterizations": 39,
+    "variance": "calendar-month centered daily sum of squares in percentage return squared, lagged 1-3 months; no ff-axi ddof1 in this experiment",
+    "training_scale": "c=sample std raw market training return / sample std of training return divided by lagged variance^p, before cap; p=0 c=1; fixed once per candidate and never fit on later months. w=min(cap,c/RV^p), bounded [0,1]. Equal pre-cap matched training volatility does not imply equal post-cap risk; report actual risk."
+  },
+  "arms": {
+    "A_cap": "Fixed author prior (p1 lag1 cap1) using training c, not previous ex-post c",
+    "C_prime": "New comparable neutral max-min descriptor coverage, NOT current typed 1-minute C (incompatible). Normalized coordinates p/2,(lag−1)/2,(cap−.5)/.5. Seed priority sets first candidate and tie-breaks; then maximize min squared Euclidean distance to previously selected distinct candidates. No scores in ordering.",
+    "D": "Author-prior order closest squared Euclidean normalized distance to (1,1,1) with seed priority ties",
+    "E": "Uniform shuffle of the 39 canonical tuples before dedup",
+    "market": "Static weight1",
+    "cash": "Static weight0"
+  },
+  "budget": {
+    "seeds": [
+      104729,
+      104759,
+      104761,
+      104773,
+      104779,
+      104789,
+      104801,
+      104803,
+      104827,
+      104831,
+      104849,
+      104851
+    ],
+    "shared_seed_per_arm": true,
+    "K": 8,
+    "development_score_calls_per_arm": 96,
+    "behavior_hash": "Exact IEEE big-endian double target vector for prior Dec1962 initial target plus 444 training months; unique hash per arm before any score; skip duplicates and continue. All 39 training trajectories generated for dedup; not equal CPU claim. Distinct coordinate variant with same training targets treated one behavior.",
+    "nomination": "Max training 10bp net annualized Sharpe among positive net mean candidates; deterministic lexicographic parameter tuple ties, else cash. All36 seed-arm nominations and ordered candidate/hash list fixed in memory and hashed before any evaluation calculation; no feedback, search, re-selection. Future variance computed after lock, development monthly slice restricted. Actual source loader reads existing historical data once without external timestamps, no OOS claim."
+  },
+  "cost": {
+    "arms_bp": [
+      0,
+      1,
+      10,
+      14
+    ],
+    "formula": "Native gross monthly percent = w_t * market excess; target L1=abs(w_t-w_{t-1}); assumed deduction bps*.01*L1 percent. Initial previous-month target calculated using same fixed training c and older RV; market/cash previous weights 1/0; no end liquidation. Proxy of target movement only (not shares, actual turnover/slippage/fees)."
+  },
+  "output": {
+    "metrics": "Average across seeds of individual path annualized arithmetic mean, vol, Sharpe, mean exposure, gross mean, target L1 sum. If any path has undefined Sharpe, aggregate Sharpe null with defined count; never omit cash fallback silently. Nominated tuple and target-vector hash only, no monthly path or raw data.",
+    "paired": "For each cost, D minus C_prime,E,A_cap; mean bp/month (percent*100), 2000 common 12-month circular block draws (20 sampled starts per draw, 240 months), random.Random seed2026122807, nearest-rank 2.5%/97.5%. Each month averages same 12 seed paths then paired difference. Seeds are algorithm randomization, not 12 independent market samples; descriptive interval not genuine OOS or strategy qualification. No superiority prespecified; sign and interval reported, no selection from comparisons."
+  },
+  "scope": "No actual market execution, credentials, account, funds, fees or frozen data. No new runtime, network or data acquisition. Reuse exact legal private raw sources, one post-freeze run only after synthetic controls.",
+  "source_sha256": "4cb6b701b8fb119ad1b817524f1e3f516626335e22695faca3ab7ae4065b36bf"
+}
