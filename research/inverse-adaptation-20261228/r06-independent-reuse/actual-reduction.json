@@ -1,0 +1,332 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_R06_SAVED_EVIDENCE_REDUCTION",
+  "report": {
+    "commit": "3ae7509d2eb392cec3fff4da684c30183dd50ff2",
+    "path": "research/inverse-adaptation-20261228/R06-RESULT.md",
+    "blob": "cac95db5099ebc01ac3986166aaab678df9f5995"
+  },
+  "archive": {
+    "filename": "R06-evidence.zip",
+    "bytes": 16235655,
+    "sha256": "b6d3cf3b49e87a61254a175dc93be62f4ff0eec6e770d4bd732b5a91a0a64883",
+    "crc_ok": true,
+    "member_count": 5,
+    "private_original_not_uploaded": true,
+    "members": {
+      "raw.npz": {
+        "bytes": 15961593,
+        "sha256": "4f81c1a44683f917b9a1181c516710d0b2855c31497412fe24a75a64dffe1ba6"
+      },
+      "rows.json": {
+        "bytes": 220859,
+        "sha256": "af7e4bf93ed9881234d914a6e5e5cda4a649761037ee6f5c1471cc6e7f33baa4"
+      },
+      "run.py": {
+        "bytes": 2971,
+        "sha256": "580e9b8858ed1581c22dfe668c84e2830acc0573a4d4a9714faef8ba668894ad"
+      },
+      "summary.json": {
+        "bytes": 995,
+        "sha256": "12e7fd319a9103813f566607ff3b6bf92e0eabe19e68b3e1eae17fcc1abd4e21"
+      },
+      "traces.json": {
+        "bytes": 837660,
+        "sha256": "aab885bedf19b0f29946ae46590c19671cdede0d24a18adfc3a3f487c4142419"
+      }
+    }
+  },
+  "checks": {
+    "unique_keys": 1200,
+    "trace_count": 1200,
+    "seed_count": 100,
+    "world_count": 4,
+    "arms": 3,
+    "unique_candidates_per_trace": 24,
+    "same_candidate_pool_within_seed_world": true,
+    "recorded_segment_evaluations": 115200,
+    "disposition_mismatches": 0,
+    "max_abs_summary_error": 0,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 999,
+    "numpy_version": "2.3.5",
+    "raw_npz_members": 500,
+    "raw_npz_crc_ok": true,
+    "raw_npz_header_shapes": {
+      "8x600 float64": 400,
+      "8x600x8 int64": 100
+    },
+    "null_any_accept": 0,
+    "null_seed_count": 100,
+    "null_any_accept_upper95": 0.029513049607039932
+  },
+  "result": {
+    "conditional conditional": {
+      "accepted_incorrect": 1,
+      "actual": [
+        43,
+        44,
+        4.023658181929988,
+        4.017901596152444,
+        [
+          3.1031170557778176,
+          4.969125458904541
+        ]
+      ],
+      "both_accept": 0,
+      "confirm_mean_bp": 3.8010873799288776,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 1,
+      "paired_positive": 44,
+      "paired_tie": 55,
+      "positive_test": 44
+    },
+    "conditional cross": {
+      "accepted_incorrect": 1,
+      "actual": [
+        2,
+        1,
+        -0.020508342536249478,
+        -0.026264928313793286,
+        [
+          -0.07303819916383605,
+          0
+        ]
+      ],
+      "both_accept": 0,
+      "confirm_mean_bp": -0.6185403027017131,
+      "max_abs_summary_error": 0,
+      "negative_test": 1,
+      "paired_negative": 2,
+      "paired_positive": 0,
+      "paired_tie": 98,
+      "positive_test": 0
+    },
+    "conditional single": {
+      "accepted_incorrect": 1,
+      "actual": [
+        29,
+        1,
+        0.005756585777543808,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "both_accept": 1,
+      "confirm_mean_bp": -0.38406928030316245,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 0,
+      "paired_positive": 0,
+      "paired_tie": 100,
+      "positive_test": 1
+    },
+    "null conditional": {
+      "accepted_incorrect": 0,
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "both_accept": 0,
+      "confirm_mean_bp": -0.8023019000324088,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 0,
+      "paired_positive": 0,
+      "paired_tie": 100,
+      "positive_test": 0
+    },
+    "null cross": {
+      "accepted_incorrect": 0,
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "both_accept": 0,
+      "confirm_mean_bp": -0.5483758944496743,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 0,
+      "paired_positive": 0,
+      "paired_tie": 100,
+      "positive_test": 0
+    },
+    "null single": {
+      "accepted_incorrect": 0,
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "both_accept": 0,
+      "confirm_mean_bp": -0.44616651653284634,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 0,
+      "paired_positive": 0,
+      "paired_tie": 100,
+      "positive_test": 0
+    },
+    "stable conditional": {
+      "accepted_incorrect": 1,
+      "actual": [
+        2,
+        1,
+        0.0045593219071758725,
+        -2.367734439089195,
+        [
+          -3.1953646058204916,
+          -1.6065571206599194
+        ]
+      ],
+      "both_accept": 0,
+      "confirm_mean_bp": -0.5049129693187497,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 26,
+      "paired_positive": 1,
+      "paired_tie": 73,
+      "positive_test": 1
+    },
+    "stable cross": {
+      "accepted_incorrect": 0,
+      "actual": [
+        40,
+        40,
+        3.7214216008461256,
+        1.3491278398497542,
+        [
+          0.7395235864777742,
+          2.0567010605207474
+        ]
+      ],
+      "both_accept": 26,
+      "confirm_mean_bp": 3.6126301557450873,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 0,
+      "paired_positive": 14,
+      "paired_tie": 86,
+      "positive_test": 40
+    },
+    "stable single": {
+      "accepted_incorrect": 0,
+      "actual": [
+        26,
+        26,
+        2.3722937609963703,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "both_accept": 26,
+      "confirm_mean_bp": 2.260956282795154,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 0,
+      "paired_positive": 0,
+      "paired_tie": 100,
+      "positive_test": 26
+    },
+    "weak conditional": {
+      "accepted_incorrect": 0,
+      "actual": [
+        1,
+        0,
+        0,
+        -0.008622180109761702,
+        [
+          -0.10329745705133091,
+          0.07036471747715946
+        ]
+      ],
+      "both_accept": 0,
+      "confirm_mean_bp": -0.5547586720344381,
+      "max_abs_summary_error": 0,
+      "negative_test": 0,
+      "paired_negative": 1,
+      "paired_positive": 3,
+      "paired_tie": 96,
+      "positive_test": 0
+    },
+    "weak cross": {
+      "accepted_incorrect": 1,
+      "actual": [
+        8,
+        1,
+        -0.022425386110170004,
+        -0.031047566219931703,
+        [
+          -0.10837483624709879,
+          0.011693264711928211
+        ]
+      ],
+      "both_accept": 1,
+      "confirm_mean_bp": -0.13001263097101387,
+      "max_abs_summary_error": 0,
+      "negative_test": 1,
+      "paired_negative": 1,
+      "paired_positive": 2,
+      "paired_tie": 97,
+      "positive_test": 0
+    },
+    "weak single": {
+      "accepted_incorrect": 1,
+      "actual": [
+        9,
+        4,
+        0.008622180109761702,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      "both_accept": 4,
+      "confirm_mean_bp": -0.4485834497021026,
+      "max_abs_summary_error": 0,
+      "negative_test": 3,
+      "paired_negative": 0,
+      "paired_positive": 0,
+      "paired_tie": 100,
+      "positive_test": 1
+    }
+  },
+  "raw_header_readonly_first_exit": 1,
+  "raw_header_readonly_final_exit": 0,
+  "actual_aggregation_exit": 0,
+  "wall_seconds": 0.508792614,
+  "scope": "Synthetic saved rows/traces summary reduction, not a scientific rerun; no raw trajectory rescoring; no task execution or market/frozen/real-order data. Exact command code was executed inline but not separately saved as a source file; exact tool stdout preserved.",
+  "reuse": [
+    "HMA profile for source/environment identity, observation availability and evaluation horizon",
+    "existing TaskStore fixed-research handler/receipt, when a genuinely new pre-fixed experiment warrants it",
+    "paired opportunity pool and all cash/failed dispositions; separate correct mechanism from accepted economic result"
+  ],
+  "not_supported": [
+    "automatic state discovery",
+    "cross-world causal or real-market superiority",
+    "formal OOS or ESA",
+    "dedicated new worker solely to repeat this result"
+  ]
+}

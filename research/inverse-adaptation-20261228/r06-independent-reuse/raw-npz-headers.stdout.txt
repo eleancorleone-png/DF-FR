@@ -1,0 +1,13 @@
+NPZ_HEADER [("('(8, 600)', 'float64', False)", 400), ("('(8, 600, 8)', 'int64', False)", 100)]
+stable single positive_truth_in_pool 41 negative_truth_in_pool 48 negative_truth_selected 0
+stable cross positive_truth_in_pool 41 negative_truth_in_pool 48 negative_truth_selected 0
+stable conditional positive_truth_in_pool 41 negative_truth_in_pool 48 negative_truth_selected 2
+weak single positive_truth_in_pool 46 negative_truth_in_pool 34 negative_truth_selected 0
+weak cross positive_truth_in_pool 46 negative_truth_in_pool 34 negative_truth_selected 0
+weak conditional positive_truth_in_pool 46 negative_truth_in_pool 34 negative_truth_selected 0
+conditional single positive_truth_in_pool 44 negative_truth_in_pool 44 negative_truth_selected 0
+conditional cross positive_truth_in_pool 44 negative_truth_in_pool 44 negative_truth_selected 4
+conditional conditional positive_truth_in_pool 44 negative_truth_in_pool 44 negative_truth_selected 0
+null single positive_truth_in_pool 49 negative_truth_in_pool 40 negative_truth_selected 4
+null cross positive_truth_in_pool 49 negative_truth_in_pool 40 negative_truth_selected 2
+null conditional positive_truth_in_pool 49 negative_truth_in_pool 40 negative_truth_selected 2

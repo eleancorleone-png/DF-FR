@@ -1,0 +1,4 @@
+NPZ_MEMBERS 500 CRC_BAD None NAME_ORDER_OK True
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+AttributeError: module 'numpy.lib.format' has no attribute '_read_array_header'. Did you mean: 'read_array_header_1_0'?
