@@ -527,6 +527,13 @@
       "evidence_file": "experiments/ebr-r-mm-fixed-family-envelope-20261228/evidence-delta.json",
       "evidence_sha256": "8e1ec5e23e968e7c8612bd2fb1c050e0ba0a22cf76d00356f1262ed8a7a69e54",
       "result_commit": "6c69662df816d9ff8f1c90df11da5c93dfcf122c"
+    },
+    {
+      "asset_file": "experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl",
+      "asset_sha256": "7cf3f32dadd31324e182063492f209910b0a02647226a6e0f28f7c98599cccf5",
+      "evidence_file": "experiments/ebr-r-tbill-cash-roll-20261228/evidence-delta.json",
+      "evidence_sha256": "8f4f1357f270b52264fdaf0bfda7edf15eca2d4e6a4bc4556bb40d3943b32bb4",
+      "result_commit": "743f1a4450984365629e9265a9198e6dea57ba0c"
     }
   ],
   "limits": [

@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-TBILL-CASH-CONTRACT",
+  "base_assets": [
+    "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-TREASURY-BILL-CASH-ROLL-20261228-1",
+  "new_source_result_ref": "git:blob:021bfbe43374ca93f3dcf11379d9869b0cd700f4",
+  "raw_result_sha256": "cfccf555a4d63ce7507a04f29729bde97a4cbde344face791c20ff9ffb22464f",
+  "result_commit": "743f1a4450984365629e9265a9198e6dea57ba0c",
+  "disposition": "TreasuryDirect官方同期限自动续投合同现金基准，非Alpha研究。2010 final rule、2025 CFR source note未修订支持13周7次续投/26周3次，完全同期issue=maturity、不同期限/不齐则取消；2017单年度CFR未独立取得。固定2017首共同发行日期、假想$10000现金与固定面额、不增加面额、退款留零息现金。10人工controls，单次合法财政部历史2017–19 GET精确65740B SHA94ad22ea0f113a790ff0feec54dcf6926240c2e0f10b484cd12691e4076e42b9、312行、52共同2017发行日，最初宿主transport断连HOLD保留，原机自然恢复后发现实际一次attempt/HTTP200/原件及完整聚合，0再GET或重跑，原进程退出码仍UNKNOWN。两个固定链实际8/4腿完整到期、728日同期限，假想终端现金$10270.60/$10274.01，全期毛回报2.7060%/2.7401%，仅同一历史条件差$3.41，不作后续选择或投资建议。独立3184/0逐原行身份、日期、收付现金/精确分币与收益汇总，source pins完全匹配。将完整合法现金基准和恢复证据复用到未来可比较金融评价，不能当作已执行或策略资格。",
+  "retained_gaps": [
+    "政府历史拍卖价格真实，但假设获得分配、支付与到期收回均为合同模拟；实际账户、场所资格、申购、税、费用、流动性、可得时间/历史修订UNKNOWN。没有实际交易或资金使用。",
+    "2017–19同一段历史、两条相关合同现金流，不是Alpha/OOS或未来期限优劣，现金留存零息/固定面额并非任意再投资；2017独立年度法条未单独取得。",
+    "原机先前通信丢失，持久attempt/raw/receipt/aggregate完整且独立核验，不称原始进程已知exit0；独立冷核exit0，0重复GET或原主程序重跑。源行和身份留私有，公开合规摘要。未修改PRD/冻结/资格或费用。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:b3ef37519ebd8379d1632caa3a3c95b8fed70f27",
+  "new_asset_content_hash": "3d02b0ee666c663dd8cae2138815b0a4cdcfdacba379434046372524fcc64bad"
+}
