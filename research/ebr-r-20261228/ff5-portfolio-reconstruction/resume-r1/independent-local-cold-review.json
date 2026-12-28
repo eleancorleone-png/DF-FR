@@ -1,0 +1,40 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT",
+  "checks": 38861,
+  "mismatches": 0,
+  "factor_month_checks": 2712,
+  "max_abs_pp_per_factor": {
+    "SMB": 0.005,
+    "HML": 0.005,
+    "RMW": 0.005,
+    "CMA": 0.005
+  },
+  "tolerance_pp": 0.015,
+  "selected_months_per_factor": 678,
+  "source_precision_counts": {
+    "A": {
+      "2": 2712
+    },
+    "BM": {
+      "4": 4068
+    },
+    "OP": {
+      "4": 4068
+    },
+    "INV": {
+      "4": 4068
+    }
+  },
+  "period_stats_independently_recomputed": 128,
+  "method": "Independent parser with value-weighted block, exact Fraction 18-column factor coefficient matrix, second moment and Decimal70 sqrt; receipt ZIP CRC and source pins, old HOLD preserved. No original main rerun.",
+  "actual_independent_exit": 0,
+  "actual_command_wall_seconds": 0.747101082,
+  "source_sha256": "cf12003f4ef087983067f1743a548c69df83e74b335e5a011ddb747d6ba51ad8",
+  "source_bytes": 7727,
+  "aggregate_sha256": "8f0b1d6d33c8b3fb690bf4bc3f6272e56ea42efd0378aa3a38d437f45e04f924",
+  "source_custody": "Exact actual source readback. Actual stdout was tool output only, no local stdout file; this receipt is retrospective from the observed actual tool result, not a substitute raw stdout.",
+  "raw_rows_transmitted": 0,
+  "network_gets": 0,
+  "qualification": "NONE",
+  "stock_level_and_actual_economic_returns": "NOT_RECONSTRUCTED"
+}
