@@ -45,7 +45,7 @@ def parse_ipt(raw):
   for col,v in cells.items():
    vin=headers[col]
    if vin>201912 or k>201911:continue
-   if vin==201912 or (197000<=vin<=201911 and k in (shift(vin,-1),shift(vin,-13))):
+   if vin==201912 or (196912<=vin<=201911 and k in (shift(vin,-1),shift(vin,-13))):
     try:x=Decimal(v)
     except Exception:continue
     if x.is_finite() and x>0:values[(vin,k)]=x
