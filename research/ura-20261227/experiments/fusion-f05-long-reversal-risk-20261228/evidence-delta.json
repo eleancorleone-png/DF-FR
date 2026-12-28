@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "F05-LONG-TERM-REVERSAL-RISK-DIAGNOSTIC",
+  "base_assets": [
+    "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+    "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+  "new_source_result_ref": "git:blob:0bccde8921ee504f8139e97550b689f6c1da8058",
+  "raw_result_sha256": "867710ee64737479e10c280e3be3ae6c579ecb9ca3e745edcd8440453ed620a1",
+  "result_commit": "70ce34cf6fa441f20ad363d19fb2db5beac9b87e",
+  "disposition": "F05新独立经济机制：作者六size×60–13 prior长期反转官方Dec2024 FIZ研究组合唯一GET，588月开发/12gap/120月评价(2014-07..2024-06)，旧同FF3 RF/factors复用, t−1月形成且跳过近12月，不是原DBT35股36月残差复现。固定月度外层size平衡低/中/高rank、全6、市场、RF，0/10/25/50bp L1 wrapper，底层作者月度重构成本未知。开发三组FF3 OLS beta先锁，评价仅诊断d−beta·F不扣训练alpha/unrealized factors不预测，不拟合选择。一次.2247s exit0。主25bp LOSER−NEUTRAL annual netlog−109.6634bp CI[-733.1714,+431.0405]bp，毛log−109.1364、费−.5271bp，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。小/大size gross simple+37.9/−61.4bp，等size−11.75bp=已实现训练beta因子贡献+23.4466bp+残余−35.1966bp，均不证风险调整优势。净log差Jan+150.205bp贡献，其他月−259.869bp，只描述不事后筛季节；年波动21.818%/16.771%、DD−43.071/−28.703，经济风险不同。独立18095检查0超容差，exact 4×4 Fraction OLS residual0、24成本路径、29区间58端点、最大财富误差5.329e−15。可复用明确区分净log经济效用/简单毛差及锁定因子归因/季节边界，不以后验挑参数或反向。",
+  "retained_gaps": [
+    "later FIZ作者源，原始成分时点和底层成员重构未知；六组合层不是DBT逐股完整策略，历史已暴露无独立OOS，学术汇总原始私有。",
+    "外层L1成本含RF非真实交易、底层换手/费用、实际风险匹配均未证明。训练beta诊断使用评价期已实现因子，不是事前预测或可执行净alpha。季节差描述不作后验选取。",
+    "研究路径固定一臂一个，不主张搜索效率；独立计算不等金融有效性，无正式部署/资格/真实交易、PRD冻结不变。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:3705c298880d9cb2a2e84b9af9fde8fa73195d65",
+  "new_asset_content_hash": "e96a68a03b45352e4a10fb5950a6f5b3496cbbc212e7cc33091ee42127fb6a13"
+}
