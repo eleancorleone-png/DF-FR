@@ -1,0 +1,19 @@
+{
+  "source": "https://www.macrohistory.net/database/",
+  "purpose": "Official HTML metadata / exact Excel link only",
+  "attempts": 1,
+  "actual_status": 403,
+  "process_exit": 1,
+  "source_output": "urllib.error.HTTPError: HTTP Error 403: Forbidden",
+  "receipt_kind": "Tool observed summary, not exact persisted standalone receipt",
+  "data_get_attempts": 0,
+  "retry": false,
+  "alternate_route": false,
+  "result": "HOLD_SOURCE_ROUTE_ABANDONED",
+  "documentation": "https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf?t=1676279836",
+  "license": "CC BY-NC-SA 4.0",
+  "references": [
+    "Jordà, Schularick, Taylor (2017) Macrofinancial History and the New Business Cycle Facts",
+    "Jordà, Knoll, Kuvshinov, Schularick, Taylor (2019) The Rate of Return on Everything, 1870–2015"
+  ]
+}
