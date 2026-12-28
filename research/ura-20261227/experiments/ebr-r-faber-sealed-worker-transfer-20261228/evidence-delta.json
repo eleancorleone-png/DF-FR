@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-FABER-HOLD5-FIXED-WORKER-2020-2024",
+  "base_assets": [
+    "URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1",
+    "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1",
+  "new_source_result_ref": "git:blob:74e1ded58256fa6274bdc1cc70d4c4cc6f0786d2",
+  "raw_result_sha256": "c8ca78b19f921b53a5cd78602baab2426ca901e74044d8a3b5207aa2ac68ffff",
+  "result_commit": "b456018efd9c962202169856e8b7c4e114e29f59",
+  "disposition": "Faber成熟原型实际程序化接入已有EBR05固定研究链，隔离恢复65/65基线和70/70候选前后精确；TaskStore/Worker核心不改；23合成预检、三实际过程exit0/0stderr、唯一gen1 COMMITTED，count[1,0,0,0]→[1,1,1,0]，重复admission ALREADY_ADMITTED、已提交重开只读REPLAY无primary compute、DB hash不变、7域投影研究-only，registry/ESA/decision拒绝。精确旧ZIP0GET，2019预热12月+2020–24新评分60月，Strict/Hold5/EW四固定成本和3×4配对区间，1620主不变量。毛CAGR 21.391/18.333/13.801%，25bp20.007/17.493/13.630%，50bp18.637/16.656/13.459%。Hold5年漂移L1降37.77%（4.58→2.85），毛log差−21.2556bp/月、费节省25bp档+3.6075、50bp+7.2231，净−17.6481 CI[−104.17,41.11]、−14.0325[−101.17,45.05]；Strict−EW/ Hold5−EW在25bp点+45.5049/+27.8567但CI跨0，全12区间跨0。较高费档的前段点优势未迁移，不重新调参。独立R2 2247/0，12路径12区间24端点，最大3.55e−13bp，精确panel hash、read-only DB及过程证据；首次scope和R1首块独立审计错误单独HOLD保留，无原worker重跑。仅已暴露历史和固定研究工程可复用，不是生产/正式验收/真实策略资格。",
+  "retained_gaps": [
+    "源为原先已合法私存Dec2024 FIZ，2020–24是历史暴露新评分窗、60月非真独立OOS、首次可得与真实成交未知，费用仅目标漂移毛L1假设非真实账户/执行。",
+    "实际是隔离源候选通过固定研究TaskStore/Worker链，不是正式安装/新生产能力；仅聚合投影，既有registry/ESA/decision依旧拒绝。内置verify只核有限算术与hash，独立Decimal45用于科学数值核查。",
+    "两次独立审查HOLD（scope层次错误与首个value-weighted monthly表截断错误）独立侧修复并留证，原实际worker未重新执行、唯一gen1，R2一次全路径核验通过。无新GET、无实际费用/真实订单/冻样/权限扩展。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:391168d2b327b566fc286c8b4523d5019f962268",
+  "new_asset_content_hash": "eadd1b2329070eb63aad95ab7f9cd50e32ec906de1fe7f2b543057488f37cb1f"
+}
