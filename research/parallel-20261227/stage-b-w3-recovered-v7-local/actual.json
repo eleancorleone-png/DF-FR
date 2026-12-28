@@ -1,0 +1,36 @@
+{
+  "status": "PASS_SCOPED_RECOVERED_V7_LOCAL_ROUTE_RENDER_CONTRACT",
+  "source_head": "f000ff66e06e202ce5335223deb64e80d4ace161",
+  "base_b_readview_sha256": "21783c6cfce0177134540035a7b6c6f5725b93013363db0a09ab23ec46fe9e72",
+  "base_bc_readonly_sha256": "4caadcb92d1cbee3b39344f878dfb2a7d3acf291f3c0dd8873def205c9ed3eaf",
+  "base_index_sha256": "bd085cd11aa3b2db9f26706f4884e89f477db53c656ea764aedff1833e10719f",
+  "candidate_b_readview_sha256": "0961272d563cb75d67746f1dc2817b77632ef26d6330a17701c8c24841c062b0",
+  "candidate_bc_readonly_sha256": "196573eb0c1b9b10c8499b487c26db192e053f8110eecbd9bacf078656b7776e",
+  "first_route_sha256": "b26a6007ad99d237f35cbacaccf4e8ce0489f82c27371db96a05ddfbcf33c64b",
+  "source_checkout_unchanged": true,
+  "actual_checks": [
+    "absent subject denied before connector",
+    "non-GET denied before connector",
+    "default no connector HOLD",
+    "actual expired persisted receiver HOLD clears",
+    "actual disconnected HOLD",
+    "old archive route exact",
+    "historical controlled-clock route exact completed fixture",
+    "actual render entry inserts distinct selector",
+    "deterministic DOM renders seven domains and receipt"
+  ],
+  "additional_final_route_checks": {
+    "route_no_store": true,
+    "wrong_pin_hold": true,
+    "controlled_historical_only": true
+  },
+  "syntax_check": "Node ES module exact candidate PASS after explicit package type",
+  "actual_stale": "HOLD",
+  "actual_disconnected": "HOLD",
+  "historical_positive_only": "FIXED_ONLY_RENDER_CONTRACT_NOT_CURRENT",
+  "actual_hosted_auth": false,
+  "site_mutations": 0,
+  "actual_runtime_reads": 0,
+  "real_orders": 0,
+  "missing": "No actual authenticated dynamic local-to-hosted connector; default genuine index call supplies no callback and remains HOLD. Not a deployed route or Android/browser verification."
+}
