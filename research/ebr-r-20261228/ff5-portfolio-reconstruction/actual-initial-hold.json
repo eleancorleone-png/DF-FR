@@ -1,0 +1,37 @@
+{
+  "status": "HOLD_PRINT_PRECISION",
+  "candidate_commit": "1afcea779bd9bd99706726d4b8522e4244168fc7",
+  "actual_window_utc": "2026-12-28T09:00:22Z to 09:00:25Z",
+  "actual_source_gets": 2,
+  "actual_science_runs": 0,
+  "received": [
+    {
+      "source": "A",
+      "http": 200,
+      "bytes": 11456,
+      "sha256": "1fe2f152df67c30146bbf6ebcc9c81d09f67ce403f2e99dfd736817150e10b14",
+      "etag": "3ba673283714db1:0",
+      "last_modified": "Tue 01 Oct 2024 19:21:47 GMT"
+    },
+    {
+      "source": "BM",
+      "http": 200,
+      "bytes": 145906,
+      "sha256": "7623f260cb4719d660c4ab000fd83d7fe9bc06d5cbe30d28adf888ea54df2494",
+      "etag": "416aab273714db1:0",
+      "last_modified": "Tue 01 Oct 2024 19:21:45 GMT"
+    }
+  ],
+  "not_requested": [
+    "OP",
+    "INV"
+  ],
+  "stdout": {
+    "status": "HOLD",
+    "reason": "PRINT_PRECISION"
+  },
+  "hold_bytes": 100,
+  "hold_sha256": "65ffcdc967791dc195b91a61feaba912f87694d853632ec98a5f4348383693da",
+  "exit_evidence": "Python candidate defined controlled HOLD exit2; wrapper interpolated exit variable, bash numeric argument required, observable tool exit2; no successful mathematical scoring or aggregate.",
+  "scope": "Raw files preserved private on original. No values redistributed, no retry. Schema diagnostics only before continuation; no scientific change."
+}
