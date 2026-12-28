@@ -1,0 +1,55 @@
+{
+  "schema": "DF-FR.EBR-FX-CFTC-ECB.INITIAL_ACTUAL.HOLD.v1",
+  "fixed_preregistered": "f3562344377ba15e465464c5795436020666c332",
+  "status": "HOLD_SCIENCE_NO_RETRY",
+  "controls": {
+    "capture": 6,
+    "science": 10,
+    "actual_both_pass": true,
+    "network_requests_in_controls": 0
+  },
+  "actual_source": {
+    "CFTC": {
+      "status": "PASS_SCOPED_FIXED_CFTC_SOURCE",
+      "source": "Commodity Futures Trading Commission, TFF Futures Only, fixed public API",
+      "http": 200,
+      "content_type": "text/csv",
+      "bytes": 104224,
+      "sha256": "889ea14e9422f6238f7ef503807f29fb9063e88f95d8a3a2b5d049d72901ec2b",
+      "rows": 634,
+      "attempts": 1,
+      "retry": 0,
+      "received_utc": "2026-12-28T07:20:45.239371+00:00",
+      "raw_private": true
+    },
+    "ECB": {
+      "source": "Source: ECB statistics; original unmodified previously authorized historical archive",
+      "restored_original": true,
+      "zip_bytes": 29588,
+      "zip_sha256": "1a3137de6553ef01b9189aaeca0f6cb8ecdbbdf69b3b63df52db8ead3b0f4293",
+      "member_order": [
+        "reference.csv",
+        "acquisition-receipt.json"
+      ],
+      "reference_member_bytes": 984088,
+      "reference_member_sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+      "metadata_member_bytes": 755,
+      "metadata_member_sha256": "bf04a5bc6bb6018e81a47f8e4685a3a060ba21ec455bca3095e0a84e62b852b4",
+      "metadata_confirms_raw_pin": true,
+      "zip_crc_ok": true,
+      "new_requests": 0
+    }
+  },
+  "actual_science": {
+    "attempts": 1,
+    "exit": 2,
+    "stderr_bytes": 0,
+    "error_type": "ValueError",
+    "reason": "ECB_ZIP_LAYOUT",
+    "economic_outcome_calculated": false,
+    "source_values_parsed": false,
+    "explanation": "Original fixed script checked sole reference.csv member before reading ECB raw value; exact previously saved archive contains reference.csv plus its fixed acquisition receipt. Python evaluates the ECB source argument before CFTC parse, so no economic rows or targets were parsed. All original input pins intact. This is an exact archive layout contract mismatch, not scientific failure or data corruption.",
+    "original_source_sha256": "5ca32b9e8f8a43d224b28efa52e25e51047c45bfb188068ff7d61f29b8e7ea7a"
+  },
+  "rights_and_scope": "CFTC public data and ECB historical reference; no raw data or per-date economic values published; no fee/account/frozen/real trade; historical first availability UNKNOWN. The original science HOLD remains. New preregistered layout-only correction may reuse exact private data without another GET; no changed science/threshold or post-outcome selection."
+}
