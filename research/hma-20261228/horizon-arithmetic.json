@@ -1,0 +1,62 @@
+{
+  "checks": 1990,
+  "failures": 0,
+  "rows": [
+    {
+      "case": "short_decay",
+      "a": 8,
+      "rho": 0.5,
+      "roundtrip_cost": 10,
+      "finite_scan_best_h": 3,
+      "finite_scan_mean": 1.3333333333333333,
+      "cash_dominates": false,
+      "interior_optimum": true,
+      "break_even_total": 16
+    },
+    {
+      "case": "long_decay",
+      "a": 8,
+      "rho": 0.9,
+      "roundtrip_cost": 10,
+      "finite_scan_best_h": 6,
+      "finite_scan_mean": 4.580786666666667,
+      "cash_dominates": false,
+      "interior_optimum": true,
+      "break_even_total": 80
+    },
+    {
+      "case": "total_edge_equals_cost",
+      "a": 8,
+      "rho": 0.5,
+      "roundtrip_cost": 16,
+      "finite_scan_best_h": 200,
+      "finite_scan_mean": -4.9784122222889135e-62,
+      "cash_dominates": true,
+      "interior_optimum": false,
+      "break_even_total": 16
+    },
+    {
+      "case": "constant_edge",
+      "a": 8,
+      "rho": 1,
+      "roundtrip_cost": 10,
+      "finite_scan_best_h": 200,
+      "finite_scan_mean": 7.95,
+      "cash_dominates": false,
+      "interior_optimum": false,
+      "break_even_total": null
+    },
+    {
+      "case": "insufficient_total",
+      "a": 0.5,
+      "rho": 0.9,
+      "roundtrip_cost": 10,
+      "finite_scan_best_h": 200,
+      "finite_scan_mean": -0.025000000017637698,
+      "cash_dominates": true,
+      "interior_optimum": false,
+      "break_even_total": 5
+    }
+  ],
+  "scope": "Closed-form arithmetic fixture; no financial data, simulation or calibrated parameter"
+}
