@@ -1,0 +1,73 @@
+{
+  "scope": "DMO public historical aggregate outputs, 2013–2016 only; private noncommercial research",
+  "index_url": "https://www.dmo.gov.uk/data/gilt-market/historical-prices-and-yields/",
+  "index_actual": {
+    "http": 200,
+    "bytes": 35881,
+    "sha256": "e2db382c498a9f0ddf8bb227c517fee4b5ccd9e96ad7daa41c1779ed0fe44646"
+  },
+  "head_actual": [
+    {
+      "year": "2013",
+      "url": "https://www.dmo.gov.uk/media/m1rbsksn/2013-gilt-reference-prices.xls",
+      "size": 9341440,
+      "last_modified": "Mon, 23 Jan 2023 12:45:17 GMT",
+      "etag": "\"1d92f288b0d2680\"",
+      "status": 200,
+      "content_type": "application/vnd.ms-excel",
+      "redirect": false
+    },
+    {
+      "year": "2014",
+      "url": "https://www.dmo.gov.uk/media/z2wp0lap/2014-gilt-reference-prices.xls",
+      "size": 9246208,
+      "last_modified": "Mon, 23 Jan 2023 12:45:49 GMT",
+      "etag": "\"1d92f289e1b6a80\"",
+      "status": 200,
+      "content_type": "application/vnd.ms-excel",
+      "redirect": false
+    },
+    {
+      "year": "2015",
+      "url": "https://www.dmo.gov.uk/media/3dmb2bao/2015-gilt-reference-prices.xls",
+      "size": 8944128,
+      "last_modified": "Mon, 23 Jan 2023 12:46:37 GMT",
+      "etag": "\"1d92f28bbbace80\"",
+      "status": 200,
+      "content_type": "application/vnd.ms-excel",
+      "redirect": false
+    },
+    {
+      "year": "2016",
+      "url": "https://www.dmo.gov.uk/media/gehhtwrk/2016-gilt-reference-prices.xls",
+      "size": 8709120,
+      "last_modified": "Mon, 23 Jan 2023 12:47:08 GMT",
+      "etag": "\"1d92f28cd280a00\"",
+      "status": 200,
+      "content_type": "application/vnd.ms-excel",
+      "redirect": false
+    }
+  ],
+  "total_bytes": 36240896,
+  "outer_window": "2013-01-01..2016-12-31",
+  "purpose": "structure and custody only; no return calculation or selection; no expanding period",
+  "reader": {
+    "python": "3.12.16",
+    "xlrd": "2.0.1",
+    "license": "BSD metadata; shipped LICENSE SHA256 b5a5dbce60265e305a815a6cb83ed07f24519d8ba644f2a307994488bced8815",
+    "available_storage_bytes": 19672252416,
+    "available_memory_bytes": 9957937152,
+    "install": false
+  },
+  "sources": {
+    "terms": "https://dmo.gov.uk/terms-of-use/",
+    "ogl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "ownership": "https://www.dmo.gov.uk/media/d1qpvcls/opnot160316.pdf#page=17",
+    "method": "https://www.dmo.gov.uk/media/ag4f2q55/gemref.pdf",
+    "historical_fields": "https://www.dmo.gov.uk/data/ExportReport?reportCode=D3B",
+    "contract": "https://dmo.gov.uk/data/pdfdatareport?reportCode=D1A",
+    "coupon": "https://www.dmo.gov.uk/responsibilities/gilt-market/about-gilts/",
+    "formulas": "https://www.dmo.gov.uk/publications/gilt-market/formulae-and-examples/"
+  },
+  "status": "PRE_ACQUISITION_NO_RAW_GET"
+}
