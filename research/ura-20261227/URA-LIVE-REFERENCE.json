@@ -289,6 +289,27 @@
       "evidence_file": "experiments/hma-initial-horizon-cost-20261228/evidence-delta.json",
       "evidence_sha256": "25021385b25bf4374dc731c0f521545bea31f471090ba07e79b0bc43c9d13629",
       "result_commit": "1b7400867c2d3150840ced3040bc4ef2e655c7ef"
+    },
+    {
+      "asset_file": "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "asset_sha256": "8c18aa013b035530d13f31a70f1aa5e71dea258a2f4b3db8e8e4f9f588541fb3",
+      "evidence_file": "experiments/ebr03-fed2021-aggregate-20261228/evidence-delta.json",
+      "evidence_sha256": "5a225c5f9d28151044c5ffe348031076e1c2299892e3952f8046e64d7bc1412d",
+      "result_commit": "60090ae38851292fceff040060708da3e75461ec"
+    },
+    {
+      "asset_file": "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "asset_sha256": "cb58c723321c8e616724ed665d4707693ed4ce5a99e13c344b1871c52657be63",
+      "evidence_file": "experiments/ebr01-joint-factor-mechanism-20261228/evidence-delta.json",
+      "evidence_sha256": "f8a38e905fb0f7bf0a87ce5c02a4b43c60743c5f4284063ad820aba39b42b1b7",
+      "result_commit": "60090ae38851292fceff040060708da3e75461ec"
+    },
+    {
+      "asset_file": "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "asset_sha256": "e4a14efd7da083adcab2bfba50908df2885886018bf24dbaaaab1293b57879de",
+      "evidence_file": "experiments/ebr-external-component-contracts-20261228/evidence-delta.json",
+      "evidence_sha256": "ccce588d8c598576ab14cd6d46150c299bd53c77c04950fddc679e8df70001c6",
+      "result_commit": "7e7aaff0ead1393169096f10cee48343f78f6887"
     }
   ],
   "limits": [

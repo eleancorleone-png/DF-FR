@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR01",
+  "base_assets": [
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR01-JOINT-FACTOR-MECHANISM-20261228-1",
+  "new_source_result_ref": "git:blob:17a737dc328636345a24dce3facddebf54d5ee11",
+  "raw_result_sha256": "594411420214d88b95bf245371eaca7b83e595192d2c2877f41d337955aae94b",
+  "result_commit": "60090ae38851292fceff040060708da3e75461ec",
+  "disposition": "清洁室人工36世界×seed、8共享pair拟合槽，697独立储存聚合核验0差；SUPPRESSOR MSE改善+.211563 CI[.203673,.219453]达.01，marginal slot0 12/12 vs0/12；MISMATCH −.071125 CI[−.086454,−.055797]且均净负，NULL−.000323 CI跨0。预测协同非交易效用；机制错配负迁移。",
+  "retained_gaps": [
+    "固定锚test diagnostic在候选锁前，未参与选择；候选test后，无物理custody，预报hash而非事前GitHub固定。",
+    "原逐日期panel/预测/ledger未保留，冷核聚合不重跑DGP；非原版AlphaGen复现、真实金融或ESA。",
+    "同共享计算槽，非独立CPU相等。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:ef4e9bef646664c349bcaf0cc8de0495aa90dbf2",
+  "new_asset_content_hash": "c8f794d837a0a9f63d369e3f41e703f09ad27f3ad94d5906ee9bf3b85f1a5ac7"
+}

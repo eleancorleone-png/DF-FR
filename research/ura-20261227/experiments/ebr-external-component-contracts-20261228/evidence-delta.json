@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR02/06",
+  "base_assets": [
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-EXTERNAL-COMPONENT-CONTRACTS-20261228-1",
+  "new_source_result_ref": "git:blob:cc6097451ad8ad97af3aa2e0a7b2066ba050423c",
+  "raw_result_sha256": "1a6759cea78f864269ab67c67ab7161b04ea7e05ab0be9f9f66b410609c5929c",
+  "result_commit": "7e7aaff0ead1393169096f10cee48343f78f6887",
+  "disposition": "Qlib v0.9.8 MIT原AST及normalize带明确doubles，17/17、7源码及2提取hash独立一致；未来Ref语法允许独立guard拒，非完整import/compute。skfolio1.18.8 BSD七wheel，6/6契约实际及63项独立检查0差；逐观察cost .123 vs一次 .141、per asset .2 cap可全局L1 .4、gross drift与4fold顺序确认。保留研究对照，不替换精确ledger。",
+  "retained_gaps": [
+    "Qlib未完整import/compute，只有单人工availability、有限AST support，不代表全部PIT或生产安全。",
+    "skfolio成本是代理语义、不能替代精确逐事件交易ledger；合成不证明金融有效性。",
+    "RD-Agent完整host/LLM/许可及真实数据HOLD；Alpha无授权不复制；LEAN不引入整栈。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:6b14b742f25b7d74f7a2aafa4f8ce214561e5174",
+  "new_asset_content_hash": "1ef3e063ecc956b109f7ff4b716f17e61213b14985b924aa310173dde6d7f71b"
+}

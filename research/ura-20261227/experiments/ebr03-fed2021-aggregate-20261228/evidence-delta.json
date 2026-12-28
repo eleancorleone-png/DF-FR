@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR03",
+  "base_assets": [
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+  "new_source_result_ref": "git:blob:b5ef0fbfce9caddbecb23713be551adba9605fd4",
+  "raw_result_sha256": "fe053aeda82c494404507aee6403cd08a9352c9148dbcdd786070315738c3d1b",
+  "result_commit": "60090ae38851292fceff040060708da3e75461ec",
+  "disposition": "2021正式附件一次GET，1140月，预定2000–2019共同240月(168/72)，BMdec .773145→−.327799，Mom12m .228252→1.042806，GP .280631→.631556，等权 .427343→.448854原单位，后期等权block CI[.138812,.767068]，2645独立检查0差；长期机制有差异与互补，非策略盈利证明。",
+  "retained_gaps": [
+    "已发布股票长短组合聚合，不是逐股/真实交易/实盘成本；旧数据PIT未知，非独立OOS。",
+    "精确2021单位未确证，仅当前作者文档百分比，额外摩擦仅条件敏感性。",
+    "私有原始数据未分发/模型训练/真实执行。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:5b43bb4ccc901383dc7f883e62e3a186d5d54b31",
+  "new_asset_content_hash": "a35e8808d5497e42b82415ada702febf855e4db7158ec9c5c524aad39c96a143"
+}
