@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "R17-US-ANNUAL-EXANTE-INFORMATION-20261228",
+  "base_assets": [
+    "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+  ],
+  "new_asset_id": "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1",
+  "new_source_result_ref": "git:blob:a9ae63e3d81ff49f79c573641baf174dde4fc384",
+  "raw_result_sha256": "c03587f71a5ba923cef3016b3158d7ddbe127ee499084c51547192fb6c7f22ef",
+  "result_commit": "f02679579ced1518c05fa814ea3e33b8f8ab4bbf",
+  "disposition": "R17新经济输入：Damodaran官方个人研究历史股息含股权/十年美国国债总回报和独立BLS CPIAUCNS 624月，固定1971–2020 50年度/50可识别无tie或unknown，滞后两年通胀加速度映射60%股票±20%，反向/同mask确定随机/静态40%、60%、80%对照，无搜索。复用既有Faber漂移费用核，27合成控制；唯一实际6×4费用、20配对5年块2000区间，0.1246s exit0，六pin不变；独立Fraction直接路径1200、459聚合叶0差/20区间最大误差1.85e−13。关键可计算知识：实际算术增量δE[Sx]=δE[S]E[x]+δCov(S,x)；同可用性A的事后上界δE[A|x|]、最佳固定方向δ|E[Ax]|、灵活事后差额必须在同mask，不是可预知收益；净log另拆毛曲率与精确再平衡费。25bp假设费主规则算术+53.72bp/年＝暴露+7.83488+协方差45.88512；毛log+44.1094（曲率−9.61059），费log−7.83911，净+36.2703，CI[−73.0936,+145.6452]跨0且低于预注册50bp，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。事后上界312.28bp，mask固定最佳97.936bp，灵活差214.344bp；不是可达财富。反向−66.2213、随机−91.5846、静态80/20+58.6756bp皆区间含0，风险不等；主11.44%年波动/DD−21.89% vs base10.80%/−20.85%。实际经济机会与可识别性、真实净值和风险分别记录，不从点正或负证据自动换/淘汰生成规则。JST官方403及旧CAPE workbook 301须分别HOLD，不以US成功冒充18国或原CAPE完整复现；只新增一个知识资产。",
+  "retained_gaps": [
+    "同一美国已暴露且修订历史，CPI年均及t−2/t−3滞后不能证明历史首发/PIT；无国外/独立样本外、真实实际费用、成交、可交易性、风险等价或ESA。Author许可仅非商业研究署名/不转售，底层原系列权利未知，原始数据仅私有留存。",
+    "同A的灵活事后机会是单期算术固定动作上界，非完整路径费用/真实执行可达。单个确定随机路径不是随机族期望验证，不选择最佳方向、参数或后验组；相同年度依赖，CI描述性，主检验未支持增量不等同所有条件性策略无效。",
+    "已有Faber通用step复用、固定纯函数和实际隔离执行，不是生产Worker部署或普遍资格门控；首次launch外层误检公开源码0644止于评分前，实际评分唯一完成；独立用同原数据冷核并不代表独立金融证据。负知识可供后续局部条件检验，不能永久禁止。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:9ef4ee49ebaffb1b7c4ed2e1c49b728562541179",
+  "new_asset_content_hash": "beef5d7925e4e5bc4558310718894705e2aae93612407a380f94dbb9a3ced22b"
+}
