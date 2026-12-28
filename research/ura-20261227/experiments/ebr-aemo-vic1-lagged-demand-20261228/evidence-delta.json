@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-AEMO-VIC1-2024-PRICE-DEMAND",
+  "base_assets": [
+    "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+    "URA-EBR13-DMO-ADWIN-RISK-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-AEMO-VIC1-LAGGED-DEMAND-20261228-1",
+  "new_source_result_ref": "git:blob:e21c625db90b4f894b1912b28447671e8cacb7cc",
+  "raw_result_sha256": "ef6f30f639d30ad47e187a185b73cc75bf25051de10ae182a261ed3e7c286020",
+  "result_commit": "b2369436d29d5206602d7329575dfd38d0143469",
+  "disposition": "澳大利亚AEMO NEM VIC1官方2024Jan/Jul两历史实际CSV各8928完整5分钟，固定UTC+10、744小时，实际负价格2337/420、零39/15。Jan741共同训练、Jul741共同评价，H−2输入完全跳过H−1。日历+滞后RRP基线MAE68.6806046 vs 增滞后需求和变化67.9069151，减少.7736895 AUD/MWh、1.1265%，固定7日配对区块CI[−.90319,2.50825]，不达5%且跨零。独立76469检查零差，Fraction面板hash精确，NumPy2.3.5独立最小二乘同结果。",
+  "retained_gaps": [
+    "实际电力现货清算市场但非金融工具可成交报价；MW需求、RRP AUD/MWh简化CSV完整MMS源谱未知，需求不等所有消费/供需缺口。此为签名价格预测描述，不是收益、风险资金、储能或发电获利。",
+    "2026当前发布历史修订档，初次可得与ROP/调整标志未知，整小时安全gap仍不能排除历史修订，非真正实时或独立OOS。",
+    "仅两月同区域固定OLS，季节/供给价格/拥堵/可再生等因素未知。失败不普遍否认需求机制，不按结果调参或资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:606ed598e404f3d084a373db1305c448482d7f4a",
+  "new_asset_content_hash": "72ac7b4f97ad8ecd3982745d4e711a1588983c1b106b9601e57ccda05807840a"
+}

@@ -464,6 +464,13 @@
       "evidence_file": "experiments/ebr-nport-fund-flow-2023-replication-20261228/evidence-delta.json",
       "evidence_sha256": "c55ff1b9aadd03c75e28b3bec98fc7f77f5f8a0ee1c01b77d7110577b9b5b53b",
       "result_commit": "236964492246b57047bf39beccac50074d97c648"
+    },
+    {
+      "asset_file": "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+      "asset_sha256": "57d309c98d340d768f5491a12dce7c6d7715281a146491c759c9da45a3ffe85e",
+      "evidence_file": "experiments/ebr-aemo-vic1-lagged-demand-20261228/evidence-delta.json",
+      "evidence_sha256": "25f1f5c154597fbc639285d05143b908eab69741fb2b464a5975d459930ad2d5",
+      "result_commit": "b2369436d29d5206602d7329575dfd38d0143469"
     }
   ],
   "limits": [
