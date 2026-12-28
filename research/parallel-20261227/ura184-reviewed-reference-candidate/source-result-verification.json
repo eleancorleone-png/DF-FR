@@ -1,0 +1,699 @@
+{
+  "manifest_ref": "48452a5b54985fca3b77fd6b64c1b82eea5c78e8",
+  "manifest_blob": "f530f6085f56603d21d30e6a8f51a93593555b1d",
+  "source_results": [
+    {
+      "id": "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+      "path": "research/hma-20261228/treasury-bill-contract-cashflow/result.json",
+      "commit": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+      "blob": "b7d41be1a28412cde77d56218079d48b81376dbc",
+      "sha": "131af13536f1c68aec5def80737fdc972f14f74786a120727a46552853173492",
+      "size": 14053,
+      "ok": true
+    },
+    {
+      "id": "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+      "path": "research/ebr-20261228/dmo-gilt-reference-2013-2016/structure-r3-actual.json",
+      "commit": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+      "blob": "5a465b0fa65b57398298a659cde88c3ce7a27835",
+      "sha": "7f19c2bc334ce04b331193f9e83611cbaddfd29e136f58f1ef458cb1dfc98fd8",
+      "size": 8925,
+      "ok": true
+    },
+    {
+      "id": "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+      "path": "research/hma-20261228/dmo-d1a-historical-contract-preflight/structure-actual.json",
+      "commit": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+      "blob": "98df540858a9e8b45bc519ea03f9e00d8941a88a",
+      "sha": "7e0b347af7924e7fa5a4d31d88562dad9040b503f57b3b0f8c2c971b5cc2495d",
+      "size": 3026,
+      "ok": true
+    },
+    {
+      "id": "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+      "path": "research/hma-20261228/dmo-2013-contract-arithmetic/contract-actual.json",
+      "commit": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+      "blob": "85bea78b77b0a564d060190c7936523d40bda69e",
+      "sha": "171c00b95ab9c1c13fb3554f1a789e22e75e1db22db4d1225e719c65fa6d2f11",
+      "size": 1129,
+      "ok": true
+    },
+    {
+      "id": "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+      "path": "research/hma-20261228/dmo-historical-calendar/calendar-actual.json",
+      "commit": "90283640cd04e770534d3273b9ac076c78d02a67",
+      "blob": "26b173e5c207c23016f589c4fa9d7ebcf67f0870",
+      "sha": "cc320f7788c0cc98b6a3d01db7d5418b425dd821308d697b5f7a5e7a0ec02cd6",
+      "size": 1129,
+      "ok": true
+    },
+    {
+      "id": "URA-HMA-FROZEN-CARRY-NEGATIVE-NET-20261228-1",
+      "path": "research/l1-cross-market-carry-20261226/carry-target-score-public.json",
+      "commit": "311e95107e2b11e43619505e50dd05360a6490da",
+      "blob": "4d1fd60dabbe128c30dea060147c85cc1442f762",
+      "sha": "e44d556079a152b3f0aaaad1bfd5d3c8adc133fea844d4768e20c2722483fa92",
+      "size": 1962,
+      "ok": true
+    },
+    {
+      "id": "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+      "path": "research/hma-20261228/dmo-monthly-matched-holding/monthly-run-actual.json",
+      "commit": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+      "blob": "9ebe549c109cc2cad092522b1971c490989948d7",
+      "sha": "14d327b5f0f49fa57a159a38def90ba3a01e38e6ac33acd412a38b01c14f95f2",
+      "size": 19155,
+      "ok": true
+    },
+    {
+      "id": "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+      "path": "research/ebr-20261228/ebr05-market-state-routing/worker-integration/actual-worker-aggregate.json",
+      "commit": "e876a64773061024e777ac963b613c2c7fc0f538",
+      "blob": "aefd3430199a2722384bddfe8983f51b1d0910ef",
+      "sha": "311d211a7dc5a80396196420255827154e0ec216d341ecd2b16b11457bb010b2",
+      "size": 26340,
+      "ok": true
+    },
+    {
+      "id": "URA-EBR13-DMO-ADWIN-RISK-20261228-1",
+      "path": "research/ebr-20261228/ebr13-dmo-adwin-risk/actual-aggregate.json",
+      "commit": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6",
+      "blob": "7aaa274c9dea6a15949db6c72e6008bb6c21b951",
+      "sha": "8206e532db87f1f8e0a650a7788596b1963d18118695670dab1428e383894ed5",
+      "size": 4558,
+      "ok": true
+    },
+    {
+      "id": "URA-EBR07-DMO-DURATION-GENERATION-20261228-1",
+      "path": "research/ebr-20261228/ebr07-dmo-weekly-duration-generation/actual-aggregate.json",
+      "commit": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+      "blob": "56af7fbc9520aa2bc53ed7d582494208f8491f83",
+      "sha": "ac1bda0149f0d765f31b0f8dc6596055ee3d8cd40597272e4f1e6b3f11886408",
+      "size": 14337,
+      "ok": true
+    },
+    {
+      "id": "URA-HMA-TIPS-INITIAL-ADJUSTMENT-20261228-1",
+      "path": "research/hma-20261228/tips-inflation-contract-source/stage2-initial-adjustment/actual-aggregate.json",
+      "commit": "fa22ec7eee9224125cddd829693fe76550abc337",
+      "blob": "f398a60e37ce76c182906b89a1f245bb4119caf3",
+      "sha": "7689c601ad395ef60ed6097a57c8797fc2747ab3d86ed52ab023dc058c2e05dc",
+      "size": 1850,
+      "ok": true
+    },
+    {
+      "id": "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+      "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2021/actual-aggregate.json",
+      "commit": "be170128c641d7121bdf6d702a6806915c0c49c4",
+      "blob": "e96884a2bb5ad6f7009e13280f0cde77e6a25c5e",
+      "sha": "c9cdf558da372e2731c4ce3736a1748615985184c8d8c2eca57e790eb73ed1fa",
+      "size": 13336,
+      "ok": true
+    },
+    {
+      "id": "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1",
+      "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2023/actual-aggregate.json",
+      "commit": "236964492246b57047bf39beccac50074d97c648",
+      "blob": "5d43cfa390c729c3cde231bdaad5cd6af4c39988",
+      "sha": "d6eafb4135b0f999074bf9e00d683e263a9c6e53e30afb5f7a54904740a12a7f",
+      "size": 13170,
+      "ok": true
+    },
+    {
+      "id": "URA-EBR-AEMO-VIC1-LAGGED-DEMAND-20261228-1",
+      "path": "research/ebr-20261228/aemo-vic1-supply-demand-price/actual-aggregate.json",
+      "commit": "b2369436d29d5206602d7329575dfd38d0143469",
+      "blob": "e21c625db90b4f894b1912b28447671e8cacb7cc",
+      "sha": "ef6f30f639d30ad47e187a185b73cc75bf25051de10ae182a261ed3e7c286020",
+      "size": 4899,
+      "ok": true
+    }
+  ],
+  "delta_file_receipts": [
+    {
+      "path": "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+      "id": "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+      "experiment": "HMA02-EBR03-BILL",
+      "result": "git:blob:b7d41be1a28412cde77d56218079d48b81376dbc",
+      "sha": "131af13536f1c68aec5def80737fdc972f14f74786a120727a46552853173492",
+      "parent": [
+        "URA-HMA-H7-MECHANISM-RECIPE-20261228-1",
+        "URA-HMA-HORIZON-COST-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "88a037cf3a491b77367a7aff119b3d62f130e0ef",
+      "evBlob": "2092152be80176764d028d37cd17eb6c51051df6",
+      "asset": "experiment_result",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:b7d41be1a28412cde77d56218079d48b81376dbc",
+          "sha256": "131af13536f1c68aec5def80737fdc972f14f74786a120727a46552853173492"
+        },
+        {
+          "ref": "git:blob:637b15c2d0ea2f65d996dfd18790198553d38260",
+          "sha256": "0bc5af10e9ee1b76a2ad71a0a7a8ee001ccbcf1fae4ccc78d09e8fd243c97b5a"
+        }
+      ]
+    },
+    {
+      "path": "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+      "id": "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+      "experiment": "EBR12-HMA-DMO",
+      "result": "git:blob:5a465b0fa65b57398298a659cde88c3ce7a27835",
+      "sha": "7f19c2bc334ce04b331193f9e83611cbaddfd29e136f58f1ef458cb1dfc98fd8",
+      "parent": [
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1",
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "f022526421df31e65924691720b2b2c4af314eb3",
+      "evBlob": "20cb7f7b85c1ef5c868670060f5aff212b87c204",
+      "asset": "dataset_descriptor",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:5a465b0fa65b57398298a659cde88c3ce7a27835",
+          "sha256": "7f19c2bc334ce04b331193f9e83611cbaddfd29e136f58f1ef458cb1dfc98fd8"
+        },
+        {
+          "ref": "git:blob:9a4ef53070ea9cbd1741686d14457c7c6a27edab",
+          "sha256": "3e969741a6a39b1c4e12ce8f14ec6e9284a6fc9654813e15d9c25c778ee07840"
+        }
+      ]
+    },
+    {
+      "path": "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+      "id": "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+      "experiment": "HMA02-D1A",
+      "result": "git:blob:98df540858a9e8b45bc519ea03f9e00d8941a88a",
+      "sha": "7e0b347af7924e7fa5a4d31d88562dad9040b503f57b3b0f8c2c971b5cc2495d",
+      "parent": [
+        "URA-EBR12-DMO-REFERENCE-DATA-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "37ba52fe5bbfcf41e6dc16000a4d0dab720a659c",
+      "evBlob": "21a199d81ff49cca53c8f387fe6a96eb63c2c3a5",
+      "asset": "experiment_result",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:98df540858a9e8b45bc519ea03f9e00d8941a88a",
+          "sha256": "7e0b347af7924e7fa5a4d31d88562dad9040b503f57b3b0f8c2c971b5cc2495d"
+        },
+        {
+          "ref": "git:blob:673350210f5fc76917bb3c9cb693743f8a4e2ddf",
+          "sha256": "db2bfb7eac7b3f2dbfb7c2f933f170903a52c732cead3092612c4704529bd1cb"
+        }
+      ]
+    },
+    {
+      "path": "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+      "id": "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+      "experiment": "HMA04-DMO-ARITH",
+      "result": "git:blob:85bea78b77b0a564d060190c7936523d40bda69e",
+      "sha": "171c00b95ab9c1c13fb3554f1a789e22e75e1db22db4d1225e719c65fa6d2f11",
+      "parent": [
+        "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+        "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "e7141326ef600c2c4e094978e2402a884dc0b289",
+      "evBlob": "c2e769840c02fa855c176fa242de2b23d3016edf",
+      "asset": "experiment_result",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:85bea78b77b0a564d060190c7936523d40bda69e",
+          "sha256": "171c00b95ab9c1c13fb3554f1a789e22e75e1db22db4d1225e719c65fa6d2f11"
+        },
+        {
+          "ref": "git:blob:3bd9731ea96d52bac9b4d47f63506a9aac24e4f8",
+          "sha256": "2799aeadecc8c5ec6997c1b94a9cca3b71ebff905abac8f57a816aeb8d21afc1"
+        }
+      ]
+    },
+    {
+      "path": "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+      "id": "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+      "experiment": "HMA01-DMO-CALENDAR",
+      "result": "git:blob:26b173e5c207c23016f589c4fa9d7ebcf67f0870",
+      "sha": "cc320f7788c0cc98b6a3d01db7d5418b425dd821308d697b5f7a5e7a0ec02cd6",
+      "parent": [
+        "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "7b4703151ad1899847fa2fb16e60693ec8602f3d",
+      "evBlob": "59c8cff4942dc076264ae879e303f15881a9bcb0",
+      "asset": "dataset_descriptor",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:26b173e5c207c23016f589c4fa9d7ebcf67f0870",
+          "sha256": "cc320f7788c0cc98b6a3d01db7d5418b425dd821308d697b5f7a5e7a0ec02cd6"
+        },
+        {
+          "ref": "git:blob:a7733171541cf27ec59f0030173279f35a9140a4",
+          "sha256": "fa221d8649ec0d7926802dd8d2fad93b1612e42e6bce8d20635c656528741b52"
+        }
+      ]
+    },
+    {
+      "path": "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+      "id": "URA-HMA-FROZEN-CARRY-NEGATIVE-NET-20261228-1",
+      "experiment": "HMA04-EBR09-CARRY",
+      "result": "git:blob:4d1fd60dabbe128c30dea060147c85cc1442f762",
+      "sha": "e44d556079a152b3f0aaaad1bfd5d3c8adc133fea844d4768e20c2722483fa92",
+      "parent": [
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "e5514ee564a585c41e1f5ea773350c0dcbad4521",
+      "evBlob": "16ff49116566c38ee8d235b17883328b5b21d920",
+      "asset": "failure_case",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:4d1fd60dabbe128c30dea060147c85cc1442f762",
+          "sha256": "e44d556079a152b3f0aaaad1bfd5d3c8adc133fea844d4768e20c2722483fa92"
+        },
+        {
+          "ref": "git:blob:015cda64ac7c28fcd54c8a9c9d6f36b202fdb217",
+          "sha256": "05eaa9060173ef2dcaecf2dffb3b70c14b3b18f4717394b840581e271c8aa90a"
+        }
+      ]
+    },
+    {
+      "path": "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+      "id": "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+      "experiment": "HMA09-EBR06-DMO",
+      "result": "git:blob:9ebe549c109cc2cad092522b1971c490989948d7",
+      "sha": "14d327b5f0f49fa57a159a38def90ba3a01e38e6ac33acd412a38b01c14f95f2",
+      "parent": [
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+        "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+        "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "0f2a648b3b822010fa4ef9a8e08c4e390277cabe",
+      "evBlob": "00c6a1a25de838269d37096bf97f736e108a4bf0",
+      "asset": "failure_case",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:9ebe549c109cc2cad092522b1971c490989948d7",
+          "sha256": "14d327b5f0f49fa57a159a38def90ba3a01e38e6ac33acd412a38b01c14f95f2"
+        },
+        {
+          "ref": "git:blob:856184dbd0cc0f49d4f0e68bf60d37abfaa8537b",
+          "sha256": "671b2f9e2ad560ae219c7f1e482f01ca211daa2ecefe97bd8c01131998f74cbc"
+        }
+      ]
+    },
+    {
+      "path": "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
+      "id": "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+      "experiment": "EBR05-REAL-EXPOSED-STATE-ROUTING",
+      "result": "git:blob:aefd3430199a2722384bddfe8983f51b1d0910ef",
+      "sha": "311d211a7dc5a80396196420255827154e0ec216d341ecd2b16b11457bb010b2",
+      "parent": [
+        "URA-EBR03-FF-VINTAGE-20261228-1",
+        "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+        "URA-EBR06-HMA-CADENCE-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "f2a8a5a27703e72cca594053eb4d1a263d59ebf6",
+      "evBlob": "0484391a86c3cc58f26456b46ebe6e5f993e05aa",
+      "asset": "failure_case",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:aefd3430199a2722384bddfe8983f51b1d0910ef",
+          "sha256": "311d211a7dc5a80396196420255827154e0ec216d341ecd2b16b11457bb010b2"
+        },
+        {
+          "ref": "git:blob:5f310d49aa83aeed1dbe7932f7f8f02398dffc1f",
+          "sha256": "d54fbabce479fdb6997c2b4591b008e4015d220da6e146aa8103a9b080ec9628"
+        }
+      ]
+    },
+    {
+      "path": "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+      "id": "URA-EBR13-DMO-ADWIN-RISK-20261228-1",
+      "experiment": "EBR13-DMO-YIELD-RISK",
+      "result": "git:blob:7aaa274c9dea6a15949db6c72e6008bb6c21b951",
+      "sha": "8206e532db87f1f8e0a650a7788596b1963d18118695670dab1428e383894ed5",
+      "parent": [
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+        "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+        "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "daf0cc58d15f7d4fe375fc85f91f9318a9a31c8f",
+      "evBlob": "cb686a506a33b17c47e6eb4e6ad78cc95430aa8c",
+      "asset": "failure_case",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:7aaa274c9dea6a15949db6c72e6008bb6c21b951",
+          "sha256": "8206e532db87f1f8e0a650a7788596b1963d18118695670dab1428e383894ed5"
+        },
+        {
+          "ref": "git:blob:b4f77b644e0edcc634afb8ee09afd67a47f82099",
+          "sha256": "bbcf5299e9a7419beae79d7f0975697e8f4b21327a49973f3472e32896eea508"
+        }
+      ]
+    },
+    {
+      "path": "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+      "id": "URA-EBR07-DMO-DURATION-GENERATION-20261228-1",
+      "experiment": "EBR07-04-DMO-WEEKLY-DURATION",
+      "result": "git:blob:56af7fbc9520aa2bc53ed7d582494208f8491f83",
+      "sha": "ac1bda0149f0d765f31b0f8dc6596055ee3d8cd40597272e4f1e6b3f11886408",
+      "parent": [
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+        "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+        "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+        "URA-EBR13-DMO-ADWIN-RISK-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "651b8fb3eeac8c19da9d8c2df05de0bfb5258aaf",
+      "evBlob": "86de5c738ee5ad7d50618959c76e4980f1b66b9e",
+      "asset": "failure_case",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:56af7fbc9520aa2bc53ed7d582494208f8491f83",
+          "sha256": "ac1bda0149f0d765f31b0f8dc6596055ee3d8cd40597272e4f1e6b3f11886408"
+        },
+        {
+          "ref": "git:blob:989ae37b2d13aa7b3f05c4edd6247bf7fa4c8a6a",
+          "sha256": "33f693a62eb396b0f4121d2a3f73b877d9c19659ba4698c400acb82ec626fae8"
+        }
+      ]
+    },
+    {
+      "path": "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+      "id": "URA-HMA-TIPS-INITIAL-ADJUSTMENT-20261228-1",
+      "experiment": "HMA-TIPS-INITIAL-ADJUSTMENT",
+      "result": "git:blob:f398a60e37ce76c182906b89a1f245bb4119caf3",
+      "sha": "7689c601ad395ef60ed6097a57c8797fc2747ab3d86ed52ab023dc058c2e05dc",
+      "parent": [
+        "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "59cb19df831ac8ba35d79894b0a901d3c626c69d",
+      "evBlob": "ddfee48c5794217c735a30420e0fd65688683df7",
+      "asset": "experiment_result",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:f398a60e37ce76c182906b89a1f245bb4119caf3",
+          "sha256": "7689c601ad395ef60ed6097a57c8797fc2747ab3d86ed52ab023dc058c2e05dc"
+        },
+        {
+          "ref": "git:blob:8ff52800e86ea75b8e7e29a6031e23a01b88d0e1",
+          "sha256": "04bb885910a1ac513b5412be5c1076f1cf26667dcb3e7e95d747d15119009db5"
+        },
+        {
+          "ref": "git:blob:79f79e35418c6a6783f9f8bbbeedacb5ae42b760",
+          "sha256": "fadd8d8570a7795190675e76b2bee00673d8c4f5fa1c8a54ee4d1b4f999dfbc0"
+        }
+      ]
+    },
+    {
+      "path": "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+      "id": "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+      "experiment": "EBR-NPORT-2021-FUND-FLOW",
+      "result": "git:blob:e96884a2bb5ad6f7009e13280f0cde77e6a25c5e",
+      "sha": "c9cdf558da372e2731c4ce3736a1748615985184c8d8c2eca57e790eb73ed1fa",
+      "parent": [
+        "URA-EBR03-FF-VINTAGE-20261228-1",
+        "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "7e36eea013fe07c9c00d95ab1e07680519bb1215",
+      "evBlob": "f21b5f3d430667462b573d20b2d075a2faf5b8ba",
+      "asset": "experiment_result",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:e96884a2bb5ad6f7009e13280f0cde77e6a25c5e",
+          "sha256": "c9cdf558da372e2731c4ce3736a1748615985184c8d8c2eca57e790eb73ed1fa"
+        },
+        {
+          "ref": "git:blob:6163663b30102a1ad70f39def82fd47e703787f9",
+          "sha256": "fc1e9beff7503b20880a19cb1fd544b2d705e418d3a96b398073a9e47b33f29a"
+        }
+      ]
+    },
+    {
+      "path": "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+      "id": "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1",
+      "experiment": "EBR-NPORT-2023-FUND-FLOW-REPLICATION",
+      "result": "git:blob:5d43cfa390c729c3cde231bdaad5cd6af4c39988",
+      "sha": "d6eafb4135b0f999074bf9e00d683e263a9c6e53e30afb5f7a54904740a12a7f",
+      "parent": [
+        "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "d10151b6bb31d88fe84492cf3432e98984b4150a",
+      "evBlob": "fcdd857829e711d2364dd052a5d8b8adaaff0f42",
+      "asset": "failure_case",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:5d43cfa390c729c3cde231bdaad5cd6af4c39988",
+          "sha256": "d6eafb4135b0f999074bf9e00d683e263a9c6e53e30afb5f7a54904740a12a7f"
+        },
+        {
+          "ref": "git:blob:efe3dc4fe89f919fe779f678b304c5298767f58a",
+          "sha256": "b4be9fbdd7ee0cdab5794e0d3a2144d97fe3710d47eb8cee278966034f094067"
+        }
+      ]
+    },
+    {
+      "path": "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+      "id": "URA-EBR-AEMO-VIC1-LAGGED-DEMAND-20261228-1",
+      "experiment": "EBR-AEMO-VIC1-2024-PRICE-DEMAND",
+      "result": "git:blob:e21c625db90b4f894b1912b28447671e8cacb7cc",
+      "sha": "ef6f30f639d30ad47e187a185b73cc75bf25051de10ae182a261ed3e7c286020",
+      "parent": [
+        "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+        "URA-EBR13-DMO-ADWIN-RISK-20261228-1"
+      ],
+      "asset_file_ok": true,
+      "evidence_file_ok": true,
+      "asBlob": "06b6b0bf280701b2b3cda29a0d955f9e3b8c8867",
+      "evBlob": "ed6c1aa3bb66f85aebcac854834b54e6f68888d6",
+      "asset": "failure_case",
+      "scope": [
+        "research"
+      ],
+      "auth": false,
+      "refPaths": [
+        {
+          "ref": "git:blob:e21c625db90b4f894b1912b28447671e8cacb7cc",
+          "sha256": "ef6f30f639d30ad47e187a185b73cc75bf25051de10ae182a261ed3e7c286020"
+        },
+        {
+          "ref": "git:blob:606ed598e404f3d084a373db1305c448482d7f4a",
+          "sha256": "e9358403f27a075e7b3d45239cf3c589b9c2bde0ca4121859a5615ee2655b620"
+        }
+      ]
+    }
+  ],
+  "structural": {
+    "oldmatch": true,
+    "old_x06g": {
+      "blob": "3e0bb8527e5db7c79911e7f2951eb13c7d39359d",
+      "sha": "864eff4bd71272f04a5d3c5f4a8e830b3cbeacc90389f5caf1506263a04f235b",
+      "id": "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1"
+    },
+    "out": [
+      {
+        "id": "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "ec7b2a93fa94ca47b3462ea44070e7c3d80233ae81e677f618713fbddd3fc190"
+      },
+      {
+        "id": "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "7c528b7d4737a884eb2413efc9ef76a7dab6372d729a9a7fb9c2d5df80836b6f"
+      },
+      {
+        "id": "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "8274c2d46d06e7e42cd4ed5bdb54d748dc7691fe3b93a523985d7c9b2930228f"
+      },
+      {
+        "id": "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "eae973f135350e0247f2e5a17045a5241b08996b8fd9f9df2e4abfde1a285aeb"
+      },
+      {
+        "id": "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "a7de46ae2affdc7096c794783f1b8cac2e14e366dfb2f797ddbf2f8e1f3911fa"
+      },
+      {
+        "id": "URA-HMA-FROZEN-CARRY-NEGATIVE-NET-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "f5fcf7dd0fab00cbccac20e97ae6cf96f439eb0edc6ee71c7ccfca037608a4b0"
+      },
+      {
+        "id": "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "527328d5b9a4537125bc81354793184d529db13adcd58bbb9dff3bab161f6164"
+      },
+      {
+        "id": "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "d51661173bd1b22b4f297ed3bc125834d95017dee8ac49fd2066dbc02b3fdf08"
+      },
+      {
+        "id": "URA-EBR13-DMO-ADWIN-RISK-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "f5727743dca5a030d9388775e51605e57192b106e1ad0bcafdaec6d530ff3114"
+      },
+      {
+        "id": "URA-EBR07-DMO-DURATION-GENERATION-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "bb622b2769766295ec9c3a746d3daccb5de875400d1a734b6154781122a3c723"
+      },
+      {
+        "id": "URA-HMA-TIPS-INITIAL-ADJUSTMENT-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "992312daa2556a9e808357d6a6c21f182452a191f58be37bbc9578ca8f6ba3f6"
+      },
+      {
+        "id": "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "073a7f2c69b01a0ca09ff5fd67403a1430e4c32901a4e0fdfa5466ce529780b3"
+      },
+      {
+        "id": "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "fcf30c183d600121689d33f1e144e0e75774169702ecf8f62b13860dd1338426"
+      },
+      {
+        "id": "URA-EBR-AEMO-VIC1-LAGGED-DEMAND-20261228-1",
+        "content": true,
+        "parents": true,
+        "flags": true,
+        "link": true,
+        "bind": true,
+        "contentSha": "72ac7b4f97ad8ecd3982745d4e711a1588983c1b106b9601e57ccda05807840a"
+      }
+    ]
+  },
+  "scope": "PUBLIC_FIXED_SOURCE_AND_REFERENCE_METADATA_ONLY"
+}
