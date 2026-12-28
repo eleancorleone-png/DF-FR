@@ -1,0 +1,61 @@
+{
+  "status": "PASS_SCOPED_W3_POST3_LOCAL_RECEIVER_PUBLIC_FALLBACK",
+  "runtime_version": "0.5.14.post3",
+  "upstream_w4_ref": "115468a24d0b0a58a4cfdbcf91016b920f63a8b5",
+  "source_db_before_after_sha256": "3ca3f7f20ed8c738959c4f69b56885fb88786b9bd950507bdd5355840870849e",
+  "older_contract_sha256": "088fab886b943dcd7ce8c5a83e9166a56b5ec7b73755b3820d690a51dc0cf410",
+  "candidate_sync_sha256": "51d1801361454cc9c7d85ab1a20b8634ae4b59a402aec2880e6ca1e9c318b2a7",
+  "candidate_cli_sha256": "746730b56c7a5be9c068e622aabc8cc3781c20d1e10eaef8d1b5d30af1706fb1",
+  "candidate_view_sha256": "6d835360b805aa2af281defa62c2e1ea6bcdd9145aa072c6bfc245bc2d60e07d",
+  "prior_readout_sha256": "94733acda6524a47496529e4b0cf75ba86b66a6f69b587f2a3df324380fd46a8",
+  "fresh_readout_sha256": "6065cafbf1b1e41fb6f12dbc8a09bd0f829b010c0e3540f5da6ba49e90fe0565",
+  "actual_view_sha256": "2c24519be302b6fb6e2e408bccb8383a4fbc7798be854dd08d0600830c9e6148",
+  "actual_view_source": {
+    "status": "RECENT_LOCAL_FIXTURE_NOT_LIVE",
+    "source_pin": "064d5284207f0e212a179570942a2eb8b8cb8b7f490bc9f46779534a4e056620",
+    "lineage": "61eb8c383133a40332ebfadf27efecc9b2855bf435af0f44db927ae4ddec2dbd",
+    "source_times": {
+      "catalog": "2026-12-28T00:12:35.324030Z",
+      "registry": "2026-12-28T00:12:35.324030Z",
+      "scope": "2026-12-28T00:12:35.324030Z",
+      "tasks": "2026-12-28T00:12:35.324030Z",
+      "ura-reference": "2026-12-28T00:12:35.381162Z",
+      "worker": "2026-12-28T00:12:35.324030Z"
+    },
+    "revision": 1,
+    "content_sha256": "d14627a6ed0f5cd7a1a2d5a6e00b54076315da74f3c167b8cbc74da34fa841b6",
+    "projection_sha256": "6065cafbf1b1e41fb6f12dbc8a09bd0f829b010c0e3540f5da6ba49e90fe0565",
+    "source_read_ms": 1798416755324,
+    "received_ms": 1798416786052,
+    "displayed_ms": 1798416786278,
+    "controls": "READ_ONLY",
+    "real_execution_authorized": false
+  },
+  "checks": {
+    "historical_actual_read_refused_exit2_no_db": true,
+    "missing_view_hold": true,
+    "actual_fresh_record": "RECORDED_READ_ONLY",
+    "actual_fresh_public_node_view": "OBSERVED_SCOPED",
+    "domains": 7,
+    "details": 1,
+    "duplicate": "ALREADY_RECORDED",
+    "disconnect": "SYNC_DISCONNECTED",
+    "old_archive_envelope_exact": true,
+    "old_source_refused_exit2_no_db": true,
+    "actual_expiry_wall_utc": "2026-12-28T00:13:37Z",
+    "actual_expiry": "SYNC_EXPIRED",
+    "expired_replay_exit2": true,
+    "receiver_db_sha256_unchanged": "d6cb0f67ded779bd9e87bf1f4c96842de97ef1968246cc9ebd2074e89fab7e1c"
+  },
+  "limits": [
+    "Actual sanitized local readout, not authenticated source or trusted cross-host clock.",
+    "Fixed exact already-completed W4 projection only; arbitrary new task, source/manifest/version or content refused. No dynamic general authority.",
+    "Public local Node fallback only; private compiled v7/hosted UI/deployment/Owner authentication NOT_RUN.",
+    "No timer or browser repeated. Real server/local receiver TTL verified on next read, not idle browser behavior.",
+    "No real market data, account, funds, orders or qualification; original W4 source DB not mutated."
+  ],
+  "real_orders": 0,
+  "real_market_requests": 0,
+  "production_site_mutations": 0,
+  "formal_b_started": false
+}

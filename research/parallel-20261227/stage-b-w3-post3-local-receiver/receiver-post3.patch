@@ -1,0 +1,47 @@
+--- a/local_receiver_cli.py
++++ b/post3_receiver_cli.py
+@@ -1,7 +1,7 @@
+ """One-shot explicit LOCAL_FIXTURE_ONLY receiver. No service/producer scheduling."""
+ import argparse,json,sqlite3,time
+ from pathlib import Path
+-import sync_contract as c
++import sync_post3_candidate as c
+ now=lambda:time.time_ns()//1_000_000
+ def emit(x):print(json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=True))
+ def read(path,connected):
+@@ -11,7 +11,7 @@
+             db.execute('PRAGMA query_only=ON')
+             v=c.view(db,now(),True)
+             s=v.get('snapshot')
+-            if s and (s['lineage']!=c.LOCAL_LINEAGE or s['epoch']!=1 or s['contract']!=c.VERSION_LOCAL):
++            if s and (s['lineage']!=c.POST3_LINEAGE or s['epoch']!=1 or s['contract']!=c.VERSION_POST3_LOCAL):
+                 return {'status':'UNKNOWN','reason':'LINEAGE_UNKNOWN','snapshot':None,'displayed_ms':now()}
+             return v
+     except (sqlite3.Error,OSError):return {'status':'UNKNOWN','reason':'BACKEND_UNAVAILABLE','snapshot':None,'displayed_ms':now()}
+@@ -23,9 +23,9 @@
+     if x.cmd=='view':emit(read(x.db,not x.disconnect));return 0
+     try:
+         raw=Path(x.projection).read_bytes()
+-        e=c.from_local_fixture_projection(raw,c.LOCAL_LINEAGE,1,x.revision)
++        e=c.from_post3_projection(raw,c.POST3_LINEAGE,1,x.revision)
+         c._check_envelope(e)
+-        if not 0<=now()-c.stamp(e['source_read_at'])<=c.TTL_MS:raise ValueError('STALE_LOCAL_SOURCE')
++        if c.check_post3_times(e)>now() or not 0<=now()-c.stamp(e['source_read_at'])<=c.TTL_MS:raise ValueError('STALE_LOCAL_SOURCE')
+     except (OSError,ValueError,KeyError,TypeError):
+         emit({'status':'REFUSED_LOCAL_SOURCE','database_opened':False});return 2
+     target=Path(x.db)
+@@ -33,12 +33,12 @@
+         try:
+             with sqlite3.connect(target.resolve().as_uri()+'?mode=ro',uri=True) as check:
+                 check.execute('PRAGMA query_only=ON')
+-                ok=check.execute('SELECT lineage,epoch,origin FROM display_binding').fetchall()==[(c.LOCAL_LINEAGE,1,'LOCAL_FIXTURE_ONLY')]
++                ok=check.execute('SELECT lineage,epoch,origin FROM display_binding').fetchall()==[(c.POST3_LINEAGE,1,'LOCAL_FIXTURE_ONLY')]
+         except (sqlite3.Error,OSError):ok=False
+         if not ok:emit({'status':'REFUSED_EXISTING_LINEAGE','database_write_opened':False});return 2
+     try:
+         with sqlite3.connect(target) as db:
+-            c.initialize(db,c.LOCAL_LINEAGE,1,'LOCAL_FIXTURE_ONLY')
++            c.initialize(db,c.POST3_LINEAGE,1,'LOCAL_FIXTURE_ONLY')
+             result=c.put(db,e,now())
+             emit({'status':result,'projection_sha256':e['projection_sha256'],'content_sha256':e['content_sha256'],'lineage':e['lineage'],'revision':e['revision']})
+     except (sqlite3.Error,ValueError,TypeError,KeyError):emit({'status':'REFUSED_LOCAL_RECEIVER'});return 2
