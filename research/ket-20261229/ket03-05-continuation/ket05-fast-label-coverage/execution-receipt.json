@@ -1,0 +1,38 @@
+{
+  "scope": "KET05_SCOPED_READ_SIDE_HELPER_NOT_FULL_RUNTIME",
+  "source_sha256": "36c393d92d77053482fed08fe76463a487377bea7b8918f9ecd494ed99e6864a",
+  "control_sha256": "33d32807e05958c39e925c2b475476a865c1037a049f4db590366382729debc3",
+  "controls": {
+    "exit_code": 0,
+    "wall_time_seconds": 0.096259318,
+    "actual_checks": 14
+  },
+  "readback": {
+    "exit_code": 0,
+    "wall_time_seconds": 0.000050776,
+    "prior_projection_exact": true
+  },
+  "pins": {
+    "recovered_projection_blob": "9eaa4c0cf9f9fc126ff3114bb03b561585f03bbb",
+    "recovered_projection_sha256": "b07e01c4bb8abdf733f0e5c30ae3601a3c9a51f1c2ca7743321e30242d8d7d5a",
+    "post3_patch_blob": "161bc50ce6a21dfad50101783f92e541cef0f678",
+    "post3_projection_sha256": "08bc72818c5a2e6096761f197dde10d7b4830f78266a5ba38ab75dd767565792",
+    "post4_patch_blob": "ef767103e188db8441b9abd7944e924a7329ee80",
+    "post4_projection_sha256": "c669ce5a41eb514e4d2be1153c1fa77e7cbcf3b1fcd6dba6cd685969a38ddc3d",
+    "post4_actual_blob": "760cd760a33cf3f1464625c1c2581d0f195259e7",
+    "prior_receipt_commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+    "prior_receipt_blob": "86775d384b85dbcd2e458c48bdc2118f06a1e2d7",
+    "prior_encoded_bytes": 22288,
+    "prior_encoded_sha256": "53b14bde7be79d9b73383fc0fa2cba0e77bf945055be738b70f18a29bb9cdd31",
+    "prior_decoded_bytes": 130646,
+    "prior_raw_sha256": "50377a4fe725e51aeb60c4ada48d29d848dbeaa0e4b74ec8ff7531e00387f8a0",
+    "prior_receipt_sha256": "276b6693c51dcb0af6f6b713ffd267b48ec75709bdc53b1dfc4681a4e1c321a0",
+    "prior_result_sha256": "f317c3adb8500488b45eebf7555076e78f35f9b9102d463bc7ce4dcf37b1110c"
+  },
+  "limits": [
+    "Full CLI, package import, production integration and deployment NOT_RUN.",
+    "Actual prior receipt was public synthetic and already independently verified. Exact old pure function AST executed against immutable receipt; role-only namespace is not a full typed spec.",
+    "No scoring, native execution, real market data, frozen Stage A input, fees or registry/ESA change.",
+    "Sanitized readback method removes all embedded archived data; it was NOT_RUN as a separate file. The original in-memory command used the same arithmetic with pinned literal input bytes."
+  ]
+}
