@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_ARCHIVE_DIAGNOSTIC",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "R19-GRAMMAR-PAIR-DIAGNOSTIC-20261228",
+  "base_assets": [
+    "URA-INVERSE-R18-STRUCTURE-SUPPLY-SELECTION-20261228-1",
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+  ],
+  "new_asset_id": "URA-INVERSE-R19-FACTOR-MATCHED-ORDER-REVERSAL-20261228-1",
+  "new_source_result_ref": "git:blob:04416f82e662b8dcb54b8d256b8ac9652e22a17e",
+  "raw_result_sha256": "7d8cb77ac79a9bac9583890827e8828677b7bbda1585b60f56821e0e651c11ff",
+  "result_commit": "b1593d59709fa1150da5bc2f292ff413c22a8149",
+  "disposition": "R19在R18已知后固定配对诊断：同市场/谱系/臂、四其他语法因素完全相同且两个变体原已提供，精确存档十进制分数。20市场640 slate/30720记录，42/42输入SHA、40/40 R16 blob，24合成控制、实际一次498ms，独立复用既有42原CSV精确有理数和语法ordinal配对、355891输入算术检查/752聚合叶0差，不重新评分。方向−1减+1（激活方向非交易负仓位）Random/Cover/共同精确对952/1230/458，符合对照slate310/318/248，开发/暴露评价月均净log bp −4.543/+5.376、−7.868/+7.737、−3.205/+5.747；逆序552/837/275对，无ties，评价均不正881/1086/408对(92.54%/88.29%/89.08%)。退出floor0减.5同其他参数时966/1313/442对、312/319/250可配组，开发/评价−4.738/+2.939、−5.256/+3.366、−5.663/+3.248bp；逆序663/881/318对、两者均不正909/1133/411(94.10%/86.29%/92.99%)。两因素方向在同其他语法参数组下仍呈开发→暴露历史排序反转，不能仅归因R18边际混合；但相对改善≠绝对经济优势，且未匹配真实风险/暴露、真实成本。共同精确对重叠非新臂。可复用两因素匹配、覆盖/缺失、完整双阳性矩阵、逆序、层级分数诊断函数。保留负证据，不基于事后结果反向或淘汰候选；此旧固定池诊断结束，只有新经济输入/独立窗口才能进一步验证。",
+  "retained_gaps": [
+    "R15已暴露2011–25 FX月均现货代理、目标变化25bp假设成本，无真实利差、融资、可执行报价、正式OOS或资金资格，结果不等于实际收益。此项在R18事实已知后选两个因素，仅事后机制诊断，不声称新未暴露确认。",
+    "相同四语法元素/基础谱系不代表风险/暴露/完整执行路径相同；未offer和去重丢弃的变体不可观察，匹配覆盖受供给影响；无可推广因果、统计显著性或逆向交易建议。正值候选极少，绝不按相对历史少亏自动选择。",
+    "Random/Cover精确共同对是同数据重叠，存档十进制相等为数值相等、原始文件另哈希固定。代码为纯研究诊断，不是生产部署、估值器或新增资格规则；不重跑原模型、不新GET、不冻样/交易/费用。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:356a797f107e3c8a7551e411be1e15a50dab14d5",
+  "new_asset_content_hash": "34b66697dacf2a62115ce29f5e18c796d5f9d1682fb91c532071a5c33ffde1e0"
+}
