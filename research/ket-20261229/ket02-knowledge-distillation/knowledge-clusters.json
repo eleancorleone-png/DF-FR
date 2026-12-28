@@ -65,7 +65,7 @@
       "type": "CONDITIONAL_PROPOSAL_PRIOR_HYPOTHESIS",
       "mechanism": "先验只在匹配域且成熟时作用于有限offer，无正证的不反转/禁用",
       "positive": "SR02 artificial budget6 matched adaptive−flat_adapt 精确恢复+3.40pp；H7两个ROC公式真实绑定",
-      "counterexample": "SR02 stable mismatch−2.05pp；X06b未决；F02−18.50/F03+31.07bp/y均CI跨0；F07域衰减不普适",
+      "counterexample": "SR02 stable mismatch下adaptive−flat_adapt为−2.05pp（同对照口径，错配下相对uniform仍+4.59pp，不能否定uniform对照以外其他人工方法）；X06b未决；F02−18.50/F03+31.07bp/y均CI跨0；F07域衰减全窗未获支持，不普适。",
       "required": "source/market/mechanism/version/clock/horizon/cost/criterion/asset hash/maturity、prior与唯一candidate id",
       "decision": "匹配且成熟的人工证据才允许有向人工prior设计，mismatch/UNKNOWN/immature neutral；F02/F03只能拒外推，尚未确立真实经济先验",
       "reuse": "catalog_feedback_protocol与固定family、F03 context、H7 recipe",
@@ -81,7 +81,8 @@
         180,
         200,
         216,
-        219
+        219,
+        214
       ],
       "scope": "RESEARCH_KNOWLEDGE_DISTILLATION_NOT_EXECUTABLE_RULE_OR_QUALIFICATION",
       "real_execution_authorized": false,
