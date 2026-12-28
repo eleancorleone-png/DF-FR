@@ -499,6 +499,13 @@
       "evidence_file": "experiments/ebr-fdic-funding-risk-20261228/evidence-delta.json",
       "evidence_sha256": "f8a1a05edce2d772864a1d784fdb4943b1eed16214b72903e4eb8d08a4bdf894",
       "result_commit": "10d875d0b93ab67df8d21439e3fc25de0c1288b3"
+    },
+    {
+      "asset_file": "experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
+      "asset_sha256": "ec9c41a95aa67664af419fb1cd3125888fe25c750c85be8536464f01bbaf915f",
+      "evidence_file": "experiments/hma-dmo-matched-roll-down-20261228/evidence-delta.json",
+      "evidence_sha256": "1b4d4d16a9fe281031f1560beed97595fa3b3c3c4e4b4c0b9ac06fd79abc691f",
+      "result_commit": "67bc28664302679a02bf1450eb0ee44734586064"
     }
   ],
   "limits": [

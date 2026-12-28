@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA-DMO-MATCHED-ROLL-DOWN",
+  "base_assets": [
+    "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+    "URA-HMA-H7-MECHANISM-RECIPE-20261228-1",
+    "URA-EBR07-DMO-DURATION-GENERATION-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-DMO-MATCHED-ROLL-DOWN-20261228-1",
+  "new_source_result_ref": "git:blob:cdd099fc1e7197511e08a1483d1acd546f20cf95",
+  "raw_result_sha256": "29683d425825dd919513887db5d2a887eebbbc64b28dd20da41d2b7bcf1237ce",
+  "result_commit": "67bc28664302679a02bf1450eb0ee44734586064",
+  "disposition": "UK DMO 2013–16公开参考票据，四合法私有ZIP精确恢复原8输入，33初始普通国债/46月clock/原票息及同久期匹配242槽固定。同S相邻更短/长成熟差90..1095日的局部YTM斜率，YIELD+ROLL相对纯YIELD同配对预算与共同缺失；6+6人工控实际通过，唯一捕获183/242双斜率覆盖75.62%、43整月174配对、58选择改变（33.33%）分布37月，先验辨识门槛均满足。5bp每边条件参考票据平均增量−0.00007700780331794059（−0.7701bp/月）低于+5bp，2000共同6月区块区间[-0.0001643472799586612,-0.0000001707206488106464]，毛、10、25bp仍负，NOT_SUPPORTED_SCOPED_DESCRIPTIVE。原程序未调参、一次纯score，不声称完整Worker部署；独立Fraction从8原件重建242209项零差。随后只做明确事后的数学机会界诊断：固定既有43完整月174pair，1/(43×月pair数)同权、每pair用未来已知两个结果的最大值。5bp场景oracle−YIELD精确均值.0002391861003868767=2.391861bp/月，小于原5bp点材料阈；0bp毛上界约2.39546bp，10/25也不足，25bp每边连事后oracle绝对均值−.0013513745042671096为负。58改变27赢/31输/0平。独立746项零差、696数学恒等式/四精确有理数一致。仅排除当前固定配对池、现有期限/月重置、每pair择一和原权重/成本条件下任何事前选择器达到原增量点阈值；不推断所有市场或策略无优势，也不调整正式资格。停止在此固定池调参，寻求真正不同经济机制、合法新数据或科学可识别投资域。",
+  "retained_gaps": [
+    "真实DMO参考票据非真实成交或资金收益，未建真实融资、价差、税、净额或持久组合NAV。债券邻券coupon YTM不是零息曲线；久期/期限相近不消除票息、凸性、流动性或其他风险。Koijen et al Carry 论文只提供经济机制灵感，不是原始研究复现。",
+    "所有历史已经暴露、历史数据首次可得/修订UNKNOWN；读固定文件进内存早于部分选择但算法只读当前S特征完成锁定，不能称物理盲、PIT或独立OOS。",
+    "主科学结论已知后才固定oracle算术，不是新的独立假设检验或可实施策略。后验上界只能说明同样43完整月、174固定pair、同等权/费用/月独立重置和单腿选择域的点阈不可达；其他候选、交易时点、组合权重、长期持仓或市场不在结论域内。不是把hindsight当绩效，不以此降低或替代资格。",
+    "独立242209、746为程序核验数非样本量；主独立Fraction数学容差而非重新序列化逐字，原实际panel/result及oracle输出全文SHA绑定。独立实际inline源含私有路径仅固定hash。UK Debt Management Office GEMMA reference prices and calendar, OGL v3；原始价格、身份、panel与逐月收益留存私有，仅公开许可聚合；0新源GET、无冻结访问、真实资金、订单、费用或ESA。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:cfb83fe162b9dda0061262093f2ecca9422a9ab1",
+  "new_asset_content_hash": "b21afd111e419b8264993aff2c7563e398f05ce7bf6c10642a368143a0ab2e6e"
+}
