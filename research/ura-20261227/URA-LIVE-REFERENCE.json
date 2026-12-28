@@ -506,6 +506,13 @@
       "evidence_file": "experiments/hma-dmo-matched-roll-down-20261228/evidence-delta.json",
       "evidence_sha256": "1b4d4d16a9fe281031f1560beed97595fa3b3c3c4e4b4c0b9ac06fd79abc691f",
       "result_commit": "67bc28664302679a02bf1450eb0ee44734586064"
+    },
+    {
+      "asset_file": "experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl",
+      "asset_sha256": "8b658966b7cd6e09db87846d797c9c6f00f54dd5797d8c0969bfb0fbb7eca773",
+      "evidence_file": "experiments/ebr-r-ff5-portfolio-identity-20261228/evidence-delta.json",
+      "evidence_sha256": "47aea59f05534d925e92f4b5253db794ebe718d4c6baa5523a8063de51026dc8",
+      "result_commit": "fbc58a7db0042f2cffd1b2985cae5f1b33a31f31"
     }
   ],
   "limits": [
