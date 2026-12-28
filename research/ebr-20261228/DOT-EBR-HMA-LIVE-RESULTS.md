@@ -73,3 +73,8 @@ Stage A 原冻结及独立资格不动，B真实来源等待已定12/29窗口、
 
 ## 12:14+08 首次真实长期国债配对持有期结果
 [事前固定协议](https://github.com/eleancorleone-png/DF-FR/tree/c70d709b59549c8e80b241fe4b87bd37761ed152/research/hma-20261228/dmo-monthly-matched-holding)与[一次实际执行固定](https://github.com/eleancorleone-png/DF-FR/tree/02cb226436c5707a760fbea9e78c52300717ec2e/research/hma-20261228/dmo-monthly-matched-holding)。初始33常规券全部核初日ex日期匹配官方日历；固定46月、实际43完整月，242配对锁定/233完整，3月有15未知端点legs导致整月缺失，未缩篮/换候选；12控制、现金与应收权益分离，9 paid/73 receivable属所有已核端点legs，非真实现金到账。Gross H月均.003350588 vs E.003216215；在5bp单侧假设下H 0.23508%、E 0.22162%/月，H−E **+1.3457bp/月**（共同区块描述CI +.3714~+2.2878bp），低于事前5bp实质效应门槛，**NOT_SUPPORTED_SCOPED_DESCRIPTIVE**；25bp单侧下H和E均负。匹配同久期与剩余期限但仍有风险残差；非可成交NAV、独立OOS或正式策略资格，不能把小正差当稳定净优势。独立实值冷核中。动态组合为未来产品需求，此处短小基线不限制其研发方向。
+
+## 12:17+08 首次真实持有期机制独立重构及后续取舍
+- [DMO 46月实际独立全数值重构](https://github.com/eleancorleone-png/DF-FR/blob/c652f7c5040e35a5fb3058c99f70e3483cf20d54/research/hma-20261228/dmo-monthly-matched-holding/INDEPENDENT-COLD-REVIEW.md)：八源真实独立Fraction、所有46月coverage逐项等同、四臂四成本均值及CI十进制表示一致。独立实际quote端点799 cum/144 ex尝试，真实除息期算术亦有检验（非法定实付凭证）；末3月15缺失leg均为未来准票息日超Jan2017日历范围，非市场错误，完整月可能偏。主差+1.3457bp/月、低于固定5bp材料门槛，NOT_SUPPORTED；不事后扩日历/改门槛重跑使结果通过。
+- [URA研究归档118+59=177](https://github.com/eleancorleone-png/DF-FR/blob/0fa298a7bc84224109f724ae79a9ec753dd153f5/research/ura-20261227/URA-LIVE-REFERENCE.json)：保留独立真实持有实证及限制，原58增量pin不动，三新文件固定逐字回读；不等于177已安装，隔离170候选已收敛、旧正式153未改。
+- 外部第二经济体实际元数据筛查：德国 Bundesbank 2023-12逐券XLSX HEAD200 197337B有中午参考报价结构及真实ISIN/clean/dirty等，页面2023历史标识非首发证明；报价与Frankfurt auction/交易所产权相关，官方一般许可仅自制信息，缺完整复用权，HOLD未GET。日本JSDA原料复制/转传需先同意且有后修订，加拿大公开逐券合同无市场价，MAS原报价第三方及固定旧档限制；无新GET或硬造跨市场价。UK DMO真实经过验证的研究能力保留，继续选择高价值新金融假设，避免同面板无限调参。
