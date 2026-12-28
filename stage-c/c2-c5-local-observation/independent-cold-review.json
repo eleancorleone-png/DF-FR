@@ -1,0 +1,61 @@
+{
+  "actual_C5_feedback": "NOT_RUN",
+  "actual_expiry_wait_s": 59.249,
+  "actual_sha256": "258ce5b653a296e9eb93a63bb50b0f592216f59ad19ddef6a8b506d78bed2636",
+  "author_checks": 37,
+  "checks": 410,
+  "currentness": "UNKNOWN",
+  "display_sha256": "af3c87efd0bfa825073868f2aa5346653253a374bfd20b52ddf90a3218ede0b2",
+  "expired_age_ms": 60115,
+  "fresh_ages_ms": [
+    287,
+    249,
+    237
+  ],
+  "historical_revisions": 3,
+  "no_lifecycle_or_ttl_rerun": true,
+  "pool_hold_reserve": [
+    78,
+    78,
+    78
+  ],
+  "real_funds": false,
+  "real_orders": 0,
+  "source_db_hashes": {
+    "pool-final": "de03da5cc636b913703f2e93f879c4ebe8953e0be9185f7d6642fa42907fe0a9",
+    "unknown-final": "a9492038d438fce0065fbbb37c90cf1ce845081a3ca1927366138477268e39b3",
+    "unknown-postcommit": "a6356cb212f838578ad30fee3ad9b4865f469babc22fd0d0428f070b16add983",
+    "unknown-waiting": "a46083ac981b4d345e096c583a4b62053e414841f2f81f452e868403da796d60"
+  },
+  "source_db_unchanged": true,
+  "status": "PASS_SCOPED_C2_C5_INDEPENDENT_READONLY",
+  "unknown_reserve": [
+    78,
+    26,
+    0
+  ],
+  "verified_calls": 23,
+  "verified_display_tables": 2,
+  "verified_source_reads": 6,
+  "fixed_candidate": "6968480a7d9ccf118b29e64f0cdb0480425701bc",
+  "c5_fixed_actual": "f51d1c4b621f74cae3fece9be8aa6d209a5a872d",
+  "source_pins_sha256": "51f84359cbfe50f8dfb2400038fd53094ef2c34dea1cf8c82ead326c77f81fe6",
+  "unchanged_sync_source_sha256": "c338f6eef856a68068d06252f3e1edc207879a6877c99904f430a118b3dca8be",
+  "actual_independent_source_sha256": "ba1322e9058d7320b31995c6dcd6e2f79680c6446dc7e9c3f8e2ca8c75a75755",
+  "actual_independent_source_exact": true,
+  "actual_independent_exit": 0,
+  "discrepancies": 0,
+  "checks_scope": "Independent read-only SQLite mode=ro/query_only, exact two existing tables and integrity, three envelope/content/projection hashes reconstructed from six actual pinned C5 source outputs, all 23 process receipts/stdout/stderr bytes and SHA and chronological UTC verified, three actual 14-row Node outputs independently matched statuses/values/units/sources/clock, exact immutable replay, same-revision conflict and wrong-source negative, disconnect and expired empty view, old four source DB byte hashes and display DB before/after independent read. Actual 59.249s wait and 60115ms observed age from original execution; independent readback never slept or re-ran lifecycle/Node/receiver.",
+  "author_actual": {
+    "stdout_bytes": 18532,
+    "main_exit": 0,
+    "stderr_bytes": 0,
+    "author_checks": 37,
+    "processes": 23,
+    "exits": {
+      "0": 22,
+      "2": 1
+    }
+  },
+  "scope": "Local closed artificial historical selection only, not current venue state. Pool external unknown/HOLD reserve78 stays in all three independent selections. Separate unknown history reserve78→26→0, no aggregate, no real risk release or authorization. Observation time separate from UNKNOWN source fact time/currentness/liveness. No hosted service, Owner authentication, device UI, production deployment, real market/venue/account/access/funds/fees/orders or actual C5 feedback. The root's private backup/restore is separate author evidence not re-accessed. Original C5 source and frozen work unaffected; no lifecycle or TTL rerun."
+}
