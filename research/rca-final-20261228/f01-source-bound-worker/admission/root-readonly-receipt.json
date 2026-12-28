@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": 133,
+  "failed": [],
+  "cap_sha256": "bda9f60666d57b2c3bbff2695e8574bb567a6c508f4eecd314f548b88a0ff971",
+  "admission_sha256": "79aaf9c0c7f8ef49a65e50079594910e8ee1358d00e3465eae05376e96b674d2",
+  "panel_sha256": "1fed6a9deca3b34968d4ac1afc1219211a763f46adbbe88a8fb582503d0e93c4",
+  "target_lock_sha256": "a455c9e11dae1f1c51b7b55c0426f5e8617d6c097f0bdd08ac2b87544f1b0363",
+  "spec_sha256": "7a93c22cbbdaebb0bc6667baf48151647af2b13897c62a05504e49aae9f2277b",
+  "db_sha256": "2ace5fbe559663ff1a39661d864a7e8d588657604e5381400222391def217b09",
+  "task_key": "45c2f66087743b95b05617e150d7ed397b5d0722581117e166e342cd2d91f4ca",
+  "scope": "root read-only exact input, target projection and pending SQLite binding; no Worker/economic score"
+}
