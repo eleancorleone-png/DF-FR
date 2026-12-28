@@ -1,0 +1,37 @@
+{
+  "schema": "DF_FR_EBR03_FF_VINTAGE_STATISTICAL_BENCHMARK_V1",
+  "status": "PRE_DATA_FIXED",
+  "planned_scope": "EBR03 and HMA joint historical descriptive benchmark only; no trading, no model training, no data redistribution, no strategy qualification/OOS. Not replication of security-level construction, not directly investable factor. No new data touched before design",
+  "source": {
+    "title": "Fama/French 3 Research Factors, July 2024 historical cut, August 2024 release, FIZ vintage",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/Historical_Archives/08%202024%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+    "archive_page": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/f-f_factors_archive.html",
+    "permission": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html",
+    "definition": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/f-f_factors.html",
+    "academic_use_only": true,
+    "redistribute_raw": false,
+    "one_get": true,
+    "max_bytes": 2000000,
+    "file_manifest_expected": "one safe CSV member; exact 4 documented columns normalized names Mkt-RF, SMB, HML, RF; YYYYMM monthly rows; annual ignored; sample starts no later than 196307; last monthly exactly 202407; anything after 202407 rejects; no model raw inputs"
+  },
+  "primary": "SMB(size spread) and HML(value spread); published Fama-French pre-specified sign, no outcome-driven selection; Mkt-RF reference, half SMB+half HML fixed signed spread arithmetic and cash=0 excess comparator. All monthly percentages (convert to basis points multiplying 100), not strategy holdings or real exchange executions.",
+  "windows": [
+    {
+      "name": "pre_publication",
+      "start": 196307,
+      "end": 199212
+    },
+    {
+      "name": "post_publication_early",
+      "start": 199301,
+      "end": 200812
+    },
+    {
+      "name": "post_publication_late",
+      "start": 200901,
+      "end": 202407
+    }
+  ],
+  "comparison": "Descriptive sample means, sample sd, positive month fraction, fixed hypothetical monthly friction 0/5/25/50 bp for every noncash proxy, cash 0; mean minus assumed friction only; no actual turnover, borrow, capacity, path NAV or real transaction costs. Joint 12-month circular block bootstrap 2000 draws seed 20261228+window index, same draw for all columns, percentile linear 2.5/97.5; paired fixed equal-weight vs Mkt-RF, also correlation SMB HML. No p-value or financial significance inference. Report complete results, no improve threshold/promotion, no use frozen A data.",
+  "boundary": "July 2024 fixed release; monthly vintage may be revised and first availability unknown, not point-in-time independent OOS. No annualisation, no data trade. Real costs unknown. All rows stay private local; only summary and hashes published."
+}
