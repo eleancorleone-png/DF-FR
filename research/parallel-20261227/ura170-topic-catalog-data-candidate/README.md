@@ -1,0 +1,32 @@
+# URA170 reviewed package-local catalog data candidate
+
+## Objective and actual result
+
+The previous 167 reference-only compatibility candidate (77b40d57f46411274b453c099e409e1ac72787d2) hard-coded 12 reviewed topic entries into ura_reference.py. That candidate was scoped and retained the original 10 X groups, but each later topic would require changing Python code. This follow-up moves all 15 reviewed topic entries into a fixed adjoining versioned JSON resource and retains explicit manifest and catalog pins. Only the original resolver and original CLI source are changed in the isolated source clone; the extra resource is package-local data. Original installation and all earlier evidence remain unchanged.
+
+One actual ordinary CPython 3.12.3 test of the original CLI entrypoint module using the post3 environment and an isolated source clone returned 14/14 expected outcomes (7 successful, 7 refused). The legacy old-153 lookup did not require a catalog pin and its stdout exactly matched the original installed CLI. The old-167 X06 query with the new catalog pin exactly matched the previous fixed 167 stdout SHA, and an actual EBR00 topic query returned the validated preceding subset. New-170 reading of H7 mechanism recipe, prior resolver improvement, and long-horizon negative reference-trend result succeeded with exact fixed asset/lineage/result hashes and explicitly non-experiment topic metadata. Original X06 lookup still returns the original experiment pool with 10 groups. No new topic can be used as an experiment selector.
+
+Seven actual error controls refused missing catalog pin, wrong catalog pin, wrong manifest pin, topic selector as experiment, repinned manifest omitting a topic, unknown/unreviewed manifest modification, and a known topic masquerading as old X without a catalog pin. The original 167 candidate's deeper forward-parent/source/ESA controls are inherited, not rerun here. All original installed source/reference and isolated new reference/candidate file hashes matched before/after. The old 153 and 167 source reference directories had 151 and 104 physical files respectively (the former contains non-manifest files, not extra counted assets). The isolated 170 reference has 110 physical files assembled exclusively from an unchanged copy of the 167 public reference and six exact new public URA delta files plus the new manifest (which replaces only the manifest in the new copy).
+
+## Trust and versioning
+
+- The only accepted topic catalog is the fixed file reviewed-topic-catalog.json adjacent to the candidate resolver; no CLI path/URL override or network fetch. Hash pin is explicit via the new `--topic-catalog-sha256` option, and the catalog itself restricts reviewed manifest SHA-256 values and their ordered topic entries: exact 167 (12) and 170 (15). No arbitrary manifest with caller-computed hash can admit new topic references. Old 153 remains usable without providing a catalog pin; the trusted package-local data is read only for deny-only known-topic path/identity protection when no pin is supplied.
+- The existing 167 validations remain on each topic's exact manifest entry, asset/evidence content hash, source result commit/ref/hash, research-only scope, matching evidence reference, and earlier verified parent chain. Original X01-X10 pool and original base-only primary-group parent rules remain unchanged. Known topics cannot be reclassified as X, and topic metadata cannot authorize task or registry admission. MAX_DELTAS/file limits unchanged.
+- Runtime pins protect bytes and versions only, not authority by themselves. The candidate package and the data resource must originate from an independently reviewed source/isolated release. An actor modifying trusted package code/data is outside this trust boundary. A future catalog can be updated as data without modifying Python, but needs an explicit reviewed manifest, verified source hashes/commit membership, a reviewed package resource and new SHA pin. No automatic acceptance.
+- All 3 new source result documents were directly read from the public fixed Git blobs and SHA-256 checked, and the exact result commit trees contained the recorded source paths. The 12 old entries retain the prior fixed verification record since their bytes and identities are unchanged. source-result-verification.json records the new checks; new-delta-bundle.json retains only the actual new public URA delta/manifest bytes in a compact ASCII-escaped container. No raw market data, private paths, host identity, accounts or credentials.
+- This is a source-only isolated candidate, not a built/released/installed upgrade. The existing runtime-status projection does not yet take the new catalog pin; this candidate verifies only direct ura-reference lookup and its underlying optional-pin interface. No control console deployment or automatic task scheduling. No worker, trading, orders, funding or formal strategy/ESA change. No old experiments rerun.
+
+## Exact artifacts
+
+- ura_reference.py: 13585 bytes (ASCII); SHA-256 077199f5efc7bc300c892b4b694823e9c63ece2b1108007bb692bbbd7d233d51
+- cli.py: 17541 bytes (ASCII); SHA-256 c1ed3f3db6b863b7041d7c9aae63c6c3c51b2eb26a15bbe9f03a7430c3aa8fe0
+- reviewed-topic-catalog.json: 16484 bytes (ASCII); SHA-256 332feea90d5d87e1bcbf13d03895e7baa37b90cd9f26709798aaee5c889c9d6b
+- protocol.json: 1734 bytes (ASCII); SHA-256 fd11a66b06819763c7e30f71d1b120af3a77e52db551367b1e8f392d55883d2a
+- test_topic_data.py: 8725 bytes (ASCII); SHA-256 e86ea8278156bba3106d1126ff81bbaca2a9d620c81443b2263f25d9e429ec94
+- source-result-verification.json: 3218 bytes (ASCII); SHA-256 44e4026c16ef3197a44492981ea9278108c3d6fb0a552766301db827ece27e17
+- new-delta-bundle.json: 41480 bytes (ASCII); SHA-256 0fa3e86c2c02abf58225bea40424159dd1a2e8a8b87a8c21565f7ca9b47ba817
+- source.diff: 23947 bytes (ASCII); SHA-256 5d7ac6c3eb9e45a3e4edf9d7374334acf8d61e1e6df1201ef1ad155f08678303
+- actual.json: 6560 bytes (ASCII); SHA-256 83ee4c93eef62adcaebf67afcb5545af0d363da14751a0cdd8f413525810264f
+- actual.stderr: 0 bytes (ASCII); SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+source.diff is the actual unified comparison against scoped 167 resolver and original post3 CLI. The candidate's direct CLI lookup requires an independently controlled package resource and explicit pin for new topic scopes. This is evidence of maintainable read-only compatibility, not independent scientific verification or financial value of the referenced results.
