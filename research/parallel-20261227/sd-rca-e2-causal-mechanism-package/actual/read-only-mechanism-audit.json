@@ -1,0 +1,202 @@
+{
+  "scope": "POSTHOC_STORED_E2_METRICS_ONLY_NO_NEW_SCORING",
+  "attempt_dispositions": {
+    "BEHAVIOR_DUPLICATE": 4118,
+    "GENERATION_DUPLICATE": 2882,
+    "NON_DYNAMIC": 384,
+    "SCORED": 1815,
+    "GENERATION_REJECTED": 17
+  },
+  "generation_counts": {
+    "ACCEPTED": 6317,
+    "DUPLICATE": 2882,
+    "REJECTED": 17
+  },
+  "unique_AST_ids_by_profile": {
+    "G0": 661,
+    "G1": 793
+  },
+  "by_world_profile": {
+    "ALIGNED/G0": {
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 713,
+        "GENERATION_DUPLICATE": 549,
+        "NON_DYNAMIC": 64,
+        "SCORED": 210
+      },
+      "generation_counts": {
+        "ACCEPTED": 987,
+        "DUPLICATE": 549,
+        "REJECTED": 0
+      },
+      "unique_accepted_ids": 565,
+      "eligible": 0,
+      "slots": 32
+    },
+    "ALIGNED/G1": {
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 672,
+        "GENERATION_DUPLICATE": 413,
+        "NON_DYNAMIC": 64,
+        "SCORED": 382,
+        "GENERATION_REJECTED": 5
+      },
+      "generation_counts": {
+        "ACCEPTED": 1118,
+        "DUPLICATE": 413,
+        "REJECTED": 5
+      },
+      "unique_accepted_ids": 621,
+      "eligible": 3,
+      "slots": 32
+    },
+    "NULL/G0": {
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 691,
+        "GENERATION_DUPLICATE": 559,
+        "NON_DYNAMIC": 64,
+        "SCORED": 222
+      },
+      "generation_counts": {
+        "ACCEPTED": 977,
+        "DUPLICATE": 559,
+        "REJECTED": 0
+      },
+      "unique_accepted_ids": 569,
+      "eligible": 0,
+      "slots": 32
+    },
+    "NULL/G1": {
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 644,
+        "GENERATION_DUPLICATE": 405,
+        "NON_DYNAMIC": 64,
+        "SCORED": 416,
+        "GENERATION_REJECTED": 7
+      },
+      "generation_counts": {
+        "ACCEPTED": 1124,
+        "DUPLICATE": 405,
+        "REJECTED": 7
+      },
+      "unique_accepted_ids": 606,
+      "eligible": 0,
+      "slots": 32
+    },
+    "WRONG_OBS/G0": {
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 713,
+        "GENERATION_DUPLICATE": 549,
+        "NON_DYNAMIC": 64,
+        "SCORED": 210
+      },
+      "generation_counts": {
+        "ACCEPTED": 987,
+        "DUPLICATE": 549,
+        "REJECTED": 0
+      },
+      "unique_accepted_ids": 565,
+      "eligible": 0,
+      "slots": 32
+    },
+    "WRONG_OBS/G1": {
+      "dispositions": {
+        "BEHAVIOR_DUPLICATE": 685,
+        "GENERATION_DUPLICATE": 407,
+        "NON_DYNAMIC": 64,
+        "SCORED": 375,
+        "GENERATION_REJECTED": 5
+      },
+      "generation_counts": {
+        "ACCEPTED": 1124,
+        "DUPLICATE": 407,
+        "REJECTED": 5
+      },
+      "unique_accepted_ids": 617,
+      "eligible": 1,
+      "slots": 32
+    }
+  },
+  "aligned_controls": {
+    "visible": {
+      "all_segments": {
+        "segments": 64,
+        "mean_net_exact": "2036733/64000000000",
+        "mean_gross_mid_exact": "1697/3200000",
+        "mean_fee_exact": "30384267/64000000000",
+        "mean_spread_exact": "1519/64000000",
+        "positive_net_count": 32,
+        "order_count": 2949,
+        "filled_order_count": 1519,
+        "zero_fill_count": 1430,
+        "partial_fill_count": 773,
+        "residual_nonzero_paths": 27,
+        "residual_base_lot_total": 54000,
+        "exposure_rows": 3633
+      },
+      "worst_net_segment_per_slot": {
+        "segments": 32,
+        "mean_net_exact": "-908383/6400000000",
+        "mean_gross_mid_exact": "71/200000",
+        "mean_fee_exact": "3028983/6400000000",
+        "mean_spread_exact": "757/32000000",
+        "positive_net_count": 8,
+        "order_count": 1545,
+        "filled_order_count": 757,
+        "zero_fill_count": 788,
+        "partial_fill_count": 386,
+        "residual_nonzero_paths": 15,
+        "residual_base_lot_total": 30000,
+        "exposure_rows": 1796
+      }
+    },
+    "latent": {
+      "all_segments": {
+        "segments": 64,
+        "mean_net_exact": "10196873/32000000000",
+        "mean_gross_mid_exact": "443/640000",
+        "mean_fee_exact": "11384127/32000000000",
+        "mean_spread_exact": "569/32000000",
+        "positive_net_count": 55,
+        "order_count": 2403,
+        "filled_order_count": 1138,
+        "zero_fill_count": 1265,
+        "partial_fill_count": 586,
+        "residual_nonzero_paths": 34,
+        "residual_base_lot_total": 68000,
+        "exposure_rows": 3645
+      },
+      "worst_net_segment_per_slot": {
+        "segments": 32,
+        "mean_net_exact": "1989391/16000000000",
+        "mean_gross_mid_exact": "401/800000",
+        "mean_fee_exact": "5743609/16000000000",
+        "mean_spread_exact": "287/16000000",
+        "positive_net_count": 24,
+        "order_count": 1265,
+        "filled_order_count": 574,
+        "zero_fill_count": 691,
+        "partial_fill_count": 296,
+        "residual_nonzero_paths": 18,
+        "residual_base_lot_total": 36000,
+        "exposure_rows": 1861
+      }
+    }
+  },
+  "aligned_visible_minus_latent_paired_segment_mean_exact": {
+    "net": "-18357013/64000000000",
+    "gross": "-259/1600000",
+    "fee": "7616013/64000000000",
+    "spread": "381/64000000"
+  },
+  "paired_segments": 64,
+  "state_coverage_previous_bar": {
+    "observed_plus": 5269,
+    "latent_T": 5838,
+    "proxy_matches_latent": 6377,
+    "observed_minus": 2027,
+    "latent_R": 1458
+  },
+  "state_decision_rows": 7296,
+  "no_recompute": true
+}

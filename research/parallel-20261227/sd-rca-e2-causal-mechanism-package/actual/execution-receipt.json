@@ -1,0 +1,56 @@
+{
+  "status": "EXIT_0_SINGLE_MAIN",
+  "precommit": "418d03b80263b2f85fb54cd8a4b4b408f5f80ac5",
+  "driver_sha256": "04908e5c0336b740cac76453a11077d2461d79922a74c72c52b4771c83953b6c",
+  "control_sha256": "da63e3e6795646832af98b787c7c1687af4eacf3228656eee1d5b1c8bbbecfd2",
+  "runtime_wheel_sha256": "021593d1299ec21009fcdfa8d8e2733721bd943b3c6b5f578c8fa91924ba165b",
+  "ordinary_source_host": "CPython3.12.3 isolated existing E1 dependencies",
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1
+  },
+  "caps": {
+    "cpu_soft_s": 900,
+    "cpu_hard_s": 910,
+    "outer_timeout_s": 1800,
+    "outer_kill_after_s": 5
+  },
+  "actual": {
+    "attempt_slots": 9216,
+    "prepares": 192,
+    "locked_cells": 384,
+    "validation_blocks": 96,
+    "dev_ledger_calls": 3630,
+    "validation_cell_ledgers": 768,
+    "validation_shared_control_ledgers": 768,
+    "aligned_wrong_pair_checks": 256,
+    "wall_seconds": 52.8257936,
+    "cpu_seconds": 52.216038067,
+    "peak_RSS_KiB": 116776,
+    "lock_sha256": "007e0acf32358d40de83893a019a27ced6142e15f4caeacddea5da21edac984c",
+    "primary": {
+      "aligned_visible_oracle_opportunity": false,
+      "formal_qualification": false,
+      "lower_exact": "-17661/1600000000",
+      "status": "NO_IDENTIFIABLE_OPPORTUNITY",
+      "threshold_exact": "1/1000"
+    }
+  },
+  "archive_files": 290,
+  "summary_sha256": "b27319f9acd211cc34e7465af8a12fedd5ada0634a5bf2a906c28ce81954af4d",
+  "source_hash_preflight": "EXACT_SOURCE",
+  "main_retries": 0,
+  "real_orders": 0,
+  "frozen_reads": 0,
+  "native_runs": 0,
+  "esa_granted": false,
+  "formal_qualification": 0,
+  "scope_limits": [
+    "Joint feature+template package, not separately identified feature or template effect.",
+    "Synthetically constructed Wick proxy and latent label, not actual market regime evidence.",
+    "ALIGNED causal visible oracle below preregistered opportunity threshold; no claim mechanisms globally fail or infer generation root cause.",
+    "Fixed mark-close delay, costs and non-replenishing depth, no live execution or independent market evidence.",
+    "Four E1_rank-vs-E0 contrasts equal with few eligible candidates; absence of difference not general evaluator equivalence."
+  ]
+}
