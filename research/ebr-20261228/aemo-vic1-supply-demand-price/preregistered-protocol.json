@@ -1,0 +1,64 @@
+{
+  "id": "DF-FR.AEMO.VIC1.PRICE_DEMAND.LAGGED.HOURLY.2024-01_07",
+  "status": "FROZEN_BEFORE_GET_OR_CONTROL_OR_DATA",
+  "question": "Does prior measured physical electricity demand improve signed hourly wholesale regional spot price description beyond calendar and price persistence in a separate, already finished month? No deployable trade or causal demand shock identification.",
+  "source": {
+    "owner": "Australian Energy Market Operator (AEMO)",
+    "license": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions general permission for public AEMO-created material any purpose with accurate appropriate attribution; excludes third-party-owned and confidential material. Use only official operator-produced data, private noncommercial research in this scope; no raw export, no commercial trading authority.",
+    "attribution": "Australian Energy Market Operator (AEMO), National Electricity Market (NEM), Aggregated Price and Demand Data (Victoria VIC1), 2024-01 and 2024-07, retrieved in actual receipt.",
+    "official_archive": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+    "official_metadata_directory": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND",
+    "items": [
+      {
+        "month": "2024-01",
+        "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202401_VIC1.CSV",
+        "bytes": 408883,
+        "directory_modified_label": "Thursday, November 19, 2026 12:22 PM"
+      },
+      {
+        "month": "2024-07",
+        "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202407_VIC1.CSV",
+        "bytes": 412875,
+        "directory_modified_label": "Thursday, November 19, 2026 12:22 PM"
+      }
+    ],
+    "acquisition": "Root one bounded ordinary HTTPS GET of each exact case-sensitive official URL only, no replacement/no retry/no redirects to unverified destination, no fee/account/contact/authentication. Stop HOLD on failed/mismatched/ambiguous source. Retain privately exact raw bytes with source URL actual retrieved UTC, HTTP status/content-type/headers ETag and Last-Modified when present, exact byte count and SHA256. Metadata displayed sizes are predeclared required; filename exactly uppercase CSV. No raw values to model/chat/Git. Actual hashes UNKNOWN until capture; this protocol and code frozen first.",
+    "reference": {
+      "five_minute": "https://www.aemo.com.au/initiatives/major-programs/past-major-programs/five-minute-settlement/5ms-program-management/5ms-commencement (5-minute financial settlement from 1 Oct 2021; older thirty-minute regime not mixed)",
+      "time": "https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2022/2022-electricity-statement-of-opportunities.pdf?la=en#page=17 and https://www.aemo.com.au/-/media/files/initiatives/der/2023/project-edge---data-specification-part-a.pdf?rev=a7a8170942034d22b2f06de12cea1322&sc_lang=en#page=24 fixed NEM market time UTC+10 no daylight shifts.",
+      "rrp": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/data-dashboard-nem/ official spot price $/MWh; nominal AUD, regional rather than executable bid/ask, negative allowed. https://visualisations.aemo.com.au/aemo/nemweb/mmsdatamodelreport/electricity/mms%20data%20model%20report_files/MMS_130.htm (official indexed DISPATCHPRICE RRP adjusted, prior original ROP retained in full table, not in simplified CSV).",
+      "demand": "https://visualisations.aemo.com.au/aemo/nemweb/MMSDataModelReport/Electricity/MMS%20Data%20Model%20Report_files/MMS_278.htm official indexed MMS TOTALDEMAND is regional MW excl normally-on loads; simplified CSV mapping not independently source-lineage verified. Do not call it total underlying consumption, supply shortfall, clearedSupply or MWh.",
+      "schema": "Official monthly CSV docs establish region/month but not an explicit five-column dictionary. Expected exact header REGION,SETTLEMENTDATE,TOTALDEMAND,RRP,PERIODTYPE is prior published independent parser contract (https://www.rdocumentation.org/packages/aemo/versions/0.3.0/topics/collate_aemo_data), not a source substitute or independently authoritative. Candidate stamp format YYYY/MM/DD HH:MM[:00], TRADE label only. Actual official header/grid checked exactly; mismatch HOLD, never silent reinterpretation.",
+      "revision": "Official aggregated history documentation: overnight historical file updates; possible price adjustment next business day; price final second business day of following month. These current published historical files do not provide first-available timestamps, original ROP, intervention or adjustment flags; 2026 directory last-modified label is not observation time. Even one-hour safety gap cannot establish historically available original value. Retrospective strictly ordered-label description, not point-in-time, live forecast, independent OOS or causality."
+    }
+  },
+  "capture": {
+    "month_interval": "Both 31 day months exactly 8928 possible 5-minute ended intervals: month start+00:05 through next month start 00:00 inclusive (last stamp assigned prev day). No DST or cross-month borrowing. Expect exact rows regional VIC1. Strict UTF-8 with optional BOM, exact CSV header, no duplicates/outside grid/truncated rows. Missing actual intervals counted; no synthetic fill. Valid TRADE, finite RRP any signed including negative/zero, finite nonnegative MW; other flags or bad numeric make interval invalid, not guessed. No intervention/revision flags assumed.",
+    "hour": "Calendar NEM hour [t,t+1h) uses 12 interval ends t+5,…,t+60 all valid. Equal time-weighted signed RRP arithmetic mean AUD/MWh; demand arithmetic mean MW; incomplete any interval => hour null, no fill. 744 hours/month explicit grid. Source gate 95% complete each month interpretation threshold, not project qualification.",
+    "private_panel": "Offline capture exact pinned-size raw bytes per month, actual SHA in receipt, no network. Canonical JSON includes exact source URLs/bytes/hashes/aggregate health counts and both 744-slot arrays (null when incomplete). Decimal precision40 mean, no clipping; private mode0600 exclusive write+fsync+readback in fresh0700 directory, <=300000B. Public only source metadata/counts/panel identity SHA not row values, raw bytes or panel. Scientific CLI independently requires actual panel SHA and rechecks identity/grid/health counters; actual raw provenance established by private capture source hash, not merely panel shape."
+  },
+  "science": {
+    "target": "Signed hourly time-weighted mean RRP, not absolute return or volatility; Jan train, July eval; only the two fixed months, no outcome-led month selection, no repeated tuning. Each target hour H starts at t; input H-2 completed at t-1h, H-3 for demand growth, full H-1 gap never consulted. Require complete H,H-2,H-3. All methods same target hours; no cross month baseline/forward fill. 741 potential/month; at least 90% common valid Jan and July and all31 eval days, otherwise HOLD. No requirement of actual PIT (unavailable); lagged finalized source has historical revision leakage risk.",
+    "arms": "PERSISTENCE uses H-2 mean RRP. CALENDAR fixed intercept, 23 hour dummies (00 baseline), weekend dummy. BASELINE same calendar plus H-2 mean RRP. DEMAND_AUGMENTED same baseline + H-2 average demand MW and H-2 minus H-3 change MW (signed, not percentage). Fit only Jan shared exact rows. No selected hyperparameters, no learned deployment routing.",
+    "solver": "Pure Python stdlib binary64. Standardize three lagged features on January shared row mean and population standard deviation only; fail if zero/nonfinite (<=1e-12). Target remains signed original AUD/MWh. All ordinary least-squares models use same intercept and design, explicit X'X/X'y via math.fsum, Gaussian elimination with partial pivot (first deterministic maximum); fail on pivot <=1e-10 max diagonal or normalized residual >1e-7, no ridge or fallback/tuning. Output no model coefficients or predictions.",
+    "metrics": "All arms July signed target MAE (actual principal), RMSE and prediction−target mean bias, all AUD/MWh. Primary d=MAE_baseline−MAE_augmented; relative d/MAE_baseline, zero baseline HOLD. Material support only relative>=5% AND 2.5% paired circular 7-calendar-day block empirical lower bound of absolute-error difference >0. Fixed 2000 draws with Python random.Random(20240107), choose start among31 July calendar days uniform, concatenate 7-day wrapped blocks until31 sampled days, truncate last, use all paired valid hours in each sampled day including actual repeated days; no filling gaps; nearest-rank 2.5/97.5 percentiles. Finite 31 calendar days, temporal regime and tails, CI conditional historical descriptive not general significance or cross-market assurance.",
+    "interpretation": "Demand is a physical economic signal, but generation mix, congestion, outages, storage, renewable/weather, market interventions omitted. A negative result rules out only this bounded linear specification and two-month comparison; a positive one supports lagged demand incremental predictive association on this current historical source, not causal supply-demand proof, physical battery/generator profitability, futures/ETF returns, net economic value, ESA or strategy qualification. Not financial executable asset. No actual trading or accounts, no fees, no frozen samples."
+  },
+  "files": {
+    "capture": {
+      "path": "capture-aemo-panel.py",
+      "len": 6020,
+      "sha": "aa1a062e24a238864824e855a2f74c12dcf23d1c0705ce36e227a656003914da",
+      "pure_stdlib": true,
+      "controls": 4
+    },
+    "science": {
+      "path": "aemo-lagged-demand.py",
+      "len": 9354,
+      "sha": "2496210a6c555f5f0b61391046558a42ae4bf2af0996adcf2eef938c8f5b9759",
+      "pure_stdlib": true,
+      "controls": 7
+    }
+  },
+  "execution": "After parent fixed readback, exactly one source acquisition per month by root, private local capture once and computation once if capture valid; both separate offline toy controls first, not yet executed; actual receipt archival separate. Any source/shape mismatch HOLD, no retries or replacement months. No new account, external GET by science/capture, no new dependency, no fee. Parent alone executes; no data yet."
+}
