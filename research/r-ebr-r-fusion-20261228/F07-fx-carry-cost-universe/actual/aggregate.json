@@ -1,0 +1,512 @@
+{
+  "primary_1990_2019": {
+    "months": 360,
+    "from": 199001,
+    "to": 201912,
+    "universes": {
+      "All": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.08752948987673341,
+          "annual_vol_raw_units": 0.07214061231141383,
+          "mean_over_vol": 1.2133178118712031,
+          "negative_months": 109,
+          "positive_months": 251
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.0792692548359448,
+          "annual_vol_raw_units": 0.07221501534364896,
+          "mean_over_vol": 1.0976838329082514,
+          "negative_months": 118,
+          "positive_months": 242
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.008260235040788617,
+          "ci95_raw_units": [
+            0.007528687839447934,
+            0.00900575462575824
+          ]
+        },
+        "cost_positive_months": 360,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9056291193696959,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.0792692548359448,
+          "ci95_raw_units": [
+            0.04987485447528843,
+            0.10814172897329759
+          ]
+        }
+      },
+      "Open": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.07100149120471091,
+          "annual_vol_raw_units": 0.08010335249329213,
+          "mean_over_vol": 0.8863735286317334,
+          "negative_months": 114,
+          "positive_months": 246
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.06434714102376801,
+          "annual_vol_raw_units": 0.08015006780233402,
+          "mean_over_vol": 0.8028332699912473,
+          "negative_months": 122,
+          "positive_months": 238
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.006654350180942895,
+          "ci95_raw_units": [
+            0.006012260344162066,
+            0.007370406919633927
+          ]
+        },
+        "cost_positive_months": 360,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9062787264318558,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.06434714102376801,
+          "ci95_raw_units": [
+            0.03199870420488443,
+            0.0945654822769856
+          ]
+        }
+      },
+      "Floating": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.10307019564222752,
+          "annual_vol_raw_units": 0.09513161394061571,
+          "mean_over_vol": 1.0834484076614879,
+          "negative_months": 113,
+          "positive_months": 247
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.0962433802962612,
+          "annual_vol_raw_units": 0.09515383608021247,
+          "mean_over_vol": 1.0114503446306702,
+          "negative_months": 115,
+          "positive_months": 245
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.006826815345966316,
+          "ci95_raw_units": [
+            0.00619290592435688,
+            0.007513362456576487
+          ]
+        },
+        "cost_positive_months": 360,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9337653789882844,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.0962433802962612,
+          "ci95_raw_units": [
+            0.054440634311915856,
+            0.1361596342048105
+          ]
+        }
+      },
+      "High": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.0454381968257187,
+          "annual_vol_raw_units": 0.09640361099037405,
+          "mean_over_vol": 0.47133293409782884,
+          "negative_months": 137,
+          "positive_months": 223
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.04149497657281148,
+          "annual_vol_raw_units": 0.09650686590659259,
+          "mean_over_vol": 0.4299691652298996,
+          "negative_months": 139,
+          "positive_months": 221
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.00394322025290722,
+          "ci95_raw_units": [
+            0.003062550566692916,
+            0.005037946640170038
+          ]
+        },
+        "cost_positive_months": 360,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9132179415474669,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.04149497657281148,
+          "ci95_raw_units": [
+            0.005547222606227902,
+            0.07458869126230776
+          ]
+        }
+      },
+      "G20": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.0768796253152183,
+          "annual_vol_raw_units": 0.09570768438096282,
+          "mean_over_vol": 0.8032753672024938,
+          "negative_months": 129,
+          "positive_months": 231
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.07157671321908568,
+          "annual_vol_raw_units": 0.0957237114184625,
+          "mean_over_vol": 0.747742770923114,
+          "negative_months": 133,
+          "positive_months": 227
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.005302912096132624,
+          "ci95_raw_units": [
+            0.004467205385569329,
+            0.006228373166118912
+          ]
+        },
+        "cost_positive_months": 360,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9310231797515939,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.07157671321908568,
+          "ci95_raw_units": [
+            0.03537451615966109,
+            0.11003185361478354
+          ]
+        }
+      },
+      "G10": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.05038379267333676,
+          "annual_vol_raw_units": 0.10198851527144054,
+          "mean_over_vol": 0.4940143754347362,
+          "negative_months": 138,
+          "positive_months": 222
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.04660624558779203,
+          "annual_vol_raw_units": 0.10198415365724935,
+          "mean_over_vol": 0.45699497339976314,
+          "negative_months": 140,
+          "positive_months": 220
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.003777547085544719,
+          "ci95_raw_units": [
+            0.0026782786107051597,
+            0.005106651695278814
+          ]
+        },
+        "cost_positive_months": 360,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9250245587894417,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.04660624558779203,
+          "ci95_raw_units": [
+            0.010713523885283948,
+            0.08222357385907468
+          ]
+        }
+      }
+    },
+    "All_minus_G10": {
+      "gross": {
+        "annual_mean_raw_units": 0.037145697203396666,
+        "ci95_raw_units": [
+          0.0061690437279678595,
+          0.0689502412813204
+        ]
+      },
+      "net": {
+        "annual_mean_raw_units": 0.03266300924815277,
+        "ci95_raw_units": [
+          0.0023073195843110778,
+          0.06416036577744393
+        ]
+      },
+      "cost_difference": {
+        "annual_mean_raw_units": 0.004482687955243897,
+        "ci95_raw_units": [
+          0.0031614851034474823,
+          0.005676559781911641
+        ]
+      }
+    },
+    "G10_net_sign_status": "POSITIVE_MEAN_SUPPORTED_SCOPED_DESCRIPTIVE",
+    "relative_attenuation_of_All_net_mean": 0.4120514229098273,
+    "market_domain_difference_status": "MATERIAL_ATTENUATION_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "full": {
+    "months": 608,
+    "from": 197602,
+    "to": 202609,
+    "universes": {
+      "All": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.0904559242490667,
+          "annual_vol_raw_units": 0.07304685773294765,
+          "mean_over_vol": 1.2383273840438822,
+          "negative_months": 182,
+          "positive_months": 426
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.07553660403049539,
+          "annual_vol_raw_units": 0.0733180431612837,
+          "mean_over_vol": 1.0302594119203556,
+          "negative_months": 200,
+          "positive_months": 408
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.014919320218571295,
+          "ci95_raw_units": [
+            0.011852018348954937,
+            0.018216838633581568
+          ]
+        },
+        "cost_positive_months": 608,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.8350653056455257,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.07553660403049539,
+          "ci95_raw_units": [
+            0.05442328658990282,
+            0.09602418500500366
+          ]
+        }
+      },
+      "G10": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.06411542434132331,
+          "annual_vol_raw_units": 0.10103777188369725,
+          "mean_over_vol": 0.6345688661377589,
+          "negative_months": 226,
+          "positive_months": 382
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.057782504430389015,
+          "annual_vol_raw_units": 0.10095998892173659,
+          "mean_over_vol": 0.5723307326745208,
+          "negative_months": 230,
+          "positive_months": 378
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.006332919910934294,
+          "ci95_raw_units": [
+            0.00482089457680211,
+            0.007887508989075327
+          ]
+        },
+        "cost_positive_months": 608,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9012262653488727,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.057782504430389015,
+          "ci95_raw_units": [
+            0.030065697587226187,
+            0.08484726426986243
+          ]
+        }
+      }
+    },
+    "All_minus_G10": {
+      "gross": {
+        "annual_mean_raw_units": 0.026340499907743384,
+        "ci95_raw_units": [
+          0.0010442183677311857,
+          0.05425487459289481
+        ]
+      },
+      "net": {
+        "annual_mean_raw_units": 0.017754099600106384,
+        "ci95_raw_units": [
+          -0.007401450666648794,
+          0.04536607200793669
+        ]
+      },
+      "cost_difference": {
+        "annual_mean_raw_units": 0.008586400307637,
+        "ci95_raw_units": [
+          0.006106280962327118,
+          0.011075763954878672
+        ]
+      }
+    },
+    "G10_net_sign_status": "POSITIVE_MEAN_SUPPORTED_SCOPED_DESCRIPTIVE",
+    "relative_attenuation_of_All_net_mean": 0.23503968477241513,
+    "market_domain_difference_status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "post_2008": {
+    "months": 213,
+    "from": 200901,
+    "to": 202609,
+    "universes": {
+      "All": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.10405048887039248,
+          "annual_vol_raw_units": 0.06395670662559282,
+          "mean_over_vol": 1.626889412544513,
+          "negative_months": 60,
+          "positive_months": 153
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.09204703619623616,
+          "annual_vol_raw_units": 0.06365531512540633,
+          "mean_over_vol": 1.4460227871764637,
+          "negative_months": 69,
+          "positive_months": 144
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.012003452674156295,
+          "ci95_raw_units": [
+            0.009694238526218578,
+            0.0149178760696876
+          ]
+        },
+        "cost_positive_months": 213,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.884638190512415,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.09204703619623616,
+          "ci95_raw_units": [
+            0.0608265368094223,
+            0.12202333254209725
+          ]
+        }
+      },
+      "G10": {
+        "gross": {
+          "annual_arithmetic_excess_mean_raw_units": 0.043276969215508915,
+          "annual_vol_raw_units": 0.08952904957729856,
+          "mean_over_vol": 0.4833846602844139,
+          "negative_months": 92,
+          "positive_months": 121
+        },
+        "net": {
+          "annual_arithmetic_excess_mean_raw_units": 0.0416165777018812,
+          "annual_vol_raw_units": 0.0895275399547833,
+          "mean_over_vol": 0.46484665749667675,
+          "negative_months": 92,
+          "positive_months": 121
+        },
+        "gross_minus_net": {
+          "annual_mean_raw_units": 0.0016603915136277159,
+          "ci95_raw_units": [
+            0.0015677803329150692,
+            0.0017462499961583037
+          ]
+        },
+        "cost_positive_months": 213,
+        "cost_negative_months": 0,
+        "net_retention_ratio": 0.9616333688858995,
+        "net_mean_ci": {
+          "annual_mean_raw_units": 0.0416165777018812,
+          "ci95_raw_units": [
+            0.006361172862479127,
+            0.07919374156069903
+          ]
+        }
+      }
+    },
+    "All_minus_G10": {
+      "gross": {
+        "annual_mean_raw_units": 0.06077351965488355,
+        "ci95_raw_units": [
+          0.02128869105521046,
+          0.09753312676176347
+        ]
+      },
+      "net": {
+        "annual_mean_raw_units": 0.05043045849435498,
+        "ci95_raw_units": [
+          0.01258068307413972,
+          0.08609234509542812
+        ]
+      },
+      "cost_difference": {
+        "annual_mean_raw_units": 0.010343061160528579,
+        "ci95_raw_units": [
+          0.00798092640216602,
+          0.013281119821488451
+        ]
+      }
+    },
+    "G10_net_sign_status": "POSITIVE_MEAN_SUPPORTED_SCOPED_DESCRIPTIVE",
+    "relative_attenuation_of_All_net_mean": 0.5478770482825941,
+    "market_domain_difference_status": "MATERIAL_ATTENUATION_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "author_spread_identity_diagnostic": {
+    "All": {
+      "gross": {
+        "max_abs_raw_residual": 1.1e-17,
+        "nonzero_count": 475,
+        "within_1e_8_raw": 608
+      },
+      "net": {
+        "max_abs_raw_residual": 8e-18,
+        "nonzero_count": 490,
+        "within_1e_8_raw": 608
+      }
+    },
+    "Open": {
+      "gross": {
+        "max_abs_raw_residual": 9e-18,
+        "nonzero_count": 479,
+        "within_1e_8_raw": 608
+      },
+      "net": {
+        "max_abs_raw_residual": 7e-18,
+        "nonzero_count": 469,
+        "within_1e_8_raw": 608
+      }
+    },
+    "Floating": {
+      "gross": {
+        "max_abs_raw_residual": 1.6e-17,
+        "nonzero_count": 485,
+        "within_1e_8_raw": 608
+      },
+      "net": {
+        "max_abs_raw_residual": 1e-17,
+        "nonzero_count": 472,
+        "within_1e_8_raw": 608
+      }
+    },
+    "High": {
+      "gross": {
+        "max_abs_raw_residual": 9.8e-18,
+        "nonzero_count": 486,
+        "within_1e_8_raw": 608
+      },
+      "net": {
+        "max_abs_raw_residual": 1.01e-17,
+        "nonzero_count": 480,
+        "within_1e_8_raw": 608
+      }
+    },
+    "G20": {
+      "gross": {
+        "max_abs_raw_residual": 1.5e-17,
+        "nonzero_count": 463,
+        "within_1e_8_raw": 608
+      },
+      "net": {
+        "max_abs_raw_residual": 1.2e-17,
+        "nonzero_count": 473,
+        "within_1e_8_raw": 608
+      }
+    },
+    "G10": {
+      "gross": {
+        "max_abs_raw_residual": 1.1e-17,
+        "nonzero_count": 468,
+        "within_1e_8_raw": 608
+      },
+      "net": {
+        "max_abs_raw_residual": 1e-17,
+        "nonzero_count": 463,
+        "within_1e_8_raw": 608
+      }
+    }
+  },
+  "source_pins": {
+    "gross": "af27aedab66f2315eeb748e3ac61a6326048341b48422b36fc29ae4129e16823",
+    "net": "872cbbbfa265dcf994b395325919c34f8f855b8c5f6789882abe2fe98ff142af"
+  },
+  "row_pair_count": 3648,
+  "raw_unit": "AUTHOR_WORKBOOK_RAW_UNIT_UNCONFIRMED",
+  "scope": "Author published research CAR factor; gross/net estimated effective bid-ask; no individual reconstruction, actual executions, funded NAV, OOS or qualification. No return unit inference; arithmetic mean/CI in raw units and ratio scale-invariant."
+}
