@@ -1,0 +1,30 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-FX-CFTC-ECB-R1",
+  "base_assets": [
+    "URA-X02-ECB-CLOCK-20261227-1",
+    "URA-X02-ECB-NUMERAIRE-20261227-1",
+    "URA-X01C-R1-PHYSICAL-INVENTORY-LAG-20261227-1"
+  ],
+  "new_asset_id": "URA-EBR-FX-CFTC-ECB-RELATIVE-POSITIONING-20261228-1",
+  "new_source_result_ref": "git:blob:3e20e84bdb7142237bbbc2df3b527f85c8a35c08",
+  "raw_result_sha256": "2005a7c2d5e03783a4bd25286c541f8ef28edadde69131686e4caf241f9e80f4",
+  "result_commit": "d303bf17ababcd9eda5ede49eddb9f2a608715be",
+  "disposition": "固定相对GBP/JPY历史关联：CFTC政府TFF Futures Only GBP096742/JPY097741原始634行、317共同标签；ECB旧2017–22参考率归因原件复用。F周五、完整周参考端点滞后F−7..−35，持仓标签F−31..−24及事前保守延迟排除，原科学问题/模型/阈值固定。2017–19训练117/155，2020–22已见评价123/156（高53、低70），基线MAE .01049971069376601，增量 .0104826884039401，绝对改善 .000017022289825910017、相对 .0016212151289098523（0.1621%），低于5%且2000共同13周日历区块区间[-.0001122121322059522,.00014106012233114896]跨零。零变化MAE .010185618599232539低于两OLS，非经济收益；固定问题NOT_SUPPORTED。原首次结构HOLD无经济解析，R1精确ECB原ZIP及receipt双成员窄修复，原6+10及新7人工控制实际通过，仅一科学R1、CFTC1 GET/0 retry、ECB0新GET。独立冷核19946/0，精确原件/资格日历、训练独立70位Decimal QR、共同锁定评价及2000区块重采样核验；保留材料性负证据，不泛化否定全部持仓机制。",
+  "retained_gaps": [
+    "CFTC TFF Futures Only政府汇总杠杆资金方向持仓与ECB参考汇率并非可成交报价、真实期货资金流、收益、现金/策略或因果。零变化诊断较低MAE不是现金/策略收益，不得据此交易或给予正式资格。",
+    "历史档案修订和首次可得UNKNOWN；标签滞后及已知延迟排除不证明PIT。固定共同GBP/JPY跨汇率，币种/时期非独立，已曝光2017–22历史，不是前瞻、独立真实OOS。",
+    "原HOLD保留；仅精确原ZIP双成员及配套原receipt绑定修复，原科学源除结构及实际CFTC pin不变，未见经济结果前冻结修复。CFTC一次GET、无重试，ECB复用无GET。实际后不调参。",
+    "独立19946检查不是样本数量，独立只读原件/70位Decimal QR和2000区块复算，未执行原科学入口；审查源码含私有路径而不公开。仅允许聚合、归因，原始数据、日值、模型参数与私有路径留存私有。Source: ECB statistics；Commodity Futures Trading Commission TFF Futures Only；无真实订单、费用、冻结访问或ESA。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:c3875cd868611d70a770ae316b876203f45de7ae",
+  "new_asset_content_hash": "fb7b822870f62fd076ab500f9ed71119da211d41f442b6cdc74f9085e419092a"
+}

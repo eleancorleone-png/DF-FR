@@ -485,6 +485,13 @@
       "evidence_file": "experiments/ebr-binance-seven-spot-r1-20261228/evidence-delta.json",
       "evidence_sha256": "2ec406b6cfd43141a253eca853a1498f97ab17933c053553713b492a17696aec",
       "result_commit": "b09a2074e132b3f401970909feb45d799496c819"
+    },
+    {
+      "asset_file": "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
+      "asset_sha256": "e1ab20a58820d3e47120a90ad7e981ef99a636c31c1b32d2da66ad54111d36f1",
+      "evidence_file": "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/evidence-delta.json",
+      "evidence_sha256": "ac16d3ad1c19f7ac781518b100f447dc209e09c329c04b867e97965d6e1a58ad",
+      "result_commit": "d303bf17ababcd9eda5ede49eddb9f2a608715be"
     }
   ],
   "limits": [
