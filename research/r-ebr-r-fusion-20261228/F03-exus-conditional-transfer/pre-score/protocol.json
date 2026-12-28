@@ -1,0 +1,44 @@
+{
+  "study_id": "F03-EXUS-CONDITIONAL-KNOWLEDGE-TRANSFER",
+  "scope": "non-US market descriptive historical research; no live trading, no formal ESA; no US rerun",
+  "source": {
+    "new_exus_sha256": "de396e3966f799941c288b8d3865306a9bbe57cc6a6cd96b41d369e97fe43887",
+    "prior_f02_aggregate_sha256": "807d4938d62c029daf0627c1f2143d1db80edbcaea14ddcf37db0b5cfd23e791",
+    "prior_f02_protocol": "e9f70c89a7553ec9f234e6bd628a8c9577340c44",
+    "prior_f02_study_blob": "4baa3737c6c1b1e014f3e7b519fc8190bc05f1d0",
+    "cash_fiz_sha256": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "step_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "details": "same author 32 developed ex US 2×4×4, USD simple total returns. Big top90% cap, small bottom10%; regional BM and OP breakpoints, not US median. Current international data later archive, not necessarily CIZ. Same USD old-Dec2024 FF3 RF reference; vintage mismatch explicit."
+  },
+  "dates": {
+    "train": [
+      "1991-07",
+      "2013-06",
+      264
+    ],
+    "gap": [
+      "2013-07",
+      "2014-06",
+      12
+    ],
+    "evaluation": [
+      "2014-07",
+      "2024-06",
+      120
+    ],
+    "note": "same F02 evaluation window, exUS source starts1990-07; predefine shorter 22-year train using complete June formation years after first availability; no window fallback; different training period prevents pure market isolated effect."
+  },
+  "domains": {
+    "labels": [
+      "low_BM_quartile_1",
+      "high_BM_quartile_4"
+    ],
+    "candidates": "for each domain four OP quartiles 1..4, each fixed equal weight small/big same BM×OP. 8 candidate strategies. Domain baseline equally weights 8 cells (OP1..4, both sizes), RF-only separate. All 32 header and coverage diagnostics; require complete 16 held cells in both fixed domains and RF, not all32 unused. Missing required return HOLD all primary, no fill, time-window change or data-driven domain change."
+  },
+  "position": "long-only sleeves and RF return proxy; each July rebalance to fixed portfolio, during remaining months drift; Faber step first=false from 100% RF; 0/10/25/50bp per full L1 wrapper only, not underlying member changes or actual trade cost; primary25bp. Annual gross net log. Both domain means context statistics, not actual compound portfolio.",
+  "budget": "F02 exact same protocol, 6 slates/domain and prior [1,2,4,8]/uniform/reverse, 2 distinct offers/arm. Local train25bp winner/cash, and a separate transfer comparator holds the already published US-F02 same slate winners (OP-context rank, not same asset). No US scoring; both lock local and transferred candidate semantically bound IDs before parsing exUS evaluation return data. Compute candidate evaluation paths once, cache for two probability assessments; no extra per-arm search/selection or CPU saving claim.",
+  "identity": "Canonical local ID hashes include source_sha256, fixed domain BM, OP rank or RF, two-size weighting, regional breakpoints, cadence, cost training rule, availability/vintage and F02 algorithm. Distinct from US ID; map by rank recipe only. Lock domain and ordered candidate identity per slate and projected winner; reject duplicates/wrong context, no private raw rows in output.",
+  "primary": "exUS-local knowledge vs uniform same F02 equal-domain expected annual netlog 25bp, +50bp/year threshold and identical common 12m circular block CI lower>0. No posthoc selection.",
+  "secondary": "Within same exUS evaluation paths and prior, compare US-transferred selector versus local rank selector (3 mechanisms, 25bp; expected log not actual NAV; same bootstrap). F02 opportunity and conditional interaction diagnostics. No US re-run; do not interpret difference as pure market effect, contemporaneous markets dependent. No posthoc reverse or new search.",
+  "missing": "Exact header mapping and 16 held cells/RF full windows; if any required missing HOLD, no date trimming or substitute market. Nonheld cells diagnostic. Raw data remain private; original data is retrospective, no exact PIT accounting, execution, qualification or actual fee."
+}
