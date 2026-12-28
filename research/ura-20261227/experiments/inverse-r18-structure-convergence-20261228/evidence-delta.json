@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_ARCHIVE_DIAGNOSTIC",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "R18-STRUCTURE-CONVERGENCE-20261228",
+  "base_assets": [
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+    "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1",
+    "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1"
+  ],
+  "new_asset_id": "URA-INVERSE-R18-STRUCTURE-SUPPLY-SELECTION-20261228-1",
+  "new_source_result_ref": "git:blob:f0e880623e7c796e241c07eda2e6589e6c3dfd21",
+  "raw_result_sha256": "7b04cad1508bdcda821e31b63cfc6ffd612df7061a2b522a839dc0d91b23714c",
+  "result_commit": "30e2842201aa54d6e9fc758dc02b08bcdf20927e",
+  "disposition": "R18结构收敛归因，固定R15原价代理的20市场、16谱系、Random/Cover48候选，即640 slate、30720已有配对记录，不重新生成或评分。28合成控；42/42原CSV SHA、40/40 R16 pair blob；一次V8诊断355ms；独立精确decimal排名/有理计数/bitset碰撞250310输入及算术检查、720/720聚合叶0差。可复用函数五因素19层精确U=供给份额、W=原开发赢家、P=历史positive K>0的份额，U+,W+同子集，18有正候选市场先谱系后市场等权，K0 146/99另列，覆盖调整与k/n另口径。正候选558/889，阳性slate174/221，实际winner阳性14/17。sign+供给49.57/43.48%、赢家80.31/82.50%、有正候选条件P6.56/6.57%，sign−条件P93.44/93.43%；这些是激活信号方向而非多/空，所有原目标非负，绝不推出反向交易。zero floor条件P95.84/95.83%，winner62.81/59.38%。mode1 offered24.78/33.40%、winner51.25/73.44%、P36.49/48.47%，Cover赢家份额+22.19pp = 供给+8.62pp + 选择富集差+13.57pp。相同规则ID碰撞：同市场不同谱系2400对，Random124(5.17%)、Cover567(23.63%)，给定各自offer集合独立uniform参考期望6.238/9.862；同谱系跨市场3040对34/172 vs参考7.837/11.344。结构收敛值得进一步因素匹配辨识，但相同ID不能代表相同行为/机制或因果；原覆盖格扩大并未保证赢家结构分散，负证据不升级禁止规则，直接保留为下一研究可用诊断。",
+  "retained_gaps": [
+    "固定已暴露R15月均FX现货价格代理，费用为目标变化25bp，无真实可执行成本、利差、独立样本外；未重跑历史搜索、策略或市场评分。不能将正值比例或后验反转等同策略可预测性。",
+    "同规则ID在不同基础谱系/市场不保证行为/经济机制相同。去重丢弃结构和全未offer库未知，供给差异不能归因纯生成器或算法因果；R18边际频率受其他语法因素和适用域共同变化，需后续同语法匹配对照，仅诊断。",
+    "市场/谱系共用美元/前24和相关日期，uniform独立取样是数学参考期望，不是随机实验或p值。P只18个有K>0市场，Uplus/Wplus同子集、覆盖调整全部320，k/n率单列；不可跨分母误释。纯函数已实际消费固定档案，不是生产资格或自动筛除约束；源pin需外层认证。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:cb551f663b9d3ed862608aa84426e8745489a192",
+  "new_asset_content_hash": "fe4732e58f7642965b5bc5c912534e0c411a1f87a993d87f7d387c60f53b1200"
+}
