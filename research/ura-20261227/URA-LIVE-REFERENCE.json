@@ -457,6 +457,13 @@
       "evidence_file": "experiments/ebr-nport-fund-flow-2021-20261228/evidence-delta.json",
       "evidence_sha256": "9f662dcc5e2d8d8f238d0ab380628af35b2ae5864ff9ed55fa8e20819c674952",
       "result_commit": "be170128c641d7121bdf6d702a6806915c0c49c4"
+    },
+    {
+      "asset_file": "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+      "asset_sha256": "ab201c1bef019de7aea353ad7cb5e2705faf822a8e079e5eafa98f0805f4c886",
+      "evidence_file": "experiments/ebr-nport-fund-flow-2023-replication-20261228/evidence-delta.json",
+      "evidence_sha256": "c55ff1b9aadd03c75e28b3bec98fc7f77f5f8a0ee1c01b77d7110577b9b5b53b",
+      "result_commit": "236964492246b57047bf39beccac50074d97c648"
     }
   ],
   "limits": [

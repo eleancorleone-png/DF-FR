@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-NPORT-2023-FUND-FLOW-REPLICATION",
+  "base_assets": [
+    "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1",
+  "new_source_result_ref": "git:blob:5d43cfa390c729c3cde231bdaad5cd6af4c39988",
+  "raw_result_sha256": "d6eafb4135b0f999074bf9e00d683e263a9c6e53e30afb5f7a54904740a12a7f",
+  "result_commit": "236964492246b57047bf39beccac50074d97c648",
+  "disposition": "事前资源约束选2023后续独立历史时期、实际两937656944B原档，两源相同header，2021源码仅7日期/pin行变更。1028初始/1013完整、238 CIK，9块均覆盖，固定加权高−低+.00354283 (+0.354pp) 同2021+.788pp方向但低于0.5pp材料性，未材料复制、5/9块正。high0/254缺、low5/251、middle10/523；middle .062974>high .057212；prior tercile−.0384059。独立原件实际6429089核验零差，多数逐行shape含6255353持仓流式，全聚合完全一致。保持候选研究，不晋升正式。",
+  "retained_gaps": [
+    "两固定月份季度关联，年际同向但材料性只一次；市场和基金相关、报告时间精确首发未知，非严格独立OOS、alpha或稳定净经济优势。",
+    "申报份额NAV总回报非实际可成交，期末AUM内生、申赎包括并购/清算，缺失不对称、middle非单调，无法将高流量直接当直接买入信号。",
+    "不修改原过滤/门槛或反复选择年份；原始数据私有，代码7行仅日期/pin；不自动进入运行、调度或资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:efe3dc4fe89f919fe779f678b304c5298767f58a",
+  "new_asset_content_hash": "fcf30c183d600121689d33f1e144e0e75774169702ecf8f62b13860dd1338426"
+}
