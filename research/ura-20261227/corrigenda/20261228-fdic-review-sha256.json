@@ -1,0 +1,45 @@
+{
+  "schema": "DF_FR_URA_PROVENANCE_CORRIGENDUM_V1",
+  "status": "VERIFIED_METADATA_ONLY_CORRECTION",
+  "as_of": "2026-12-28T12:35:00Z",
+  "immutable_prior_ura_commit": "f05967494703cab25963489deeeb1a3cf7c43758",
+  "asset": {
+    "id": "URA-EBR-FDIC-FUNDING-RISK-20261228-1",
+    "version": "1",
+    "content_hash": "615d62152f32d182d59474fbb6f7200decf6deddc76b00796f5614b198f57714",
+    "path": "research/ura-20261227/experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+    "blob": "0aee4a0f25b7008f64850abfe59c91497a94b0f7",
+    "sha256": "6bb41d4b3a246b6b143e50cfe9b4542433dca47d78685e1481206889901badc7"
+  },
+  "correction": [
+    {
+      "json_pointer": "/evidence_refs/2/sha256",
+      "original": "214b6d1c5d131200a1fb29318ea1e5a75efc3bf7e6ecc81c32f921ac9cfa4b2d5",
+      "correct": "14b6d1c5d131200a1fb29318ea1e5a75efc3bf7e6ecc81c32f921ac9cfa4b2d5"
+    },
+    {
+      "json_pointer": "/provenance/entities/2/sha256",
+      "original": "214b6d1c5d131200a1fb29318ea1e5a75efc3bf7e6ecc81c32f921ac9cfa4b2d5",
+      "correct": "14b6d1c5d131200a1fb29318ea1e5a75efc3bf7e6ecc81c32f921ac9cfa4b2d5"
+    }
+  ],
+  "evidence": {
+    "commit": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+    "path": "research/ebr-20261228/fdic-funding-risk-2022-2023/independent-local-cold-review.json",
+    "blob": "7280a5a4e1920d0f3a8cd89072abc796823907da",
+    "bytes": 8185,
+    "sha256": "14b6d1c5d131200a1fb29318ea1e5a75efc3bf7e6ecc81c32f921ac9cfa4b2d5",
+    "checks": 216944,
+    "mismatch": 0,
+    "scientific_disposition": "NOT_SUPPORTED_MATERIAL_DESCRIPTIVE"
+  },
+  "verification": "Two independent seats re-read fixed artifact and old asset, 65-character previous digest has extraneous leading 2; exact 64-character digest identical across both seats. No scientific aggregate or result changes. Retain old immutable asset/evidence, readers may explicitly apply correction when supported; otherwise flag original provenance HOLD.",
+  "changes": {
+    "original_base_files": false,
+    "history": false,
+    "manifest": false,
+    "research_asset_count": false,
+    "qualification": false,
+    "real_execution": false
+  }
+}
