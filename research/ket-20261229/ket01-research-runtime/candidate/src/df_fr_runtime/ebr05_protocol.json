@@ -1,0 +1,64 @@
+{
+  "study": "EBR05 bounded historical state-matching incremental contribution",
+  "scope": "Research-only academic descriptive comparison of already-seen 2000-2019 author factor aggregates; no qualifying strategy, independent OOS, real fund/order, actual account, new GET, new cost or Stage A target access.",
+  "source": {
+    "ff": {
+      "commit": "21ac24f483d8fec2f52ec8ff28f59a421cc40258",
+      "reader_blob": "f13ed3c869595ccdacf811726adc7188bf76690f",
+      "bytes": 12929,
+      "sha256": "0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06",
+      "official": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/f-f_factors_archive.html",
+      "license": "Author scholarly summary, no source data redistribution; July2024 vintage Mkt-RF US monthly market excess return measured in percent, not intramonth market volatility or realized point-in-time release."
+    },
+    "feds": {
+      "commit": "6a53265f7a99c6388276e9fdc28eeef94d8dd105",
+      "reader_blob": "695732a9922882151d55c52371c446befd832603",
+      "bytes": 3055917,
+      "sha256": "4a4bcdf5694c254b2c372d9694a28a8581103a0dcdf10fc36b60231edee8984d",
+      "official": "https://www.federalreserve.gov/econres/feds/open-source-cross-sectional-asset-pricing.htm",
+      "license": "Government published author scholarly aggregate, current author data CC BY4.0 description; earlier 2021 dictionary unit not explicit, native values maintained; no original rows or author factors distributed."
+    }
+  },
+  "capture": {
+    "file": "ebr05_capture.py",
+    "sha256": "614da407dfd4c80b662efd6a1db9659d9230bdacac3cc311133c746bfbaa55cf",
+    "function": "private_capture(ffpath,fedspath,outpath)",
+    "scope": "Exactly pinned local existing files; no network; FF single bounded CSV ZIP member, 2 header sections and 1177 contiguous labels 192607–202407, market_excess value parsed only fixed 240 dates. FEDS exact 206 fields,date and three fields, 1140 unique contiguous 192601–202012, read only labels outside chosen period; selected BMdec/Mom12m/GP in fixed author directions. No missing/duplicate/future-selected dates; any mismatched labels/shape/finiteness/absolute value>100 native => HOLD, no clipping or replacing. Exclusive private parent mode0700/no group/other bits, output O_EXCL 0600, flush fsync and independent exact readback. Capture outputs hash/size/coverage only, not panel values. Source data stays same authorized root cloud; no transfer to seats or new downloads."
+  },
+  "panel": {
+    "schema": "ebr05-market-state-panel-v1",
+    "fields": [
+      "schema",
+      "source_sha256",
+      "months"
+    ],
+    "row_fields": [
+      "month",
+      "market_excess",
+      "factor_returns"
+    ],
+    "month_range": "2000-01..2019-12 exact 240 labels chronological",
+    "factors": [
+      "BMdec",
+      "Mom12m",
+      "GP"
+    ],
+    "canonical": "ASCII JSON ensure_ascii=true sort_keys=true separators=(',',':') allow_nan=false, no trailing LF, SHA256; bound 131072 bytes; task contract pins exact identity and no arbitrary modules/paths. Same root local capture bytes and private TaskStore. Input includes same old known outcomes before execution; structural validation sees them but routing plan must never derive choice from later outcome values; not physical independent custody."
+  },
+  "science": {
+    "file": "ebr05_compute.py",
+    "sha256": "4d5a143c4e6521e50516f73cac3cf6278d131c16ce85300c26aab1b0f50adbe9",
+    "functions": [
+      "validate_panel(panel)->sha256",
+      "compute(panel)->aggregate dict",
+      "validate_result(panel,result)->True or ValueError"
+    ],
+    "dependencies": "Python standard library only. No direct CLI to run real primary; once through existing isolated typed worker; validation reads bounded private input and aggregates but no actual outcome replay or bootstrap rerun."
+  },
+  "clock": "Only existing jointly labelled 240 months. For decision month t use sample stdev of 12 source market excess monthly returns t−14..t−3 (skip two full completed labels; no same-month or future labels). Feature reflects label volatility proxy, first public release/revision historically UNKNOWN, not PIT. Learning targets 2002-01..2009-10 (94), no Nov/Dec09 outcomes; evaluation 2010-01..2019-12 (120), no label before 2000 or after 2019 consumed. Early labels already seen; same US asset market and potentially overlapping stocks; not an independent external validation or actual trade.",
+  "selection": "Median of 94 training risk proxies; high strictly > median, low <=. If either training group <20 HOLD. Compute training mean native of each of 3 fixed signed factor returns within each subgroup and whole train; fixed best strictly positive or cash otherwise; tie order BMdec/Mom12m/GP. Same frozen low/high endpoints for all state arms, if identical HOLD no meaningful routing contrast. No fitting optimized features, other lags, threshold tuning, search or any re-learning based on evaluation. Validation checks endpoint choices against recorded training aggregates, not raw train replay.",
+  "arms": "HARD chooses fixed low/high endpoint; SOFT_RANK allocates high weight empirical train rank with midpoint ties, 1-rank low (not calibrated regime probability); STATIC_MIX uses fixed train high proportion and same endpoints, primary; STATIC_BEST uses pooled training mean choice; EQUAL3; RANDOM uses SHA256(seed20261228051|YYYY-MM), compares first8bytes integer×94 to train_high_count×2^64, fixed train high frequency in expectation, no realized future state/shuffle; BMdec/Mom12m/GP and CASH diagnostic. All 10 arms common 120 months and source values; weights nonnegative at absolute aggregate exposure<=1, cash fills remainder; no risk-equivalent claim, no underlying holdings. If later realized state absent HOLD coverage, no score. All routing weights locked in memory before evaluation outcome accesses for score.",
+  "cost": "Per month gross arithmetic target factor weights·published long-short factor returns; no self-financing NAV/reinvestment/annualization. Starting/ending cash, target L1 changes; entry transitions charged in current month and end liquidation cost in last month. 0/10/25/50 bps = 0/.10/.25/.50 native per unit L1 only conditional if original FEDS2021 unit percent consistent with current author docs. No actual within-factor turnover/borrowing/spread/financing/impact; no real fees; state transition differences explicit, target not actual account. Gross and net distinct.",
+  "primary": "HARD minus STATIC_MIX (same frozen endpoints) at 25bp conditional cost mean >=0.05 native monthly AND paired calendar block mean interval lower>0 AND gross mean difference >0. Fixed 2000 shared circular resamples in common 120 months, block length12, random.Random(2026122805), linear quantile interpolation .025/.975. Other costs/soft/random/singles diagnostic; no claim calibrated probability, p-value correction, actual MDD/NAV, independent efficacy or requirement to get a positive result. Report count, mean, SD, min/max, q05, negative months, L1, cost, mean exposure and state frequency, preserve HOLD/negative. No raw individual month row or predictions shared, only aggregate summaries. Validator checks fixed identity, scope, partitions, group endpoint argmax from returned means, cost sums and mean net/contrast, static/route exposure totals, CI shape and verdict; cannot independently rederive CI/outcome without private computation.",
+  "control": "11 synthetic isolated helper controls on artificial data, distinct fixture schema/hashes rejected by real validation, no actual source reads or compute; use python -B -m df_fr_runtime.ebr05_capture --control (or standalone package-compatible script). Actual capture only once then exact worker family commits one compute; no separate science score then reconnect/replay. Preserve raw receipt privately, no arbitrarily executable plugin/module/path in TaskStore input."
+}

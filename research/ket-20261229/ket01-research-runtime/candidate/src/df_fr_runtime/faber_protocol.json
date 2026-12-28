@@ -1,0 +1,51 @@
+{
+  "status": "PRE_HISTORICAL_WORKER_SCORE_FREEZE",
+  "scope": "No data download, new dependency, actual order/account/funds, no formal qualification, no changes old runtime or task DB.",
+  "baseline": {
+    "fixed_ebr05_integration_commit": "63d3d02b84953328791d3f93ffdd8c37a1840e28",
+    "previous_actual": "f544aa1887f79ec5d4ae686b1b04dc34584cd7d4",
+    "source_65_exact": true,
+    "core_taskstore_worker_registry_unchanged": true
+  },
+  "original": {
+    "faber_source_commit": "9b109433f08a04de7a753bdf5bbd5fce9a18f4f2",
+    "faber_source_blob": "1c56e9ed8eb85206dfef027a746e1619f90959d3",
+    "hold5_source_commit": "573e5762a020c5b24790f25eaeafa2683c472606",
+    "hold5_source_blob": "61fd3dba2b9162dcde7fc0b06c9ce08006c96c25",
+    "scope": "Exact pure function slices; no original main/download/old historical score"
+  },
+  "data": {
+    "source_sha256": "1eb28f260f86ea45f67271a1587e5dd2bf7739809992f34fa566683f953a028f",
+    "bytes": 116861,
+    "source_scope": "Same private official Dec2024 FIZ 10 industry monthly total returns; zero new GET; fixed source bytes, dates-only coverage 72/72 established; no return field interpreted before authorization. Source first availability UNKNOWN.",
+    "warmup": "2019-01 through 2019-12",
+    "eval": "2020-01 through 2024-12 60 months, exposed history not independent OOS; same month close assumption not real executable",
+    "capture": "Canonical private exact 72x10 decimal-return hundredth percent integer ticks, decoded only within authorized original host. Source ZIP pinned before capture; no raw upload or Library, no per-month prints, spec/database private. Caller-supplied hash is not authenticity; sole trusted local capture driver; no external interface."
+  },
+  "methods": {
+    "score": "Original Faber arithmetic average of cumulative returns over prior trailing 1/3/6/9/12 months, deterministic descending score then index tie-break; exact pure functions.",
+    "strict": "Top3 equal 1/3 each",
+    "hold5": "Original fixed Hold5 policy keep incumbent in current top5, fill in rank order to3, monthly equal 1/3",
+    "equal": "All10 equal",
+    "costs_bps": [
+      0,
+      10,
+      25,
+      50
+    ],
+    "cost_formula": "Original step, first full entry cost L1=1, drifted previous weights, no terminal liquidation, gross × cost multiplicative; no actual execution costs.",
+    "outputs": "CAGR, vol annual, max month-end DD, mean/vol ratio, paper style Sharpe, annual drift L1 and membership one-way; pairwise log gross/fee/net bps and cagr delta, all aggregate. Common circular block12 draws 2000 seed2026122821, five starts per draw; original interpolated qtile. Descriptive intervals only; no search or qualification."
+  },
+  "worker": {
+    "actual_scope": "FIXED_EXPOSED_FABER_TRANSFER_RESEARCH_ONLY",
+    "synthetic_scope": "SYNTHETIC_FABER_WORKER_FIXTURE_ONLY",
+    "synthetic_identity": "Exact built-in artificial panel; different scope/run/task, cannot be historical source; synthetic controls only in separate DB.",
+    "flow": "Sole local private verified capture -> internal fixed ExperimentSpec admission; generic admission refused; one pending, duplicate ALREADY_ADMITTED; worker-batch --max-tasks 1 on fresh private DB; known committed read-only verification/replay, no primary compute on read; registry and ESA refuse. No TaskStore/worker/registry schema change. Aggregate projection, no write UI.",
+    "verifier": "Fixed source/protocol/kernel/capture/adapter pins, exact panel/spec/receipt hashes, internal finite shape and bounded arithmetic, cost monotonic/CAGR/log decomposition, CI shape only. Does not independently re-score per-period data or regenerate CI on reopen; separate authorized cold review after actual. Not provenance against hostile local storage."
+  },
+  "pins": {
+    "kernel": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "compute": "0880814be47a83263effe7c85396c773a6baf5c2f0d3ba4fd7db9d7e1f3fa065",
+    "capture": "c4440358f5c3f261e9c8c2fffe6a18965c999fa4a8c9981418cf1d4e5325f015"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "DF_FR_TYPED_PRESSURE_RANK_WORKER_TWO_STAGE_V1",
+  "status": "PREREGISTERED_BEFORE_NEW_BATCH_INPUT_OR_OUTCOME",
+  "scope": "INDEPENDENT_SYNTHETIC_EXPLORATION_NOT_STAGE_A_B_C_ACCEPTANCE",
+  "question": "Does pressure-aware ranking contribute beyond development-only ranking on independently frozen un-fed synthetic stress scenes under an equal candidate opportunity set and calculation budget?",
+  "source": {
+    "existing_loop_ref": "70ff2a554fa0e146b1fda19c2efeb06083ee8706 (previous actual evidence only; no rerun)",
+    "current_runtime_base": "0.5.11.post1 fixed repair ref 068d84867c85236e844427370e843b2d33d9061d",
+    "fixed_fast_sha256": "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+    "fixed_native_sha256": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+    "fixed_typed_generator_base_sha256": "d42eefe3f81c12aa11217011296ee11f71ef05f08d3ec74f8cb7762c5c79e168",
+    "approved_small_adaptation": "Parameterize new fixed seed 7331 in unchanged typed grammar/generation/lineage. Adapt existing synthetic loops to shared D/P ranking and exact captured parent/native child. No new matching engine."
+  },
+  "generation": {
+    "seed": 7331,
+    "attempts": 48,
+    "initial": 16,
+    "generations": 2,
+    "offspring_per_generation": 16,
+    "grammar": "FR015 typed BOOL v1; unchanged complexity/true-count NSGA-II synthetic behavior fitness; no economic outcome feedback",
+    "record": "all accepted, repeated, rejected attempts and lineage; no rerolls"
+  },
+  "scenes": {
+    "bars": 120,
+    "interval_seconds": 60,
+    "source": "exact FR040 rows(seed,120). Offset shifts O,H,L,C columns; pressure fixed close shifts plus prior-close open, high=max+1,low=min-1. Timestamps/volume unchanged; actual domain 900..1100 pre-control, no clipping or post-result changes.",
+    "generation": {
+      "seed": 50203,
+      "offset": 0
+    },
+    "development": [
+      {
+        "name": "dev-reversal",
+        "seed": 50201,
+        "offset": 5
+      },
+      {
+        "name": "dev-alternating",
+        "seed": 50202,
+        "offset": -9
+      }
+    ],
+    "pressure_calibration": {
+      "name": "calibration-repeated-jump",
+      "seed": 50200,
+      "offset": 35,
+      "shock": [
+        [
+          "i<24",
+          0
+        ],
+        [
+          "24<=i<52",
+          -30
+        ],
+        [
+          "52<=i<80",
+          20
+        ],
+        [
+          "80<=i<120",
+          -10
+        ]
+      ]
+    },
+    "un_fed_test": [
+      {
+        "name": "independent-repeated-jump",
+        "seed": 50300,
+        "offset": 25,
+        "shock": [
+          [
+            "i<20",
+            0
+          ],
+          [
+            "20<=i<45",
+            -45
+          ],
+          [
+            "45<=i<70",
+            10
+          ],
+          [
+            "70<=i<120",
+            -30
+          ]
+        ]
+      },
+      {
+        "name": "independent-pcg64",
+        "seed": 50303,
+        "offset": 0
+      }
+    ],
+    "boundary": "Only rows/domain/hash of heldout scenes may be precontrolled. No heldout signal evaluation or economic scoring until both ranking selections are locked. No influence of heldout on nominations."
+  },
+  "accounting": {
+    "basis": "FR040/FR032 identical synthetic 100000 initial cash, depth2, price ±.05, fee .001, IOC proportional, persistent per price/side consumption, exact int64 fast and independent native. No real execution, funding or market claim.",
+    "cash": "all false after five warmup; zero marked return/drawdown baseline",
+    "metric": "Exact Fraction return from final marked equity cash8 + base_lot*close*100000 over initial 100000*10^8; maximum drawdown over sequential marked equity including initial; residual base and fees separate, no actual terminal liquidation."
+  },
+  "comparison": {
+    "budget": "same 48 attempts, same two-dev combined behavior representatives (stable earliest attempt, dev-only dedup/dynamic criterion), same positive dev eligibility and shared calibration pressure evaluations; no additional candidate exploration for either arm",
+    "eligibility": "both dev scenes min net mark>0 and dev score D>0; if no eligible both no nominee and cash reference. No additional pressure veto; pressure-ranked choice is for comparison, not qualification even if pressure score negative.",
+    "D": "min(dev returns)-max(dev DD)",
+    "P": "min(dev returns and calibration pressure return)-max(dev DD and calibration pressure DD)",
+    "ranking": "highest exact corresponding score among same eligible representatives; tie earliest generation attempt; one nominee each; no forced alternative if same nominee; if same, contrast zero by same candidate, not independently identified benefit.",
+    "tests": "After both exact nominations locked, evaluate independent A/B fixed fast for distinct nominees only; for each unique nominee native verify calibration pressure and both independent tests, <=2*3=6 cases/720 bars, 14 exact integer fields. No further ranking, tuning, or rerun.",
+    "outcome": "Primary descriptive P-D net marked return differences for each independent test and worst-case (minimum return of P minus minimum return of D); compare DD, fees, residuals and cash. Same nominee/zero eligible reported separately, no inference that more data or broader mechanisms improve actual market success. No statistical/generalization claim."
+  },
+  "persistence": {
+    "task1": "fixed typed prepare with source/protocol/budget/version hashes; CPython3.12+NumPy2.3.5+DEAP1.4.3, complete validated terminal receipt stored in existing TaskStore",
+    "task2": "fixed child native case projection of exact parent COMMITTED receipt, CPython3.13+NautilusTrader2.0.0rc11, capture parent task/spec/result/receipt hashes + bounded selected case rows/signals/fast ledger; <=existing 131072 byte RunSpec; no arbitrary paths/modules/commands or cross-host DB/writes",
+    "routing": "existing worker claims/generation/commit; capability checks before claim and compute, stdlib verification of stored receipts on either worker. parent stop/reopen in second interpreter. Explicit child same-payload replay. No new DB schema/service/scheduler.",
+    "failure": "terminal deterministic HOLD/negative/differential represented as verified structured receipt if program returned. Missing dependency before claim blocked; crash-no-receipt remains CLAIMED/UNKNOWN, no blind replay or recomputation. No old result fabricated as worker."
+  },
+  "limits": {
+    "max_logical_threads": 4,
+    "initial_cpu": 1,
+    "memory_limit_bytes": 4294967296,
+    "max_native_cases": 6,
+    "actual_resource_observation": true
+  },
+  "bans": [
+    "real data or protected/frozen/held-out Stage A samples",
+    "real orders, accounts, credentials, real market/funds, fees, services",
+    "modify frozen strategy pool/PRD or promote ESA",
+    "rerun 70ff2a prior experiment",
+    "post-result seed/candidate/control tuning"
+  ],
+  "acceptance": "Research scope only; pass requires actual pre-controls, fixed source/protocol, real bounded worker commits and verified native, or honest HOLD/failure. Scientific conclusion may be negative; no formal B or C launch."
+}

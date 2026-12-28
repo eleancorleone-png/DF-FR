@@ -1,0 +1,23 @@
+{
+ "schema":"DF_FR_SYNTHETIC_VIRTUAL_MATCH_PROFILE_V1",
+ "status":"FROZEN_BEFORE_NEW_WORKER",
+ "scope":"One new bounded artificial noncash virtual control and one fixed artificial match credential; no simulation matching outcome or credential authorizes real ESA, strategy, shadow, account, market or order.",
+ "prior_hold":"a2fae7d1807f0382bc00caa210e19b90ab15dee8; original W2-5/W3-2 exact temporary database unavailable; never reconstruct or rerun it.",
+ "base":"0.5.13 fixed source 0eaca8e7299821469ac67e7ebcefe1c12bd7dcd4; actual batch aa210ee2. Add sealed VirtualSpec subclass and two explicit CLI capture/read entrypoints; original worker, task store, registry, native engine, receipt oracle and old specs unchanged.",
+ "fixture":{
+  "experiment_id":"SYNTHETIC_MATCH_FIXTURE_V1","run_id":"new-losing-control","branch":"B","market_id":"SYNTHETIC.MATCH_FIXTURE_ONLY","candidate":"MANUAL_MATCH_FIXTURE_V1","scene":"MATCH_FIXTURE_FIXED_LOSING_CYCLE_V1",
+  "source":"Pinned original FR032 native source c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61, original virtual control APIs and oracle. 120 rows at fixed required synthetic start 1735862400000, 60sec. Close 1000 until index6 inclusive,990 at 7..11,1000 from12; open prior close (initial1000), high=max(O,C)+1,low=min(O,C)-1,volume10. First 5 signals None, True indices5,6 and12, False otherwise. Manually planted target not generated strategy. New distinct case compared to old 10-order W2-4 path.",
+  "native_policy":"Original fixed test instrument, 100000 virtual cash, quantity depth2, price half spread0.05, fee0.001, persistent side/price consumption, no actual venue/order/data access.",
+  "literal_oracle":"Buy at 1000.05 x2 costs2000.10, fee2.00010; exit at989.95 x2 receives1979.90, fee1.97990; later same ask is depleted, zero-fill no fee. Cash99975.82, base0, fee3.98, 3 submitted simulated orders,2 fills,1 partial entry,1 zero-fill cancel,2 total cancels, no open orders. No modification if actual differs; keep honest HOLD.",
+  "runtime":"One actual worker submission on CP313 rc11 after CP312 fixed admission. Persist same local task/claim/receipt. Exact stored native receipt reverified by existing stdlib oracle; literal independent metrics checked before registry/credential. No retry or old native rerun."
+ },
+ "credential":{
+  "asset_id":"manual-match-rka","asset_version":1,"registry_known_epoch":2,"registry_effective_epoch":3,"registry_until_epoch":10,
+  "issuer":"ARTIFICIAL_FIXTURE_REVIEWER_NOT_AUTHORITY","known_epoch":4,"effective_epoch":5,"until_epoch":9,
+  "binding":"Actual COMMITTED new VirtualSpec task key, spec/input/source and receipt hash, worker generation, immutable existing RKA content hash and exact asset version, no self-promoted lifecycle. Registry-register original RESEARCH_ONLY only. After actual commit and RKA, capture and freeze unique artificial credential bytes in Git; separate fixed reader pins exact SHA, not arbitrary caller grant.",
+  "context":{"requested_use":"fixture_virtual_only","market_id":"SYNTHETIC.MATCH_FIXTURE_ONLY","venue":"SIM_FR032","contract_type":"SYNTHETIC_CASH_PROXY","regime":"FIXED_MATCH_FIXTURE","cadence_seconds":60,"capital_quote":100000,"depth_base":2,"fee_per_thousand":1,"half_spread_cents":5,"real_execution_authorized":false},
+  "match":"Read same SQLite in a single read transaction via existing registry _load_asset/_revocation and TaskStore _load; verify exact artificial credential, type, receipt native oracle, literal metrics, current known/effective/expiry and revocation max(known,effective). Only exact profile/context and active logical epoch return MATCHED_SYNTHETIC_FIXTURE_ONLY, matched_fixture_count1; official eligible_strategy_count0/esa_grantedfalse/real_execution_authorizedfalse/new_virtual_orders0/real_orders0. No dispatch. Bad binding, different scope, time or inactive evidence refuse. Original registry-match esa always refused.",
+  "controls":"Fresh independent DB reopen; exact same positive match before and after reopen; wrong use/context/binding/credential, before known/effective, exact expiry. Copy original synthetic DB for original registry-revoke known7/effective6; historical epoch6 remains match, epoch7 and later refuse; original bytes unchanged and original ESA remains refusal. No hidden write by match. Logical epochs not actual availability or authenticated timestamps."
+ },
+ "limits":"No new strategy search, model, actual/frozen data, accounts, fees, real authority, formal B/C or qualification. No second registry or service. Native fixture only, not a profitable strategy, actual execution or pilot."
+}
