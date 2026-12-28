@@ -1,0 +1,126 @@
+{
+  "schema": "DF-FR.BINANCE.VISION.SEVEN_SPOT.CAPTURE_HOLD.v1",
+  "status": "HOLD_CAPTURE_NO_RETRY",
+  "fixed_protocol_commit": "1ab5c6295a2603c51e7d0dc42c0df0e58b4b9d5c",
+  "preflight_commit": "bed7edbe76f3d8ee712c79b23460f27c3525bd05",
+  "source_attribution": "Binance Vision Official Public Dataset https://data.binance.vision/ ; CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ ; dataset terms v1.1 2026-12-21. Private non-production research only. This public receipt contains program and non-economic structural metadata; no source rows or economic statistics.",
+  "actual_fixed_source_readback": [
+    {
+      "file": "capture-seven-spot.py",
+      "bytes": 10532,
+      "git_blob": "e8976b300f14d18e8fc74c655513e916b0adaecf",
+      "sha256": "134709dedeb0807f8a553149494536d59234c9da5afdd9a9a65ba7806687069a"
+    },
+    {
+      "file": "preregistered-protocol.json",
+      "bytes": 13265,
+      "git_blob": "90a24b5c7c9688d686c99786fe191b72fbc3c84b",
+      "sha256": "583ab22c81581b9513d21f050587375c1fca50e9ad2f9772c88783fd7585f72c"
+    },
+    {
+      "file": "weekly-imbalance-association.py",
+      "bytes": 13517,
+      "git_blob": "3440cbde045be7423093b2b1703bb7e7f1bdce6a",
+      "sha256": "519ac7e9927d9e58164f49bfc8014aee59dc8c918c670357413d0b4a3e408ad7"
+    }
+  ],
+  "execution_environment": {
+    "authorized_original_private_local_host": true,
+    "ordinary_wsl_user": true,
+    "python": "3.12.3",
+    "urllib_proxy_configured": false,
+    "private_directories_mode": "0700",
+    "network_configuration_changed": false,
+    "other_identity_used": false,
+    "cloud_or_ai_economic_data_transfer": false
+  },
+  "offline_controls": {
+    "capture": {
+      "passed": 8,
+      "status": "PASS_OFFLINE_CAPTURE_CONTROLS"
+    },
+    "science": {
+      "passed": 8,
+      "status": "PASS_OFFLINE_SCI_CONTROLS"
+    },
+    "total_passed": 16
+  },
+  "local_launch_setup": {
+    "initial_transfer_wrapper_failure_before_capture": true,
+    "exact_sources_subsequently_verified": true,
+    "initial_background_wrapper_did_not_start_capture": true,
+    "first_foreground_path_setup_failed_before_driver": true,
+    "network_requests_during_setup": 0,
+    "only_one_actual_capture_execution": true
+  },
+  "actual_capture": {
+    "started_utc": "2026-12-28T06:10:14Z",
+    "finished_utc": "2026-12-28T06:19:42Z",
+    "exit_code": 2,
+    "reported_error_type": "ValueError",
+    "scheduled_slots": 471,
+    "maximum_requests": 942,
+    "attempt_journal_rows": 916,
+    "attempts": 458,
+    "finished": 458,
+    "http_status_counts": {
+      "200": 458
+    },
+    "transport_failure_records": 0,
+    "last_sequence": 458,
+    "last_event": "finished",
+    "private_artifacts_count": 458,
+    "prior_slots_completed_by_control_flow": 228,
+    "failed_slot_ordinal": 229,
+    "complete_capture": false,
+    "final_manifest_or_panel_created": false,
+    "science_started": false,
+    "network_retries": 0,
+    "redirects_used": false
+  },
+  "readonly_local_diagnoses": [
+    {
+      "id": "D1",
+      "fixed_capture_source_sha_verified": true,
+      "strict_original_journal_sequence_verified": true,
+      "last_archive_receipt_sha_verified": true,
+      "last_checksum_receipt_sha_verified": true,
+      "official_checksum_matches": true,
+      "original_parse_succeeds": false,
+      "fixed_error_category": "UTC_GRID",
+      "network_calls": 0,
+      "file_writes": 0,
+      "panel_created": false,
+      "science_run": false
+    },
+    {
+      "id": "D2",
+      "checks_time_columns_only": true,
+      "expected_original_predeclared_rename_slot": true,
+      "predeclared_event": "NANO to XNO ticker change 2022-01-24..2022-01-28 exclusion retained exactly (public historical event, not a source row)",
+      "archive_checksum_verified": true,
+      "rows_examined": 24,
+      "grid_failure_count": 1,
+      "all_bad_rows_within_predeclared_event_exclusion": true,
+      "all_bad_rows_legal_month_midnight_open_and_early_close": true,
+      "other_grid_shape_or_units_failure_count": 0,
+      "shape_count": 0,
+      "timestamp_unit_count": 0,
+      "network_calls": 0,
+      "file_writes": 0,
+      "panel_created": false,
+      "science_started": false
+    }
+  ],
+  "interpretation": "The acquired terminal archive is bitwise consistent with its recorded receipt and official checksum. The original fixed parser demanded a complete calendar-day close before applying a predeclared ticker-halt exclusion. All detected time-grid failures occur solely in that already-excluded event subset with otherwise legal month-midnight open and an earlier close. This is an implementation ordering defect, not verified malformed retained-day data. No source repair, replacement, or resumed capture performed. The 228 prior slots passed the original run's control flow before the failure (not an independent re-parse of all prior slots). The acquired partial state is not sufficient for the fixed 2022–2024 comparison; no science outcome. Earlier lawful private files are technically reusable without re-fetch for a separately justified and preregistered study, but this is not a completed original experiment.",
+  "custody": "All acquired source bytes, checksums and journals retained in the authorized original private local workspace. No public or cloud export of raw files, rows, panel, derived score/model/return or private paths/logs. Diagnostic snippets ran locally in memory and contained private absolute location references; no standalone exact diagnostic source archived. This receipt preserves scoped original actual results without pretending complete evidence. No account, fees, order, frozen sample or new permissions.",
+  "actual_private_integrity": {
+    "journal_bytes": 223385,
+    "journal_sha256": "e69bf499119e5a63b8457183b3c3469e019b212f9b3214a69da7cbe73524d2b9",
+    "raw_regular_files": 458,
+    "raw_sorted_manifest_sha256": "302fa6f14d7d7fbfa3ed396a1c97fa45a2dddb01d14575f6e5bfcad4f2b3ea04",
+    "raw_sorted_manifest_encoding": "ASCII canonical JSON list sorted by name, each object keys bytes/name/sha256 sorted, separators comma/colon, one trailing LF",
+    "all_mode0600": true,
+    "writes": 0
+  }
+}
