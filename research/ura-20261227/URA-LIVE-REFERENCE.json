@@ -681,6 +681,13 @@
       "evidence_file": "experiments/fusion-f02-conditional-opportunity-20261228/evidence-delta.json",
       "evidence_sha256": "a9a4df145add852da989f75e0cb7ca1049318dbeb88a437b27e8ab261c9a8a33",
       "result_commit": "af1a82a267e56cd89ec214cffcd392c281acd105"
+    },
+    {
+      "asset_file": "experiments/rca-f01-source-bound-worker-20261228/asset-delta.jsonl",
+      "asset_sha256": "6e4c577bfba300888e0106db4e0b068a6f46cd1b3aa28736e988c1bf723478fa",
+      "evidence_file": "experiments/rca-f01-source-bound-worker-20261228/evidence-delta.json",
+      "evidence_sha256": "7437f366cddc395b7ca446edcc5e4e49025f253189c5636de03bfd6fa5f62db0",
+      "result_commit": "0b9c25d7035809069460257ec5e59d128ce7467b"
     }
   ],
   "limits": [

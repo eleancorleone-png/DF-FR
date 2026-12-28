@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_F01_PIT25_ENGINEERING_REPLAY_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "RCA-F01-PIT25-WORKER-TRANSFER",
+  "base_assets": [
+    "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+    "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1"
+  ],
+  "new_asset_id": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+  "new_source_result_ref": "git:blob:cbc7accb824e3bd8690bf4bcb14046824bfe1ca7",
+  "raw_result_sha256": "e1e452eca9145c3ccd41b1eade1934d3a7e0eb352f3e74b1e6129477337b28aa",
+  "result_commit": "0b9c25d7035809069460257ec5e59d128ce7467b",
+  "disposition": "RCA真实数据与组合表达后续最小工程纵切：固定原F01已暴露历史PIT25原target与宏观/发布日/收益/聚合5原源SHA，原Faber step不改、真实112季度336月，锁定目标后读取市场收益、1344先前时钟，私有受控capture/admit；原71→候选73源，22/22人工guards实际exit0，独立静态范围合格。实际捕获一次、根独立133/133只读源/target/projection/spec/panel/pending DB绑定；固定后唯一真实Worker 0.17891s exit0、generation1 claim COMMITTED任务COMPLETED、DB [1,1,1,0]、原10 F01 PIT25指标逐值相同，根独立112个经济路径/Fraction与Decimal50、132/132（初次只读task状态常量误判保留，R1只修审计读取）最大1.776e−15。单独readback不触发主计算，七域/研究详情/源identity，decision/ESA false，闭合数据库hash不变；原targets、aggregate、源及原候选保持。真实来源→固定权重→原经济核→持久研究与可信只读结果实际贯通，而非新的经济科学评分，不改F01原NOT_SUPPORTED_SCOPED_DESCRIPTIVE，非通用生产或资格。",
+  "retained_gaps": [
+    "只支持固定既暴露F01 PIT25研究迁移，非普通生成器全域通用数据合同和真正策略生成。私有可信入场按精确来源执行，内部故意重封滥用私有标志非威胁模型，不冒称通用安全证明。",
+    "原历史SPF当前值可能修订，FIZ回报已暴露，费用代理和RF滚动收益不等实际执行。日期历史源不代表原始实时签名。F01负面结果仍然成立；工程一致性不是金融有效性或ESA。",
+    "原始数据、目标、panel、spec、DB均私有，公开聚合及源哈希。无实际资金/订单、生产安装、PRD或冻结变化。不重复全20路径/区间、主计算。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:86396971e7cc8538defe40d47b4f66a974121e2a",
+  "new_asset_content_hash": "aeb6f1271d5ac36f075fa911bd2a922adb56119de642760439a697c4ce619c3f"
+}
