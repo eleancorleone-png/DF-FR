@@ -1,0 +1,103 @@
+{
+  "changed_months": 37,
+  "changed_pairs": 58,
+  "complete_months": 43,
+  "complete_pairs": 174,
+  "esa": false,
+  "feature_pairs": 183,
+  "original_pairs": 242,
+  "pair_cost_oracle_identity_checks": 696,
+  "per_cost": {
+    "0": {
+      "changed_58": {
+        "loss": 31,
+        "tie": 0,
+        "win": 27
+      },
+      "mean_monthly_reference_fraction": {
+        "equal": 0.00327394566611225,
+        "hindsight_oracle": 0.0036491874129207205,
+        "oracle_minus_equal": 0.00037524174680847054,
+        "oracle_minus_yield": 0.00023954638693089803,
+        "roll_minus_yield": -7.691119250550215e-05,
+        "yield": 0.0034096410259898224,
+        "yield_roll": 0.00333272983348432
+      },
+      "oracle_minus_yield_below_5bp": true,
+      "oracle_minus_yield_exact_fraction": [
+        "3090148391408584582037249042754713737177",
+        "12900000000000000000000000000000000000000000"
+      ]
+    },
+    "10": {
+      "changed_58": {
+        "loss": 31,
+        "tie": 0,
+        "win": 27
+      },
+      "mean_monthly_reference_fraction": {
+        "equal": 0.0012740002889133721,
+        "hindsight_oracle": 0.0016489626460455885,
+        "oracle_minus_equal": 0.0003749623571322163,
+        "oracle_minus_yield": 0.00023882581384285535,
+        "roll_minus_yield": -7.710441413037925e-05,
+        "yield": 0.0014101368322027331,
+        "yield_roll": 0.001333032418072354
+      },
+      "oracle_minus_yield_below_5bp": true,
+      "oracle_minus_yield_exact_fraction": [
+        "154042649928641706189074108750553588791",
+        "645000000000000000000000000000000000000000"
+      ]
+    },
+    "25": {
+      "changed_58": {
+        "loss": 31,
+        "tie": 0,
+        "win": 27
+      },
+      "mean_monthly_reference_fraction": {
+        "equal": -0.0017259177768849446,
+        "hindsight_oracle": -0.0013513745042671096,
+        "oracle_minus_equal": 0.00037454327261783496,
+        "oracle_minus_yield": 0.00023774495421079135,
+        "roll_minus_yield": -7.739424656769492e-05,
+        "yield": -0.001589119458477901,
+        "yield_roll": -0.0016665137050455958
+      },
+      "oracle_minus_yield_below_5bp": true,
+      "oracle_minus_yield_exact_fraction": [
+        "102230330310640281213261062446520295401",
+        "430000000000000000000000000000000000000000"
+      ]
+    },
+    "5": {
+      "changed_58": {
+        "loss": 31,
+        "tie": 0,
+        "win": 27
+      },
+      "mean_monthly_reference_fraction": {
+        "equal": 0.002273972977512811,
+        "hindsight_oracle": 0.0026490750294831545,
+        "oracle_minus_equal": 0.00037510205197034344,
+        "oracle_minus_yield": 0.0002391861003868767,
+        "roll_minus_yield": -7.700780331794071e-05,
+        "yield": 0.002409888929096278,
+        "yield_roll": 0.002332881125778337
+      },
+      "oracle_minus_yield_below_5bp": true,
+      "oracle_minus_yield_exact_fraction": [
+        "3085500694990709352909365608882892779309",
+        "12900000000000000000000000000000000000000000"
+      ]
+    }
+  },
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "Hindsight per-pair maximization on fixed existing complete matched tickets, arithmetic per-pair within month and per-month across 43; no lookahead-free implementable strategy or evidence of ex-ante predictive selection; applies only to fixed pool/one endpoint per pair/same cost and reset convention, not broader candidates or portfolio constraints. Not new independent OOS, not original primary rerun or qualification.",
+  "source_attribution": "UK Debt Management Office, GEMMA historic gilt reference prices and calendar, Open Government Licence v3.0; DF-FR computed aggregate, not executable marks",
+  "source_panel_bytes": 113575,
+  "source_panel_sha256": "dc75bb64247962c405738488c30439f78d67d9063ff4e20d16a6119b3991594f",
+  "status": "POSTHOC_ORACLE_BOUND_DIAGNOSTIC_ONLY"
+}
