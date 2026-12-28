@@ -492,6 +492,13 @@
       "evidence_file": "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/evidence-delta.json",
       "evidence_sha256": "ac16d3ad1c19f7ac781518b100f447dc209e09c329c04b867e97965d6e1a58ad",
       "result_commit": "d303bf17ababcd9eda5ede49eddb9f2a608715be"
+    },
+    {
+      "asset_file": "experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+      "asset_sha256": "6bb41d4b3a246b6b143e50cfe9b4542433dca47d78685e1481206889901badc7",
+      "evidence_file": "experiments/ebr-fdic-funding-risk-20261228/evidence-delta.json",
+      "evidence_sha256": "f8a1a05edce2d772864a1d784fdb4943b1eed16214b72903e4eb8d08a4bdf894",
+      "result_commit": "10d875d0b93ab67df8d21439e3fc25de0c1288b3"
     }
   ],
   "limits": [

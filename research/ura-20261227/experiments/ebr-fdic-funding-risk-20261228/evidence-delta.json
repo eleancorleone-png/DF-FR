@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-FDIC-FUNDING-RISK-RETROSPECTIVE",
+  "base_assets": [
+    "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+    "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-FDIC-FUNDING-RISK-20261228-1",
+  "new_source_result_ref": "git:blob:e196a1550111e2eb658e4aaf6cc068d9846573d6",
+  "raw_result_sha256": "614ad4f96db3df3802be5047fc5200f61dbe897d2c469c597d062bd095bc7d8a",
+  "result_commit": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+  "disposition": "FDIC RIS公开历史监管存量，2022Q3/2022Q4/2023Q1三个正式固定日期限定GET均200、零重定向或重试，4813/4773/4740行，唯一实际主分析exit0且独立216944检查零差，16347B科学聚合逐字重建。2022Q3初始资产≥1bn观测范围、有效987，估计未保险存款/总资产与会计权益/总资产，初始规模三等分、资本两层共6，四分位极端尾部初始锁定后才解析后续；478尾部完整三期。主效应高−低的压力期相对于普通期存款余额收缩发生率变化+0.04864741924802559（4.8647个百分点）低于事前10pp，4/6层为正，缺失无假设界[-0.004077396397064274,0.10979316480094892]跨零。对称余额变化差−0.005216642436174827为不同诊断，缺失界[-0.11900875584538934,0.10873236655063705]跨零。NOT_SUPPORTED_MATERIAL_DESCRIPTIVE，既不强选正结果也不否定所有融资脆弱性机制，不作交易与资格。",
+  "retained_gaps": [
+    "估计未保险存款/总资产不等于保险覆盖率，EQ/ASSET为会计资本代理而非CET1。2022Q3≥1bn是研究范围，不等于上年6月30日法定报告门槛。季度余额存量收缩发生率不是现金流、存款提款、真正挤兑、资金成本或收益。",
+    "历史现行修订报表，首次可用时点与数据vintage UNKNOWN；公开历史危机和研究已知，初始固定分析不是独立未见OOS。已披露意外出现的第三方历史片段、未使用任何个体名单或数值。",
+    "同组/共同宏观冲击及银行之间可能相关，季度普通期不是平行趋势；不能因果DID或统计推广。CERT连续性不证明经济边界未变；并购、转移与缺失原因UNKNOWN。缺失界仅对预定义有界事件和对称诊断，不是置信区间或普通增长率界。",
+    "FDIC原论文使用非公开高频支付数据，本研究不能复现其事件标签。政府RIS公开许可实际核验，原三文件、CERT层锁、日志私有保护；公开合法聚合与源身份归因，独立源码含私有位置仅保留实际哈希。216944是程序检查数非样本量；不读取Stage A冻结、不产生真实订单、费用或ESA。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:7280a5a4e1920d0f3a8cd89072abc796823907da",
+  "new_asset_content_hash": "615d62152f32d182d59474fbb6f7200decf6deddc76b00796f5614b198f57714"
+}
