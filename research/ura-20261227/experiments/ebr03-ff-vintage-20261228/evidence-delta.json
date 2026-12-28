@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "ACTUAL_DESCRIPTIVE_FIXED_HISTORICAL_BENCHMARK",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "8c395f15c6be233a9d8a4333328fda0c89cda8e3",
+  "experiment_id": "EBR03",
+  "base_assets": [
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR03-FF-VINTAGE-20261228-1",
+  "new_source_result_ref": "git:blob:b96c6fad57aae23c3ace4cc47fb362d9d2d4db12",
+  "raw_result_sha256": "e9bd3e4c798ef14099781faaea082fb3ebe19b4acbdec576d54376df6cba1d9f",
+  "result_commit": "39e79e98f1423d332699a77d2fdbee8295b22eec",
+  "disposition": "2024年7月固定旧版一次获12929B，1177月连续；实际预登记3窗733月，与独立3810检查零差。早期HML+42.6893bp/月，1993–08+42.3646，2009–2024.07−11.70053；SMB 27.6158→12.9375→1.32086，固定半权重混合35.1525→27.6510→−5.18984；额外25/50bp固定月摩擦情景，不是实际成本、交易或持仓。后期毛收益本身弱，长期尺度不保证优势。保留原格式失败/一次固定修复，未重复取得数据。",
+  "retained_gaps": [
+    "聚合股票研究因子是作者长短组合收益；不是逐股因子公式复现、可交易组合、实际净值、AI训练许可或真实费用。",
+    "来源为July2024 vintage，底层历史时点可得UNKNOWN；历史描述非独立OOS，无资产晋升或投资建议。",
+    "月频收益与持仓、决策、成交时钟分开；固定摩擦扣减是数学敏感性；具体成交、换手、融资及容量UNKNOWN。",
+    "原数据私有本地不再分发；其他开放源待证；A冻结未读，C真实交易未启用。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent numeric 3810 zero discrepancies; git:blob:adad7941bff718fdf04b58b72975431234958adb",
+  "new_asset_content_hash": "15b04be8918bd78af81d96175246dc0c90a5f5ba559d3de95e2d7aba6528bbf7"
+}
