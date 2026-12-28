@@ -1,0 +1,32 @@
+# H7 scoped URA-to-research-recipe prototype: own reference-price ROC
+
+## What actually ran
+
+One isolated ordinary CPython 3.12.3 run with the existing installed DF-FR 0.5.14.post4 research candidate passed 17/17 fixed controls. The original URA reference asset_map rehashed four immutable public research-only assets, and original generic RunSpec.parse enforced selected scalar observation times, availability, spacing, and canonical row-source hash. The compiler bound the fixed source asset references, formula, unit, and explicit research-profile periods to two candidate-definition content identities. The actual selected windows use one hand-written daily artificial reference-price series, same unit, same UTC decision, and exact two-day lag:
+
+- 20-day lookback: 21 prior observations, endpoints 100 and 120, exact dimensionless simple price change +1/5, sign +1; candidate ccfae35ab459231c0c79ac771690e3659f1eb30b239532e190fc30783b0a8d81.
+- 5-day lookback: 6 prior observations, endpoints 150 and 120, exact dimensionless simple price change -1/5, sign -1; candidate 272e4636dd7eb42718d27ca5c155784a9216ab016e9f7f81f5859368705cb921.
+
+These are exact artificial factor values, not returns from any strategy or an investment recommendation. No position, holding evaluation, label evaluation, fee, execution, GP search, formal strategy qualification, broker or real market data. No worker/task submission: existing generic worker sum does not calculate endpoint ROC, and submitting dummy tasks would not prove the new formula. Existing typed AST is not repurposed; its original normalized semantics and identity remain untouched.
+
+## Knowledge provenance and scope
+
+- Moskowitz, Ooi and Pedersen (2012), Time Series Momentum, DOI https://doi.org/10.1016/j.jfineco.2011.11.003 and https://www.aqr.com/Insights/Research/Journal-Article/Time-Series-Momentum provides the own-past-return mechanism, not the chosen artificial 20/5-day periods. Original study uses futures excess returns, portfolio volatility scaling and monthly horizons; this is neither a replication nor its realized performance.
+- Existing URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1 provides a 20-day/two-day-lag **relative** reference return motif and explicit later-period counterexample. URA-X06D-EXPOSED-REFERENCE-CANDIDATE-SCREEN-20261227-1 provides the normalized 5-day log-return sign motif and zero-nominee negative evidence. This prototype manually transfers a narrow sign property of positive-price cumulative return, not the original relative portfolio, scaling, evaluation, or profitability. Arithmetic comparison of positive endpoints has the same sign as aggregated log change, but their magnitudes differ.
+- URA-R12-1 and URA-HMA-HORIZON-COST-20261228-1 bind structural/behavior distinctness and time-scale/cost limitations. Manual recipe compilation turns source knowledge into exact fixed executable definitions and independently auditable identities; no automatic LLM interpretation or all-URA knowledge ingestion. Distinct structure and two different artificial signs do not establish independent real strategies.
+- protocol.json carries the original fixed repository refs, Git blob SHAs, entire source file SHA-256 and selected line hashes (no LF) observed from the source. ura-records.json preserves the four selected parsed public records in compact sorted ASCII-escaped JSON, not the original full source files. Original runtime URA asset_map checks their canonical content hashes and permission scope at execution. All source pins and asset IDs/versions/roles bind the actual candidate definition.
+- Value book-to-market cannot be inferred from price series: requires as-of book equity and market equity, per Kenneth French data library definition (https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/variable_definitions.html). Perpetual carry cannot be substituted by price changes: requires actual funding rate observation, effective time and rule version. Both emit missing-input HOLD and no formula value. Carry reference Koijen et al. (2018) https://doi.org/10.1016/j.jfineco.2017.11.002 only motivates proper economic semantics. No AQR/FF factor datasets downloaded and no use of FEDS/FF cross-sectional momentum as proof of time-series behavior.
+- Decision time, past endpoints and availability use a synthetic continuous UTC daily calendar. Latest excluded day and future-row perturbations cannot influence current output. Wrong unit, nonpositive value, missing day, wrong role/field, wrong source, late/unknown/impossible availability, tampered asset, and rehashed unapproved definition all rejected. The actual calendar is not a market trading session, reference price is not an OHLC/quote/fill, and the declared holding/label periods were not evaluated.
+- No modification of installed runtime source, Stage A frozen evidence/qualified policies, original pending tasks/databases, or permission boundaries. The test verifies three source file pins before/after. No private paths, accounts, or data.
+
+## Fixed artifacts
+
+- h7_recipe.py: 6535 bytes (ASCII); SHA-256 65128f4c5b483818a0996740186cbdcf7feaf22ef557e0a742b1c82fd70414fe
+- test_recipe.py: 4980 bytes (ASCII); SHA-256 efadeff762edf37bf163b957270b5a1004f4f73635a704c3990a1de3c192c3af
+- protocol.json: 9729 bytes (ASCII); SHA-256 6a6517165879395c029db8e4d897971552c0ac308677336adc99761aaf8a14db
+- ura-records.json: 26211 bytes (ASCII); SHA-256 ff2df68aaff75fb15cfb2090051d7806b06caba5450431ae02d33da4dcecfc83
+- actual.json: 10383 bytes (ASCII); SHA-256 eacb67e5bf4054647f89ae469c60a4ae59a5423847c5e4cc9f45ccbe6aae0852
+- actual.stderr: 0 bytes (ASCII); SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+- preexecution-transport.json: 574 bytes (ASCII); SHA-256 d1ebe8c985248089bb7a61d4fef60528230e931e012722f4b621d81bb4d7d5ba
+
+The first pre-execution transport command was denied because the Windows process command line was too long, and the intended new directory did not exist afterward. Only source transport was corrected (split fixed bytes, separate exclusive fresh directory, hash verification). One actual test run followed. No research rerun or parameter change. Stderr is empty. To independently inspect, read the fixed source, protocol and selected assets and compare exact identities in actual.json. No market acquisition or package installation necessary. This is only a scoped research candidate definition and factor value prototype, not an end-to-end financial generation pipeline or Stage B admission.
