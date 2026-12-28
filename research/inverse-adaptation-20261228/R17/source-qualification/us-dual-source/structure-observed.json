@@ -1,0 +1,33 @@
+{
+  "kind": "Tool-observed structural summary, not exact persisted process stdout",
+  "stock": {
+    "row_count": 98,
+    "years": [
+      1928,
+      2025
+    ],
+    "unique_years": 98,
+    "width": 15,
+    "stock_bond_bill_percent_format_count_each": 98,
+    "inflation_field": false,
+    "visible_update": "January 5, 2026"
+  },
+  "cpi": {
+    "header": [
+      "observation_date",
+      "CPIAUCNS"
+    ],
+    "rows": 624,
+    "first": "1967-01-01",
+    "last": "2018-12-01",
+    "exact_month_clock": true
+  },
+  "parser": {
+    "ast_valid": true,
+    "actual_scoring_run": false,
+    "actual_input_values_parse": false,
+    "source_sha256": "04a6f6b9a8d91767f21531622e499e667268d86d991b1dc6edf268479987b7de",
+    "annual_mean": "Exact Fraction of 12 Decimal source values",
+    "annual_inflation": "Caller may compute mean[y]/mean[y-1]-1 for 1968–2018"
+  }
+}
