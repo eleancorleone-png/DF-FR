@@ -1,0 +1,27 @@
+{
+  "scope": "DMO fixed four-year private structure only, format correction after actual 2013 header diagnostic",
+  "prior_commit": "52bb6aeed6186e164262f148de27e314958757ff",
+  "prior_actual_commit": "ee1b30658589a1cb63b2c596f172a63c0909d7ac",
+  "source_2013_sha256": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+  "source_2013_size": 9341440,
+  "original_receiver_sha256": "a018255c1c4ee4eeaa2b091e6e9ff998fb584a219457804557e8c860ecc996cb",
+  "source_custody": "2013 remains mode0600; no new GET, recheck before any new request and after run",
+  "header_row_zero_based": 4,
+  "header_exact_after_whitespace": [
+    "Gilt Name",
+    "ISIN Code",
+    "Redemption Date",
+    "Close of Business Date",
+    "Clean Price (£)",
+    "Dirty Price (£)",
+    "Accrued Interest (£)",
+    "Yield (%)",
+    "Modified Duration"
+  ],
+  "remaining_years": "2014,2015,2016 exactly as pinned; no retry and no alternative source",
+  "gate": "one sheet, nine exact columns, one recognized header row4, strict observation date in year, valid ISIN checksum, unique date/ISIN, parsed unambiguous redemption or blank with count; unparsed nonblank maturity/inconsistency/backdated redemption/invalid date/id/duplicate -> HOLD; no explicit type or coupon means economic contract HOLD, not structure failure",
+  "economic_status": "HOLD",
+  "no_raw_output": true,
+  "no_observed_prices_or_returns": true,
+  "source_sha256": "811e2c503eb3f9e89866c015cd877df71175c91174827abd4f191bcee68f56b9"
+}
