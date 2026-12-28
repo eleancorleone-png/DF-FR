@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-FABER-2010-TOP3-HOLD5",
+  "base_assets": [
+    "URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1",
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1",
+  "new_source_result_ref": "git:blob:6e13b3e41a7bf7200527b27849eaedef31ea4fe9",
+  "raw_result_sha256": "1a33d7072d64c51bb0a4ee63990604c642b1fc3a74f88a9d93c2f799795a6dbe",
+  "result_commit": "4bad1c499fb442f4c73116ce0caae63cef5ca93d",
+  "disposition": "Faber原作者Top3买入/前5保留建议，固定原10行业满仓三等权，不调参、同ZIP0GET；原984及后段120月，16成本路径、strict必要配对重建旧汇总精确。年漂移毛L1从5.759/6.449到2.677/2.428，降53.5/62.4%。月毛log差−6.272/−5.990bp，50bp费用log节省12.877/16.796，净点差+6.605 CI[−1.008,14.140]及+10.806 [−11.701,33.667]；25bp +.158/+2.397，0和10bp均负，八区间跨零。原50bp CAGR hold5 11.246 vs strict10.368/等权10.127%；后段12.336 vs strict10.889/等权12.610%；后段25bp 13.022 vs等权12.704点。回撤两窗恶化；原毛DD−75.78% vs−72.14%，后段−16.73% vs−15.92%。与R15减少敞口区别：两个政策始终满仓，log差精确拆为毛经济损失和费用节省，说明降低换手可能改善净点收益但非稳健新增价值或策略资格。实际15496检查，独立Decimal45 26958零差、16路径8区间16端点，最大2.647e−13bp。停止固定家族后验重调。",
+  "retained_gaps": [
+    "这是原文实施讨论的建议，非原论文4.6表；后期FIZ原数据版本不同；两个窗口已暴露历史，非真独立OOS。",
+    "满仓且3行业同域，配置变化与实际时期状态不同；费用为漂移毛L1的假设，不含真实成交、行业内部再构成、税费、点差、容量；不区分真实历史订单。",
+    "共同12月区块2000点态历史区间非独立总体资格；八区间均跨0。与等权相比是点估计，未对等权做同一配对区间。保留回撤恶化及毛损失，不自动替换、无ESA或实盘。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:d1db566fc46dbc1e8d9d41dc7c76b657322296b6",
+  "new_asset_content_hash": "fa41338b081001d073ced9f26c3f21aac8699087838dc32fe831376d68f896eb"
+}
