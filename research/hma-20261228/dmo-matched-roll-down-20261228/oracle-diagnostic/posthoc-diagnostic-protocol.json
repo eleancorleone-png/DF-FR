@@ -1,0 +1,44 @@
+{
+  "schema": "DF-FR.HMA.DMO.ROLL-DOWN.POSTHOC-ORACLE-BOUND.V1",
+  "status": "POST_OUTCOME_DIAGNOSTIC_FIXED_BEFORE_THIS_ARITHMETIC",
+  "not_preregistered_scientific_claim": "Original DMO roll-down outcome already known and cold-reviewed, not new independent hypothesis test or out-of-sample validation. The fixed script is only a transparent post-outcome arithmetic diagnostic, not selection, generation, tuning or deployable strategy.",
+  "original_refs": {
+    "prior_protocol": "66315e5c71c3aaeb2874dc86497ea1c40ca4602a",
+    "actual_result": "979f79d9b1db50fb5d1c0804eab9de8a1514d6a6",
+    "actual_aggregate_blob": "cdd099fc1e7197511e08a1483d1acd546f20cf95",
+    "capture_receipt_blob": "869695d278fc43ea329a7d15258e29e2b0ac80ed",
+    "cold_review": "31e4607e05fdec4809abe7bcfa6c3b2d4c32459c",
+    "cold_checks": 242209,
+    "original_status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "input": {
+    "private_panel_bytes": 113575,
+    "private_panel_sha256": "dc75bb64247962c405738488c30439f78d67d9063ff4e20d16a6119b3991594f",
+    "schema": "df-fr/dmo-matched-roll-down-panel/v1",
+    "fixed_sources": "Original eight exact source hashes read only from already captured panel metadata; no direct original source read, no new data acquisition.",
+    "fixed_counts": {
+      "original_pairs": 242,
+      "feature_pairs": 183,
+      "complete_months": 43,
+      "complete_pairs": 174,
+      "changed_pairs": 58,
+      "changed_months": 37,
+      "calendar_months": 46
+    }
+  },
+  "math": {
+    "domain": "Strict original complete-month, one-endpoint-per-pair, independently reset monthly reference tickets; all original locked pairs in each valid month, same conditional cost by side. Missing whole months remain excluded exactly as prior result, no extrapolation or replacing missing with cash. All hypotheses here conditional on this same pool.",
+    "hindsight_oracle": "For each complete pair with net outcomes a,b at the same cost scenario, O=max(a,b). For any selector that chooses one endpoint of each pair (including any possible historical-feature selector) its realized pair outcome is no larger than O. Within-month arithmetic equally weighted pairs then across original 43 months equally weighted. Thus oracle−YIELD is exact arithmetic upper bound on increment achievable in this fixed domain, with actual future outcomes unavailable at decision time.",
+    "identities": "O−YIELD=max(0,other−YIELD) >=0; O−EQUAL=|a−b|/2 >=0; actual YIELD_ROLL−YIELD<=O−YIELD. Check exact Fraction stored decimal records and equal month weights; common positive horizon cancels for feature comparison, tie first canonical leg, reproduce 58/174 changes and 37 months; verify original 5bp roll−yield mean within 1e-12 of public aggregate (float representation only).",
+    "primary_diagnostic": "5bp each side, mean oracle−YIELD, oracle−EQUAL, oracle and actual rule means, changed58 wins/losses/ties. Compare exact oracle−YIELD <.0005 fraction (5bp/month) with original threshold: if below, no selector in this specific pair domain could attain the point threshold; if not below, the hindsight potential exists but cannot imply visible information, achievable prediction, superiority, actual trading, or independent proof. No significance test, no retuning or newly selected strategy.",
+    "secondary": "Same calculation at0 and25bp (also10bp already in original fixed scenarios, report complete unchanged set); count changed winners/losers/ties and aggregate actual roll−yield. No new data, no rerun old capture/compute, no CI or changed original result."
+  },
+  "controls": "Five small artificial tests (YIELD best/ROLL best/tie, equal month not pooled weighting, fixed score rule). Before actual root may run `python -B oracle_bound_readonly.py --controls`; artificial controls are not market execution. Actual once root local `python -B oracle_bound_readonly.py --execute-approved-readonly <original mode0600 exact panel>`; verified bytes/hash and canonical panel; no writes by code, stdout exact permitted aggregate. Any mismatch refuse and preserve HOLD; no data fetch, no repair or alternate sample.",
+  "source": {
+    "oracle_bound_readonly.py": {
+      "len": 8235,
+      "sha": "ad75d2170d430689a6df354e4620462ef59b3c09201c73804a4f2df6037dfd4a"
+    }
+  },
+  "rights": "UK Debt Management Office, GEMMA historical gilt reference prices 2013–2016; Open Government Licence v3.0. Private original and derived rows remain owner-private; no endpoint values, bond identifiers, raw files or private paths disclosed. Aggregate only. No accounts, fees, actual orders, frozen samples or formal qualification."
+}
