@@ -1,0 +1,81 @@
+{
+  "schema": "EBR09_SCOPED_PUBLISHED_SUMMARY_RECEIPT_1",
+  "status": "PASS_SCOPED_PUBLIC_SUMMARY_ARITHMETIC_ONLY",
+  "source": {
+    "publisher": "SEC DERA staff white paper",
+    "publication_date": "2018-01-31",
+    "publisher_landing_last_review": "2022-07-21",
+    "url": "https://www.sec.gov/files/dera_wp_tick_size-market_quality.pdf",
+    "official_policy": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+    "data_end": "2017-02",
+    "author_pilot_vintage": "2017-09",
+    "direct_PDF_get": 0,
+    "pdf_size_and_hash": "UNKNOWN; publisher landing reports size but not independently downloaded or hashed",
+    "published_summary_access": "already-read official web reference; table pages re-read in published source",
+    "underlying_market_data_custody": "NOT_ACCESSED; no vendor data license claimed"
+  },
+  "freeze": {
+    "protocol_and_source_written_and_hashed_before_single_arithmetic_run": true,
+    "publication_already_seen": true,
+    "blind_preregistration": false
+  },
+  "execution": {
+    "environment": "isolated ordinary cloud Python stdlib",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python arithmetic.py",
+    "exit_code": 0,
+    "actual_stderr_bytes": 0,
+    "actual_run_count": 1,
+    "reported_checks": 424,
+    "check_kind": "mixed Fraction exact arithmetic and structure; no external independent review yet; not 424 independent market observations",
+    "errors": 0,
+    "actual_elapsed_seconds": "not separately benchmarked; combined tool call reported 0.287 sec including output handling",
+    "no_repeated_primary_or_legacy_experiment": true
+  },
+  "coverage": {
+    "table1_rows": 14,
+    "table2_context_cost_rows": 6,
+    "table3_interactions": 3,
+    "table3_other_coefficient_rows": 4,
+    "table8_interactions": 18,
+    "table8_other_Pilot_row": 1,
+    "pdf_page_numbers": "physical 1-based pages 32,33–34,37,50; printed page footer may differ"
+  },
+  "files": {
+    "protocol.md": {
+      "sha256": "7c582728c705eb36cad6b594eb9f8e93a0a4106e22a55f8ca437d78c850b0ff1",
+      "bytes": 2654,
+      "archived": true
+    },
+    "published-tables.json": {
+      "sha256": "9d9080df7900d04dffa22429ea2e761e6400da4c9fc97e90512778575e75e5e0",
+      "bytes": 7095,
+      "archived": true
+    },
+    "arithmetic.py": {
+      "sha256": "0b8d08413b43f3d5aee7de5609424e8634f9dd55cf598dbfe9a2c08bd091c8b9",
+      "bytes": 4314,
+      "archived": true
+    },
+    "actual.json": {
+      "sha256": "ea585ddca00f766983ff18fef3bfc0b2137764905a23432da4d34d19c28e2a01",
+      "bytes": 25080,
+      "archived": true
+    },
+    "actual.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "archived": false
+    }
+  },
+  "limits": {
+    "actual_complete_roundtrip_cost": "UNKNOWN",
+    "frozen_data_access": 0,
+    "raw_market_data_acquisition": 0,
+    "real_trades": 0,
+    "real_accounts": 0,
+    "incremental_fees": 0,
+    "independent_microdata_refit": false,
+    "formal_qualification": false,
+    "external_cold_review": "PENDING"
+  }
+}

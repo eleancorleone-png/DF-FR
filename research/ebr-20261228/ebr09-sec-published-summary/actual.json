@@ -1,0 +1,902 @@
+{
+  "status": "PASS_SCOPED_PUBLIC_SUMMARY_ARITHMETIC_ONLY",
+  "fraction_and_structure_checks": 424,
+  "table1_spread_columns_bp": {
+    "Q_Pilot": [
+      "112.30000",
+      "151.00000",
+      "29.70000",
+      "58.60000",
+      "132.60000"
+    ],
+    "E_Pilot": [
+      "30.60000",
+      "55.40000",
+      "5.90000",
+      "12.40000",
+      "30.40000"
+    ],
+    "Q_TAQ": [
+      "40.74761",
+      "99.09107",
+      "9.33247",
+      "17.72854",
+      "42.69765"
+    ],
+    "E_TAQ": [
+      "25.58289",
+      "44.08311",
+      "5.59051",
+      "11.07040",
+      "27.06823"
+    ],
+    "R_TAQ": [
+      "16.75149",
+      "40.85259",
+      "1.36520",
+      "4.55138",
+      "16.20405"
+    ],
+    "I_TAQ": [
+      "8.83667",
+      "22.15905",
+      "2.84159",
+      "4.80476",
+      "8.65929"
+    ]
+  },
+  "table2_spread_means_bp": {
+    "Q_Pilot": [
+      "106.40000",
+      "111.90000",
+      "104.80000",
+      "124.20000",
+      "111.70000",
+      "129.30000",
+      "103.50000",
+      "124.60000"
+    ],
+    "E_Pilot": [
+      "21.40000",
+      "28.50000",
+      "21.50000",
+      "51.90000",
+      "22.80000",
+      "54.40000",
+      "21.40000",
+      "53.90000"
+    ],
+    "Q_TAQ": [
+      "36.71309",
+      "41.96609",
+      "36.08817",
+      "48.01816",
+      "38.48564",
+      "49.27297",
+      "35.09354",
+      "47.45487"
+    ],
+    "E_TAQ": [
+      "23.7227",
+      "24.70861",
+      "23.28743",
+      "30.80371",
+      "25.30219",
+      "32.21013",
+      "22.70112",
+      "29.88792"
+    ],
+    "R_TAQ": [
+      "15.69",
+      "16.13773",
+      "15.80122",
+      "20.45433",
+      "17.0283",
+      "21.47824",
+      "15.04006",
+      "17.72042"
+    ],
+    "I_TAQ": [
+      "8.04",
+      "8.58",
+      "7.50",
+      "10.35",
+      "8.28",
+      "10.76",
+      "7.67",
+      "12.16"
+    ]
+  },
+  "table3_coefficients_bp": {
+    "G1": [
+      "13.20000",
+      "23.00000",
+      "6.28861",
+      "6.21585",
+      "4.06698",
+      "2.13361"
+    ],
+    "G2": [
+      "12.70000",
+      "24.80000",
+      "5.76429",
+      "6.10477",
+      "4.1335",
+      "1.99195"
+    ],
+    "G3": [
+      "15.40000",
+      "25.50000",
+      "7.27129",
+      "6.32285",
+      "2.31212",
+      "3.98388"
+    ],
+    "Pilot": [
+      "2.30000",
+      "5.00000",
+      "-3.95525",
+      "0.86925",
+      "0.32837",
+      "0.54295"
+    ],
+    "G1_vs_G2": [
+      "-0.50000",
+      "1.80000",
+      "-0.52432",
+      "-0.11108",
+      "0.06652",
+      "-0.14166"
+    ],
+    "G1_vs_G3": [
+      "2.20000",
+      "2.50000",
+      "0.98268",
+      "0.10701",
+      "-1.75486",
+      "1.85028"
+    ],
+    "G2_vs_G3": [
+      "2.60000",
+      "0.70000",
+      "1.507",
+      "0.21809",
+      "-1.82138",
+      "1.99193"
+    ]
+  },
+  "table8_coefficients_bp": {
+    "G1": [
+      "25.40000",
+      "24.50000",
+      "25.10000",
+      "20.00000",
+      "23.70000",
+      "25.80000"
+    ],
+    "G2": [
+      "25.10000",
+      "24.10000",
+      "24.50000",
+      "18.20000",
+      "23.10000",
+      "26.70000"
+    ],
+    "G3": [
+      "23.40000",
+      "25.80000",
+      "26.60000",
+      "19.50000",
+      "25.40000",
+      "29.00000"
+    ],
+    "Pilot": [
+      "3.0000",
+      "1.50000",
+      "2.70000",
+      "3.70000",
+      "2.20000",
+      "3.20000"
+    ]
+  },
+  "taq_decomposition_residual_bp_not_forced_to_zero": {
+    "table1_mean": "-0.00527",
+    "table2_group_period": [
+      "-0.0073",
+      "-0.00912",
+      "-0.01379",
+      "-0.00062",
+      "-0.00611",
+      "-0.02811",
+      "-0.00894",
+      "0.00750"
+    ],
+    "table3_interactions": {
+      "G1": "0.01526",
+      "G2": "-0.02068",
+      "G3": "0.02685"
+    }
+  },
+  "pairwise_print_rounding": [
+    {
+      "pair": "G1_vs_G2",
+      "column": "Q_Pilot",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.2"
+    },
+    {
+      "pair": "G1_vs_G2",
+      "column": "E_Pilot",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.2"
+    },
+    {
+      "pair": "G1_vs_G2",
+      "column": "Q_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G1_vs_G2",
+      "column": "E_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G1_vs_G2",
+      "column": "R_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G1_vs_G2",
+      "column": "I_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G1_vs_G3",
+      "column": "Q_Pilot",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.2"
+    },
+    {
+      "pair": "G1_vs_G3",
+      "column": "E_Pilot",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.2"
+    },
+    {
+      "pair": "G1_vs_G3",
+      "column": "Q_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G1_vs_G3",
+      "column": "E_TAQ",
+      "error_bp": "-0.00001",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G1_vs_G3",
+      "column": "R_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G1_vs_G3",
+      "column": "I_TAQ",
+      "error_bp": "-0.00001",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G2_vs_G3",
+      "column": "Q_Pilot",
+      "error_bp": "0.10000",
+      "tolerance_bp": "0.2"
+    },
+    {
+      "pair": "G2_vs_G3",
+      "column": "E_Pilot",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.2"
+    },
+    {
+      "pair": "G2_vs_G3",
+      "column": "Q_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G2_vs_G3",
+      "column": "E_TAQ",
+      "error_bp": "-0.00001",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G2_vs_G3",
+      "column": "R_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    },
+    {
+      "pair": "G2_vs_G3",
+      "column": "I_TAQ",
+      "error_bp": "0.00000",
+      "tolerance_bp": "0.0006"
+    }
+  ],
+  "group_scenarios": {
+    "Control": {
+      "table2_author_unadjusted_observation": {
+        "Pilot": {
+          "pre": {
+            "published_double_midpoint_bp": "21.40000",
+            "one_side_proxy_bp": "10.70000",
+            "roundtrip_spread_only_bp": "21.40000",
+            "wrong_double_charge_bp": "42.80000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "21.40000",
+                "roundtrip_wrong_doubled": "42.80000"
+              },
+              "5": {
+                "roundtrip_correct": "31.40000",
+                "roundtrip_wrong_doubled": "52.80000"
+              },
+              "10": {
+                "roundtrip_correct": "41.40000",
+                "roundtrip_wrong_doubled": "62.80000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "28.50000",
+            "one_side_proxy_bp": "14.25000",
+            "roundtrip_spread_only_bp": "28.50000",
+            "wrong_double_charge_bp": "57.00000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "28.50000",
+                "roundtrip_wrong_doubled": "57.00000"
+              },
+              "5": {
+                "roundtrip_correct": "38.50000",
+                "roundtrip_wrong_doubled": "67.00000"
+              },
+              "10": {
+                "roundtrip_correct": "48.50000",
+                "roundtrip_wrong_doubled": "77.00000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        },
+        "TAQ": {
+          "pre": {
+            "published_double_midpoint_bp": "23.7227",
+            "one_side_proxy_bp": "11.86135",
+            "roundtrip_spread_only_bp": "23.7227",
+            "wrong_double_charge_bp": "47.4454",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "23.7227",
+                "roundtrip_wrong_doubled": "47.4454"
+              },
+              "5": {
+                "roundtrip_correct": "33.7227",
+                "roundtrip_wrong_doubled": "57.4454"
+              },
+              "10": {
+                "roundtrip_correct": "43.7227",
+                "roundtrip_wrong_doubled": "67.4454"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "24.70861",
+            "one_side_proxy_bp": "12.354305",
+            "roundtrip_spread_only_bp": "24.70861",
+            "wrong_double_charge_bp": "49.41722",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "24.70861",
+                "roundtrip_wrong_doubled": "49.41722"
+              },
+              "5": {
+                "roundtrip_correct": "34.70861",
+                "roundtrip_wrong_doubled": "59.41722"
+              },
+              "10": {
+                "roundtrip_correct": "44.70861",
+                "roundtrip_wrong_doubled": "69.41722"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        }
+      }
+    },
+    "G1": {
+      "table2_author_unadjusted_observation": {
+        "Pilot": {
+          "pre": {
+            "published_double_midpoint_bp": "21.50000",
+            "one_side_proxy_bp": "10.75000",
+            "roundtrip_spread_only_bp": "21.50000",
+            "wrong_double_charge_bp": "43.00000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "21.50000",
+                "roundtrip_wrong_doubled": "43.00000"
+              },
+              "5": {
+                "roundtrip_correct": "31.50000",
+                "roundtrip_wrong_doubled": "53.00000"
+              },
+              "10": {
+                "roundtrip_correct": "41.50000",
+                "roundtrip_wrong_doubled": "63.00000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "51.90000",
+            "one_side_proxy_bp": "25.95000",
+            "roundtrip_spread_only_bp": "51.90000",
+            "wrong_double_charge_bp": "103.80000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "51.90000",
+                "roundtrip_wrong_doubled": "103.80000"
+              },
+              "5": {
+                "roundtrip_correct": "61.90000",
+                "roundtrip_wrong_doubled": "113.80000"
+              },
+              "10": {
+                "roundtrip_correct": "71.90000",
+                "roundtrip_wrong_doubled": "123.80000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        },
+        "TAQ": {
+          "pre": {
+            "published_double_midpoint_bp": "23.28743",
+            "one_side_proxy_bp": "11.643715",
+            "roundtrip_spread_only_bp": "23.28743",
+            "wrong_double_charge_bp": "46.57486",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "23.28743",
+                "roundtrip_wrong_doubled": "46.57486"
+              },
+              "5": {
+                "roundtrip_correct": "33.28743",
+                "roundtrip_wrong_doubled": "56.57486"
+              },
+              "10": {
+                "roundtrip_correct": "43.28743",
+                "roundtrip_wrong_doubled": "66.57486"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "30.80371",
+            "one_side_proxy_bp": "15.401855",
+            "roundtrip_spread_only_bp": "30.80371",
+            "wrong_double_charge_bp": "61.60742",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "30.80371",
+                "roundtrip_wrong_doubled": "61.60742"
+              },
+              "5": {
+                "roundtrip_correct": "40.80371",
+                "roundtrip_wrong_doubled": "71.60742"
+              },
+              "10": {
+                "roundtrip_correct": "50.80371",
+                "roundtrip_wrong_doubled": "81.60742"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        }
+      },
+      "table3_adjusted_increment_bp": {
+        "Q_Pilot": "13.20000",
+        "E_Pilot": "23.00000",
+        "Q_TAQ": "6.28861",
+        "E_TAQ": "6.21585",
+        "R_TAQ": "4.06698",
+        "I_TAQ": "2.13361"
+      },
+      "table8_adjusted_increment_by_size_bp": [
+        "25.40000",
+        "24.50000",
+        "25.10000",
+        "20.00000",
+        "23.70000",
+        "25.80000"
+      ],
+      "table8_increment_range_bp": [
+        "20.00000",
+        "25.80000"
+      ],
+      "hypothetical_common_baseline_plus_increment_range": {
+        "low": {
+          "published_double_midpoint_bp": "25.90000",
+          "one_side_proxy_bp": "12.95000",
+          "roundtrip_spread_only_bp": "25.90000",
+          "wrong_double_charge_bp": "51.80000",
+          "hypothetical_additional_fee_per_side_bp": {
+            "0": {
+              "roundtrip_correct": "25.90000",
+              "roundtrip_wrong_doubled": "51.80000"
+            },
+            "5": {
+              "roundtrip_correct": "35.90000",
+              "roundtrip_wrong_doubled": "61.80000"
+            },
+            "10": {
+              "roundtrip_correct": "45.90000",
+              "roundtrip_wrong_doubled": "71.80000"
+            }
+          },
+          "actual_all_in": "UNKNOWN"
+        },
+        "high": {
+          "published_double_midpoint_bp": "56.20000",
+          "one_side_proxy_bp": "28.10000",
+          "roundtrip_spread_only_bp": "56.20000",
+          "wrong_double_charge_bp": "112.40000",
+          "hypothetical_additional_fee_per_side_bp": {
+            "0": {
+              "roundtrip_correct": "56.20000",
+              "roundtrip_wrong_doubled": "112.40000"
+            },
+            "5": {
+              "roundtrip_correct": "66.20000",
+              "roundtrip_wrong_doubled": "122.40000"
+            },
+            "10": {
+              "roundtrip_correct": "76.20000",
+              "roundtrip_wrong_doubled": "132.40000"
+            }
+          },
+          "actual_all_in": "UNKNOWN"
+        },
+        "not_measured_or_CI": true
+      }
+    },
+    "G2": {
+      "table2_author_unadjusted_observation": {
+        "Pilot": {
+          "pre": {
+            "published_double_midpoint_bp": "22.80000",
+            "one_side_proxy_bp": "11.40000",
+            "roundtrip_spread_only_bp": "22.80000",
+            "wrong_double_charge_bp": "45.60000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "22.80000",
+                "roundtrip_wrong_doubled": "45.60000"
+              },
+              "5": {
+                "roundtrip_correct": "32.80000",
+                "roundtrip_wrong_doubled": "55.60000"
+              },
+              "10": {
+                "roundtrip_correct": "42.80000",
+                "roundtrip_wrong_doubled": "65.60000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "54.40000",
+            "one_side_proxy_bp": "27.20000",
+            "roundtrip_spread_only_bp": "54.40000",
+            "wrong_double_charge_bp": "108.80000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "54.40000",
+                "roundtrip_wrong_doubled": "108.80000"
+              },
+              "5": {
+                "roundtrip_correct": "64.40000",
+                "roundtrip_wrong_doubled": "118.80000"
+              },
+              "10": {
+                "roundtrip_correct": "74.40000",
+                "roundtrip_wrong_doubled": "128.80000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        },
+        "TAQ": {
+          "pre": {
+            "published_double_midpoint_bp": "25.30219",
+            "one_side_proxy_bp": "12.651095",
+            "roundtrip_spread_only_bp": "25.30219",
+            "wrong_double_charge_bp": "50.60438",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "25.30219",
+                "roundtrip_wrong_doubled": "50.60438"
+              },
+              "5": {
+                "roundtrip_correct": "35.30219",
+                "roundtrip_wrong_doubled": "60.60438"
+              },
+              "10": {
+                "roundtrip_correct": "45.30219",
+                "roundtrip_wrong_doubled": "70.60438"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "32.21013",
+            "one_side_proxy_bp": "16.105065",
+            "roundtrip_spread_only_bp": "32.21013",
+            "wrong_double_charge_bp": "64.42026",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "32.21013",
+                "roundtrip_wrong_doubled": "64.42026"
+              },
+              "5": {
+                "roundtrip_correct": "42.21013",
+                "roundtrip_wrong_doubled": "74.42026"
+              },
+              "10": {
+                "roundtrip_correct": "52.21013",
+                "roundtrip_wrong_doubled": "84.42026"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        }
+      },
+      "table3_adjusted_increment_bp": {
+        "Q_Pilot": "12.70000",
+        "E_Pilot": "24.80000",
+        "Q_TAQ": "5.76429",
+        "E_TAQ": "6.10477",
+        "R_TAQ": "4.1335",
+        "I_TAQ": "1.99195"
+      },
+      "table8_adjusted_increment_by_size_bp": [
+        "25.10000",
+        "24.10000",
+        "24.50000",
+        "18.20000",
+        "23.10000",
+        "26.70000"
+      ],
+      "table8_increment_range_bp": [
+        "18.20000",
+        "26.70000"
+      ],
+      "hypothetical_common_baseline_plus_increment_range": {
+        "low": {
+          "published_double_midpoint_bp": "24.10000",
+          "one_side_proxy_bp": "12.05000",
+          "roundtrip_spread_only_bp": "24.10000",
+          "wrong_double_charge_bp": "48.20000",
+          "hypothetical_additional_fee_per_side_bp": {
+            "0": {
+              "roundtrip_correct": "24.10000",
+              "roundtrip_wrong_doubled": "48.20000"
+            },
+            "5": {
+              "roundtrip_correct": "34.10000",
+              "roundtrip_wrong_doubled": "58.20000"
+            },
+            "10": {
+              "roundtrip_correct": "44.10000",
+              "roundtrip_wrong_doubled": "68.20000"
+            }
+          },
+          "actual_all_in": "UNKNOWN"
+        },
+        "high": {
+          "published_double_midpoint_bp": "57.10000",
+          "one_side_proxy_bp": "28.55000",
+          "roundtrip_spread_only_bp": "57.10000",
+          "wrong_double_charge_bp": "114.20000",
+          "hypothetical_additional_fee_per_side_bp": {
+            "0": {
+              "roundtrip_correct": "57.10000",
+              "roundtrip_wrong_doubled": "114.20000"
+            },
+            "5": {
+              "roundtrip_correct": "67.10000",
+              "roundtrip_wrong_doubled": "124.20000"
+            },
+            "10": {
+              "roundtrip_correct": "77.10000",
+              "roundtrip_wrong_doubled": "134.20000"
+            }
+          },
+          "actual_all_in": "UNKNOWN"
+        },
+        "not_measured_or_CI": true
+      }
+    },
+    "G3": {
+      "table2_author_unadjusted_observation": {
+        "Pilot": {
+          "pre": {
+            "published_double_midpoint_bp": "21.40000",
+            "one_side_proxy_bp": "10.70000",
+            "roundtrip_spread_only_bp": "21.40000",
+            "wrong_double_charge_bp": "42.80000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "21.40000",
+                "roundtrip_wrong_doubled": "42.80000"
+              },
+              "5": {
+                "roundtrip_correct": "31.40000",
+                "roundtrip_wrong_doubled": "52.80000"
+              },
+              "10": {
+                "roundtrip_correct": "41.40000",
+                "roundtrip_wrong_doubled": "62.80000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "53.90000",
+            "one_side_proxy_bp": "26.95000",
+            "roundtrip_spread_only_bp": "53.90000",
+            "wrong_double_charge_bp": "107.80000",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "53.90000",
+                "roundtrip_wrong_doubled": "107.80000"
+              },
+              "5": {
+                "roundtrip_correct": "63.90000",
+                "roundtrip_wrong_doubled": "117.80000"
+              },
+              "10": {
+                "roundtrip_correct": "73.90000",
+                "roundtrip_wrong_doubled": "127.80000"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        },
+        "TAQ": {
+          "pre": {
+            "published_double_midpoint_bp": "22.70112",
+            "one_side_proxy_bp": "11.35056",
+            "roundtrip_spread_only_bp": "22.70112",
+            "wrong_double_charge_bp": "45.40224",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "22.70112",
+                "roundtrip_wrong_doubled": "45.40224"
+              },
+              "5": {
+                "roundtrip_correct": "32.70112",
+                "roundtrip_wrong_doubled": "55.40224"
+              },
+              "10": {
+                "roundtrip_correct": "42.70112",
+                "roundtrip_wrong_doubled": "65.40224"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          },
+          "post": {
+            "published_double_midpoint_bp": "29.88792",
+            "one_side_proxy_bp": "14.94396",
+            "roundtrip_spread_only_bp": "29.88792",
+            "wrong_double_charge_bp": "59.77584",
+            "hypothetical_additional_fee_per_side_bp": {
+              "0": {
+                "roundtrip_correct": "29.88792",
+                "roundtrip_wrong_doubled": "59.77584"
+              },
+              "5": {
+                "roundtrip_correct": "39.88792",
+                "roundtrip_wrong_doubled": "69.77584"
+              },
+              "10": {
+                "roundtrip_correct": "49.88792",
+                "roundtrip_wrong_doubled": "79.77584"
+              }
+            },
+            "actual_all_in": "UNKNOWN"
+          }
+        }
+      },
+      "table3_adjusted_increment_bp": {
+        "Q_Pilot": "15.40000",
+        "E_Pilot": "25.50000",
+        "Q_TAQ": "7.27129",
+        "E_TAQ": "6.32285",
+        "R_TAQ": "2.31212",
+        "I_TAQ": "3.98388"
+      },
+      "table8_adjusted_increment_by_size_bp": [
+        "23.40000",
+        "25.80000",
+        "26.60000",
+        "19.50000",
+        "25.40000",
+        "29.00000"
+      ],
+      "table8_increment_range_bp": [
+        "19.50000",
+        "29.00000"
+      ],
+      "hypothetical_common_baseline_plus_increment_range": {
+        "low": {
+          "published_double_midpoint_bp": "25.40000",
+          "one_side_proxy_bp": "12.70000",
+          "roundtrip_spread_only_bp": "25.40000",
+          "wrong_double_charge_bp": "50.80000",
+          "hypothetical_additional_fee_per_side_bp": {
+            "0": {
+              "roundtrip_correct": "25.40000",
+              "roundtrip_wrong_doubled": "50.80000"
+            },
+            "5": {
+              "roundtrip_correct": "35.40000",
+              "roundtrip_wrong_doubled": "60.80000"
+            },
+            "10": {
+              "roundtrip_correct": "45.40000",
+              "roundtrip_wrong_doubled": "70.80000"
+            }
+          },
+          "actual_all_in": "UNKNOWN"
+        },
+        "high": {
+          "published_double_midpoint_bp": "59.40000",
+          "one_side_proxy_bp": "29.70000",
+          "roundtrip_spread_only_bp": "59.40000",
+          "wrong_double_charge_bp": "118.80000",
+          "hypothetical_additional_fee_per_side_bp": {
+            "0": {
+              "roundtrip_correct": "59.40000",
+              "roundtrip_wrong_doubled": "118.80000"
+            },
+            "5": {
+              "roundtrip_correct": "69.40000",
+              "roundtrip_wrong_doubled": "128.80000"
+            },
+            "10": {
+              "roundtrip_correct": "79.40000",
+              "roundtrip_wrong_doubled": "138.80000"
+            }
+          },
+          "actual_all_in": "UNKNOWN"
+        },
+        "not_measured_or_CI": true
+      }
+    }
+  },
+  "actual_all_in": "UNKNOWN",
+  "research_limits": {
+    "no_refit": true,
+    "no_vendor_raw_or_frozen_data": true,
+    "no_strategy_test": true,
+    "not_exact_execution_cost": true
+  }
+}

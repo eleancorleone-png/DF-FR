@@ -1,0 +1,282 @@
+{
+  "source": {
+    "title": "Tick Size Pilot Plan and Market Quality",
+    "authors": [
+      "Edwin Hu",
+      "Paul Hughes",
+      "John Ritter",
+      "Patti Vegella",
+      "Hao Zhang"
+    ],
+    "date": "2018-01-31",
+    "source_vintage": "2017-09 (Pilot data available then)",
+    "official_pdf": "https://www.sec.gov/files/dera_wp_tick_size-market_quality.pdf",
+    "official_landing": "https://www.sec.gov/about/divisions-offices/division-economic-risk-analysis/staff-papers-analyses/dera_wp_tick_size-market_quality",
+    "landing_last_review": "2022-07-21",
+    "license": "SEC government-created public research content; citation; no underlying vendor data rights implied",
+    "policy": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+    "source_pdf_bytes": "UNKNOWN_NOT_DOWNLOADED",
+    "source_pdf_sha256": "UNKNOWN_NOT_DOWNLOADED",
+    "acquisition": "Only published table statistics transcribed from already-accessed official web reference; no direct source file or underlying market data download.",
+    "source_pages": {
+      "table1": 32,
+      "table2": [
+        33,
+        34
+      ],
+      "table3": 37,
+      "table8": 50
+    },
+    "sample": {
+      "pre": "2016-06 through 2016-09",
+      "post": "2016-11 through 2017-02",
+      "omitted": "2016-10 staggered implementation",
+      "stocks_approx": 2400,
+      "groups": {
+        "Control": "~1200 status quo",
+        "G1": "~400 quote increment 0.05 USD only",
+        "G2": "~400 quote and trade increment 0.05 USD (exceptions)",
+        "G3": "~400 G2 plus trade-at requirement (exceptions)"
+      }
+    }
+  },
+  "table1": {
+    "columns": [
+      "mean",
+      "sd",
+      "q1",
+      "median",
+      "q3"
+    ],
+    "rows": [
+      [
+        "Q_Pilot",
+        "ratio",
+        "0.01123 0.01510 0.00297 0.00586 0.01326"
+      ],
+      [
+        "E_Pilot",
+        "ratio",
+        "0.00306 0.00554 0.00059 0.00124 0.00304"
+      ],
+      [
+        "Q_TAQ",
+        "bp",
+        "40.74761 99.09107 9.33247 17.72854 42.69765"
+      ],
+      [
+        "E_TAQ",
+        "bp",
+        "25.58289 44.08311 5.59051 11.07040 27.06823"
+      ],
+      [
+        "R_TAQ",
+        "bp",
+        "16.75149 40.85259 1.36520 4.55138 16.20405"
+      ],
+      [
+        "I_TAQ",
+        "bp",
+        "8.83667 22.15905 2.84159 4.80476 8.65929"
+      ],
+      [
+        "NBBO_Dollar_Depth_MIDAS",
+        "USD",
+        "60893 1403496 9693 18545 35340"
+      ],
+      [
+        "Dollar_Depth_1_MIDAS",
+        "USD",
+        "98406 1274901 22679 45745 83221"
+      ],
+      [
+        "Dollar_Depth_3_MIDAS",
+        "USD",
+        "237701 1812126 57966 121083 236682"
+      ],
+      [
+        "RHO_FAC",
+        "ratio",
+        "0.12717 0.11575 0.05353 0.09066 0.15749"
+      ],
+      [
+        "VR_FAC",
+        "ratio",
+        "0.45249 0.17383 0.29627 0.44994 0.58237"
+      ],
+      [
+        "R2_FAC",
+        "ratio",
+        "0.68002 0.28853 0.43857 0.76305 0.94861"
+      ],
+      [
+        "Volume_CRSP",
+        "USD",
+        "5240828 10149678 292820.00 1657750 5941937"
+      ],
+      [
+        "Volatility_CRSP",
+        "ratio",
+        "0.03523 0.02789 0.01812 0.02777 0.04363"
+      ]
+    ]
+  },
+  "table2_cost_context": {
+    "columns": [
+      "C_pre",
+      "C_post",
+      "G1_pre",
+      "G1_post",
+      "G2_pre",
+      "G2_post",
+      "G3_pre",
+      "G3_post"
+    ],
+    "rows": [
+      [
+        "Q_Pilot",
+        "ratio",
+        "0.01064 0.01119 0.01048 0.01242 0.01117 0.01293 0.01035 0.01246",
+        "3.65*** 5.15*** 4.93*** 7.46***"
+      ],
+      [
+        "E_Pilot",
+        "ratio",
+        "0.00214 0.00285 0.00215 0.00519 0.00228 0.00544 0.00214 0.00539",
+        "12.25*** 15.95*** 15.49*** 17.91***"
+      ],
+      [
+        "Q_TAQ",
+        "bp",
+        "36.71309 41.96609 36.08817 48.01816 38.48564 49.27297 35.09354 47.45487",
+        "7.17*** 8.78*** 7.99*** 9.52***"
+      ],
+      [
+        "E_TAQ",
+        "bp",
+        "23.7227 24.70861 23.28743 30.80371 25.30219 32.21013 22.70112 29.88792",
+        "2.31** 7.83*** 7.74*** 9.52***"
+      ],
+      [
+        "R_TAQ",
+        "bp",
+        "15.69 16.13773 15.80122 20.45433 17.0283 21.47824 15.04006 17.72042",
+        "1.26 5.74*** 5.57*** 4.32***"
+      ],
+      [
+        "I_TAQ",
+        "bp",
+        "8.04 8.58 7.50 10.35 8.28 10.76 7.67 12.16",
+        "2.78*** 10.72*** 7.86*** 17.31***"
+      ]
+    ]
+  },
+  "table3": {
+    "columns": [
+      "Q_Pilot",
+      "E_Pilot",
+      "Q_TAQ",
+      "E_TAQ",
+      "R_TAQ",
+      "I_TAQ"
+    ],
+    "units": [
+      "ratio",
+      "ratio",
+      "bp",
+      "bp",
+      "bp",
+      "bp"
+    ],
+    "rows": [
+      [
+        "G1",
+        "0.00132*** 0.00230*** 6.28861*** 6.21585*** 4.06698*** 2.13361***",
+        "3.27 11.65 4.09 5.99 4.62 6.71"
+      ],
+      [
+        "G2",
+        "0.00127*** 0.00248*** 5.76429*** 6.10477*** 4.1335*** 1.99195***",
+        "3.34 11.75 3.80 6.26 4.77 5.40"
+      ],
+      [
+        "G3",
+        "0.00154*** 0.00255*** 7.27129*** 6.32285*** 2.31212*** 3.98388***",
+        "4.84 13.36 4.89 7.34 3.25 12.34"
+      ],
+      [
+        "Pilot",
+        "0.00023 0.00050*** -3.95525*** 0.86925 0.32837 0.54295***",
+        "1.29 7.93 -4.74 1.64 0.69 2.63"
+      ],
+      [
+        "G1_vs_G2",
+        "-0.00005 0.00018 -0.52432 -0.11108 0.06652 -0.14166",
+        "-0.09 0.65 -0.28 -0.09 0.06 -0.35"
+      ],
+      [
+        "G1_vs_G3",
+        "0.00022 0.00025 0.98268 0.10701 -1.75486* 1.85028***",
+        "0.46 0.95 0.52 0.09 -1.72 5.14"
+      ],
+      [
+        "G2_vs_G3",
+        "0.00026 0.00007 1.507 0.21809 -1.82138* 1.99193***",
+        "0.58 0.26 0.81 0.19 -1.81 4.91"
+      ]
+    ],
+    "R2": "0.2 0.21 0.07 0.14 0.09 0.05",
+    "N": [
+      384627,
+      383923,
+      379787,
+      379664,
+      379653,
+      379262
+    ],
+    "controls": "Author Table3 includes time, group dummies and controls; text extraction of checkmark line is imperfect, no invented per-column flags."
+  },
+  "table8": {
+    "columns": [
+      "0:<100",
+      "1:100–499",
+      "2:500–1999",
+      "3:2000–4999",
+      "4:5000–9999",
+      "5:>=10000"
+    ],
+    "units": "ratio; size=original submitted shares, not executed quantity",
+    "rows": [
+      [
+        "G1",
+        "0.00254*** 0.00245*** 0.00251*** 0.00200*** 0.00237*** 0.00258***",
+        "12.20 13.38 12.57 9.13 8.18 5.90"
+      ],
+      [
+        "G2",
+        "0.00251*** 0.00241*** 0.00245*** 0.00182*** 0.00231*** 0.00267***",
+        "11.80 13.84 12.35 9.03 8.72 6.78"
+      ],
+      [
+        "G3",
+        "0.00234*** 0.00258*** 0.00266*** 0.00195*** 0.00254*** 0.00290***",
+        "13.53 15.18 14.14 10.83 10.52 8.10"
+      ],
+      [
+        "Pilot",
+        "0.0003*** 0.00015*** 0.00027*** 0.00037*** 0.00022** 0.00032*",
+        "3.65 3.60 3.74 4.50 2.21 1.82"
+      ]
+    ],
+    "R2": "0.11 0.23 0.14 0.16 0.16 0.18",
+    "N": [
+      380049,
+      382461,
+      361832,
+      274584,
+      174615,
+      104632
+    ],
+    "controls": "Month and group dummies and controls reported; source extraction of checkmark line imperfect."
+  }
+}
