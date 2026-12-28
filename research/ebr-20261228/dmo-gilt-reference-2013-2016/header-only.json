@@ -1,0 +1,67 @@
+{
+  "scope": "header-only readback after first successful acquisition; no new GET; no price values",
+  "source_2013_sha256": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+  "candidate": {
+    "header_candidate_row": 4,
+    "safe_labels": [
+      [
+        0,
+        "Gilt Name"
+      ],
+      [
+        1,
+        "ISIN Code"
+      ],
+      [
+        2,
+        "Redemption Date"
+      ],
+      [
+        3,
+        "Close of Business Date"
+      ]
+    ],
+    "redacted_other_columns": 5
+  },
+  "columns": [
+    {
+      "column": 0,
+      "header": "Gilt Name"
+    },
+    {
+      "column": 1,
+      "header": "ISIN Code"
+    },
+    {
+      "column": 2,
+      "header": "Redemption Date"
+    },
+    {
+      "column": 3,
+      "header": "Close of Business Date"
+    },
+    {
+      "column": 4,
+      "header": "Clean Price\n(£)"
+    },
+    {
+      "column": 5,
+      "header": "Dirty Price\n(£)"
+    },
+    {
+      "column": 6,
+      "header": "Accrued Interest (£)"
+    },
+    {
+      "column": 7,
+      "header": "Yield \n(%)"
+    },
+    {
+      "column": 8,
+      "header": "Modified \nDuration"
+    }
+  ],
+  "contract_type": "NOT_IN_HEADER",
+  "coupon_entitlement": "NOT_VERIFIED",
+  "future_acquisition": "STOPPED_PER_ORIGINAL_PROTOCOL"
+}

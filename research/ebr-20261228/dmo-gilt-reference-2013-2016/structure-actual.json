@@ -1,0 +1,43 @@
+{
+  "active_year": "2013",
+  "files": [
+    {
+      "etag": "\"1d92f288b0d2680\"",
+      "finished_at": "2026-12-28T03:21:39.695236+00:00",
+      "http": 200,
+      "last_modified": "Mon, 23 Jan 2023 12:45:17 GMT",
+      "sha256": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+      "size": 9341440,
+      "started_at": "2026-12-28T03:21:35.814713+00:00",
+      "structure": {
+        "classification_counts": {},
+        "coupon_and_contract_entitlement": "NOT_VERIFIED",
+        "date_max": null,
+        "date_min": null,
+        "duplicate_date_isin": 0,
+        "original_publication_vintage": "UNKNOWN",
+        "returns": "NOT_RUN",
+        "sheets": [
+          {
+            "columns": 9,
+            "recognized_header_candidates": 0,
+            "rows": 60829,
+            "sheet_index": 0,
+            "sheet_name": "Sheet1",
+            "status": "HOLD_HEADER"
+          }
+        ],
+        "status": "HOLD_SCHEMA_OR_CLASSIFICATION",
+        "unique_valid_isin": 0,
+        "valid_identity_date_rows": 0
+      },
+      "year": "2013"
+    }
+  ],
+  "raw_rows_output": 0,
+  "real_orders": 0,
+  "reason": "SCHEMA_OR_CLASSIFICATION",
+  "returns": "NOT_RUN",
+  "scope": "PRIVATE_NONCOMMERCIAL_STRUCTURE_ONLY",
+  "status": "HOLD"
+}
