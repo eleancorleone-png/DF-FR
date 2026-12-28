@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA01-DMO-CALENDAR",
+  "base_assets": [
+    "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+    "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+  "new_source_result_ref": "git:blob:26b173e5c207c23016f589c4fa9d7ebcf67f0870",
+  "raw_result_sha256": "cc320f7788c0cc98b6a3d01db7d5418b425dd821308d697b5f7a5e7a0ec02cd6",
+  "result_commit": "90283640cd04e770534d3273b9ac076c78d02a67",
+  "disposition": "官方OGL日历一次GET57344B，2013–16每年8假日+Jan2017一，33唯一日期；独立实际原件复算，四年253/年官方工作日与参考观察日期集合完全相同1012，无遗漏/额外。",
+  "retained_gaps": [
+    "版本2023非历史首发；名义quasi date与实际假日顺延支付不同，尚需核对D1A实见ex日期和未来应收权益。",
+    "不能推断实际成交、收益、资格或市场数据vintage。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:a7733171541cf27ec59f0030173279f35a9140a4",
+  "new_asset_content_hash": "a7de46ae2affdc7096c794783f1b8cac2e14e366dfb2f797ddbf2f8e1f3911fa"
+}

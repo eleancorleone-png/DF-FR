@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA04-DMO-ARITH",
+  "base_assets": [
+    "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+    "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+  "new_source_result_ref": "git:blob:85bea78b77b0a564d060190c7936523d40bda69e",
+  "raw_result_sha256": "171c00b95ab9c1c13fb3554f1a789e22e75e1db22db4d1225e719c65fa6d2f11",
+  "result_commit": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+  "disposition": "9官方/人工控过，固定38常规券中33成熟规则准入、5不规则首期未知排除；实际应计和两全价关系99/99、clean精度33，独立Fraction物理原件复算一致，最大误差2e−16/1e−14。",
+  "retained_gaps": [
+    "33实际全部cum，真实ex负应计未证；War Loan负控仅拒名而非再现末息，首次vintage、未来完整现金流权益未知。",
+    "真实合同运算≠真实收益/成交/净EV；未擅自晋升ESA或挑赢家。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:3bd9731ea96d52bac9b4d47f63506a9aac24e4f8",
+  "new_asset_content_hash": "eae973f135350e0247f2e5a17045a5241b08996b8fd9f9df2e4abfde1a285aeb"
+}

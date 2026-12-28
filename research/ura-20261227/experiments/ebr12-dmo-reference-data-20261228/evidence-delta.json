@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR12-HMA-DMO",
+  "base_assets": [
+    "URA-EBR00-HISTORICAL-TRANSFER-20261228-1",
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+  "new_source_result_ref": "git:blob:5a465b0fa65b57398298a659cde88c3ce7a27835",
+  "raw_result_sha256": "7f19c2bc334ce04b331193f9e83611cbaddfd29e136f58f1ef458cb1dfc98fd8",
+  "result_commit": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+  "disposition": "OGL正式旧四年行情原件共36240896B，四GET各一次及私有字节备份恢复；234670日期-ISIN有效、1012日期，原严格别名/页脚/trim三次HOLD保留。独立实际原件重新hash/身份核验完全一致。",
+  "retained_gaps": [
+    "历史发布vintage未知，混合指数、双到期、STRIPS等券型；无显式type/coupon，仅参考价/应计/yield/duration字段。",
+    "经济contract/实际执行成本尚HOLD，不是全可交易面板，原行私有；R1报告SHA一个字符错误已冷核更正。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:9a4ef53070ea9cbd1741686d14457c7c6a27edab",
+  "new_asset_content_hash": "7c528b7d4737a884eb2413efc9ef76a7dab6372d729a9a7fb9c2d5df80836b6f"
+}

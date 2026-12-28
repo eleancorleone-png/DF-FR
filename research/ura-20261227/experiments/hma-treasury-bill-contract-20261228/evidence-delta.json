@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA02-EBR03-BILL",
+  "base_assets": [
+    "URA-HMA-H7-MECHANISM-RECIPE-20261228-1",
+    "URA-HMA-HORIZON-COST-20261228-1"
+  ],
+  "new_asset_id": "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+  "new_source_result_ref": "git:blob:b7d41be1a28412cde77d56218079d48b81376dbc",
+  "raw_result_sha256": "131af13536f1c68aec5def80737fdc972f14f74786a120727a46552853173492",
+  "result_commit": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+  "disposition": "财政部一GET实际1263 Bill，13/26周209+209，418定价六位误差0，416投资率全部过，两个闰日年基数未猜；同issue208期年率差+.09884053百分点，66负142正。独立377聚合核对零差。",
+  "retained_gaps": [
+    "拍卖清算价格事前未知、无实际获配或持有现金流，非期货carry、可交易策略或正式资格。",
+    "官方响应当次内存未持久，不可独立逐行复算，不重GET；不推断全资产风险收益。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:637b15c2d0ea2f65d996dfd18790198553d38260",
+  "new_asset_content_hash": "ec7b2a93fa94ca47b3462ea44070e7c3d80233ae81e677f618713fbddd3fc190"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "HMA04-EBR09-CARRY",
+  "base_assets": [
+    "URA-HMA-HORIZON-COST-20261228-1",
+    "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1"
+  ],
+  "new_asset_id": "URA-HMA-FROZEN-CARRY-NEGATIVE-NET-20261228-1",
+  "new_source_result_ref": "git:blob:4d1fd60dabbe128c30dea060147c85cc1442f762",
+  "raw_result_sha256": "e44d556079a152b3f0aaaad1bfd5d3c8adc133fea844d4768e20c2722483fa92",
+  "result_commit": "311e95107e2b11e43619505e50dd05360a6490da",
+  "disposition": "预先冻结精确预测Dec27一日，BTC/ETH各24完成永续小时/23资金费事件，basis/funding/gross皆正但4.5bp/10bp固定摩擦代理净皆负。五项区间覆盖2/2，独立8原件190检查零差。",
+  "retained_gaps": [
+    "两个相关资产日，使用上一小时perp close资金费价格代理、非实际mark/借款/手续费/执行资金，不能判长期正负EV或独立校准。",
+    "原始及私有结果本机0600，额外转存许可HOLD，未重GET；非策略资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:015cda64ac7c28fcd54c8a9c9d6f36b202fdb217",
+  "new_asset_content_hash": "f5fcf7dd0fab00cbccac20e97ae6cf96f439eb0edc6ee71c7ccfca037608a4b0"
+}

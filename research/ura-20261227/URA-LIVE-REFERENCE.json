@@ -373,6 +373,48 @@
       "evidence_file": "experiments/hma-long-reference-trend-20261228/evidence-delta.json",
       "evidence_sha256": "23e40af4c4cb3c36cbf332d4a0a2e21597d79a24905bbbd57cc95642c11d6cdd",
       "result_commit": "78a1c59bd3a27edc40cfe242927f0850ee37e557"
+    },
+    {
+      "asset_file": "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+      "asset_sha256": "49dc3c61777238361302828a3745940ddc321157a434399513dfc6ef589ee8dd",
+      "evidence_file": "experiments/hma-treasury-bill-contract-20261228/evidence-delta.json",
+      "evidence_sha256": "94f464d906cff507f644a760cabbbf8c90d18627c227da90612d7d81dddfc063",
+      "result_commit": "a5ff2032d23bc368c1f044731cc2989f35f709e5"
+    },
+    {
+      "asset_file": "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+      "asset_sha256": "2ffbcee174483ff1ba49f6afae78778d1b708e1cebb669e3187e499e1dcc1d3c",
+      "evidence_file": "experiments/ebr12-dmo-reference-data-20261228/evidence-delta.json",
+      "evidence_sha256": "2e1742171cbfa22febf2c7b1ce50f5cf6fe37ea619918d6cce8679a1eb62f6a8",
+      "result_commit": "5589d9c8daadfbf317ead6df5047a9d58ed532bf"
+    },
+    {
+      "asset_file": "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+      "asset_sha256": "714c3dd592ada02c66d54ac23caf1b2dc59141ac2eab88bec8b2cdb437c23c52",
+      "evidence_file": "experiments/hma-dmo-d1a-join-20261228/evidence-delta.json",
+      "evidence_sha256": "263e3fda17ba4ab182d949d01bb643f23d5ed1d4565c8f313917bd6b3677d026",
+      "result_commit": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249"
+    },
+    {
+      "asset_file": "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+      "asset_sha256": "6ae50b12a069bf549711ec5c8e9afbb01b6e259df4b48e7a4cc5ea8d36d0c41b",
+      "evidence_file": "experiments/hma-dmo-accrued-contract-20261228/evidence-delta.json",
+      "evidence_sha256": "954929443405e0055c642a8a2b57647ab8ed41d35645f3a2d1614219264cd83b",
+      "result_commit": "1e4a315a747e4199c9f5346515eaa29671ce7558"
+    },
+    {
+      "asset_file": "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+      "asset_sha256": "67a975e86225841d6ed79e5d93d6d6645bfef8b31648db59eb189012d55d7047",
+      "evidence_file": "experiments/hma-dmo-calendar-20261228/evidence-delta.json",
+      "evidence_sha256": "8671a349d620f72a65f1052cc6c72625e4ce2ce2702b984f2817c8dcabe33b37",
+      "result_commit": "90283640cd04e770534d3273b9ac076c78d02a67"
+    },
+    {
+      "asset_file": "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+      "asset_sha256": "51e03ae7ec3e70abb53f08ba6d960e0c454ecfce00fe0024a9a08d9f909d668d",
+      "evidence_file": "experiments/hma-frozen-carry-net-negative-20261228/evidence-delta.json",
+      "evidence_sha256": "ea9a273e242cbabae33e67baeb00b1f6c95ffcc0420b9d2ccc5f7b10c5dcbe2d",
+      "result_commit": "311e95107e2b11e43619505e50dd05360a6490da"
     }
   ],
   "limits": [
