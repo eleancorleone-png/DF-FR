@@ -1,0 +1,8 @@
+// Read-only aggregate oracle used after the single trial execution.
+ // Usage: node audit.cjs result.json
+const R=JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8"));
+let n=0,bad=[];const check=(a,b,l)=>{n++;if(Math.abs(a-b)>1e-12)bad.push(l)};
+for(const w of ["SUPPRESSOR","MISMATCH","NULL"]){const rr=R.replicates.filter(r=>r.world===w);for(const x of rr){check(x.pair_fits,8,"fit");check(x.pair_dev_scores,8,"scores");let m=x.pair_dev_mse.indexOf(Math.min(...x.pair_dev_mse));check(x.arms.MARGINAL.selected,m,"marginal");let st=x.standalone_ic.indexOf(Math.max(...x.standalone_ic));check(x.arms.STANDALONE.selected,st,"standalone");let ii=[...Array(8).keys()].filter(j=>x.anchor_corr[j]<=.8).sort((a,b)=>x.standalone_ic[b]-x.standalone_ic[a]||a-b);check(x.arms.CORR_FILTER.selected,ii[0],"corr");for(const arm of ["STANDALONE","CORR_FILTER","MARGINAL"]){const a=x.arms[arm];check(a.test.cost,a.test.turnover*.0005,"cost");n++;if(a.weights.reduce((s,v)=>s+Math.abs(v),0)>2+1e-12)bad.push("cap")}}
+const d=rr.map(x=>x.arms.STANDALONE.test.mse-x.arms.MARGINAL.test.mse),m=d.reduce((s,v)=>s+v,0)/12,sd=Math.sqrt(d.reduce((s,v)=>s+(v-m)**2,0)/11),ci=2.201*sd/Math.sqrt(12),p=R.aggregate[w].primary_pair_mse_improvement;
+check(p.mean,m,"mean");check(p.ci95_t[0],m-ci,"lo");check(p.ci95_t[1],m+ci,"hi");for(const arm of ["STANDALONE","CORR_FILTER","MARGINAL"])for(const k of Object.keys(rr[0].arms[arm].test))check(R.aggregate[w][arm].test_means[k],rr.reduce((s,r)=>s+r.arms[arm].test[k],0)/12,arm+k)}
+console.log(JSON.stringify({check_count:n,violations:bad}));if(bad.length)process.exitCode=1;

@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_SCOPED_SYNTHETIC_SUPPORT_WITH_MISMATCH_FAILURE",
+  "pre_run": {
+    "source_sha256": "4385e369854030cea8d7df5155bd7a390eabbd97d007af34fe6673d5e30bd772",
+    "protocol_sha256": "00735e1e0b5bc4257842245ffe152890167946c850e881004c3bbd6678cced3a",
+    "binding": "Hashes fixed in tool memory and sent to root before control/main; not pre-run GitHub commit."
+  },
+  "control": {
+    "actual_output": {
+      "dgp_calls": 0,
+      "passed": 3
+    },
+    "exit_code": 0
+  },
+  "main": {
+    "python": "3.12.16",
+    "actual_runs": 1,
+    "exit_code": 0,
+    "wall_seconds": 1.7746049009999751,
+    "maxrss_kib": 13696,
+    "replicate_worlds": 36,
+    "tool_stream_json_bytes_without_lf": 73870,
+    "tool_stream_json_sha256_without_lf": "a5851ea0c6a590546bfdeb97564254bad3614f83b59cdf8efb32be9f43950944",
+    "restored_json_bytes_with_lf": 73871,
+    "restored_json_sha256": "594411420214d88b95bf245371eaca7b83e595192d2c2877f41d337955aae94b",
+    "note": "Merged executor stdout/stderr stream omitted intervening LF. Archived result is exact JSON substring plus restored LF, not claim of independently captured original stdout file."
+  },
+  "audit": {
+    "actual_runtime": "V8 JavaScript read-only recomputation",
+    "checks": 477,
+    "violations": [],
+    "audit_source": "audit.cjs is CLI wrapper of actual calculation body, not separately executed CLI",
+    "scope": "Recorded aggregate, selections, L1 cap, cost, paired t interval; no original DGP re-run or independent raw observation ledger reconstruction."
+  },
+  "limits": [
+    "Test objects generated in memory before selection, selection accesses only fit/dev and locks choices prior to scoring; no physical custody proof.",
+    "No full per-day panel or inventory ledger retained.",
+    "Cash separate reference, not arm qualification gate.",
+    "No real data, trading, orders, costs incurred, fee authorization, A frozen data or formal qualification."
+  ]
+}
