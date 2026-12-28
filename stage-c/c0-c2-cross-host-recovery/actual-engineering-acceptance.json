@@ -1,0 +1,57 @@
+{
+  "schema": "DF-FR.C0.C2.CROSS_HOST.ENGINEERING_ACCEPTANCE.v1",
+  "status": "PASS_SCOPED_ARTIFICIAL_CROSS_HOST_READ_ONLY_RECOVERY",
+  "candidate": "8e2fc9bcd78b1f25d9575efe8624f04f46446f57",
+  "actual": {
+    "original_authorized_ordinary_wsl": true,
+    "separate_from_cloud_source": true,
+    "source_archives": 2,
+    "source_members": 142,
+    "source_archive_exact_pins_and_library_metadata": true,
+    "selected_wheel_and_receiver_pins_exact": true,
+    "actual_install_exit": 0,
+    "actual_checks": 18,
+    "processes": 5,
+    "all_exit0": true,
+    "elapsed_s": 0.6527009709999945,
+    "stdout_bytes": 6731,
+    "stdout_sha256": "137ab08c582b08377e77ab3fee82f52f9e1cdeecb336368586df61db84352112",
+    "stderr_bytes": 0,
+    "source_archives_unchanged": true,
+    "closed_receiver_unchanged": true,
+    "prior_venv_three_pins_unchanged": true,
+    "whole_prior_venv_byte_verified": false,
+    "actual_current": "UNKNOWN/EXPIRED_EMPTY",
+    "historical_revisions": 3,
+    "owner_auth": false
+  },
+  "independent": "322e941007e576aba22599bd1a7b3ff92281a6e5",
+  "independent_review": {
+    "checks": 284,
+    "failures": 0,
+    "actual_DB_and_wheel_verified": true,
+    "candidate_reruns": 0
+  },
+  "private_custody": {
+    "new_archive_bytes": 48674,
+    "new_archive_sha256": "29dddd5be7ab1321f52dc2001742dddd5e31660364afca981975783d80fbfa92",
+    "members": 37,
+    "member_hashes_verified_after_cloud_materialization": 36,
+    "manifest": true,
+    "original_workstation_and_private_Library_preserved": true,
+    "original_two_input_archives_separately_retained": true,
+    "full_venv_backup": false
+  },
+  "limits": {
+    "production_HA": "NOT_RUN",
+    "real_execution_authorized": false,
+    "real_funds": false,
+    "real_orders": 0,
+    "actual_C5_feedback": "NOT_RUN",
+    "external_service": false,
+    "formal_C0": "NOT_ESTABLISHED",
+    "frozen_work_changed": false,
+    "new_fees": false,
+    "old_lifecycle_reruns": 0
+  }
+}
