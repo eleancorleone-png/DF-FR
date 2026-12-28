@@ -1,0 +1,109 @@
+{
+  "schema": "DF-FR-SD-RCA-E2-PRE_REGISTERED-v1",
+  "status": "PRE_OUTCOME_HAND_CONTROLS_ONLY",
+  "question": "Joint causal feature/template mechanism package and conditional ranking 2×2, with shifted occupancy and wrong-scope/null controls; not independent feature-vs-template effect.",
+  "authority": {
+    "prior_H7_ref": "09548115e878f32171b2a819175d350fc70f37e3",
+    "prior_E1_ref": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+    "runtime_ref": "e40f62703ad7a354598745af6107b5003e24897e",
+    "runtime_version": "0.5.14.post3",
+    "wheel_sha256": "021593d1299ec21009fcdfa8d8e2733721bd943b3c6b5f578c8fa91924ba165b",
+    "source_pins": {
+      "legacy/fr032_native.py": "c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61",
+      "typed_rank_compute.py": "7ff5443d7c628fc6e39b5a748e1d4d2698a3a53bfbe7f83630ab845357569878",
+      "typed_rank_contract.py": "8e3400b1da165da973e1484edb79cac87fa8112c0f1619a77c6f9eafeef06baa",
+      "typed_rank_fast_kernel.py": "9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3",
+      "typed_rank_generator.py": "6f407641fe2fb2108a8ee7e3dc4abb977dd82281f7dd0ac212a798e4fef734ed"
+    },
+    "dependencies": {
+      "python": "3.12.3 ordinary isolated E1 venv reused",
+      "numpy": "2.3.5",
+      "numpy_wheel_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "deap": "1.4.3",
+      "deap_wheel_sha256": "c34f5d132ac23f7554c3a71b6e9c0c402505c0e0b3bcacabd211ddc6283043b8",
+      "new_installs": 0,
+      "native_execution": 0
+    }
+  },
+  "driver_sha256": "04908e5c0336b740cac76453a11077d2461d79922a74c72c52b4771c83953b6c",
+  "precontrol": {
+    "canonical_sha256": "da63e3e6795646832af98b787c7c1687af4eacf3228656eee1d5b1c8bbbecfd2",
+    "raw_sha256": "d0cf1f0d9c9fa4d7ef08391eec656f82575d0b247e8c75864f9870b4c63770bd",
+    "main_paths": 0,
+    "main_candidates": 0,
+    "main_scores": 0,
+    "previous_hand_checks": [
+      {
+        "driver_sha256": "a07345c33fedd68c4385f7220de899304ff27b59b40820a68acddf2c47281c67",
+        "control_raw_sha256": "349bbbd63234d66ae86844624f70a35622871310a63d912d3eae8cd263090785",
+        "change": "Strengthen last-bar edit control: raw final signal must differ while entire delayed sequence unchanged."
+      },
+      {
+        "driver_sha256": "07198d86b0bad10ff2be9c9bbbb0739fdf7073b6a755843e9da37cb769301ae4",
+        "control_raw_sha256": "349bbbd63234d66ae86844624f70a35622871310a63d912d3eae8cd263090785",
+        "change": "Use fixed C.rank_metrics old D/eligibility directly with repeated first dev metric as unused calibration, no new scoring; literal hand rank equality check added."
+      }
+    ],
+    "all_before_main": true
+  },
+  "design": {
+    "worlds": [
+      "ALIGNED",
+      "WRONG_OBS",
+      "NULL"
+    ],
+    "slots_per_world": 32,
+    "segments": [
+      "GEN",
+      "DEV1",
+      "DEV2",
+      "TEST1",
+      "TEST2"
+    ],
+    "bars": 120,
+    "price_seed": "ALIGNED/WRONG 2026123100+slot*10+segidx; NULL 2026125100+offset",
+    "observation_noise_seed": "ALIGNED/WRONG 2026124100+offset shared; NULL 2026126100+offset",
+    "gp_seed": "9500+slot same G0/G1/world",
+    "worlds_dgp": "Start close1000. Bars i1..119 use 10×12-step blocks final truncated11; GEN/DEV 5 T 5 R shuffled; TEST 8 T 2 R shuffled. Independent sign and amplitude2/3 per block. T sign*a×6 then −sign*a×6; R [sign*a,sign*a,−sign*a,−sign*a]×3. Full blocks net0, no clamp/reroll. NULL choose 50 of119 nonzero positions, independent fair ±1 signs, other zero; zero conditional mean. All O=prevC and volume3125, current old domain900..1100. Bar0 latent first block; no decision until6. Wicks symmetric high=max+w low=min−w, w1/3. ALIGNED labelT→z+1, R→z−1, independent 1/8 flip. WRONG same prices/noise reversed mapping; NULL independent fair w. Main DGP never pre-generated.",
+    "causal_clock": "Observation logical end=bar start+59999, availability=start+60000; valid symmetric wick±1 encoding and exact availability, unknown→None not low state. Raw AST uses only current/lag close and observed wick, execute t at close on signal from t−1; six warmup bars. Independent integer interpreter equality for accepted generation and dev/validation. No actual wall-clock market claim.",
+    "G0": "Exact existing body/delta1/delta5 boolean/arith grammar, original AST content identity and complexity/activity NSGA2 operator source, 48 proposals.",
+    "G1": "New feature profile SD_RCA_E2_WICK_DELTA_TYPED_BOOL_V1 / SYNTHETIC_OHLC_SYMMETRIC_WICK_PROXY_V1, first numeric wick−2 replacing redundant body, delta1/5 same. Exact 4 template ASTs shown in e2.py; original genHalfAndHalf draws consumed then initial indices1..4 replaced, remaining GP mutation/crossover/selection source same. Not pure feature-vs-prior separated.",
+    "proposal_budget": 9216,
+    "development_ledger_max": 18432,
+    "development_scoring": "One score set per G/slot; structurally accepted IDs, dual delayed-dev behavior first representative, dynamic and original C.rank_metrics D=min(R1,R2)−maxDD, minR>0 and D>0 shared eligibility; same existing F.step and C.metric fees/depth/account risk. E0 rank D; E1_rank Q=min(B1,B2)−same DD, earliest attempt tie; no additional financial gate.",
+    "conditional_score": "i6..119 114 marked equity delta events; z=previous-bar causal wick observation. B=114/(2*1e13)*(sum_−delta/n_−+sum_+delta/n_+); all costs and inventory mark, exact full calendar R sum identity, absent state/unknown fallback R with HOLD_CONDITIONAL_SCORE_FALLBACK, not an added qualification rule. Costs disaggregated mid gross, fee, spread, zero/partial/filled action and exposure; original depth non-replenishing, no forced terminal liquidation.",
+    "cells": [
+      "G0E0",
+      "G0E1",
+      "G1E0",
+      "G1E1"
+    ],
+    "lock_total": 384,
+    "validation_cell_ledgers": 768,
+    "validation_shared_control_ledgers": 768,
+    "lock": "All 384 locked (one nominee or cash) before any TEST path or test score; per block shared cash, static long, visible wick+delta1 oracle, latent mode+delta1 oracle, independent diagnostics only, never generator inputs. NULL latent cash. Actual same-price and inverse-proxy ALIGNED/WRONG checks from stored paths only."
+  },
+  "primary": {
+    "contrast": "ALIGNED V11−V00 worst-two marked net return, 32 matched slots",
+    "interval": "2000 fixed-seed slot bootstrap percentile [49,1949], seed2026129900+world_index*100+contrast_index",
+    "material_threshold": "1/1000 (10bp cumulative one120bar proxy)",
+    "opportunity": "If visible causal oracle positive worst-two <16/32 OR mean<=0, NO_IDENTIFIABLE_OPPORTUNITY; retain all outcomes, no DGP tuning or claim no advantage exists.",
+    "support": "Only if opportunity and paired interval lower>.001",
+    "secondary": [
+      "G effects E0/E1",
+      "E effects G0/G1",
+      "2×2 interaction",
+      "WRONG_OBS paired/controls",
+      "NULL noncash and negative counts, not universal FDR",
+      "actual counts/cost/DD/fill/coverage/CPU/RSS"
+    ],
+    "no_qualification": true
+  },
+  "execution": {
+    "main_authorization": "separate after independent source cold review",
+    "cpu_limit_s": 900,
+    "wall_limit_s": 1800,
+    "threads": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "stop": "single exclusive main, preserve partial/HOLD no retry/no retune; no market/frozen/native/real funds/orders/fees or production modification."
+  }
+}
