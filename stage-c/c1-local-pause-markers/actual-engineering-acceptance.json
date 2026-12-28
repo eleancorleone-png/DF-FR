@@ -1,0 +1,99 @@
+{
+  "schema": "DF-FR.C1.ARTIFICIAL_LOCAL_PAUSE_MARKERS.ACTUAL_ACCEPTANCE.v1",
+  "status": "PASS_SCOPED_C1_ARTIFICIAL_LOCAL_PAUSE_MARKERS",
+  "fixed_candidate": "9b23663959b5e0958f616dbe4a12fee70a01a728",
+  "actual": {
+    "executions": 1,
+    "exit": 0,
+    "child_processes": 21,
+    "check_count": 45,
+    "exits": {
+      "0": 19,
+      "2": 2
+    },
+    "elapsed_seconds": 1.59054388200002,
+    "stdout_bytes": 29621,
+    "stdout_sha256": "4bbc493b9ee37c9cf4a7c364bde1da35a7b43699b3f8860a03c56d06de83799b",
+    "stderr_bytes": 0,
+    "existing_kernel_reused": true,
+    "new_tables": 0,
+    "final_db_sha256": "ee5bc2975119cf472495db0921035e4879067b26fa9c5733e139017ed718ee62",
+    "pause_snapshot_sha256": "b6d59f8908b7eef43cc859882c1e6984569e4cb8c102c34ccef4bd5d66735e90",
+    "final_readonly": {
+      "actual_account_risk": "UNKNOWN",
+      "actual_source_fact_time": "UNKNOWN",
+      "artificial_cancel_confirmed": true,
+      "balanced_by_unit": {
+        "COUPON": 0,
+        "PAPER": 0,
+        "STAMP": 0
+      },
+      "cash_paper_ticks": 949,
+      "controls_scope": "FIXED_ARTIFICIAL_LOCAL_MARKERS_ONLY",
+      "external_dispatches": 0,
+      "external_stop_confirmation": "UNKNOWN",
+      "fee_paper_ticks": 1,
+      "historical_ack_absent": 1,
+      "holding_coupon_ticks": 2,
+      "ledger_events": 2,
+      "local_pause_requested": true,
+      "local_stop_requested": true,
+      "new_risk_authorized": false,
+      "nominal_available_paper_ticks": 949,
+      "owner_identity_verified": false,
+      "phase": "CONFIRMED_CANCELLED_REMAINDER",
+      "posting_rows": 9,
+      "real_execution_authorized": false,
+      "real_funds": false,
+      "real_orders": 0,
+      "remaining_coupon_ticks": 0,
+      "reserve_paper_ticks": 0,
+      "responsibility_version": "FIXED_ARTIFICIAL_V1",
+      "scope": "STAGE_C_FIXED_ARTIFICIAL_PAUSE_EFFECT_ONLY",
+      "source_facts": 9,
+      "status": "HOLD_LOCAL_PAUSED_NEW_RISK",
+      "unresolved_cancel_or_remainder": false
+    },
+    "artificial_state_scope": "Two local artificial markers only; no external action. Existing preexisting source reservation, pause, stop request, halt probe, missing artificial confirmation, known synthetic late effect and independent confirmation; all exact synthetic ledger facts."
+  },
+  "independent_cold": {
+    "fixed_commit": "3eab717c618807cc8222a4b5dab9acac7640f671",
+    "receipt_blob": "2420996144938111175d36adf8023fb8a27e1416",
+    "checks": 770,
+    "discrepancies": 0,
+    "assessor_initial_internal_cursor_error_preserved": true,
+    "only_assessor_corrected": true,
+    "no_candidate_or_lifecycle_rerun": true
+  },
+  "custody": {
+    "fully_artificial_archive": true,
+    "private_user_library_backup_verified": true,
+    "private_exact_version_re_materialized": true,
+    "archive_bytes": 78927,
+    "archive_sha256": "22a04541272e28274add8837a241cdf40b7cbc6cd214dc33c7917d692f7969a8",
+    "manifest_sha256": "c21af690135d8eda763be26ebd667409f84c9e87d409f8f5d6ec66e5c4d4c885",
+    "members": 81,
+    "individual_original_files_exact": 80,
+    "new_db_artifacts_exact": 2,
+    "originals_unchanged": true,
+    "private_location_or_library_id_public": false
+  },
+  "scope": {
+    "actual_external_control": "NOT_RUN",
+    "actual_account_risk": "UNKNOWN",
+    "external_stop_confirmation": "UNKNOWN",
+    "owner_identity_verified": false,
+    "real_execution_authorized": false,
+    "real_orders": 0,
+    "real_funds": false,
+    "external_dispatches": 0,
+    "new_fees": false,
+    "formal_C1_acceptance": "NOT_ESTABLISHED",
+    "formal_stage_C": "NOT_ACCEPTED",
+    "real_C5_feedback": "NOT_RUN"
+  },
+  "limits": [
+    "Local artificial marker and risk-gate semantics only; preexisting synthetic reservation marked, no new orders or cancellation request, no external dispatch or execution provider. Known synthetic late effect uses previous exact ledger oracle. Remaining local artificial holding persists and paused even after synthetic remainder resolved.",
+    "No actual authenticated Owner, venue state, external source currentness, real order management or production service. No actual market, strategy, permissions or payments. Old C2/C5 unchanged; source DB and synthetic test are not live system."
+  ]
+}
