@@ -41,3 +41,8 @@ EBR01/02/03/04/06/09/11/12已有限定实际（部分真实公开统计，部分
 
 ## 11:12+08 独立产品线依赖复查
 Stage A 原冻结及独立资格不动，B真实来源等待已定12/29窗口、不依赖A整体验收。Stage C [既有隔离工程固定头](https://github.com/eleancorleone-png/DF-FR/tree/c8ebe28abd923d0e8e39fd39195a287b247b1d6d/stage-c)：C1未决/精准账本、池归因及短缺测试和冷核已留；C0/C2观察、TTL、断连/重开保持时间和当前性UNKNOWN；C3 RC11人工兼容不等实际场所。C5原C1精确闭库到C2/反馈链路需要原先确切源库；目前固定收据只含哈希，旧云原库缺失且无确切恢复回执，局部 HOLD_SOURCE_CUSTODY，不用公开聚合或新小fixture冒充原事实。C实际账户/资金/订单仍不授权。停止重复C局部实验，继续独立A/B及科研。
+
+## 11:15+08 真正经济契约源与可维护URA
+- [URA170数据化可维护目录实际候选](https://github.com/eleancorleone-png/DF-FR/tree/b3ac3f26415577b3ce31e925d1606756fe4e6c61/research/parallel-20261227/ura170-topic-catalog-data-candidate)：真实一次隔离source-clone 14/14（7准入7拒绝），三新资产H7配方、167兼容、长期负结果可实际查询；153旧查询及167 X06输出逐字一致，原10组不变。固定包内JSON目录与manifest/catalog双pin，不再每增量修改Python。未知/遗漏/假pin、伪装X组拒绝。独立冷核中；runtime-status和正式安装未接线，非新增调度/资格。
+- [财政部官方实际Treasury Bill现金流机制](https://github.com/eleancorleone-png/DF-FR/tree/fd2e0d28cbb5907250d40e9b08933fa27840bb66/research/hma-20261228/treasury-bill-contract-cashflow)，[真实事前Git冻结](https://github.com/eleancorleone-png/DF-FR/tree/19ceb79f05cab0230cc2a0091e914f724dd39ee5/research/hma-20261228/treasury-bill-contract-cashflow)。一次限定实际GET 1263 Bill，209个13周/209个26周；CFR折扣价418/418六位误差0，416投资率允许判断全部通过（两例闰日不猜）；13周平均合同持有现金流.778694%、26周1.60634%，同issue208期简单年率差+.09884百分点、66负142正。130聚合算术通过，独立冷核待。真正合同价及到期条件，不是人工价格代理，但竞标前最终价格不可得，无实际获配/市场交易/期货carry alpha；原响应仅当次内存未持久，哈希留存不重取。
+- 真实数据边界：SEC官方XBRL具有披露accession/period/接受记录，但首次公开出现时间及合法免费同标的历史价格/调整仍需证；不将PublicFloat冒充全市值。公开因子组合不能替代资产层的事前价值或carry字段，有价值源优先继续核实。正式策略资格仍0，距离合格无法以时间保证；工程与有效经济机制、事前可得且独立验证、执行净价值是不同证据，不放宽筛选以制造通过。
