@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "HOLD_SOURCE_DATA_INCOMPLETE_SCOPED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-ZA-INDUSTRY48-HOLD-20261228",
+  "base_assets": [
+    "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+    "URA-EBR-R-GROBYS-KOLARI-INDUSTRY48-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-ZARATTINI-ANTONACCI-INDUSTRY48-HOLD-20261228-1",
+  "new_source_result_ref": "git:blob:a7985ae771ff74cf61d07c98f3bf54373e71c5c2",
+  "raw_result_sha256": "16c55e0d7df65346558abeea7803431f8fbba2b76ff0420d48c5d96a252e3021",
+  "result_commit": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+  "disposition": "48行业绝对趋势与1.5%/N风险预算组合层，原文Zarattini–Antonacci 2025，后版Dec2024 FIZ与既有同版FF3、事前冻结Eq3–12因果解释及41日预热，61合成控制。25,710共同输入、25,669拟评价日、48行业、56,262缺失格。唯一官方GET HTTP200/4,028,652B，RF复用；唯一冻结程序实际exit2、0stderr。趋势和每日因果等权均完成5,038日后遇未知持仓收益，按冻结契约永久HOLD，无全期/部分绩效，不补零/删日/假定清仓或拼接。独立每行业列重建3397069数据、状态及算术检查均无差，市场/现金指标最大误差1.74e−15，两臂HOLD位置一致；独立未运行原评分器。全日历状态计数仅诊断，不是HOLD之后的账户净值或持仓收益。静态市场/现金完整控制不证明行业趋势经济有效性。可复用知识：真实经济历史中的持仓后缺失会阻断经济账本与策略评价，即使事前选择可因果识别；区分不可观察、经济负结果与数据可用性，不能以回测想当然插值处理。",
+  "retained_gaps": [
+    "本次仅后来版本行业组合层的历史复现尝试；原始作者代码、历史vintage、首次可得、精确交易时点未知，ATR 1.4属后验作者常数、EMA初始化、周六样本和252年化存在范围差异；不评价ETF部分。",
+    "持仓后缺失是真实源完整性限制，不证明成熟方法无优势或原论文错误。即使同窗静态市场/现金可核算，也不能对HOLD趋势/等权作净经济比较。不为获得收益而选择后验完整窗口或修改冻结缺失规则；若将来有独立来源或事先可识别适用域，另行研究。",
+    "实际费用、融资、可交易性、容量、独立样本外与ESA全未知；仅研究范围，0正式资格、0实际交易和新费用，原始行情不上传。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:442b3c779306a610d559faa5e9dd0ec21e4e3c6e",
+  "new_asset_content_hash": "967a43f50b8566ca1159d2af561b3c754469a75bd29794ae914dfd619e063a29"
+}
