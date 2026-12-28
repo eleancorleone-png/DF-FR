@@ -1,0 +1,36 @@
+{
+  "status": "PASS_SYNTHETIC_PRE_SCORE_CONTROLS",
+  "actual_checks": 61,
+  "failures": 0,
+  "source_sha256": "76716fe61c73cacf16af0e2c458f790dc7d14d2fbd05e0c369bfe5b1f6fe7be6",
+  "synthetic_controls_sha256": "3d35a3cba2c56d7abad785a6e8a7ecbe096304eb7ab587b5171bfa9778320f5f",
+  "actual_exit": 0,
+  "execution_scope": "Actual ordinary original WSL isolated existing NumPy2.3.5, synthetic only; source test stdout observed in tool result, exact stdout bytes not independently retained.",
+  "checks_summary": [
+    "40 warmup days",
+    "entry/trailing monotone/exit priority",
+    "missing reset/rewarm and no splice",
+    "sentinel and RF refusal",
+    "N includes inactive eligible, 2x cap",
+    "signed cash borrowing and unheld missing, first entry/drift L1",
+    "held-missing HOLD",
+    "complete synthetic 48-sleeve path",
+    "cash undefined Sharpe",
+    "monotonic cost",
+    "no future target effect",
+    "strict label identity/header"
+  ],
+  "metadata_only": {
+    "rf_source_sha256": "2ea687afb4b1b8f75c67bcb8b414a6bc5510e42d36b8671335b0fced2ae3b985",
+    "rf_bytes": 179691,
+    "rf_calendar_sessions": 25710,
+    "warmup_last_date": 19260819,
+    "first_scoring_date": 19260820,
+    "scheduled_evaluation_sessions": 25669,
+    "prior_gk_header_48_verified": true,
+    "values_interpreted": false
+  },
+  "new_data_gets": 0,
+  "actual_market_scoring_runs": 0,
+  "real_execution": false
+}
