@@ -254,6 +254,13 @@
       "evidence_file": "experiments/x01c-r1-physical-inventory-lag-20261227/evidence-delta.json",
       "evidence_sha256": "2a1687a4d66045eeddfcd310bb18d2a4d6eaf10b3fcbeaca604b40325f148748",
       "result_commit": "5c3d16016ba7f849001a68644f386f1da0549dcc"
+    },
+    {
+      "asset_file": "experiments/x06-sd-rca-e1-parent-objective-20261228/asset-delta.jsonl",
+      "asset_sha256": "a1937d4cccbec9b76422ab8206b17032c68f7f843821d3dffb603cc3e7acf2ef",
+      "evidence_file": "experiments/x06-sd-rca-e1-parent-objective-20261228/evidence-delta.json",
+      "evidence_sha256": "60c884689916be96380da98f4cd7012741886f6d1a81112513123d2629bc5da8",
+      "result_commit": "2a28b84c7ad141adb4b03706927e2825aff963c0"
     }
   ],
   "limits": [

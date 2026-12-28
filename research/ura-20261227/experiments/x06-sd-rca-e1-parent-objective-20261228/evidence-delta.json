@@ -1,0 +1,34 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_SYNTHETIC_PARENT_OBJECTIVE__H2_DEVELOPMENT_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "2ad40de3a90a6d532e1dad805edf23d28d629afd",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-SD-RCA-E1-20261228-1",
+  "new_source_result_ref": "git:blob:8af9bafee2353fa2fa88f80439679aa2277e4741",
+  "raw_result_sha256": "5cfd9fed6dc2329a0cefd1f52ebbc4c7c9aa45e85f875a384015b696ad0154c7",
+  "new_evidence_role": "synthetic_parent_objective_not_supported_and_h2_development_only_research",
+  "result_commit": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+  "disposition": "SD-RCA-E1单次实际合成对照：144准备+144验证、6912等提案槽、4731结构接受(跨槽738不同AST)、2180结构重复、1拒绝；接受=3483双开发行为重复+288非动态+846经济不合格+114经济合格。开发指标9462次，等提案不等CPU。ECONOMIC/ACTIVITY 48/48最终父代集合不同但48/48同提名或现金、两验证账本hash均相同，trend/reversal成对差及区间[0,0]，预登记双领域10bp实质改善NOT_SUPPORTED；trend每臂15/16非现金，reversal原/经济8/16、random9/16，null全现金。冷核59620项零差；H2事后开发只读：双dev去重1248组、3483替代，199经济合格同代表，0账本/评分/eligibility差，解除去重0/144开发赢家改变；单generation组1237、3494替代，14跨dev行为及账本不同、13净值/回撤不同，仍0资格分歧、0赢家变化。不能推断落选者未来等价；不立即换适应度或删除去重。H7仅固定153资产证据类别1/5/8/86/53，非利用率；post4漏斗只读可观察性修复非因果利润增益。",
+  "retained_gaps": [
+    "E1单袖布尔语法只body/delta1/delta5，人工open=prev close令body=delta1，短120bar、固定FR040费/价差、深度不补充；不是实际可执行收益或全部金融机制。",
+    "经济适应度确实改父代但相同最终提名使主差恒零；不能证明生产策略等价、经济目标普遍无效、新策略不存在或正式筛选错误。",
+    "H2仅在既有开发ledger、无重评分、未读未选验证；两开发行为相同不等于跨未来环境/真实市场等价。",
+    "H7 1/5/8/86/53仅固定153分组，非质量或利用率；post4工程投影非新有效策略、无新评分或当前生产DB端到端完成。",
+    "独立冷核公开存档的59620项并非独立主计算；禁止把作者原机记录当独立物理复跑。实际0真实行情/订单/native/frozen reads/费用/ESA；不改变Stage A/B/C正式验收或许可。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent E1 cold record dc99b6ecb147051f260ab0da1868bb9c86f46ce9: 23/23 parts,4/4 packs,290/290 original file checks,59620 checks zero discrepancy; H2 development-only retained records not scored again. H7 and post4 cold record 6f747799f29e8098e54db928a88a7e001661ac1f solely read-only asset coverage/funnel engineering context, not an E1 economic outcome.",
+  "new_asset_content_hash": "0b69c1965ac7dced7c5a124adb83779412cf12afc14d8b24328c6189b7f13d3d"
+}
