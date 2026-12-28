@@ -1,0 +1,70 @@
+{
+  "id": "EBR-R-COMMON-ECONOMIC-CONTRAST-20261228",
+  "status": "POSTHOC_READONLY_AGGREGATE_INTERPRETATION_NOT_NEW_EXPERIMENT",
+  "question": "Can mature heterogeneous strategy results be turned into reuseable, falsifiable within-domain economic contrast records rather than one universal score? Test known gross/friction vs net, risk vs utility tradeoff, fixed candidate opportunity vs selection, and cash/portfolio-layer comparability boundaries.",
+  "inputs": {
+    "DGUearly": {
+      "commit": "ff829f1c9b336b66ff0676c67bab911dbd5ea94a",
+      "path": "research/ebr-r-20261228/dgu-1n-ff21-allocation/actual-aggregate.json",
+      "blob": "0e572d5eeaf15af41849797bd9cc13d5e10f30c8",
+      "sha256": "ab13a395cff1c83078074ba1cdbf9b6e06c6105f25cf33066f383316e5e5436e"
+    },
+    "DGUlate": {
+      "commit": "7000405faafb4024890a7250a3de32ca8c2ef069",
+      "path": "research/ebr-r-20261228/dgu-1n-ff21-allocation/transfer-2005-2019/actual-aggregate.json",
+      "blob": "e92155faad14308a9aa917616d35e6de5fb22d91",
+      "sha256": "a0ed579c6000521a65077eeca3a599d35b5baee104e8aa798dd5c8f2de124c0a"
+    },
+    "GK": {
+      "commit": "29bce67bac67bad64705cf033bff7516c6650f51",
+      "path": "research/ebr-r-20261228/grobys-kolari-industry48/actual-receipt.json",
+      "blob": "e6b0bba9adce1f8e8b6f1732651c08b0b96f5e86",
+      "sha256": "89eb2f273ffdc2aa9360b9fb8edd883f6ee15df8fca8c75809b599b2beb76139"
+    },
+    "FaberHold5": {
+      "commit": "4bad1c499fb442f4c73116ce0caae63cef5ca93d",
+      "path": "research/ebr-r-20261228/faber-industry10-rotation/hold5/actual-receipt.json",
+      "blob": "6e13b3e41a7bf7200527b27849eaedef31ea4fe9",
+      "sha256": "1a33d7072d64c51bb0a4ee63990604c642b1fc3a74f88a9d93c2f799795a6dbe"
+    },
+    "FaberWorker": {
+      "commit": "75991344b63661410db4a0d9876dd8f1653748e4",
+      "path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/aggregate-public.json",
+      "blob": "74e1ded58256fa6274bdc1cc70d4c4cc6f0786d2",
+      "sha256": "c8ca78b19f921b53a5cd78602baab2426ca901e74044d8a3b5207aa2ac68ffff"
+    },
+    "MMEnvelope": {
+      "commit": "26f1c53e8dcc43dc8bc4ff678ae3dd0f007ba224",
+      "path": "research/ebr-r-20261228/moreira-muir-market-overlay/f-fixed-family-envelope/actual-aggregate.json",
+      "blob": "3803f207c655c67957f0411da194fe4b6d61b1cb",
+      "sha256": "3ab4cf3ffed63ec4a70b2fc62bac07c41dec297fabf83287190c95ab7e613fcd"
+    },
+    "MMTransfer": {
+      "commit": "645d80ba7a8966c17f2dcb5d9fb9267d46cf6895",
+      "path": "research/ebr-r-20261228/moreira-muir-market-overlay/transfer-cap1/aggregate-public.json",
+      "blob": "2adb2ade0b849c6f8887da01f0e3cb10bcb2d29a",
+      "sha256": "50f05fea27987d4dfdf057acb1845276a5cb5362ca92b4e04056b490dc5fbaa4"
+    },
+    "R16": {
+      "commit": "40e9c3e25ac7f1bf91df0cecf221d67035e115a0",
+      "path": "research/inverse-adaptation-20261228/R16/receipt.json",
+      "blob": "49991a7f1a6cae9edd9c99ffbdc24db2294e326b",
+      "sha256": "0cff8dda4168aa5b2c54573d11a98562be469b58102e7efa777ad30fc44e5dc2"
+    },
+    "Cash": {
+      "commit": "839086101595e2d179cb1306c9e118b1d6f958fd",
+      "path": "research/ebr-r-20261228/treasury-bill-cash-2017-19/aggregate.json",
+      "blob": "021bfbe43374ca93f3dcf11379d9869b0cd700f4",
+      "sha256": "cfccf555a4d63ce7507a04f29729bde97a4cbde344face791c20ff9ffb22464f"
+    },
+    "FF5": {
+      "commit": "ff6811c6828b0b2fa0ab420cc68c25180dcc98e7",
+      "path": "research/ebr-r-20261228/ff5-portfolio-reconstruction/resume-r1/aggregate.json",
+      "blob": "e6995a5d4da89e3510865b299e9054da035131de",
+      "sha256": "8f0b1d6d33c8b3fb690bf4bc3f6272e56ea42efd0378aa3a38d437f45e04f924"
+    }
+  },
+  "method": "No raw prices/panel/weights, no provider GET, no new candidate or worker score. Only fixed archived aggregates. For each within-scope contrast check units, numerical identity and explicit time/funding/cost semantics. Faber matched full exposure: gross monthly log delta + fee log delta = net, CAGR log relation, all reported CIs shape/sign; only report sign changes at observed fixed cost grid, no continuous crossing assumption. DGU B 50bp monthly net sample mean/variance: CEQγ=μ−γσ²/2, γ*=2 mean loss/variance reduction only when both positive; hypothetical preference boundary, not fit preference, empirical future claim or threshold. GK linear unit spread cost sensitivity and conditional zero point given published target L1 (not executable return, borrowing unknown). MM fixed family joint superiority counts as prior verified aggregates only, count/bound and anchor consistency, not recalc candidate rankings. R16 finite prior exposed slate oracle−winner=(oracle−uniform)+(uniform−winner), selected-positive vs uniform positive fraction, no hindsight policy. FF5 reference exact portfolio arithmetic vs different late gross signals; cash fixed historical contract only, no unmatched benchmark subtraction. Do not aggregate rankings, vote by studies or equate units. All finite records research-only and unknown fields remain UNKNOWN.",
+  "evidence_dependence": "Many equities sources share Dec2024 FIZ and US market exposure, FF5 uses July2024, same periods overlap. No independent replications counted, no new confidence intervals/significance or actual trading. Agent already read and calculated anchor points: this is implementation of a descriptive contrast helper, not preregistration of empirical hypotheses.",
+  "output": "Pure JS callable helper/read-only archive with synthetic negative controls (missing input, corrupted accounting, unapproved units/scope) and actual fixed aggregate receipt; optional research use only, not new admission gate, not a new pipeline runtime or production deployment. Three empirically motivated hypotheses for future independent constrained research, not evidence of causal mechanism."
+}
