@@ -1,0 +1,228 @@
+{
+  "coverage_all_month_keys": [
+    192601,
+    202012,
+    1140
+  ],
+  "earlier_unit_status": "exact 2021 dictionary does not explicitly specify; current author data card percentages, any percent-to-bp conversion conditional only",
+  "esa": false,
+  "formal_oos": false,
+  "freeze_commit": "7e7aaff0ead1393169096f10cee48343f78f6887",
+  "missing_selected": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "resource": {
+    "cpu_s": 0.793477,
+    "exit": 0,
+    "rss_kib": 30720,
+    "wall": 0.7945182729999942
+  },
+  "selected_common_months": 240,
+  "source_actual_head_match": true,
+  "source_bytes": 3055917,
+  "source_get_count": 1,
+  "source_http_status": 200,
+  "source_raw_not_distributed": true,
+  "source_raw_private": true,
+  "source_saved_utc": "2026-12-28T02:24:58.011277+00:00",
+  "source_sha256": "4a4bcdf5694c254b2c372d9694a28a8581103a0dcdf10fc36b60231edee8984d",
+  "status": "ACTUAL_FEDS_2021_AUTHOR_PUBLISHED_AGGREGATE_DESCRIPTION",
+  "windows": [
+    {
+      "arms": {
+        "BMdec": {
+          "bootstrap_mean95_native": [
+            0.2458789699746194,
+            1.305704823778552
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0.7731447518708672,
+            "0.1": 0.6731447518708672,
+            "0.25": 0.5231447518708672,
+            "0.5": 0.2731447518708672
+          },
+          "mean_native": 0.7731447518708672,
+          "naive_iid_t_descriptive": 2.736982465128109,
+          "positive_fraction": 0.6071428571428571,
+          "sd_native": 3.661368476451272,
+          "zero_fraction": 0
+        },
+        "Cash": {
+          "bootstrap_mean95_native": [
+            0,
+            0
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0,
+            "0.1": 0,
+            "0.25": 0,
+            "0.5": 0
+          },
+          "mean_native": 0,
+          "naive_iid_t_descriptive": null,
+          "positive_fraction": 0,
+          "sd_native": 0,
+          "zero_fraction": 1
+        },
+        "EqualThree": {
+          "bootstrap_mean95_native": [
+            -0.23489375690112185,
+            1.0063275897047494
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0.427342577633116,
+            "0.1": 0.327342577633116,
+            "0.25": 0.177342577633116,
+            "0.5": -0.072657422366884
+          },
+          "mean_native": 0.427342577633116,
+          "naive_iid_t_descriptive": 1.2698930970273998,
+          "positive_fraction": 0.6785714285714286,
+          "sd_native": 4.361778863925425,
+          "zero_fraction": 0
+        },
+        "GP": {
+          "bootstrap_mean95_native": [
+            -0.1778593422081573,
+            0.78449015578119
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0.28063074410682776,
+            "0.1": 0.18063074410682775,
+            "0.25": 0.030630744106827756,
+            "0.5": -0.21936925589317224
+          },
+          "mean_native": 0.28063074410682776,
+          "naive_iid_t_descriptive": 1.2824778692403185,
+          "positive_fraction": 0.5297619047619048,
+          "sd_native": 2.836220613514232,
+          "zero_fraction": 0
+        },
+        "Mom12m": {
+          "bootstrap_mean95_native": [
+            -1.6201780808571378,
+            1.6295650001755084
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0.22825223692165308,
+            "0.1": 0.12825223692165308,
+            "0.25": -0.021747763078346916,
+            "0.5": -0.2717477630783469
+          },
+          "mean_native": 0.22825223692165308,
+          "naive_iid_t_descriptive": 0.2749760036911753,
+          "positive_fraction": 0.6190476190476191,
+          "sd_native": 10.759073820726002,
+          "zero_fraction": 0
+        }
+      },
+      "end": 201312,
+      "months": 168,
+      "pair_correlations": {
+        "BMdec_GP": 0.23470398922755661,
+        "BMdec_Mom12m": 0.21493586121584293,
+        "Mom12m_GP": 0.2000672389197073
+      },
+      "start": 200001,
+      "window": "early"
+    },
+    {
+      "arms": {
+        "BMdec": {
+          "bootstrap_mean95_native": [
+            -0.8907257989699653,
+            0.32725027491973313
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": -0.3277990147463218,
+            "0.1": -0.42779901474632176,
+            "0.25": -0.5777990147463218,
+            "0.5": -0.8277990147463218
+          },
+          "mean_native": -0.3277990147463218,
+          "naive_iid_t_descriptive": -1.0655307718561575,
+          "positive_fraction": 0.4027777777777778,
+          "sd_native": 2.6104050185950003,
+          "zero_fraction": 0
+        },
+        "Cash": {
+          "bootstrap_mean95_native": [
+            0,
+            0
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0,
+            "0.1": 0,
+            "0.25": 0,
+            "0.5": 0
+          },
+          "mean_native": 0,
+          "naive_iid_t_descriptive": null,
+          "positive_fraction": 0,
+          "sd_native": 0,
+          "zero_fraction": 1
+        },
+        "EqualThree": {
+          "bootstrap_mean95_native": [
+            0.13881209252623708,
+            0.7670675588266849
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0.44885444854761836,
+            "0.1": 0.3488544485476184,
+            "0.25": 0.19885444854761836,
+            "0.5": -0.05114555145238164
+          },
+          "mean_native": 0.44885444854761836,
+          "naive_iid_t_descriptive": 1.7978376387667139,
+          "positive_fraction": 0.5972222222222222,
+          "sd_native": 2.1184650993389504,
+          "zero_fraction": 0
+        },
+        "GP": {
+          "bootstrap_mean95_native": [
+            -0.0519538204923581,
+            1.3017322819994668
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 0.6315562573330316,
+            "0.1": 0.5315562573330316,
+            "0.25": 0.38155625733303156,
+            "0.5": 0.13155625733303156
+          },
+          "mean_native": 0.6315562573330316,
+          "naive_iid_t_descriptive": 2.1082875081997945,
+          "positive_fraction": 0.6111111111111112,
+          "sd_native": 2.5418414358996184,
+          "zero_fraction": 0
+        },
+        "Mom12m": {
+          "bootstrap_mean95_native": [
+            0.2794573955178892,
+            1.6888824720218634
+          ],
+          "conditional_unit_percent_monthly_cost_sensitivity_native": {
+            "0": 1.0428061030561453,
+            "0.1": 0.9428061030561453,
+            "0.25": 0.7928061030561453,
+            "0.5": 0.5428061030561453
+          },
+          "mean_native": 1.0428061030561453,
+          "naive_iid_t_descriptive": 1.51094983239204,
+          "positive_fraction": 0.625,
+          "sd_native": 5.856252149150595,
+          "zero_fraction": 0
+        }
+      },
+      "end": 201912,
+      "months": 72,
+      "pair_correlations": {
+        "BMdec_GP": -0.2952087194830568,
+        "BMdec_Mom12m": -0.39380515890090934,
+        "Mom12m_GP": 0.29485063959515
+      },
+      "start": 201401,
+      "window": "late"
+    }
+  ]
+}
