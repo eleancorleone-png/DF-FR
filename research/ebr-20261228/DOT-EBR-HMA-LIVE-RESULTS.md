@@ -78,3 +78,7 @@ Stage A 原冻结及独立资格不动，B真实来源等待已定12/29窗口、
 - [DMO 46月实际独立全数值重构](https://github.com/eleancorleone-png/DF-FR/blob/c652f7c5040e35a5fb3058c99f70e3483cf20d54/research/hma-20261228/dmo-monthly-matched-holding/INDEPENDENT-COLD-REVIEW.md)：八源真实独立Fraction、所有46月coverage逐项等同、四臂四成本均值及CI十进制表示一致。独立实际quote端点799 cum/144 ex尝试，真实除息期算术亦有检验（非法定实付凭证）；末3月15缺失leg均为未来准票息日超Jan2017日历范围，非市场错误，完整月可能偏。主差+1.3457bp/月、低于固定5bp材料门槛，NOT_SUPPORTED；不事后扩日历/改门槛重跑使结果通过。
 - [URA研究归档118+59=177](https://github.com/eleancorleone-png/DF-FR/blob/0fa298a7bc84224109f724ae79a9ec753dd153f5/research/ura-20261227/URA-LIVE-REFERENCE.json)：保留独立真实持有实证及限制，原58增量pin不动，三新文件固定逐字回读；不等于177已安装，隔离170候选已收敛、旧正式153未改。
 - 外部第二经济体实际元数据筛查：德国 Bundesbank 2023-12逐券XLSX HEAD200 197337B有中午参考报价结构及真实ISIN/clean/dirty等，页面2023历史标识非首发证明；报价与Frankfurt auction/交易所产权相关，官方一般许可仅自制信息，缺完整复用权，HOLD未GET。日本JSDA原料复制/转传需先同意且有后修订，加拿大公开逐券合同无市场价，MAS原报价第三方及固定旧档限制；无新GET或硬造跨市场价。UK DMO真实经过验证的研究能力保留，继续选择高价值新金融假设，避免同面板无限调参。
+
+## 12:22+08 动态状态和自主持久科研接线下一步
+- EBR05与EBR06旧内生lag-mean切换、旧静态筛选、合成SR04、X06e混合候选/曝险不同：同一固定候选组、独立事前可识别滞后美国市场超额收益波动代理，在训练分两态固定专家，比较hard、soft、同两端静态混合、静态best/等权、冻结随机；源FF July2024 vintage与FEDS2021实际原件两精确大小/SHA复查成功，均已见2000–19、同市场、首发vintage未知；未读数值、未GET、未运行，动态收益不作保证。
+- 实际源码核查表明原TaskStore/worker/commit/receipt可复用，不需新任务调度器；既有DonorSpec窄固定family可作为模板，但generic sum不能假装市场策略科研。准备绑定固定科学纯函数及合法源private capture/可见时间/label/输入大小/面板hash，第一次真实新研究直接通过现有隔离worker完成，禁止用旧完整实验回放冒充新科研，正式运行器不改。源面板不向外部或Git公开。当前科学和工程席在协同，尚没有新研究结果或持久主运行。
