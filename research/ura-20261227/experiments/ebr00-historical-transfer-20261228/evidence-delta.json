@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_HISTORICAL_AUDIT",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR00",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1"
+  ],
+  "new_asset_id": "URA-EBR00-HISTORICAL-TRANSFER-20261228-1",
+  "new_source_result_ref": "git:blob:d3d3aa9041a22faa711f649b6ea38a05db404fc9",
+  "raw_result_sha256": "9950379f6db74847da95de7a72be3186a7a0ddc6290e9deb9cdcf10955b15308",
+  "result_commit": "27fc2add4e04f1173b0ab0b126882bf859fe87d3",
+  "disposition": "R12早已调查AlphaGen/gplearn/PySR/Operon与明确E04/E05/E06；FR015/016限定生成、旧R01–46方向D不能替代原版对照。两独立历史席实际读128与89有重叠的固定正文，核心独立冷核支持转化断链。先固定合法经济机制及同口径复现实证，再比较搜索；不因生产未采用而取消科学挑战。",
+  "retained_gaps": [
+    "历史文档语料重叠；未定位不证明从未调查，无法识别心理动机或各根因因果比例。",
+    "R36原逐字报告缺失但有恢复补充；先前外部文献未逐篇重审。",
+    "不授予策略资格、不改变PRD、非实验或收益、不可自动晋升ESA。",
+    "未确定原AlphaGen/AlphaForge代码许可或原市场数据权利，不能复制、安装并声称已复现。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Fixed independent cold review git:blob:e36df187b9681fbbe688410a0d507622aeb12f6e",
+  "new_asset_content_hash": "b19118ba43fa05056c3f335d1142e70de9ed6ab7119d4196a7c6c799be433790"
+}

@@ -268,6 +268,13 @@
       "evidence_file": "experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/evidence-delta.json",
       "evidence_sha256": "4267abf5c9ccfb79ffa6c81b62da4078d47dad738969db5bfe1b658fbbaee5e8",
       "result_commit": "93a3799416da71ef0f27787c338bd35d6791d5d2"
+    },
+    {
+      "asset_file": "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "asset_sha256": "920e1535517f8bf84b15d216445a069293d2a621a8d9bfa6de37427306017e63",
+      "evidence_file": "experiments/ebr00-historical-transfer-20261228/evidence-delta.json",
+      "evidence_sha256": "9aa40bb21f219edcdca10d1177a76e8389fdfc9671269194be7185dc334b6606",
+      "result_commit": "27fc2add4e04f1173b0ab0b126882bf859fe87d3"
     }
   ],
   "limits": [
