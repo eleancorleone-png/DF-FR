@@ -38,3 +38,6 @@ EBR01/02/03/04/06/09/11/12已有限定实际（部分真实公开统计，部分
 - [Hyperliquid固定双资产实际前瞻波动](https://github.com/eleancorleone-png/DF-FR/blob/bf378dd41324b1c7ceaa496d699069f49ba434d3/research/l1-prospective-risk-ensemble-20261226/hl-variance-20261227-score.json)：精确恢复冻结预测，两个公开只读BTC/ETH各24完成小时，recent mean QLIKE .41877、geometric .59636、prior .79116；recent MAE也最小。这次不支持几何组合战胜recent，仅两相关资产日风险代理；不代表可交易或资格。原始私存转移许可HOLD，未重新请求。
 
 - [URA研究归档118+52=170](https://github.com/eleancorleone-png/DF-FR/blob/78551ac19b20e6f7ccfc49b4a15735307dd610b9/research/ura-20261227/URA-LIVE-REFERENCE.json)：新增H7人工配方、167兼容实际候选、长期绝对趋势真实负证据三项，原49增量pin/5基础文件保留，3项schema/canonical content hash及先序父引用核验、7文件固定逐字回读。旧实际安装仍153，隔离读取候选仅已验证167；170新增档案不自动进入候选catalog、调度或ESA。
+
+## 11:12+08 独立产品线依赖复查
+Stage A 原冻结及独立资格不动，B真实来源等待已定12/29窗口、不依赖A整体验收。Stage C [既有隔离工程固定头](https://github.com/eleancorleone-png/DF-FR/tree/c8ebe28abd923d0e8e39fd39195a287b247b1d6d/stage-c)：C1未决/精准账本、池归因及短缺测试和冷核已留；C0/C2观察、TTL、断连/重开保持时间和当前性UNKNOWN；C3 RC11人工兼容不等实际场所。C5原C1精确闭库到C2/反馈链路需要原先确切源库；目前固定收据只含哈希，旧云原库缺失且无确切恢复回执，局部 HOLD_SOURCE_CUSTODY，不用公开聚合或新小fixture冒充原事实。C实际账户/资金/订单仍不授权。停止重复C局部实验，继续独立A/B及科研。
