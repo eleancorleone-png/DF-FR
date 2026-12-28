@@ -1,0 +1,60 @@
+{
+  "schema": "DF-FR.EBR-FX-CFTC-ECB.R1.ACTUAL-SCIENCE.v1",
+  "status": "NOT_SUPPORTED",
+  "fixed_preregistered": "f3562344377ba15e465464c5795436020666c332",
+  "original_hold": "93249d5943e6479609eec183a16d0e3d44f70bd0",
+  "original_hold_preserved": true,
+  "fixed_layout_r1": "58cda20f459f1b7c05b7c268b45916ebec29a6c8",
+  "source_unchanged": {
+    "cftc": {
+      "source": "Commodity Futures Trading Commission, TFF Futures Only",
+      "bytes": 104224,
+      "sha256": "889ea14e9422f6238f7ef503807f29fb9063e88f95d8a3a2b5d049d72901ec2b",
+      "rows": 634,
+      "original_get": 1,
+      "additional_get": 0,
+      "retry": 0
+    },
+    "ecb": {
+      "source": "Source: ECB statistics",
+      "archive_sha256": "1a3137de6553ef01b9189aaeca0f6cb8ecdbbdf69b3b63df52db8ead3b0f4293",
+      "reference_sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c",
+      "metadata_sha256": "bf04a5bc6bb6018e81a47f8e4685a3a060ba21ec455bca3095e0a84e62b852b4",
+      "new_get": 0
+    }
+  },
+  "controls": {
+    "original_16_pass": true,
+    "new_layout_7_pass": true,
+    "network_requests": 0
+  },
+  "actual": {
+    "r1_scientific_executions": 1,
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "status": "NOT_SUPPORTED",
+    "science_source_sha256": "802acfa302ae9e9970843fdf25ff67e63314062deee244ca6af8a861083d02a3",
+    "actual_aggregate_bytes": 1620,
+    "actual_aggregate_sha256": "2005a7c2d5e03783a4bd25286c541f8ef28edadde69131686e4caf241f9e80f4",
+    "scientific_contract_unchanged": true,
+    "fee_or_account": 0,
+    "real_orders": 0
+  },
+  "custody": {
+    "private_user_library_backup_verified": true,
+    "private_exact_version_re_materialized": true,
+    "archive_bytes": 70338,
+    "archive_sha256": "67ab059fa7bf5d3e88ac3fba232627562d91cb242212b3451a96233c851530a9",
+    "manifest_sha256": "ce69e991cf74fe6cb5ecc932d1fd2ed0d9c3e2aa1873bdaa4370f4c92780f7fb",
+    "members": 24,
+    "individual_original_files_exact": 23,
+    "originals_unchanged": true,
+    "private_location_or_library_id_public": false
+  },
+  "scope": [
+    "Historical revised common GBP/JPY reference association only, no verified historical release time/PIT, no prospective OOS, no real trading or formal qualification. No economic results were visible before layout-only repair.",
+    "Program result did not support the prespecified scientific question; 0.1621% relative reduction vs fixed 5% plus paired CI spanning zero. Zero-change diagnostic lower MAE than both OLS arms. No post-outcome thresholds or alternative methods to rescue result.",
+    "Source CFTC public government and ECB statistics reference; only permitted aggregate and source attribution public; raw source, per-date model and rows private.",
+    "Independent local cold check pending; do not mistake authored actual output for cold review."
+  ]
+}

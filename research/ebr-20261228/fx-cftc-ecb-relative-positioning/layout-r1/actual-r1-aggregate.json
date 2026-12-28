@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "calendar": {
+      "eval": 156,
+      "train": 155
+    },
+    "cot_common_labels": 317,
+    "dropped": {
+      "eval:COT_DELAY_EXCLUSION": 1,
+      "eval:REFERENCE_FEATURE_GAP": 24,
+      "eval:TARGET_GAP": 8,
+      "train:COT_DELAY_EXCLUSION": 14,
+      "train:REFERENCE_FEATURE_GAP": 20,
+      "train:TARGET_GAP": 4
+    },
+    "evaluation": 123,
+    "regime_evaluation": {
+      "high": 53,
+      "low": 70
+    },
+    "training": 117
+  },
+  "diagnostics": {
+    "lag_persistence_mae": 0.015523815924592515,
+    "regime_mae": {
+      "high": {
+        "augmented": 0.010810008174000315,
+        "baseline": 0.010877811955604156
+      },
+      "low": {
+        "augmented": 0.010234860578037368,
+        "baseline": 0.010213434024088556
+      }
+    },
+    "zero_change_mae": 0.010185618599232539
+  },
+  "esa": false,
+  "historic_availability": "UNKNOWN",
+  "orders": 0,
+  "primary": {
+    "absolute_improvement": 1.7022289825910017e-05,
+    "augmented_mae": 0.0104826884039401,
+    "baseline_mae": 0.01049971069376601,
+    "bootstrap_draws": 2000,
+    "paired_calendar_13_week_block_95pct": [
+      -0.0001122121322059522,
+      0.00014106012233114896
+    ],
+    "relative_improvement": 0.0016212151289098523,
+    "units": "natural-log JPY per GBP change"
+  },
+  "raw_rows_public": 0,
+  "scope": "Historical revised reference-rate association only, not causal/PIT/prospective/OOS/strategy/ESA",
+  "source_attribution": [
+    "Commodity Futures Trading Commission, TFF Futures Only",
+    "Source: ECB statistics; derived reference-rate changes calculated by DF-FR"
+  ],
+  "status": "NOT_SUPPORTED"
+}
