@@ -1,0 +1,508 @@
+{
+  "actual_evaluation": {
+    "budgets": {
+      "arms": 2,
+      "replicates": 8,
+      "unique_attempts_each": 12,
+      "universe": 72
+    },
+    "complete": {
+      "dev": 35,
+      "eval": 137
+    },
+    "discovery": {
+      "actual_cached_dev_scores": 59,
+      "all_eval_actions_same_per_seed": false,
+      "same_nominee_replicates": 6,
+      "slots": [
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228070,
+          "selected": [
+            2,
+            -1,
+            5,
+            -1
+          ],
+          "selected_dev_net5": 0.0006484966367181371
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228070,
+          "selected": [
+            2,
+            -1,
+            5,
+            -1
+          ],
+          "selected_dev_net5": 0.0006484966367181371
+        },
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228071,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228071,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228072,
+          "selected": [
+            2,
+            -1,
+            5,
+            -1
+          ],
+          "selected_dev_net5": 0.0006484966367181371
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228072,
+          "selected": [
+            2,
+            -1,
+            5,
+            -1
+          ],
+          "selected_dev_net5": 0.0006484966367181371
+        },
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228073,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228073,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228074,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228074,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228075,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228075,
+          "selected": [
+            2,
+            -1,
+            5,
+            -1
+          ],
+          "selected_dev_net5": 0.0006484966367181371
+        },
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228076,
+          "selected": [
+            2,
+            -1,
+            5,
+            -1
+          ],
+          "selected_dev_net5": 0.0006484966367181371
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228076,
+          "selected": [
+            2,
+            -1,
+            5,
+            -1
+          ],
+          "selected_dev_net5": 0.0006484966367181371
+        },
+        {
+          "arm": "KNOWLEDGE",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228077,
+          "selected": null,
+          "selected_dev_net5": 0
+        },
+        {
+          "arm": "UNIFORM",
+          "attempts": 12,
+          "distinct_dev_behavior": 12,
+          "seed": 20261228077,
+          "selected": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "selected_dev_net5": 0.000012912294657441768
+        }
+      ],
+      "union_unique_structures": 59
+    },
+    "esa": false,
+    "fixed_holder_reference": null,
+    "independent_oos": false,
+    "panel_sha256": "d979cba64d2d542071d6e9bbd2e1044d4e9fcc71dc21ed32dd33c10499a8f359",
+    "planned": {
+      "dev": 35,
+      "eval": 152
+    },
+    "primary": {
+      "all_costs": {
+        "0": {
+          "ci95": [
+            -0.0004704199536551209,
+            0.00007116475464030252
+          ],
+          "mean": -0.0002078646256175203
+        },
+        "5": {
+          "ci95": [
+            -0.0003413668691818014,
+            0.0001964777219970028
+          ],
+          "mean": -0.00008191503476844953
+        },
+        "10": {
+          "ci95": [
+            -0.00021691835146232726,
+            0.0003275370758390739
+          ],
+          "mean": 0.00004403455608062124
+        },
+        "25": {
+          "ci95": [
+            0.00016073023457745307,
+            0.0007176830531850458
+          ],
+          "mean": 0.0004218833286278334
+        }
+      },
+      "contrast": "KNOWLEDGE_MINUS_UNIFORM",
+      "material_fraction_per_week": 0.0005,
+      "support": false
+    },
+    "raw_rows_public": 0,
+    "real_orders": 0,
+    "results": {
+      "target_L1_diagnostic": {
+        "KNOWLEDGE": {
+          "hypothetical_total_target_change_cost_fraction": {
+            "0": null,
+            "5": null,
+            "10": null,
+            "25": null
+          },
+          "mean": null,
+          "valid_sequences": 5
+        },
+        "UNIFORM": {
+          "hypothetical_total_target_change_cost_fraction": {
+            "0": null,
+            "5": null,
+            "10": null,
+            "25": null
+          },
+          "mean": null,
+          "valid_sequences": 3
+        }
+      },
+      "weekly_reset_reference": {
+        "0": {
+          "CASH": {
+            "complete_weeks": 137,
+            "mean": 0,
+            "negative_weeks": 0,
+            "q05": 0,
+            "worst": 0
+          },
+          "EQUAL": {
+            "complete_weeks": 137,
+            "mean": 0.0024050206767892678,
+            "negative_weeks": 52,
+            "q05": -0.013728766119741494,
+            "worst": -0.028391156945682023
+          },
+          "KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": 0.00023288253645554715,
+            "negative_weeks": 27,
+            "q05": -0.0016149342961641856,
+            "worst": -0.016108105789352366
+          },
+          "LONG": {
+            "complete_weeks": 137,
+            "mean": 0.0036065583727468062,
+            "negative_weeks": 50,
+            "q05": -0.022095802036618113,
+            "worst": -0.042954948771606306
+          },
+          "REVERSE_KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": 0.00045823435109341033,
+            "negative_weeks": 23,
+            "q05": -0.0036585776804799676,
+            "worst": -0.008096771163785557
+          },
+          "SHORT": {
+            "complete_weeks": 137,
+            "mean": 0.0012034829808317286,
+            "negative_weeks": 55,
+            "q05": -0.005785302259380599,
+            "worst": -0.013827365119757738
+          },
+          "UNIFORM": {
+            "complete_weeks": 137,
+            "mean": 0.00044074716207306744,
+            "negative_weeks": 43,
+            "q05": -0.002689965802325072,
+            "worst": -0.02684684298225394
+          }
+        },
+        "5": {
+          "CASH": {
+            "complete_weeks": 137,
+            "mean": 0,
+            "negative_weeks": 0,
+            "q05": 0,
+            "worst": 0
+          },
+          "EQUAL": {
+            "complete_weeks": 137,
+            "mean": 0.0014041641587186956,
+            "negative_weeks": 54,
+            "q05": -0.014718672078275217,
+            "worst": -0.029376668136782184
+          },
+          "KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": 0.00005219766726775112,
+            "negative_weeks": 33,
+            "q05": -0.0019891268290161035,
+            "worst": -0.01647483181363744
+          },
+          "LONG": {
+            "complete_weeks": 137,
+            "mean": 0.002605056896851794,
+            "negative_weeks": 52,
+            "q05": -0.0230847541355998,
+            "worst": -0.04393288483636651
+          },
+          "REVERSE_KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": 0.0002773895550194379,
+            "negative_weeks": 25,
+            "q05": -0.0040317483916397275,
+            "worst": -0.008466973493961525
+          },
+          "SHORT": {
+            "complete_weeks": 137,
+            "mean": 0.00020327142058559726,
+            "negative_weeks": 67,
+            "q05": -0.006780632435551877,
+            "worst": -0.01482045143719786
+          },
+          "UNIFORM": {
+            "complete_weeks": 137,
+            "mean": 0.00013411270203620066,
+            "negative_weeks": 53,
+            "q05": -0.003288130063523299,
+            "worst": -0.027458053022729068
+          }
+        },
+        "10": {
+          "CASH": {
+            "complete_weeks": 137,
+            "mean": 0,
+            "negative_weeks": 0,
+            "q05": 0,
+            "worst": 0
+          },
+          "EQUAL": {
+            "complete_weeks": 137,
+            "mean": 0.00040330764064812395,
+            "negative_weeks": 62,
+            "q05": -0.01570857803680894,
+            "worst": -0.030362179327882346
+          },
+          "KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": -0.00012848720192004497,
+            "negative_weeks": 36,
+            "q05": -0.0023633193618680212,
+            "worst": -0.016841557837922516
+          },
+          "LONG": {
+            "complete_weeks": 137,
+            "mean": 0.001603555420956782,
+            "negative_weeks": 56,
+            "q05": -0.024073706234581493,
+            "worst": -0.04491082090112671
+          },
+          "REVERSE_KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": 0.00009654475894546549,
+            "negative_weeks": 29,
+            "q05": -0.004404919102799488,
+            "worst": -0.008837175824137494
+          },
+          "SHORT": {
+            "complete_weeks": 137,
+            "mean": -0.0007969401396605341,
+            "negative_weeks": 75,
+            "q05": -0.007777740673453052,
+            "worst": -0.01581353775463798
+          },
+          "UNIFORM": {
+            "complete_weeks": 137,
+            "mean": -0.00017252175800066622,
+            "negative_weeks": 58,
+            "q05": -0.0036890427060448845,
+            "worst": -0.028069263063204196
+          }
+        },
+        "25": {
+          "CASH": {
+            "complete_weeks": 137,
+            "mean": 0,
+            "negative_weeks": 0,
+            "q05": 0,
+            "worst": 0
+          },
+          "EQUAL": {
+            "complete_weeks": 137,
+            "mean": -0.002599261913563591,
+            "negative_weeks": 82,
+            "q05": -0.018678295912410103,
+            "worst": -0.033318712901182816
+          },
+          "KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": -0.0006705418094834331,
+            "negative_weeks": 48,
+            "q05": -0.0034858969604237753,
+            "worst": -0.017941735910777735
+          },
+          "LONG": {
+            "complete_weeks": 137,
+            "mean": -0.0014009490067282539,
+            "negative_weeks": 72,
+            "q05": -0.027040562531526566,
+            "worst": -0.04784462909540729
+          },
+          "REVERSE_KNOWLEDGE": {
+            "complete_weeks": 137,
+            "mean": -0.0004459896292764517,
+            "negative_weeks": 42,
+            "q05": -0.005524431236278767,
+            "worst": -0.009947782814665396
+          },
+          "SHORT": {
+            "complete_weeks": 137,
+            "mean": -0.003797574820398928,
+            "negative_weeks": 108,
+            "q05": -0.010769065387156577,
+            "worst": -0.018792796706958343
+          },
+          "UNIFORM": {
+            "complete_weeks": 137,
+            "mean": -0.0010924251381112665,
+            "negative_weeks": 78,
+            "q05": -0.005391313982326131,
+            "worst": -0.029902893184629558
+          }
+        }
+      }
+    },
+    "schema": "ebr07-weekly-duration-aggregate-v1",
+    "source_sha256": {
+      "2013": "39d74ea51de60e1279fe47c30470b2e39dd9152d5e2cc1d4e7aa192e72f0eb58",
+      "2014": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+      "2015": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+      "2016": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+      "calendar": "0b3741609f37adf9d1bd2d2f322e7dc494f1594f937c2dda7283c539695f2e6a",
+      "contract": "4f01c92429fac670d4705f70bc369c0a133651556ba0a3904731c03bc5ffef27",
+      "d1a": "b8c5e51912124758a82e98ad42e3fc9f0a5bea84cd6fdfed490d2e59ab3fad8a",
+      "holding_module": "c4dcbfaa4dc82b5795f3588e232b55ed4bcf0f15731df586684030457dade053",
+      "selected": "7a0f4e103d99ddc050816ee31d1e6368d518374ebbe161256154dfd85ce6366c"
+    },
+    "status": "NOT_SUPPORTED_SCOPED_DESCRIPTIVE"
+  },
+  "actual_science_runs": 1,
+  "capture": {
+    "basket_counts": {
+      "LONG": 12,
+      "SHORT": 12
+    },
+    "fixed_members": 24,
+    "panel_bytes": 80612,
+    "panel_sha256": "d979cba64d2d542071d6e9bbd2e1044d4e9fcc71dc21ed32dd33c10499a8f359",
+    "planned_weeks": {
+      "DEV": 35,
+      "EVAL": 152
+    },
+    "raw_rows_public": 0,
+    "science_main_runs": 0,
+    "status": "PRIVATE_PANEL_CAPTURED"
+  },
+  "controls": {
+    "actual_source_reads": 0,
+    "controls": 10,
+    "science_main_runs": 0,
+    "status": "PASS"
+  },
+  "evaluation_time_bash": "real\t0m0.927s\nuser\t0m0.800s\nsys\t0m0.127s",
+  "independent_review": "PENDING",
+  "new_market_data_gets": 0,
+  "preregistered_commit": "06561c87c9e122a61b204f49add0b0230fbf3299",
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "scope": "EXPOSED_HISTORICAL_REFERENCE_TICKET_RESEARCH_ONLY"
+}
