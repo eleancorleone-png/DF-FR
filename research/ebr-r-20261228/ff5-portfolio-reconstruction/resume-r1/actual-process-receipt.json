@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SCOPED_PORTFOLIO_RECONSTRUCTION",
+  "actual_utc_window": "2026-12-28T09:03:28Z–09:03:31Z",
+  "actual_exit": 0,
+  "old_acquisition_requests": 2,
+  "new_acquisition_requests": 2,
+  "repeated_gets": 0,
+  "actual_scientific_runs": 1,
+  "checks": 2712,
+  "violations": 0,
+  "aggregate_bytes": 8422,
+  "aggregate_sha256": "8f0b1d6d33c8b3fb690bf4bc3f6272e56ea42efd0378aa3a38d437f45e04f924",
+  "source_sha256": "499e7cec9bc22d49304cd0b1b302909c2e84d573424dd3a89f55b7f78eb584a8",
+  "original_pins_unchanged": true
+}

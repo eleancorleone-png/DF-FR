@@ -1,0 +1,315 @@
+{
+  "borrow_turnover_fees_and_actual_execution": "UNKNOWN",
+  "checks": {
+    "CMA": {
+      "checks": 678,
+      "mae_pp": 0.002475811,
+      "max_abs_pp": 0.005,
+      "periods": {
+        "early": {
+          "A": {
+            "mean_pp": 0.36374214,
+            "n": 318,
+            "positive_months": 184,
+            "sample_sd_pp": 1.9114921
+          },
+          "B": {
+            "mean_pp": 0.36362925,
+            "n": 318,
+            "positive_months": 184,
+            "sample_sd_pp": 1.91176989
+          }
+        },
+        "full": {
+          "A": {
+            "mean_pp": 0.27542773,
+            "n": 678,
+            "positive_months": 361,
+            "sample_sd_pp": 1.97226082
+          },
+          "B": {
+            "mean_pp": 0.27543245,
+            "n": 678,
+            "positive_months": 362,
+            "sample_sd_pp": 1.97238458
+          }
+        },
+        "late": {
+          "A": {
+            "mean_pp": 0.00738889,
+            "n": 180,
+            "positive_months": 84,
+            "sample_sd_pp": 1.41865321
+          },
+          "B": {
+            "mean_pp": 0.00723833,
+            "n": 180,
+            "positive_months": 85,
+            "sample_sd_pp": 1.41878615
+          }
+        },
+        "middle": {
+          "A": {
+            "mean_pp": 0.38744444,
+            "n": 180,
+            "positive_months": 93,
+            "sample_sd_pp": 2.47583384
+          },
+          "B": {
+            "mean_pp": 0.38781222,
+            "n": 180,
+            "positive_months": 93,
+            "sample_sd_pp": 2.4757247
+          }
+        }
+      },
+      "violations": 0
+    },
+    "HML": {
+      "checks": 678,
+      "mae_pp": 0.002481637,
+      "max_abs_pp": 0.005,
+      "periods": {
+        "early": {
+          "A": {
+            "mean_pp": 0.48308176,
+            "n": 318,
+            "positive_months": 193,
+            "sample_sd_pp": 2.5815785
+          },
+          "B": {
+            "mean_pp": 0.48336494,
+            "n": 318,
+            "positive_months": 193,
+            "sample_sd_pp": 2.5815712
+          }
+        },
+        "full": {
+          "A": {
+            "mean_pp": 0.30339233,
+            "n": 678,
+            "positive_months": 371,
+            "sample_sd_pp": 2.80020847
+          },
+          "B": {
+            "mean_pp": 0.3035396,
+            "n": 678,
+            "positive_months": 371,
+            "sample_sd_pp": 2.80023498
+          }
+        },
+        "late": {
+          "A": {
+            "mean_pp": -0.12461111,
+            "n": 180,
+            "positive_months": 80,
+            "sample_sd_pp": 2.57074047
+          },
+          "B": {
+            "mean_pp": -0.12428361,
+            "n": 180,
+            "positive_months": 80,
+            "sample_sd_pp": 2.57093431
+          }
+        },
+        "middle": {
+          "A": {
+            "mean_pp": 0.41394444,
+            "n": 180,
+            "positive_months": 98,
+            "sample_sd_pp": 3.31528465
+          },
+          "B": {
+            "mean_pp": 0.41367139,
+            "n": 180,
+            "positive_months": 98,
+            "sample_sd_pp": 3.31525344
+          }
+        }
+      },
+      "violations": 0
+    },
+    "RMW": {
+      "checks": 678,
+      "mae_pp": 0.002458776,
+      "max_abs_pp": 0.005,
+      "periods": {
+        "early": {
+          "A": {
+            "mean_pp": 0.16066038,
+            "n": 318,
+            "positive_months": 170,
+            "sample_sd_pp": 1.55709748
+          },
+          "B": {
+            "mean_pp": 0.16070456,
+            "n": 318,
+            "positive_months": 170,
+            "sample_sd_pp": 1.55679886
+          }
+        },
+        "full": {
+          "A": {
+            "mean_pp": 0.25452802,
+            "n": 678,
+            "positive_months": 382,
+            "sample_sd_pp": 2.17498237
+          },
+          "B": {
+            "mean_pp": 0.25454727,
+            "n": 678,
+            "positive_months": 382,
+            "sample_sd_pp": 2.17492952
+          }
+        },
+        "late": {
+          "A": {
+            "mean_pp": 0.25733333,
+            "n": 180,
+            "positive_months": 106,
+            "sample_sd_pp": 1.5274968
+          },
+          "B": {
+            "mean_pp": 0.25720667,
+            "n": 180,
+            "positive_months": 106,
+            "sample_sd_pp": 1.52784474
+          }
+        },
+        "middle": {
+          "A": {
+            "mean_pp": 0.41755556,
+            "n": 180,
+            "positive_months": 106,
+            "sample_sd_pp": 3.34994332
+          },
+          "B": {
+            "mean_pp": 0.41767667,
+            "n": 180,
+            "positive_months": 106,
+            "sample_sd_pp": 3.34989704
+          }
+        }
+      },
+      "violations": 0
+    },
+    "SMB": {
+      "checks": 678,
+      "mae_pp": 0.002428056,
+      "max_abs_pp": 0.005,
+      "periods": {
+        "early": {
+          "A": {
+            "mean_pp": 0.3345283,
+            "n": 318,
+            "positive_months": 166,
+            "sample_sd_pp": 2.99659106
+          },
+          "B": {
+            "mean_pp": 0.33439385,
+            "n": 318,
+            "positive_months": 166,
+            "sample_sd_pp": 2.99653963
+          }
+        },
+        "full": {
+          "A": {
+            "mean_pp": 0.22824484,
+            "n": 678,
+            "positive_months": 352,
+            "sample_sd_pp": 3.00743363
+          },
+          "B": {
+            "mean_pp": 0.22814123,
+            "n": 678,
+            "positive_months": 353,
+            "sample_sd_pp": 3.00740078
+          }
+        },
+        "late": {
+          "A": {
+            "mean_pp": 0.02516667,
+            "n": 180,
+            "positive_months": 93,
+            "sample_sd_pp": 2.38214318
+          },
+          "B": {
+            "mean_pp": 0.02518981,
+            "n": 180,
+            "positive_months": 93,
+            "sample_sd_pp": 2.3820645
+          }
+        },
+        "middle": {
+          "A": {
+            "mean_pp": 0.24355556,
+            "n": 180,
+            "positive_months": 93,
+            "sample_sd_pp": 3.54531773
+          },
+          "B": {
+            "mean_pp": 0.24337969,
+            "n": 180,
+            "positive_months": 94,
+            "sample_sd_pp": 3.54535143
+          }
+        }
+      },
+      "violations": 0
+    }
+  },
+  "factor_month_checks": 2712,
+  "formal_qualification": "NONE",
+  "market_factor": "NOT_RECONSTRUCTED",
+  "receipts": {
+    "A": {
+      "bytes": 11456,
+      "etag": "\"3ba673283714db1:0\"",
+      "last_modified": "Tue, 01 Oct 2024 19:21:47 GMT",
+      "member_bytes": 49511,
+      "member_sha256": "ee04a91a4e9d24b08d9017fa898c43a190e8120b95f7ff9d820950c1d2c42849",
+      "received_utc": "2026-12-28T09:00:23.568278+00:00",
+      "reused": true,
+      "sha256": "1fe2f152df67c30146bbf6ebcc9c81d09f67ce403f2e99dfd736817150e10b14",
+      "status": 200
+    },
+    "BM": {
+      "bytes": 145906,
+      "etag": "\"416aab273714db1:0\"",
+      "last_modified": "Tue, 01 Oct 2024 19:21:45 GMT",
+      "member_bytes": 602718,
+      "member_sha256": "bcb9defb97a8f774ad0ea469dddb71ceef0804552f88805e66c213f227c3d7ae",
+      "received_utc": "2026-12-28T09:00:25.315080+00:00",
+      "reused": true,
+      "sha256": "7623f260cb4719d660c4ab000fd83d7fe9bc06d5cbe30d28adf888ea54df2494",
+      "status": 200
+    },
+    "INV": {
+      "bytes": 102526,
+      "etag": "\"91b8fd273714db1:0\"",
+      "last_modified": "Tue, 01 Oct 2024 19:21:46 GMT",
+      "member_bytes": 413936,
+      "member_sha256": "8125c1ccba7fe0f6169952cb257c474929e88948f620dbc40457084c99451c0c",
+      "received_utc": "2026-12-28T09:03:31.406478+00:00",
+      "reused": false,
+      "sha256": "69270e7654fce737d3c137187f7806ec8f2ce1c91fe4c83cccce83b79f3b6843",
+      "status": 200
+    },
+    "OP": {
+      "bytes": 102565,
+      "etag": "\"142a51283714db1:0\"",
+      "last_modified": "Tue, 01 Oct 2024 19:21:46 GMT",
+      "member_bytes": 414299,
+      "member_sha256": "3aa6fbbd89781b17928e30402d02e7ab677cfbeb2ef98b5dd96966bce5bc4b5b",
+      "received_utc": "2026-12-28T09:03:29.896019+00:00",
+      "reused": false,
+      "sha256": "8f7e78b46c96bc025b453eb0de5bc69e756c4a16a8d9a4c8f826c7840e97ad5e",
+      "status": 200
+    }
+  },
+  "sample_months": 678,
+  "scope": "published gross portfolio-layer arithmetic only; no stock-level replication",
+  "status": "PASS_SCOPED_PORTFOLIO_RECONSTRUCTION",
+  "tolerance_pp": 0.015,
+  "vintage": "July 2024 / released August 2024"
+}
