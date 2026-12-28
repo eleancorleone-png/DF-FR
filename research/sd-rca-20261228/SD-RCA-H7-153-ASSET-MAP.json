@@ -1,0 +1,1194 @@
+{
+  "schema": "SD_RCA_H7_ASSET_EVIDENCE_CLASSIFICATION_V1",
+  "status": "SCOPED_AUDIT_NOT_ASSET_UTILIZATION_RATE_OR_QUALIFICATION",
+  "source_ref": "d4e8689",
+  "base_blob": "79e65307984e2d294bcfd63c36a7e463d22f3fcd",
+  "manifest_blob": "6910abfc902011eab1817ea3bf29f0e57877df1c",
+  "runtime_source_ref": "0750f7c824ca52db31472ef0c85a44385f726d96",
+  "installed_candidate_ref": "e40f62703ad7a354598745af6107b5003e24897e",
+  "independent_audit": {
+    "manifest_file_hash_checks": 75,
+    "exact": 75,
+    "base": 118,
+    "delta": 35,
+    "scope": "independent review of actual pinned assets, evidence and source; not re-execution of all experiments"
+  },
+  "classification_rule": {
+    "A_ID_AND_HASH_BOUND_COMPUTE": "explicit source asset ID + matching content hash and formula participating in an actual fixed research computation; no general dynamic bridge",
+    "B_SEALED_FAMILY_REUSE": "known fixed family/protocol with prior actual engineering results; not dynamic asset consumption",
+    "C_ENGINEERING_SEMANTIC": "specific current source semantics consistent with asset; causal identity/asset input not established",
+    "D_LOCAL_RESULT_OR_COUNTEREXAMPLE": "reviewed classification covers base result/failure types except C; remaining 29 deltas; original evidence retained, not blanket production integration or re-run",
+    "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED": "remaining base method/claim types; no current source computation path identified in this bounded audit, not a proof of absence or invalidity"
+  },
+  "counts": {
+    "C_ENGINEERING_SEMANTIC": 8,
+    "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED": 53,
+    "D_LOCAL_RESULT_OR_COUNTEREXAMPLE": 86,
+    "B_SEALED_FAMILY_REUSE": 5,
+    "A_ID_AND_HASH_BOUND_COMPUTE": 1
+  },
+  "limits": [
+    "No automatic all-153 runtime mechanism bridge; typed GP generation only body/delta1/delta5 plus fixed operators, evaluator separate.",
+    "C and B are not dynamically driven strategy generation; formal ESA/executable finance evidence: zero.",
+    "SR07-SR10 latest main records have not been counted in this manifest; no new asset qualification.",
+    "Source-level absence classification is bounded to audited current runtime/archived evidence, not universal.",
+    "No frozen sample/real trade/prd modification."
+  ],
+  "rows": [
+    {
+      "id": "URA-R01-1",
+      "content_hash": "ad1728b21f5741da39053e29619fd2836afc2791cb26e7ee22a4a55b382b3ae2",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "capture_index / receive as-of; not full historical release qualification"
+    },
+    {
+      "id": "URA-R02-1",
+      "content_hash": "9ef42cc8a23c9710a861b4d2588a78d3db78e29fc2f9a555731d7f7bfac852e6",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "typed_rank fast/native matched checks; not financial efficacy"
+    },
+    {
+      "id": "URA-R03-1",
+      "content_hash": "3c8de2a7480cd2d25c754c4dcef05ae3cbeafb7a6e478b76c0871fad464e1286",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R04-1",
+      "content_hash": "f5a228c12828326247474a977ac1a87a991e7d1e5e08f5ae99030c5eabaac2ca",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R05-1",
+      "content_hash": "ebf5017c1f4b2237911704d3a234bee662f2aff6d1cc2335200e29ee625d2b01",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R06-1",
+      "content_hash": "e9158790c004fe4460727ccb0d1da02b80c5addb4c4793c7d41d7b8d462f5211",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R07-1",
+      "content_hash": "ff628232773cc6c4ba56d53bca801477209046dfdeca944370f4a10be70adfcf",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R08-1",
+      "content_hash": "dc531664d0395868f6e951bb1c60fb703bc35a01a028039c0ee18b7def6c39f6",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R09-1",
+      "content_hash": "64e23e23eee729463ed5f25d172061f430076cec79f8e2cddc939fe4d3e6d6fa",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R10-1",
+      "content_hash": "295b7cdd78e222bb56848425e54bfd0936bf34be7fa69ba1df9a57b3da211cf6",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R11-1",
+      "content_hash": "7ab89eddd55552bc70dfb711b094d99055760ab51b15d0255a92bbb4c6f47888",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R12-1",
+      "content_hash": "6fc5a70a7a66a89774890ef836429d0cc420bba654e1dd465cf25494d4a7167f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "typed_rank_generator / typed_rank_compute separate AST identity from scoped dev behavior hash"
+    },
+    {
+      "id": "URA-R13-1",
+      "content_hash": "6a0bc701f55eaaf0b0d1c8b739abd2260f351106783800db0800714eb21448d3",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R14-1",
+      "content_hash": "11d3c596c5525f141a54b444d077df2eea0fac12f0d3c7c33ea7bef21f4fa7da",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R15-1",
+      "content_hash": "0f24fe83c5dc449306f6fb52dbe4da1ef8bcd523cd1431ea7405a7495cd619f0",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R16-1",
+      "content_hash": "b55c59031a4e56a99330790edda05dfe9468f8a7e68dc7717d737763a5bb9bc9",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R17-1",
+      "content_hash": "608bf25134739ab3d433237a7cc9f22202ecbae5126bd8ea78055e9fd5a8832b",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R18-1",
+      "content_hash": "ee327d456b70c746275fe6e7b8d8045b9b0b89beceaeec6bc6657edc91581d89",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R19-1",
+      "content_hash": "dde7bcb7462801204190480a9b07ec00783ebda12968f408f82e9a2332d5d82f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R19-2",
+      "content_hash": "9dc661ce1b6ce7fe96fa8fb93dab4b4ee2af8580cc09b232c8cba111a4f4badb",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R20-1",
+      "content_hash": "2683750e5819580cc48ea9899ea9c3e5f7f2a213e495549b93a1dc608277f315",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R21-1",
+      "content_hash": "34d8e1a6165f09acb5070b419c8bc49566af4d983b4df18715bc5b7d27709819",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R22-1",
+      "content_hash": "83ed920a975b6b549dca176305daddb105875dfd6e55fee902b7f4e679617782",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "worker / SQLite transaction, generation claim and result receipt"
+    },
+    {
+      "id": "URA-R23-1",
+      "content_hash": "debebbcd431362fe783d0991f4d5f29cf700f122bbb0e0ddc87621d8d09f9697",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R23-2",
+      "content_hash": "4bed55e9d44591450eb512de36f7e57cb2e233a27b7cc7807a94ec271e45da01",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "registry known/effective time checks; not complete knowledge compilation"
+    },
+    {
+      "id": "URA-R24-1",
+      "content_hash": "fa324825d226b2f229c31aeef0c56c6a0e3c9b83c7adf557d8779ceb7b83e0ff",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "read-only projection and source metadata"
+    },
+    {
+      "id": "URA-R25-1",
+      "content_hash": "cb8130f1178af0c57f68b6a156dd7a45398da72bbf66807c1746234e1e8e970f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R26-1",
+      "content_hash": "7369488247a022f71bf0749cf156f03e2e44e5810bc128c8ec003da12ebb1f94",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R27-1",
+      "content_hash": "a3f6461dd7a7e3282fc21c0f1047e7c5f80f87219932d2bc4b577faf09e7ddf4",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R28-1",
+      "content_hash": "774d90d391181c4a2041185a01c3818824b9503918a32267e88f82877733241a",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R29-1",
+      "content_hash": "6e110948d76c86a128723842fbe84e63b59167684eaa03706fbf195258a0906f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R30-2",
+      "content_hash": "c01fa5427ad37f5c9d3b884180afa3e3d6aad3583ea233166eb060b730bd3bca",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R31-1",
+      "content_hash": "1498c518a296596bf6abcee7aae564eb37795772329f06034108fc3297e3f825",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "typed causal AST validation and no-execution-authority boundaries"
+    },
+    {
+      "id": "URA-R32-1",
+      "content_hash": "575c22c2a258d12723912f002e16107c30f809e0baaa7f845c959ec1c370e73d",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R32-2",
+      "content_hash": "76246e51b3c3286377a029bb298ee1ec4549a2d821ab34b1c6c34d7d9bf04ca6",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R33-1",
+      "content_hash": "3a03dcecbc546a3182576d07574acda95e7ec11c71a16e6c1506bb7af045a712",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R33-2",
+      "content_hash": "d2c45faceca41fd2e16c514fbe16c00e109dbac47f2c6eb7441d7e767e920189",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R34-1",
+      "content_hash": "a197f70c246d1016017efe0180eec7256362047a80844ea37ff4c88ec24d28d4",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "C_ENGINEERING_SEMANTIC",
+      "observed_path": "paired fast/native checks; not proof of model realism"
+    },
+    {
+      "id": "URA-R36-1",
+      "content_hash": "2e46ac3e295233a7f6dcf7daf80e18ce5f714c0a4410886bff9de76e37f8b5cc",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R37-1",
+      "content_hash": "06461b486d078c8ff8a8eb89b3b4681a32a61742069b18bcaef074ea77d6327a",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R37-3",
+      "content_hash": "c651fff5f6511b5468b8da3e1635c3a263ae0e01f486bb32912d21c1378305ac",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R38-1",
+      "content_hash": "39f7e18ed3eb20329f7548c8ac04b2e2cf9714d0c1bfb8acb6260ee49203a81d",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R39-1",
+      "content_hash": "54d2b8cdd37b82e6fa811933ff008ba8144c7961ad79e752e6e131bf274bcb6e",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R40-1",
+      "content_hash": "a4f43ee9b2303d8894196dfbca71cb2179aae2ed5fae9eebe0d5c683c17153ed",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R41-1",
+      "content_hash": "85b29a0486ad8e707dffaf2831fbc91d4ad0667d84aaa1fe45c2e2055ade48dd",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R42-1",
+      "content_hash": "481fb284e53ab71570e5796efe095309134ecbc87ae5976822365418bcd38a5a",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R43-1",
+      "content_hash": "94c549c05fa96e8dd1a21721061c6cf65fbd5e3a530e365112e97e017177fe63",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R44-1",
+      "content_hash": "850ddf3ff202df2e81fe9e1a856241adb5942a5aea47c3eab5f67c21aa15941c",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-R44-2",
+      "content_hash": "24e929579c6321e7af808842f936cbcafd82cfbeb8293deeca8f5356c521fa11",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-R45-1",
+      "content_hash": "365125d193ff81b3a4d9a30633b42d437f438865bca2d142ca9a331d59804032",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR01-1",
+      "content_hash": "c6fa5769167906133c169694cd79d3b02e30f9cf37b6f3984d70632e7debb349",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR01-2",
+      "content_hash": "17f53ca73e135f0b41d49fbc407f4d8c466c35046cbe98e6603bc7c303d7ce2c",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR02-1",
+      "content_hash": "3800faaed0ce35a6d469771bef9bed8336fceeb533fc4dc8949229f2970c74ef",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR03-1",
+      "content_hash": "bac771f85362e9a30929468152a5d741bf311aa8c052ceb983fdbbb91ae863db",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR04-1",
+      "content_hash": "13561031c2cfd2c98ad141fd0c2d920f9ffcf37017ce5f1fa0d243105a4b60a9",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR05-1",
+      "content_hash": "6fa71e3d52e95bcc3b351356ddb6fddf53f8ee44540f2587b557d12f52178902",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR06-1",
+      "content_hash": "56234a8182f939d37fb068b0d7874205baba3b065783d0a04ea781a9b5b207e5",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR07-1",
+      "content_hash": "8d2f935f35c7c1acf46f8423d599a65800f30d71ca87c850d9ddd78cf5af9100",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR08-1",
+      "content_hash": "706b088427a35e02986d6b9815fc4e590abe97dc9d0260679fc298e9fc3eef80",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR09-1",
+      "content_hash": "8c715d74e1fa247e92182ff98b51ce42f58681828b565d7116e11957bfd7eed4",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-TR10-1",
+      "content_hash": "de36e78387d1afa3b6e21fa82cd7c96750f89c8b4aa1fb976a30d5bd40a17f11",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-PL01-1",
+      "content_hash": "ebac00c802c4fb0f9a30e732e207fe2c5f7e831166bcee2e225a073d54e10e92",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-PL02-1",
+      "content_hash": "4f752d64246caec12ac22d5f079d733e6c33355274b59bd90ad64f72c3633688",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-PL03-1",
+      "content_hash": "f276e2f6583515e0914a7692a601b20d2c06a236454a4ab37ab05fc7306bfb96",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-PL04-1",
+      "content_hash": "1dfdd51ea66ea006e621dc111fe6e7b477213d7f53ce92f8a7293b2b1d9b732c",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-PL05-1",
+      "content_hash": "80343f8c47c139e4822648ce626fab0b08fdb6db1b471245e996c4619b98b73e",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR01-1",
+      "content_hash": "f2504c9744c868b3e65cd656ee6fbe3111d633987ba9e77dfaa18a23ba18aa50",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR01-2",
+      "content_hash": "a74e8fa0ec544782f35b33e3d600d15f6da26a96f3438be789552b65f0627f68",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR01-3",
+      "content_hash": "dc2de45ee17447430536b49d712587989957431024c0158aacd9de2d4d10e87f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR02-1",
+      "content_hash": "ca3fcf11b5ab3acd271f1efa8d69b5335470e2b0bd6a155831bb3d2dee166937",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR02-2",
+      "content_hash": "c5d2c73e76df6ea7002883ac1bfc0617350a11f9f5b4cb2a6e1cfb4bc5f17fb8",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR02-3",
+      "content_hash": "0e627424bc6626a9beabba9c6b6d563da22f93bccc80b6b9e3baf0a42c7925c5",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR03-1",
+      "content_hash": "125821ef2dd74846edee159653be48438fda3e527bb0d26247a5123ba9beee11",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR03-2",
+      "content_hash": "1058159c42442e105af85130e5c1347023b37138ea5cb326ce8c974bbeafecdf",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR04-1",
+      "content_hash": "a9408acaf8d04aadbeae5e8351ad9997fb56bbf9c32173fea747d7119be9beb5",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR04-2",
+      "content_hash": "95db9c0b399c110ceac64cb88472ec22f4f6252e2d95b8e2927092034b4b923f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR05-1",
+      "content_hash": "7136da68e550705bf564b2cc2c5b3f6f3412bbebfbc361c71f70c87144ad1601",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR05-2",
+      "content_hash": "1d96e339a239523cc16d10155c9e76cc9dce63198310b8aa07df0190b27b44a3",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR06-1",
+      "content_hash": "ea40557c7dbf0779bbf3b537191a4501c88b673c9ca0f39ce07312bd92739d95",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR06-2",
+      "content_hash": "9d95ab8e0525faee300e81672b2e2a6b10035a7b65377f181c7c3a4db455a3ef",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR07-1",
+      "content_hash": "37c9ad45dceef6b8bfda166fe4bae4c0ffd4043e4095dffd214ec59550597147",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR08-1",
+      "content_hash": "893457701f81e181ec4414242eb509ee2c7f09aca7d7eaf6744118468c02fa03",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR09-1",
+      "content_hash": "424750f472f235402143baa262422cc920143aebd236ab426b48076b1deddfe7",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR09-2",
+      "content_hash": "ad9995e0f56a04f0b4c72f701ba262d2b878ac392c3592c5b10780b31d095719",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR10-1",
+      "content_hash": "6917e2bb0174d2c7aab5753ccdc0471f5691c97575062b9f4d5096c3152b8d3f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-ER01-1",
+      "content_hash": "685cb24bee79ae1b427b73421753971f2e6da9b34d9ff47f88c4c59dd0d33f88",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-ER02-1",
+      "content_hash": "6ba0a2b9f9290dfdc0bcab292bf20c5cd43f9026b70894adeed2b46173fd7668",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-ER02-2",
+      "content_hash": "a5662176f30a51c50aa5161dcf98b05181592ab962e5d0783c9149c37db1833b",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-ER05-2",
+      "content_hash": "8c160a0eb263339c25297683b166405d3fe900e294b4dbd4dbc96194d67a4783",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-ER05-3",
+      "content_hash": "943e18150805e403bcf598b693613dbac873b36d9dd1f076d581f838a2d8e9e5",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-ER06-1",
+      "content_hash": "1eef8d3091176fc74324d721197451f6701feaf9a073018474bb6b145819d4a7",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-ER06-2",
+      "content_hash": "352d6736d57c3c79e152244786e565f1b53776e624da56c7aa5343fe8793fa8f",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-ER07-1",
+      "content_hash": "410eacf3556d1b283d12e1c61813bd4037d06393489f885a35334bbb709dd9bc",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-ER08-1",
+      "content_hash": "f7d5c13f36ab9b6b10bb76e589f0292c11bb4f0055c8ef5d1911e483da1c4829",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-BSR01-1",
+      "content_hash": "d9b8f2aaf3aa3e569e95d4fbad9dd99d591511a863410c8036778a6d65fb79ce",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR02-1",
+      "content_hash": "57c34ed1eecd62d076f9c15c233cb991e2a9a6856df6239766626305d8d8e5ba",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "method",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR03-1",
+      "content_hash": "630a223aeb84eb65c4c54785c5fb8b794f331d761943aaec25755c1697f78eb4",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR03-2",
+      "content_hash": "d55df07f7d9322fdc23907498cc48eb6f477b7051283d972d2f35b088025422a",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR04-2",
+      "content_hash": "e7124d41025562eeb6e28a27cfe1de0f92b5eef43f336544416e73ee217669a6",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR05-1",
+      "content_hash": "c03d82691e739d7cad2387971dfb15bccf00870923f7e69eb76d568ed22fd700",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR05-3",
+      "content_hash": "679d3affff83e3f3a4969177ff2b0b3b0a4cdee84fd2f95c599422842a11ec30",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-BSR06-2",
+      "content_hash": "c14bf9753d183f0a9f0a1079150f5e5c052cb423ff05fe66982ececa9aa09391",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR06-3",
+      "content_hash": "219f4b93caaa9a2d360ad2fee138193b202ffc8ae08b3cd89101a9f6163d5ffc",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-BSR06-4",
+      "content_hash": "1d948f7d9c6883c51423217477263086ee38529aa8ec0ca7ac07a3bbf9b53812",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR07-3",
+      "content_hash": "f45afe5dd254d780e574fb76797e516544b395a87dad4647323330955b940e10",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR07-4",
+      "content_hash": "aa6a3c71b13adbfeb8985479df40f8499db7866d4a0ce4ef030234217dbb04a3",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR08-1",
+      "content_hash": "a6c91b9e66f181a120ac6d25daad396aa31d130120d1371ca8a998b4568e1cde",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "failure_case",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-BSR08-2",
+      "content_hash": "9d13057d8695c9f69e72c8d9bd5fdc89f8dc611a16eafca2244cff7b7527fec2",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-BSR08-4",
+      "content_hash": "41dd43f029e157a917c21797d8254e81b765a85d7032f4e2b5b3b77b3e5211f1",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-MSC01-1",
+      "content_hash": "567d7b82479d1b43bf7b1dc5f271d81d9ff0d5001f7f01160281c6f02350dda0",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-MSC02-1",
+      "content_hash": "a2fc88d90651eeb854e72b6a59a4f51c7c7e8b85e9261f10ff2f3d5ec1031bda",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-MSC03-1",
+      "content_hash": "e289335f54ac0419d6ea13c34153df3d8270b7b0e3caa20fb20d8f05a55105ad",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-MSC04-1",
+      "content_hash": "a985184f5e53cd178726d2a6b42c6bd113d26d70e3cd970f9dca71bcea528da4",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-MSC05-1",
+      "content_hash": "15a5faf3c600ef49f6147f4816138d34798c97ced790de1f5d2bca55eb94da75",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-FSR02-4",
+      "content_hash": "d1e8fa6a36d2f843859d07c2038abaf23467dfd4c7ad0d14ab02835c5270b068",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR03-3",
+      "content_hash": "d1842b5c538a5aa1408181a93d86d3be4cb4db395f0ab196df645af61664c6a8",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR01-4",
+      "content_hash": "95d60aa4a78b0482636c4c76deb2010ee0a8da1bf88478084e9b7f726473d464",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-FSR02-5",
+      "content_hash": "df38d640dd481515bba5f8519368bd51be7ba36cd3529fca98f38bf2a22a90ff",
+      "source": "URA-ASSETS.jsonl",
+      "asset_type": "claim",
+      "class": "E_LIVE_CALCULATION_PATH_NOT_IDENTIFIED"
+    },
+    {
+      "id": "URA-X05-20261227-1",
+      "content_hash": "29bc33cc367ba83a73115bfab0468432f70931cc03b00b5105d1b6300bba4a78",
+      "source": "experiments/x05-dependency-peeking-20261227/asset-delta.jsonl",
+      "source_blob": "d8f43eea5cb3cd69e6d33a2317501a1f4c59b544",
+      "source_result_commit": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X05-20261227-2",
+      "content_hash": "295571698c315df1494468ce0715f0ed999903120a1ba69eddca19bb1468ab3b",
+      "source": "experiments/x05-actual-development-description-20261227/asset-delta.jsonl",
+      "source_blob": "a7f2c7137cd4fec2d48b1ea2c894b71e26cebfed",
+      "source_result_commit": "90747bfb745eef143cfc57d68590fc837eadc46c",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06A-20261227-1",
+      "content_hash": "86886be4b4318e9f76310c4abb3dca8fc05fc74a16072d5ff175466af6cecfb6",
+      "source": "experiments/x06a-parallel-20261227/asset-delta.jsonl",
+      "source_blob": "159a9ae1d2369b3619fc20a2d42898f007c7a5e0",
+      "source_result_commit": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X01A-20261227-1",
+      "content_hash": "83bf1c350443e9ac1bf958446fcfa515254f08bb67c80499b864ec8c77d5f5b4",
+      "source": "experiments/x01a-parallel-20261227/asset-delta.jsonl",
+      "source_blob": "dc28586c45853f4f8b65b148e8965e986babb1ea",
+      "source_result_commit": "db5f099100f64c3c6f0ba46ba906974a898d4cd4",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06A-EVAL-20261227-1",
+      "content_hash": "cd16a9554494f20b7b80226d188ac9b91b84e002a9fd723b4d81c00aa41a665a",
+      "source": "experiments/x06a-evaluation-audit-20261227/asset-delta.jsonl",
+      "source_blob": "9b67a2d16aa09d1ffaffeab6bc081812bf02fd62",
+      "source_result_commit": "ef39abad2e6a126b5d5411dc743d26541ff0d182",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02-SCOPE-20261227-1",
+      "content_hash": "9685a450f48fe3e4b22f5d0eb5c4bac9baaaf096379e6040ca795904cb0e5329",
+      "source": "experiments/x02-conditional-scope-20261227/asset-delta.jsonl",
+      "source_blob": "835ac5e1c68cbe0eca2f79648ccc107132bfeadb",
+      "source_result_commit": "fc420128527d22621cfe23fb041cebd69f3621b3",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-KNOWLEDGE-20261227-1",
+      "content_hash": "6c2ce76cf20d32252ba18f11e83b406e20a30da6f69d36f020dc352ce6f3f9d5",
+      "source": "experiments/x06-knowledge-scale-prior-20261227/asset-delta.jsonl",
+      "source_blob": "6455a89efff06b88ef4d0ce1e69570c86f2b2c3a",
+      "source_result_commit": "697fff4d867e167dcf630073eb46754393703b39",
+      "asset_type": "experiment_result",
+      "class": "B_SEALED_FAMILY_REUSE",
+      "observed_path": "knowledge_scale_prior sealed family and prior fixed experimental result"
+    },
+    {
+      "id": "URA-X06B-INTERACTION-20261227-1",
+      "content_hash": "f137ff9059e0d89f0dc25d00a9186003ce367afe1f91ead43843d864b8ce4e21",
+      "source": "experiments/x06b-generator-evaluation-interaction-20261227/asset-delta.jsonl",
+      "source_blob": "bcd78ad7240a02fc5b741558ca04e191d3e05598",
+      "source_result_commit": "71f3ba1fd27255c041346a9099910964f8199edf",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02A-STATE-20261227-1",
+      "content_hash": "bdba92a64a2d385fa050aa31e79cfa9e1599159655b7493d03e9272aa3012b78",
+      "source": "experiments/x02a-state-measurement-20261227/asset-delta.jsonl",
+      "source_blob": "bf60041ff3f2d1dafcedd8fa512214054175c9de",
+      "source_result_commit": "b1f787af455b5757c6d0f14a1783153fb747eab3",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02-SR01-TRANSFER-20261227-1",
+      "content_hash": "1be38aee73f72c8e871eccc900d5bdf1b070b898e5dae137c3d30b6f1960367d",
+      "source": "experiments/x02-sr01-exploratory-transfer-20261227/asset-delta.jsonl",
+      "source_blob": "942e4eecc9bc29731eaf91ad1fccdcf80796e901",
+      "source_result_commit": "e1e56d35556a34a4d85fb81e64dd900f40e7c91d",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SR02-TRANSFER-20261227-1",
+      "content_hash": "ea309d6d18b4e609c8dc82f0e3e8489037ab7ab3cb8d1f5b5a3ab2a9c5bdc492",
+      "source": "experiments/x06-sr02-exploratory-transfer-20261227/asset-delta.jsonl",
+      "source_blob": "6e325f423ec9d496f718be657828fd2a7a9ae8bd",
+      "source_result_commit": "e4f0d576efddec55c43bd33af2ff8946e6060b28",
+      "asset_type": "experiment_result",
+      "class": "A_ID_AND_HASH_BOUND_COMPUTE",
+      "observed_path": "catalog_feedback_protocol.py SOURCE exact asset ID/content_hash, catalog mature feedback prior/floor/reset and matured labels affect proposals; fixed synthetic engineering only"
+    },
+    {
+      "id": "URA-X06-SR03-TRANSFER-20261227-1",
+      "content_hash": "37e4eb3609f9c76dc5f61c0d06b221a56362cc736a8cecce2c1c8f42a0bb5b58",
+      "source": "experiments/x06-sr03-exploratory-transfer-20261227/asset-delta.jsonl",
+      "source_blob": "366e45340488abc89d565e6bbd268e9792661ec6",
+      "source_result_commit": "9a8c38048013edb9254bcf777458e05894c934a9",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-RANDOM-AUDIT-20261227-1",
+      "content_hash": "eb458c7566b37ef8bd1e8b5d3a12dd07c3578c58f4cc6eaacf0b130f56acba89",
+      "source": "experiments/x06-random-audit-20261227/asset-delta.jsonl",
+      "source_blob": "6867cf0b25aac8caf878ab21cb0f4e72c203b733",
+      "source_result_commit": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02-ECB-CLOCK-20261227-1",
+      "content_hash": "563a18be713e6faffcebb2043535bd8eab2393f22dd93b77969ecd158d46d1f2",
+      "source": "experiments/x02-ecb-clock-description-20261227/asset-delta.jsonl",
+      "source_blob": "236ebc55596865448df76900f63987fae50acbf6",
+      "source_result_commit": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02-ECB-NUMERAIRE-20261227-1",
+      "content_hash": "6e2ebd5f62f455f62f5fd5404c55616da96b5dba358c97e85daad5eaa469426b",
+      "source": "experiments/x02-ecb-numeraire-description-20261227/asset-delta.jsonl",
+      "source_blob": "e3be28d5658b1cda09f7ec5359f7f3c896281d29",
+      "source_result_commit": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02B-HISTORICAL-RUN-CONTINUITY-20261227-1",
+      "content_hash": "357c79ef8c037b30baedae8b35436aed470463a0bba8e8a1a9d0f0570d929537",
+      "source": "experiments/x02b-historical-run-continuity-20261227/asset-delta.jsonl",
+      "source_blob": "284293da6af5c1e6755276c87fa34e6241774bf0",
+      "source_result_commit": "5e3f569ecadb5b6d8adbc0f13014f51971ff3b58",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02C-RV-SAMPLING-SENSITIVITY-20261227-1",
+      "content_hash": "867d0358c495e3b602049787ddc4044aa5538348c97b181a7bd51849878034e3",
+      "source": "experiments/x02c-rv-sampling-sensitivity-20261227/asset-delta.jsonl",
+      "source_blob": "0cd12c22801a45f109d5b9268a28c92714409937",
+      "source_result_commit": "54c170213e979b84fb6135f28b2736e2f1e61fb1",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X07A-REAL-REAL-FIDELITY-20261227-1",
+      "content_hash": "d80e0d85e0d845146c8b8464832bba11a4484974a76e08f9f6b08b631bcbb6a8",
+      "source": "experiments/x07a-real-real-fidelity-20261227/asset-delta.jsonl",
+      "source_blob": "a526073e26dd180ce0b643032859c0305af843c8",
+      "source_result_commit": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X07B-REFERENCE-DONOR-SELECTION-20261227-1",
+      "content_hash": "2ec449491b05a418ec5218ab7b84ea5c4b017659d35ce205a9af68f1b152acf1",
+      "source": "experiments/x07b-reference-donor-selection-20261227/asset-delta.jsonl",
+      "source_blob": "c92070bb7a8bc2f1f3b1372e5fcc3d75e95c37f7",
+      "source_result_commit": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+      "asset_type": "experiment_result",
+      "class": "B_SEALED_FAMILY_REUSE",
+      "observed_path": "reference_donor sealed family; historical fixed receipt; post3 admission pending only"
+    },
+    {
+      "id": "URA-X06C-ACTIVE-MECHANISM-PROBE-20261227-1",
+      "content_hash": "2659732e1e5b75ab0b739ab2bf02bf0cb2e792e2e7f7b676db27dcd28da729ae",
+      "source": "experiments/x06c-active-mechanism-probes-20261227/asset-delta.jsonl",
+      "source_blob": "ac28d14fdbad3b361f715878c62a89c4a7be1705",
+      "source_result_commit": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+      "asset_type": "experiment_result",
+      "class": "B_SEALED_FAMILY_REUSE",
+      "observed_path": "active_probe sealed family; historical fixed receipt; post3 admission pending only"
+    },
+    {
+      "id": "URA-X06D-EXPOSED-REFERENCE-CANDIDATE-SCREEN-20261227-1",
+      "content_hash": "64a11ac131c3c5dd49a207bd27546af88ed297a0a3dc38b08d6e6cd62a6edf93",
+      "source": "experiments/x06d-exposed-reference-candidate-screen-20261227/asset-delta.jsonl",
+      "source_blob": "e2e908e5d1990f243e9ec193c291ce81e4039d5b",
+      "source_result_commit": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SYNTHETIC-TYPED-FAST-NATIVE-LOOP-20261227-1",
+      "content_hash": "2ab7b178c225a49adfa7b4130a2a3b5e04515fc0335ff286f658a8cbd1e6274b",
+      "source": "experiments/x06-synthetic-typed-fast-native-loop-20261227/asset-delta.jsonl",
+      "source_blob": "c0e786b5bb3ea0c2aaed91af07b92fc8c0c27177",
+      "source_result_commit": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SYNTHETIC-PRESSURE-RANK-WORKER-20261227-1",
+      "content_hash": "4bcebfd08cf524c38daabafdec73ef88abef73fc26a14fcd5eeb45a5dc330bac",
+      "source": "experiments/x06-synthetic-pressure-rank-worker-20261227/asset-delta.jsonl",
+      "source_blob": "6c0a1222740c50fe26040ffb5f7a89753d802cda",
+      "source_result_commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+      "asset_type": "experiment_result",
+      "class": "B_SEALED_FAMILY_REUSE",
+      "observed_path": "typed_rank fixed prepare and native child protocol/receipts"
+    },
+    {
+      "id": "URA-X06E-CONDITIONAL-COMBINATION-20261227-1",
+      "content_hash": "0738d51b393f14aa69820db390ee38fe24d3b48b9a8b21b2fcb6e9787e470415",
+      "source": "experiments/x06e-conditional-combination-20261227/asset-delta.jsonl",
+      "source_blob": "ec055e2b13b5268705409bf98f61205af29f90e4",
+      "source_result_commit": "585e0065685f9a7eec30d5416da264c787a3805f",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SYNTHETIC-PRESSURE-RANK-BATCH16-20261227-1",
+      "content_hash": "1858374cfe3c1b6bd4dfc585e6e727bb0c99c9257b8987f31f5a1e44a082556c",
+      "source": "experiments/x06-synthetic-pressure-rank-batch16-20261227/asset-delta.jsonl",
+      "source_blob": "1ae7d8bf5d5ffc3a041de99730ae648a1d27281a",
+      "source_result_commit": "aa210ee22d018bae69c1175f102f02fd586353c7",
+      "asset_type": "experiment_result",
+      "class": "B_SEALED_FAMILY_REUSE",
+      "observed_path": "typed_rank_batch fixed slot protocol/receipts"
+    },
+    {
+      "id": "URA-X06F-BOUNDED-EVENT-MEMORY-20261227-1",
+      "content_hash": "5db58e0fdd36bb1643e73a380ce743c0d0af68dbe25e6de4dc9021e8c6375948",
+      "source": "experiments/x06f-bounded-event-memory-20261227/asset-delta.jsonl",
+      "source_blob": "d5ea6b20b61401b19cbee2df1c563e059dd5cc2d",
+      "source_result_commit": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X08A-RECORDED-SCENARIO-BUDGET-20261227-1",
+      "content_hash": "370be84e120140f0aa2256c2a26830020c9342241cd31e6ea85066b2dc311afa",
+      "source": "experiments/x08a-scenario-budget-replay-20261227/asset-delta.jsonl",
+      "source_blob": "36cdb64f4552db094c78b99fca1e5ff642335e40",
+      "source_result_commit": "27593ad9e82722a4e60ef77495c90df6fb596197",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X02-US-CMT-CURVE-DESCRIPTION-20261227-1",
+      "content_hash": "94fbc340f46c516f69d85777042fa33e9e5bfc91239a3ee2b795dd966324ba3f",
+      "source": "experiments/x02-us-cmt-curve-description-20261227/asset-delta.jsonl",
+      "source_blob": "9c2b4b6383e0d6b8e4693ea35f98e1f0c284fd1d",
+      "source_result_commit": "c6c08f7497ad746342cd9375ab785a34903fd783",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SR04-TRANSFER-20261227-1",
+      "content_hash": "ed5c3aee89d406ddf21f0012c8ce422d39e1983cb9bdfeaeed88b03d08062fcb",
+      "source": "experiments/x06-sr04-economic-friction-20261227/asset-delta.jsonl",
+      "source_blob": "74d3ac5b19ec655252e4a57a38c21d3a10259eaa",
+      "source_result_commit": "c7057eb111f65b75a5287db6e00d41c5256acd65",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SR04-X06F-TARGET-MOVEMENT-20261227-1",
+      "content_hash": "8ad7ff24bd583ee9dc44163b074483978211d152de1af7ca6749e02950dee28c",
+      "source": "experiments/x06-sr04-x06f-target-movement-20261227/asset-delta.jsonl",
+      "source_blob": "abfd4ce44453cf4d4d6365a58433975ebb843e8e",
+      "source_result_commit": "9e43e4377bd0abba014bca2d24c5dac4feb2a0cc",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SR05-CREDIT-TEAM-TRANSFER-20261227-1",
+      "content_hash": "6a8603accad1d6c9f3b15cb697fe5e819b8c5cda78eb2df49164b285f421de56",
+      "source": "experiments/x06-sr05-credit-team-20261227/asset-delta.jsonl",
+      "source_blob": "cd6907b24735080ef8a9098f13fb746e9fa5fd41",
+      "source_result_commit": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-SR06-BOUNDED-POPULATION-TRANSFER-20261227-1",
+      "content_hash": "938fa4b6284d7fe56c65eacc1420813eaf4e656d05afadde3b05cf3b3ce10464",
+      "source": "experiments/x06-sr06-bounded-population-20261227/asset-delta.jsonl",
+      "source_blob": "dde861a32abab190232215f318d32c6baf64c628",
+      "source_result_commit": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06-AE01-DORMANCY-FORGETTING-TRANSFER-20261227-1",
+      "content_hash": "cfc642838e9877e8ad3fee6f3888d347cdb93365221498db057356084a1eabfb",
+      "source": "experiments/x06-ae01-dormancy-forgetting-20261227/asset-delta.jsonl",
+      "source_blob": "8fbc337b30e297f6f18fe94c48ec45922732aa98",
+      "source_result_commit": "c60635ce1d5bc8aecfef78d3e4c086baa15b1418",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1",
+      "content_hash": "db211534b2b90f6b996d456c44a6da816bf543583874f296cfe0956da633288d",
+      "source": "experiments/x06g-relative-reference-allocation-20261227/asset-delta.jsonl",
+      "source_blob": "3e0bb8527e5db7c79911e7f2951eb13c7d39359d",
+      "source_result_commit": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "URA-X01C-R1-PHYSICAL-INVENTORY-LAG-20261227-1",
+      "content_hash": "352e0b1831bc44ae3810862a144b60accc5f00ef5d3525fb83b966c82b70273e",
+      "source": "experiments/x01c-r1-physical-inventory-lag-20261227/asset-delta.jsonl",
+      "source_blob": "d0ef740fb1f9c1a0fb5f5baec2ea99b736355979",
+      "source_result_commit": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+      "asset_type": "experiment_result",
+      "class": "D_LOCAL_RESULT_OR_COUNTEREXAMPLE"
+    }
+  ]
+}
