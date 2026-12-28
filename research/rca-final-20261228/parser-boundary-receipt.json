@@ -1,0 +1,105 @@
+{
+  "status": "PASS_SCOPED_PARSER_BOUNDARY_OBSERVATION",
+  "scope": "Actual synthetic isolated existing Faber candidate; no actual production deployment or ordinary candidate scoring",
+  "source": {
+    "fixed_commit": "c2abe4f69da12073f94cba79f0085afb3b3838a0",
+    "source_pins_blob": "6062033c17e4a47fbfc9fc7f6c52df7c18e1286f",
+    "script_sha256": "3459dcbb8da15ebdaf776479b9375914b44bb78f5c38f37622218688e0d539ba",
+    "script_length": 9523,
+    "root_reconstruction": "Reconstructed once from operator's exact template plus fixed candidate_map; SHA256 equals tool operator's actual executed script; no rerun"
+  },
+  "execution": {
+    "host": "ordinary original WSL UID1000, isolated candidate",
+    "exit_code": 0,
+    "wall_seconds": 2.904273536,
+    "executions": 1,
+    "stdout_observed": {
+      "actual_orders": 0,
+      "checks": [
+        {
+          "bytes": 12734,
+          "name": "ordinary_fixed_one_sleeve_shape",
+          "payload_sha256": "0b75a242f24dff6af2339c0f896c494ea64f7f3a15b19c0224c5c3b4d3bf8989",
+          "status": "ACCEPTED_VirtualSpec"
+        },
+        {
+          "bytes": 13104,
+          "name": "fixed_virtual_shape_plus_monthly_portfolio",
+          "payload_sha256": "5fcf62c0f35887bf9104577116d729cb7febc0a70b9af0df3f37594e918756a8",
+          "status": "VIRTUAL_CONTROL_INPUT_MISMATCH"
+        },
+        {
+          "bytes": 694,
+          "name": "ordinary_fixed_typed_prepare_shape",
+          "payload_sha256": "64ea87b969f88091bd186962d881f4a025fda04ec1ce2139d50745e7f217586d",
+          "status": "ACCEPTED_TypedRankSpec"
+        },
+        {
+          "bytes": 1064,
+          "name": "fixed_typed_shape_plus_monthly_portfolio",
+          "payload_sha256": "69213174a4d67f9d3465f04c34aa5ebec7f2e5973b0b0992074f6e737ae0b02a",
+          "status": "TYPED_RANK_SPEC_MISMATCH"
+        }
+      ],
+      "native_calls": 0,
+      "production_install": false,
+      "scoring_calls": 0,
+      "source_files_verified_before_after": 70,
+      "status": "PASS_SCOPED_PARSE_ONLY",
+      "task_db_opens": 0,
+      "worker_runs": 0
+    },
+    "stdout_custody": "Tool operator actually observed one stdout JSON; recorded here as reported parsed values, not claiming persisted original stdout; no rerun"
+  },
+  "limits": [
+    "This compares exact fixed artificial one-sleeve and typed prepare controls to direct additional portfolio fields; no changes to native parser or formal grammar.",
+    "Failure is representation/admission before scoring, not evidence that conditional evaluation killed a profitable candidate.",
+    "No market data, no ordinary production deployment/eligibility, no historical rescore, actual orders or fees."
+  ],
+  "independent_static_verification": {
+    "source_branch": "f05967494703cab25963489deeeb1a3cf7c43758",
+    "source_prefix": "research/parallel-20261227/ura35-reference-compatibility/recovered-0.5.14-source/src/df_fr_runtime/",
+    "files": [
+      {
+        "path": "typed_rank_generator.py",
+        "blob": "6566da73b3bbc6767d3582031bdfad538faeac67",
+        "sha256": "6f407641fe2fb2108a8ee7e3dc4abb977dd82281f7dd0ac212a798e4fef734ed",
+        "equal_candidate_map": true
+      },
+      {
+        "path": "typed_rank_compute.py",
+        "blob": "eb9e28947632ba9d84b31503c18db01a37286c65",
+        "sha256": "7ff5443d7c628fc6e39b5a748e1d4d2698a3a53bfbe7f83630ab845357569878",
+        "equal_candidate_map": true
+      },
+      {
+        "path": "registry.py",
+        "blob": "8960008e7e7b84af394df90437c9ae1d2148578c",
+        "sha256": "8049239f8536d6ba901a798a2ee51c9ff24154e2fb094c2f2e41960b6d9089bd",
+        "equal_candidate_map": true
+      },
+      {
+        "path": "match_fixture.py",
+        "blob": "e2ed6dc3d024007c5e7219f1de1c90f9985742f0",
+        "sha256": "d2843efc33ae724878c4e6ff377dcbdafa5fef7c530c489f63b0b00df5166ac5",
+        "equal_candidate_map": true
+      },
+      {
+        "path": "virtual_contract.py",
+        "blob": "9273abeac007bf59aa13cb75f059b72d1410710c",
+        "sha256": "e3da2dc0abf960c4dd600f93bbecf49a5b2264909b4118bc1314a1c43e6a751f",
+        "equal_candidate_map": true
+      },
+      {
+        "path": "typed_rank_contract.py",
+        "blob": "8a69d9435b9cca313da8124d1bfcb6f7fc5001e8",
+        "sha256": "8e3400b1da165da973e1484edb79cac87fa8112c0f1619a77c6f9eafeef06baa",
+        "equal_candidate_map": true
+      }
+    ],
+    "virtual_branch": "canonical(o['inputs'])!=canonical(expected) or o['input_sha256']!=digest(expected)",
+    "typed_branch": "o==obj(role,control,par,panel,nom)",
+    "conclusion": "Structured extra fields reject at parse, before any financial evaluation. Existing core files in candidate byte-equal prior source; current installation not independently replaced.",
+    "no_second_execution": true
+  }
+}
