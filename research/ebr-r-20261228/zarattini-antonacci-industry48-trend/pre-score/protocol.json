@@ -1,0 +1,46 @@
+{
+  "status": "PRE_SOURCE_ACQUISITION_AND_SCORE_FREEZE",
+  "study": "Zarattini and Antonacci 2025 industry daily absolute trend/risk-budget mechanism, scoped author portfolio-layer replication",
+  "paper": {
+    "primary": "https://cmtassociation.org/wp-content/uploads/2025/09/2025-Dow-Winner-A-Century-of-Profitable-Trends.pdf",
+    "scope": "Eq3–12 only, industry full 48 sleeve daily portfolio. Author Table1 IRR18.2% etc descriptive cited not calibration target. Author original code/data vintage/ETF/vendor unavailable; ETF, regression inference and exact authors' fills not reproduced. 1.4 range factor calibrated using later OHLC by authors, not an ex ante 1926 fact."
+  },
+  "sources": {
+    "archive": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library_202412_archive.html",
+    "industry_daily_zip": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/ftp_202412/48_Industry_Portfolios_daily_CSV.zip",
+    "industry_acquisition": "One direct official bounded GET only after source freeze, no retry/redirect/bypass. Durable receipt and exact ZIP/member SHA; fail before score on bad input.",
+    "rf_daily_existing_sha256": "2ea687afb4b1b8f75c67bcb8b414a6bc5510e42d36b8671335b0fced2ae3b985",
+    "rf_member_sha256": "405edd66965f6a70d4956091fc37787faad85e86597c76ecad4bfb607253a05d",
+    "rf_bytes": 179691,
+    "rf_metadata_only": "Actual original private file CRC and 25710 unique chronological sessions July1 1926–Mar28 2024 verified with date field only. RF and Mkt-RF convert native percent/100, total market=RF+Mkt-RF; no RF reGET.",
+    "header_identity": "Exact48 labels verified against existing same-vintage GK monthly source SHA2c4117d02543f66882ce3abd7f83cf07f44a4ec77caf2701b8b6d4662df117cd, header only, no return field interpretation. Official48 uses combined Comps, not 49 split Hardw/Softw.",
+    "license": "Academic noncommercial summary only; exact source files private original WSL. No raw output, model ingestion, Library transfer or redistribution. First publication/revisions unknown."
+  },
+  "calendar": {
+    "input_sessions": 25710,
+    "from": 19260701,
+    "to": 20240328,
+    "require_exact_same_sorted_calendar_two_sources": true,
+    "warmup_sessions": 41,
+    "warmup_last_date": 19260819,
+    "first_scoring_date": 19260820,
+    "scheduled_eval_sessions": 25669,
+    "missing": "No sentinel converted to return zero. A missing inactive industry resets price/EMA/rolling state; rewarm41 consecutive valid observations. Held missing return in either independent arm marks that arm permanently HOLD, no partial return aggregate or reset/splicing; full strategy HOLD if trend held missing, market/cash unaffected if source lawful. Signal diagnostics may remain full calendar and are not valid account PnL after HOLD. Known -100% return allowed as loss; post-return signal resets and rewarms."
+  },
+  "signals": {
+    "price": "Synthetic total-return index baseline1 before first valid observation of each segment; multiply by 1+r, not actual price. EMA simple recursive alpha2/(n+1), seed first observed segment close, price delta initial previous index1; actual author initialization unknown.",
+    "upper": "min Donchian20 close high and EMA20 + 2.8×20-session mean absolute price-index change; current close >= previous close's band initiates long only after 41 observations and positive sigma14.",
+    "lower": "max Donchian40 close low and EMA40−2.8×40-session mean absolute price-index change. Existing trailing evaluated against current close using previously known trailing (strict <, equality holds); after close upward-only max(previous trailing,current lower), applies to next day. On entry initialize current lower. Eq12 equation t vs text t+1 ambiguity resolved causally, no same-day exit/reentry. Ineligible zero/nonfinite sigma no new risk/clear local trend state.",
+    "weights": "Eligibility uses current close information for NEXT session only: 41 observed consecutive returns, sigma sample ddof1 of 14 returns >0. N counts every eligible industry including inactive. 0.015/N/sigma for long trend; zero inactive; proportionally scale gross sum>2 exactly cap≤2. No real leverage, account or borrow authority. No search/tuning or alternative parameters."
+  },
+  "accounting": {
+    "timing": "Target calculated after close t held for next close-to-close return t+1; same close rebalance proxy assumes no actual executable publication/timing proof. Fixed first scored entry assumes cash; first L1 charged; no terminal liquidation.",
+    "cash_and_funding": "Risky gross = sum held weights×observed returns + signed cash (1−sum w)×same session FF3 daily RF; positive cash earns RF, negative cash pays same RF per paper assumption, actual financing unavailable. Drift risky w*(1+r)/(1+gross) and signed cash similarly; assert conservation1. Cost assumed 0/5/10/25bp per gross target-drift L1 (risk assets only), multiply wealth (1+gross)*(1−cost×L1), no actual fills/spreads/taxes/impact.",
+    "comparators": "Static market full FF market and cash RF, daily equal among prior-close eligible all industries (not trend selected), full investment where eligible, cash otherwise. Same target cost convention. No market/RF missing allowed; if equal held missing, equal HOLD rather than hindsight remove."
+  },
+  "metrics": "CAGR actual calendar years, 252 nominal daily annualization of return vol and excess Sharpe, max daily-close drawdown, worst daily total, mean/max gross exposure, signed cash/borrow days, target drift L1/year, eligible and active coverage counts, cap days, signal entries/exits. 252 convention despite early historical Saturdays; not exact paper metric convention. Aggregate only no daily paths. Paper gross statistics not used to choose results.",
+  "runtime": "Existing isolated NumPy2.3.5; no new dependencies/production runtime modifications.",
+  "scope": "Exposed historical later-vintage method, not independent OOS, actual strategy qualification, actual costs or trading. No external accounts or funds. One actual run after fixed source and controls only.",
+  "source_sha256": "76716fe61c73cacf16af0e2c458f790dc7d14d2fbd05e0c369bfe5b1f6fe7be6",
+  "synthetic_test_sha256": "3d35a3cba2c56d7abad785a6e8a7ecbe096304eb7ab587b5171bfa9778320f5f"
+}
