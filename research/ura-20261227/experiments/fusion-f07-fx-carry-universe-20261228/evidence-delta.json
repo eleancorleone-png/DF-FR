@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "MATERIAL_ATTENUATION_SUPPORTED_SCOPED_DESCRIPTIVE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "F07-FX-CARRY-COST-UNIVERSE",
+  "base_assets": [
+    "URA-FUSION-F06-EVENT-TIMING-20261228-1"
+  ],
+  "new_asset_id": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+  "new_source_result_ref": "git:blob:ab7c20e67473be9159f05e6252f4b34c8770c0a6",
+  "raw_result_sha256": "277528f97947ceddafaf3db4d6d170fb2e091edaa606bf13f8fbed6c40a8aff4",
+  "result_commit": "633e58ce54ab350e0b09aa52a7e04631fb3d9978",
+  "disposition": "F07新货币远期融资carry外部成熟组合正对照，Della Corte/Riddiough 2026 author公开学术源毛/净各一次GET、六投资域609日期含首月空值/608完整月，3648成对行，作者按前一营业日信号排名、五组合，净按估计实际quoted spread25%有效成本。单位未知保留raw arithmetic和无量纲比率；非实盘资金NAV、不加wrapper费用、不重构币种。固定主1990–2019 360月All净原单位.079269、G10 .046606（CI .010714~.082224皆正），All−G10净.032663 CI[.002307,.064160]，衰减41.2051%超过预定25%且区间下界正，MATERIAL_ATTENUATION_SUPPORTED_SCOPED_DESCRIPTIVE；毛域差 .037146，额外费用域差 .004483，毛机制差为主。All/G10净保留90.56/92.50%，风险不等价。全608月衰减23.504%且CI跨0不支持；post2008 213月54.788%支持，不推广为永久规律、不后验挑窗。G10作者净均值三个固定窗CI正，但非DF-FR生成/独立OOS/ESA资格。独立96343检查零超容差，全部日期和精确Decimal/Fraction经济与block CI、残差校验通过。RCA独立确认研究原生经济单位/CAR excess/已扣费用合同未错误传入总收益经济核；未来复用元数据保持证据范围、不额外构建适配器。",
+  "retained_gaps": [
+    "作者公开学术研究衍生组合，未证明原始单位、首次发布时间、真实逐币合约/权重/实际交易、市场容量和借贷抵押费用，原始源私有不分发。",
+    "作者净估计spread≠实际费用；all/G10域风险、成员、规模不等价，域对照非因果，不能宣称实际资金NAV、绝对bp收益或自动资格。",
+    "完整候选底层生成重构尚缺数据；保留外部经济正对照，独立计算非独立样本外，非实盘授权；不改PRD/冻结/资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:d94fe94f93883119db242a8d0f04e540d6fb3f79",
+  "new_asset_content_hash": "2a39391603d337ca211a0f9c34d2c2347ffa1b7b43b954796572289f4107d6a3"
+}
