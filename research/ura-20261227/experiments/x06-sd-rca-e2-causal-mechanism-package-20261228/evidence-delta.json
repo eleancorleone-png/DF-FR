@@ -1,0 +1,34 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NO_IDENTIFIABLE_OPPORTUNITY_SCOPED_SYNTHETIC",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "freeze_commit": "418d03b80263b2f85fb54cd8a4b4b408f5f80ac5",
+  "experiment_id": "X06",
+  "base_assets": [
+    "URA-R12-1",
+    "URA-ER07-1",
+    "URA-BSR07-3",
+    "URA-MSC05-1"
+  ],
+  "new_asset_id": "URA-X06-SD-RCA-E2-20261228-1",
+  "new_source_result_ref": "git:blob:98d7dd8760dea3d1be166c69b904e1942bc1d4b9",
+  "raw_result_sha256": "b27319f9acd211cc34e7465af8a12fedd5ada0634a5bf2a906c28ce81954af4d",
+  "new_evidence_role": "synthetic_causal_mechanism_package_no_identifiable_opportunity_research_only",
+  "result_commit": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+  "disposition": "SD-RCA E2一次实际隔离合成2×2：192准备、9216 proposals、3630开发账本(上限18432)、384锁后96验证块、768单元+768共用对照验证账本、256同价反转观察配对检查，52.826s wall/52.216s CPU/116776KiB RSS。漏斗2882结构重复、17拒、6317接受=4118行为重复+384非动态+1815评分，G1共4研究开发eligible(G0为0)，G0/G1跨槽不同接受AST661/793。事前主判NO_IDENTIFIABLE_OPPORTUNITY：ALIGNED可见因果oracle worst-two仅8/32正、均−1.41935bp，低于16/32且均值非正；latent 24/32正、+1.24337bp但决策端不可得，不可交易。ALIGNED G0 E0/E1现金，G1同选3非现金(2负1正)，均+0.128275bp，V11−V00区间跨零且下界−0.11038125bp<10bp；WRONG_OBS G1一非现金负、NULL四格全现金。各世界E差和交互均零，非普遍等效。ALIGNED 64配对段只读复算：可见毛5.303125bp/fee4.74754bp/spread0.23734bp/净0.31824bp，latent毛6.921875bp/fee3.55754bp/spread0.17781bp/净3.18652bp；差为毛亏损与额外费/价差合成，非独立worst毛/成本极值。代理6377/7296上一bar与潜在标签一致仍未形成实质机会。 独立冷席报告77固定文件/70分片/4包/290原件与61952项核验零差、18区间独立复算、384锁及192 E0/E1同提名；本次未重跑原引擎/DGP。",
+  "retained_gaps": [
+    "G1为合成wick可知特征替换冗余body+4模板的联合变更；并未单独识别特征、模板、生成器或评价器机制效应。固定120bar人工DGP且O=prevC、非补充深度、固定费/价差、收盘标记含残余仓位，非实际执行收益。",
+    "观察只在逻辑bar结束后可得，上一bar信号下一bar收盘执行、未知不当低态；条件覆盖缺失回退并标记，不改原共同资格。手工预控制通过不等于实际市场钟或真实状态识别。",
+    "latent仅作为独立诊断且不可在决策端获得；可见oracle不满足事前机会判据，不能据此归因策略生成失灵、证明不存在真实优势或换正式运行政策。少数eligible和全部E同选使评价增量无法识别，NULL现金不代表普遍FDR。",
+    "成本归因仅已保存的64同段配对结果；并非各自不同极值的因果分解。资源按相同提案槽但实际账本调用/CPU不同，不宣称严格计算等预算。",
+    "无真实市场、冻结样本、真实订单、native执行及费用、无ESA、正式资格变动或安装替换；不重跑主、不调DGP。独立冷席对公开固定证据报告PASS_SCOPED，本资产仅保留结论NO_IDENTIFIABLE_OPPORTUNITY；独立审查不等于物理原机/私有资源测量复验。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "Independent cold review reported PASS_SCOPED evidence on actual fixed public 93a3799416da71ef0f27787c338bd35d6791d5d2: 77 fixed files/70 parts/4 packs/290 originals exact, 61952 exact checks zero difference, all 18 bootstrap intervals independently replicated, 384 locks and 192 matching E0/E1 nominations. Standalone cold-review document not yet pinned at transfer time; these are review findings reported to project lead, not new primary results. No original engine/DGP rerun; private machine resource observation remains author-side. Scientific NO_IDENTIFIABLE_OPPORTUNITY unchanged.",
+  "new_asset_content_hash": "4c3231319b79ec3d0a55a7d7c2b976d0a7c7cee7ae4ad56595dde72bd499305d"
+}

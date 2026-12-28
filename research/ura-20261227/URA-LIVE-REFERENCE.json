@@ -261,6 +261,13 @@
       "evidence_file": "experiments/x06-sd-rca-e1-parent-objective-20261228/evidence-delta.json",
       "evidence_sha256": "60c884689916be96380da98f4cd7012741886f6d1a81112513123d2629bc5da8",
       "result_commit": "2a28b84c7ad141adb4b03706927e2825aff963c0"
+    },
+    {
+      "asset_file": "experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/asset-delta.jsonl",
+      "asset_sha256": "2b4665f0263bc0fffdc622cf981a00b5df42fb9e0dee5d0dc6e8046441da0311",
+      "evidence_file": "experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/evidence-delta.json",
+      "evidence_sha256": "4267abf5c9ccfb79ffa6c81b62da4078d47dad738969db5bfe1b658fbbaee5e8",
+      "result_commit": "93a3799416da71ef0f27787c338bd35d6791d5d2"
     }
   ],
   "limits": [
