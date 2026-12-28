@@ -1,0 +1,32 @@
+{
+  "status": "ACTUAL_INTERNATIONAL_FACTOR_DESCRIPTIVE",
+  "freeze_commit": "7bcbcc23c673f03d71379096cb5d303947cfd36a",
+  "preregistered_fixed_readback": "2/2 source/protocol exact before control/main",
+  "actual_control": {
+    "checks": 3,
+    "real_gets": 0,
+    "exit": 0
+  },
+  "main": {
+    "runs": 1,
+    "exit": 0,
+    "source_gets": 6,
+    "all_metadata_matched": true,
+    "all_http_200": true,
+    "resource": {
+      "cpu_sec": 0.594746658,
+      "rss_kib": 21888,
+      "wall_sec": 35.98882592400014
+    },
+    "result_capture": "Executor JSON line retained, normalized trailing LF",
+    "source_custody": "Only local process memory due read-only environment. No ZIP/member bytes persisted; no external transfer or raw rows. Hashes in result are author's actual calculation receipts, not independently rehashed. Do not reacquire."
+  },
+  "audit": {
+    "checks": 332,
+    "bad": [],
+    "runtime": "V8 in-memory arithmetic",
+    "scope": "6 source metadata counts/date counts/hash format; both windows arm/pair counts, mean/variance mixture identity, interval ordering, sign/joint-loss Fréchet bounds; not rehash source nor recalc correlations or block bootstrap from original month sequence.",
+    "source": "audit.cjs is file-read wrapper of actual body, not separately executed CLI"
+  },
+  "known_difference": "All actual WML monthly headers start 199011 rather than official method page 199012; selected 2000–19 unchanged, all six last month 202610. All header units unspecified; native scale only."
+}
