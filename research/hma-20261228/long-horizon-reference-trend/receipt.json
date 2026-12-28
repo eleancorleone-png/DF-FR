@@ -1,0 +1,32 @@
+{
+  "status": "ACTUAL_RETROSPECTIVE_REFERENCE_TREND_DESCRIPTION_NO_RELIABLE_GAIN",
+  "pre_run": {
+    "source_sha256": "f499ce74968851653e0d2094d8201cc557c91d6e94a7afe5da3988ff12a92c6b",
+    "protocol_sha256": "00106ec945b6bde8528d41f0ebf0da592a72fe3f9b5db9013a78ea1dc45d73b5",
+    "binding": "Source/protocol exact hashes computed in Windows without opening any source observations and sent to root before actual control; then exclusive local 0700 directory created and files fixed/readback prior to run. Git publication post-result; not independent OOS custody or pre-run Git preregistration."
+  },
+  "actual_control": {
+    "checks": 6,
+    "raw_reads": 0
+  },
+  "actual_main": {
+    "runs": 1,
+    "exit": 0,
+    "resource": {
+      "cpu_sec": 0.202421716,
+      "wall_sec": 0.20927111600000003
+    },
+    "private_mode": "0700/0600",
+    "original_stderr_bytes": 0,
+    "result_bytes": 42276,
+    "result_sha256": "227d42756362d17941ce4f02e38c16079e16e327d30cef9500a55b83d9e99785",
+    "exact_capture": "Recovered exact result JSON subsection from wrapper output, restored LF, independent V8 SHA256 matches original private stdout hash and byte length; SHA256 implementation toy abc known digest correct. No raw rows or private path public."
+  },
+  "audit": {
+    "checks": 1010,
+    "bad": [],
+    "runtime": "V8 arithmetic on recorded aggregate",
+    "scope": "period partition, fee and exposure arithmetic, conditional monthly group counts/means, paired mean, confidence interval ordering only; not daily raw reconstruction or bootstrap interval recomputation. audit.cjs wrapper of actual in-memory body, not separate CLI run."
+  },
+  "limits": "Old privately authorized research data, mixed return and cost proxies not actual execution, no A frozen source, new GET, tuning, orders or fees paid."
+}
