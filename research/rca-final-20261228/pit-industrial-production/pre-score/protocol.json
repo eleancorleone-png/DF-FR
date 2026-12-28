@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_PRE_SCORE",
+  "scope": "exploratory historical portfolio research; no independent OOS, formal qualification, trading or frozen A data",
+  "source": {
+    "ipt_sha256": "8bb59c9c1632fe78f2c6910abe38295adba288ae6f7e0f074189c3da8996eaa4",
+    "fiz_industry10_sha256": "1eb28f260f86ea45f67271a1587e5dd2bf7739809992f34fa566683f953a028f",
+    "faber_kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
+  },
+  "period": {
+    "first": "1970-01",
+    "last": "2019-12",
+    "fixed_months": 600
+  },
+  "availability": "For target month t use vintage t-1, observe t-2 and t-14 in same column only; strictly positive finite levels. No alternative vintage or fills. Missing signal => all policies neutral on same mask; missing market return => whole study HOLD. Diagnostic leakage comparator uses 2019-12 vintage only, same two historical month rows, excludes any target months with incomplete comparator signal from paired dynamic comparison by setting all arms neutral; never treated as tradable.",
+  "investment_domain": {
+    "cyclical": [
+      "Durbl",
+      "Manuf"
+    ],
+    "defensive": [
+      "NoDur",
+      "Utils"
+    ],
+    "weights": "equal within sleeves; use original four assets directly and explicit zero-return cash sleeve; fully invested except initial cash"
+  },
+  "policies": {
+    "PIT": "if year-over-year growth >0 then cyclical weight .65 else .35, complement defensive",
+    "STATIC": "cycle/defensive .5/.5",
+    "REVERSE": "opposite PIT tilt",
+    "REVISED_LOOKAHEAD_DIAGNOSTIC": "same rule using Dec2019 historical vintage, diagnostic only; no post-hoc policy choice",
+    "ALL_CASH": "100% zero-return cash control; not risk comparable"
+  },
+  "economic_engine": "reuse exact Faber step; start all cash and first=false; L1 includes cash, cost scenario is model proxy, not actual costs; 0/10/25/50 bps per L1",
+  "primary": "PIT minus STATIC mean annualized log net return at 25bp, descriptive material threshold 50bp/year and paired 95% circular 12-month block bootstrap (2000 draws, fixed seed 20261228). No claims of financial qualification. Compare REVISED vs PIT separately, sign disagreement, coverage, gross and fee attribution; volatility, drawdown and turnover report; risk exposures may differ. No post-hoc optimization."
+}
