@@ -534,6 +534,13 @@
       "evidence_file": "experiments/ebr-r-tbill-cash-roll-20261228/evidence-delta.json",
       "evidence_sha256": "8f4f1357f270b52264fdaf0bfda7edf15eca2d4e6a4bc4556bb40d3943b32bb4",
       "result_commit": "743f1a4450984365629e9265a9198e6dea57ba0c"
+    },
+    {
+      "asset_file": "experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl",
+      "asset_sha256": "0f051893acb499c715b37a500a51b7e6d6930d9ab8bbf417a4df1fab3eb55d2f",
+      "evidence_file": "experiments/ebr-r-dgu-ff21-allocation-20261228/evidence-delta.json",
+      "evidence_sha256": "3941090be09336e2ce612fd9884e51f6e007a35e2dcb3133544caf1e3bdbafcc",
+      "result_commit": "d14a66205ccc81f4648a437b0b075bc3d7a5393f"
     }
   ],
   "limits": [

@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "EBR-R-DGU-FF21",
+  "base_assets": [
+    "URA-EBR-R-FF5-PORTFOLIO-IDENTITY-20261228-1",
+    "URA-EBR-R-MOREIRA-MUIR-MARKET-OVERLAY-20261228-1"
+  ],
+  "new_asset_id": "URA-EBR-R-DGU-FF21-EQUAL-COVARIANCE-20261228-1",
+  "new_source_result_ref": "git:blob:0e572d5eeaf15af41849797bd9cc13d5e10f30c8",
+  "raw_result_sha256": "ab13a395cff1c83078074ba1cdbf9b6e06c6105f25cf33066f383316e5e5436e",
+  "result_commit": "d14a66205ccc81f4648a437b0b075bc3d7a5393f",
+  "disposition": "DeMiguel/Garlappi/Uppal(2009) 1/N与min-c/g-min-c的FF-1-factor组合层，原数据代码包许可/manifest HOLD；按原Table2固定1963-07–2004-11 497月（附录Dec差异保留），20个size1..4×BM官方value-weight组合+market，N21，120月滚动、377评价。官方Dec2024 FIZ匹配新25组合源唯一HTTP200 539073B SHA001192d749700f39c423477a8c3202b0a486f9ab875f41143362e6158d40690f，FF3旧原件复用0GET。76人工控制，实际378协方差/756长仓凸QP、严格PD/no ridge、KKT最大gap1.67e−16，377收益+末期仅新权重（不读Dec收益）。原文超额漂移代理与总收益RF现金漂移代理分离；固定50bp每单位假设换手，实际成本UNKNOWN。毛月Sharpe等权/min-c/g-min-c=.161849/.154911/.162014，CEQ=.007329/.006076/.006741，接近原表.0073/.0060/.0067；A净Sharpe .160334/.147144/.158562，L1 turnover .016503/.071508/.032966、相对1/4.33295/1.99751 vs 原1/3.93/1.78，差异保留不调参。原尺度返损min-c .000607594/g-min-c .000086929每月（6.076/.869bp，原表.0006/.0001）；B总收益现金proxy净SR .160334/.147105/.158551，返损.000609367/.000087478。两成熟优化较等权均降低历史波动，但两计量下净Sharpe与CEQ不超过等权。独立标准库协方差二阶矩与Cholesky、756 feasible pair-transfer独立解，5751/0，84汇总最大差3.91e−10、最大convex gap8.87e−13，原MCP源码与原件未改。保留成熟等权强经济基准，不因复杂优化数值正确推断存在净增益。",
+  "retained_gaps": [
+    "该为后期固定vintage的论文方法复现，非2009原作者数据/程序或全论文复现；聚合研究组合无底层逐股形成/真实可成交证据。原表值只是比较，不为匹配结果调整参数或窗口。",
+    "作者漂移根据超额收益字面推断，B为总收益现金记账敏感性，均不是真实账户实际换手/成本；原本固定50bp代理，首次发布/修订时点未知，既有历史非独立OOS，不声称显著性或策略资格。",
+    "计算检验非独立样本量；独立不重算原特征值条件数，但Cholesky正定与严格凸证书独立通过。原完整源码含私有绝对路径只固定hash；原FF数据仅学术摘要，不再分发，原数据/每月权重留原机。无真实交易、费用或冻结访问。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:c38a8d385c9587417e400699c3013f0991ed390c",
+  "new_asset_content_hash": "32f11fbde4fb588f7be073753dfa4c1d1ed4752dfd6a35ac6d89dec86ac938c2"
+}
