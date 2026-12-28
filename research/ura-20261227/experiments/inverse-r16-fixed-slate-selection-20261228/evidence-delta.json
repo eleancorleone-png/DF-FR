@@ -1,0 +1,25 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "INVERSE-R16-FIXED-SLATE-SELECTION",
+  "base_assets": [],
+  "new_asset_id": "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+  "new_source_result_ref": "git:blob:49991a7f1a6cae9edd9c99ffbdc24db2294e326b",
+  "raw_result_sha256": "0cff8dda4168aa5b2c54573d11a98562be469b58102e7efa777ad30fc44e5dc2",
+  "result_commit": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+  "disposition": "R16固定R15 20外汇市场16谱系两臂每48条，30,720候选连接/640组、无新策略评分或价格获取。原Random/Cover赢家月均净log bp −14.419/−14.233，均匀任选期望−11.265/−10.269，开发敞口换手近5非赢家−12.873/−13.054，固定去线性敞口/换手岭残差择优−11.745/−11.834，事后oracle +0.676/+1.476。赢家低于均匀3.155/3.964bp，匹配后仍低1.546/1.179bp（两臂各15/20市场，匹配不是因果）；CHF方向相反。开发胜者评价平均分位35.20%/36.13%，开发前四分位相对后四分位−4.528/−5.735bp，各18/20市场负。正值机会174/320、221/320组，赢家正值14/17，残差22/13；随机臂命中高于均匀3.633%，覆盖臂低于5.788%，不声称普遍劣于随机。Oracle差分解精确，非可预测经济机会。固定残差改进仍低于均匀和零现金，不部署。原173200检查加18聚合；独立29245/0，三个市场96组逐条、20全聚合、其他17仅聚合。",
+  "retained_gaps": [
+    "R15历史已暴露，R16协议仅先于完整候选细节读取；无新市场数据或独立OOS；月均现货汇率代理，不含利差、现金利息、真实可成交、完整资金成本或费用。",
+    "近邻只匹配开发期敞口和换手，不是精确匹配、评价期匹配或因果识别；市场/谱系共享时间和USD因素，无独立月度路径不可估置信区间。",
+    "独立组内复核三市场4608候选/96组，其余17市场聚合核对；协方差未单独输出（相关计算中使用）。不反向采用排序、不替换正式评价器、不ESA。无新GET、真实交易/费用/冻结触碰。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:1ef2a28aefd3da7c5b1ba6193118c9062f7b805b",
+  "new_asset_content_hash": "518ba13548fa0cbe144ba4341621d88a106a0b517466e70038f8eb81b5bacbd4"
+}
