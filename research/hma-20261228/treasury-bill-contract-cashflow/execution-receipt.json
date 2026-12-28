@@ -1,0 +1,71 @@
+{
+  "preregistered_commit": "19ceb79f05cab0230cc2a0091e914f724dd39ee5",
+  "preregistered_blobs": {
+    "cashflow.py": "5743b8cf5ede825f47dd07d998da63b2a4eb6598",
+    "protocol.json": "a2b956894d47baf9620b01c088ce364be72198fa"
+  },
+  "controls": {
+    "checks": 4,
+    "real_gets": 0,
+    "exit_code": 0
+  },
+  "execution": {
+    "get_attempts": 1,
+    "previous_metadata_only_gets": 1,
+    "metadata_only_rows": 0,
+    "exit_code": 0,
+    "source": {
+      "bytes": 445840,
+      "data_types": {
+        "announcemt_date": "DATE",
+        "auction_date": "DATE",
+        "auction_format": "STRING",
+        "cusip": "STRING",
+        "high_discnt_rate": "NUMBER",
+        "high_investment_rate": "NUMBER",
+        "issue_date": "DATE",
+        "maturity_date": "DATE",
+        "price_per100": "STRING",
+        "record_date": "DATE",
+        "reopening": "STRING",
+        "security_term": "STRING",
+        "security_type": "STRING"
+      },
+      "get_attempts": 1,
+      "http_status": 200,
+      "labels": {
+        "announcemt_date": "Announcement Date",
+        "auction_date": "Auction Date",
+        "auction_format": "Auction Format",
+        "cusip": "CUSIP",
+        "high_discnt_rate": "High Discount Rate",
+        "high_investment_rate": "High Investment Rate",
+        "issue_date": "Issue Date",
+        "maturity_date": "Maturity Date",
+        "price_per100": "Price per $100",
+        "record_date": "Record Date",
+        "reopening": "Reopening",
+        "security_term": "Security Term",
+        "security_type": "Security Type"
+      },
+      "meta_count": 1263,
+      "meta_pages": 1,
+      "meta_total": 1263,
+      "request": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=record_date%2Ccusip%2Csecurity_type%2Csecurity_term%2Cauction_date%2Cannouncemt_date%2Cissue_date%2Cmaturity_date%2Cprice_per100%2Chigh_discnt_rate%2Chigh_investment_rate%2Cauction_format%2Creopening&filter=security_type%3Aeq%3ABill%2Cauction_date%3Agte%3A2021-01-01%2Cauction_date%3Alte%3A2024-12-31&sort=auction_date%2Ccusip%2Cissue_date&page%5Bsize%5D=10000&page%5Bnumber%5D=1",
+      "sha256": "03b7c848335f068683ec3c8971cd57f09c8a79260fefbcd11264b122f2c0d860"
+    },
+    "resource": {
+      "cpu_sec": 0.27313574599999996,
+      "rss_kib": 22868,
+      "wall_sec": 3.7388249520000727
+    },
+    "raw_persisted": false,
+    "raw_public": false
+  },
+  "aggregate_audit": {
+    "checks": 130,
+    "bad": [],
+    "engine": "separate in-memory V8 arithmetic body; audit.cjs is equivalent CLI packaging, not independently executed as a stored file",
+    "scope": "published aggregate arithmetic only; no raw rows available for independent reconstruction; do not repeat request"
+  }
+}
