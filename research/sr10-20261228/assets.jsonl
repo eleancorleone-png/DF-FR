@@ -1,0 +1,5 @@
+{"id":"SR10-A","type":"paired","unit":"bp/48","full_minus_simple":4.6917578,"interval":[3.7250271,5.6584885],"scope":"synthetic","source":"paired.csv"}
+{"id":"SR10-B","type":"interaction","terms":["03x09","05x06","08x09"],"delta":[-0.1401287,-0.2736165,-0.2553207],"source":"effects.csv","scope":"factorial proxies"}
+{"id":"SR10-C","type":"posthoc","mask":127,"vs_full":0.9381901,"scope":"new synthetic seeds","source":"follow.csv"}
+{"id":"SR10-D","type":"negative","late_flip_full":-61.7844141,"scope":"mean sign stress only","source":"follow.csv"}
+{"id":"SR10-E","type":"audit","full_positive":899,"full_nonpositive":65,"without_confirmation_positive":1037,"without_confirmation_nonpositive":272,"scope":"repeated choices not unique discoveries","source":"population.csv"}
