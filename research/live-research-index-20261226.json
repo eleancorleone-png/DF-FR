@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-27T02:11:42.746Z",
+  "updated_utc": "2026-12-28T02:03:07.833Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -764,6 +764,12 @@
       "ref": "b3cb6e296f361aeeb2a673314eeeae17add3570b",
       "path": "research/stage-a-convergence-20261227/stage-a-non-time-dependent-final-comprehensive-audit.json",
       "scope": "All nine original gates and C–F reviewed once, with narrow v6 ledger detail supplemental correction. Known immediately executable necessary convergence work exhausted in scoped evidence; objective necessary historical market rule/cost and untouched OOS remain HOLD, no formal accept. Existing forecast/OOS schedule verified active; no new searches/gates."
+    },
+    {
+      "name": "New independent Kraken variance observation actual score",
+      "ref": "01289f90e98c0a8b2b42a9432560c35587d9eecb",
+      "path": "research/l1-prospective-workspace-recovery-20261226/kraken-new-variance-score.json",
+      "scope": "Exact pre-target checkpoint recovery; one GET HTTP200; 24 completed hours; candidate QLIKE and squared error both better; one hypothesis observation only, no strategy OOS or qualification; raw Library transfer license unclear, no raw disclosed."
     }
   ],
   "active": [
@@ -791,9 +797,11 @@
     },
     {
       "name": "New independent Kraken variance observation",
-      "status": "WAITING_FOR_TARGET_DAY_COMPLETION",
+      "status": "ACTUAL_TARGET_SCORED_SINGLE_OBSERVATION",
       "target_end_utc": "2026-12-28T00:00:00Z",
-      "ref": "6e821d9d4ec3a6f3cfba0a66805efdf9ed208294"
+      "ref": "6e821d9d4ec3a6f3cfba0a66805efdf9ed208294",
+      "result_ref": "01289f90e98c0a8b2b42a9432560c35587d9eecb",
+      "private_raw_custody": "LOCAL_ONLY_LIBRARY_TRANSFER_LICENSE_HOLD"
     },
     {
       "name": "100 distinct native precision workloads",
