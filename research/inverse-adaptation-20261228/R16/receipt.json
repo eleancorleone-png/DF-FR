@@ -1,0 +1,383 @@
+{
+  "protocol_commit": "0754cd85e7ed797ab176047c497a9140660d3258",
+  "source_parent": "137807baf7add06c667b8f24826e287546bf9d5c",
+  "scope": "EXPLORATORY_POSTHOC_EXPOSED_HISTORY_ONLY",
+  "market_count": 20,
+  "slates": 640,
+  "archived_candidate_evaluations": 30720,
+  "new_candidate_evaluations": 0,
+  "source_provider_fetches": 0,
+  "synthetic": {
+    "checks": 7124,
+    "maxdiff": 2.220446049250313e-16,
+    "all_winners_negative": true,
+    "all_rank_cor_negative": true,
+    "negative_controls": [
+      {
+        "name": "missing row",
+        "rejected": true,
+        "reason": "row count"
+      },
+      {
+        "name": "duplicate key",
+        "rejected": true,
+        "reason": "test unique"
+      }
+    ]
+  },
+  "checks": 173200,
+  "summary_crosschecks": [
+    {
+      "arm": "Cover",
+      "a": "best_possible",
+      "b": "oracle",
+      "diff": 2.710505431213761e-20
+    },
+    {
+      "arm": "Cover",
+      "a": "correlation",
+      "b": "correlation",
+      "diff": 1.5543122344752192e-15
+    },
+    {
+      "arm": "Cover",
+      "a": "development",
+      "b": "original_dev",
+      "diff": 0
+    },
+    {
+      "arm": "Cover",
+      "a": "has_positive",
+      "b": "has_positive",
+      "diff": 0
+    },
+    {
+      "arm": "Cover",
+      "a": "positive_fraction",
+      "b": "positive_fraction",
+      "diff": 9.575673587391975e-16
+    },
+    {
+      "arm": "Cover",
+      "a": "promoted",
+      "b": "promoted",
+      "diff": 0
+    },
+    {
+      "arm": "Cover",
+      "a": "regret",
+      "b": "regret",
+      "diff": 1.5178830414797062e-17
+    },
+    {
+      "arm": "Cover",
+      "a": "selected_positive",
+      "b": "selected_positive",
+      "diff": 0
+    },
+    {
+      "arm": "Cover",
+      "a": "winner",
+      "b": "winner",
+      "diff": 0
+    },
+    {
+      "arm": "Random",
+      "a": "best_possible",
+      "b": "oracle",
+      "diff": 1.3552527156068805e-20
+    },
+    {
+      "arm": "Random",
+      "a": "correlation",
+      "b": "correlation",
+      "diff": 3.3306690738754696e-15
+    },
+    {
+      "arm": "Random",
+      "a": "development",
+      "b": "original_dev",
+      "diff": 4.336808689942018e-19
+    },
+    {
+      "arm": "Random",
+      "a": "has_positive",
+      "b": "has_positive",
+      "diff": 0
+    },
+    {
+      "arm": "Random",
+      "a": "positive_fraction",
+      "b": "positive_fraction",
+      "diff": 2.123301534595612e-15
+    },
+    {
+      "arm": "Random",
+      "a": "promoted",
+      "b": "promoted",
+      "diff": 0
+    },
+    {
+      "arm": "Random",
+      "a": "regret",
+      "b": "regret",
+      "diff": 2.7972416050126014e-17
+    },
+    {
+      "arm": "Random",
+      "a": "selected_positive",
+      "b": "selected_positive",
+      "diff": 0
+    },
+    {
+      "arm": "Random",
+      "a": "winner",
+      "b": "winner",
+      "diff": 0
+    }
+  ],
+  "largest_row_diff": 1.9888257707378898e-13,
+  "largest_aggregate_diff": 3.3306690738754696e-15,
+  "inputs": [
+    {
+      "market": "BRL",
+      "development_sha": "c6ed6219ae8ff29ed9d3409baa909d809b140f9b",
+      "evaluation_sha": "9e4d5ef55c9c980ada3c8b3f5a69eb2c01d39ec8"
+    },
+    {
+      "market": "CNY",
+      "development_sha": "e7dd1377780f3b97ff2688dd107d761487fffd1f",
+      "evaluation_sha": "a15efa4f42bcd834976b3a27ee82017c590897f8"
+    },
+    {
+      "market": "DKK",
+      "development_sha": "0f1eb7d0bae458bd21a38514049656e9479a4226",
+      "evaluation_sha": "c2474d2fad49454c2fa7110bc02d27e6e4391a76"
+    },
+    {
+      "market": "HKD",
+      "development_sha": "f82565d1a5acb6abddf6b74770208c4d1a5fa792",
+      "evaluation_sha": "565be0030b8968a5ecdcaf4770820f9d0fee009a"
+    },
+    {
+      "market": "INR",
+      "development_sha": "57fc7e7b2ed68ce7dce463f49e196c77c065f284",
+      "evaluation_sha": "b11f0c9b5327020ddec96d1df80d69849bb32298"
+    },
+    {
+      "market": "MYR",
+      "development_sha": "a93a3c9242e66b0760e8e0c89390eb5e6a006730",
+      "evaluation_sha": "6c578ea34fac686b0ec5c41b005d213948aac4b8"
+    },
+    {
+      "market": "MXN",
+      "development_sha": "7c776b97974339099c03caf099982c20f6f0f2cb",
+      "evaluation_sha": "8ad7bc620c34d0d83259d9c8b331fc3d4ae4e998"
+    },
+    {
+      "market": "SGD",
+      "development_sha": "c76864333ea4046a2eee5b4b36595a35868e789f",
+      "evaluation_sha": "912dd3182945c8e415379e2b0fd422706d719b3a"
+    },
+    {
+      "market": "ZAR",
+      "development_sha": "74aa33ebc5d919557bcd228f9a0060507dd20465",
+      "evaluation_sha": "7e72de554036bf0498a6d6c763486aa7e2b2a02d"
+    },
+    {
+      "market": "KRW",
+      "development_sha": "d91c9d06a89828e170e4ae0f1d02ff5da52f4257",
+      "evaluation_sha": "705829f725dc33db68d71e3544f93779d678eb80"
+    },
+    {
+      "market": "THB",
+      "development_sha": "ad3e7377efc0c10d3f5a8e6bdfbb92cdb41e7fb8",
+      "evaluation_sha": "ae0acd15635cb4991b02bd84a1a35289101c8cd9"
+    },
+    {
+      "market": "EUR",
+      "development_sha": "99b4b0e6ecbad334e647325042105c7cda9857e7",
+      "evaluation_sha": "74963d49821a63ab39c87c265b33b54534406fe2"
+    },
+    {
+      "market": "GBP",
+      "development_sha": "de37e5c3f1dee4973b5f9bc7c52e811fb2ce4bab",
+      "evaluation_sha": "e333879a125380e8caf46660f6dc695a39bc1e02"
+    },
+    {
+      "market": "CAD",
+      "development_sha": "b434b24922af55e7805aa34a94137acbddc86a64",
+      "evaluation_sha": "3faeabfca05d688226d9c346d8d8741a501e507f"
+    },
+    {
+      "market": "JPY",
+      "development_sha": "b38f8cdf911dcc1f68b913919f2a9f66641347c5",
+      "evaluation_sha": "99d5e212d7749a7098e65fbdd9985556a4a3c65a"
+    },
+    {
+      "market": "CHF",
+      "development_sha": "39b990f0641bc3cad500d1941e16e5c48d3a85a7",
+      "evaluation_sha": "e680d94d83c3a1f224d279fbeab81a78f06569a3"
+    },
+    {
+      "market": "AUD",
+      "development_sha": "90e7d637fb44eb49b253736d9ada5cfab7f4628f",
+      "evaluation_sha": "8a7ef19092838ff28c858659a379230220e24497"
+    },
+    {
+      "market": "NZD",
+      "development_sha": "ceec3e09a5b1ff9537a45c5e409be2657e312cb0",
+      "evaluation_sha": "2b0c046eb06b2b94b2ced2235429eef2660b652b"
+    },
+    {
+      "market": "SEK",
+      "development_sha": "6290c8957d510e92cfdd857e3c781b9202ddfbb9",
+      "evaluation_sha": "ec3aa32c39b056bb34480f88cfbe69b9d9ade74b"
+    },
+    {
+      "market": "NOK",
+      "development_sha": "597c83f03fbb9624c9421b894ae2faba017a4bfe",
+      "evaluation_sha": "0555a67bb8c0169ec376a78d6ab37f29bfe2ff43"
+    }
+  ],
+  "summary": {
+    "Random": {
+      "winner": -0.0014419224528211187,
+      "uniform": -0.0011264503057296731,
+      "uniform_excl": -0.0011197381323873024,
+      "matched": -0.0012873265664289524,
+      "residual": -0.001174476214334035,
+      "top_quartile": -0.0013260121892806982,
+      "bottom_quartile": -0.000873185928724777,
+      "oracle": 0.00006755884546225457,
+      "positive_fraction": 0.036328125,
+      "has_positive": 0.54375,
+      "selected_positive": 0.04375,
+      "residual_positive": 0.06875,
+      "matched_positive": 0.013125000000000003,
+      "promoted": 0.94375,
+      "winner_percentile": 0.3520182291666667,
+      "correlation": -0.2759393656669479,
+      "matched_ex_diff": 0.05225246005087103,
+      "matched_turn_diff": 0.022589493316931185,
+      "original_dev": 0.0024175713243859286,
+      "selection_loss": 0.0003154721470914458,
+      "matched_loss": 0.00015459588639216636,
+      "opportunity_gap": 0.0011940091511919277,
+      "regret": 0.0015094812982833735,
+      "residual_changed": 0.596875,
+      "residual_lift": 0.00026744623848708383,
+      "quartile_gap": -0.0004528262605559212,
+      "market_counts": {
+        "selection_loss": {
+          "positive": 16,
+          "negative": 4,
+          "range": [
+            -0.0010303835840438339,
+            0.0012370247050207473
+          ]
+        },
+        "matched_loss": {
+          "positive": 15,
+          "negative": 5,
+          "range": [
+            -0.0004211302928662271,
+            0.0006935896363362874
+          ]
+        },
+        "residual_lift": {
+          "positive": 14,
+          "negative": 6,
+          "range": [
+            -0.0002376588327723624,
+            0.0009043271202059809
+          ]
+        },
+        "quartile_gap": {
+          "positive": 2,
+          "negative": 18,
+          "range": [
+            -0.0016261088127616785,
+            0.0019105149557847607
+          ]
+        }
+      },
+      "exact_counts": {
+        "has_positive": 174,
+        "selected_positive": 14,
+        "residual_positive": 22,
+        "promoted": 302,
+        "residual_changed": 191
+      }
+    },
+    "Cover": {
+      "winner": -0.00142326346841464,
+      "uniform": -0.0010268892650433545,
+      "uniform_excl": -0.0010184557713546036,
+      "matched": -0.0013054082961385404,
+      "residual": -0.001183380965727479,
+      "top_quartile": -0.0013187154177628103,
+      "bottom_quartile": -0.000745185749017492,
+      "oracle": 0.00014759168635405056,
+      "positive_fraction": 0.05787760416666667,
+      "has_positive": 0.690625,
+      "selected_positive": 0.053125,
+      "residual_positive": 0.040625,
+      "matched_positive": 0.030000000000000006,
+      "promoted": 0.94375,
+      "winner_percentile": 0.36132812500000006,
+      "correlation": -0.29458369262419326,
+      "matched_ex_diff": 0.06902243757915957,
+      "matched_turn_diff": 0.03051290324614664,
+      "original_dev": 0.002638016055891138,
+      "selection_loss": 0.00039637420337128575,
+      "matched_loss": 0.00011785517227609979,
+      "opportunity_gap": 0.0011744809513974048,
+      "regret": 0.0015708551547686908,
+      "residual_changed": 0.64375,
+      "residual_lift": 0.00023988250268716077,
+      "quartile_gap": -0.000573529668745318,
+      "market_counts": {
+        "selection_loss": {
+          "positive": 15,
+          "negative": 5,
+          "range": [
+            -0.00044208653927095163,
+            0.0017691863780458037
+          ]
+        },
+        "matched_loss": {
+          "positive": 15,
+          "negative": 5,
+          "range": [
+            -0.0003562618711823532,
+            0.000701403414772295
+          ]
+        },
+        "residual_lift": {
+          "positive": 16,
+          "negative": 4,
+          "range": [
+            -0.0006931563804497326,
+            0.0008995317381125371
+          ]
+        },
+        "quartile_gap": {
+          "positive": 2,
+          "negative": 18,
+          "range": [
+            -0.002177977648293576,
+            0.0019071149572611745
+          ]
+        }
+      },
+      "exact_counts": {
+        "has_positive": 221,
+        "selected_positive": 17,
+        "residual_positive": 13,
+        "promoted": 302,
+        "residual_changed": 206
+      }
+    }
+  }
+}
