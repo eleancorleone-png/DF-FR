@@ -1,0 +1,83 @@
+{
+  "id": "R20",
+  "status": "PRE_SCORE_FROZEN_NO_ACTUAL_SCORING",
+  "scope": "Three-asset US nominal annual risk-budget transfer, not original monthly/daily paper backtest and not PL04 synthetic reenactment; no strategy qualification or executable return claims.",
+  "literature": {
+    "primary": "Maillard, Roncalli, Teiletche (2010), The Properties of Equally Weighted Risk Contribution Portfolios",
+    "doi": "10.3905/jpm.2010.36.4.060",
+    "working_paper": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1271972",
+    "scope": "Equal contribution condition Eq2; use published convex risk-budget objective, no claim of empirical replication.",
+    "prior_PL04": {
+      "report_blob": "b8786a7d3fdae80f5dc3272f3a4fde1c307e1acb",
+      "reuse": "Same convex log-barrier mathematical objective, originally SciPy L-BFGS-B on fixed synthetic covariance; no rerun of 512 paths, no SciPy dependency or new synthetic theory comparisons."
+    }
+  },
+  "data": {
+    "source_qualification_commit": "16903dbad8c70bfc24ce5f7c70b29bfe7716f179",
+    "source_acquisition_commit": "11790fcb96581cea55ff370dd8047c24db56d427",
+    "attribution": "Aswath Damodaran, NYU Stern annual asset returns",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+    "reuse_guide": "https://pages.stern.nyu.edu/adamodar/New_Home_Page/guide.html",
+    "bytes": 656121,
+    "sha256": "127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647",
+    "parser": {
+      "path": "research/inverse-adaptation-20261228/R20/source-qualification/r20-source-parser.py",
+      "blob": "da29a351fbc6ef215a8ac3edd426706f1badd323",
+      "sha256": "9e4b9aec5fe85d23a47076d2d8ffe098f1c57c7f1c2632fb9a99b28ea4bb2d52"
+    },
+    "fields": "Chosen a priori: S&P 500 includes dividends, US 10-year government bond annual reference return, Gold* annual author's price-return proxy. USD nominal fractions; no Baa. Gold asterisk explanatory footnote not located, underlying series definition/construct/storage cost unknown; not actual investable bullion return.",
+    "input_years": "1975–2025 inclusive 51 selected cells per sleeve (annual structural source dates verified, page title ending 2024 but visible January 5 2026 update and 2025 annual row). Evaluation 1991–2025 inclusive 35, each t uses t−16..t−2 inclusive 15 annual returns. No t−1, no missing fill, exact decimal percent/100 mapped to Fraction, no imputation or splicing. Source release/revisions/current vintage and original underlying rights remain UNKNOWN.",
+    "scope": "Author guide permits research with attribution/no resale. Original HTML remains privately retained original machine, no raw redistribution. Source parser AST/metadata preflight only before scoring; actual numeric values not interpreted. No new GET, no frozen or genuine independent OOS."
+  },
+  "arms": {
+    "equal": "Constant 1/3 each, full long",
+    "ivol": "Inverse square-root exact sample covariance diagonal normalized to sum1, full long",
+    "erc": "Same exact sample covariance (ddof1, 15 observations) with equal risk contribution. Exact positive LDLᵀ pivots and numerical Cholesky, finite positive diag and SPD required; no ridge or tuning. Convex risk budget .5*x'Σ*x−sum(log x)/3. Deterministic coordinate updates with positive root a*x_i²+b*x_i−1/3=0; stable root, initialize inverse vol, cyclic three-coordinate sweeps. Normalize x, require weights positive and sum1, relative normalized RC residual max |RC_i/total−1/3|/(1/3)≤1e−9 within 10000 sweeps else whole HOLD.",
+    "qualification": "Ex ante estimated covariance contribution equality is a model constraint, not actual risk equivalence. All arms use same 15-year estimation release convention and identical returns/sleeve semantics."
+  },
+  "realized_risk": {
+    "definition": "For each policy 35 realized annual gross sleeve contributions p_i=w_i*r_i and total gross G, report Cov(p_i,G)/Var(G) and max absolute deviation from one third; expected sum1, can be negative. Zero realized variance => undefined, conservative HOLD. Same sample descriptive, not equivalent to ex ante covariance optimizer."
+  },
+  "accounting": {
+    "kernel_commit": "b456018efd9c962202169856e8b7c4e114e29f59",
+    "kernel_blob": "b814a8eb4b3d44dd3f12fc86e7d1fbf591141140",
+    "reuse": "Exact generic Faber step function slice only; independent strict caller verifies n=3 finite vectors, domain, positive target and gross/fee factor. No runtime/Worker redesign.",
+    "cost_bp": [
+      0,
+      10,
+      25,
+      50
+    ],
+    "cost_formula": "Annual target vs prior gross drift absolute L1 of all risky sleeves; entry L1=1, no liquidation. Net=(1+gross)*(1−c*L1)−1. Fee cash proxy sum starting wealth × c×L1. Market impact, gold storage, tax, funding, execution and actual fees unverified.",
+    "metrics": "Annual gross/net arithmetic and log mean, annual sample volatility, annual-close net max drawdown, annual L1, fee cash proxy, terminal normalized wealth, ex ante and realized risk attribution."
+  },
+  "inference": {
+    "primary": "ERC minus IVOL annual mean net log at25bp has descriptive support only if ≥.005 and paired lower bound>0; otherwise NOT_SUPPORTED_SCOPED_DESCRIPTIVE. Compare IVOL−equal and ERC−equal separately, all fixed.",
+    "bootstrap": "Common circular 5-year blocks over 35 years, seven start draws per replicate, 2000 fixed random.Random(2026122820) draws shared across all pairs/costs, linear percentiles2.5/97.5. Descriptive historical intervals, no OOS or multiple comparison inference.",
+    "restrictions": "No optimization beyond pre-fixed convex mathematical risk allocation; no policy parameter search/retuning, no real execution, no frozen samples, fees or permissions expansion, no financial advice."
+  },
+  "synthetic": {
+    "source_bytes": 9393,
+    "source_sha256": "1e8960c2d489bef6daf54cfed91c687d39989b89180ea0ccf31410411319a033",
+    "controls_bytes": 3071,
+    "controls_sha256": "540ccb3186ce4cf49d8cb65411816bc5d16adc1cff69cd619b720db4f3478dda",
+    "actual_stdout_bytes": 128,
+    "actual_stdout_sha256": "e1cec8aca984c2a91ad2a2bf872a5bd7b5dd9dc6ce66b5c4d6376d822f00456a",
+    "actual_checks": 16,
+    "exit": 0,
+    "failures": 0,
+    "actual_data_reads": 0,
+    "source_gets": 0,
+    "scientific_score_runs": 0,
+    "integration": {
+      "wrapper_bytes": 4059,
+      "wrapper_sha256": "67b9f87b12b1f951c105af0cda9dd1ca3225f8ff534559d86e29c125cef4a752",
+      "actual_stdout_bytes": 124,
+      "actual_stdout_sha256": "612ef7b079f496587beafa300aebbff0406fe0c7fb424374e4062bd522bf8835",
+      "actual_checks": 4,
+      "exit": 0,
+      "actual_data_reads": 0,
+      "scientific_score_runs": 0
+    }
+  }
+}
