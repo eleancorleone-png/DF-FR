@@ -646,6 +646,13 @@
       "evidence_file": "experiments/r20-ebr-r-annual-risk-budget-20261228/evidence-delta.json",
       "evidence_sha256": "2a9bc922a4d6c3db2c317195df7490cbdd96c536bc7f264d63f7d744ee2f7ffe",
       "result_commit": "d4811c4acb57b0658ac9050b36a767a78d182290"
+    },
+    {
+      "asset_file": "experiments/rca-final-representability-20261228/asset-delta.jsonl",
+      "asset_sha256": "7dc3e5e670985aebc2d38441435fa94148725cd522c9f6ab71cc15b0ccacdcd0",
+      "evidence_file": "experiments/rca-final-representability-20261228/evidence-delta.json",
+      "evidence_sha256": "8e80a44ebd1abcef11f62db906278ac9558f1e629c1ec9b7d7e739089f9f1603",
+      "result_commit": "022bae965e3a77f7c0aeebdad404bec7e4637437"
     }
   ],
   "limits": [

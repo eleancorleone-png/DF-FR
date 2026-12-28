@@ -1,0 +1,35 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "PASS_SCOPED_RESEARCH_ONLY",
+  "parent_ura_commit": "a6aeb86642a583f3c73adacb9058c30fc33dddce",
+  "experiment_id": "RCA-FINAL-PARSER-BOUNDARY-20261228",
+  "base_assets": [
+    "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1",
+    "URA-X06-SD-RCA-E1-20261228-1",
+    "URA-X06-SD-RCA-E2-20261228-1",
+    "URA-HMA-H7-MECHANISM-RECIPE-20261228-1"
+  ],
+  "new_asset_id": "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+  "new_asset_content_hash": "fff1ee9240283cf7baaca42599042548ae20e38842cf7afe97e87f6557e5fc53",
+  "new_source_result_ref": "git:blob:da9ea7dc7043a3aa159428e5bd28bc5837330e21",
+  "raw_result_sha256": "ff69c903a07f6760a912ab1824f246045e2de5cd4fa6669d0bdbf58bef0cf838",
+  "result_commit": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+  "disposition": "成熟研究Worker忠实复用Faber七核函数；普通60s单标的布尔路径与十袖月度目标表达不相容：VirtualSpec人工控制12734B、TypedRankSpec prepare694B接受，直接加合成月度目标13104/1064B拒VIRTUAL_CONTROL_INPUT_MISMATCH、TYPED_RANK_SPEC_MISMATCH（virtual重算input hash）。原机UID1000实际一次2.904273536s exit0，70源前后SHA一致，零评分/Worker/DB/native/订单。根席核两拒分支与6源相同hash及实际9523B脚本字节重建，无第二次运行。此为评分前的限定表达缺口，不是评价器错杀或成熟策略净优势证据；复用已有研究核/任务，未来同义组合契约与独立经济证据验证，不能绕过资格。",
+  "retained_gaps": [
+    "隔离Faber candidate source前后70文件，两个固定普通parser接受控制、直接组合字段拒绝，非所有潜在表示必然失败，未更改正式契约或安装。",
+    "A/B固定策略七函数同、真实Worker独立复核不等普通生成/虚拟接入及金融有效性；两历史日期不同，普通C/D/E/F同租机制不可比，非提名独立结果未知。",
+    "仅合成表示检查，不触冻结、新行情、真实资金、订单、费用、生产部署或正式资格；原历史及FDIC勘误保留。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_search": true,
+  "no_new_fees": true,
+  "review": "git:blob:a6c9057b4981d6017855f57419be1b7ce5bb409f",
+  "corrigendum": {
+    "commit": "a6aeb86642a583f3c73adacb9058c30fc33dddce",
+    "path": "research/ura-20261227/corrigenda/20261228-fdic-review-sha256.json"
+  }
+}
