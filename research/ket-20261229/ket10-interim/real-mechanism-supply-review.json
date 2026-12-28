@@ -1,0 +1,78 @@
+{
+  "schema": "DF_FR_KET04_REAL_SUPPLY_FEASIBILITY_REVIEW_V1",
+  "status": "HOLD_NEW_REAL_CANDIDATE_SUPPLY",
+  "substatus": "EXISTING_SEALED_RESEARCH_ENTRIES_REUSABLE_BUT_NOT_CONTEXT_DISPATCH_CATALOG",
+  "scope": "READ_ONLY_FIXED_PUBLIC_SOURCE_INSPECTION_NO_SCORE_NO_ESA",
+  "pins": {
+    "ket01_candidate_commit": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+    "candidate_tree": "2cc039cb7fe8361f49a17ba652ecc69dc9bd6f8b",
+    "ket03_05_commit": "e77604553330d96ce6b2cd87b5f1e2a99eaa4cb0",
+    "catalog": {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/research_catalog.py",
+      "blob": "41bc2f21306fd4a8f8e4abf4e6869a20eb435381"
+    },
+    "cli": {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/cli.py",
+      "blob": "cc238dd42d0e423eca3feae9f14faa69ce5546c7"
+    },
+    "contract": {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/contract.py",
+      "blob": "a611fc37cfed1b0a7be72db30d35b338ccd1f578"
+    },
+    "dispatch": {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/research_experiment.py",
+      "blob": "17678fcbced290bbf4391492142b4927380b55f8"
+    },
+    "task_store": {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/task_store.py",
+      "blob": "e2bc65e2af64b7cc683e71a43f87ce7d9c27708b"
+    },
+    "faber_fixed": "04bd4dedf540ac55b9d63dbf1f5fa8f927ee9bab",
+    "faber_capture": "855048acfc88e1afc474a4280bfbfe476c9f40f0",
+    "faber_compute": "c7bc5a4677dafd2b82c48ddea94f5b5c2fd38359",
+    "f01_capture": "8dbc990df68be405a5c90af59d346237b7ae7021",
+    "f01_transfer": "c2ad6664d251d76a0407272cd53ba14eb1930e25",
+    "ket03_consumer": "7bb533cd19ea29df344660d88b916962e8eed193",
+    "ket03_knowledge_lock": "0cfa939ee1eb5f0a9253f59be2056590ba49b6af",
+    "fb_protocol": "d1d534ea609bedce8ea5efde3316d3c5789c18dd",
+    "fc_protocol": "cb26173cb99bd700f16de3f3266ecfdbf621db8d"
+  },
+  "catalog_findings": {
+    "admitted_families": [
+      "builtin_integer_contract_probe_v1",
+      "scale_prior_small_engineering_v1",
+      "sr02_mature_feedback_engineering_v1",
+      "sr02_mature_feedback_child_engineering_v1"
+    ],
+    "evidence": [
+      "research_catalog.py lines 47–49 explicit family allowlist; lines 64–99 exact per-family profile, parameters, budget and seed, fallback integer fixture only; lines 101–110 strict ordered data catalog and maximum 16 profiles.",
+      "Lines 171–200 find only exact experiment ID, obj_for maps fixed four schemas and freeze requires installed catalog SHA and exact profile SHA; no source/domain/clock/cost matching, no new candidate generation.",
+      "Lines 217 onward fixed built-in run branches. CatalogSpec is synthetic engineering, not FaberSpec or F01Spec.",
+      "CLI lines 53–54 and 170–174 list/submit only experiment ID plus two fixed hashes; no context-aware selection. contract.py lines 119–140 routes catalog, F01 and Faber schemas separately; research_experiment.py lines 120–151 separately dispatches F01, Faber, CatalogSpec. TaskStore.submit lines 126–128 rejects generic ExperimentSpec capture."
+    ],
+    "runtime_catalog_installed": "UNKNOWN_CURRENT_INSTALLATION; source allowlist is decisive regardless of installed profile rows",
+    "topic_catalog_not_execution": "KET01 reviewed-topic-catalog is URA read-only topic identity, not research_catalog execution profile."
+  },
+  "mechanism_scope": {
+    "faber": "Existing lawful, exposed, fixed FIZ ten-industry 72-month panel and 60 evaluated months; strict/hold5/equal with four fixed cost scenarios. KET03 already consumes three exact URA references, mandatory negative comparator retained, fixed adapter and run_id. No new plan can legitimately change candidate set through its capture.",
+    "f01": "Different SPF macro expectation plus FF3 market/RF 112-quarter historical panel; fixed existing prior-target hash, one PIT25 path, fixed run ID and exact known result parity. Candidate replacement or other comparator arm violates original sealed transfer.",
+    "cross_domain": "Not same source/domain, cadence, signal, outcome or budget. Selecting by context is only routing the caller's already selected exact source and study; cannot infer direction or financial mechanism preference, evidence-based candidacy or common budget."
+  },
+  "decision": "Do not implement a redundant two-entry router or broaden the fixed synthetic data catalog. Existing explicit trusted capture paths already choose one sealed research experiment from the supplied source. No current caller accepts comparable contexts and needs autonomous selection of two complete mechanisms; a dispatcher would only restate hard-coded pins, create maintenance risk and leave supply unchanged. Retain KET03 as actual limited existing mechanism consumption, KET04 as synthetic bound admission. A genuinely new legal research family and a supported full mechanism/causal source target contract are necessary for new financial candidate supply; no new platform mandated.",
+  "actual_actions": {
+    "public_blobs_read": true,
+    "source_tree_actual_read": true,
+    "local_or_remote_market_reads": 0,
+    "new_scores": 0,
+    "newly_emitted_research_candidate": 0,
+    "code_changes": 0,
+    "git_writes": 0,
+    "real_orders": 0,
+    "formal_qualification_change": false
+  },
+  "limits": [
+    "Static fixed-source inspection, not re-run compiled package or catalog admission, no private source values or paths.",
+    "No financial efficacy claim, source-access or installation assertion; records previously reviewed research-only, not qualified trades.",
+    "Local HOLD does not block unrelated research or existing sealed work."
+  ]
+}
