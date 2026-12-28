@@ -1,0 +1,166 @@
+{
+  "schema": "DF-FR.R09_R15.LIMITED_INHERITANCE_COLD.v1",
+  "fixed": [
+    {
+      "series": "R09",
+      "commit": "39b0ef6c3627f1c3c50ddd0fe43d27290790abc1",
+      "path_prefix": "research/inverse-adaptation-20261228/R09/",
+      "asset_ids": [
+        "R09-01",
+        "R09-02",
+        "R09-03",
+        "R09-04",
+        "R09-05"
+      ],
+      "files": {
+        "README.md": "a9c1e8832893251099bbc1df4886cdd659ccc7f6",
+        "unique/tests.csv": "465d42275c58968b2d2ad8ca11dae4375f52a60b",
+        "unique/priors.csv": "b48192cde0d92fc29e92b5355cd0d720e1b1b21d",
+        "breadth.json": "9a1b808e20b7a2f077e90e01c18ec3648f591812",
+        "assets.jsonl": "8ddfe56957b7d315d9321ec5b65de82c5cbef4de",
+        "run.py": "4d28351e12726bb14cfaa81bc075bb4a454b6480",
+        "breadth.py": "9ad5a86cf2b2422dedd8d020e2496b7b5d7916da"
+      },
+      "manifest_blob": "e452cc8b3cdf2748e277dca71feaa1c688182bae"
+    },
+    {
+      "series": "R10",
+      "commit": "f30cfb05842c810ef6fdcc2be2f8a90c5e5322ef",
+      "path_prefix": "research/inverse-adaptation-20261228/R10/",
+      "asset_ids": [
+        "R10-1",
+        "R10-2",
+        "R10-3"
+      ],
+      "files": {
+        "README.md": "af8a7bf2e375ee8132a3c60477c5bc061ce51ffd",
+        "diagnosis.csv": "9ae945278bdff7c1b7f2269dfb30d16d0624052d",
+        "contrasts.csv": "54f16eb1ca3baa1b03031b4e1316776f63343cd3",
+        "assets.jsonl": "4d6acba1a5e4e2fd87d6bdfb644ef09410065085",
+        "study.py": "2013cdbc6f8767f33bff5d359abaf8aa906ce09b"
+      },
+      "manifest_blob": "11a331756f06d655b6fbd15a71e92d229add1576"
+    },
+    {
+      "series": "R11",
+      "commit": "547108086c59029d04616c1904545a8995fa71ff",
+      "path_prefix": "research/inverse-adaptation-20261228/R11/",
+      "asset_ids": [
+        "R11-01",
+        "R11-02",
+        "R11-03"
+      ],
+      "files": {
+        "README.md": "0fd8ee0456c8d2be8e2ab3ac46228b366327f811",
+        "contrasts.csv": "1582d496a791629e2b893ed8660a1bc377c7b25b",
+        "direct_tests.csv": "c5d3ebb5fe79928e674d5679f664af3920eb8439",
+        "replacement.csv": "8f2816fe75e0ab23e1887f1beed28c19ed340d7d",
+        "assets.jsonl": "b7981d1540fe4392d0ef9a23adcd439651e59efc",
+        "jobs.csv": "92fdb13e640d385f7872d2df8659f27360c5c22c",
+        "study.py": "f864ecd27b8d805af3df92793c692db75de154cd",
+        "check_direct.py": "e542378dc149968713be50b9a7ffbf8443c438c6"
+      },
+      "manifest_blob": "36430e3a2b49e64d0e66abfd4f63c1a2385bbe7f"
+    },
+    {
+      "series": "R12",
+      "commit": "0b5aa505f3394dcdfe2bbd0fa6555c92e8b39896",
+      "path_prefix": "research/inverse-adaptation-20261228/R12/",
+      "asset_ids": [
+        "R12-01",
+        "R12-02",
+        "R12-03"
+      ],
+      "files": {
+        "README.md": "c02232d84cc26bed585c9a28dce6d3a26dd573fa",
+        "tests.csv": "51b47713dfc92d9f29fd12d396bd0c0f80e74bf8",
+        "diagnostics.csv": "991d309e105b39b537d64fdf975cab303de03cb0",
+        "complement.csv": "47becf72dedb7722fef8235abd26176770df0b84",
+        "assets.jsonl": "b2e337480a9539f46c4517788f0be2608cc39adc",
+        "economic.csv": "e45496dc21a16428440784419d333da38e3a9cd4",
+        "leave_one_out.csv": "c3138b987f4328323272b3bbd13bdc6cdff85edb",
+        "complement.py": "d1dcd55e73bd7402bbe3c211a230336d19fb8cbc",
+        "study.py": "f55325909900e5cf060ae72743ec16e0dbfaf2aa"
+      },
+      "manifest_blob": "4277b01440c49ded1d54212cc676ccaf6f71c293"
+    },
+    {
+      "series": "R13",
+      "commit": "ff21c8f67407532a2aa0d82ecb0f939118b7c24d",
+      "path_prefix": "research/inverse-adaptation-20261228/R13/",
+      "asset_ids": [
+        "R13-01",
+        "R13-02",
+        "R13-03"
+      ],
+      "files": {
+        "README.md": "d5581c1539b2ccbe92c133d7eae882d6fec242b9",
+        "tests.csv": "8fa8dd499ce70dca24b2d95173c8d3abb03076cd",
+        "matched_adjusted.csv": "effb514a45f45667550b71496089a4c5beaa05b4",
+        "decomposition.csv": "ed54db3aabaf6fda062b834aed31636af6e8493e",
+        "assets.jsonl": "9b94bc16a113fc00086677627911f1d938d50dbb",
+        "errors.csv": "d98575a29b448c08068216f2d1cebf21b44dc3d7",
+        "frontier.csv": "0b45471ea38d39211fad75ea698a26272fe508b9",
+        "audit.py": "eb7639bcd126a038e895dc5366103cc54d8a3f05",
+        "bucket_means.csv": "86ac7eeb2d23178b4406755bb709d96f9181bd49",
+        "coverage.csv": "38bbac7c24f0a1d412b7d2ed250ef1fbc0b58dd7",
+        "economics.csv": "853edd2e205d6a49918323f4caf5e519a436c66e",
+        "study.py": "978ebef84e122eab646bd7c9fd4808ecb9da922a"
+      },
+      "manifest_blob": "f9986d6fd64aff6b9f93aeda5fc0d402e37efb92"
+    },
+    {
+      "series": "R14",
+      "commit": "dbb9bfe955bf45884f564f8b4eeb9f336a39bf24",
+      "path_prefix": "research/inverse-adaptation-20261228/R14/",
+      "asset_ids": [
+        "R14-01",
+        "R14-02",
+        "R14-03"
+      ],
+      "files": {
+        "README.md": "9238d3043f0f4346ce9472b6e93bfbcee2787d30",
+        "limits.csv": "651ee4d1e9a9a7d38fef448159a88ae6a0de8138",
+        "scope.csv": "a3ea01a7963c86954fc7023abc3a38007fe345b9",
+        "tests.csv": "295da0f99d4c654b77283a8972bc9413db7a34d6",
+        "assets.jsonl": "b870453324a158798498354603bcc69d59923880",
+        "economics.csv": "4bb05cbde8504a31c1407ee8a04f24bdb37ae0ea",
+        "ceiling.py": "09be7f8a1a680fd9f74315368520d8a1a9b270c4",
+        "scope.py": "eab30058c83246a187f32222f61153312bd703cd",
+        "by_market.csv": "ff18a488c95cf0a2d37e35ccee99ab153c474725"
+      },
+      "manifest_blob": "29fc8c5da1bce56c739d65d0231d7efd185bed4f"
+    },
+    {
+      "series": "R15",
+      "commit": "137807baf7add06c667b8f24826e287546bf9d5c",
+      "path_prefix": "research/inverse-adaptation-20261228/R15/",
+      "asset_ids": [
+        "R15-01",
+        "R15-02",
+        "R15-03"
+      ],
+      "files": {
+        "README.md": "9d7e11e00e9ca7f4164c9807b7cfdeb8b41f08a6",
+        "core_bounds.csv": "2e533cfe88c7991ba665bc61f70e286aa86acc37",
+        "core_movement.csv": "0ab727a034cca6f5afb11eb4c22ac8a5a7b9671b",
+        "core_opportunity.csv": "c0723077c3a1711291106a2f104b2925617d2171",
+        "tests.csv": "3d9356d6e33cb95200c8f6d843efa1af6326ed31",
+        "assets.jsonl": "cb6d0c16376d682b01198d024fb5bdfdb823fd06",
+        "core_jobs.csv": "9b94823c560b22f17d051293ec78c55dc35887f8",
+        "core_metrics.csv": "c11029e832daa0927d4a6c6231252654927660f0",
+        "study.py": "1afd66fb4b6f45934198395e5d1fdd331c5db9e9"
+      },
+      "manifest_blob": "2cbeec050a90761ce52da4b07602362c966967d3"
+    }
+  ],
+  "audit": {
+    "fixed_files_read": 66,
+    "manifest_members_read_and_matching": 59,
+    "checks": 10450,
+    "discrepancies": 0,
+    "holm_rows": 4061,
+    "max_abs_difference": 3.175237850427948e-14,
+    "details": "4061 original p group Holm and finite/range checks; R10 six-window attribution, R11 224 local/whole decomposition; R12 192 economic attribution,192 pooling identity,13 leave-one-out; R13 exact matched-count decomposition and MSE/counts; R14 1008 pair/3-action comparisons; R15 cost/movement/fixed candidate aggregate. No raw/returns/bootstrap/model fit/search replay. Original per-round internal audit remains internal, not promoted to external cold result."
+  }
+}
