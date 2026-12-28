@@ -1,0 +1,50 @@
+{
+  "checks": 441,
+  "component_sum_count": 11,
+  "distinct_dated_issue_rows": 11,
+  "full_holding_status": "HOLD_CPI_ARCHIVE",
+  "identity_rows": 11,
+  "ledger_bytes": 14185,
+  "ledger_semantic_and_canonical_equality": true,
+  "ledger_sha256": "5b3fce0908ddc85d7ab7283f3be90040d1ac66cda7079d328aa1c81fddcbc2ca",
+  "local_aggregate_sha256": "5a8e0ec638a5e16022ceb7ff1eaba326f1ec00ad44f4b2dad0e51fc7d6773be2",
+  "max_arithmetic_error": 0,
+  "new_gets": 0,
+  "raw_rows_public": 0,
+  "real_orders": 0,
+  "schema_fields": 21,
+  "source_bytes": 9117,
+  "source_sha256": "1962e9e21c2cfbc259790c05adb2d98a210f0ef79056e7365057b5fcb5fe4b3b",
+  "stage1_ledger_sha256": "ca7a35a62537f712ed6b22d937bdb51c1f36e1f3557a455d8991629f6472c4a5",
+  "stage1_source_sha256": "bf697d1164759cd429e403ab29b55604406dd2cfae88f6c5584c7d8b0ec03914",
+  "status": "PASS_SCOPED_EXACT_FIELDS",
+  "test_counts": {
+    "accrued": {
+      "EXACT": 11
+    },
+    "alias": {
+      "EQUALS_ADJUSTED_ONLY": 11
+    },
+    "price": {
+      "EXACT": 11
+    },
+    "ratio": {
+      "EXACT": 11
+    }
+  },
+  "fixed_prereg": "e42b99b236b8de65d2b5cd95f60eb7c5e95a90c4",
+  "fixed_actual": "03bf5b946d3be3f97585d1eda5f2c2cecc116fa6",
+  "fixed_actual_blob": "f398a60e37ce76c182906b89a1f245bb4119caf3",
+  "actual_independent_code_sha256": "a6f638333a98cb4dd98c5b2b56681358262f1bbbe476938fab690155635acc9a",
+  "actual_independent_code_exact": true,
+  "actual_independent_exit": 0,
+  "discrepancies": 0,
+  "scope": "Independent Fraction truncation to six decimal places and rounding to five for ratio; exact half-away-from-zero rounding for adjusted price at six places and accrued per 1000 at five places. All 33 historical arithmetic equations match. Four published illustrative legal vectors also checked. Local canonical ledger byte equality uses original displayed lexemes after independently verifying numeric values, not independent lexical reconstruction.",
+  "limits": [
+    "11 original matched TIPS only; no generalization to other instruments or reopens.",
+    "Price per100 equals adjusted only in all 11 observed cases; conditional equality, not official semantic proof for all records.",
+    "Component sum hypothetical per100 using accrued per1000 divided by ten; not actual settlement invoice, allocation, payment, fee, or return.",
+    "No additional CPI/ratio data acquired, full lifetime payment and inflation floor HOLD_CPI_ARCHIVE. Historical first availability and actual settlement unverified.",
+    "No private raw rows, identifiers, query URL or local path archived. No new requests, orders, bids, funds or ESA."
+  ]
+}
