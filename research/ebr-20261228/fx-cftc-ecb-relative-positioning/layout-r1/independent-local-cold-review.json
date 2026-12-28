@@ -1,0 +1,174 @@
+{
+  "schema": "DF-FR.EBR-FX-CFTC-ECB.SCIENCE_LAYOUT_R1.INDEPENDENT_COLD.v1",
+  "status": "PASS_INDEPENDENT_COLD",
+  "science_disposition": "NOT_SUPPORTED",
+  "fixed_refs": {
+    "original_prereg": "f3562344377ba15e465464c5795436020666c332",
+    "initial_actual_hold": "93249d5943e6479609eec183a16d0e3d44f70bd0",
+    "science_layout_r1": "58cda20f459f1b7c05b7c268b45916ebec29a6c8",
+    "r1_actual": "1cc02b9387c7977ffc0f98846a5ebcd122a2fbde"
+  },
+  "actual_execution": {
+    "authorized_cloud_read_only": true,
+    "method": "One inline deterministic Python cold review, no prior capture/science entrypoints invoked, no program writes or additional data requests.",
+    "exit_code": 0,
+    "tool_wall_time_seconds": 0.115827962,
+    "source_stdin_exact_bytes": 15192,
+    "source_stdin_sha256": "b0e7b056066b5bc4299348cb0cef4d3d5296c1567f411a52017e5d514ee19475",
+    "source_public": false,
+    "source_disclosure_note": "Exact executed stdin includes fixed owner research-private path labels. Retain identity only; no parameterized or redacted substitute was published or executed. No claim that an unexecuted source variant produced this evidence.",
+    "local_source_files_modified": false,
+    "network_requests": 0,
+    "raw_rows_public": 0,
+    "real_orders": 0
+  },
+  "identities": {
+    "actual_aggregate": {
+      "bytes": 1620,
+      "sha256": "2005a7c2d5e03783a4bd25286c541f8ef28edadde69131686e4caf241f9e80f4"
+    },
+    "capture_fx_cot.py": {
+      "bytes": 4163,
+      "sha256": "cc455020f67e4bede53741c11135a3d4a38d6e5f97c041f049cc96b358e09dc2"
+    },
+    "cftc": {
+      "bytes": 104224,
+      "sha256": "889ea14e9422f6238f7ef503807f29fb9063e88f95d8a3a2b5d049d72901ec2b"
+    },
+    "ecb_member": {
+      "bytes": 984088,
+      "sha256": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c"
+    },
+    "ecb_zip": {
+      "bytes": 29588,
+      "sha256": "1a3137de6553ef01b9189aaeca0f6cb8ecdbbdf69b3b63df52db8ead3b0f4293"
+    },
+    "fx_cot_association.py": {
+      "bytes": 11604,
+      "sha256": "5ca32b9e8f8a43d224b28efa52e25e51047c45bfb188068ff7d61f29b8e7ea7a"
+    },
+    "fx_cot_association_r1.py": {
+      "bytes": 13616,
+      "sha256": "802acfa302ae9e9970843fdf25ff67e63314062deee244ca6af8a861083d02a3"
+    }
+  },
+  "checks": {
+    "actual_control_receipt": 3,
+    "actual_negative_disposition": 1,
+    "aggregate_exact": 46,
+    "aggregate_keys": 20,
+    "aggregate_list": 4,
+    "aggregate_numeric": 24,
+    "bootstrap_nonempty": 2000,
+    "bounded_regular_file": 21,
+    "capture_status": 1,
+    "cftc_columns": 1,
+    "cftc_complete": 1,
+    "cftc_date_identity": 634,
+    "cftc_integer": 634,
+    "cftc_pin": 1,
+    "cftc_position": 634,
+    "cftc_series": 634,
+    "cftc_shape": 634,
+    "cftc_time": 634,
+    "ecb_columns": 1,
+    "ecb_common": 1,
+    "ecb_csv_pin": 1,
+    "ecb_date_value": 4611,
+    "ecb_metadata_pin": 1,
+    "ecb_receipt_binding": 1,
+    "ecb_series": 4611,
+    "ecb_shape": 4611,
+    "ecb_zip_order_crc": 1,
+    "ecb_zip_pin": 1,
+    "evaluation_finite": 123,
+    "evaluation_gate": 1,
+    "execution_marker": 3,
+    "file_length": 21,
+    "hold_preserved": 1,
+    "nonzero_baseline": 1,
+    "protocol_blob": 2,
+    "qr_full_rank": 10,
+    "qr_normal_residual": 10,
+    "request_fixed_query": 1,
+    "request_identity": 1,
+    "source_pin": 3,
+    "training_gate": 1,
+    "training_regimes": 1
+  },
+  "total_checks": 19946,
+  "total_mismatches": 0,
+  "aggregate": {
+    "attribution": [
+      "Commodity Futures Trading Commission, TFF Futures Only",
+      "Source: ECB statistics; derived reference-rate changes calculated by DF-FR"
+    ],
+    "counts": {
+      "calendar": {
+        "eval": 156,
+        "train": 155
+      },
+      "cot_common_labels": 317,
+      "dropped": {
+        "eval:COT_DELAY_EXCLUSION": 1,
+        "eval:REFERENCE_FEATURE_GAP": 24,
+        "eval:TARGET_GAP": 8,
+        "train:COT_DELAY_EXCLUSION": 14,
+        "train:REFERENCE_FEATURE_GAP": 20,
+        "train:TARGET_GAP": 4
+      },
+      "evaluation": 123,
+      "regime_evaluation": {
+        "high": 53,
+        "low": 70
+      },
+      "training": 117
+    },
+    "diagnostics": {
+      "lag_persistence_mae": 0.015523815924592515,
+      "regime_mae": {
+        "high": {
+          "augmented": 0.010810008174000315,
+          "baseline": 0.010877811955604156
+        },
+        "low": {
+          "augmented": 0.010234860578037368,
+          "baseline": 0.010213434024088556
+        }
+      },
+      "zero_change_mae": 0.010185618599232539
+    },
+    "primary": {
+      "absolute_improvement": 0.000017022289825910017,
+      "augmented_mae": 0.0104826884039401,
+      "baseline_mae": 0.01049971069376601,
+      "bootstrap_draws": 2000,
+      "paired_calendar_13_week_block_95pct": [
+        -0.0001122121322059522,
+        0.00014106012233114896
+      ],
+      "relative_improvement": 0.0016212151289098523,
+      "units": "natural-log JPY per GBP change"
+    },
+    "scope": "Historical revised reference-rate association only, not causal/PIT/prospective/OOS/strategy/ESA",
+    "status": "NOT_SUPPORTED"
+  },
+  "method": {
+    "source_verification": "Exact original preregistry and R1 protocol git blobs, exact capture/original science/R1 science source SHA256; all three recorded synthetic control receipts (6+10+7), prior HOLD retained, original and R1 actual execution markers, fixed CFTC request query/receipt identity, HTTP status, attempt count, file bytes/hash, ECB zip member order/CRC and precise original metadata receipt SHA binding verified. Independent local CSV parser checked all reference/position row shapes, time scope, identities, nonnegative integer position constraints and fixed common coverage.",
+    "chronology": "Independently enumerated calendar Friday anchors, embargoed train/eval crossing, F-7/-14/-21/-28/-35 features and F-31..-24 COT labels, prespecified delayed label exclusions, complete-target and missing denominators. Rebuilt feature using direct cross-rate ratio log and independent Euclidean week volatility. Fit only on training complete rows and computed both evaluation prediction vectors before evaluation target lookup. No physical blind historical sample or proven vintage.",
+    "math": "Independent 70-decimal-place modified Gram-Schmidt QR on raw unscaled OLS basis with intercept; training-only affine standardization of original fit has same column span. Verified full rank and high precision orthogonality of residual; no original science solver/main executed. Reconstructed identical train-only median regime, paired MAE losses, diagnostics and 2000 resamples from same frozen calendar block-start stream using an alternate iterator; compared every aggregate field and both decision criteria.",
+    "numeric_tolerance": {
+      "absolute": 2e-12,
+      "relative": 2e-10,
+      "integer_and_label_exact": true,
+      "note": "Tolerance solely cold comparison; no alteration of primary thresholds or decision."
+    }
+  },
+  "limits": [
+    "Original layout failure HOLD is unchanged and retained. Only pre-economics, exact archive binding was corrected in R1; no source acquisition was repeated.",
+    "The measured MAE improvement is ~0.1621%, below 5% material threshold. Paired interval includes zero. Zero-change diagnostic MAE is lower than either regression arm; high/low diagnostic difference is secondary, not separate qualification.",
+    "Only allowed aggregate and source attribution were returned. Raw source bytes/rows, dates per observation, features, predictions, regression coefficients and private file location labels are not published.",
+    "Revised retrospective reference-rate/positions association. Historical first availability UNKNOWN; not PIT, causal, independent market OOS, prospective, economic execution or ESA. No real trade, credentials, fees, additional data request, frozen Stage A source or qualification."
+  ],
+  "source_attribution": "Commodity Futures Trading Commission, TFF Futures Only; Source: ECB statistics; derived reference-rate changes calculated by DF-FR. Unmodified source bytes retained privately."
+}
