@@ -1,0 +1,2 @@
+# F03 独立实际冷核
+独立原机一次19,950检查零超容差：新international 32列和16必要held、264train/120eval、12 local训练路径，US固定F02摘要直接复用不重算US；local/US两套6slates×2domain、10上下文候选ID、25bp锁定与RF拒绝，exact Fraction无放回概率。共享48评价路径只重构一次，48机会诊断、两选择器48 knowledge区间、9 transfer区间及6 size条件交互区间(126端点)，Decimal45/Fraction漂移、共同12月块prefix重建。最大误差3.330669e−15 wealth；transfer CI4.68e−17。确认NOT_SUPPORTED_SCOPED_DESCRIPTIVE。0GET/主评分/原US重跑/原件修改/原始值公开。跨市场同时间并非独立时间OOS；训练长度/size/区域与后版源差异不等市场因果效应；概率期望非NAV、没有正式资格或真实执行。
