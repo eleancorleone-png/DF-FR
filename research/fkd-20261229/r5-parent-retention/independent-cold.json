@@ -1,0 +1,30 @@
+{
+  "status": "PASS_LIMITED_INDEPENDENT_COLD_SYNTHETIC_R5_PARENT_RETENTION",
+  "checks": 715,
+  "protocol_sha256": "48557274055893653e3e449943c05fd7592844e7aa77843c4eb3f83fd8468959",
+  "runtime_version": "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220",
+  "wheel_sha256": "e06befffe3d0c042e272824697f84ede17536f8a0590d24afd3e0a659d64046a",
+  "db_sha256": "7d2eb0bd0f7f77a6ef4aeda3fd74ea18ee4567b29b90d33130e0e5ce509bcefb",
+  "copy_sha256": "cb65b2fac5ce4962fd9f24995a4c03726a8172bd72891bf058fad91be6d0c82a",
+  "record_checks": 83,
+  "source_files": 75,
+  "rows": 6,
+  "ticks": 18,
+  "paths": 6,
+  "fee_evaluations": 18,
+  "period_steps": 54,
+  "tasks": 2,
+  "committed_generation": 1,
+  "projection_domains": 7,
+  "reopen_db_equal": true,
+  "parent_never_dev_winner_retained": true,
+  "child_dev_win_obs_loss": true,
+  "reviewer_worker_runs": 0,
+  "new_data_gets": 0,
+  "scope": "SYNTHETIC_ONLY_NO_FINANCIAL_EVIDENCE",
+  "limits": [
+    "artificial fixed targets, no autonomous strategy discovery",
+    "snapshot readback only, no real crash or market recovery",
+    "no actual data or qualification"
+  ]
+}
