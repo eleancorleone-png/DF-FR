@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_DIVIDEND_DISTRIBUTION_PRICE_COMPENSATION",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-DIVIDEND-YIELD-DECOMPOSITION",
+  "base_assets": [
+    "URA-KET-DP-CULTIVATION-HISTORICAL-20261229-1",
+    "URA-FKD-NI-FINANCING-TAIL-HISTORICAL-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-DIVIDEND-YIELD-DECOMPOSITION-20261229-1",
+  "new_source_result_ref": "git:blob:4285ecad4b20a95165f05fcee9ca2a0b3c1cd950",
+  "raw_result_sha256": "471f67235ceb65602e6ec3ed2fd47613c85d4cd132194c34d3808f358f2bd010",
+  "result_commit": "accecf97ba2f507e0649dce95d2a00d87ad24d82",
+  "disposition": "固定 French Dec2024 FIZ 规模×正股息率六VW月度组合含息T/除息X两源（各一次HTTP200，71797/71749B），1170完整月192707–202412且6标签同序，196407–199406、199407–202406各固定360月。同规模H−L、M−L、H−M月均价差按T=X+(T−X)恒等分解，保留来源原单位（两档未明确百分比，不换算收益率/bp/财富）。H−L T/X/分配相关残差小规模早段−.020722/−.376722/+.356000，大规模早段+.109472/−.271917/+.381389；小规模后段−.086528/−.349833/+.263306，大规模后段−.066889/−.319917/+.253028。12固定差除息全负、分配相关全正、含息9负3正；较高股息相关分配成分补偿较低除息表现，但未必改善总收益。一次实际主算，独立Fraction原件8640精确数值、36均值、24正负计数、24恒等式全一致，最大舍入差4.444444e−51；首次metadata标题HOLD未读数值，R1仅标题固定，未再GET/评分。科研用途：生成/评价须明确总回报合同、分配与价格行为不同，不能只按分配率或除息价判定经济价值；后续加入实际现金流/成本/风险匹配/独立前瞻。非策略搜索/工程接入/资格或可执行经济优势。",
+  "retained_gaps": [
+    "FIZ同一重建历史，首次可得UNKNOWN，非逐股PIT/独立OOS。只含正股息公司，不能推广至零股息或其他市场；两档未明确百分比，保留来源原单位，禁止收益率/bp/财富转换。作者许可学术式聚合图表，原件私有不再分发。",
+    "T−X是分配相关残差并非精确现金支付、股息时点或可交易收益；组内权重、构造、再投资和重配差异未知。未估真实交易、税、融资、费用、回购、净值或风险溢价；同规模非风险/风格/行业匹配。",
+    "十二固定同历史价差非独立样本、无显著性或因果结论；不反向筛选、不全局排除高股息、不新增硬门，不推断自主生成、培养、动态匹配成效；正式资格NOT_EVALUATED、独立金融NOT_ESTABLISHED。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:bfe417777ca88ef0779a14de314d1215b043c069",
+  "new_asset_content_hash": "5d9b70a06ad97ce115ead11c3987de443b8bde400b305df8cdb8e3a4bcbc8a7d"
+}

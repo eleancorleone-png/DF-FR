@@ -758,6 +758,13 @@
       "evidence_file": "experiments/fkd-ecb-price-action-transfer-20261229/evidence-delta.json",
       "evidence_sha256": "a972fd8c85f60357ed92be772cf44e838c4434c4baea8cc1cdcef8f1c5bc5bbf",
       "result_commit": "a5630d99bd0c0a23d7765aaa425382322b2efb69"
+    },
+    {
+      "asset_file": "experiments/fkd-dividend-yield-decomposition-20261229/asset-delta.jsonl",
+      "asset_sha256": "0a8de93840c2355c1155ba5d5ab5ac22badf79447f59756bd5a51b8679eadcc9",
+      "evidence_file": "experiments/fkd-dividend-yield-decomposition-20261229/evidence-delta.json",
+      "evidence_sha256": "f262e7d76022929e2924614ab3e79098c573e1101030577b4a6f079b92f7879f",
+      "result_commit": "accecf97ba2f507e0649dce95d2a00d87ad24d82"
     }
   ],
   "limits": [
