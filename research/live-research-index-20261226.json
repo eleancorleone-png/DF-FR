@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T09:44:20Z",
+  "updated_utc": "2026-12-29T09:52:40Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -818,6 +818,18 @@
       "ref": "6eb169806234a0109c12cb97b92cb5c9515229b9",
       "path": "research/fkd-20261229/openap-volatility-quintiles/RESULT.md",
       "scope": "Reused exact same licensed source; actual risk grading descriptive, no stable return advantage or qualification, URA231."
+    },
+    {
+      "name": "FKD OpenAP earnings news proxies",
+      "ref": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+      "path": "research/fkd-20261229/openap-pead-quintiles/RESULT.md",
+      "scope": "Historical fixed author sleeves, announcement spread attenuates, no stable economic support; URA232."
+    },
+    {
+      "name": "FKD OpenAP unified R5 entry host boundary",
+      "ref": "1bea56f75ae887a458f6f59b9eb883dbf85108d4",
+      "path": "research/fkd-20261229/openap-runtime-entry-host-hold-20261229.md",
+      "scope": "Prior contract/worker reused; current source-specific actual run HOLD because original host disconnected, not claimed executed."
     }
   ],
   "active": [
