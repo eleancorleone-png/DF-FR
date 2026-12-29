@@ -1,0 +1,119 @@
+{
+  "batch": 11,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 74,
+  "author_reviewed_after": 86,
+  "components_before": 82,
+  "components_after": 94,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-TR02-1",
+      "base_line": 53,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "3800faaed0ce35a6d469771bef9bed8336fceeb533fc4dc8949229f2970c74ef",
+      "components": [
+        "residual_protection_order_clock_boundary"
+      ]
+    },
+    {
+      "id": "URA-TR03-1",
+      "base_line": 54,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "bac771f85362e9a30929468152a5d741bf311aa8c052ceb983fdbbb91ae863db",
+      "components": [
+        "queue_adverse_selection_model_boundary"
+      ]
+    },
+    {
+      "id": "URA-TR04-1",
+      "base_line": 55,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "13561031c2cfd2c98ad141fd0c2d920f9ffcf37017ce5f1fa0d243105a4b60a9",
+      "components": [
+        "intent_completion_shortfall_metric"
+      ]
+    },
+    {
+      "id": "URA-TR05-1",
+      "base_line": 56,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "6fa71e3d52e95bcc3b351356ddb6fddf53f8ee44540f2587b557d12f52178902",
+      "components": [
+        "separate_event_clock_decision_decay"
+      ]
+    },
+    {
+      "id": "URA-TR06-1",
+      "base_line": 57,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "56234a8182f939d37fb068b0d7874205baba3b065783d0a04ea781a9b5b207e5",
+      "components": [
+        "intent_cost_cash_reconciliation"
+      ]
+    },
+    {
+      "id": "URA-TR08-1",
+      "base_line": 59,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "706b088427a35e02986d6b9815fc4e590abe97dc9d0260679fc298e9fc3eef80",
+      "components": [
+        "joint_crisis_exit_constraint_boundary"
+      ]
+    },
+    {
+      "id": "URA-TR09-1",
+      "base_line": 60,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "8c715d74e1fa247e92182ff98b51ce42f58681828b565d7116e11957bfd7eed4",
+      "components": [
+        "venue_rule_normalization_boundary"
+      ]
+    },
+    {
+      "id": "URA-TR10-1",
+      "base_line": 61,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "de36e78387d1afa3b6e21fa82cd7c96750f89c8b4aa1fb976a30d5bd40a17f11",
+      "components": [
+        "joint_liquidity_cap_masks_capital_effect"
+      ]
+    },
+    {
+      "id": "URA-PL01-1",
+      "base_line": 62,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "ebac00c802c4fb0f9a30e732e207fe2c5f7e831166bcee2e225a073d54e10e92",
+      "components": [
+        "leverage_config_not_economic_event"
+      ]
+    },
+    {
+      "id": "URA-PL02-1",
+      "base_line": 63,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "4f752d64246caec12ac22d5f079d733e6c33355274b59bd90ad64f72c3633688",
+      "components": [
+        "piecewise_margin_trigger_scope"
+      ]
+    },
+    {
+      "id": "URA-PL03-1",
+      "base_line": 64,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "f276e2f6583515e0914a7692a601b20d2c06a236454a4ab37ab05fc7306bfb96",
+      "components": [
+        "leverage_exposure_confounding_boundary"
+      ]
+    },
+    {
+      "id": "URA-PL04-1",
+      "base_line": 65,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "1dfdd51ea66ea006e621dc111fe6e7b477213d7f53ce92f8a7293b2b1d9b732c",
+      "components": [
+        "erc_fractional_kelly_objective_separation"
+      ]
+    }
+  ],
+  "scope": "12 original TR/PL public fixed report/code and actual synthetic original receipts embedded, no raw/frozen/fee data, no rerun or new execution. No real account/risk action or strategy qualification. Review distinct from runtime consumption/financial effectiveness."
+}

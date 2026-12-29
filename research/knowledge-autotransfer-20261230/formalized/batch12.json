@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "gaussian_expected_improvement_per_cost",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r17-active-research-resource-allocation-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "ff930866bca52462265afe8dcb1aaa7eef90947a"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "posterior_mean",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "posterior_sd",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "incumbent",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "cost",
+          "type": "scalar",
+          "unit": "resource_measured",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_improvement",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "improvement_per_cost",
+          "type": "scalar",
+          "unit": "utility_per_resource",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Maximize Gaussian posterior, feasible comparable incumbent b; sigma>0 gives d=mu−b,z=d/sigma, EI=d Phi(z)+sigma phi(z); sigma=0 gives max(d,0). Positive measured/estimated cost, include acquisition/IO/review overhead. Noisy incumbent differs from max observed noisy value."
+      ],
+      "evidence": [
+        "R17 hypothetical A mu12,sigma2,b10 cost1 EI2.1666; B mu10,sigma8 cost4 EI3.1915 and ratio .7979."
+      ],
+      "limitations": [
+        "Posterior must be calibrated, correlated batch acquisition not additive, no greedy/global optimum claim, no actual measured resource savings."
+      ],
+      "reason": "No registered posterior and common resource/utility adapter."
+    },
+    {
+      "id": "paired_simulator_factorial_effect_scope",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r18-scientific-discovery-causal-inference-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "95665b3b61949494813e626bf7d34fe8f6c09b66"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "outcome_00",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "outcome_01",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "outcome_10",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "outcome_11",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "paired_interaction",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Frozen scenario distribution and common exogenous potential streams, independent scenario blocks, comparable capital/risk, outcomes include no-fill. Pairwise effect E(Y1−Y0); factorial interaction mean(Y11−Y10−Y01+Y00). Pre-treatment only for strata; avoid conditioning on mediator/post-treatment fill."
+      ],
+      "evidence": [
+        "R18 illustrative observational confounding liquid maker8/taker10bp, illiquid −2/0bp, differing liquid mix produces observed maker advantage despite within-stratum −2bp. No original factorial market experiment."
+      ],
+      "limitations": [
+        "Seed equality alone not stream equality when consumption varies; simulator-specific effect, no real causal identification."
+      ],
+      "reason": "No registered paired scenario-binding and outcome schema adapter."
+    },
+    {
+      "id": "collateral_pool_partition_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/pl05-margin-pools-20261226/README.md",
+          "ref": "cd7d6333904aee057f3ab31a67c55d7fe3d0771b",
+          "blob": "b44ae2024f4f41e870a8075ff3b37bd250f44e18"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Each collateral amount belongs to one permitted pool, independently calculate pool equity and maintenance under applicable explicit assumptions. Pool trigger counts and affected-account counts have different denominators. Shared pool can transmit risk across legs."
+      ],
+      "evidence": [
+        "512 shared synthetic paths×120×6 arms×3 assets; fixed leverage cross/isolated/mixed pool triggers71/537/283, affected accounts71/371/245, current-step positive-PnL legs closed40/0/24."
+      ],
+      "limitations": [
+        "No actual venue semantics, whole pool marked close proxy not fills, positive leg current step not lifetime, rejected utilisation uses candidate L; no persisted configuration, no real collateral recommendation."
+      ]
+    },
+    {
+      "id": "conditional_mean_optimal_mse_gain",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr01-predictability-boundaries-20261226.md",
+          "ref": "1f7700cc79f76cfefb08178e6c6c13beb663098a",
+          "blob": "3157c22a132811bc81532c5737ea936422ce01ca"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "fine_conditional_mean",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "coarse_conditional_mean",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "future_outcome",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "optimal_mse_gain",
+          "type": "scalar",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For square-integrable Y and nested information B⊆X, true conditional means m_X,m_B; E[(Y−m_B)^2]−E[(Y−m_X)^2]=E[(m_X−m_B)^2]≥0 by orthogonal projection. Fitted models need not attain identity; forecast then mature outcome."
+      ],
+      "evidence": [
+        "FSR01 independent mathematical identity, no market test."
+      ],
+      "limitations": [
+        "No proof actual conditional means observable; expected MSE not cash utility or future profitability."
+      ],
+      "reason": "No registered true conditional oracle/paired forecast metric semantics."
+    },
+    {
+      "id": "distribution_information_without_mean_edge",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr01-predictability-boundaries-20261226.md",
+          "ref": "1f7700cc79f76cfefb08178e6c6c13beb663098a",
+          "blob": "3157c22a132811bc81532c5737ea936422ce01ca"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Independent fair signs X,E; Y=E(1+.8X). Conditional mean zero, conditional second moments3.24,.04; magnitude reveals X, MI ln2 nats. Bounded X-measurable linear exposure has expected gross zero; positive trading costs make nonzero-cost trading worse than cash in this toy."
+      ],
+      "evidence": [
+        "200000 synthetic observations in original; analytical conditional second moments; source uses XE sign factor equivalently independent."
+      ],
+      "limitations": [
+        "No universal absence of volatility/risk/execution value; no actual economic forecast or market result."
+      ]
+    },
+    {
+      "id": "symmetric_direction_hit_cost_threshold",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr01-predictability-boundaries-20261226.md",
+          "ref": "1f7700cc79f76cfefb08178e6c6c13beb663098a",
+          "blob": "3157c22a132811bc81532c5737ea936422ce01ca"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "payoff_magnitude",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "hit_probability",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "roundtrip_cost",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_net",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "break_even_hit_probability",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Assume equal positive magnitude a for correct/incorrect unit signed directional exposure, p∈[0,1], fixed c≥0 in same return units. Expected net a(2p−1)−c; strict positivity iff p>(1+c/a)/2. Threshold may exceed one; no strict gain possible then."
+      ],
+      "evidence": [
+        "a10bp,c3bp threshold .65; p.6 exact net−1bp, original simulation −.9581bp."
+      ],
+      "limitations": [
+        "Asymmetric payoffs, variable costs, timing and sizing break this simplification; no actual fills or signed-strategy authorization."
+      ],
+      "reason": "No validated conditional payoff contract/adapter."
+    },
+    {
+      "id": "selected_null_family_false_positive_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr03-alpha-attribution-20261226.md",
+          "ref": "4d68554be65e4f8f0e103081d28faf58c8eb3898",
+          "blob": "7afb65a2e635ec36c52a91010fa61cea41d2fca0"
+        },
+        {
+          "path": "research/stage-b-external/BSR06.md",
+          "ref": "4b58a24986efdd8217e53e09f012a4d7b23f8cab",
+          "blob": "eea7c4e2b806f86ca479b2347a64a5d79fc21f67"
+        },
+        {
+          "path": "research/df-fr-r25-s1-20261226/README.md",
+          "ref": "3ef324c0dda86ef68ff357293546786ea5f2535a",
+          "blob": "233232d1e4c1a45d5373259b41104dfc75ea4c96"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "K independent test scores under true null and exact per-test alpha: P(any false rejection)=1−(1−alpha)^K. Per-test alpha control alone under dependence does not bound family error by alpha; use valid complete-family correction; expected count sum actual marginal probabilities independent not required. Independent untouched test can maintain conditional alpha under null."
+      ],
+      "evidence": [
+        "FSR03 8000 synthetic families, K100 development false reject .9945, independent test .047. V13 fixed family full Holm/BH/BY zero, post-hoc top2 gives two each invalid; preserved failed initial BY expectation."
+      ],
+      "limitations": [
+        "Dependence not independence; no actual market false-positive estimate; distinct selection-history evidence, complement existing family correction."
+      ]
+    },
+    {
+      "id": "complementary_information_nonmyopic_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr09-research-allocation-20261226.md",
+          "ref": "b59ca3d891b0b5542909aa4758a17ab742f82dca",
+          "blob": "a43d3c5b5e6c65932d9de963f178d7fe2701855f"
+        },
+        {
+          "path": "research/df-fr-fsr09-research-allocation-supplement-20261226.md",
+          "ref": "fc45e0d68f38e9c926f8a332c008369fd31eac7d",
+          "blob": "3691d3ae39c95807754d4e9d279b2cc16d105987"
+        },
+        {
+          "path": "research/stage-b-external/BSR09.md",
+          "ref": "0033459b8a345fa4886a6a260d003c05f6c3583b",
+          "blob": "bfad4ea006d75038cb15a765f3361e3b451bfa5a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fair independent bits A,B; correct XOR decision reward1; each revealed alone zero gross EVSI, together .5, each cost .1 gives joint net .3. Equivalent Y1=Z,Y2=H xor Z individually zero MI about H, jointly1 bit. Single-task value does not guarantee submodular batch value."
+      ],
+      "evidence": [
+        "Analytical counterexample and complementary task design, budget4 with A(cost3,value5) vs B,C(cost2,value3 each) ratio greedy5<6."
+      ],
+      "limitations": [
+        "No measured real research improvement; distinct synergy gap vs earlier EVSI and indivisible budget counterexample, no extra scheduler."
+      ]
+    },
+    {
+      "id": "cumulative_reward_vs_terminal_identification",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr09-research-allocation-20261226.md",
+          "ref": "b59ca3d891b0b5542909aa4758a17ab742f82dca",
+          "blob": "a43d3c5b5e6c65932d9de963f178d7fe2701855f"
+        },
+        {
+          "path": "research/df-fr-fsr09-research-allocation-supplement-20261226.md",
+          "ref": "fc45e0d68f38e9c926f8a332c008369fd31eac7d",
+          "blob": "3691d3ae39c95807754d4e9d279b2cc16d105987"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Stationary equal-cost Bernoulli arm toy: maximize total observed successes differs from identifying best arm at fixed end. Compare policies on common latent outcome streams; distinct objectives, budgets and final choice."
+      ],
+      "evidence": [
+        "Five-arm 4000 paired worlds: greedy34.397/.5675, Thompson33.06275/.8155 cumulative successes/best-arm hit. Four-arm 2000 worlds: 33.106/.7825 and31.3045/.954."
+      ],
+      "limitations": [
+        "Different datasets/initialization and UCB variant; no pooling, no independent CIs, nonstationary research and dependent task prerequisites not captured."
+      ]
+    },
+    {
+      "id": "adaptive_feedback_vs_fixed_window_counterexample",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr10-unified-discovery-20261226.md",
+          "ref": "041008e1aed26dac27ed5700e85a75a1da9ca98f",
+          "blob": "0cc4b9a54ab1197f6f33ab71605e30d1540fcc43"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Predict prequentially using observed covariate and only prior labels; compare static, expanding, fixed rolling20, heuristic shift threshold .45 on identical latent streams. Relative preference within misspecified model set does not establish adequacy."
+      ],
+      "evidence": [
+        "2000 synthetic paths×240, slopes+.6/−.6/+.6 in 80-step phases; MSE static1.57366, expanding1.36610, rolling1.1474176, adaptive1.17948. Heuristic loses to rolling."
+      ],
+      "limitations": [
+        "Not full autonomous scientific discovery or economic evidence; no market, hypothesis generation, resource adaptation, independent CIs, or optimality claim."
+      ]
+    },
+    {
+      "id": "dependent_additive_return_variance",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR06.md",
+          "ref": "4b58a24986efdd8217e53e09f012a4d7b23f8cab",
+          "blob": "eea7c4e2b806f86ca479b2347a64a5d79fc21f67"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "autocovariance",
+          "type": "series",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "horizon_count",
+          "type": "scalar",
+          "unit": "step_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sum_variance",
+          "type": "scalar",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "mean_variance",
+          "type": "scalar",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For weakly stationary finite variance additive sequence, Var(sum_n)=n gamma0+2Σ_{k=1}^{n−1}(n−k)gamma_k; Var(mean)=Var(sum)/n². For stationary AR1 fixed |rho|<1 and large n, n_eff≈n(1−rho)/(1+rho)."
+      ],
+      "evidence": [
+        "rho=.8,n1000 approx111.11; two-step variance3.6 gamma0. Analytical BSR06."
+      ],
+      "limitations": [
+        "Not direct compounded return variance or universal effective sample size; zero aggregate covariance sum need not each lag zero. HAC/block choices require dependence assumptions."
+      ],
+      "reason": "No registered autocovariance and additive horizon adapter."
+    },
+    {
+      "id": "fixed_symbol_information_payoff_scale_counterexample",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr01-predictability-boundaries-20261226.md",
+          "ref": "1f7700cc79f76cfefb08178e6c6c13beb663098a",
+          "blob": "3157c22a132811bc81532c5737ea936422ce01ca"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "On balanced symmetric binary sign channel, information ln2+p ln p+(1−p)ln(1−p) nats independent of strictly positive outcome magnitude a. Holding p,c fixed, varying a can reverse expected net a(2p−1)−c."
+      ],
+      "evidence": [
+        "At p=.6,c3bp, a10bp net−1bp vs a20bp +1bp, identical symbol information. Analytical boundary."
+      ],
+      "limitations": [
+        "Same-cost symmetric unit exposure toy, not actual trading; distinct nonidentification by symbol scale, related hit-rate formula but no redundant engine."
+      ]
+    }
+  ]
+}

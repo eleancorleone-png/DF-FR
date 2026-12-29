@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "residual_protection_order_clock_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr02-order-lifecycle-20261226/README.md",
+          "ref": "1e195094091d88b1685c24b08b81c8b53a2b48fe",
+          "blob": "512028ac89318fd6f1c27b662f90a47a4348af98"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Residual actual position = first fill−confirmed close+late parent fill in same-direction fixture; protection based on reconciled residual; cancel request not terminal acknowledgement; authoritative sequence and reports distinct. FOK all/none and IOC remainder cancellation in constructed rules."
+      ],
+      "evidence": [
+        "144 single-level,18 gap,27 bracket scenarios; deliberately naive logic underprotects21; fill then cancel fills2 vs reverse0. Exact oracle VWAP uses future realized volume."
+      ],
+      "limitations": [
+        "No native rc11 lifecycle verified; not measured bug incidence or venue rules, do not assume atomic OCO/instant protection; no actual execution."
+      ]
+    },
+    {
+      "id": "queue_adverse_selection_model_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr03-queue-adverse-selection-20261226/README.md",
+          "ref": "f5003576d8018bbdb841e039d1a4f77191691c7a",
+          "blob": "53309d12f1bf0072cb380832d26fb61c2273d688"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Conditional queue assumptions affect fill quantity and adverse markout jointly; compare all intents and same path, not fill-only averages. Except deliberately invalid touch model, delta fills constrained by active traded volume and queue-ahead assumption."
+      ],
+      "evidence": [
+        "10000 common synthetic paths ×5 arms; touch/front/probability/trade-only/hidden per-intent .059394/−.012447/−.055552/−.068326/−.072358; fill toxic share .3582→.8499."
+      ],
+      "limitations": [
+        "Constructed toxic state and common terminal markout; touch violates volume, hidden not lower bound, model cancellation assumptions uncalibrated; no actual market regime or current native fill inference."
+      ]
+    },
+    {
+      "id": "intent_completion_shortfall_metric",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/tr04-market-impact-20261226/README.md",
+          "ref": "7ffdb6aa915a374a54964f6c2a1c7773a3e113ff",
+          "blob": "1d65ed0ef502475a8a2f1d04db36827387416bd0"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "intended_notional",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "executed_notional",
+          "type": "series",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "execution_shortfall_rate",
+          "type": "series",
+          "unit": "basis_points",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "terminal_signed_mid_change",
+          "type": "scalar",
+          "unit": "basis_points",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "completion_ratio",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "intent_weighted_shortfall",
+          "type": "scalar",
+          "unit": "basis_points",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Toy buy-only reference notional Q>0, q_t≥0, Σq≤Q; completion Σq/Q; intent shortfall=[Σq_t c_t+(Q−Σq) m_T]/Q using same bp reference, q_t and c_t paired, c_t includes all designated costs. Keep completion and opportunity proxy separate from wallet."
+      ],
+      "evidence": [
+        "2048 shared paths; Q100000 immediate/TWAP/participation completion .045/.447/.342 and mean shortfall1.283/12.912/8.412bp; residual impact recurrence multiplier .6. Lower cost with low completion not superior."
+      ],
+      "limitations": [
+        "Not account capital or actual fill; assumed current-bucket capacity, buy-only, synthetic depth and incremental impact potentially overlap; linear bp units."
+      ],
+      "reason": "No validated unit-bound TCA adapter; use existing provenance ledger rather than duplicate."
+    },
+    {
+      "id": "separate_event_clock_decision_decay",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr05-latency-20261226/README.md",
+          "ref": "7b70033476284ecc448c6f3278aac790b52fdae1",
+          "blob": "80830b9f685a15923fd661ad4dc24a74e03a4ee0"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Distinguish event, receipt, initialization, decision, submit, venue arrival, fill and report; cross-clock subtraction requires offset uncertainty. Fixed exit index30 in toy net=s(p30−p_d)−.0006. Cancel race strictly fill<cancel-effective; tie unresolved."
+      ],
+      "evidence": [
+        "20000 synthetic paths mean net bp delay0/5/10/20 15.8317/1.8896/−3.1005/−5.6997; hit counts delay0→10 9654→17332; ties954→513."
+      ],
+      "limitations": [
+        "Simulation step not real time; planted edge, full-fill, no observed clock drift/receipt or actual network latency; no direct matching policy inferred."
+      ]
+    },
+    {
+      "id": "intent_cost_cash_reconciliation",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/tr06-cost-decomposition-20261226/README.md",
+          "ref": "9ab3994131728624e7050bc93fa6e4789b4a4439",
+          "blob": "342b9bbac8c9699a8003961a6dd8ebce23202519"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "direction",
+          "type": "scalar",
+          "unit": "signed_direction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "intent_quantity",
+          "type": "scalar",
+          "unit": "asset_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "filled_quantity",
+          "type": "scalar",
+          "unit": "asset_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "decision_price",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fill_price",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "terminal_mark",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fee",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "signed_funding_paid",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "analytic_shortfall",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "wallet_net_mark_pnl",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Let H=s(p_T−p0), 0≤q≤Q. IS=sq(p_fill−p0)+(Q−q)H+fee; QH−IS−funding=sq(p_T−p_fill)−fee−funding. Opportunity term signed and not cash; fee/funding once; fill already embeds implicit costs."
+      ],
+      "evidence": [
+        "20000 common synthetic paths ×4 rates; at .0002 correct mean2.14819, double-subtracted spread/impact/fee yields−.91015; 160000 elementwise identity assertions."
+      ],
+      "limitations": [
+        "Terminal mark not exit fill; no exit fee or real venue rates; analytical TCA doesn't write wallet."
+      ],
+      "reason": "No registered ledger comparison adapter; existing ledger canonical."
+    },
+    {
+      "id": "joint_crisis_exit_constraint_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr08-extreme-stress-20261226/README.md",
+          "ref": "94b6326eab888509f94383b83f66d34af825d6a4",
+          "blob": "d45e887d1eb9641967dca771f93faad11fc9a0ca"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Joint shock scenario can produce dependence/volatility jump and zero then limited depth; actual residual remains until confirmed closure. Stress marks, assumed observation visibility and liquidity assumptions distinct; missing observation not proof of loss or fill."
+      ],
+      "evidence": [
+        "4096 paths; 3x stress unconstrained/constrained mean max DD .69632/.89299, negative terminal equity155/905; tagged missing20480 but simulator used true marks."
+      ],
+      "limitations": [
+        "3x is historical synthetic stress not permission; liquidity and fees jointly modified, no actual outage or real liquidation, synthetic scheduled exit not predictive."
+      ]
+    },
+    {
+      "id": "venue_rule_normalization_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr09-venue-rules-20261226/README.md",
+          "ref": "c00d8bcb347b25f3d3597ff0ad1b9698bfcc5c07",
+          "blob": "6881b2ffb859ba66adeb8dc1968b7f50aebf86a8"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Normalize quantity and limit only under correct venue effective rule snapshot; synthetic example floors quantity, buy-limit floor/sell-limit ceiling, then tests positive size, minimum notional, side-specific band and fee+IM. Actual quantity/notional constraints may differ; acceptance not fill."
+      ],
+      "evidence": [
+        "20000 shared intents ×3 parameter sets A/B/changed A accepted14778/7413/6848."
+      ],
+      "limitations": [
+        "Parameters synthetic and joint changes noncausal; float not production validation, B significant-digit simplified, reference quantity cap not limit-notional bound. No current historical fee/venue claims."
+      ]
+    },
+    {
+      "id": "joint_liquidity_cap_masks_capital_effect",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr10-unified-simulation-20261226/README.md",
+          "ref": "6cca43548586facb8eb0dafda9b6d14cb2995a76",
+          "blob": "10d75b40e481dd3642e76adf23fdfeb7c2807a52"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Toy two-strategy round-trip gross demand D≥0, same proportional cap min(D,max(E,0),depth); when depth is binding below capital, adding capital constraint does not change admitted size. Shared resource accounting distinct from independent accounts."
+      ],
+      "evidence": [
+        "4096 paired synthetic paths×60×8 arms; shared depth cap capital on/off no-cost mean PnL27.9003 and cost−13.9342; unrestricted no-cost exceeded budget48640 account steps."
+      ],
+      "limitations": [
+        "Common two-sided gross depth deliberately conservative; no persistent positions/real order lifecycle/funding, proxy fee+impact bundled, not universal irrelevance of capital risk."
+      ]
+    },
+    {
+      "id": "leverage_config_not_economic_event",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/pl01-position-leverage-reuse-20261226/README.md",
+          "ref": "af5c366c25727571b3d7fb44fd7697dc60956613",
+          "blob": "c0867d844d4319037580d89e3881ee3c047530c7"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For fixed position q, linear notional N=|q|p, simplified IM=N/L; configured leverage changes reserves, not q, fills or marked equity. Verify available collateral and applicable rules, rejection retains state; no invented pnl."
+      ],
+      "evidence": [
+        "240 exact synthetic arithmetic combinations; N2000,E500, L5→2 IM400→1000 violates simplified admission. rc11 setter source does not itself recompute reserves; native runtime unavailable in original."
+      ],
+      "limitations": [
+        "Do not infer maintenance scales with leverage or real venue rights; simplified model no fees/open orders/other collateral."
+      ]
+    },
+    {
+      "id": "piecewise_margin_trigger_scope",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/pl02-unified-margin-20261226/README.md",
+          "ref": "f7074fffe6d39ead6d33d03b56a9837f302c5ca2",
+          "blob": "645246315cdeb9dbcef4094635484adbc8bba750"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Single linear one-way, single collateral fixed other net contribution hypothetical MM=N r_k−d_k; deduction recurrence maintains continuity; trigger gap root must be in applicable notional tier at root and nonnegative; absent root not safety certificate. Trigger not fill or liquidation execution."
+      ],
+      "evidence": [
+        "5001 synthetic integral equivalence checks,187 roots,29 absent; 118 admission accept,266 reject constructed arithmetic. Original data rates hypothetical; no live calibration."
+      ],
+      "limitations": [
+        "No actual venue rule/tier inference, root is analytical diagnostic not authorization or account liquidation action; existing ledger and risk core authoritative."
+      ]
+    },
+    {
+      "id": "leverage_exposure_confounding_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/pl03-position-leverage-factorial-20261226/README.md",
+          "ref": "d53e139428092846c38ba6dcc63d78ad914752f8",
+          "blob": "d159dc5c6bb9b09bbe490ca654114ecda91e12d6"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Toy target quantity=direction×allocated margin×configured leverage/price, rejected target retains q; varying leverage and target jointly confounds exposure. Isolate configuration-only event with fixed actual quantity, then compare same price paths."
+      ],
+      "evidence": [
+        "256 paths×240×8 arms; no-edge fixed margin fixed/dynamic L mean returns−.110677/−.073664 and trigger counts56/5; edge changes generated price trajectories; within-edge same shocks/paths."
+      ],
+      "limitations": [
+        "No separate configuration event, actual native margin or market evidence; not recommendation to change leverage."
+      ]
+    },
+    {
+      "id": "erc_fractional_kelly_objective_separation",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/pl04-minimal-integration-20261226/README.md",
+          "ref": "b29d4e00754df566f5721889d2993a4aad8f6cfe",
+          "blob": "b8786a7d3fdae80f5dc3272f3a4fde1c307e1acb"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "covariance",
+          "type": "vector_series",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "mean_return",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "erc_weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "kelly_approx_weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Positive-definite Σ, positive x minimizes .5x'Σx−Σ_i log(x_i)/n, gives x_i(Σx)_i=1/n; normalize x by sum for same relative risk shares. Small-return, unconstrained approximate fractional Kelly λΣ⁻¹μ with λ=.25 source; normalization changes total exposure and no longer same Kelly fraction."
+      ],
+      "evidence": [
+        "512 common synthetic paths×120×4; ERC .58878874/.26981094/.14140032; mean max DD equal/ERC/quarter Kelly/normalized .195448/.133377/.086767/.106286; Kelly gross .808666 vs others1."
+      ],
+      "limitations": [
+        "Known toy parameters, frictionless and unequal gross not economic outperformance; no actual portfolio recommendation or validation; no new optimizer."
+      ],
+      "reason": "No validated matrix/estimation adapter in current knowledge runtime; use existing portfolio core with isolated comparison."
+    }
+  ]
+}

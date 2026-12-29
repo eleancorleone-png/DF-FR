@@ -1,0 +1,119 @@
+{
+  "batch": 12,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 86,
+  "author_reviewed_after": 98,
+  "components_before": 94,
+  "components_after": 106,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R17-1",
+      "base_line": 17,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "608bf25134739ab3d433237a7cc9f22202ecbae5126bd8ea78055e9fd5a8832b",
+      "components": [
+        "gaussian_expected_improvement_per_cost"
+      ]
+    },
+    {
+      "id": "URA-R18-1",
+      "base_line": 18,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "ee327d456b70c746275fe6e7b8d8045b9b0b89beceaeec6bc6657edc91581d89",
+      "components": [
+        "paired_simulator_factorial_effect_scope"
+      ]
+    },
+    {
+      "id": "URA-PL05-1",
+      "base_line": 66,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "80343f8c47c139e4822648ce626fab0b08fdb6db1b471245e996c4619b98b73e",
+      "components": [
+        "collateral_pool_partition_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR01-1",
+      "base_line": 67,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "f2504c9744c868b3e65cd656ee6fbe3111d633987ba9e77dfaa18a23ba18aa50",
+      "components": [
+        "conditional_mean_optimal_mse_gain"
+      ]
+    },
+    {
+      "id": "URA-FSR01-2",
+      "base_line": 68,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a74e8fa0ec544782f35b33e3d600d15f6da26a96f3438be789552b65f0627f68",
+      "components": [
+        "distribution_information_without_mean_edge"
+      ]
+    },
+    {
+      "id": "URA-FSR01-3",
+      "base_line": 69,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "dc2de45ee17447430536b49d712587989957431024c0158aacd9de2d4d10e87f",
+      "components": [
+        "symmetric_direction_hit_cost_threshold"
+      ]
+    },
+    {
+      "id": "URA-FSR03-2",
+      "base_line": 74,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "1058159c42442e105af85130e5c1347023b37138ea5cb326ce8c974bbeafecdf",
+      "components": [
+        "selected_null_family_false_positive_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR09-1",
+      "base_line": 83,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "424750f472f235402143baa262422cc920143aebd236ab426b48076b1deddfe7",
+      "components": [
+        "complementary_information_nonmyopic_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR09-2",
+      "base_line": 84,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "ad9995e0f56a04f0b4c72f701ba262d2b878ac392c3592c5b10780b31d095719",
+      "components": [
+        "cumulative_reward_vs_terminal_identification"
+      ]
+    },
+    {
+      "id": "URA-FSR10-1",
+      "base_line": 85,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "6917e2bb0174d2c7aab5753ccdc0471f5691c97575062b9f4d5096c3152b8d3f",
+      "components": [
+        "adaptive_feedback_vs_fixed_window_counterexample"
+      ]
+    },
+    {
+      "id": "URA-BSR06-2",
+      "base_line": 102,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "c14bf9753d183f0a9f0a1079150f5e5c052cb423ff05fe66982ececa9aa09391",
+      "components": [
+        "dependent_additive_return_variance"
+      ]
+    },
+    {
+      "id": "URA-FSR01-4",
+      "base_line": 117,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "95d60aa4a78b0482636c4c76deb2010ee0a8da1bf88478084e9b7f726473d464",
+      "components": [
+        "fixed_symbol_information_payoff_scale_counterexample"
+      ]
+    }
+  ],
+  "scope": "Fixed original source reports/embedded synthetic runs mathematical evidence, no actual restricted data or frozen sample, no historical re-execution. Source author formalization not runtime consumption or financial effectiveness."
+}
