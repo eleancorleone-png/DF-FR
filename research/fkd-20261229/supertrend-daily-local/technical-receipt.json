@@ -1,0 +1,51 @@
+{
+  "schema": "DF-FR.FKD.DAILY_REFERENCE_LOCAL_TECHNICAL_RECEIPT.v1",
+  "prelock": "e5b3e58876b8354d8d859435729139e6223143a6",
+  "code_sha256": "184fc436fd85bec4df2f558c044f74a6bb92cc24be43b41f11bfa4ee46727314",
+  "protocol_sha256": "74628552adb53cab3c4b5e45fc7f824e3dc82744d85bc2d380b51abf233aea86",
+  "source_identity": {
+    "previous_fixed_slots": 471,
+    "previous_fixed_requests": 942,
+    "actual_original_host_private_panel_and_manifest_identity_match": true,
+    "source_hashes_not_exported": true
+  },
+  "synthetic_controls": {
+    "checks": 12,
+    "pass": true
+  },
+  "actual_local_execution": {
+    "development": {
+      "status": "LOCAL_COMPLETE_PRIVATE_ONLY",
+      "actual_runs": 1,
+      "asset_count": 2,
+      "arms_per_asset": 5,
+      "fee_scenarios": 4,
+      "periods_per_asset": 730,
+      "economic_values_exported": 0
+    },
+    "observation": {
+      "status": "LOCAL_COMPLETE_PRIVATE_ONLY",
+      "actual_runs": 1,
+      "asset_count": 2,
+      "arms_per_asset": 5,
+      "fee_scenarios": 4,
+      "periods_per_asset": 1095,
+      "economic_values_exported": 0,
+      "development_technical_receipt_bound_locally": true
+    }
+  },
+  "boundaries": {
+    "raw_rows_exported": 0,
+    "economic_values_exported": 0,
+    "economic_derivative_hashes_exported": 0,
+    "market_gets": 0,
+    "frozen_reads": 0,
+    "real_orders": 0,
+    "model_read_private_economic_reports": false,
+    "parameter_tuning_from_results": false,
+    "formal_qualification": "NOT_EVALUATED",
+    "economic_effect": "NOT_REPORTED; PRIVATE OWNER READ ONLY",
+    "deployment": false
+  },
+  "attribution": "Binance Vision historical Spot 1d klines, CC BY-NC-SA 4.0; local personal non-commercial descriptive research, Dataset Terms v1.1 2026-12-21"
+}
