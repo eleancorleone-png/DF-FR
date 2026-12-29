@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_LIQUIDITY_STABLE_RETURN_NOT_SUPPORTED_LM1_SOURCE_HOLD",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-OPENAP-LIQUIDITY-TWO-PROXIES",
+  "base_assets": [
+    "URA-FKD-OPENAP-PEAD-PROXIES-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-OPENAP-LIQUIDITY-TWO-PROXIES-20261229-1",
+  "new_source_result_ref": "git:blob:7c5012c0fd9259564da3e24692377f1b0caf4fdc",
+  "raw_result_sha256": "d2f76ad455987ebe7ef1b24aae6b929ba7d4b2ef0bb1f27bd4a8843532567250",
+  "result_commit": "3a3581480b64f601eaaa84a772e3194995f0ee79",
+  "disposition": "OpenAP 2026.10 CC BY4.0 固定作者VW五分位源，零新GET。Amihud 个股价格-成交量非流动性（12完整个月日均绝对收益/美元成交量，NYSE价格>5，六月形成）不同于 Pastor–Stambaugh 系统性流动性创新暴露（滚动60观测行、min36、FF3加截距，价格>5，十二月形成）。原三代理预锁在zerotrade1M出现57个无穷滞后信号后HOLD，独立确认无评分；单独预锁的特征/风险两代理问题在无LM1时仍成立，非按收益删组，无重试。固定1990–2004/2005–2019各180月，3600记录，所有五静态组+人工族内EW5及现金，140760内部核验含14400 SQL，独立15319项78路径6区块一致。Amihud Q05−Q01原始月百分点+.1180[−.4485,.6696]→+.0147[−.2670,.2898]；PS beta+.32505[−.1111,.7742]→+.01710[−.32275,.38383]；高组跨族−.0194→−.07985，两窗均跨0。25bp仅外层Q05年化Amihud12.54→7.43%，PS beta11.75→7.98%，后窗各低于自家EW5(8.12%,8.34%)且低于Q01点值(7.50%,8.07%)。微正算术组差不等复合财富优势，不能声称稳健毛溢价、净经济优势或真实独立策略资格。保留特征流动性、市场风险暴露与可执行成本不同对象的限定知识；未来实际生成须考虑投资域、时钟、成分换手和真实费用，LM1仅局部源语义HOLD。",
+  "retained_gaps": [
+    "三代理原协议在57个无穷zerotrade1M信号处停止，无实际经济评分；reciprocal turnover可能解释但未取得逐股根因。不补值、不删组重跑、不为收益事后挑机制。",
+    "两代理作者不同投资域、原组合权重和形成月，不具有等域等风险的因果隔离；缺乏成分历史、流动性创新实际时钟、真实执行和容量。",
+    "原始月收益已暴露，统计区间是未校正多重比较的描述，不能视为独立样本外，不证明衰减有统计显著变化。",
+    "0/25/50bp仅外层 gross drift L1(含现金，初次L1=2)，未估计实际成分换手、价格冲击、借券、税融资或真实成交；历史毛收益补偿风险不等可交易净优势。",
+    "不据有限历史结果将流动性代理、方向或经济机制硬排除，不授予ESA或正式资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:e8ab20c0d363003909d9afe3cc170f5146447ab4",
+  "new_asset_content_hash": "b793f3231579471f2905daff2d2f38d664b655efcf8297c3e9cbd5f1ad2c96c7"
+}
