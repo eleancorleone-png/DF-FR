@@ -1,0 +1,62 @@
+{
+  "status": "PASS_LIMITED_INDEPENDENT_COLD_HISTORICAL_FACTOR",
+  "checks": 10528,
+  "source_hashes": {
+    "cot": "8096ae4dfafebe47eecbe437cc36589023a93e4a2aa3589dc1c45953420742e4",
+    "ecb": "6ebf37467dd7c62846c361f7efbac7e0ca3d0b6afdf96fb42d59f1b47a0d801c"
+  },
+  "protocol_sha256": "1ad2c2cc582321c9fea8d31ccc1b0da42c65a269721cad9d2ac7f29329393f71",
+  "script_sha256": "07d063139ad0521d80e158a063ebe05e9229b91421933da846714142295d67eb",
+  "result_sha256": "55fd3f81abc27a6578182abffb23cf08965de4dc7aff5cd9fcb29d1a9df88755",
+  "source_rows": {
+    "cot": 313,
+    "ecb_usd": 1537
+  },
+  "phases": {
+    "DEV": {
+      "common_weeks": 75,
+      "calendar_weeks": 103,
+      "exclusions": {
+        "LEGACY_REFERENCE_GAP": 6,
+        "MATCH_PRICE_GAP": 4,
+        "KNOWN_DELAY_EXCLUSION": 18
+      },
+      "cell_counts": {
+        "00": 25,
+        "11": 13,
+        "10": 16,
+        "01": 21
+      },
+      "and_net25": -0.08780199415869161,
+      "and_vs_pos_net25": 0.08617650008839398,
+      "and_vs_price_net25": 0.1443374595758104
+    },
+    "OBS": {
+      "common_weeks": 126,
+      "calendar_weeks": 156,
+      "exclusions": {
+        "LEGACY_REFERENCE_GAP": 18,
+        "MATCH_PRICE_GAP": 6,
+        "KNOWN_DELAY_EXCLUSION": 6
+      },
+      "cell_counts": {
+        "01": 23,
+        "00": 35,
+        "11": 38,
+        "10": 30
+      },
+      "and_net25": -0.21223403271397645,
+      "and_vs_pos_net25": -0.012432955295001552,
+      "and_vs_price_net25": 0.09783395160376741
+    }
+  },
+  "new_gets": 0,
+  "original_program_runs": 0,
+  "limits": [
+    "historical exposed development and observation; no independent finance",
+    "COT as-of lag and ECB reference dates not actual release or executable prices",
+    "hypothetical gross L1 and gap cash reset; no funding/actual costs/continuous NAV",
+    "exposure matching is ex-post algebraic expectation only",
+    "conditional interaction descriptive, not causal"
+  ]
+}
