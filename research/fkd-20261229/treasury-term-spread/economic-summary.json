@@ -1,0 +1,263 @@
+{
+  "checks": 90792,
+  "formal_qualification": "NOT_EVALUATED",
+  "independent_financial_evidence": "NOT_ESTABLISHED",
+  "monthly_signal_coverage": 336,
+  "new_trade_orders": 0,
+  "no_source_paths_redistributed": true,
+  "phases": {
+    "DEV": {
+      "months": 168,
+      "primary_net_log_increment_25bp": 0.045043810241394366,
+      "quarterly_gross_D_minus_C_mean_log": {
+        "False": -0.002766894146302679,
+        "True": 0.00828781240443207
+      },
+      "quarters_inverted": 2,
+      "quarters_not_inverted": 54,
+      "results": {
+        "CASH_ZERO:0": {
+          "gross_drift_L1": 0.0,
+          "max_drawdown": 0.0,
+          "net_log": 0.0,
+          "net_wealth": 1.0
+        },
+        "CASH_ZERO:25": {
+          "gross_drift_L1": 0.0,
+          "max_drawdown": 0.0,
+          "net_log": 0.0,
+          "net_wealth": 1.0
+        },
+        "CASH_ZERO:50": {
+          "gross_drift_L1": 0.0,
+          "max_drawdown": 0.0,
+          "net_log": 0.0,
+          "net_wealth": 1.0
+        },
+        "INVERT_C_ELSE_D:0": {
+          "gross_drift_L1": 9.237422983381716,
+          "max_drawdown": -0.24258225354561458,
+          "net_log": 1.2967617932552773,
+          "net_wealth": 3.6574339437440275
+        },
+        "INVERT_C_ELSE_D:25": {
+          "gross_drift_L1": 9.237422983381716,
+          "max_drawdown": -0.2473754245292067,
+          "net_log": 1.2736303396712634,
+          "net_wealth": 3.573803159986948
+        },
+        "INVERT_C_ELSE_D:50": {
+          "gross_drift_L1": 9.237422983381716,
+          "max_drawdown": -0.252157213269816,
+          "net_log": 1.2504225880971587,
+          "net_wealth": 3.4918182465485152
+        },
+        "INVERT_D_ELSE_C:0": {
+          "gross_drift_L1": 8.881120121972312,
+          "max_drawdown": -0.27519291736453877,
+          "net_log": 1.462749701964487,
+          "net_wealth": 4.317815927030296
+        },
+        "INVERT_D_ELSE_C:25": {
+          "gross_drift_L1": 8.881120121972312,
+          "max_drawdown": -0.2755204845178123,
+          "net_log": 1.4405090615516143,
+          "net_wealth": 4.222844957934144
+        },
+        "INVERT_D_ELSE_C:50": {
+          "gross_drift_L1": 8.881120121972312,
+          "max_drawdown": -0.275847921142229,
+          "net_log": 1.4181922352031044,
+          "net_wealth": 4.1296482555701335
+        },
+        "STATIC_C:0": {
+          "gross_drift_L1": 4.969592843201341,
+          "max_drawdown": -0.27519291736453877,
+          "net_log": 1.4461740771556226,
+          "net_wealth": 4.24683532926911
+        },
+        "STATIC_C:25": {
+          "gross_drift_L1": 4.969592843201341,
+          "max_drawdown": -0.2755204845178125,
+          "net_log": 1.4337373271615819,
+          "net_wealth": 4.194345577532374
+        },
+        "STATIC_C:50": {
+          "gross_drift_L1": 4.969592843201341,
+          "max_drawdown": -0.2758479211422291,
+          "net_log": 1.4212748727910285,
+          "net_wealth": 4.14239810599529
+        },
+        "STATIC_D:0": {
+          "gross_drift_L1": 5.258382504807423,
+          "max_drawdown": -0.25821634556945183,
+          "net_log": 1.313337418064142,
+          "net_wealth": 3.7185634266344527
+        },
+        "STATIC_D:25": {
+          "gross_drift_L1": 5.258382504807423,
+          "max_drawdown": -0.25929705076843346,
+          "net_log": 1.3001786504007027,
+          "net_wealth": 3.669952247497272
+        },
+        "STATIC_D:50": {
+          "gross_drift_L1": 5.258382504807423,
+          "max_drawdown": -0.26037625148736976,
+          "net_log": 1.2869940913152018,
+          "net_wealth": 3.621883126660769
+        },
+        "STATIC_EW6:0": {
+          "gross_drift_L1": 5.866543254838208,
+          "max_drawdown": -0.2542580077728095,
+          "net_log": 1.4101444960646496,
+          "net_wealth": 4.096547296270062
+        },
+        "STATIC_EW6:25": {
+          "gross_drift_L1": 5.866543254838208,
+          "max_drawdown": -0.2547341449472612,
+          "net_log": 1.39546525131022,
+          "net_wealth": 4.036852286609397
+        },
+        "STATIC_EW6:50": {
+          "gross_drift_L1": 5.866543254838208,
+          "max_drawdown": -0.2552100089641206,
+          "net_log": 1.3807600646822584,
+          "net_wealth": 3.977923958275201
+        }
+      }
+    },
+    "OBS": {
+      "months": 168,
+      "primary_net_log_increment_25bp": -0.11234747598898442,
+      "quarterly_gross_D_minus_C_mean_log": {
+        "False": 0.0023861735135950845,
+        "True": -0.003940328217869475
+      },
+      "quarters_inverted": 6,
+      "quarters_not_inverted": 50,
+      "results": {
+        "CASH_ZERO:0": {
+          "gross_drift_L1": 0.0,
+          "max_drawdown": 0.0,
+          "net_log": 0.0,
+          "net_wealth": 1.0
+        },
+        "CASH_ZERO:25": {
+          "gross_drift_L1": 0.0,
+          "max_drawdown": 0.0,
+          "net_log": 0.0,
+          "net_wealth": 1.0
+        },
+        "CASH_ZERO:50": {
+          "gross_drift_L1": 0.0,
+          "max_drawdown": 0.0,
+          "net_log": 0.0,
+          "net_wealth": 1.0
+        },
+        "INVERT_C_ELSE_D:0": {
+          "gross_drift_L1": 10.438046226716859,
+          "max_drawdown": -0.33529805762809806,
+          "net_log": 1.4209228995272638,
+          "net_wealth": 4.140940349174872
+        },
+        "INVERT_C_ELSE_D:25": {
+          "gross_drift_L1": 10.438046226716859,
+          "max_drawdown": -0.335813217275335,
+          "net_log": 1.3947774593605087,
+          "net_wealth": 4.034076726717785
+        },
+        "INVERT_C_ELSE_D:50": {
+          "gross_drift_L1": 10.438046226716859,
+          "max_drawdown": -0.33632801489408914,
+          "net_log": 1.3685306957283827,
+          "net_wealth": 3.929572713729418
+        },
+        "INVERT_D_ELSE_C:0": {
+          "gross_drift_L1": 10.749504804030755,
+          "max_drawdown": -0.5611796474166789,
+          "net_log": 1.277972254540293,
+          "net_wealth": 3.5893540449448684
+        },
+        "INVERT_D_ELSE_C:25": {
+          "gross_drift_L1": 10.749504804030755,
+          "max_drawdown": -0.5638255236050409,
+          "net_log": 1.2510480766297434,
+          "net_wealth": 3.4940030220243745
+        },
+        "INVERT_D_ELSE_C:50": {
+          "gross_drift_L1": 10.749504804030755,
+          "max_drawdown": -0.5664664390990902,
+          "net_log": 1.224022392599515,
+          "net_wealth": 3.400839771014225
+        },
+        "STATIC_C:0": {
+          "gross_drift_L1": 4.766092815278184,
+          "max_drawdown": -0.5616915377647085,
+          "net_log": 1.3016142238475097,
+          "net_wealth": 3.675224516954392
+        },
+        "STATIC_C:25": {
+          "gross_drift_L1": 4.766092815278184,
+          "max_drawdown": -0.562207679378431,
+          "net_log": 1.289686200896429,
+          "net_wealth": 3.631646769429465
+        },
+        "STATIC_C:50": {
+          "gross_drift_L1": 4.766092815278184,
+          "max_drawdown": -0.56272326195337,
+          "net_log": 1.2777324274787678,
+          "net_wealth": 3.588493323927718
+        },
+        "STATIC_D:0": {
+          "gross_drift_L1": 4.503710920303762,
+          "max_drawdown": -0.33529805762809806,
+          "net_log": 1.3972809302200482,
+          "net_wealth": 4.044188572322454
+        },
+        "STATIC_D:25": {
+          "gross_drift_L1": 4.503710920303762,
+          "max_drawdown": -0.33581321727533486,
+          "net_log": 1.3860089498669714,
+          "net_wealth": 3.9988585178919913
+        },
+        "STATIC_D:50": {
+          "gross_drift_L1": 4.503710920303762,
+          "max_drawdown": -0.33632801489408937,
+          "net_log": 1.3747113948212861,
+          "net_wealth": 3.953935431995289
+        },
+        "STATIC_EW6:0": {
+          "gross_drift_L1": 5.303435646121408,
+          "max_drawdown": -0.45533450719492663,
+          "net_log": 1.3766669687943294,
+          "net_wealth": 3.961675210605413
+        },
+        "STATIC_EW6:25": {
+          "gross_drift_L1": 5.303435646121408,
+          "max_drawdown": -0.45594230026194216,
+          "net_log": 1.3633955526187278,
+          "net_wealth": 3.9094455177295324
+        },
+        "STATIC_EW6:50": {
+          "gross_drift_L1": 5.303435646121408,
+          "max_drawdown": -0.45654947174005167,
+          "net_log": 1.350098313683828,
+          "net_wealth": 3.8578047870537286
+        }
+      }
+    }
+  },
+  "raw_output": 0,
+  "source": {
+    "bytes": 555456,
+    "fetched_utc": "2026-12-29T09:08:28.688178+00:00",
+    "last_modified": "Wed, 19 Aug 2026 16:04:55 GMT",
+    "license": "https://catalog.data.gov/dataset/interest-rate-statistics-daily-treasury-yield-curve-rates",
+    "sha256": "258a594eb64e9d21d9e8574b0b8580b0a5230dce56bb284ec6aa49a9a260897f",
+    "type": "text/csv",
+    "url": "https://home.treasury.gov/system/files/276/yield-curve-rates-1990-2024.csv"
+  },
+  "source_rows_used": 7002,
+  "status": "EXPOSED_HISTORICAL_DESCRIPTIVE_ONLY",
+  "tests": "Independent Decimal accounting and existing pinned Faber float path, independent return parsing; same rates normalization"
+}
