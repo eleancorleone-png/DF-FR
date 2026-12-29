@@ -744,6 +744,13 @@
       "evidence_file": "experiments/fkd-ni-financing-tail-historical-20261229/evidence-delta.json",
       "evidence_sha256": "8add77660461e623637c8ab0b96bce7f014d8a5b9449a651c884f6fcd6ae53e8",
       "result_commit": "3a0cd49370626cebb038f935ddba8109d420d45c"
+    },
+    {
+      "asset_file": "experiments/fkd-price-action-support-resistance-20261229/asset-delta.jsonl",
+      "asset_sha256": "b89f3480a6ab03e8433fe46a3841a4b2d7bf866a06146bedab696a58616822f8",
+      "evidence_file": "experiments/fkd-price-action-support-resistance-20261229/evidence-delta.json",
+      "evidence_sha256": "d83a673c8d5c0a6ed618307a25152bde96d03fb2ed2f6cd856932c0708c0e919",
+      "result_commit": "66c876fd1babe82ba40fde448633a4fe22f83611"
     }
   ],
   "limits": [
