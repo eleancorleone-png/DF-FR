@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-28T04:03:02.727Z",
+  "updated_utc": "2026-12-29T09:19:45Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -782,6 +782,24 @@
       "ref": "f7bd2659c0c464035946a81217c648ba0efb06d6",
       "path": "research/l1-cross-market-carry-20261226/carry-target-score-public.json",
       "scope": "Both asset-day basis/funding/gross positive; both negative under fixed 4.5bp and 10bp turnover friction proxies. One frozen day, two correlated outcomes only; no independent strategy qualification, private transfer HOLD."
+    },
+    {
+      "name": "Xetra one-time prospective delayed-source observation scope",
+      "ref": "5723950794a584ae71a858e90f3e2c3322ee3851",
+      "path": "research/cross-asset-shadow-20261229/actual-first-slot-qualification-hold.json",
+      "scope": "Actual original-host first permitted slot: PRE file-service shell unpopulated; POST new consent required. Scoped HOLD, no market-file GET, no additional slots or backfill, no formal A/B qualification changes."
+    },
+    {
+      "name": "FKD Treasury term-spread actual bounded historical observation",
+      "ref": "3065c33dca2f68b28c1dbdabe43b340f185a1639",
+      "path": "research/fkd-20261229/treasury-term-spread/economic-summary.json",
+      "scope": "Direct Treasury CC0 source, fixed conditional portfolio historical study; no independent financial support/qualification, URA228."
+    },
+    {
+      "name": "FKD restricted-data local diagnostic mechanism",
+      "ref": "6dbf0adb77ed6e182dbc1ad293bcab8b59d4123c",
+      "path": "research/fkd-20261229/local-knowledge-diagnostics/technical-receipt.json",
+      "scope": "Local deterministic comparison diagnostics and synthetic review; restricted economic content not read/transferred to model."
     }
   ],
   "active": [
