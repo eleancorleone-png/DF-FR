@@ -1,0 +1,50 @@
+{
+  "attribution_footer_metadata": "Contains the names Scott Baker, Nicholas Bloom and Steven J. Davis and explicitly permits free data use with attribution to authors and website.",
+  "attribution_footer_row": 335,
+  "contiguous": true,
+  "data_rows": [
+    2,
+    334
+  ],
+  "date_rows": 333,
+  "first_month": 198501,
+  "formal_qualification": "NOT_EVALUATED",
+  "header": [
+    "Year",
+    "Month",
+    "Baseline_overall_index"
+  ],
+  "header_row": 1,
+  "headline_cells_numeric_v_no_formula_count": 333,
+  "last_month": 201209,
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "main_relationship": "rId1",
+  "main_xml": "xl/worksheets/sheet1.xml",
+  "main_xml_sha256": "813488b4b1c8775e7975c4e56fa040ed8b8c12f021d22f9e6e3ac6fbc0abdeb3",
+  "method": "Python stdlib zipfile and ElementTree; verified worksheet relationship/header, year/month labels, headline cell type/element presence and footer text. The numeric C content was never accessed or converted, no Components or daily CSV member values accessed.",
+  "month_cell_type": "numeric_default",
+  "monthly_member": "US_Policy_Uncertainty_Data.xlsx",
+  "monthly_member_bytes": 25009,
+  "monthly_member_sha256": "d1d2e277438967e4e854469f7810c73de6e95c6910d9457960459711dd48b399",
+  "numeric_headline_value_reads": 0,
+  "numeric_return_reads": 0,
+  "raw_GETs_by_reviewer": 0,
+  "raw_zip_bytes": 138933,
+  "raw_zip_sha256": "65726ae20e1ef3b8efaffb3160c0240830c5a61cd2ebe004516efe77f3301ad8",
+  "required_range": [
+    198611,
+    201110
+  ],
+  "required_rows": 300,
+  "scoring_runs": 0,
+  "shared_strings_sha256": "d53fa102fc39e7426200b095e3ebdc81076c6f6a89a3a3a4aa4570f52f0d366f",
+  "source_url": "https://www.policyuncertainty.com/us_data_old.html",
+  "status": "METADATA_ONLY_SCHEMA_REVIEWED",
+  "unique_months": 333,
+  "unit": "dimensionless index level, not a return or percentage; exact numerical values not interpreted",
+  "workbook_sheets": [
+    "Main Index",
+    "Components"
+  ],
+  "year_cell_type": "shared_string"
+}
