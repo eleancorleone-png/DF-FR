@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_CROSS_MARKET_PRESSURE_ORDERING_COUNTEREXAMPLE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-ECB-PRICE-ACTION-TRANSFER",
+  "base_assets": [
+    "URA-FKD-PRICE-ACTION-SUPPORT-RESISTANCE-20261229-1",
+    "URA-X02-ECB-CLOCK-20261227-1",
+    "URA-X02-ECB-NUMERAIRE-20261227-1"
+  ],
+  "new_asset_id": "URA-FKD-ECB-PRICE-ACTION-TRANSFER-20261229-1",
+  "new_source_result_ref": "git:blob:c4d673777713528907a426cabc463374b2f8ffdf",
+  "raw_result_sha256": "8fa9c91124e594cfee8a643a299dd9cb392cd3503c1b1a53504dfff0878220d4",
+  "result_commit": "a5630d99bd0c0a23d7765aaa425382322b2efb69",
+  "disposition": "继承URA224固定BTC/ETH价格事件，实际改变为ECB外币单位/EUR（GBP、JPY、USD）及实际观察日日历，保留20观察点原界、t−1严格越界、t确认STAY/FAIL、t+1至t+6五观察区间、跨四组最早非重叠锁及0/25bp每侧费用。原机旧私有路径HOLD保留，区别新跨市场研究一次官方2017–22 HTTP200新快照984088B SHA与原档逐字一致，三币共同1537日/4611记录；2017暖机，2018–19 DEV先锁，2020–22 OBS一次。无非工作日补价；事件五观察区间为7–12历日。356事件/1780资产×观察区间；独立Decimal60 182精确计数（38历日直方计数）+168指标通过，最大4.66548e−16，非重跑主程序。原BTC/ETH压力STAY优于FAIL历史4/4，ECB仅3/6（JPY两期、GBP OBS），GBP DEV及USD两期反向；费用前后相对差相同。ECB六格SUP FAIL−STAY均负，原BTC/ETH早段正、后段负，镜像稳定性无支持。0bp仅9/24条件均值为正，25bp每侧（总0.5% log代理）时24/24均负；最大毛均值+.4311%亦低于该假设成本，实际FX成本可能显著不同。知识用途：固定价格结构的条件排序须绑定投资域、报价方向、观察时钟和成本，不将BTC/ETH局部规律推广为普适压力位，也不把负FX反例或假设费用推广为永久禁令。在新未暴露或前瞻合法数据、风险/市场条件匹配、实际执行费用语义下检验，而非在本旧窗调参、反选或再循环。",
+  "retained_gaps": [
+    "ECB参考率为外币单位/EUR，非可成交报价、资金净值、利差、实际FX收益或短仓收益；Source: ECB statistics（https://data.ecb.europa.eu/），原始统计和元数据私有留存，公开仅派生聚合、注明变换，无交易/基准用途。旧档与新快照字节相同不代表独立信息；历史首次公布时点/原版UNKNOWN。",
+    "共EUR基准、相关资产与旧历史已暴露、每格最少2事件，非六独立市场样本；不同日历与资产共变，未隔离风险、波动、市场条件、未越界日期或统计显著性。条件均值非因果alpha/实际情绪、主观心理、真实委托或原Osler订单研究复现。",
+    "假设25bp每侧是参考log摩擦非实际FX成本，可能高低不符，不能证明所有外汇技术方法无效；不增标准、不新生成或选择、不正式策略资格。正式资格 NOT_EVALUATED、独立金融 NOT_ESTABLISHED。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:5004bb70a7bb343cc80695dc809a58b633018428",
+  "new_asset_content_hash": "ca887a877ff3b97748d0b5b37e23ae3beb6dbaf25db0412a636155f27c48486c"
+}
