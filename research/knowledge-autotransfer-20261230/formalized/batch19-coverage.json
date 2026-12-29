@@ -1,0 +1,119 @@
+{
+  "batch": 19,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 170,
+  "author_reviewed_after": 182,
+  "components_before": 178,
+  "components_after": 190,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R11-1",
+      "base_line": 11,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "7ab89eddd55552bc70dfb711b094d99055760ab51b15d0255a92bbb4c6f47888",
+      "components": [
+        "environment_regret_vs_absolute_economic_value"
+      ]
+    },
+    {
+      "id": "URA-R22-1",
+      "base_line": 23,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "83ed920a975b6b549dca176305daddb105875dfd6e55fee902b7f4e679617782",
+      "components": [
+        "logical_task_effect_checkpoint_boundary"
+      ]
+    },
+    {
+      "id": "URA-R24-1",
+      "base_line": 26,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "fa324825d226b2f229c31aeef0c56c6a0e3c9b83c7adf557d8779ceb7b83e0ff",
+      "components": [
+        "read_projection_fact_clock_provenance_boundary"
+      ]
+    },
+    {
+      "id": "URA-R28-1",
+      "base_line": 30,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "774d90d391181c4a2041185a01c3818824b9503918a32267e88f82877733241a",
+      "components": [
+        "immutable_book_virtual_consumption_scenario_boundary"
+      ]
+    },
+    {
+      "id": "URA-R29-1",
+      "base_line": 31,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "6e110948d76c86a128723842fbe84e63b59167684eaa03706fbf195258a0906f",
+      "components": [
+        "cache_break_even_with_identity"
+      ]
+    },
+    {
+      "id": "URA-R32-1",
+      "base_line": 34,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "575c22c2a258d12723912f002e16107c30f809e0baaa7f845c959ec1c370e73d",
+      "components": [
+        "adaptive_batch_alpha_spending_identity"
+      ]
+    },
+    {
+      "id": "URA-R32-2",
+      "base_line": 35,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "76246e51b3c3286377a029bb298ee1ec4549a2d821ab34b1c6c34d7d9bf04ca6",
+      "components": [
+        "adaptive_holdout_feedback_contamination"
+      ]
+    },
+    {
+      "id": "URA-R34-1",
+      "base_line": 38,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a197f70c246d1016017efe0180eec7256362047a80844ea37ff4c88ec24d28d4",
+      "components": [
+        "four_arm_feedback_increment_identification"
+      ]
+    },
+    {
+      "id": "URA-R39-1",
+      "base_line": 43,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "54d2b8cdd37b82e6fa811933ff008ba8144c7961ad79e752e6e131bf274bcb6e",
+      "components": [
+        "adaptive_stress_query_budget_vs_coverage"
+      ]
+    },
+    {
+      "id": "URA-R40-1",
+      "base_line": 44,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a4f43ee9b2303d8894196dfbca71cb2179aae2ed5fae9eebe0d5c683c17153ed",
+      "components": [
+        "search_discovery_vs_archive_retention"
+      ]
+    },
+    {
+      "id": "URA-R41-1",
+      "base_line": 45,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "85b29a0486ad8e707dffaf2831fbc91d4ad0667d84aaa1fe45c2e2055ade48dd",
+      "components": [
+        "regime_alarm_sequence_vs_point_accuracy"
+      ]
+    },
+    {
+      "id": "URA-R43-1",
+      "base_line": 47,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "94c549c05fa96e8dd1a21721061c6cf65fbd5e3a530e365112e97e017177fe63",
+      "components": [
+        "shadow_intent_opportunity_denominator_boundary"
+      ]
+    }
+  ],
+  "scope": "12 fixed original base asset rows and all 17 distinct report/source receipt blobs, already cached FSR03. Prior scoped evidence retained, no raw/market/frozen data or repeat. Existing status formalization not execution/qualification."
+}

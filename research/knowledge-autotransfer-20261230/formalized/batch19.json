@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "environment_regret_vs_absolute_economic_value",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r11-market-strategy-coevolution-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "ef002ad1f96711d7c5e9ef14998e85c27d735e0f"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "candidate_context_utility",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "reference_context_utilities",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relative_regret",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Frozen same market/capital/horizon/execution context, eligible reference panel incl cash. Regret=max_j U(j,m)−U(s,m); relative challenge design not economic qualification. If evaluated s outside reference regret may negative, retain; distinct absolute risk and representativeness. Fixed binary eligibility coverage weighted sum only for fixed distribution, not actual portfolio value."
+      ],
+      "evidence": [
+        "R11 toy A[12,−8,2],B[4,10,−5],cash[0,0,0], maxima[12,10,2], A regret[0,18,0], B[8,0,7]. All-loss cash zero regret doesn't prove tradability."
+      ],
+      "limitations": [
+        "Survey/proposed design; no actual new experiment; stress probabilities not empirical market likelihood, no forced trading."
+      ],
+      "reason": "No authenticated comparable context/reference matrix adapter."
+    },
+    {
+      "id": "logical_task_effect_checkpoint_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r22-zero-llm-autonomous-research-orchestration-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "8b2318cd34d3211cc85ecbd6eae7dfa256779012"
+        },
+        {
+          "path": "research/df-fr-zero-llm-runtime-scientific-discovery-coverage-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "68263ec86c6077d3626c5897aaeb7b27ee90adfe"
+        },
+        {
+          "path": "research/stage-b-w1-20261227/w1-1-transaction-receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "a8a79cc5b2bf76dea7cb3e27fb1076151bb1e276"
+        },
+        {
+          "path": "research/stage-b-w1-20261227/w1-3-worker-receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "90f42093352f52f31cc110d0000baf22ae84ce23"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Logical tasks bind source/spec/code/version/seed/shard; transactionally commit effect and cursor together, validate expected task key, payload and generation/fencing token before applying. Key uniqueness alone no proof external effect exactly-once. Pure compute reclaim distinct from external action, no implicit platform takeover."
+      ],
+      "evidence": [
+        "W1-1 fixed synthetic receipts14/14 with independent integer oracle and read-only cold review; W1-3 bounded pure compute, actual child exit88 after claim and no auto takeover, wrong result refused."
+      ],
+      "limitations": [
+        "Local SQLite and selected controls only, not long-running, external execution, lease/HA, or production deployment. No new coordinator."
+      ]
+    },
+    {
+      "id": "read_projection_fact_clock_provenance_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r24-console-experiment-management-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "2da754cf4f86199a6e15c1df04db0054eaada4c1"
+        },
+        {
+          "path": "research/stage-b-w3-20261227/w3-1-runtime-read-model-receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "7203c5238511baaa361897b406dd95a9284ec464"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Per-stream sequence/event/schema/time/observed/source/payload identity and projection watermark; write projection+watermark together. Duplicate exact trusted event idempotent, gap/stale/conflict explicit and zero != UNKNOWN. Display resampling not change source economic facts; UI isn't authoritative execution or qualification."
+      ],
+      "evidence": [
+        "W3-1 scoped local projection receipt; historical FR048 mocked/static projection no real frontend. Seven domains separate from operational controls."
+      ],
+      "limitations": [
+        "No real-time phone/site deployment or actual source clock proven by receipt, not command authorization or new source authority."
+      ]
+    },
+    {
+      "id": "immutable_book_virtual_consumption_scenario_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r28-counterfactual-execution-20261226.md",
+          "ref": "01f1ddc9e0266404b6fe93f72161005940184c3c",
+          "blob": "b484e9b0a22b71a0df918a9882827981ec728565"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Historical immutable L0 displayed depth D; separate per-world virtual consumption C, modeled availability max(0,D−C); decrement once per fill; fractional recovery C'=(1−r)C, persistent/reset/decay scenarios explicit. Shared world only for joint portfolio, separate historical actual volume and hypothetical fills. Gap/readd/restart semantics required.",
+        "Fractional recovery parameter r is restricted to [0,1]."
+      ],
+      "evidence": [
+        "P2-H constant/changed display synthetic2 vs6 fills, 240 rows exact. P2-G persist76 positive fills/49975 submissions vs full refresh9997/9997, differing trajectories/denominators."
+      ],
+      "limitations": [
+        "Not real counterfactual fill bounds or observed queue, external impact/cancellation unknown; no source mutation or fake fill."
+      ]
+    },
+    {
+      "id": "cache_break_even_with_identity",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r29-market-data-storage-compute-20261226.md",
+          "ref": "956ce8d112cb4671963906ec529b2d6ea5ec2777",
+          "blob": "5d22a7fe660e0ea0791224f783e602c5ef1a450b"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "conversion_write_cost",
+          "type": "scalar",
+          "unit": "resource_measured",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "uncached_read_cost",
+          "type": "scalar",
+          "unit": "resource_measured",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "cached_read_cost",
+          "type": "scalar",
+          "unit": "resource_measured",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "repeat_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_cache_resource_saving",
+          "type": "scalar",
+          "unit": "resource_measured",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same measurement units and identical permitted causal objects, conversion+write amortization; positive denominator d=uncached−cached, benefit if N>d0/d (d0 setup); include invalidation/eviction actual overhead, fail stale source/rights/fold/version/window/prefix keys. Immutable shared feature buffer, mutable worlds isolated."
+      ],
+      "evidence": [
+        "Illustrative 12×500MB vs shared500MB ideal decoded buffers save91.67%, not total memory. Q3 inherited 1000377 level rows vs4855 logical groups (not independent events)."
+      ],
+      "limitations": [
+        "No new measured throughput or actual resource savings; no external storage or paid permissions. Cached display not qualification."
+      ],
+      "reason": "No registered measured cache accounting and version/source binding adapter."
+    },
+    {
+      "id": "adaptive_batch_alpha_spending_identity",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r32-continuous-evolution-statistical-integrity-20261226.md",
+          "ref": "8dfb73b1a826ffa93a9e18595a975ee26e8550fc",
+          "blob": "08a62988a03fb62d0fb84a295128296a88e49d2b"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "global_error_budget",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "batch_index",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allocated_alpha",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Predeclared batch j≥1, α_j=α/[j(j+1)], sum through n=α(1−1/(n+1)), infinite sum α. Union bound controls FWER only when each allocated batch valid under actual adaptive selection; conditional validity sufficient. No resets on generation/reviewer/calendar, errors distinct from compute/exposure."
+      ],
+      "evidence": [
+        "Analytical identity; 100 independent all-null at .05 yields probability .994079 (illustrative); dependent tests require valid correction."
+      ],
+      "limitations": [
+        "No claim fixed-sample peeking valid or universal FDR/PBO confidence, no new mandatory product gate."
+      ],
+      "reason": "No registered exposure/error-allocation state contract with actual validity conditions."
+    },
+    {
+      "id": "adaptive_holdout_feedback_contamination",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r32-continuous-evolution-statistical-integrity-20261226.md",
+          "ref": "8dfb73b1a826ffa93a9e18595a975ee26e8550fc",
+          "blob": "08a62988a03fb62d0fb84a295128296a88e49d2b"
+        },
+        {
+          "path": "research/df-fr-er04-adaptive-evidence-contamination-20261226.md",
+          "ref": "3b0956170a4897e5d5cbe99b9053483884b40004",
+          "blob": "5b833858a0e5059f3a1e126aeba390c518796d22"
+        },
+        {
+          "path": "research/df-fr-fsr03-alpha-attribution-20261226.md",
+          "ref": "4d68554be65e4f8f0e103081d28faf58c8eb3898",
+          "blob": "7afb65a2e635ec36c52a91010fa61cea41d2fca0"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Even pass/fail feedback can influence next selection. Fair independent hidden signs y; coordinate query reveals each y, then w_i=y_i gives empirical score1, new independent expectation0. For fixed bounded [-1,1] iid functions K and margin epsilon, union bound K exp(−n epsilon²/2); at most2^B fixed-length or prefix-free bounded bits under fixed external independent randomness. Time series or unlogged feedback breaks direct use."
+      ],
+      "evidence": [
+        "ER04 10000 campaigns, all-null select9956/10000 false reject; Bonferroni473/fresh487; adaptive score1 vs fresh−.001909375. Original toy not query service."
+      ],
+      "limitations": [
+        "New reviewer not new sample; no actual economic evidence, no generic information leakage bound under dependence, purge label intervals not simplistic row gap."
+      ]
+    },
+    {
+      "id": "four_arm_feedback_increment_identification",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r34-global-integration-independent-acceptance-20261226.md",
+          "ref": "2a88be5e27c180869bf9500d06590359f901df22",
+          "blob": "dc80aa0103965abaa3f7e730f4abab444eaac1d7"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "A static, B research disconnected, C one-way compile, D two-way feedback: D−C identifies feedback contrast only if other factors and input/risk/budget equal; C−B integration contrast conditional matched research. Not full factorial; native/oracle differential agreement not truth."
+      ],
+      "evidence": [
+        "Prior R31 E03 2 synthetic native IOC intents .1/.5 filled .1/.3, independent exact arithmetic; R34 itself design, no new independent run."
+      ],
+      "limitations": [
+        "No evidence real efficacy or all interactions; don't reopen frozen historical four arms or mutate PRD."
+      ]
+    },
+    {
+      "id": "adaptive_stress_query_budget_vs_coverage",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r39-environment-design-comparison-20261226.md",
+          "ref": "c0020ae8821521923742d05f3affb0ff7bd75de2",
+          "blob": "4f777eb88d3ff47dbc96208a2cf25331a28309f4"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Stress selection vs policy search use fixed common comparison, distinct scenario coverage and budget. Toy 64 rounds 45 candidate lookups over growing history plus4 probe/round: 256+45×2080=93856 logical lookups. Different probes cannot interpret negative counts as common failure frequency."
+      ],
+      "evidence": [
+        "100 seed synthetic arm utility fixed/random/fixed-pressure/adaptive .42628/.51668/.50206/.52070; avg worst−.79754/−.32378/−.45905/−.27815. Same lookup count not CPU; adaptive not true two-population."
+      ],
+      "limitations": [
+        "Single synthetic distribution, no calibrated stress likelihood or financial gain, no paired uncertainty. Fixed arm coverage4 vs other arms different; last zero placeholder not measured rejects."
+      ]
+    },
+    {
+      "id": "search_discovery_vs_archive_retention",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r40-quality-diversity-20261226.md",
+          "ref": "175cc6b5319d800496500ac5fb31580e7f60dca6",
+          "blob": "442131a70bccd8c6447ccd5a09990fc171728cfd"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Separate per-cell discovery threshold hits, first discovery latency, per-cell best and retained archive count. Shifted score that defaults missing cells to zero rewards capacity; compare equal retained capacity and equal evaluation/compute before claiming search benefit."
+      ],
+      "evidence": [
+        "90000 synthetic evaluations, random and QD both found10 cells, retain1 vs10; shifted test .09773 vs.84243. Source synthetic code and actual report."
+      ],
+      "limitations": [
+        "Threshold .7 constructed, no real qualifications, financial transfer or native QD performance; no claim random search worse."
+      ]
+    },
+    {
+      "id": "regime_alarm_sequence_vs_point_accuracy",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r41-online-regime-detection-20261226.md",
+          "ref": "5947c3543495113d8b5725ed221290efda14eabd",
+          "blob": "23450fdeb729e4412de0ad52afb415c2eff06a22"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "predicted_state",
+          "type": "series",
+          "unit": "state_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "true_fixture_state",
+          "type": "series",
+          "unit": "state_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "alarm_flag",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "point_accuracy",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "any_alarm_sequence_rate",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "miss_rate",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "conditional_detection_delay",
+          "type": "scalar",
+          "unit": "step_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixture state truth required for point accuracy; sequence false alarm event any flag in stable window, denominator sequences; detection misses over predeclared change windows, conditional delay only hits and censored count separately. First prefix causality, matched false alarm calibration before model comparison; initial posterior known emission parameters toy."
+      ],
+      "evidence": [
+        "1500 causal prefix checks; stable HMM accuracy .9862 but any alarm .87; variance shift mean/energy/HMM miss.24/0/0; conditional delay77.20/16.70/5.13 steps."
+      ],
+      "limitations": [
+        "HMM change flags not correct state recovery, gradual transition label ambiguous, no independent test CI or true market regime, no automatic switching."
+      ],
+      "reason": "No registered sequence truth/window and censoring contract."
+    },
+    {
+      "id": "shadow_intent_opportunity_denominator_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r43-shadow-validation-transfer-gap-20261226.md",
+          "ref": "d7c1a6ba7749e80d4bf27611b661636604615672",
+          "blob": "c2d1da0465eae50c8194d65c8d39852e34199a0a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "All opportunities denominator vs accepted conditional mean report separately, paired same-intent execution scenarios vs full strategy trajectory total effect. Missing and refusal distinct, no fabricated position closure. Sequential cost/availability/impact attribution order-dependent."
+      ],
+      "evidence": [
+        "50k synthetic independent-period intents; initial .12127545, final−.0097128, accepted conditional−.01080772, missing .10106. 350k scenarios shared underlying draws."
+      ],
+      "limitations": [
+        "Toy refusal zero not real existing inventory, planted distribution drift/missing MCAR, no actual fills/market causal or independent validation."
+      ]
+    }
+  ]
+}

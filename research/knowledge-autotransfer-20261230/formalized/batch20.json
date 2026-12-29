@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "fifo_front_cancellation_conditional_range",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-er01-conditional-fill-identifiability-20261226.md",
+          "ref": "c052f4bf7d388daa038a34b28059f3ad394fa4bd",
+          "blob": "8acbc6935dddcb69edae0e5f20af7f4b7bc06702"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "A_B_C_T_q",
+          "type": "scalar",
+          "unit": "quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fill_lower_upper",
+          "type": "scalar",
+          "unit": "quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Single price FIFO, A/B ahead/behind, feasible 0≤C≤A+B cancellations exclude hypothetical order, T opposing exogenous flow, no hidden liquidity/additions/feedback. k∈[max(0,C−B),min(A,C)], F(k)=min(q,max(0,T−A+k)); endpoints exact via monotonicity."
+      ],
+      "evidence": [
+        "Original synthetic exhaustive 14,592 cases, 6,518 ambiguous, 2,305 entire [0,q]; A=B=8,C=6,T=5,q=3 yields [0,3]."
+      ],
+      "limitations": [
+        "Not unconditional market bounds or probability. Aggregate trades do not identify queue. Individual event extrema cannot be freely joined; no independent rerun."
+      ],
+      "reason": "No validated coherent queue scenario adapter."
+    },
+    {
+      "id": "shared_pool_convex_cost_attribution",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-er05-shared-liquidity-capacity-20261226.md",
+          "ref": "ed73347901145f6663679cd19aac3e3978c22a48",
+          "blob": "920763ee7f16ec59cd451963cb62ce917ac44c83"
+        },
+        {
+          "path": "research/stage-b-external/BSR05.md",
+          "ref": "2793ee290357f56f39b0bec08a1dfd4db26190ca",
+          "blob": "502cc278a97a9ab3d6a5e1be3f845444727c26dd"
+        },
+        {
+          "path": "research/df-fr-fsr06-strategy-ecology-20261226.md",
+          "ref": "d84770270ebcc1f4665e04993718277be3f19a6f",
+          "blob": "6e3ddd4145398dd92db58cd2e7028639dec0e2c4"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "q",
+          "type": "series",
+          "unit": "notional_currency",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "V",
+          "type": "scalar",
+          "unit": "notional_currency",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "k_p",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint_cost",
+          "type": "scalar",
+          "unit": "currency",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "incremental_cost",
+          "type": "scalar",
+          "unit": "currency",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same-side pool, q_i≥0, Q=sum q_i, V positive matching units/horizon, k,p>0. C(Q)=kQ^(1+p)/V^p; equal split joint/independent cost ratio n^p. Marginal C(Q+q)−C(Q), proportional share q_i C(Q)/Q conserves total but differs from marginal."
+      ],
+      "evidence": [
+        "Original ER05 n=8 independent P=176.891649 vs shared −84.771541 at a=.002,k=.02,V=10^7,p=.5,q_i=20000. FSR06 fixed-total toy payoff 2.75 vs 1; BSR05 analytic convexity."
+      ],
+      "limitations": [
+        "Average impact cost not peak; assumed parameters, not calibrated. Opposite-side netting and distinct pools require explicit contracts; no duplicate fees."
+      ],
+      "reason": "Shared pool cost attribution not registered as generic spectral strategy operator."
+    },
+    {
+      "id": "cross_impact_recovery_distinct_assumptions",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/df-fr-er05-shared-liquidity-capacity-20261226.md",
+          "ref": "ed73347901145f6663679cd19aac3e3978c22a48",
+          "blob": "920763ee7f16ec59cd451963cb62ce917ac44c83"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "q",
+          "type": "series",
+          "unit": "notional_currency",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "H",
+          "type": "series",
+          "unit": "cost_per_notional_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "z_u",
+          "type": "series",
+          "unit": "residual_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "rho",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "static_cost",
+          "type": "scalar",
+          "unit": "currency",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "next_residual",
+          "type": "series",
+          "unit": "residual_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Symmetric PSD H gives C=q^THq/2, gradient Hq; residual z_(t+1)=ρ z_t+u_t, 0≤ρ<1, constant u steady u/(1−ρ)."
+      ],
+      "evidence": [
+        "Original ER05 mathematical scenario, not fitted. Static cross term H_ij q_i q_j."
+      ],
+      "limitations": [
+        "Static PSD alone does not establish dynamic no-manipulation; recovery parameters and price semantics not calibrated."
+      ],
+      "reason": "Needs causal cross-impact and executed quantity contract with validated coefficients."
+    },
+    {
+      "id": "wealth_share_update_not_headcount",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/df-fr-er08-wealth-market-coevolution-20261226.md",
+          "ref": "18697a6d9e49b4c43afaae402c01bdbba3bf028c",
+          "blob": "e6f3a250b7841978d478f08772707f1dd33cd3e8"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "w",
+          "type": "series",
+          "unit": "wealth_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "G",
+          "type": "series",
+          "unit": "gross_growth_factor",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "a",
+          "type": "series",
+          "unit": "action_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "new_weights",
+          "type": "series",
+          "unit": "wealth_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "weighted_action_change",
+          "type": "scalar",
+          "unit": "action_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Positive wealth, G_i>0, normalized w. w'_i=w_i G_i/E_wG; for fixed a, change Cov_w(a,G)/E_wG. Equal growth leaves shares unchanged."
+      ],
+      "evidence": [
+        "Original synthetic 200×500×6 arms with 40 agents but two distinct action types, RMS evolved g=0 .02266335 vs g=1.4 .01606654, no absolute deviation >.1."
+      ],
+      "limitations": [
+        "Exponential fitness is not self-financing account growth. No crisis in fixture; no real causal market or policy benefit."
+      ],
+      "reason": "Use only as separate synthetic ecology kernel, not account ledger."
+    },
+    {
+      "id": "hedge_regret_not_cash_return",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR04.md",
+          "ref": "15f5c436e3f28a849ee6b402a7ba47f621384927",
+          "blob": "7603958cf04a3c1531107541b8170f3b19d5cd3d"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "K_T",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "eta",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "loss",
+          "type": "series",
+          "unit": "bounded_loss",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "regret_upper",
+          "type": "scalar",
+          "unit": "bounded_loss",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Immediate full information [0,1] loss, uniform initialization, η>0: R_T≤ln(K)/η+ηT/8."
+      ],
+      "evidence": [
+        "Counterexample net returns −10,−20,−30; learner −11, regret 1 yet 11 worse than cash. Example distinct from bounded loss theorem."
+      ],
+      "limitations": [
+        "Not applicable automatically to thick tails, delayed or partial feedback, path-dependent fills or switching cost; BSR04 theoretical only, no new run."
+      ]
+    },
+    {
+      "id": "joint_depth_vs_mutually_exclusive_accounts",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR05.md",
+          "ref": "2793ee290357f56f39b0bec08a1dfd4db26190ca",
+          "blob": "502cc278a97a9ab3d6a5e1be3f845444727c26dd"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "q",
+          "type": "series",
+          "unit": "quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "L",
+          "type": "scalar",
+          "unit": "quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint_fill_max",
+          "type": "scalar",
+          "unit": "quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same venue/side/window, no replenishment or internal offset, q_i≥0; F_joint≤min(sum q,L), independent counterfactual F_i=min(q_i,L)."
+      ],
+      "evidence": [
+        "L=100 three q=80 gives independent 240 vs joint at most100, at least140 overcount if treated jointly."
+      ],
+      "limitations": [
+        "Mutually exclusive worlds may share history; actual engine recording vs synthetic book consumption differs and needs fixed version proof. Theoretical BSR05."
+      ]
+    },
+    {
+      "id": "execution_model_robust_rank_infimum",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR05.md",
+          "ref": "2793ee290357f56f39b0bec08a1dfd4db26190ca",
+          "blob": "502cc278a97a9ab3d6a5e1be3f845444727c26dd"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "utility_A_B",
+          "type": "series",
+          "unit": "common_utility_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inf_difference",
+          "type": "scalar",
+          "unit": "common_utility_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Over declared model set Θ, infθ(U_A−U_B)>0 sufficient for uniform robust ordering; sign-changing differences imply model-dependent ranking."
+      ],
+      "evidence": [
+        "BSR05 exact example A/B=12/8,6/5,−3/2; differences 4,1,−5."
+      ],
+      "limitations": [
+        "No probability or confidence interval. True mechanism not guaranteed in Θ. Noncompact pointwise positive differences need not have positive infimum."
+      ]
+    },
+    {
+      "id": "equicorrelated_accounts_effective_sample",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR06.md",
+          "ref": "4b58a24986efdd8217e53e09f012a4d7b23f8cab",
+          "blob": "eea7c4e2b806f86ca479b2347a64a5d79fc21f67"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "K",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "rho",
+          "type": "scalar",
+          "unit": "correlation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "sigma2",
+          "type": "scalar",
+          "unit": "score_variance",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_variance",
+          "type": "scalar",
+          "unit": "score_variance",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "K_eff",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "K>1 equal variance and correlation, σ²>0, −1/(K−1)≤ρ≤1 and positive denominator; Var(mean)=σ²[1+(K−1)ρ]/K, K_eff=K/[1+(K−1)ρ]."
+      ],
+      "evidence": [
+        "K=100,ρ=.5 K_eff≈1.98; ρ=1 gives1."
+      ],
+      "limitations": [
+        "Not general time-series sample size or liquidity capacity. Equal accounts on shared market are not independent realizations."
+      ]
+    },
+    {
+      "id": "global_filtration_nonnegative_supermartingale",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR06.md",
+          "ref": "4b58a24986efdd8217e53e09f012a4d7b23f8cab",
+          "blob": "eea7c4e2b806f86ca479b2347a64a5d79fc21f67"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "series",
+          "unit": "bounded_score",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "lambda",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "e_process",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "X_t∈[−1,1], E[X_t|global F_(t−1)]≤0, predictable λ_t∈[0,1). E_t=∏(1+λ_tX_t), E_0=1; nonnegative supermartingale, Ville P(sup E_t≥1/α)≤α for α∈(0,1)."
+      ],
+      "evidence": [
+        "X1=X2 fair ±1, λ=.5: each factor marginal expectation1, product expectation1.25, not globally valid."
+      ],
+      "limitations": [
+        "No generic financial test. Actual matured global information must define filtration; clipping changes estimand. BSR06 no experiment."
+      ]
+    },
+    {
+      "id": "conditional_shift_mapping_not_marginal_alignment",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR08.md",
+          "ref": "baacb63394a852a7ec4710b2d2ca2052d933d2ee",
+          "blob": "7b76ba3a1f6f995833dea2c145e2ee34e9a05d86"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "source_target_features",
+          "type": "series",
+          "unit": "feature_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "label",
+          "type": "series",
+          "unit": "label_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "importance_weighted_risk",
+          "type": "scalar",
+          "unit": "loss_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Target marginal absolutely continuous w.r.t. source and invariant P(Y|X); integrable loss R_T=E_S[(dP_T^X/dP_S^X)ℓ]."
+      ],
+      "evidence": [
+        "Analytic X fair binary, source Y=X, target Y=1−X; same feature marginal, source rule target error100%."
+      ],
+      "limitations": [
+        "No target labels means cannot distinguish reversal. Missing support cannot be repaired via weights. BSR08 theoretical only; no new experiment."
+      ]
+    },
+    {
+      "id": "causal_filter_accuracy_delay_tradeoff",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/msc01-causal-state-20261226/README.md",
+          "ref": "1bc0ea23a69f3597bd8426d679bf821be9ccfd48",
+          "blob": "aed2410750946b3c189e93aeadf73c0f7ea6a7af"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "observations",
+          "type": "series",
+          "unit": "feature_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "prior",
+          "type": "series",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "posterior",
+          "type": "series",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "predictive",
+          "type": "series",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Two-state synthetic fixed switch p=.05, prior=.05+.9 posterior, likelihood exp(−.5 sum squared residuals), normalize. Current filtered probability uses observation t; predicted uses only prior. Missed detection in segment counted as segment length."
+      ],
+      "evidence": [
+        "Original 512×300 synthetic paths, in no shift 1D immediate accuracy .689 vs filtered .8275, delay .436 vs 1.971; 3D reversed feature makes filtered .7608 vs .9257 unshifted, fixed no adaptation."
+      ],
+      "limitations": [
+        "Known synthetic state labels and parameters, no actual latent truths or nominal bar duration, no financial utility. statsmodels full-sample smoke is not causal OOS."
+      ],
+      "reason": "Need trained fixed parameter model, feature availability and approved state interface."
+    },
+    {
+      "id": "conditional_selection_null_overfit_and_rejection",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/msc02-conditional-competition-20261226/README.md",
+          "ref": "0986e5b7a224ac5b85bb659bae4239a4d1fad0ec",
+          "blob": "dd5f6b0c6e9d1ebbbc47eadda25de3d192491e38"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "development_scores",
+          "type": "series",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "state",
+          "type": "series",
+          "unit": "categorical",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "mature_test_scores",
+          "type": "series",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_test_mean",
+          "type": "scalar",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Synthetic 60 candidates, 3 iid states, 20% asymmetric observation errors; choose best estimated positive per state or globally; cash if no positive. Illustrative guard threshold 3.5*40/sqrt(n), n≥20; proxy 1 bp active step, 2 bp per switch, no initial switch charge."
+      ],
+      "evidence": [
+        "Original 256 paths per edge and 300 test times; zero edge train30 global −1.283/local −2.378/guard and cash0; planted edge8 train300 local +2.766 vs shifted −5.291, guard .358 vs −.69."
+      ],
+      "limitations": [
+        "Guard not formal corrected test; no CIs, actual holdings or market. Scoped failure not permanent ban on conditional selection."
+      ]
+    }
+  ]
+}

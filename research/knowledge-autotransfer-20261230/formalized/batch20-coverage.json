@@ -1,0 +1,119 @@
+{
+  "batch": 20,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 182,
+  "author_reviewed_after": 194,
+  "components_before": 190,
+  "components_after": 202,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-ER01-1",
+      "base_line": 86,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "685cb24bee79ae1b427b73421753971f2e6da9b34d9ff47f88c4c59dd0d33f88",
+      "components": [
+        "fifo_front_cancellation_conditional_range"
+      ]
+    },
+    {
+      "id": "URA-ER05-2",
+      "base_line": 89,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "8c160a0eb263339c25297683b166405d3fe900e294b4dbd4dbc96194d67a4783",
+      "components": [
+        "shared_pool_convex_cost_attribution"
+      ]
+    },
+    {
+      "id": "URA-ER05-3",
+      "base_line": 90,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "943e18150805e403bcf598b693613dbac873b36d9dd1f076d581f838a2d8e9e5",
+      "components": [
+        "cross_impact_recovery_distinct_assumptions"
+      ]
+    },
+    {
+      "id": "URA-ER08-1",
+      "base_line": 94,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "f7d5c13f36ab9b6b10bb76e589f0292c11bb4f0055c8ef5d1911e483da1c4829",
+      "components": [
+        "wealth_share_update_not_headcount"
+      ]
+    },
+    {
+      "id": "URA-BSR04-2",
+      "base_line": 99,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "e7124d41025562eeb6e28a27cfe1de0f92b5eef43f336544416e73ee217669a6",
+      "components": [
+        "hedge_regret_not_cash_return"
+      ]
+    },
+    {
+      "id": "URA-BSR05-1",
+      "base_line": 100,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "c03d82691e739d7cad2387971dfb15bccf00870923f7e69eb76d568ed22fd700",
+      "components": [
+        "joint_depth_vs_mutually_exclusive_accounts"
+      ]
+    },
+    {
+      "id": "URA-BSR05-3",
+      "base_line": 101,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "679d3affff83e3f3a4969177ff2b0b3b0a4cdee84fd2f95c599422842a11ec30",
+      "components": [
+        "execution_model_robust_rank_infimum"
+      ]
+    },
+    {
+      "id": "URA-BSR06-3",
+      "base_line": 103,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "219f4b93caaa9a2d360ad2fee138193b202ffc8ae08b3cd89101a9f6163d5ffc",
+      "components": [
+        "equicorrelated_accounts_effective_sample"
+      ]
+    },
+    {
+      "id": "URA-BSR06-4",
+      "base_line": 104,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "1d948f7d9c6883c51423217477263086ee38529aa8ec0ca7ac07a3bbf9b53812",
+      "components": [
+        "global_filtration_nonnegative_supermartingale"
+      ]
+    },
+    {
+      "id": "URA-BSR08-1",
+      "base_line": 107,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a6c91b9e66f181a120ac6d25daad396aa31d130120d1371ca8a998b4568e1cde",
+      "components": [
+        "conditional_shift_mapping_not_marginal_alignment"
+      ]
+    },
+    {
+      "id": "URA-MSC01-1",
+      "base_line": 110,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "567d7b82479d1b43bf7b1dc5f271d81d9ff0d5001f7f01160281c6f02350dda0",
+      "components": [
+        "causal_filter_accuracy_delay_tradeoff"
+      ]
+    },
+    {
+      "id": "URA-MSC02-1",
+      "base_line": 111,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a2fc88d90651eeb854e72b6a59a4f51c7c7e8b85e9261f10ff2f3d5ec1031bda",
+      "components": [
+        "conditional_selection_null_overfit_and_rejection"
+      ]
+    }
+  ],
+  "scope": "Original pinned base URA documents, mathematical source reviews, published synthetic report evidence only; no raw or frozen sample, independent cold pending, no new execution or financial validation."
+}
