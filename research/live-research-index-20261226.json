@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T09:19:45Z",
+  "updated_utc": "2026-12-29T09:44:20Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -800,6 +800,24 @@
       "ref": "6dbf0adb77ed6e182dbc1ad293bcab8b59d4123c",
       "path": "research/fkd-20261229/local-knowledge-diagnostics/technical-receipt.json",
       "scope": "Local deterministic comparison diagnostics and synthetic review; restricted economic content not read/transferred to model."
+    },
+    {
+      "name": "FKD EUR official CFTC Legacy positioning historical",
+      "ref": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+      "path": "research/fkd-20261229/eur-cot-legacy-position/independent-source-review.md",
+      "scope": "Fixed EUR net positioning vs reference-price and other controls, historical net advantage not stable, source/time constraints; URA229."
+    },
+    {
+      "name": "FKD OpenAP corrected High52 anchoring vs momentum",
+      "ref": "503f683b460d7f91ec221433e1251a554c17e520",
+      "path": "research/fkd-20261229/openap-high52-quintiles/RESULT.md",
+      "scope": "Source-semantic correction, complete author VW quintile comparisons; no stable incremental return or independent qualification, URA230."
+    },
+    {
+      "name": "FKD OpenAP total vs FF3 residual volatility",
+      "ref": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+      "path": "research/fkd-20261229/openap-volatility-quintiles/RESULT.md",
+      "scope": "Reused exact same licensed source; actual risk grading descriptive, no stable return advantage or qualification, URA231."
     }
   ],
   "active": [
