@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_EUR_COT_LEGACY_POSITIONING_NOT_STABILIZED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-EUR-COT-LEGACY",
+  "base_assets": [
+    "URA-EBR-FX-CFTC-ECB-RELATIVE-POSITIONING-20261228-1"
+  ],
+  "new_asset_id": "URA-FKD-EUR-COT-LEGACY-20261229-1",
+  "new_source_result_ref": "git:blob:9a2edbe8cc72da8895236386281bafc75bac137a",
+  "raw_result_sha256": "02e73f67705920f1a063b5b9e27b75efe223542b7bd473ac500ab58d592fec9e",
+  "result_commit": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+  "disposition": "固定EUR FX CME 099741 Legacy Futures Only 非商业净仓/总OI符号，作者公开CFTC一次GET200 44533B/313条，复用原机合法ECB USD/EUR官方参考价；不重做既有TFF GBP/JPY相对回归。实证2018–19 DEV/2020–22 OBS，周五非重叠、f−24..f−14标签延迟，保守排除2018政府停摆至2019-04-01及已知其他延迟标签；79/133共同周，17/2延迟和7/21价格间隙排除。五固定臂FOLLOW/REVERSE/MOM4/长期持有/现金，0/5/25bp假设毛L1含现金；缺口重置现金无假终端清仓，分段参考路径非连续NAV。25bp FOLLOW−MOM4累计净参考log+.02773/+.15681，而零费−.04746/+.05155，换手12/30对MOM4 42/72。FOLLOW本身净log−.08294/+.01483，DEV低于人工现金/静态，条件毛收益正仓位−.001555→+.000968，负仓位+.000164→−.003459，方向翻转；OBS DD−17.1%。固定比较发现低换手可降低相对摩擦但不能证明净经济优势，历史条件失效和基准弱不能事后反选。独立原始源/日历/算术3804项、主计算内部Fraction/float6360项一致。保留为条件性仓位研究知识，不证明新策略、独立OOS、实际执行或ESA，不增加硬性先验。",
+  "retained_gaps": [
+    "CFTC周二as-of并非实际发布日期，既有保守延迟与黑窗不证明完整PIT/修订史。非商业分类不等全部FX投机者，不能从同期相关推导前瞻能力或因果。",
+    "ECB参考汇率不等可执行期货/外汇交易价格，融资、基差、实际成本与成分不可得。缺口重置且无真实终端清仓，假设成本可能低估连续路径摩擦。",
+    "已暴露同一历史时间区间，非独立样本外、非统计显著性或正式金融资格。无结果选择、无永久否定、无交易建议、不得升级ESA。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:fc9f83a58e81309eb86c2e64d7d3e9b643fe018b",
+  "new_asset_content_hash": "2e472780fb564b277bacf0bf91c00ae657a950e9e5d095af5a0a2799e19b9b1d"
+}
