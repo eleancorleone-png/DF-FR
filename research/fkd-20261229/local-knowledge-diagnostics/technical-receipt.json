@@ -1,0 +1,44 @@
+{
+  "schema": "DF-FR.FKD.LOCAL_DIAGNOSTIC_TECHNICAL_RECEIPT.v1",
+  "date": "2026-12-29",
+  "scope": "Personal noncommercial local calculation; no external AI processes Binance-derived report contents",
+  "status": "LOCAL_DIAGNOSTIC_CREATED_NOT_PUBLISHED",
+  "source_commit": "94eb93beb48c2e161e5e0ce851c976b2fb853971",
+  "source_blob": "fd625bcb8b1d4fc34a426edf41e1cb6af69d8557",
+  "source_exact_readback": true,
+  "prior_study_technical_commits": [
+    "89936c1eef40235d7da211caf27206316a57610b",
+    "4a5746f180d5ce491e21071cd5e8a85bfe6d3d2c",
+    "b0ec110ac9499da7834af2e2692f1490863ac73a"
+  ],
+  "license_review_commit": "a35b0fc0ec1380b36174de583a00b82a22849ebf",
+  "fixed_schema_counts": {
+    "families": 3,
+    "groups": 5,
+    "windows": 10,
+    "cost_rows": 32,
+    "pair_rows": 408
+  },
+  "controls": {
+    "worker_synthetic": 12,
+    "independent_synthetic": 20928,
+    "independent_synthetic_scenarios": 128,
+    "independent_synthetic_private_economic_reads": 0,
+    "local_structure_readback": "PASS",
+    "output_mode": "0600",
+    "directory_mode": "0700"
+  },
+  "economic_values_output": 0,
+  "derived_hashes_output": 0,
+  "market_reruns": 0,
+  "economic_report_uploads": 0,
+  "frozen_sample_reads": 0,
+  "real_orders": 0,
+  "public_ura_added": 0,
+  "limitations": [
+    "Historical descriptive comparisons only; no independent OOS, significance, causal evidence, formal qualification, actual fees/fills or trading.",
+    "Comparisons within one group, one period and assumed cost only; different cost semantics not pooled. Cross-window signs are descriptive, not comparable absolute returns.",
+    "Input reports reused without rerunning tests; independent review exercised synthetic comparison behavior and local format, not true economic results or independent financial reconstruction.",
+    "Private results remain on original machine; no publication or external AI consumption until appropriate authorization and licensing."
+  ]
+}
