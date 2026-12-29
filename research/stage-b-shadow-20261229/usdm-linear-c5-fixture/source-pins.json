@@ -1,0 +1,26 @@
+{
+  "exact_files": {
+    "__init__.py": {
+      "bytes": 89,
+      "sha256": "7636852efef05ff990a677fc9b9bfac875082420f38e0f69377d73f697ff12ea"
+    },
+    "ledger_mock.py": {
+      "bytes": 11503,
+      "sha256": "6d8b5b3eb0d5c8f815df2f7fe91b2b5c06c3ec83c9921dc3717584f1c134a749"
+    },
+    "ledger_oracle.py": {
+      "bytes": 1566,
+      "sha256": "dff91a1b398769d66a5a10044ae548fdaf97b9d2bbf1cf880d85623e98b623c1"
+    },
+    "mock_contract.py": {
+      "bytes": 5833,
+      "sha256": "7dc0c286717269d087608aff2980124660f60c8a88107f7035311969fdeab2f3"
+    }
+  },
+  "fr003_receipt_path": "research/financial-lab/DF-FR-003-receipt.json",
+  "fr003_receipt_ref": "a35b0fc0ec1380b36174de583a00b82a22849ebf",
+  "fr004_receipt_path": "research/financial-lab/DF-FR-004-receipt.json",
+  "old_sources_modified": false,
+  "source_path": "stage-c/c5-r1-economic-feedback/fixture-source-bundle.json",
+  "source_ref": "83896ba03a9a1fcbc34f1c07ace30e96af3d904b"
+}

@@ -1,0 +1,287 @@
+{
+  "actual_ledger_kernel_sha256": "6d8b5b3eb0d5c8f815df2f7fe91b2b5c06c3ec83c9921dc3717584f1c134a749",
+  "actual_transaction_contract_sha256": "7dc0c286717269d087608aff2980124660f60c8a88107f7035311969fdeab2f3",
+  "cases": {
+    "long-neg": {
+      "after_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 90001,
+        "facts": 3,
+        "fees_quote_cents": 10,
+        "ledger_events": 3,
+        "postings": 7,
+        "reserved_quote_cents": 10000
+      },
+      "before_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 89990,
+        "facts": 2,
+        "fees_quote_cents": 10,
+        "ledger_events": 2,
+        "postings": 5,
+        "reserved_quote_cents": 10000
+      },
+      "final": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 101989,
+        "facts": 4,
+        "fees_quote_cents": 22,
+        "ledger_events": 4,
+        "postings": 11,
+        "reserved_quote_cents": 0
+      },
+      "funding_quote_cents": 11,
+      "incorrect_index_based_funding_quote_cents": 9,
+      "position_mark_risk": {
+        "assumed_maintenance_quote": "11/20",
+        "hypothetical_equity_quote": "101001/100",
+        "reserved_margin_quote": "100",
+        "status": "SYNTHETIC_RISK_NUMERIC_ONLY",
+        "unrealized_pnl_mark_quote": "10",
+        "wallet_quote": "90001/100"
+      },
+      "realized_pnl_quote_cents": 2000
+    },
+    "long-pos": {
+      "after_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 89979,
+        "facts": 3,
+        "fees_quote_cents": 10,
+        "ledger_events": 3,
+        "postings": 7,
+        "reserved_quote_cents": 10000
+      },
+      "before_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 89990,
+        "facts": 2,
+        "fees_quote_cents": 10,
+        "ledger_events": 2,
+        "postings": 5,
+        "reserved_quote_cents": 10000
+      },
+      "final": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 101967,
+        "facts": 4,
+        "fees_quote_cents": 22,
+        "ledger_events": 4,
+        "postings": 11,
+        "reserved_quote_cents": 0
+      },
+      "funding_quote_cents": -11,
+      "incorrect_index_based_funding_quote_cents": -9,
+      "position_mark_risk": {
+        "assumed_maintenance_quote": "11/20",
+        "hypothetical_equity_quote": "100979/100",
+        "reserved_margin_quote": "100",
+        "status": "SYNTHETIC_RISK_NUMERIC_ONLY",
+        "unrealized_pnl_mark_quote": "10",
+        "wallet_quote": "89979/100"
+      },
+      "realized_pnl_quote_cents": 2000
+    },
+    "short-neg": {
+      "after_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 89979,
+        "facts": 3,
+        "fees_quote_cents": 10,
+        "ledger_events": 3,
+        "postings": 7,
+        "reserved_quote_cents": 10000
+      },
+      "before_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 89990,
+        "facts": 2,
+        "fees_quote_cents": 10,
+        "ledger_events": 2,
+        "postings": 5,
+        "reserved_quote_cents": 10000
+      },
+      "final": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 97967,
+        "facts": 4,
+        "fees_quote_cents": 22,
+        "ledger_events": 4,
+        "postings": 11,
+        "reserved_quote_cents": 0
+      },
+      "funding_quote_cents": -11,
+      "incorrect_index_based_funding_quote_cents": -9,
+      "position_mark_risk": {
+        "assumed_maintenance_quote": "11/20",
+        "hypothetical_equity_quote": "98979/100",
+        "reserved_margin_quote": "100",
+        "status": "SYNTHETIC_RISK_NUMERIC_ONLY",
+        "unrealized_pnl_mark_quote": "-10",
+        "wallet_quote": "89979/100"
+      },
+      "realized_pnl_quote_cents": -2000
+    },
+    "short-pos": {
+      "after_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 90001,
+        "facts": 3,
+        "fees_quote_cents": 10,
+        "ledger_events": 3,
+        "postings": 7,
+        "reserved_quote_cents": 10000
+      },
+      "before_funding": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 89990,
+        "facts": 2,
+        "fees_quote_cents": 10,
+        "ledger_events": 2,
+        "postings": 5,
+        "reserved_quote_cents": 10000
+      },
+      "final": {
+        "balanced_by_unit": {
+          "COUPON": 0,
+          "PAPER": 0,
+          "STAMP": 0
+        },
+        "cash_quote_cents": 97989,
+        "facts": 4,
+        "fees_quote_cents": 22,
+        "ledger_events": 4,
+        "postings": 11,
+        "reserved_quote_cents": 0
+      },
+      "funding_quote_cents": 11,
+      "incorrect_index_based_funding_quote_cents": 9,
+      "position_mark_risk": {
+        "assumed_maintenance_quote": "11/20",
+        "hypothetical_equity_quote": "99001/100",
+        "reserved_margin_quote": "100",
+        "status": "SYNTHETIC_RISK_NUMERIC_ONLY",
+        "unrealized_pnl_mark_quote": "-10",
+        "wallet_quote": "90001/100"
+      },
+      "realized_pnl_quote_cents": -2000
+    }
+  },
+  "checks": 59,
+  "fees_and_margin": "EXPLICIT_ASSUMPTIONS_ONLY_NO_VENUE_FACT",
+  "formal_qualification": "NOT_EVALUATED",
+  "frozen_reads": 0,
+  "funding_clock": "schedule known before boundary; realized rate and associated mark available later; post at processing time, never pre-event strategy information",
+  "independent_financial_evidence": "NOT_ESTABLISHED",
+  "market_requests": 0,
+  "negative_controls": [
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "REFUSED_SYNTHETIC_MARGIN_CAPACITY"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_UNKNOWN_FEE_OR_MARGIN"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_UNKNOWN_MARK"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_UNKNOWN_FUNDING"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_FUNDING_MARK_OR_RATE_PIT"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_FUNDING_MARK_OR_RATE_PIT"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_SOURCE_GAP"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_FUNDING_RULE"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_POSITION_PIT"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "MOCK_EVENT_ID_CONFLICT"
+    },
+    {
+      "case": "long-pos",
+      "no_effect": true,
+      "reason": "HOLD_SOURCE_GAP"
+    },
+    {
+      "case": "synthetic_adverse_mark_risk_only",
+      "no_effect": true,
+      "reason": "HOLD_SYNTHETIC_MARGIN_RISK_NO_LIQUIDATION"
+    }
+  ],
+  "real_orders": 0,
+  "source_scope": "SYNTHETIC_INPUTS_ONLY",
+  "status": "PASS_FIXED_SYNTHETIC_USDM_SOURCE_BOUND_C5_LEDGER_ONLY",
+  "virtual_exchange_fills": 0
+}
