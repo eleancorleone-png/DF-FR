@@ -1,0 +1,239 @@
+{
+  "batch": 13,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 98,
+  "author_reviewed_after": 110,
+  "components_before": 106,
+  "components_after": 118,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-EBR-R-FF5-PORTFOLIO-IDENTITY-20261228-1",
+      "manifest_index": 71,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "d7fd92f61f8b99e605d770ecf5be4dde21ba82ec"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-ff5-portfolio-identity-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7ac2f345cca63d575e87886b1234240997a18dab"
+      },
+      "original_content_hash": "fd1e175599934a1e89e25e244a520675163a4239e7494e7774540b3f9add3c4b",
+      "result_commit": "fbc58a7db0042f2cffd1b2985cae5f1b33a31f31",
+      "components": [
+        "ff5_portfolio_layer_contrast_identity"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-MM-FIXED-FAMILY-ENVELOPE-20261228-1",
+      "manifest_index": 73,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-mm-fixed-family-envelope-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "2f865c1bbe3cf9a2847ec4fc45dc22a974115325"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-mm-fixed-family-envelope-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "f32865486d8cafaf2c900b6e9d1ef4e60844de09"
+      },
+      "original_content_hash": "227da8ae42d9db4f2277c5389899a436d86c46477073172609efb7784a91aafa",
+      "result_commit": "6c69662df816d9ff8f1c90df11da5c93dfcf122c",
+      "components": [
+        "fixed_family_posthoc_mean_sharpe_envelope"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-TREASURY-BILL-CASH-ROLL-20261228-1",
+      "manifest_index": 74,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "202fd5b4eee89fb07e9560184cdbef9b2f1927b3"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-tbill-cash-roll-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "150b5d1f754068382a50822294b5a8f88f640d2b"
+      },
+      "original_content_hash": "3d02b0ee666c663dd8cae2138815b0a4cdcfdacba379434046372524fcc64bad",
+      "result_commit": "743f1a4450984365629e9265a9198e6dea57ba0c",
+      "components": [
+        "fixed_face_bill_maturity_cash_contract"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-DGU-FF21-EQUAL-COVARIANCE-20261228-1",
+      "manifest_index": 75,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "766786456d5b89402534cbdb5de40317f7b41e06"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-dgu-ff21-allocation-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "8756f472c50d7be808258ac832151a2361796c80"
+      },
+      "original_content_hash": "32f11fbde4fb588f7be073753dfa4c1d1ed4752dfd6a35ac6d89dec86ac938c2",
+      "result_commit": "d14a66205ccc81f4648a437b0b075bc3d7a5393f",
+      "components": [
+        "long_only_floor_covariance_research_reference"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-DGU-FF21-TIME-TRANSFER-20261228-1",
+      "manifest_index": 76,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-dgu-ff21-time-transfer-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "c05c4118e6f6a66fc2b021bfdb6478b8ac373036"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-dgu-ff21-time-transfer-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "56213aa96d6dcf05fdbad9f99855b01e93bed3e3"
+      },
+      "original_content_hash": "e3b49f28cbe756b45bb0f158e3bd0a66645a86057ab3b7bf8e4c8415d15ae0f8",
+      "result_commit": "fac99e1d148bc8587b4661d40b87dc746cd3ce0c",
+      "components": [
+        "covariance_allocator_time_transfer_boundary"
+      ]
+    },
+    {
+      "id": "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1",
+      "manifest_index": 87,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r17-exante-information-value-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "1fd6297901e5f563759b64aa3943dda1e20922eb"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r17-exante-information-value-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "2e942615e48b64f2f19a5abd62eb611fe4693637"
+      },
+      "original_content_hash": "beef5d7925e4e5bc4558310718894705e2aae93612407a380f94dbb9a3ced22b",
+      "result_commit": "f02679579ced1518c05fa814ea3e33b8f8ab4bbf",
+      "components": [
+        "same_mask_information_opportunity_decomposition"
+      ]
+    },
+    {
+      "id": "URA-INVERSE-R18-STRUCTURE-SUPPLY-SELECTION-20261228-1",
+      "manifest_index": 88,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r18-structure-convergence-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7f064fe0da69173e956b56e61ef6c5fcd6942994"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r18-structure-convergence-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "803e3fd94a82d20540d35971c6c7c90518040e2f"
+      },
+      "original_content_hash": "fe4732e58f7642965b5bc5c912534e0c411a1f87a993d87f7d387c60f53b1200",
+      "result_commit": "30e2842201aa54d6e9fc758dc02b08bcdf20927e",
+      "components": [
+        "offered_winner_positive_structure_frequency"
+      ]
+    },
+    {
+      "id": "URA-INVERSE-R19-FACTOR-MATCHED-ORDER-REVERSAL-20261228-1",
+      "manifest_index": 89,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r19-factor-matched-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "3acfa88a51a3ad3b9cc11a2b94e3b5209dcae2db"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r19-factor-matched-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7ec1d84692eda2a31354226879172dd9500124eb"
+      },
+      "original_content_hash": "34b66697dacf2a62115ce29f5e18c796d5f9d1682fb91c532071a5c33ffde1e0",
+      "result_commit": "b1593d59709fa1150da5bc2f292ff413c22a8149",
+      "components": [
+        "matched_factor_order_reversal_diagnostic"
+      ]
+    },
+    {
+      "id": "URA-R20-EBR-R-ANNUAL-RISK-BUDGET-TRANSFER-20261228-1",
+      "manifest_index": 90,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "a80d0859b5f48da8809d18a39a8ea4876fc91f73"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/r20-ebr-r-annual-risk-budget-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "dc40a090d6dcaa3338a540ed060452598d582915"
+      },
+      "original_content_hash": "96281eddfac7f3851c5d678020e86da99a9da07397c1eaacc02b5260448b33aa",
+      "result_commit": "d4811c4acb57b0658ac9050b36a767a78d182290",
+      "components": [
+        "estimated_vs_realized_risk_contribution_boundary"
+      ]
+    },
+    {
+      "id": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "manifest_index": 99,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "8673de2e46f274bd0623fba8a75411822124bd05"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fusion-f06-policy-event-timing-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "31f730fcb112e92ce0830ebef25aec042e395378"
+      },
+      "original_content_hash": "bd830e905df849dc875b9ad0266ca020c3a4a363e0704a75f5da1eb9e7ab8b54",
+      "result_commit": "eb5f79611ded2cb24a1cc3f3460871b962935bf6",
+      "components": [
+        "lagged_policy_event_economic_boundary"
+      ]
+    },
+    {
+      "id": "URA-FKD-SHORT-TERM-REVERSAL-COHORT-20261229-1",
+      "manifest_index": 108,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-short-term-reversal-cohort-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "76de9f9a20167a5fd8c7d8855b82eca6ce97abc2"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-short-term-reversal-cohort-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "458a66d1044f8cbebad125dfdc80df4f2d592e2e"
+      },
+      "original_content_hash": "8da1ca08fe89be5c8d4c49c52dada16ceaeb04464c7ba5a5fc1f91eff6bad211",
+      "result_commit": "7cabf558c95eda960d196bddd60471354ca71506",
+      "components": [
+        "short_term_reversal_cohort_raw_unit_boundary"
+      ]
+    },
+    {
+      "id": "URA-FKD-TREASURY-TERM-SPREAD-20261229-1",
+      "manifest_index": 109,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-treasury-term-spread-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "c2f1e8c6451fab8ddf85a608753daaa21f72f09a"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-treasury-term-spread-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "5496f978ea60512a27f04467cf08917611678c62"
+      },
+      "original_content_hash": "876f3f28f13d92f1cdba75daae2c4c4ae8b11e5b1d8b8e06d60a915ca77cba18",
+      "result_commit": "3065c33dca2f68b28c1dbdabe43b340f185a1639",
+      "components": [
+        "lagged_treasury_term_spread_state"
+      ]
+    }
+  ],
+  "scope": "12 additive source-level assets, fixed URA manifest and original code/allowed aggregate and review, no raw/private/frozen or rerun. Historical source reader pinned, not new financial evidence."
+}

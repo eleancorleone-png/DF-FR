@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "spf_recession_expectation_release_locked_tilt",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "5af4a99c5e38dc33c97cdfddc88693c1e02bc923"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fusion-f01-spf-expectations-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "4435756e1127b323ea6dddd2583eb5d0d660ec8c"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F01-spf-expectations/actual/aggregate.json",
+          "ref": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+          "blob": "543e7fcf66d0d04e13c1a6f6b8981ea6244cb1b8"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F01-spf-expectations/pre-score/study.py",
+          "ref": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+          "blob": "d38531feba542c9d89f3f6ade94ee089d8afd5fc"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F01-spf-expectations/independent/receipt.json",
+          "ref": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+          "blob": "f429c19c1ca589c3af0c268c417d38cdea223c52"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "survey_recess2",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "release_date",
+          "type": "series",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stock_cash_weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Quarter q, RECESS2 from q−1 predicting next-quarter negative real GDP growth (not recession probability); release before q start, prior q−13..q−2 all 12 released strictly earlier than current survey. d=−.4(p−mean prior12), w=[.6+d,.4−d]; missing/invalid timing neutral; source active flag and nullable p/mu/release distinguish inactive, but no specific failure reason code (prospective adapter could add it). Compare static, reverse, same absolute tilt random sign and RF."
+      ],
+      "evidence": [
+        "112 historical quarters,25bp net +6.3644bp annual log vs static, <50bp and CI crosses0; independent6375 checks; risk lower descriptive only."
+      ],
+      "limitations": [
+        "Official historical release dates do not prove unrevised values. Exposed FIZ returns/outer costs proxy, no independent future or actual trading. No automatic economic prior."
+      ],
+      "reason": "No registered event-release calendar/PIT source contracts in current engine."
+    },
+    {
+      "id": "conditional_slate_offer_selection_opportunity_gap",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "3a0edcdb84efa5fe4cdac57378248a247f27c4d4"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fusion-f02-conditional-opportunity-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e09ff54bb8f12aa618bd3791477f22591fea9522"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F02-value-profitability-opportunity/actual/aggregate.json",
+          "ref": "af1a82a267e56cd89ec214cffcd392c281acd105",
+          "blob": "36f0b24edb743304a4e5dc6600c493405f06ec74"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F02-value-profitability-opportunity/pre-score/study.py",
+          "ref": "af1a82a267e56cd89ec214cffcd392c281acd105",
+          "blob": "4baa3737c6c1b1e014f3e7b519fc8190bc05f1d0"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F02-value-profitability-opportunity/independent/receipt.json",
+          "ref": "af1a82a267e56cd89ec214cffcd392c281acd105",
+          "blob": "10eeaf02e4d1748cd3a30b29af307e6f08a2488f"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "fixed_domain_candidate_value",
+          "type": "vector_series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "slate_probability",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "locked_winner_identity",
+          "type": "series",
+          "unit": "identity_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "offer_gap",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "selection_gap",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Four positive-weight distinct candidates and RF fallback, two nonrepeated offers. Unordered pair probability w_i/W*w_j/(W−w_i)+w_j/W*w_i/(W−w_j). Let O=max all including RF, O_s=max offered and RF, v_s=locked development winner later value; expected O−v=Σp(O−O_s)+Σp(O_s−v_s), all on same fixed hindsight metric/domain. Uniform, knowledge and reverse weights compare same effective offer budget."
+      ],
+      "evidence": [
+        "Low/high BM knowledge supply loss181.82/123.64bp and selection137.86/395.88bp; two-domain knowledge-minus-uniform −18.50bp with interval crosses0; cold29483."
+      ],
+      "limitations": [
+        "Expected candidate values not realizable NAV or actual two-call CPU, retrospective oracle; later vintage, conditional domains share market, no reverse-selection or hard rules."
+      ],
+      "reason": "No registered evaluation slate source/identity lock and exact probability matrix contract."
+    },
+    {
+      "id": "full_label_accrual_research_retention_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-ac-full-label-historical-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "4f9bcec741599a4242bea7da64e89edf01206f44"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-ac-full-label-historical-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "2ef62c329ccdfcc8950b49b6bfb43452e62d73be"
+        },
+        {
+          "path": "research/fkd-20261229/accrual-full-label/RESULT.md",
+          "ref": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad",
+          "blob": "45d35860842e7baa1e755eac8c048b9e03f4c9cc"
+        },
+        {
+          "path": "research/fkd-20261229/accrual-full-label/r2/acquisition-metadata.md",
+          "ref": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad",
+          "blob": "aa4f75c3717d6a7e85cc4878051e367bd2d7c8bb"
+        },
+        {
+          "path": "research/fkd-20261229/accrual-full-label/r2/development-safe-receipt.json",
+          "ref": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad",
+          "blob": "d57ed4a7ad39e942e805573d575b62027aa2f480"
+        },
+        {
+          "path": "research/fkd-20261229/accrual-full-label/r2/observation-safe-receipt.json",
+          "ref": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad",
+          "blob": "7b2b73f854961522eaa47956052516397b02d252"
+        },
+        {
+          "path": "research/fkd-20261229/accrual-full-label/r2/run-full-label.py",
+          "ref": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad",
+          "blob": "b0fb94351d7ab322c663a076593a704ffa789e99"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed five author accrual quintile sleeves, EW5 and zero cash. Development 25bp annual net log rank rounded 12 digits and ID tie lock; observation all 7 behavior identities (nominee plus nonnominees) independently retained; no retrospective promotion. Distinguish supply, missing labels and later rank change."
+      ],
+      "evidence": [
+        "Actual isolated R5 Worker gen1 both phases, 5376/4956 economic steps, 7/7 labels. Nominee Q1; later Q4 point +7.23bp/yr relative Q1 with broad interval crossing0; independent 224 metrics reported."
+      ],
+      "limitations": [
+        "Source review verified metadata and pre-observation lock; result report documents economic cold checks, original stock membership/PIT/fees unknown. Same exposed historical vintage, no claim false淘汰, no new generation/cultivation/qualification."
+      ]
+    },
+    {
+      "id": "causal_closed_price_boundary_event_reference",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-price-action-support-resistance-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "3497bf1ffae77a076a87c5a9a2b21e8ced59ea3a"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-price-action-support-resistance-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "74b008228ed0205fe6132a0b6e44d052952e1b3b"
+        },
+        {
+          "path": "research/fkd-20261229/price-action-support-resistance/RESULT.md",
+          "ref": "66c876fd1babe82ba40fde448633a4fe22f83611",
+          "blob": "aa8edac91b2c05fa4943d7c69e01a4f57711465d"
+        },
+        {
+          "path": "research/fkd-20261229/price-action-support-resistance/dev-aggregate.json",
+          "ref": "66c876fd1babe82ba40fde448633a4fe22f83611",
+          "blob": "4161192192ec4d8ec0f2aa4a55b64e8f898153aa"
+        },
+        {
+          "path": "research/fkd-20261229/price-action-support-resistance/independent-review.json",
+          "ref": "66c876fd1babe82ba40fde448633a4fe22f83611",
+          "blob": "b24d46751e920775318d85318a6bedc9a084e121"
+        },
+        {
+          "path": "research/fkd-20261229/price-action-support-resistance/obs-aggregate.json",
+          "ref": "66c876fd1babe82ba40fde448633a4fe22f83611",
+          "blob": "f4dba41df8faeefda215f556a831f6616159ba02"
+        },
+        {
+          "path": "research/fkd-20261229/price-action-support-resistance/prelock.json",
+          "ref": "66c876fd1babe82ba40fde448633a4fe22f83611",
+          "blob": "bd95105a6949bc75fb17d7931ab39b2d302f7775"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "closed_reference_price",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "confirmed_event",
+          "type": "series",
+          "unit": "event_label",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "At confirmation t, fixed boundary max/min preceding20 observations t−21..t−2; t−1 strictly exceeds upper or breaks lower, t confirmation stays outside STAY or returns inside FAIL. No intrabar interpretation. Earliest accepted nonoverlap across all four groups; reference future log(P[t+6]/P[t+1]) only mature after endpoint, not available feature."
+      ],
+      "evidence": [
+        "549 historical BTC/ETH events/2745 reference intervals, 96 count+112 independent metrics; pressure STAY−FAIL OBS +2.682/+1.521 log pp, support direction inversion across periods."
+      ],
+      "limitations": [
+        "Coin Metrics CC BY-NC data aggregate only; prelock and actual aggregates/cold review read, original executable source unavailable in public directory. Not actual support orders, return execution, causal psychology, or standard qualification."
+      ],
+      "reason": "No registration of verified implementation and price-event clock/label contract; do not force approximation as source strategy."
+    },
+    {
+      "id": "price_boundary_cross_domain_transfer",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-ecb-price-action-transfer-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "fc92c2711f703f01375ef580d97e3933118811b3"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-ecb-price-action-transfer-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "adc21ce3f4e5a33c00482a0fb114d88e1a3d8e33"
+        },
+        {
+          "path": "research/fkd-20261229/ecb-price-action-transfer/RESULT.md",
+          "ref": "a5630d99bd0c0a23d7765aaa425382322b2efb69",
+          "blob": "c4d673777713528907a426cabc463374b2f8ffdf"
+        },
+        {
+          "path": "research/fkd-20261229/ecb-price-action-transfer/dev-aggregate.json",
+          "ref": "a5630d99bd0c0a23d7765aaa425382322b2efb69",
+          "blob": "a4857362691be5bb59333a1a880751524b1cef92"
+        },
+        {
+          "path": "research/fkd-20261229/ecb-price-action-transfer/independent-review.json",
+          "ref": "a5630d99bd0c0a23d7765aaa425382322b2efb69",
+          "blob": "5004bb70a7bb343cc80695dc809a58b633018428"
+        },
+        {
+          "path": "research/fkd-20261229/ecb-price-action-transfer/obs-aggregate.json",
+          "ref": "a5630d99bd0c0a23d7765aaa425382322b2efb69",
+          "blob": "8df1fe7789fa43323e29a41e00fd86caa805f465"
+        },
+        {
+          "path": "research/fkd-20261229/ecb-price-action-transfer/prelock.json",
+          "ref": "a5630d99bd0c0a23d7765aaa425382322b2efb69",
+          "blob": "a51cdb40532340a6d6aaeb4b05a0bc52acdab5ea"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same fixed 20-observation t−1 break/t confirm/t+1..t+6 reference protocol as prior price event, but ECB foreign-currency units per EUR and observed working-day calendar. No forward fill nonworking days, five observation intervals 7–12 calendar days. Compare same definition/cost/quote orientation, not renamed currency return."
+      ],
+      "evidence": [
+        "356 events,1780 observation intervals; pressure STAY>FAIL 3/6 vs prior BTC/ETH4/4; 25bp per side all24 group means negative under assumed proxy. Independent182 counts+168 metrics."
+      ],
+      "limitations": [
+        "Shared EUR, source byte identity not independence, sample small; costs hypothetical not actual FX, no order or causal proof. Original prelock+aggregate/review accessible, executable code not publicly present; no hard refusal of mechanism."
+      ]
+    },
+    {
+      "id": "cot_legacy_level_reference_rule",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-eur-cot-legacy-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "3c0e25e7308ab5721822a94d2dd995b0e77ec1ce"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-eur-cot-legacy-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "bd95b885d665cf0a6724b2ef962b2e965dd56fb5"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-legacy-position/economic-summary.json",
+          "ref": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+          "blob": "9a2edbe8cc72da8895236386281bafc75bac137a"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-legacy-position/independent-source-review.md",
+          "ref": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+          "blob": "e41450728de989aabe1a35d7e53f3bf70f934e73"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-legacy-position/protocol.md",
+          "ref": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+          "blob": "2290200189429470859e5404823765738b30dea8"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-legacy-position/root-independent-receipt.json",
+          "ref": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+          "blob": "fc9f83a58e81309eb86c2e64d7d3e9b643fe018b"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-legacy-position/study.py",
+          "ref": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+          "blob": "0f31643b3f90c3390588e34fd8e1630a2f3f2a10"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "noncommercial_net_positions",
+          "type": "series",
+          "unit": "contracts",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "open_interest",
+          "type": "series",
+          "unit": "contracts",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "report_label",
+          "type": "series",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "ecb_usd_per_eur",
+          "type": "series",
+          "unit": "USD_per_EUR",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "binary_reference_exposure",
+          "type": "scalar",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "One CFTC EUR Legacy Futures Only reporting product; sign (noncommercial long−short)/positive OI. For Friday f use latest eligible report in [f−24,f−14] calendar days, black out known delayed labels and gaps. Positive sign FOLLOW long reference, else cash; reverse, fixed four-week price momentum, static, cash; nonoverlapping f..f+7. Gaps reset cash without fabricated closure."
+      ],
+      "evidence": [
+        "79/133 historical weeks, FOLLOW vs MOM4 net 25bp +.02773/+.15681 cumulative log but FOLLOW itself −.08294/+.01483; lower turnover 12/30 vs42/72. 3804 independent checks."
+      ],
+      "limitations": [
+        "Historical label lag not actual PIT; ECB rate not executable futures/FX, missing true financing/cost, no continuous NAV. No universal positive sign, no reverse-selection."
+      ],
+      "reason": "No registered COT source contracts and weekly observed calendar/segment ledger."
+    },
+    {
+      "id": "formation_clock_vs_current_lagged_rank_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-high52-quintiles-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "f4db2addf5742201d1ee6bda25c9bc7c458c4c2e"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-high52-quintiles-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "68b3214d07a47b1cb0993c5e23ef813daf1b0036"
+        },
+        {
+          "path": "research/fkd-20261229/openap-high52-quintiles/RESULT.md",
+          "ref": "503f683b460d7f91ec221433e1251a554c17e520",
+          "blob": "ad1f5453852c903aa973b6e29a0761c2d198c494"
+        },
+        {
+          "path": "research/fkd-20261229/openap-high52-quintiles/economic-summary.json",
+          "ref": "503f683b460d7f91ec221433e1251a554c17e520",
+          "blob": "69f1800d0055ccd5919d1eb95a30891a4d81b173"
+        },
+        {
+          "path": "research/fkd-20261229/openap-high52-quintiles/independent-cold-r2.json",
+          "ref": "503f683b460d7f91ec221433e1251a554c17e520",
+          "blob": "fcc82d689b99b9a4ea62ee826840621ba8a955bc"
+        },
+        {
+          "path": "research/fkd-20261229/openap-high52-quintiles/protocol-r2.md",
+          "ref": "503f683b460d7f91ec221433e1251a554c17e520",
+          "blob": "71ee5a31415a30826f6ef7f94cbb621a948ea29e"
+        },
+        {
+          "path": "research/fkd-20261229/openap-high52-quintiles/study-r2.py",
+          "ref": "503f683b460d7f91ec221433e1251a554c17e520",
+          "blob": "2d9bb1847e0082bbbd1d89d2ae96bbd8b4304a47"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "High52 vs Mom6m/12m are distinct author factor families; author quintile labels set at scheduled formation, retained during hold, current-lagged signal mean can diverge from old group. High52 formation 6m vs Mom3m; lagged signal shown +1 month. Even nominal formation month's aggregate current lag ranks need not strictly monotone after filtered holdings."
+      ],
+      "evidence": [
+        "R0 stopped before economic computation by erroneous assertion; R1 generated not run; R2 lock corrected diagnostics only. Crossings formation 0/0/0, hold36/6/2. High52 Q05−Q01 month pp1.01390→.14188; later Q05 under EW5, no stable incremental result; 22772 independent checks."
+      ],
+      "limitations": [
+        "Aggregate source study, not raw stock-level High52 formula reproduction; different frequencies/universes and later vintage, no actual constituents/fees. Failure of source assertion not known valid strategy false discard."
+      ]
+    },
+    {
+      "id": "same_sample_total_residual_volatility_semantics",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-total-residual-vol-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e83aeea215c4a0a46a1b91693652345d2a0896c4"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-total-residual-vol-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "7d7dc9212c90f67757e1019ee1fafe37fab45ea1"
+        },
+        {
+          "path": "research/fkd-20261229/openap-volatility-quintiles/RESULT.md",
+          "ref": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+          "blob": "ca2f83c09c10dec6f99b641ea661079f2e1efa95"
+        },
+        {
+          "path": "research/fkd-20261229/openap-volatility-quintiles/economic-summary.json",
+          "ref": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+          "blob": "839f22a7361dd16e622c512afdc276dacdf347ad"
+        },
+        {
+          "path": "research/fkd-20261229/openap-volatility-quintiles/independent-cold.json",
+          "ref": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+          "blob": "9a84ab9746ca81a01f8731e12e9b2a3f28727a85"
+        },
+        {
+          "path": "research/fkd-20261229/openap-volatility-quintiles/protocol.md",
+          "ref": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+          "blob": "68487127e02fa37a77eff975a2563a2e77301d93"
+        },
+        {
+          "path": "research/fkd-20261229/openap-volatility-quintiles/study.py",
+          "ref": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+          "blob": "5190d6f4784c2f5fb5f862318f75d38d7f902d08"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "daily_excess_returns",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": 86400,
+          "available_at": "matured"
+        },
+        {
+          "name": "daily_ff3_factors",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": 86400,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_vol_and_residual_vol",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same instrument/calendar month ≥15 valid daily observations, OLS with intercept and FF3, filter to common successful residual rows, std original daily excess returns (RealizedVol) and residuals (IdioVol3F). Same finite sample intercept orthogonality Var(y)=Var(fit)+Var(resid), same denominator. Sign−1 groups Q05 low risk. Total volatility not CAPM residual despite metadata description."
+      ],
+      "evidence": [
+        "Fixed later-vintage five-group study low-risk Q05 vs Q01 returns differ, all six intervals cross0; historical Q01→Q05 risk decline. Lower Q05 total-risk annual vol 11.02→9.98%; residual12.12→11.42%; 15312 cold checks."
+      ],
+      "limitations": [
+        "Author source read in pinned study protocol, no underlying raw stock-level reconstruction. Different constituents/filters, no observed costs, independent prediction, or universal alpha."
+      ],
+      "reason": "No registered daily FF3 raw alignment/OLS/monthly grouping adapter or lawful raw input."
+    },
+    {
+      "id": "announcement_vs_seasonal_surprise_timing_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-pead-proxies-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "54c380a646a2c4586c3fed04c86dfb34fdbea696"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-pead-proxies-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "cb384bce75a855957bf1523e70c6dca19b4a08e2"
+        },
+        {
+          "path": "research/fkd-20261229/openap-pead-quintiles/RESULT.md",
+          "ref": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+          "blob": "4f3d384d36380c9f59ce1e3f031a840c9ce60ef3"
+        },
+        {
+          "path": "research/fkd-20261229/openap-pead-quintiles/economic-summary.json",
+          "ref": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+          "blob": "35cd8a968339ef0912e8dd26970f9ce7b8d521d6"
+        },
+        {
+          "path": "research/fkd-20261229/openap-pead-quintiles/independent-cold.json",
+          "ref": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+          "blob": "64b6f244c1d6bbce0e62da9981ccb0cdf1bc9fe7"
+        },
+        {
+          "path": "research/fkd-20261229/openap-pead-quintiles/protocol.md",
+          "ref": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+          "blob": "797d39bcfebaa7b9560d6d421fc2ac493b783a72"
+        },
+        {
+          "path": "research/fkd-20261229/openap-pead-quintiles/study.py",
+          "ref": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+          "blob": "e3a9df6870a345716d869573942884b6c3c2e3f9"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Announcement proxy: Compustat RDQ actual observed row −2..+1, daily market adjusted ret−(MktRF+RF), assigned month of maximum observed window date, carry ≤6 months; no earlier use. EPS epspxq and sales/share revtq/cshprq seasonal 12-month change less previous8 quarterly changes mean, standardized by sample SD of lagged 8 unstandardized surprise values (skip missing lags, thresholds EPS1e−10, revenue1e−8; EPS/revenue monthly lag implementation differs), report availability max(quarter-end+3mo,RDQ month), missing RDQ assumes quarter-end+3mo; exclude >6mo late. Distinct proxies, not analyst consensus."
+      ],
+      "evidence": [
+        "Announcement Q05−Q01 +.7700→+.2204pp monthly, earlier descriptive interval excludes0, later includes0; EPS/revenue intervals include0; cold22773."
+      ],
+      "limitations": [
+        "Original protocol pins actual author source/release timing correction, not true individual PIT reproduction; EPS price filter differs; same exposed cohort aggregates, no sign promotion or causal mechanism."
+      ]
+    },
+    {
+      "id": "own_illiquidity_vs_systematic_liquidity_beta_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-liquidity-two-proxies-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "a9c64c012f5511625da6f916c13e856e4bbb35ec"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-openap-liquidity-two-proxies-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "415b6d182f5dcdb519e47e9d584312833f192de0"
+        },
+        {
+          "path": "research/fkd-20261229/openap-liquidity-two-proxies/RESULT.md",
+          "ref": "3a3581480b64f601eaaa84a772e3194995f0ee79",
+          "blob": "e1aaba3c5adf143f14bc324880fe6d15e62143bf"
+        },
+        {
+          "path": "research/fkd-20261229/openap-liquidity-two-proxies/economic-summary.json",
+          "ref": "3a3581480b64f601eaaa84a772e3194995f0ee79",
+          "blob": "7c5012c0fd9259564da3e24692377f1b0caf4fdc"
+        },
+        {
+          "path": "research/fkd-20261229/openap-liquidity-two-proxies/independent-cold.json",
+          "ref": "3a3581480b64f601eaaa84a772e3194995f0ee79",
+          "blob": "28c159d13ef6f3c84c1d311352bd52ea7fce1457"
+        },
+        {
+          "path": "research/fkd-20261229/openap-liquidity-two-proxies/protocol.md",
+          "ref": "3a3581480b64f601eaaa84a772e3194995f0ee79",
+          "blob": "dd609d3e2f8758fbefc98307c3da7e49ca45d1e3"
+        },
+        {
+          "path": "research/fkd-20261229/openap-liquidity-two-proxies/study.py",
+          "ref": "3a3581480b64f601eaaa84a772e3194995f0ee79",
+          "blob": "e84f848917da2d69237d2345f468040f805642c6"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Amihud: average daily |ret|/(|price|*volume), then equal mean 12 complete month means, annual June formation, NYSE price>5. PS beta: excess-return OLS on liquidity innovation+FF3+intercept rolling60 observed rows min36 (not necessarily contiguous), annual December formation, price>5. Different objects, not transaction cost or equal domains. Zero trade proxy infinite signal is local source HOLD, no silent replacement."
+      ],
+      "evidence": [
+        "Original 3-proxy stopped without economics on57 infinite lagged values. Independently predefined two-object question, no new GET; monthly Q05−Q01 Amihud+.1180→+.0147pp and PS+.32505→+.01710pp, all intervals include0; 15319 checks."
+      ],
+      "limitations": [
+        "Author definitions in pinned protocol, no actual constituent or liquidity publication PIT; later vintage/sleeves/cost proxy only, not true market execution or universal exclusion."
+      ]
+    },
+    {
+      "id": "cot_change_and_matched_preasof_price_confirmation",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/fkd-eur-cot-confirm-factor-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "4aceee61ea8eb662c638891fb8e5f13339a8bfe6"
+        },
+        {
+          "path": "research/ura-20261227/experiments/fkd-eur-cot-confirm-factor-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "93cee86ca576b9de354ab5573fee42483e9e0e8a"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-confirm-factor/RESULT.md",
+          "ref": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+          "blob": "faf9862e7fb0f86c4a4234f7b6bc2e45cc4e219e"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-confirm-factor/economic-summary.json",
+          "ref": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+          "blob": "0bf409ab273ed5ec6d3ce38a11eae824253dbd20"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-confirm-factor/factor.py",
+          "ref": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+          "blob": "642a3e63f979ad86944564740723e1c974752cb6"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-confirm-factor/independent-cold.json",
+          "ref": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+          "blob": "161fe2a5fb1fc30ab984a9b48ee1341cc00d25d7"
+        },
+        {
+          "path": "research/fkd-20261229/eur-cot-confirm-factor/protocol.md",
+          "ref": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+          "blob": "b4f77ae6ccceadcb708e494202a4b7f50c5f11c3"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "cot_net_fraction",
+          "type": "series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "report_date",
+          "type": "series",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "ecb_usd_per_eur",
+          "type": "series",
+          "unit": "USD_per_EUR",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "binary_reference_exposure",
+          "type": "scalar",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Match latest report within Friday f−24..f−14, preceding report label 6–8 days earlier, matched last reference price strictly before each label and within previous1–4 days; blackouts and no gap filling. a=current ratio>prior, b=current matched pre-label price>prior; candidate a∧b else cash; single-factor/old level/price MOM4/static/cash controls."
+      ],
+      "evidence": [
+        "75/126 weeks; gross reference log+.02247/+.02837, 25bp net−.087802/−.212234; observed 2×2 interaction+.000144→−.003294. 10528 independent checks; weekly R5 contract incompatible."
+      ],
+      "limitations": [
+        "Conservative label delays not verified publication, related ECB reference rates not executable, gap-reset proxy may omit costs, historical no independent validity or genuine complementary factor proof."
+      ],
+      "reason": "No approved weekly data contract and adapter; no source re-use on real account."
+    },
+    {
+      "id": "sealed_worker_historical_faber_transfer_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "82797ea728c333648a9c4e5a4b3e8448ef05e28f"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-r-faber-sealed-worker-transfer-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "d2ef5b4c69126f42e6951825542423f238af888f"
+        },
+        {
+          "path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/ACTUAL-README.md",
+          "ref": "b456018efd9c962202169856e8b7c4e114e29f59",
+          "blob": "40d2fae5dd5fca2d42083f54af710d7f8dd05a2e"
+        },
+        {
+          "path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/aggregate-public.json",
+          "ref": "b456018efd9c962202169856e8b7c4e114e29f59",
+          "blob": "74e1ded58256fa6274bdc1cc70d4c4cc6f0786d2"
+        },
+        {
+          "path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/independent-cold-r2.json",
+          "ref": "b456018efd9c962202169856e8b7c4e114e29f59",
+          "blob": "391168d2b327b566fc286c8b4523d5019f962268"
+        },
+        {
+          "path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/pre-score/verify_completed.py",
+          "ref": "b456018efd9c962202169856e8b7c4e114e29f59",
+          "blob": "a839e36de10b5221f69ed2d3bcb99106db5abc2a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Existing strict/Hold5/EW mature monthly reference through isolated TaskStore/Worker, same source and immutable input/output/identity, exact duplicate ALREADY_ADMITTED, committed read-only replay no recomputation, registry/ESA refuses. Drift fee sensitivity and three contrasts preserved separately."
+      ],
+      "evidence": [
+        "2020–24 exposed60-month historical window. Hold5 L1 −37.77%, gross log difference vs strict −21.2556bp/month, 25bp cost saving+3.6075bp, net−17.6481bp CI crosses0; R2 independent2247 checks; one gen1 only."
+      ],
+      "limitations": [
+        "Actual isolated consumed research worker, not formal installation or financial validity. Prior audit failures retained; no old Worker rerun, production qualification or live strategy."
+      ]
+    }
+  ]
+}

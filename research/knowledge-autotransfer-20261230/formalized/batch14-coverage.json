@@ -1,0 +1,239 @@
+{
+  "batch": 14,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 110,
+  "author_reviewed_after": 122,
+  "components_before": 118,
+  "components_after": 130,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+      "manifest_index": 94,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "5af4a99c5e38dc33c97cdfddc88693c1e02bc923"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fusion-f01-spf-expectations-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "4435756e1127b323ea6dddd2583eb5d0d660ec8c"
+      },
+      "original_content_hash": "2f80ca24a776fd086071dc7c5c7efc71ced3973366ccf79df24f7dc0d731554b",
+      "result_commit": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b",
+      "components": [
+        "spf_recession_expectation_release_locked_tilt"
+      ]
+    },
+    {
+      "id": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+      "manifest_index": 95,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "3a0edcdb84efa5fe4cdac57378248a247f27c4d4"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fusion-f02-conditional-opportunity-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "e09ff54bb8f12aa618bd3791477f22591fea9522"
+      },
+      "original_content_hash": "b282ee29f124cb1dd6ce51a65fa8f17e4e358023a7e2602899e44456f0bcc3ff",
+      "result_commit": "af1a82a267e56cd89ec214cffcd392c281acd105",
+      "components": [
+        "conditional_slate_offer_selection_opportunity_gap"
+      ]
+    },
+    {
+      "id": "URA-FKD-AC-FULL-LABEL-HISTORICAL-20261229-1",
+      "manifest_index": 102,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-ac-full-label-historical-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "4f9bcec741599a4242bea7da64e89edf01206f44"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-ac-full-label-historical-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "2ef62c329ccdfcc8950b49b6bfb43452e62d73be"
+      },
+      "original_content_hash": "c55d4af94df48a82233d28499df524fb4755c32595b2f6f1e51b7d8d61b4eef4",
+      "result_commit": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad",
+      "components": [
+        "full_label_accrual_research_retention_boundary"
+      ]
+    },
+    {
+      "id": "URA-FKD-PRICE-ACTION-SUPPORT-RESISTANCE-20261229-1",
+      "manifest_index": 105,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-price-action-support-resistance-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "3497bf1ffae77a076a87c5a9a2b21e8ced59ea3a"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-price-action-support-resistance-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "74b008228ed0205fe6132a0b6e44d052952e1b3b"
+      },
+      "original_content_hash": "405c23f23a67b5715d50f6da095b0f2dcfbe3d747e2bc97ddf1fa564c2685e3f",
+      "result_commit": "66c876fd1babe82ba40fde448633a4fe22f83611",
+      "components": [
+        "causal_closed_price_boundary_event_reference"
+      ]
+    },
+    {
+      "id": "URA-FKD-ECB-PRICE-ACTION-TRANSFER-20261229-1",
+      "manifest_index": 106,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-ecb-price-action-transfer-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "fc92c2711f703f01375ef580d97e3933118811b3"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-ecb-price-action-transfer-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "adc21ce3f4e5a33c00482a0fb114d88e1a3d8e33"
+      },
+      "original_content_hash": "ca887a877ff3b97748d0b5b37e23ae3beb6dbaf25db0412a636155f27c48486c",
+      "result_commit": "a5630d99bd0c0a23d7765aaa425382322b2efb69",
+      "components": [
+        "price_boundary_cross_domain_transfer"
+      ]
+    },
+    {
+      "id": "URA-FKD-EUR-COT-LEGACY-20261229-1",
+      "manifest_index": 110,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-eur-cot-legacy-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "3c0e25e7308ab5721822a94d2dd995b0e77ec1ce"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-eur-cot-legacy-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "bd95b885d665cf0a6724b2ef962b2e965dd56fb5"
+      },
+      "original_content_hash": "2e472780fb564b277bacf0bf91c00ae657a950e9e5d095af5a0a2799e19b9b1d",
+      "result_commit": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5",
+      "components": [
+        "cot_legacy_level_reference_rule"
+      ]
+    },
+    {
+      "id": "URA-FKD-OPENAP-HIGH52-QUINTILES-20261229-1",
+      "manifest_index": 111,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-high52-quintiles-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "f4db2addf5742201d1ee6bda25c9bc7c458c4c2e"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-high52-quintiles-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "68b3214d07a47b1cb0993c5e23ef813daf1b0036"
+      },
+      "original_content_hash": "5a935ed754814b92c93f57e17dde434ab8da1a12ab95a15cfb3c746affe41b61",
+      "result_commit": "503f683b460d7f91ec221433e1251a554c17e520",
+      "components": [
+        "formation_clock_vs_current_lagged_rank_boundary"
+      ]
+    },
+    {
+      "id": "URA-FKD-OPENAP-TOTAL-RESIDUAL-VOL-20261229-1",
+      "manifest_index": 112,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-total-residual-vol-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "e83aeea215c4a0a46a1b91693652345d2a0896c4"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-total-residual-vol-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7d7dc9212c90f67757e1019ee1fafe37fab45ea1"
+      },
+      "original_content_hash": "7bdda99b1cf4a7b9d9a726b4f2dca554cffb4ee144d33536bab7286056580abd",
+      "result_commit": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+      "components": [
+        "same_sample_total_residual_volatility_semantics"
+      ]
+    },
+    {
+      "id": "URA-FKD-OPENAP-PEAD-PROXIES-20261229-1",
+      "manifest_index": 113,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-pead-proxies-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "54c380a646a2c4586c3fed04c86dfb34fdbea696"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-pead-proxies-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "cb384bce75a855957bf1523e70c6dca19b4a08e2"
+      },
+      "original_content_hash": "dec6203137263ea4da0796d44fff50b16b26dbfc6a40d15642545e768b704fdf",
+      "result_commit": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+      "components": [
+        "announcement_vs_seasonal_surprise_timing_boundary"
+      ]
+    },
+    {
+      "id": "URA-FKD-OPENAP-LIQUIDITY-TWO-PROXIES-20261229-1",
+      "manifest_index": 114,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-liquidity-two-proxies-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "a9c64c012f5511625da6f916c13e856e4bbb35ec"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-openap-liquidity-two-proxies-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "415b6d182f5dcdb519e47e9d584312833f192de0"
+      },
+      "original_content_hash": "b793f3231579471f2905daff2d2f38d664b655efcf8297c3e9cbd5f1ad2c96c7",
+      "result_commit": "3a3581480b64f601eaaa84a772e3194995f0ee79",
+      "components": [
+        "own_illiquidity_vs_systematic_liquidity_beta_boundary"
+      ]
+    },
+    {
+      "id": "URA-FKD-EUR-COT-CONFIRM-FACTOR-20261229-1",
+      "manifest_index": 115,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/fkd-eur-cot-confirm-factor-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "4aceee61ea8eb662c638891fb8e5f13339a8bfe6"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/fkd-eur-cot-confirm-factor-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "93cee86ca576b9de354ab5573fee42483e9e0e8a"
+      },
+      "original_content_hash": "1b9f1a2c2d987598f6b2dc4dcf0946e2ced23879231b67f83fa21931c5f29e56",
+      "result_commit": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+      "components": [
+        "cot_change_and_matched_preasof_price_confirmation"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1",
+      "manifest_index": 84,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "82797ea728c333648a9c4e5a4b3e8448ef05e28f"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-faber-sealed-worker-transfer-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "d2ef5b4c69126f42e6951825542423f238af888f"
+      },
+      "original_content_hash": "eadd1b2329070eb63aad95ab7f9cd50e32ec906de1fe7f2b543057488f37cb1f",
+      "result_commit": "b456018efd9c962202169856e8b7c4e114e29f59",
+      "components": [
+        "sealed_worker_historical_faber_transfer_boundary"
+      ]
+    }
+  ],
+  "scope": "12 additive original fixed report/code/protocol/allowed aggregate and independent review, including 105/106 source code not in public directory but original prelock+economic aggregate/cold evidence read, no executable implementation claim. All historical results exposed, no raw/frozen/re-execution. Original author external source definitions in pinned project protocols, not newly fetched underlying code/data."
+}
