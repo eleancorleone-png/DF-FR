@@ -1,0 +1,42 @@
+{
+  "status": "PRE_RUN_LOCAL_ONLY",
+  "scope": "Partial Chan strict inclusion and three-bar fractal, not full Chan, no order workflow",
+  "source_review": "237edbc8254abbf98ba85b89ea6823d338db4383",
+  "source_schema": "DF-FR.BINANCE.VISION.SEVEN_SPOT.DAILY.2019_2024.v1",
+  "assets": [
+    "CELR",
+    "ZEC"
+  ],
+  "selection": "first and second in source ordering established before any economic result",
+  "warmup": [
+    "2019-05-01",
+    "2019-12-31"
+  ],
+  "windows": [
+    [
+      "DEV",
+      "2020-01-01",
+      "2021-12-31"
+    ],
+    [
+      "OBS",
+      "2022-01-01",
+      "2024-12-31"
+    ]
+  ],
+  "methods": [
+    "upstream-based sealed fractal",
+    "unmerged high/low three-bar pivot, ambiguous ignored",
+    "three-day close breakout",
+    "cash",
+    "static"
+  ],
+  "timing": "Close d−2 state or earlier; target at d open and mark at d+1 open. Last day is mark only, no guessed next open or liquidation. Independent window capital.",
+  "cost": "0 and 25bp per full change in target exposure; modeled not actual fee. Prior window state may inform subsequent opening after warmup, capital reset.",
+  "controls": [
+    "original upstream synthetic 18",
+    "daily synthetic contract 5"
+  ],
+  "private_output": "All historical values, events, scores, rankings, derived results and derived hashes remain on original machine. No export, no retuning, no execution.",
+  "actual": "NOT_RUN"
+}
