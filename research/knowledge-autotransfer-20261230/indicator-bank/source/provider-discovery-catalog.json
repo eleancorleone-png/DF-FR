@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "scope": "Source release/document/code metadata discovery and exact source-defined first feature descriptors. Does not imply all function formulas read, installed, evaluated or financial qualification. No restricted data acquisition/processing; no install, no current original runtime check.",
+  "project": {
+    "project_main": {
+      "path": "runtime/pyproject.toml",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "4a9cca33e8a93fa1562ee49728983b922f5e6f8b"
+    },
+    "project_dependency_evidence": {
+      "path": "runtime/dependency-evidence.json",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "7790c20023e0eb4184046c767276cc40847010ec"
+    },
+    "isolated_KET01": {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/pyproject.toml",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "8593628c52764be59bf01f0d86452c191ac69b73"
+    },
+    "isolated_monthly_actual": {
+      "path": "research/ket-20261229/declared-monthly-runtime/actual/dependency-probe.json",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "502211b55680c02f81135b09e3be76704494b926"
+    },
+    "formal_identity230": {
+      "path": "research/knowledge-autotransfer-20261230/r4/identity-manifest230.json",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "5755657704b00c28167732835ecf320d10a1f19d"
+    }
+  },
+  "baseline_knowledge": {
+    "components": 230,
+    "declared_executable": 3,
+    "declared_hold": 104,
+    "declared_evidence_only": 123,
+    "source": "identity manifest exact read. Later actual synthetic adapters can resolve limited HOLD independently; do not change canonical status from metadata discovery."
+  },
+  "providers": [
+    {
+      "provider": "TA-Lib Python/C",
+      "version": "0.8.4 / 0.8.4",
+      "release": "2026-12-05 / 2026-12-04",
+      "license": "Python BSD-2-Clause; C BSD-style 3 clauses, exact notices retained",
+      "runtime": "Python >=3.9; wrapper0.8.x uses C0.8.x and NumPy2; wheel bundled core or source build Cython/CMake. Project 3.12/3.13 NumPy2.3.5 compatible by metadata only; no checked installed binary.",
+      "discovery": "250 exact function names parsed from pinned Python registry, 61 candle patterns; website may show later functions. Abstract Function info/parameters/input_names/output_names/lookback, batch and stateful stream handle. Not all formulas review/coverage proof.",
+      "incremental": "Version0.8.1+ stateful stream handle value/update/peek/copy; opening lookback+1 minimum with possible extra seed. Gaps NaN/Inf undefined for interior, segment invalidation/reseed. Global compatibility/unstable/candle settings pin once; no changing during active handles. Fixed history+state+prefix+restart parity required; code review only.",
+      "decision": "Best future broad one-adapter choice when approved local wheel available; HOLD binary install here. Keep verified existing native DF-FR indicator variants; no synonym by title.",
+      "sources": [
+        {
+          "repository": "TA-Lib/ta-lib-python",
+          "path": "README.md",
+          "ref": "v0.8.4",
+          "blob": "edbe1d1c166c13f3f2e63a7431d5b4d12968d4fb"
+        },
+        {
+          "repository": "TA-Lib/ta-lib-python",
+          "path": "pyproject.toml",
+          "ref": "v0.8.4",
+          "blob": "bb32ce0d35daae5d7f45a40c6b589bf2894d01e9"
+        },
+        {
+          "repository": "TA-Lib/ta-lib-python",
+          "path": "LICENSE",
+          "ref": "v0.8.4",
+          "blob": "bac52bae9c40e69c198372b87b7e22b410c06b64"
+        },
+        {
+          "repository": "TA-Lib/ta-lib",
+          "path": "LICENSE",
+          "ref": "v0.8.4",
+          "blob": "59655ee2b5b40e6f298768e94955ef1c08596baf"
+        },
+        {
+          "repository": "TA-Lib/ta-lib-python",
+          "path": "docs/abstract.md",
+          "ref": "v0.8.4",
+          "blob": "b404398eb214528de06f039dc797e1036f6f3529"
+        },
+        {
+          "repository": "TA-Lib/ta-lib-python",
+          "path": "docs/stream.md",
+          "ref": "v0.8.4",
+          "blob": "b7b28fb61f2398bf8b2c8b49a0607dd87372f5be"
+        },
+        {
+          "repository": "TA-Lib/ta-lib-python",
+          "path": "talib/__init__.py",
+          "ref": "v0.8.4",
+          "blob": "a9380ea9d3de4444273bac607a6505401c0fdcdf"
+        },
+        {
+          "repository": "TA-Lib/ta-lib-python",
+          "path": "tests/test_stream.py",
+          "ref": "v0.8.4",
+          "blob": "223e30f6938289c80b21b77e7c574de11a327c4d"
+        },
+        {
+          "repository": "TA-Lib/ta-lib",
+          "path": "src/ta_func/ta_RSI.c",
+          "ref": "v0.8.4",
+          "blob": "0d17ff328bc094aa57bf3a272dd10b3b9315243c"
+        },
+        {
+          "repository": "TA-Lib/ta-lib",
+          "path": "src/ta_func/ta_OBV.c",
+          "ref": "v0.8.4",
+          "blob": "10bb627adb5c580f7dbb42b4b1f27ec0219ed4af"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://github.com/TA-Lib/ta-lib-python/releases/tag/v0.8.4",
+        "https://github.com/TA-Lib/ta-lib/releases/tag/v0.8.4"
+      ]
+    },
+    {
+      "provider": "pandas-ta-classic",
+      "version": "0.9.0",
+      "release": "2026-10-28",
+      "license": "MIT",
+      "runtime": "Python>=3.11 NumPy>=2.0,pandas>=2.0; optional numba and TA-Lib. Metadata compatibility only; no install.",
+      "discovery": "Pinned tag README/docs claim224 category indicators +62 patterns −2 overlap=284 unique. Native default, opt-in talib=True for59 core per fixed README. Future website/live main may differ; dynamic package discovery not executed.",
+      "incremental": "Vectorized dataframe, recursive optional numba; no general streaming state API established. Official source confirms DPO centered default may look forward; lookahead=False required; Ichimoku Chikou −kijun excluded; offsets≥0 only; source-specific NaN semantics. Anchored VWAP uses ordered wallclock periods and typical price, not exact trades.",
+      "decision": "Optional complementary challenger for meaningful gaps (not default parallel TA library or version upgrade). HOLD install.",
+      "sources": [
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "pyproject.toml",
+          "ref": "0.9.0",
+          "blob": "4ecba7752e5d1221a287309aa257bd4d7ac62fb7"
+        },
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "LICENSE",
+          "ref": "0.9.0",
+          "blob": "295c0dba54a4a0114f96de69ecac76b5c8f1b174"
+        },
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "README.md",
+          "ref": "0.9.0",
+          "blob": "bd7ece9b2e14ff31d6c222870bd948635b15a452"
+        },
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "docs/indicators.rst",
+          "ref": "0.9.0",
+          "blob": "5861e21fcba8bd94948911e9665e47e0096ece47"
+        },
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "pandas_ta_classic/overlap/supertrend.py",
+          "ref": "0.9.0",
+          "blob": "0c75bda51205bb14abea81b58645916a5e468b9e"
+        },
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "pandas_ta_classic/overlap/vwap.py",
+          "ref": "0.9.0",
+          "blob": "1244a62f308458f3d3b57446d075c428663ae0fb"
+        },
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "pandas_ta_classic/overlap/ichimoku.py",
+          "ref": "0.9.0",
+          "blob": "ce9bef8fa9c2f7e4cf8039b4898dcb6e6d315715"
+        },
+        {
+          "repository": "xgboosted/pandas-ta-classic",
+          "path": "pandas_ta_classic/trend/dpo.py",
+          "ref": "0.9.0",
+          "blob": "dd7d4c7ae6f6f3ad0df742cd54db4388af64ce60"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://github.com/xgboosted/pandas-ta-classic/releases/tag/0.9.0"
+      ]
+    },
+    {
+      "provider": "bukosabino/ta",
+      "version": "0.11.0",
+      "release": "2023-11-02 PyPI",
+      "license": "MIT",
+      "runtime": "NumPy/pandas (unversioned upstream); exact pinned a890410710a6e483c9ba08da7f3dd5089e4b9dff 0.11.0 setup and source, pure Python existing NumPy/pandas cloud; no package install in B.",
+      "discovery": "40 classes parsed from pinned trend/momentum/volatility/volume source files, not compiled function count. 16 exact data-only candidate descriptors prepared; A independently executed selected source classes/synthetic instances, see A receipt.",
+      "incremental": "Batch pandas series only; do not claim streaming; finite windows can use bounded buffers, recursive require exact source state/replay; source fills have potential backfill, always disable fillna. ta variants exact source seed/masks; keep separate provider identity.",
+      "decision": "Minimal current source extraction integration due binary install HOLD; preserve MIT notices, selected audited AST source only; no production upgrade, no trade result.",
+      "sources": [
+        {
+          "repository": "bukosabino/ta",
+          "path": "setup.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "1ca4f56dd3e16248569fc943df65d8acf72ca8e1"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "LICENSE",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "96fbf93fe23a71129c9b78befb8364ce125b3093"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/utils.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/momentum.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/trend.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/volatility.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "3bbf57e1e6cfde105f2c159e29c0e1819c149d9c"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/volume.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://pypi.org/project/ta/0.11.0/"
+      ]
+    },
+    {
+      "provider": "QuantLib / SWIG",
+      "version": "1.44.1 / 1.44.1",
+      "release": "2026-12-17",
+      "license": "BSD-3-Clause + included notices",
+      "runtime": "Native C++/SWIG binary wheels listed on PyPI; no installed compatibility checked. Exact version source license, VanillaOption and BlackCalculator interface inspected.",
+      "discovery": "Derivatives pricing/term structures and model Greeks; not OHLCV technical indicators.",
+      "incremental": "Quote-driven repricing with model/curve/dependency semantics; no generic rolling indicator engine; calibration/economic input validity separate. Greek unit/model, exercise, daycount, availability explicit.",
+      "decision": "HOLD until options data/contract and lawful curves available and tested. Do not install just to count.",
+      "sources": [
+        {
+          "repository": "lballabio/QuantLib",
+          "path": "LICENSE.TXT",
+          "ref": "v1.44.1",
+          "blob": "8e3911eda56dd7bc1ecc907ee71072867bf3b775"
+        },
+        {
+          "repository": "lballabio/QuantLib",
+          "path": "ql/instruments/vanillaoption.hpp",
+          "ref": "v1.44.1",
+          "blob": "80001bc2b069c1a4da3985f812099b78a1b5b746"
+        },
+        {
+          "repository": "lballabio/QuantLib",
+          "path": "ql/instruments/vanillaoption.cpp",
+          "ref": "v1.44.1",
+          "blob": "dce71aa8131d397387ea1351d2af2c76a479ece2"
+        },
+        {
+          "repository": "lballabio/QuantLib",
+          "path": "ql/pricingengines/blackcalculator.hpp",
+          "ref": "v1.44.1",
+          "blob": "ba109543bf784e3b55c8c3d9d203b561d895f7dc"
+        },
+        {
+          "repository": "lballabio/QuantLib-SWIG",
+          "path": "Python/setup.py",
+          "ref": "v1.44.1",
+          "blob": "2cb4a563ab19da33f06e7416a2320a64bd36d746"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://github.com/lballabio/QuantLib/releases/tag/v1.44.1",
+        "https://github.com/lballabio/QuantLib-SWIG/releases/tag/v1.44.1",
+        "https://pypi.org/project/QuantLib/1.44.1/"
+      ]
+    },
+    {
+      "provider": "NumPy",
+      "version": "upstream2.6.0; project2.3.5",
+      "release": "2026-12-28 upstream",
+      "license": "BSD-3-Clause main plus wheel/sdist bundled notices",
+      "runtime": "upstream Python>=3.12; project actual 2.3.5 optional fast and KET dependency probe. No upgrade assumed.",
+      "discovery": "Core typed array, rolling/lagged computations, covariance, exact shape alignment. Not new TA factor catalog.",
+      "incremental": "Window operations are array/batch; only explicit bounded rolling state/prefix/recovery implementation counts; sliding_window_view may be O(NW) and not universal efficient rolling algorithm.",
+      "decision": "Retain installed2.3.5. Use existing pure primitives for simple mathematical features; independent NumPy/Decimal oracle as appropriate.",
+      "sources": [
+        {
+          "repository": "numpy/numpy",
+          "path": "pyproject.toml",
+          "ref": "v2.6.0",
+          "blob": "3215eca83b93a958147d0f788133560354be3a99"
+        },
+        {
+          "repository": "numpy/numpy",
+          "path": "LICENSE.txt",
+          "ref": "v2.6.0",
+          "blob": "25784aa10df37635b7f6a1f87781b767dabcff4d"
+        },
+        {
+          "repository": "numpy/numpy",
+          "path": "numpy/lib/_stride_tricks_impl.py",
+          "ref": "v2.6.0",
+          "blob": "1ebf54a7b405bfab7835cb5fedeaca5fd5d11933"
+        },
+        {
+          "path": "runtime/pyproject.toml",
+          "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+          "blob": "4a9cca33e8a93fa1562ee49728983b922f5e6f8b"
+        },
+        {
+          "path": "research/ket-20261229/declared-monthly-runtime/actual/dependency-probe.json",
+          "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+          "blob": "502211b55680c02f81135b09e3be76704494b926"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://github.com/numpy/numpy/releases/tag/v2.6.0"
+      ]
+    },
+    {
+      "provider": "SciPy",
+      "version": "upstream1.18.1; project historical1.17.0",
+      "release": "2026-08-21 upstream",
+      "license": "BSD-3-Clause main plus bundled notices",
+      "runtime": "upstream>=3.12, numpy>=2.0,<2.8; actual historical X05 fixed scipy1.17.0. Current installed runtime unknown, no upgrade.",
+      "discovery": "Statistics, optimization, tests and specialized math; use specific function semantics and comparative evidence, no TA feature count.",
+      "incremental": "Batch/statistical utilities not generic online streaming. Rolling evaluation requires causal windows and dependence-aware inference, no automatic market alpha.",
+      "decision": "Reuse archived/current compatible version if installed, verify exact runtime pin before actual use.",
+      "sources": [
+        {
+          "repository": "scipy/scipy",
+          "path": "pyproject.toml",
+          "ref": "v1.18.1",
+          "blob": "6deb11a5668ef915a0a1a361f57cb735d7ea8530"
+        },
+        {
+          "repository": "scipy/scipy",
+          "path": "LICENSE.txt",
+          "ref": "v1.18.1",
+          "blob": "1032aece8a8109d67f238de6865d8b08e750a8c0"
+        },
+        {
+          "repository": "scipy/scipy",
+          "path": "scipy/stats/_stats_py.py",
+          "ref": "v1.18.1",
+          "blob": "bf10af5738d8c2fa4ec7ea33cf0deca9e9bc2a19"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/freeze.json",
+          "ref": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+          "blob": "1ddcaea49d49d7215231802e18de62e5f84d975b"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/review-note.md",
+          "ref": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+          "blob": "103f28a1a147c8c56e84b2b3b377da3b4b38477b"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://github.com/scipy/scipy/releases/tag/v1.18.1"
+      ]
+    },
+    {
+      "provider": "statsmodels",
+      "version": "upstream0.15.0; project historical0.14.6",
+      "release": "2026-08-27 upstream",
+      "license": "BSD-3-Clause",
+      "runtime": "Pinned tag v0.15.0 pyproject advertises Python>=3.10, NumPy>=1.23.5,<3, SciPy>=1.8!=1.9.2, pandas>=1.4!=2.1.0; build requirements higher; release note announces increased minimums, exact wheel metadata may differ so metadata not install proof. Project MSC01 actual0.14.6 synthetic smoke.",
+      "discovery": "Regime model, state-space, time-series stats, corrections; not substitute for event/portfolio ledger.",
+      "incremental": "State-space result `extend` applies fixed parameters to new sequential observations; actual model initialization/alignment and filtered vs smoothed distinct. No current future fit;",
+      "decision": "Reuse installed/verified 0.14.6 (if present). New model family source/data permission, frozen trained weights and state update evidence required.",
+      "sources": [
+        {
+          "repository": "statsmodels/statsmodels",
+          "path": "pyproject.toml",
+          "ref": "v0.15.0",
+          "blob": "4180378fc0610a4a22f07895daa7345d06ef25f2"
+        },
+        {
+          "repository": "statsmodels/statsmodels",
+          "path": "LICENSE.txt",
+          "ref": "v0.15.0",
+          "blob": "47cd54eec489af242da0e1a9fe00f1ed15cf2e69"
+        },
+        {
+          "repository": "statsmodels/statsmodels",
+          "path": "statsmodels/tsa/regime_switching/markov_switching.py",
+          "ref": "v0.15.0",
+          "blob": "e0ae656eb19f7ec71bc87543eefbc187c87ef51e"
+        },
+        {
+          "repository": "statsmodels/statsmodels",
+          "path": "statsmodels/tsa/statespace/mlemodel.py",
+          "ref": "v0.15.0",
+          "blob": "bfa11e3e6f5f70a380170d9eb31bc45e4c1182f7"
+        },
+        {
+          "path": "research/msc01-causal-state-20261226/README.md",
+          "ref": "1bc0ea23a69f3597bd8426d679bf821be9ccfd48",
+          "blob": "aed2410750946b3c189e93aeadf73c0f7ea6a7af"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://github.com/statsmodels/statsmodels/releases/tag/v0.15.0",
+        "https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAXResults.extend.html"
+      ]
+    },
+    {
+      "provider": "DEAP",
+      "version": "upstream PyPI1.4.4; project1.4.3",
+      "release": "2026-04-17 upstream",
+      "license": "LGPL-3.0-or-later",
+      "runtime": "No official 1.4.4 release tag found; exact public master commit8a96fd3... change version, setup adds numpy+moocore, no inheritance of earlier wheel identity; existing project actual 1.4.3 pinned probe and FR015 synthetic source.",
+      "discovery": "Strongly typed GP primitives/terminals and selection/mutation, not indicators. Type compatibility is necessary not economic validity.",
+      "incremental": "Evolution uses bounded deterministic candidate generation with existing independent interpreter and budget; no arbitrary gp.compile for imported untrusted expressions. Keep source/candidate/behavior identity, repeat/false evidence and mature label constraints.",
+      "decision": "Retain tested1.4.3; do not add moocore or upgrade without actual value. 1.4.4 source inspected not installed/qualified.",
+      "sources": [
+        {
+          "repository": "DEAP/deap",
+          "path": "setup.py",
+          "ref": "8a96fd3a75026f7b30e835f595a5199c75634ddf",
+          "blob": "df24f9441e04e6710442390a05b093bc7f6acac3"
+        },
+        {
+          "repository": "DEAP/deap",
+          "path": "deap/__init__.py",
+          "ref": "8a96fd3a75026f7b30e835f595a5199c75634ddf",
+          "blob": "197c77abbb1b94e2382176b1304e304ceed8aca6"
+        },
+        {
+          "repository": "DEAP/deap",
+          "path": "LICENSE.txt",
+          "ref": "8a96fd3a75026f7b30e835f595a5199c75634ddf",
+          "blob": "cca7fc278f5c81ce23a2687208f0d63a6ea44009"
+        },
+        {
+          "repository": "DEAP/deap",
+          "path": "deap/gp.py",
+          "ref": "8a96fd3a75026f7b30e835f595a5199c75634ddf",
+          "blob": "c528228358dcf81fcee14c2efa1f42e85e3ee712"
+        },
+        {
+          "path": "research/ket-20261229/declared-monthly-runtime/actual/dependency-probe.json",
+          "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+          "blob": "502211b55680c02f81135b09e3be76704494b926"
+        },
+        {
+          "path": "research/financial-lab/DF-FR-015-receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "637dcb265aebef47f6544f32177e66dafd8eab90"
+        },
+        {
+          "path": "research/financial-lab/DF-FR-016-receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "eb7fa2cbb6d6bb3eaf4b6a98910de0bc90759475"
+        }
+      ],
+      "upstream_release_urls": [
+        "https://pypi.org/project/deap/1.4.4/",
+        "https://pypi.org/project/deap/1.4.3/"
+      ]
+    }
+  ],
+  "ta_lib_discovered_groups": {
+    "Cycle Indicators": [
+      "HT_DCPERIOD",
+      "HT_DCPHASE",
+      "HT_PHASOR",
+      "HT_SINE",
+      "HT_TRENDMODE",
+      "SWAK_2PHP",
+      "SWAK_BP",
+      "SWAK_HP"
+    ],
+    "Math Operators": [
+      "ADD",
+      "CUMSUM",
+      "DIV",
+      "MAX",
+      "MAXINDEX",
+      "MIN",
+      "MININDEX",
+      "MINMAX",
+      "MINMAXINDEX",
+      "MULT",
+      "SUB",
+      "SUM"
+    ],
+    "Math Transform": [
+      "ACOS",
+      "ASIN",
+      "ATAN",
+      "CEIL",
+      "COS",
+      "COSH",
+      "EXP",
+      "FLOOR",
+      "LN",
+      "LOG10",
+      "SIN",
+      "SINH",
+      "SQRT",
+      "TAN",
+      "TANH"
+    ],
+    "Momentum Indicators": [
+      "AC",
+      "ADX",
+      "ADXR",
+      "AO",
+      "APO",
+      "AROON",
+      "AROONOSC",
+      "ASI",
+      "BOP",
+      "CCI",
+      "CG",
+      "CHOP",
+      "CHOPTR",
+      "CMO",
+      "CMOU",
+      "COPPOCK",
+      "CRSI",
+      "CTI",
+      "DOSC",
+      "DPO",
+      "DX",
+      "ER",
+      "ERI",
+      "FISHER",
+      "FOSC",
+      "FRACTAL",
+      "GATOR",
+      "IBS",
+      "IMI",
+      "KDJ",
+      "KST",
+      "KSTEXT",
+      "MACD",
+      "MACDEXT",
+      "MACDFIX",
+      "MACDV",
+      "MFI",
+      "MINUS_DI",
+      "MINUS_DM",
+      "MOM",
+      "PLUS_DI",
+      "PLUS_DM",
+      "PPO",
+      "PSO",
+      "PSY",
+      "QSTICK",
+      "ROC",
+      "ROCP",
+      "ROCR",
+      "ROCR100",
+      "RSI",
+      "SI",
+      "SMI",
+      "SQZMOM",
+      "STC",
+      "STOCH",
+      "STOCHF",
+      "STOCHRSI",
+      "TRIX",
+      "TSI",
+      "ULTOSC",
+      "VHF",
+      "VORTEX",
+      "WAD",
+      "WAVETREND",
+      "WILLR"
+    ],
+    "Overlap Studies": [
+      "ACCBANDS",
+      "ALLIGATOR",
+      "ALMA",
+      "BBANDS",
+      "CE",
+      "CKSP",
+      "CPR",
+      "DEMA",
+      "DONCHIAN",
+      "EMA",
+      "FRAMA",
+      "HMA",
+      "HT_TRENDLINE",
+      "ICHIMOKU",
+      "KAMA",
+      "KC",
+      "MA",
+      "MAENV",
+      "MAMA",
+      "MAVP",
+      "MCGD",
+      "MIDPOINT",
+      "MIDPRICE",
+      "RMA",
+      "SAR",
+      "SAREXT",
+      "SMA",
+      "SSF",
+      "SUPERTREND",
+      "SWAK_BUTTER",
+      "SWAK_GAUSS",
+      "T3",
+      "TEMA",
+      "TRIMA",
+      "VIDYA",
+      "VWMA",
+      "WMA",
+      "ZIGZAG",
+      "ZLEMA"
+    ],
+    "Pattern Recognition": [
+      "CDL2CROWS",
+      "CDL3BLACKCROWS",
+      "CDL3INSIDE",
+      "CDL3LINESTRIKE",
+      "CDL3OUTSIDE",
+      "CDL3STARSINSOUTH",
+      "CDL3WHITESOLDIERS",
+      "CDLABANDONEDBABY",
+      "CDLADVANCEBLOCK",
+      "CDLBELTHOLD",
+      "CDLBREAKAWAY",
+      "CDLCLOSINGMARUBOZU",
+      "CDLCONCEALBABYSWALL",
+      "CDLCOUNTERATTACK",
+      "CDLDARKCLOUDCOVER",
+      "CDLDOJI",
+      "CDLDOJISTAR",
+      "CDLDRAGONFLYDOJI",
+      "CDLENGULFING",
+      "CDLEVENINGDOJISTAR",
+      "CDLEVENINGSTAR",
+      "CDLGAPSIDESIDEWHITE",
+      "CDLGRAVESTONEDOJI",
+      "CDLHAMMER",
+      "CDLHANGINGMAN",
+      "CDLHARAMI",
+      "CDLHARAMICROSS",
+      "CDLHIGHWAVE",
+      "CDLHIKKAKE",
+      "CDLHIKKAKEMOD",
+      "CDLHOMINGPIGEON",
+      "CDLIDENTICAL3CROWS",
+      "CDLINNECK",
+      "CDLINVERTEDHAMMER",
+      "CDLKICKING",
+      "CDLKICKINGBYLENGTH",
+      "CDLLADDERBOTTOM",
+      "CDLLONGLEGGEDDOJI",
+      "CDLLONGLINE",
+      "CDLMARUBOZU",
+      "CDLMATCHINGLOW",
+      "CDLMATHOLD",
+      "CDLMORNINGDOJISTAR",
+      "CDLMORNINGSTAR",
+      "CDLONNECK",
+      "CDLPIERCING",
+      "CDLRICKSHAWMAN",
+      "CDLRISEFALL3METHODS",
+      "CDLSEPARATINGLINES",
+      "CDLSHOOTINGSTAR",
+      "CDLSHORTLINE",
+      "CDLSPINNINGTOP",
+      "CDLSTALLEDPATTERN",
+      "CDLSTICKSANDWICH",
+      "CDLTAKURI",
+      "CDLTASUKIGAP",
+      "CDLTHRUSTING",
+      "CDLTRISTAR",
+      "CDLUNIQUE3RIVER",
+      "CDLUPSIDEGAP2CROWS",
+      "CDLXSIDEGAP3METHODS"
+    ],
+    "Price Transform": [
+      "AVGDEV",
+      "AVGPRICE",
+      "HA",
+      "MEDPRICE",
+      "TYPPRICE",
+      "WCLPRICE"
+    ],
+    "Statistic Functions": [
+      "BETA",
+      "CORREL",
+      "KURTOSIS",
+      "LINEARREG",
+      "LINEARREG_ANGLE",
+      "LINEARREG_INTERCEPT",
+      "LINEARREG_SLOPE",
+      "MEDIAN",
+      "PERCENTILE",
+      "PERCENTRANK",
+      "SHARPE",
+      "SKEW",
+      "SORTINO",
+      "STDDEV",
+      "TSF",
+      "VAR"
+    ],
+    "Volatility Indicators": [
+      "ADR",
+      "ATR",
+      "BBW",
+      "CVI",
+      "MASSI",
+      "NATR",
+      "PERCENTB",
+      "ROGERSSATCHELL",
+      "RVI",
+      "RVIR",
+      "TRANGE",
+      "ULCER",
+      "ULCER_ROLL"
+    ],
+    "Volume Indicators": [
+      "AD",
+      "ADOSC",
+      "CMF",
+      "EFI",
+      "EMV",
+      "KVO",
+      "MARKETFI",
+      "NVI",
+      "OBV",
+      "PVI",
+      "PVO",
+      "PVT",
+      "RVOL",
+      "VWAP"
+    ]
+  },
+  "ta_discovered_classes": {
+    "ta/trend.py": [
+      "AroonIndicator",
+      "MACD",
+      "EMAIndicator",
+      "SMAIndicator",
+      "WMAIndicator",
+      "TRIXIndicator",
+      "MassIndex",
+      "IchimokuIndicator",
+      "KSTIndicator",
+      "DPOIndicator",
+      "CCIIndicator",
+      "ADXIndicator",
+      "VortexIndicator",
+      "PSARIndicator",
+      "STCIndicator"
+    ],
+    "ta/momentum.py": [
+      "RSIIndicator",
+      "TSIIndicator",
+      "UltimateOscillator",
+      "StochasticOscillator",
+      "KAMAIndicator",
+      "ROCIndicator",
+      "AwesomeOscillatorIndicator",
+      "WilliamsRIndicator",
+      "StochRSIIndicator",
+      "PercentagePriceOscillator",
+      "PercentageVolumeOscillator"
+    ],
+    "ta/volatility.py": [
+      "AverageTrueRange",
+      "BollingerBands",
+      "KeltnerChannel",
+      "DonchianChannel",
+      "UlcerIndex"
+    ],
+    "ta/volume.py": [
+      "AccDistIndexIndicator",
+      "OnBalanceVolumeIndicator",
+      "ChaikinMoneyFlowIndicator",
+      "ForceIndexIndicator",
+      "EaseOfMovementIndicator",
+      "VolumePriceTrendIndicator",
+      "NegativeVolumeIndexIndicator",
+      "MFIIndicator",
+      "VolumeWeightedAveragePrice"
+    ]
+  },
+  "ta_candidate_descriptors": [
+    "ta011_sma",
+    "ta011_ema_first_close_seed",
+    "ta011_macd_ewm",
+    "ta011_rsi_ewm_flat100",
+    "ta011_roc_percent",
+    "ta011_stoch_ksignal",
+    "ta011_atr_firstbar_range",
+    "ta011_bollinger_ddof0",
+    "ta011_adx_wilder_mask",
+    "ta011_donchian_prior_channel",
+    "ta011_aroon_first_tie",
+    "ta011_cci",
+    "ta011_obv_tie_positive",
+    "ta011_mfi_typical_signed_flow",
+    "ta011_cmf_close_location_volume",
+    "ta011_rolling_typical_price_vwap_proxy"
+  ],
+  "data_required_descriptors": [
+    "market_l1_relative_spread_microprice",
+    "market_l2_depth_imbalance_by_level",
+    "market_signed_taker_volume",
+    "market_session_vwap_observed_trades",
+    "derivatives_funding_mature_rate_and_announced_snapshot",
+    "derivatives_matched_basis",
+    "derivatives_open_interest_change",
+    "derivatives_account_and_position_ratio_scope",
+    "derivatives_observed_liquidation_activity",
+    "options_observed_mark_iv_greeks",
+    "options_quantlib_implied_volatility_and_greeks",
+    "cross_asset_return_corr_beta",
+    "market_state_filter_pit_probabilities",
+    "macro_pit_release_and_revision_features"
+  ],
+  "scoped_external_admission": "Use explicit repository/path/ref/blob allowlisted provider references or separate external catalog; never arbitrary URLs/path expansion/download/exec based on provider descriptor. Selection across overlapping provider variants must use exact formula seed/units/lag and actual input identity."
+}

@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "market_l1_relative_spread_microprice",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-spot-api-docs",
+          "path": "web-socket-streams.md",
+          "ref": "0bdd70b9b4dc52631819a1cb57be5949602e0770",
+          "blob": "87dc91a1f2c95bd0ab224ca26254b16664392973"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "best_bid",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "best_ask",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "bid_qty",
+          "type": "series",
+          "unit": "base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "ask_qty",
+          "type": "series",
+          "unit": "base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relative_spread",
+          "type": "series",
+          "unit": "bp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "microprice",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "mid",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Positive quotes ask≥bid, same symbol/event or causally aligned synchronized snapshot, mid=(a+b)/2, relative=1e4(a−b)/mid; microprice=(a·bid_qty+b·ask_qty)/(bid_qty+ask_qty), both quantities nonnegative, sum positive."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Visible top quote, not fill, depth or queue priority; no fill-price prediction guaranteed."
+      ],
+      "reason": "Need licensed actual L1 event stream, freshness and exact synchronized timestamps; OHLCV insufficient."
+    },
+    {
+      "id": "market_l2_depth_imbalance_by_level",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-spot-api-docs",
+          "path": "web-socket-streams.md",
+          "ref": "0bdd70b9b4dc52631819a1cb57be5949602e0770",
+          "blob": "87dc91a1f2c95bd0ab224ca26254b16664392973"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "bid_levels",
+          "type": "vector_series",
+          "unit": "price_and_base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "ask_levels",
+          "type": "vector_series",
+          "unit": "price_and_base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth_imbalance",
+          "type": "series",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Choose fixed k best levels or ex-ante price band, not both implicitly; B=∑bid quantity, A=∑ask quantity in matching units, (B−A)/(B+A), denominator>0. Valid snapshot + contiguous verified updates, no inference beyond known depth."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Visible order book quantity not actual executable fill, own queue or liquidity capacity."
+      ],
+      "reason": "Need lawful sequenced complete book snapshot/updates; absent/stale/gap HOLD."
+    },
+    {
+      "id": "market_signed_taker_volume",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-spot-api-docs",
+          "path": "web-socket-streams.md",
+          "ref": "0bdd70b9b4dc52631819a1cb57be5949602e0770",
+          "blob": "87dc91a1f2c95bd0ab224ca26254b16664392973"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "trade_quantity",
+          "type": "series",
+          "unit": "base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "buyer_is_maker",
+          "type": "series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "trade_event_time",
+          "type": "series",
+          "unit": "timestamp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "signed_quantity",
+          "type": "series",
+          "unit": "base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "net_flow_fraction",
+          "type": "series",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "For documented spot trade maker flag m, sign −1 if buyer maker else +1; ∑sign*q per closed complete interval and normalize by ∑q>0. Dedup by exact trade IDs, avoid combine agg/raw duplicate."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Signed taker flow not investor intentions; OHLCV close direction or ta OBV not signed taker flow."
+      ],
+      "reason": "Requires trade stream or explicitly supplied valid taker-buy/base-volume aggregates, same product/units; no invented via OHLC."
+    },
+    {
+      "id": "market_session_vwap_observed_trades",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-spot-api-docs",
+          "path": "web-socket-streams.md",
+          "ref": "0bdd70b9b4dc52631819a1cb57be5949602e0770",
+          "blob": "87dc91a1f2c95bd0ab224ca26254b16664392973"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "trade_price",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "base_trade_amount",
+          "type": "series",
+          "unit": "base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "session_identity",
+          "type": "series",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "session_vwap",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "True observed VWAP=∑p q/∑q within session prefix or exact quote notional/base quantity if verified matching trades. Define session timezone/calendar and reset, denominator>0. Quote/contract volume conversion must be documented."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Typical-price rolling/anchored OHLCV proxies not observed session VWAP; exchange volume may differ by product."
+      ],
+      "reason": "Requires actual matched notional+base volume or trade price×base qty and explicit session; otherwise only proxy separate descriptor."
+    },
+    {
+      "id": "derivatives_funding_mature_rate_and_announced_snapshot",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/get_funding_rate_history_response_inner.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "ed0adde01205ea1a36aecc4e4b2b153bbe5a1165"
+        },
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/mark_price_response1.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "2f70d2a1e6731672d81d655a1d9f34d658e95926"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "last_settled_rate",
+          "type": "series",
+          "unit": "fraction_per_interval",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "announced_rate_snapshot",
+          "type": "series",
+          "unit": "fraction_per_interval",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "next_funding_time",
+          "type": "series",
+          "unit": "timestamp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "rate_type",
+          "type": "series",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mature_rate",
+          "type": "series",
+          "unit": "fraction_per_interval",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "estimate_snapshot",
+          "type": "series",
+          "unit": "fraction_per_interval",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Keep last settled rate and estimated/announced rate separate with acquisition clocks and interval/rate type; special unknown type HOLD, no infer 8h. Do not feed final realized rate into earlier decision. For research compare interval-normalized quantity only with documented interval."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Funding signal not actual financing cashflow or carry profit; requires contract mark/multiplier and position at settlement for separate accounting."
+      ],
+      "reason": "No qualifying funding snapshots observed in this survey; current API schema not historical PIT receipt."
+    },
+    {
+      "id": "derivatives_matched_basis",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/basis_response_inner.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "63790a59094a0d64cd50d32fd6e1086f0c6cfbe1"
+        },
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/mark_price_response1.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "2f70d2a1e6731672d81d655a1d9f34d658e95926"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "futures_price",
+          "type": "series",
+          "unit": "quote_per_base",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "index_price",
+          "type": "series",
+          "unit": "quote_per_base",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "days_to_expiry",
+          "type": "series",
+          "unit": "days",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "basis_fraction",
+          "type": "series",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "simple_annualized_basis",
+          "type": "series",
+          "unit": "fraction_per_year",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Matched underlying, currency, contract type, exact quoted price roles and causal availability; b=F/I−1 with I>0; dated future D>0, optional simple annualized b*365/D explicitly labeled, not perpetual. If using mark vs index name separate mark-index spread."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Index not necessarily tradable spot; basis not cash-and-carry net after funding/borrowing and execution."
+      ],
+      "reason": "Need synchronized lawful futures/index/spot data and maturity/currency/contract definition."
+    },
+    {
+      "id": "derivatives_open_interest_change",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/open_interest_response.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "d17c0cb4267c6d8e7772184802428198822707f1"
+        },
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/open_interest_statistics_response_inner.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "9b756f4b2ac65d5123df801dc554f02fa52dcfeb"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "open_interest",
+          "type": "series",
+          "unit": "source_open_interest_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "contract_multiplier",
+          "type": "series",
+          "unit": "product_specific",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "oi_log_change",
+          "type": "series",
+          "unit": "log_ratio",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Same instrument and OI unit/contract multiplier across t and lag h; log(OI_t/OI_{t−h}) for positive both; no mix USD notional and contract counts; no hidden cross-contract roll."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Not direct directional exposure or account position; value OI can change from price alone."
+      ],
+      "reason": "Need timestamped valid OI history/product unit, unknown before actual observation."
+    },
+    {
+      "id": "derivatives_account_and_position_ratio_scope",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/rest_api/models/long_short_ratio_response_inner.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "58b8290b1a63b3fbb2d208b5fb7fdd60f078ebca"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "long_accounts",
+          "type": "series",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "short_accounts",
+          "type": "series",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "scope_identifier",
+          "type": "series",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "account_long_short_ratio",
+          "type": "series",
+          "unit": "ratio",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "long account share / short account share if denom positive, preserve exact scope (all/top cohort) and whether count vs notional. Separate distinct position-ratio source; do not treat account shares as aggregate risk."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Cohort selection and venue behavior may differ; no market directional value proven."
+      ],
+      "reason": "Need actual lawful series and stable cohort/denominator metadata."
+    },
+    {
+      "id": "derivatives_observed_liquidation_activity",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_usds_futures/src/binance_sdk_derivatives_trading_usds_futures/websocket_streams/models/all_market_liquidation_order_streams_response_o.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "e4f8ccf29c1694cf81786c82bac63a6f540de5fa"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "received_liquidation_side",
+          "type": "series",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "reported_quantity",
+          "type": "series",
+          "unit": "product_specific_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "reported_price",
+          "type": "series",
+          "unit": "quote_per_base",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "source_event_time",
+          "type": "series",
+          "unit": "timestamp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "observed_activity",
+          "type": "series",
+          "unit": "product_specific_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Preserve source reported executed vs requested field and units; aggregate only deduplicated observed events by declared side in complete time windows; no claim all venue liquidations captured. Missing/throttled capture UNKNOWN, not zero."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Reported liquidation snapshots may be incomplete, side interpretation and exact quantity units need product contract; no hidden totals."
+      ],
+      "reason": "Need actual stream scope/coverage, source schema does not prove total liquidation flow."
+    },
+    {
+      "id": "options_observed_mark_iv_greeks",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "binance/binance-connector-python",
+          "path": "clients/derivatives_trading_options/src/binance_sdk_derivatives_trading_options/rest_api/models/option_mark_price_response_inner.py",
+          "ref": "4a34b44f75c38919b5f0e01988727b61146e313b",
+          "blob": "dbe427be8f3241aa63eb537c42cc27809db80219"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "contract_identity",
+          "type": "series",
+          "unit": "underlying_strike_expiry_style",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "bid_iv",
+          "type": "series",
+          "unit": "source_native_iv_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "ask_iv",
+          "type": "series",
+          "unit": "source_native_iv_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "mark_iv",
+          "type": "series",
+          "unit": "source_native_iv_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "exchange_greeks",
+          "type": "vector_series",
+          "unit": "source_native_greek_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "observed_iv_spread",
+          "type": "series",
+          "unit": "source_native_iv_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "observed_greeks",
+          "type": "vector_series",
+          "unit": "source_native_greek_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Exact contract ID, strike, expiry, style/currency/multiplier, available timestamp and documented IV/Greek unit conventions; askIV−bidIV only finite comparable quote fields, retain mark IV separate from bid/ask. No invented daycount or percentage scaling."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Source fields not validated accurate model Greeks; no inference option IV from underlying OHLCV; no Greeks cross-unit conversion absent semantics."
+      ],
+      "reason": "Options quote/chain and source units not evidenced for current program; HOLD."
+    },
+    {
+      "id": "options_quantlib_implied_volatility_and_greeks",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "lballabio/QuantLib",
+          "path": "ql/pricingengines/blackcalculator.hpp",
+          "ref": "v1.44.1",
+          "blob": "ba109543bf784e3b55c8c3d9d203b561d895f7dc"
+        },
+        {
+          "repository": "lballabio/QuantLib",
+          "path": "ql/instruments/vanillaoption.cpp",
+          "ref": "v1.44.1",
+          "blob": "dce71aa8131d397387ea1351d2af2c76a479ece2"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "option_price",
+          "type": "series",
+          "unit": "premium_currency",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "underlying_spot_or_forward",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "strike",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "expiry_tau",
+          "type": "series",
+          "unit": "year_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "discount_and_dividend_curves",
+          "type": "series",
+          "unit": "curve_contract",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "style_settlement",
+          "type": "series",
+          "unit": "contract",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "implied_vol",
+          "type": "series",
+          "unit": "annualized_vol_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "model_greeks",
+          "type": "vector_series",
+          "unit": "explicit_derivative_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "European model or separately appropriate American/exercise pricing engine, declared evaluation date, day count, discount/funding/dividend conventions. Invert observed premium only inside no-arbitrage bounds with convergence; otherwise UNKNOWN. Delta per underlying price unit, gamma per squared price unit, vega per unit annualized vol, theta per declared time; quote multiplier/currency separate. Compare exchange reported marks without assuming identical model."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "QuantLib source reviewed, not installed in authorized runtime; model inputs missing; no strategy/market calibration."
+      ],
+      "reason": "Need actual option/underlying/curve term structure with causal timestamps and verified contract, package pin and test."
+    },
+    {
+      "id": "cross_asset_return_corr_beta",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "numpy/numpy",
+          "path": "numpy/lib/_stride_tricks_impl.py",
+          "ref": "v2.6.0",
+          "blob": "1ebf54a7b405bfab7835cb5fedeaca5fd5d11933"
+        },
+        {
+          "repository": "scipy/scipy",
+          "path": "scipy/stats/_stats_py.py",
+          "ref": "v1.18.1",
+          "blob": "bf10af5738d8c2fa4ec7ea33cf0deca9e9bc2a19"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "aligned_asset_returns",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "aligned_benchmark_returns",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rolling_corr",
+          "type": "series",
+          "unit": "correlation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "rolling_beta",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Trailing common matured endpoints n, same economic return definitions, currencies/numeraire/adjustment, no forward fill. corr=Cov/(sd_x sd_y), beta=Cov(x,y)/Var(y). Use same n and ddof, denom>0. Record effective observations; cross-account dependence not independent evidence."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Correlation ≠ causality or diversification certainty; price-level beta and return beta differ; avoid double-return conversion (e.g. TA-Lib BETA internally changes prices)."
+      ],
+      "reason": "Need verified aligned multiasset total-return/price semantics, numerical adapter parity tests."
+    },
+    {
+      "id": "market_state_filter_pit_probabilities",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "statsmodels/statsmodels",
+          "path": "statsmodels/tsa/regime_switching/markov_switching.py",
+          "ref": "v0.15.0",
+          "blob": "e0ae656eb19f7ec71bc87543eefbc187c87ef51e"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "causal_features",
+          "type": "vector_series",
+          "unit": "typed_feature_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fixed_development_model",
+          "type": "vector_series",
+          "unit": "model_state_and_parameters",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filtered_state_probability",
+          "type": "vector_series",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "next_state_forecast",
+          "type": "vector_series",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "Fit only declared prior development data, then frozen prior-state filter update on actually observed complete feature vector. Distinguish filtered P(S_t|F_t) and forecast P(S_{t+1}|F_t), never smoothed P(S_t|F_T) with T>t. Missing data/stale model UNKNOWN. No action/matching claim."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Existing 230 contains state constraints and causal filter evidence; this is feature interface, not alternate theory or automatic fit."
+      ],
+      "reason": "Need approved trained/pinned model and actual completed features, not allowed to fabricate states."
+    },
+    {
+      "id": "macro_pit_release_and_revision_features",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "path": "research/df-fr-r01-binance-data-coverage-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "55d0f7cd7e7bacdec241177e7579f7dc98e261c6"
+        },
+        {
+          "path": "research/df-fr-r31-research-compiler-strategy-ir-20261226.md",
+          "ref": "e843bac1f12f1a378fc275be9b4a6851fce0485a",
+          "blob": "4cbfbadef54091e08dd0bee4afd77e161f47737c"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "official_release_value",
+          "type": "series",
+          "unit": "source_series_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "period_label",
+          "type": "series",
+          "unit": "calendar_period",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "release_available_at",
+          "type": "series",
+          "unit": "timestamp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "vintage",
+          "type": "series",
+          "unit": "source_vintage",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latest_available_value",
+          "type": "series",
+          "unit": "source_series_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "lagged_change",
+          "type": "series",
+          "unit": "source_units_or_ratio",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source contract only: acquire permitted fields on the user's program side; use actual receipt/availability time, no future join, no default zero for missing. Strategy cadence remains existing authorized boundary.",
+        "As-of known publication not economic observation label; preserve revision and first available version, no backfill. Change uses same vintage policy, applicable denominator and units; source change identity tracked."
+      ],
+      "evidence": [
+        "Proposed calculation/data contract plus pinned upstream schema/source reviewed; no actual acquired or analyzed market values, no program run."
+      ],
+      "limitations": [
+        "Current revised data not historical PIT, no market/causal proof."
+      ],
+      "reason": "Need official lawful release/vintage records, explicit publication timestamps and data contract."
+    }
+  ]
+}

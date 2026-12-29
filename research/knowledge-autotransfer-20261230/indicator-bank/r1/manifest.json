@@ -1,0 +1,196 @@
+{
+  "scope": "SYNTHETIC_SPOT_BASE_QUANTITY_DAILY_ONLY",
+  "source_note": "../r1/adapter.py",
+  "source_payload_sha": "7761e0bc4e2318aae857dffc788b7b2c8246184923ff0d7ff3b811f56988cb69",
+  "receipt_parts": [
+    "../r1/receipt-part1.txt",
+    "../r1/receipt-part2.txt",
+    "../r1/receipt-part3.txt",
+    "../r1/receipt-part4.txt"
+  ],
+  "receipt_literal_chars": 149550,
+  "receipt_canonical_sha": "4159134cdf22f4fc15373f71b4f2c786d801d2380c1e23922a8298c97d157e47",
+  "canonicalization": "Python json.dumps(parsed_receipt,sort_keys=True,separators=(',',':'),allow_nan=False).encode(); SHA256",
+  "sources": {
+    "ast": {
+      "path": "research/df-fr-r31-e01-20261226/bounded_ast.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "cf731a1518bec7b00236562b2bbc4bb14fb03f0e",
+      "sha256": "2332e393dced8df2590ffc925d4eda48d2a453729524505bb063c99cacfb0857"
+    },
+    "daily": {
+      "path": "research/stage-b-shadow-20261229/mature-daily-prototypes/daily_signal.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "82d40d97aebe82604342f9c6fdc077ad24d80047",
+      "sha256": "fe7007afb2009bbe8f23dbb622d764544b55b229647ee7aab8403854458c1783"
+    },
+    "rsi": {
+      "path": "research/fkd-20261229/practitioner-r2-reference/r2-r2.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "602042962fc9745f3aa2606c70675baf51335856",
+      "sha256": "e1757a2bb03f71cef67fd4a85f62bb5c2c7cceec532f324433a0fcec4beb19a6"
+    },
+    "economic": {
+      "path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/pre-score/src/df_fr_runtime/faber_kernel.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "b814a8eb4b3d44dd3f12fc86e7d1fbf591141140",
+      "sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
+    },
+    "ta_utils": {
+      "repository": "bukosabino/ta",
+      "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+      "path": "ta/utils.py",
+      "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf",
+      "sha256": "f1f26e33f1ef2ce6e2b4c8d5f32d8529c0197648025f94949d09a9222a524590",
+      "scope": "exact selected pure definitions, not package installed"
+    },
+    "ta_trend": {
+      "repository": "bukosabino/ta",
+      "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+      "path": "ta/trend.py",
+      "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89",
+      "sha256": "fa5c348404266086cbcf54305ab342e2841b24e5a9f42091a4a7df5b32c12c7a",
+      "scope": "exact selected pure definitions, not package installed"
+    },
+    "ta_momentum": {
+      "repository": "bukosabino/ta",
+      "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+      "path": "ta/momentum.py",
+      "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110",
+      "sha256": "e6e1624dfcb4ad55dfbc6ff80a5908c2c05b7817efd35a4dbe1a5f25d493a3d7",
+      "scope": "exact selected pure definitions, not package installed"
+    },
+    "ta_volatility": {
+      "repository": "bukosabino/ta",
+      "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+      "path": "ta/volatility.py",
+      "blob": "3bbf57e1e6cfde105f2c159e29c0e1819c149d9c",
+      "sha256": "9d08f627b2f9069e9f3e72d1edbceab8d7512006246aef3e6001e6ea3295afc8",
+      "scope": "exact selected pure definitions, not package installed"
+    },
+    "ta_volume": {
+      "repository": "bukosabino/ta",
+      "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+      "path": "ta/volume.py",
+      "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41",
+      "sha256": "a9fc634050ef81defcb2fe37284fa5310242dbee80ae381ab26f225ac74f8984",
+      "scope": "exact selected pure definitions, not package installed"
+    },
+    "ta_license": {
+      "repository": "bukosabino/ta",
+      "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+      "path": "LICENSE",
+      "blob": "96fbf93fe23a71129c9b78befb8364ce125b3093"
+    }
+  },
+  "descriptor_source_sha256": "01f9beb66b704df9dd11f27ba13581be4d85367d5111f41534a3c001d93cad81",
+  "counts": {
+    "active_feature_parameter_instances": 25,
+    "families": 5,
+    "upstream_ta_descriptors_bound": 11,
+    "market_consumers": 0,
+    "native_worker_runs": 0,
+    "distinct_feature_names": 15
+  },
+  "hold": {
+    "ta_lib_external": "HOLD_NOT_INSTALLED",
+    "pandas_ta_classic": "HOLD_NOT_INSTALLED",
+    "ta": "HOLD_NOT_INSTALLED",
+    "deap": "HOLD_NOT_INSTALLED",
+    "microstructure": "HOLD_NO_TRADES_OR_DEPTH",
+    "derivatives": "HOLD_NO_FUNDING_OI_CONTRACT_METADATA",
+    "options": "HOLD_NO_OPTION_QUOTES_CONTRACTS_IV_MODEL",
+    "cross_asset": "HOLD_NO_ALIGNED_PRODUCT_PANEL",
+    "session_vwap": "HOLD_NO_SESSION_ANCHOR",
+    "fundamental": "HOLD_NO_PIT_PUBLICATION"
+  },
+  "unbound_ta_descriptors": [
+    "ta011_adx_wilder_mask",
+    "ta011_aroon_first_tie",
+    "ta011_cci",
+    "ta011_cmf_close_location_volume",
+    "ta011_stoch_ksignal"
+  ],
+  "scenes": [
+    {
+      "seed": 1001,
+      "parent_proposals": 4,
+      "child_proposals_each": [
+        1,
+        1
+      ],
+      "unique_development_behaviors_each": 5,
+      "unique_observation_behaviors_each": [
+        5,
+        5
+      ],
+      "consumed_features": [
+        "donchian20_state",
+        "ema_rel.20",
+        "hist_vol.10",
+        "hist_vol.20",
+        "hist_vol.5",
+        "roc.10",
+        "roc.20",
+        "rolling_vwap_rel.10",
+        "rolling_vwap_rel.20",
+        "rolling_vwap_rel.5",
+        "sma_rel.10",
+        "sma_rel.5",
+        "ta_macd_rel",
+        "tv_supertrend10_3"
+      ],
+      "consumed_families": [
+        "momentum",
+        "structure",
+        "trend",
+        "volatility",
+        "volume"
+      ],
+      "generated_numeric_indicators": 6,
+      "child_wealths": [
+        0.9891333326714434,
+        1.0123962468964256
+      ]
+    },
+    {
+      "seed": 1002,
+      "parent_proposals": 4,
+      "child_proposals_each": [
+        1,
+        1
+      ],
+      "unique_development_behaviors_each": 5,
+      "unique_observation_behaviors_each": [
+        5,
+        5
+      ],
+      "consumed_features": [
+        "donchian20_state",
+        "ema_rel.20",
+        "ema_rel.5",
+        "hist_vol.10",
+        "hist_vol.20",
+        "rolling_vwap_rel.20",
+        "rolling_vwap_rel.5",
+        "sma_rel.10",
+        "sma_rel.20",
+        "sma_rel.5",
+        "ta_macd_rel",
+        "tv_supertrend10_3"
+      ],
+      "consumed_families": [
+        "structure",
+        "trend",
+        "volatility",
+        "volume"
+      ],
+      "generated_numeric_indicators": 5,
+      "child_wealths": [
+        0.9896964409211034,
+        0.9896964409211034
+      ]
+    }
+  ],
+  "bounds": "Exact selected MIT ta source definitions executed in memory, ta distribution remains not installed. Shared four parent candidates and one accepted child per arm; CPU/wall resource costs not matched or measured. Two synthetic fixtures only, not real market, native Worker, formal qualification, broad or incremental availability; no financial efficacy claim. Same parent in seed1002, identical child. Under seed1001 feedback worse than blind random. Original source descriptors remain HOLD; only concrete instances active for synthetic proof."
+}
