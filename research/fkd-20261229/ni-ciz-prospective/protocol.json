@@ -1,0 +1,154 @@
+{
+  "schema": "DF_FR_FIXED_PROSPECTIVE_AUTHOR_NI_FINANCING_TAIL_V1",
+  "scope": "PRIVATE_AUTHOR_REFERENCE_ONLY_SHARED_US_MARKET_NO_QUALIFICATION",
+  "data_contract": {
+    "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/ftp/Portfolios_Formed_on_NI_CSV.zip",
+    "library_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html",
+    "detail_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/det_port_form_NI.html",
+    "source_mode": "CURRENT_CIZ_NOT_FIZ",
+    "required_sleeves": [
+      "NEG",
+      "ZERO",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "unit": "MONTHLY_SIMPLE_TOTAL_RETURN_AUTHOR_PERCENT_EXTERNAL_VERIFICATION_REQUIRED",
+    "source_current_metadata_only": {
+      "http_status": 200,
+      "content_length": 127713,
+      "content_type": "application/x-zip-compressed",
+      "last_modified": "Tue, 08 Dec 2026 21:24:06 GMT",
+      "etag": "\"46ae9745a87dd1:0\"",
+      "observation_utc": "2026-12-29T06:43:06Z",
+      "prospective_identity_pin": false
+    }
+  },
+  "observation": {
+    "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/ftp/Portfolios_Formed_on_NI_CSV.zip",
+    "target_months": [
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05",
+      "2027-06",
+      "2027-07",
+      "2027-08",
+      "2027-09",
+      "2027-10",
+      "2027-11",
+      "2027-12",
+      "2028-01",
+      "2028-02",
+      "2028-03",
+      "2028-04",
+      "2028-05",
+      "2028-06",
+      "2028-07",
+      "2028-08",
+      "2028-09",
+      "2028-10",
+      "2028-11",
+      "2028-12"
+    ],
+    "first_scheduled_utc": "2027-02-27T02:00:00Z",
+    "last_scheduled_utc": "2029-03-27T02:00:00Z",
+    "actual_utc_day": 27,
+    "actual_utc_time_start_inclusive": "00:00:00",
+    "actual_utc_time_end_exclusive": "16:00:00",
+    "max_get_per_window": 1,
+    "max_windows": 26,
+    "no_get_prior_to_first_window": true,
+    "first_lawful_capture_only": true,
+    "no_revised_replacement": true,
+    "missing_or_incomplete": "UNKNOWN_OR_HOLD"
+  },
+  "mechanism": {
+    "target_months": [
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05",
+      "2027-06",
+      "2027-07",
+      "2027-08",
+      "2027-09",
+      "2027-10",
+      "2027-11",
+      "2027-12",
+      "2028-01",
+      "2028-02",
+      "2028-03",
+      "2028-04",
+      "2028-05",
+      "2028-06",
+      "2028-07",
+      "2028-08",
+      "2028-09",
+      "2028-10",
+      "2028-11",
+      "2028-12"
+    ],
+    "rebalancing": "MONTHLY_FIXED_TARGET_ECONOMIC_SLEEVES",
+    "initial_state": "EXPLICIT_ZERO_CASH_FULL_RISK_ENTRY_L1_2",
+    "terminal_liquidation": false
+  },
+  "arms": [
+    {
+      "name": "EW6_EX_P5",
+      "weights_exact": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "0/1",
+        "0/1"
+      ]
+    },
+    {
+      "name": "EW7",
+      "weights_exact": [
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "0/1"
+      ]
+    }
+  ],
+  "evaluation": {
+    "primary_cost_bp": 25,
+    "secondary_cost_bp": [
+      0
+    ],
+    "cost_unit": "BP_PER_GROSS_DRIFT_L1_INCLUDING_CASH",
+    "primary_contrast": "EW6_EX_P5_MINUS_EW7",
+    "annualized_paired_net_log": true,
+    "score_once_after_all_24_verified": true,
+    "midperiod_score": false,
+    "outcome_selection": false,
+    "qualification": "NONE"
+  },
+  "decision_lock": {
+    "rule_only": true,
+    "market_data_get_before_lock": 0,
+    "deadline_utc_exclusive": "2027-01-01T00:00:00Z",
+    "fixed_git_commit_required": true
+  },
+  "limitations": [
+    "CIZ daily compounding and ex-date dividend reinvestment differ from FIZ month-end; no splice/parity assertion.",
+    "Same U.S. market and related risk factors as existing CIZ/Investment; distinct financing-tail mechanism, not independent cross-market evidence.",
+    "No investable author constituent turnover, costs, taxes, actual fills or prior publication proof; author research sleeves and hypothetical outer costs only.",
+    "No formal qualification/strategy admission, no trades, no frozen samples.",
+    "24 monthly pairs correlated, descriptive only; no midperiod scores or switching/direction/parameter changes."
+  ]
+}
