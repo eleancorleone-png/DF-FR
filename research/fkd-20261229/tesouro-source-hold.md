@@ -1,0 +1,2 @@
+# FKD 巴西来源：实时元数据变化，局部 HOLD
+2026-12-29 14:17+08 冷核席与种子席分别实际只读官方资源页面：[Tesouro Direto](https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1)。当前更新 28/Dezembro/2026，revision 3da24b46-8813-4f6c-8470-c032e0324a00，较先期搜索快照 26/Dezembro/2026 更新。当前完整 CSV 不符合预固定来源截止 2026-12-26，不能证明不含窗口后的行。**HOLD_SOURCE_DATE**：0 下载，0 原始价/收益读取或经济评分，不更改截止、不换镜像或重试。ODbL 许可及已核实 D+1 报价和结算语义不取消数据时点审查。已准备隔离报价标签脚本、17 个新合成控制，仅候选研究能力，未证明真实历史收益。冷核保留该局部限制，不阻塞 AC 或其他新合法旧版来源。
