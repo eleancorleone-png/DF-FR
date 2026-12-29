@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_FINANCING_TAIL_FIXED_POSITIVE_PORTFOLIO_OBSERVATION",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-NI-FINANCING-TAIL-HISTORICAL",
+  "base_assets": [
+    "URA-FKD-AC-FULL-LABEL-HISTORICAL-20261229-1",
+    "URA-FKD-PRACTITIONER-R2-REFERENCE-20261229-1",
+    "URA-KET-DP-CULTIVATION-HISTORICAL-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-NI-FINANCING-TAIL-HISTORICAL-20261229-1",
+  "new_source_result_ref": "git:blob:c28bd99400a97ae55821d317f5550e1d12c6dc73",
+  "raw_result_sha256": "c0a0e8aa4feb7b6909f90ad14bc020d288ae145a0bb1308ffdf953bd60565b20",
+  "result_commit": "3a0cd49370626cebb038f935ddba8109d420d45c",
+  "disposition": "固定作者 FIZ Dec2024 NI 价值加权月收益，7互斥袖 NEG、ZERO、P1–P5（正发行分位），排除重叠十分位；NI 年六月按前两年拆股调整股份数log变化，月度外层目标再平衡与底层年度形成分开。两固定180月窗 DEV 199307–200806、OBS 200907–202406，12月空窗，同一已重构历史版；七固定 EW7、EW6_EX_P5、P1_4、P5_ONLY、NEG_ONLY、ZERO_ONLY、CASH，0/25bp 外层 L1含现金，真实既有R5两阶段各gen1、14评估2520月步，7/7标签，不排名、不选胜。主 EW6−EW7 年净log 0/25bp DEV +105.54/+105.63bp、OBS +68.07/+68.39bp；25bp DD DEV −35.4566% vs −40.8792%，OBS −23.7705% vs −24.1595%；费前已经正，费用不是主要来源。P1–4−P5 25bp DEV +744.45bp、OBS +478.04bp；NEG/ZERO排序跨段变化，非全局单调关系。独立Decimal64从私有源重建360月×7×2=5040步，232字段/差全一致，最大DEV7.99e−15、OBS1.42e−14，非重复Worker。后验探索性12月配对区块区间主差DEV[35.94,192.59]bp、OBS[2.52,133.32]bp，非预登记显著性、多重校正或前瞻。知识用途：高正发行尾组在这两个固定已暴露域历史较弱，固定排除尾组提供作者组合层净增量样例；可作为条件知识和低成本研究对照、并以合法独立数据检验，不泛化为所有公司、永久硬排除或反向交易。尚无CIZ前瞻结果、风险匹配或独立实际交易证据；无需重开历史调参。",
+  "retained_gaps": [
+    "原作者固定 FIZ Dec2024 同一重构历史，不是逐股PIT或独立前瞻验证，first availability UNKNOWN。NI前言未直接写百分比，继承同FIZ CMPT_EP_CFP_OP_INV_NI_AC_RETS生产格式的月总收益百分比合同解释为条件，非按数值大小推测。使用许可仅学术式汇总图表、原始数据私有且不再分发。",
+    "外层假设L1含现金不等真实底层作者股票重构、实际成交、费用、点差、税、融资、流动性、公司行为、可交易篮子或真实净值。EW7不是市场基准；风险敞口未匹配、DD较低不等风险调整alpha，发行因果未识别。",
+    "无生成/培养、排名/选择、动态匹配检验，不能宣称评价器误淘汰或独立效益；区块区间后验、未作多重校正，不能等同正式显著性。正式资格 NOT_EVALUATED、独立金融 NOT_ESTABLISHED。合法前瞻CIZ候选仍待实施/证据，改版与共同市场风险须隔离。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:c28bd99400a97ae55821d317f5550e1d12c6dc73",
+  "new_asset_content_hash": "5642e8cb0dd2580b194d9707e1466b40eb70011b430563b10875a1bfb71d8f15"
+}
