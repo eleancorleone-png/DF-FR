@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "paired_abstract_target_cancellation_scope",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-sr04-x06f-target-movement-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "abfd4ce44453cf4d4d6365a58433975ebb843e8e"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-sr04-x06f-target-movement-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "a4378c43f5ec92dfe3c1c1cff088fcca53544d4a"
+        },
+        {
+          "path": "research/parallel-20261227/sr04-x06f-target-movement-readback/RESULT.md",
+          "ref": "9e43e4377bd0abba014bca2d24c5dac4feb2a0cc",
+          "blob": "cf053371a0449660b421252199c3d76872206ccb"
+        },
+        {
+          "path": "research/parallel-20261227/sr04-x06f-target-movement-readback/aggregate.json",
+          "ref": "9e43e4377bd0abba014bca2d24c5dac4feb2a0cc",
+          "blob": "fe0a31e287bb322996faaa707ce9b86e80eabde3"
+        },
+        {
+          "path": "research/parallel-20261227/sr04-x06f-target-movement-readback/target_movement.py",
+          "ref": "9e43e4377bd0abba014bca2d24c5dac4feb2a0cc",
+          "blob": "bcbbd59bd5cb7bd89c877487c3ff4149bf7d7678"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "On same clock and common start zero, per-step abstract changes d1,d2, G=Σ(|d1|+|d2|),N=Σ|d1+d2|, R=G−N≥0. Normalized half-unit signals are not position quantity or account net exposure. Separate actual ledger inventory; compare all pair/world combos."
+      ],
+      "evidence": [
+        "3 worlds×3 pairs×115 bars, G=N=6/7/5 for each pair across world, R=0; memoryless final residual2000 lot vs zero six others. 15120 fields prior bound."
+      ],
+      "limitations": [
+        "Same artificial seed and sources, no shared-account fills/cost, no general no-netting value; packed synthetic trajectory not reloaded, original source/aggregate/report reviewed."
+      ]
+    },
+    {
+      "id": "coalition_credit_and_normalized_pair_approximation",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-sr05-credit-team-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "cd6907b24735080ef8a9098f13fb746e9fa5fd41"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-sr05-credit-team-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "9055404de51e928ac1a2d3ab1f80afa90337c12c"
+        },
+        {
+          "path": "research/sr05-20261227/README.md",
+          "ref": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+          "blob": "1f2b41ac361708b1c6b30277c1a8f78d032e3bb3"
+        },
+        {
+          "path": "research/sr05-20261227/THEORY.md",
+          "ref": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+          "blob": "8187223d3803fa3924377eb9a0e84582e94d6f3b"
+        },
+        {
+          "path": "research/sr05-20261227/contrasts.csv",
+          "ref": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+          "blob": "f2295d056cf5711f42fd9a1cea620849b4918b61"
+        },
+        {
+          "path": "research/sr05-20261227/run.py",
+          "ref": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+          "blob": "30ec01a60ec27985f2807129f65b1490e3ddbc61"
+        },
+        {
+          "path": "research/sr05-20261227/scale.py",
+          "ref": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+          "blob": "6206ecc24c99aa3910363eb59d0425d9056f7f1d"
+        },
+        {
+          "path": "research/sr05-20261227/summary.csv",
+          "ref": "868024f26bd57dfd8f69d394fb1690a7d18ebeb0",
+          "blob": "2e46d47ff3ff68f786c44948dfa3c8bb51099d9c"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "singleton_values",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "pair_values",
+          "type": "vector_series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "candidate_change_vectors",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "linear_cost",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "quadratic_cost",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pair_approx_value",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "linear_cost_residual",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed k≥2, same exogenous paths, equal reweight, d_i includes both boundaries, linear gross and cost c||mean d||1+eta||mean d||². e_ij=v(ij)−(s_i+s_j)/2. Vhat=Σs_i/k+4Σe/k² exact gross+quadratic. C=Σ||d_i||1−||Σd_i||1,R=Σpair(||di||1+||dj||1−||di+dj||1); residual v−Vhat=c(C/k−2R/k²), C≤R≤(k−1)C, k3 range [−cR/18,cR/9]. Attribution v(N)−v(N\\i), Shapley and Owen conservation and retention are distinct; changing weights/reallocation changes coalition game."
+      ],
+      "evidence": [
+        "Synthetic primary mutate team−Shapley +4.167426 interval crosses0; pair−team−39.573859, posthoc scaled−team−.017914 interval crosses0. Source theory/run/scale and summary/contrasts reviewed."
+      ],
+      "limitations": [
+        "No general financial ledger inference, causal or optimization proof. Actual source evaluates 64 coalitions; equal scores not CPU, posthoc scaled seeds separate, packed raw and unretained trajectories not independently reconstructed."
+      ],
+      "reason": "No registered exact path+same-account/cost/game adapter; reuse existing ledger independent."
+    },
+    {
+      "id": "convex_net_group_value_upper_certificate",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-sr06-bounded-population-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "dde861a32abab190232215f318d32c6baf64c628"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-sr06-bounded-population-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "5b50e0b28fcd7536768d5b1382aa5d796077a3fc"
+        },
+        {
+          "path": "research/sr06-20261227/README.md",
+          "ref": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+          "blob": "7a13414d20b3bad31915a2a52300b0610eaeb6b8"
+        },
+        {
+          "path": "research/sr06-20261227/THEORY.md",
+          "ref": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+          "blob": "bd1cedd3de234a12b30c94b268d49fcdb4c19b1a"
+        },
+        {
+          "path": "research/sr06-20261227/certify.py",
+          "ref": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+          "blob": "a492d2945e79740f4948ebe945ed09c481cd7b4d"
+        },
+        {
+          "path": "research/sr06-20261227/contrasts.csv",
+          "ref": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+          "blob": "37842fc8c0b4c18c67438e1a47cff82542392b62"
+        },
+        {
+          "path": "research/sr06-20261227/integer.py",
+          "ref": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+          "blob": "3d4c9f60896e15bc0ad3b00477239db6403b3071"
+        },
+        {
+          "path": "research/sr06-20261227/run.py",
+          "ref": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+          "blob": "e9045df3e180dad3fbf1ffea3b2fec6d084a04d7"
+        },
+        {
+          "path": "research/sr06-20261227/summary.csv",
+          "ref": "ab63cf28369659bc024e90674a3fadbb7b078a2b",
+          "blob": "c8dbe47c3019ae03cd04d41da50eff551ffc8bc6"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "gross_values",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "target_change_vectors",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "group_size",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "support_slope",
+          "type": "series",
+          "unit": "utility_per_exposure",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "linear_cost",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "quadratic_cost",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fixed_model_upper_bound",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "forced_member_upper_bound",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed k equal-weight linear gross, u=Σdi/k, F(u)=Σ(c|u_t|+ηu_t²) c≥0,η>0. For h, H=Σ(|h_t|−c)_+²/(4η), y_i=(g_i−di·h)/k, V≤H+Σselected y_i. U=H+top-k sum; τ=k-th y, forced i bound U+min(0,y_i−τ). Strict below feasible lower bound only can prune; multiple h min valid, no guarantee polynomial. Upper bound pertains development model not future outcome."
+      ],
+      "evidence": [
+        "20 choose4 finite budgets, hybrid−swap dev loss −.5038 interval negative, heldout +.1176 interval crosses0; large synthetic six certificate examples author claimed 5 unique/1 tied, no cold re-proving missing node traces; hybrid slower than swap."
+      ],
+      "limitations": [
+        "Model requires same account/tool, constraints and initial/final movements, no true fills/capacity or arbitrary utility, not observed resource savings. Raw generated trajectories/rounding certificates remain unverified beyond reviewed actual summaries/theory."
+      ],
+      "reason": "No registered solver/model domain or certified integer precision contract."
+    },
+    {
+      "id": "historic_external_research_reuse_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "814831ac93c555a23e2ea653c62dcd736c140559"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr00-historical-transfer-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "202c1c4329b9f1bc9d93f37d7fbd329ed355fa93"
+        },
+        {
+          "path": "research/ebr-20261228/EBR00-HISTORICAL-COVERAGE-AND-BLIND-SPOTS.md",
+          "ref": "27fc2add4e04f1173b0ab0b126882bf859fe87d3",
+          "blob": "d3d3aa9041a22faa711f649b6ea38a05db404fc9"
+        },
+        {
+          "path": "research/ebr-20261228/EBR00-INDEPENDENT-COLD-REVIEW.md",
+          "ref": "27fc2add4e04f1173b0ab0b126882bf859fe87d3",
+          "blob": "e36df187b9681fbbe688410a0d507622aeb12f6e"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Historical review differentiates external literature, actual implemented baselines, real economic data contracts and reuse. Preserve proof of original coverage; lack of archived source does not imply never investigated. First establish lawful economic positive/negative comparators then compare search mechanisms."
+      ],
+      "evidence": [
+        "Original task historical two seats 128 and89 overlapping documents; R12 covered AlphaGen/gplearn/PySR/Operon before; independent cold report supports actual transfer gap. R36 original missing, recovery supplement not original exact."
+      ],
+      "limitations": [
+        "Source audit not causal profit experiment, don't claim external papers re-read or code license resolved, no new installation or qualification."
+      ]
+    },
+    {
+      "id": "french_factor_vintage_long_horizon_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "23b0cc4227f9537c796248df04ee81c5c98a8af4"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr03-ff-vintage-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "2248cee9ad6dc6a237dbfd08ed32e438bcedb6f3"
+        },
+        {
+          "path": "research/ebr-20261228/ebr03-fama-french-vintage/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "39e79e98f1423d332699a77d2fdbee8295b22eec",
+          "blob": "adad7941bff718fdf04b58b72975431234958adb"
+        },
+        {
+          "path": "research/ebr-20261228/ebr03-fama-french-vintage/actual-summary.json",
+          "ref": "39e79e98f1423d332699a77d2fdbee8295b22eec",
+          "blob": "b96c6fad57aae23c3ace4cc47fb362d9d2d4db12"
+        },
+        {
+          "path": "research/ebr-20261228/ebr03-fama-french-vintage/score-vintage-format-fixed.py",
+          "ref": "39e79e98f1423d332699a77d2fdbee8295b22eec",
+          "blob": "f13ed3c869595ccdacf811726adc7188bf76690f"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed July2024 historical author monthly factor returns, common dates and separate historical windows; HML and SMB arithmetic half mix. Extra fixed monthly friction25/50bp is sensitivity only, not observed execution/holding turnover."
+      ],
+      "evidence": [
+        "1177 continuous months, fixed733 across3 windows; HML +42.6893→+42.3646→−11.70053bp/month; SMB 27.6158→12.9375→1.32086; independent3810 checks."
+      ],
+      "limitations": [
+        "Aggregate long-short factor not individual full strategy; source historical availability unknown, no real cost, no reused freeze or trade. Distinct vintage base vs FF5 reconstruction."
+      ]
+    },
+    {
+      "id": "decaying_edge_holding_time_proxy_math",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "aa2e6022436cb9b43a7c64e736b8d0b8ed9321d3"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-initial-horizon-cost-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e8597ec6fb2f06b8739df7b790666a2fdfd72ce9"
+        },
+        {
+          "path": "research/hma-20261228/HMA01-04-06-08-INITIAL-EVIDENCE.md",
+          "ref": "1b7400867c2d3150840ced3040bc4ef2e655c7ef",
+          "blob": "22c5bf8091e368126d14d9331f6a73393b918e7b"
+        },
+        {
+          "path": "research/hma-20261228/INITIAL-INDEPENDENT-COLD-REVIEW.md",
+          "ref": "1b7400867c2d3150840ced3040bc4ef2e655c7ef",
+          "blob": "e1e412226c766036191998f05b482f8814b12718"
+        },
+        {
+          "path": "research/hma-20261228/horizon-arithmetic.json",
+          "ref": "1b7400867c2d3150840ced3040bc4ef2e655c7ef",
+          "blob": "3dca01002869373e5c1351fc7cf31458239147af"
+        },
+        {
+          "path": "research/hma-20261228/horizon-arithmetic.py",
+          "ref": "1b7400867c2d3150840ced3040bc4ef2e655c7ef",
+          "blob": "93738cfa375925018dc232c841a2b28e65153b84"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "initial_step_edge",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "decay_factor",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "roundtrip_cost",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "holding_steps",
+          "type": "scalar",
+          "unit": "step_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "average_net_per_step",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "extension_sign_numerator",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Toy independent refreshed opportunity a>0,0<ρ≤1,c≥0; gross G_h=Σ_{i=0}^{h−1}aρ^i, mean V_h=(G_h−c)/h. V_{h+1}−V_h=[h aρ^h−G_h+c]/[h(h+1)]. Define T_h=h aρ^h−G_h+c. T_{h+1}−T_h=(h+1)aρ^h(ρ−1)≤0; cash if all nonpositive. Source finite scan h=1..200; ρ=1,c>0 has increasing mean and no finite global optimum (c=0 all h tie). Step is abstract not seconds; no risk or other costs."
+      ],
+      "evidence": [
+        "Five hypothetical cases, 1990 exact Fraction assertions. HMA original typed core 120 labelled bars and5 warmup, E1 48 closed/222 intervals4.625; artificial labels not measured real holding minutes."
+      ],
+      "limitations": [
+        "HMA initial report includes public prior aggregate evidence only, no frozen sample read; no optimal market horizon inference or reducing cost; gap distinguishes cadence, holding and risk."
+      ],
+      "reason": "No registered opportunity refresh/decay and economic unit contract; pure mathematical fixture."
+    },
+    {
+      "id": "external_factor_and_portfolio_contract_semantic_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "b0d0fb71b411c48263b3b6564942fc92a77a167b"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-external-component-contracts-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "01ea68be90fb475e76587b643687d21ffea00c1b"
+        },
+        {
+          "path": "research/ebr-20261228/EBR00-HISTORICAL-COVERAGE-AND-BLIND-SPOTS.md",
+          "ref": "27fc2add4e04f1173b0ab0b126882bf859fe87d3",
+          "blob": "d3d3aa9041a22faa711f649b6ea38a05db404fc9"
+        },
+        {
+          "path": "research/ebr-20261228/EBR00-INDEPENDENT-COLD-REVIEW.md",
+          "ref": "27fc2add4e04f1173b0ab0b126882bf859fe87d3",
+          "blob": "e36df187b9681fbbe688410a0d507622aeb12f6e"
+        },
+        {
+          "path": "research/ebr-20261228/EXTERNAL-REUSE-ACTUAL-TRIALS-COLD.md",
+          "ref": "7e7aaff0ead1393169096f10cee48343f78f6887",
+          "blob": "6b14b742f25b7d74f7a2aafa4f8ce214561e5174"
+        },
+        {
+          "path": "research/ebr-20261228/EXTERNAL-REUSE-REGISTER-20261228.md",
+          "ref": "7e7aaff0ead1393169096f10cee48343f78f6887",
+          "blob": "6fc82efab46bf70fdb2056161fdca0f8a161fb4c"
+        },
+        {
+          "path": "research/ebr-20261228/qlib-098-ast-scoped-trial/actual.json",
+          "ref": "7e7aaff0ead1393169096f10cee48343f78f6887",
+          "blob": "cc6097451ad8ad97af3aa2e0a7b2066ba050423c"
+        },
+        {
+          "path": "research/ebr-20261228/qlib-098-ast-scoped-trial/trial.py",
+          "ref": "7e7aaff0ead1393169096f10cee48343f78f6887",
+          "blob": "3f21be752f2b01726494633ab497f4a388a10ac0"
+        },
+        {
+          "path": "research/ebr-20261228/skfolio-1188-scoped-contract/actual.json",
+          "ref": "7e7aaff0ead1393169096f10cee48343f78f6887",
+          "blob": "4cec0ebb115aaab191a6365c691980536c3a65bb"
+        },
+        {
+          "path": "research/ebr-20261228/skfolio-1188-scoped-contract/contract.py",
+          "ref": "7e7aaff0ead1393169096f10cee48343f78f6887",
+          "blob": "5197c4b90e214a85edc708f7be8f11e4204362aa"
+        },
+        {
+          "path": "research/ebr-20261228/ebr03-osap-fed2021/score.py",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "695732a9922882151d55c52371c446befd832603"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Qlib fixed v0.9.8 AST lookup/negative future Ref permitted structurally not actual causal qualification; validate availability externally. skfolio1.18.8 cost application and per-asset turnover constraints distinct from total portfolio L1 and cash/ledger drift timing. Reuse mature components as scoped research comparator, accurate ledger remains authoritative."
+      ],
+      "evidence": [
+        "Qlib17/17 scoped AST controls from extracted code; skfolio6/6 actual and63 independent checks; costs .123 observation-wise vs .141 one-time; per asset cap .2 allows total .4."
+      ],
+      "limitations": [
+        "Qlib not full import/computation, finite guard not complete PIT; skfolio synthetic no actual financial validity. No unauthorized source/install or formal dependency change."
+      ]
+    },
+    {
+      "id": "horizon_profile_feature_only_identity",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "06b6a4caa245bd8cc26f791a5da83da559b6b48f"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-horizon-taskstore-profile-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "26e8bb5bea685f56e814884baaee7321126474ee"
+        },
+        {
+          "path": "research/hma-20261228/horizon-profile-taskstore-scoped/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0",
+          "blob": "cb99c230e4328d9c7e43936632fb348cfb904697"
+        },
+        {
+          "path": "research/hma-20261228/horizon-profile-taskstore-scoped/actual.json",
+          "ref": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0",
+          "blob": "850504e8e77fad0874d56d9ef7d0e330d03d54bc"
+        },
+        {
+          "path": "research/hma-20261228/horizon-profile-taskstore-scoped/hma_profile.py",
+          "ref": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0",
+          "blob": "f25d370c8c0f197a8d55c1a03ae6a344ab5a425c"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "observation_seconds",
+          "type": "scalar",
+          "unit": "seconds",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "lookback_seconds",
+          "type": "scalar",
+          "unit": "seconds",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "decision_seconds",
+          "type": "scalar",
+          "unit": "seconds",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "feature_panel",
+          "type": "series",
+          "unit": "scalar_observation",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feature_task_identity",
+          "type": "scalar",
+          "unit": "identity_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source continuous UTC epoch grid FEATURE_ONLY, durations60..86400 s, divisibilities lookback/decision/label by observation, hold by decision, observation by mark/execution; last_feature_offset=−observation, schedule aligned max1024. Complete observation event grid [decision−lookback,decision), each event≤availability≤decision. Bind profile digest, spec, candidate and feature source; sidecar canonical replay verifies exact identity."
+      ],
+      "evidence": [
+        "17 controls 13 reject/4 valid; 2h/4h synthetic windows [23,−5]/[9,4,23,−5], cadence5/3 slots; two pending and duplicates; independent40."
+      ],
+      "limitations": [
+        "External thin sidecar not native production schema, no Worker executed in this asset; continuous UTC scalar not market session data, declared label/hold/mark/execution not actual effects."
+      ],
+      "reason": "No registered generic horizon source/profile adapter; existing bounded sidecar not generalized."
+    },
+    {
+      "id": "horizon_worker_posthoc_mature_label_contract",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "ff059d24c899a39aebb0db84c4de179eb9799b6a"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-horizon-consumer-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "1420cbfab94da3782849d5ae9781589b1a185de4"
+        },
+        {
+          "path": "research/hma-20261228/horizon-profile-consumer-scoped/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "6da7629c29bf98e26d24493f26ce77233efb74f9",
+          "blob": "305e02fa082ae13a31cdb1cf21d43b5998fede7d"
+        },
+        {
+          "path": "research/hma-20261228/horizon-profile-consumer-scoped/actual.json",
+          "ref": "6da7629c29bf98e26d24493f26ce77233efb74f9",
+          "blob": "0180b64bb971b1d38a2578c5c77aa53979c0b057"
+        },
+        {
+          "path": "research/hma-20261228/horizon-profile-consumer-scoped/hma_consumer.py",
+          "ref": "6da7629c29bf98e26d24493f26ce77233efb74f9",
+          "blob": "78e28ee4d373cc055108f6e303a07a20c10693c1"
+        },
+        {
+          "path": "research/hma-20261228/horizon-profile-consumer-scoped/hma_profile.py",
+          "ref": "6da7629c29bf98e26d24493f26ce77233efb74f9",
+          "blob": "f25d370c8c0f197a8d55c1a03ae6a344ab5a425c"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "bound_worker_receipt_mean",
+          "type": "scalar",
+          "unit": "scalar_observation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "label_target_time",
+          "type": "scalar",
+          "unit": "UTC_timestamp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "label_available_time",
+          "type": "scalar",
+          "unit": "UTC_timestamp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "evaluation_time",
+          "type": "scalar",
+          "unit": "UTC_timestamp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "offline_label",
+          "type": "scalar",
+          "unit": "scalar_observation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "absolute_error",
+          "type": "scalar",
+          "unit": "scalar_observation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Verify source and sidecar and task/receipt identity first. target=decision+profile label horizon; eval cutoff≥target; exactly one LABEL_OFFLINE_ONLY integer row at target, target≤availability≤cutoff, digest fixed. abs(mean_exact−label) computed after receipt. Labels never feature inputs."
+      ],
+      "evidence": [
+        "Two actual isolated TaskStore gen1, means24 and19, labels31 and23 matured08:02 and10:05, errors7 and4, same receipt replay. 73 independent checks."
+      ],
+      "limitations": [
+        "Preloaded synthetic label panel external logical maturity not actual blinded secrecy or market; no real strategy evaluation/financial validity, sidecar consumer not native installation."
+      ],
+      "reason": "No registered bound worker+label maturity adapter in knowledge engine; existing runner is scoped."
+    },
+    {
+      "id": "source_bound_causal_lagged_roc_recipe",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "f25d95296dabb40fec93f2d352c318605122cfdf"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-h7-mechanism-recipe-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "186e31cd07b6e1b1971964fcf4f7eec882590c42"
+        },
+        {
+          "path": "research/hma-20261228/h7-ura-mechanism-recipe-scoped/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "9f797b17399aa971a4e55e6b1c0a00071c0992f2",
+          "blob": "b37fb2eee27efdc83de216c3cbcd90ec4f19aec6"
+        },
+        {
+          "path": "research/hma-20261228/h7-ura-mechanism-recipe-scoped/actual.json",
+          "ref": "9f797b17399aa971a4e55e6b1c0a00071c0992f2",
+          "blob": "67422a0caab1cbc356ac5da41ff8ceaca613a9e0"
+        },
+        {
+          "path": "research/hma-20261228/h7-ura-mechanism-recipe-scoped/h7_recipe.py",
+          "ref": "9f797b17399aa971a4e55e6b1c0a00071c0992f2",
+          "blob": "c4e2aa383231fccc1c81d47425c8b09c6df3e060"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "reference_price",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "roc_value",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        },
+        {
+          "name": "roc_sign",
+          "type": "scalar",
+          "unit": "sign_label",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed source-known recipe OWN_REFERENCE_ROC, n∈{5,20}, lag2 days, decision1d, declared hold/label5d. At daily t, P(t−lag)/P(t−lag−n)−1; continuous grid, complete identity/availability field checks, positive reference denominator. Sign output not target/position. Other unsupported/missing required fields explicit HOLD."
+      ],
+      "evidence": [
+        "4 URA exact source records; actual synthetic ROC±1/5,17 controls,229 cold checks."
+      ],
+      "limitations": [
+        "Not AQR strategy, X06d deadband only sign correspondence away from threshold, no Worker consumption or economic proof. No fake book value/funding fields."
+      ],
+      "reason": "Existing narrowly fixed source recipe available but no registered generic adapter and knowledge-engine identity mapping."
+    },
+    {
+      "id": "version_bound_knowledge_catalog_reader_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "a392c69a5a7de0e79afafd068eed4e96a04801d1"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ura167-reference-compatibility-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "6e330d9af949217cb343d32ec88c750d8ef2b858"
+        },
+        {
+          "path": "research/parallel-20261227/ura167-topic-compatibility-candidate/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "e57bd0da68c9826520bd134b6981966949af790c",
+          "blob": "b84dc8d60a93f0ddb058ddf395c2ae31a19d9c02"
+        },
+        {
+          "path": "research/parallel-20261227/ura167-topic-compatibility-candidate/actual.json",
+          "ref": "e57bd0da68c9826520bd134b6981966949af790c",
+          "blob": "3b1dc34e76be48061a0e3e3fbdd95b62e1130827"
+        },
+        {
+          "path": "research/parallel-20261227/ura167-topic-compatibility-candidate/ura_reference.py",
+          "ref": "e57bd0da68c9826520bd134b6981966949af790c",
+          "blob": "4aa11c2229cec1960d0215671037e9b70fff603b"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Versioned URA base+delta compatibility and known topic catalog exact path/hash binding, preserve old query bytes, reject malformed bindings. Reader capability not actual participation in generation. New topics require explicit version/source."
+      ],
+      "evidence": [
+        "Old post3 DELTA_BINDING; actual isolated candidate reads167 canonical records, 10 negative controls passed, old10 dispatchable groups unchanged; independent1612 checks."
+      ],
+      "limitations": [
+        "No production deploy, no actual strategy/economic contribution, fixed topical scope not universal catalog. No permission expansion."
+      ]
+    },
+    {
+      "id": "monthly_absolute_trend_reference_log_proxy",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "15146acd999dbf278a365058778ee0de9b960dfd"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-long-reference-trend-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "de1b09ce7908e2c1aac6c8091f14dde8f0f9f55d"
+        },
+        {
+          "path": "research/hma-20261228/long-horizon-reference-trend/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "78a1c59bd3a27edc40cfe242927f0850ee37e557",
+          "blob": "1da1dbd53cc8cb34c2144fad3def87bd396472b9"
+        },
+        {
+          "path": "research/hma-20261228/long-horizon-reference-trend/result.json",
+          "ref": "78a1c59bd3a27edc40cfe242927f0850ee37e557",
+          "blob": "da7f4925ead01b625afdbd030e40f3daa1e062ed"
+        },
+        {
+          "path": "research/hma-20261228/long-horizon-reference-trend/trend.py",
+          "ref": "78a1c59bd3a27edc40cfe242927f0850ee37e557",
+          "blob": "3ed3014931bde9e5c60b4c9c62a0ca5b08768899"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "daily_reference_log_price",
+          "type": "series",
+          "unit": "log_price",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "monthly_static_exposure",
+          "type": "scalar",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "First day of month t, compare log price at t−2 days with same prior-year month first day−2 days, binary trend exposure1 iff positive otherwise0; reverse iff negative, half/hold/cash/single fixed monthly hash random. Hold weight through calendar month, daily arithmetic log-price change times fixed weight, subtract linear target changes incl initial/terminal; not self-financing NAV."
+      ],
+      "evidence": [
+        "95 months two BTC/ETH source aggregate, trend L1 8/14; 25bp net log proxy1.545/−.087, paired trend-vs-half monthly mean−.000619 interval crosses0; independent1908 arithmetic checks."
+      ],
+      "limitations": [
+        "Historical reference already exposed, unknown actual prices availability/costs, old paired CI author not independently recomputed; no raw, no general trend rejection or real trade."
+      ],
+      "reason": "No registered calendar month/source authorization and proxy mapping; existing synthetic engine not evidence of direct market integration."
+    }
+  ]
+}

@@ -1,0 +1,933 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "fund_subscription_flow_conditional_cohort",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "7e36eea013fe07c9c00d95ab1e07680519bb1215"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2021-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "f21b5f3d430667462b573d20b2d075a2faf5b8ba"
+        },
+        {
+          "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2021/actual-aggregate.json",
+          "ref": "be170128c641d7121bdf6d702a6806915c0c49c4",
+          "blob": "e96884a2bb5ad6f7009e13280f0cde77e6a25c5e"
+        },
+        {
+          "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2021/independent-cold-review.json",
+          "ref": "be170128c641d7121bdf6d702a6806915c0c49c4",
+          "blob": "6163663b30102a1ad70f39def82fd47e703787f9"
+        },
+        {
+          "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2021/nport-flow-cohort.py",
+          "ref": "be170128c641d7121bdf6d702a6806915c0c49c4",
+          "blob": "36fd5af878aaeaf1fc3e94eefc468d5264f2b26d"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "quarter_net_assets",
+          "type": "scalar",
+          "unit": "USD",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "three_month_sales",
+          "type": "series",
+          "unit": "USD",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "three_month_redemptions",
+          "type": "series",
+          "unit": "USD",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "prior_share_class_return",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "subsequent_share_class_returns",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_flow_ratio",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "within_block_tail_label",
+          "type": "scalar",
+          "unit": "category_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "One original nonterminal filing, fixed share class, qualifying long US corporate equity holdings EC,CORP,US,Long 80–120% (source percentage), feature Dec31 original report filed Jan–Feb, target June30 report returns Apr–Jun with March gap, original filed Jul–Sep, valid positive ending NAV; flow=(Σsales−Σredemptions)/NAV, nonnegative components. Baseline size and prior-return tertiles form9 blocks; flow below 25th cut LOW, above75th HIGH, equal ties middle. Lock feature cohort before target; compound same share class's subsequent3 reported months, complete-case original-block-weighted tails."
+      ],
+      "evidence": [
+        "2021 cohort1060,1036 complete; high−low +.00787537, above .005 point target, 8/9 blocks positive; middle mean exceeds high, high2/262 missing low11/259. 4434083 original cold checks mostly row shape."
+      ],
+      "limitations": [
+        "Endogenous denominator, acquisitions/mergers not disentangled; target termination/amendments tracked not silently removed, no observed target termination 2021, original release/PIT unknown, NAV returns not executable, related single quarter. No monotone forecast/causality/qualification or new row read."
+      ],
+      "reason": "No registered NPORT schema/filing and class identity source/availability adapter."
+    },
+    {
+      "id": "fund_flow_fixed_historical_replication_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "d10151b6bb31d88fe84492cf3432e98984b4150a"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2023-replication-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "fcdd857829e711d2364dd052a5d8b8adaaff0f42"
+        },
+        {
+          "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2023/actual-aggregate.json",
+          "ref": "236964492246b57047bf39beccac50074d97c648",
+          "blob": "5d43cfa390c729c3cde231bdaad5cd6af4c39988"
+        },
+        {
+          "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2023/independent-cold-review.json",
+          "ref": "236964492246b57047bf39beccac50074d97c648",
+          "blob": "efe3dc4fe89f919fe779f678b304c5298767f58a"
+        },
+        {
+          "path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2023/nport-flow-cohort.py",
+          "ref": "236964492246b57047bf39beccac50074d97c648",
+          "blob": "9425e6500fc00e146af5542109b4e4c348d72a6e"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Exact 2021 original cohort and tail-positive materiality definition repeated at independently chosen later period, same code except date/pin. Separate complete-case point effect, missing by group and material threshold; no tuning or posthoc year selection."
+      ],
+      "evidence": [
+        "2023 cohort1028,1013 complete, high−low .00354283 <.005,5/9 positive vs 2021 .00787537. Middle .062974>high .057212; independent6429089 checks."
+      ],
+      "limitations": [
+        "Shared market/fund and historical vintages, publication unknown; point direction not robust magnitude or causal/financial return. No hard rule, no new data."
+      ]
+    },
+    {
+      "id": "lagged_demand_price_forecast_non_economic_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "06b6b0bf280701b2b3cda29a0d955f9e3b8c8867"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-aemo-vic1-lagged-demand-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "ed6c1aa3bb66f85aebcac854834b54e6f68888d6"
+        },
+        {
+          "path": "research/ebr-20261228/aemo-vic1-supply-demand-price/actual-aggregate.json",
+          "ref": "b2369436d29d5206602d7329575dfd38d0143469",
+          "blob": "e21c625db90b4f894b1912b28447671e8cacb7cc"
+        },
+        {
+          "path": "research/ebr-20261228/aemo-vic1-supply-demand-price/aemo-lagged-demand.py",
+          "ref": "b2369436d29d5206602d7329575dfd38d0143469",
+          "blob": "df2714b054bfbec0b03c8840752a297d7fa62c59"
+        },
+        {
+          "path": "research/ebr-20261228/aemo-vic1-supply-demand-price/independent-cold-review.json",
+          "ref": "b2369436d29d5206602d7329575dfd38d0143469",
+          "blob": "606ed598e404f3d084a373db1305c448482d7f4a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "AEMO VIC1 fixed UTC+10 five-minute electricity RRP AUD/MWh and demand MW aggregated hourly. H target hour, features include H−2 price and demand plus demand change H−2−H−3; H−1 deliberately excluded. Fit fixed calendar/lag price OLS vs demand augmented only January train, compare July matching MAE and persistence."
+      ],
+      "evidence": [
+        "741 train/741 eval hours, MAE68.6806→67.9069 AUD/MWh, relative1.1265% <5%, CI improvement crosses0; independent76469 checks."
+      ],
+      "limitations": [
+        "Electricity physical price not financial instrument/PnL, revised data PIT unknown, two months same region, demand not total supply/consumption. No pricing advice or general negative conclusion."
+      ]
+    },
+    {
+      "id": "relative_positioning_lagged_reference_forecast",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "780c1670490b90637c33897543958cbad6a1bc41"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "5f77d160ad25a017efc662da03db17d5b2989d6b"
+        },
+        {
+          "path": "research/ebr-20261228/fx-cftc-ecb-relative-positioning/layout-r1/actual-r1-aggregate.json",
+          "ref": "d303bf17ababcd9eda5ede49eddb9f2a608715be",
+          "blob": "3e20e84bdb7142237bbbc2df3b527f85c8a35c08"
+        },
+        {
+          "path": "research/ebr-20261228/fx-cftc-ecb-relative-positioning/layout-r1/fx_cot_association_r1.py",
+          "ref": "d303bf17ababcd9eda5ede49eddb9f2a608715be",
+          "blob": "ade444d404fbe5f26a3d983cf3042d438391e940"
+        },
+        {
+          "path": "research/ebr-20261228/fx-cftc-ecb-relative-positioning/layout-r1/independent-local-cold-review.json",
+          "ref": "d303bf17ababcd9eda5ede49eddb9f2a608715be",
+          "blob": "c3875cd868611d70a770ae316b876203f45de7ae"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "gbp_jpy_reference_log_rate",
+          "type": "series",
+          "unit": "log_reference_price",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "gbp_and_jpy_tff_net_ratios",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "report_label",
+          "type": "series",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relative_position",
+          "type": "scalar",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "future_log_change_prediction",
+          "type": "scalar",
+          "unit": "log_return",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Friday f uses exact reference log(JPY per EUR)−log(GBP per EUR)=log(JPY per GBP) rates f−7,14,21,28,35; recent return and RMS four lagged weekly changes, relative CFTC GBP096742 minus JPY097741 TFF leveraged net/OI from latest common label in f−31..f−24, known delay exclusion. Baseline recent return/risk/high-risk flag (train median cutoff), augmented adds pos and pos×high. Train-only standardization/OLS; future target log rate f+7−f."
+      ],
+      "evidence": [
+        "117 train/123 eval matched weeks; MAE .01049971→.01048269, relative .1621% <5%, CI across zero; no-change .01018562 better;19946 independent checks."
+      ],
+      "limitations": [
+        "ECB referenced rate and CFTC aggregated positioning not exchange prices or net funds; release/vintage unknown, no-change accuracy not investment outcome, no true independent OOS."
+      ],
+      "reason": "No registered lawful paired FX/COT report contract, no live signal or executable target."
+    },
+    {
+      "id": "funding_stock_contraction_missing_sensitivity",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "0aee4a0f25b7008f64850abfe59c91497a94b0f7"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-fdic-funding-risk-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "cc9eb197cccb1989ce405d61f49de8b27e88d0cd"
+        },
+        {
+          "path": "research/ebr-20261228/fdic-funding-risk-2022-2023/actual-aggregate.json",
+          "ref": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+          "blob": "e196a1550111e2eb658e4aaf6cc068d9846573d6"
+        },
+        {
+          "path": "research/ebr-20261228/fdic-funding-risk-2022-2023/fdic_funding_risk.py",
+          "ref": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+          "blob": "ab168c82fa2a83c7524c7208f6bd1a29f4dfa3a0"
+        },
+        {
+          "path": "research/ebr-20261228/fdic-funding-risk-2022-2023/independent-local-cold-review.json",
+          "ref": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+          "blob": "7280a5a4e1920d0f3a8cd89072abc796823907da"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "initial_asset",
+          "type": "scalar",
+          "unit": "USD",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "initial_uninsured_deposits",
+          "type": "scalar",
+          "unit": "USD",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "initial_book_equity",
+          "type": "scalar",
+          "unit": "USD",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "three_period_deposit_balances",
+          "type": "vector_series",
+          "unit": "USD",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "decline_rate_change",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "bounded_missing_interval",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Research initial asset≥1bn, compare high/low estimated uninsured deposits/asset tail in three size×two book-capital strata. Deposit decline ordinary I(B<A), stress I(C<B); difference y∈{−1,0,1}, initial n complete k missing m gives bounded group mean [(Σy−m)/n,(Σy+m)/n], then weighted stratum tail contrast by initial counts. Not parallel trends or actual withdrawals."
+      ],
+      "evidence": [
+        "987 eligible initial,478 tail complete; weighted effect +.0486474 vs .10 material; missing bounds [−.0040774,.1097932] cross0; 216944 checks."
+      ],
+      "limitations": [
+        "Stock balance not cash flows, book capital not regulatory CET1 or insured fraction, common system shocks and changes/mergers unknown. No actual account data row read."
+      ],
+      "reason": "No registered public regulatory cohort and bounded missingness adapter."
+    },
+    {
+      "id": "single_vintage_industrial_production_state",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "8d4f9378fe7af950a3c8f210896a0253addc49d0"
+        },
+        {
+          "path": "research/ura-20261227/experiments/rca-pit-industrial-production-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "5c224cd89461f179a2ca4dd54174ac16c537571c"
+        },
+        {
+          "path": "research/rca-final-20261228/pit-industrial-production/actual/aggregate.json",
+          "ref": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+          "blob": "0eb2f145abed722e94b068bd18e9b8acdc92ef01"
+        },
+        {
+          "path": "research/rca-final-20261228/pit-industrial-production/pre-score/study.py",
+          "ref": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+          "blob": "2fafdddc0c55f11d39fa0d26e69dbf4e4b4f8bb6"
+        },
+        {
+          "path": "research/rca-final-20261228/pit-industrial-production/independent/receipt.json",
+          "ref": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+          "blob": "f19cb432bc1200a969c659ee5c18214914b006ec"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "industrial_production_vintage_panel",
+          "type": "vector_series",
+          "unit": "index_level",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "vintage_label",
+          "type": "series",
+          "unit": "calendar_month",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "four_sector_cash_target",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For target month t, compare same vintage column v=t−1 index levels at a=t−2 and b=t−14, state1 iff a>b otherwise0. Source also computes final vintage 201912 diagnostic; active needs both states (research common-mask, not future-deployable selection). q=.65 up else .35, weights [(1−q)/2,q/2,q/2,(1−q)/2,0]; inactive .5. Lock before reading market input; static/reverse/revised diagnostic/cash."
+      ],
+      "evidence": [
+        "600 months, 36 revised-state differences,25bp PIT vs static annual net log−63.9100bp interval negative, fee−6.2634bp; 27731 cold checks."
+      ],
+      "limitations": [
+        "RTDSM historical reconstructed, not exact publication; common mask uses revised feasibility solely diagnostic; no future leak live implementation, source later return vintage and actual fees/risk unknown, no reverse-selection."
+      ],
+      "reason": "No registered as-of vintage and portfolio monthly contract; revised history must not enter causal runner."
+    },
+    {
+      "id": "knowledge_fit_vs_joint_economic_value_inheritance",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "7a5778dbadb4691d6f9650e86c2c2031c92e85ec"
+        },
+        {
+          "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-1-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "2704b2a10899ccbb21ae0851e38a3db118774d1b"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R06-RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "cac95db5099ebc01ac3986166aaab678df9f5995"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R07-RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "90ed26b6c2482d3f4bda2b2689371a3d5995e72a"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-20261228.json",
+          "ref": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+          "blob": "cdda00a37c9ea4cd618943aea8d2b1e475c0fbaf"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-MANIFEST-20261228.json",
+          "ref": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+          "blob": "2f2cfd91983db518198c4a0000ae7de6b4d54c0f"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09/README.md",
+          "ref": "39b0ef6c3627f1c3c50ddd0fe43d27290790abc1",
+          "blob": "a9c1e8832893251099bbc1df4886cdd659ccc7f6"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09/assets.jsonl",
+          "ref": "39b0ef6c3627f1c3c50ddd0fe43d27290790abc1",
+          "blob": "8ddfe56957b7d315d9321ec5b65de82c5cbef4de"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09/run.py",
+          "ref": "39b0ef6c3627f1c3c50ddd0fe43d27290790abc1",
+          "blob": "4d28351e12726bb14cfaa81bc075bb4a454b6480"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09/breadth.py",
+          "ref": "39b0ef6c3627f1c3c50ddd0fe43d27290790abc1",
+          "blob": "9ad5a86cf2b2422dedd8d020e2496b7b5d7916da"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R10/README.md",
+          "ref": "f30cfb05842c810ef6fdcc2be2f8a90c5e5322ef",
+          "blob": "af8a7bf2e375ee8132a3c60477c5bc061ce51ffd"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R10/assets.jsonl",
+          "ref": "f30cfb05842c810ef6fdcc2be2f8a90c5e5322ef",
+          "blob": "4d6acba1a5e4e2fd87d6bdfb644ef09410065085"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R10/study.py",
+          "ref": "f30cfb05842c810ef6fdcc2be2f8a90c5e5322ef",
+          "blob": "2013cdbc6f8767f33bff5d359abaf8aa906ce09b"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Distinguish feature/behavior fit, economic value of actual held positions, and marginal portfolio contribution after costs. Preserve fixed champion/initial pool/equal budget and baseline; pooled/individual improvements may differ. R09-01..05 and R10-1..3 retained IDs, not additional URA count."
+      ],
+      "evidence": [
+        "R09 304 Holm tests minimum .152, ETH D−A+46.43bp but marginal−1.03; R10 six windows MSE lower29.8–36.2% but four economic comparisons negative. Original R09/R10 source reports/code and prior cold aggregate manifest read."
+      ],
+      "limitations": [
+        "Existing composite cold audit not rerun, 66 files/10450 checks prior across R09–15, not each component's new counts; exposed related source and scope. No hard knowledge rejection."
+      ]
+    },
+    {
+      "id": "local_replacement_cost_vs_complete_path_inheritance",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "17bae4caae8dd13b524c0d5c0fa56ce988251fa9"
+        },
+        {
+          "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-2-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "3bf0f7c1c1e54a469eeb937cb723a6f3c614216b"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R06-RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "cac95db5099ebc01ac3986166aaab678df9f5995"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R07-RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "90ed26b6c2482d3f4bda2b2689371a3d5995e72a"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-20261228.json",
+          "ref": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+          "blob": "cdda00a37c9ea4cd618943aea8d2b1e475c0fbaf"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-MANIFEST-20261228.json",
+          "ref": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+          "blob": "2f2cfd91983db518198c4a0000ae7de6b4d54c0f"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R11/README.md",
+          "ref": "547108086c59029d04616c1904545a8995fa71ff",
+          "blob": "0fd8ee0456c8d2be8e2ab3ac46228b366327f811"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R11/assets.jsonl",
+          "ref": "547108086c59029d04616c1904545a8995fa71ff",
+          "blob": "b7981d1540fe4392d0ef9a23adcd439651e59efc"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R11/study.py",
+          "ref": "547108086c59029d04616c1904545a8995fa71ff",
+          "blob": "f864ecd27b8d805af3df92793c692db75de154cd"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R11/check_direct.py",
+          "ref": "547108086c59029d04616c1904545a8995fa71ff",
+          "blob": "e542378dc149968713be50b9a7ffbf8443c438c6"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R12/README.md",
+          "ref": "0b5aa505f3394dcdfe2bbd0fa6555c92e8b39896",
+          "blob": "c02232d84cc26bed585c9a28dce6d3a26dd573fa"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R12/assets.jsonl",
+          "ref": "0b5aa505f3394dcdfe2bbd0fa6555c92e8b39896",
+          "blob": "b2e337480a9539f46c4517788f0be2608cc39adc"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R12/complement.py",
+          "ref": "0b5aa505f3394dcdfe2bbd0fa6555c92e8b39896",
+          "blob": "d1dcd55e73bd7402bbe3c211a230336d19fb8cbc"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R12/study.py",
+          "ref": "0b5aa505f3394dcdfe2bbd0fa6555c92e8b39896",
+          "blob": "f55325909900e5cf060ae72743ec16e0dbfaf2aa"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R13/README.md",
+          "ref": "ff21c8f67407532a2aa0d82ecb0f939118b7c24d",
+          "blob": "d5581c1539b2ccbe92c133d7eae882d6fec242b9"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R13/assets.jsonl",
+          "ref": "ff21c8f67407532a2aa0d82ecb0f939118b7c24d",
+          "blob": "9b94bc16a113fc00086677627911f1d938d50dbb"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R13/audit.py",
+          "ref": "ff21c8f67407532a2aa0d82ecb0f939118b7c24d",
+          "blob": "eb7639bcd126a038e895dc5366103cc54d8a3f05"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R13/study.py",
+          "ref": "ff21c8f67407532a2aa0d82ecb0f939118b7c24d",
+          "blob": "978ebef84e122eab646bd7c9fd4808ecb9da922a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Changing action for one month affects both current and next boundary costs. Adjacent replacements require repricing joint path rather than adding isolated deltas. Compare fixed fallback and same-count matched accept/reject random control; sparse rejection can improve vs naive without economic timing benefit. R11-01..03/R12-01..03/R13-01..03 retained."
+      ],
+      "evidence": [
+        "R12 fixed transfer 4/12 positive average−.486bp; R13 guard1068/7321 accepted, coverage3.09%, vs Direct+.713bp but student−.070bp, same-count random−.082bp contrast (adjusted .192); prior source reports/code and manifest read."
+      ],
+      "limitations": [
+        "Related historical exposed proxies, not all positions market-ready; no new path rerun, no general rejection rule; lower losses not proof positive net."
+      ]
+    },
+    {
+      "id": "finite_action_opportunity_and_hysteresis_inheritance",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "609d81fb194c2e70a39192a37a85fd1650fed339"
+        },
+        {
+          "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-3-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "cf22337317720b186f5c44611cb02f777cd8822d"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R06-RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "cac95db5099ebc01ac3986166aaab678df9f5995"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R07-RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "90ed26b6c2482d3f4bda2b2689371a3d5995e72a"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-20261228.json",
+          "ref": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+          "blob": "cdda00a37c9ea4cd618943aea8d2b1e475c0fbaf"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-MANIFEST-20261228.json",
+          "ref": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+          "blob": "2f2cfd91983db518198c4a0000ae7de6b4d54c0f"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R14/README.md",
+          "ref": "dbb9bfe955bf45884f564f8b4eeb9f336a39bf24",
+          "blob": "9238d3043f0f4346ce9472b6e93bfbcee2787d30"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R14/assets.jsonl",
+          "ref": "dbb9bfe955bf45884f564f8b4eeb9f336a39bf24",
+          "blob": "b870453324a158798498354603bcc69d59923880"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R14/ceiling.py",
+          "ref": "dbb9bfe955bf45884f564f8b4eeb9f336a39bf24",
+          "blob": "09be7f8a1a680fd9f74315368520d8a1a9b270c4"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R14/scope.py",
+          "ref": "dbb9bfe955bf45884f564f8b4eeb9f336a39bf24",
+          "blob": "eab30058c83246a187f32222f61153312bd703cd"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R15/README.md",
+          "ref": "137807baf7add06c667b8f24826e287546bf9d5c",
+          "blob": "9d7e11e00e9ca7f4164c9807b7cfdeb8b41f08a6"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R15/assets.jsonl",
+          "ref": "137807baf7add06c667b8f24826e287546bf9d5c",
+          "blob": "cb6d0c16376d682b01198d024fb5bdfdb823fd06"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R15/study.py",
+          "ref": "137807baf7add06c667b8f24826e287546bf9d5c",
+          "blob": "1afd66fb4b6f45934198395e5d1fdd331c5db9e9"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Distinguish finite-set posthoc oracle and causal selection. Separate complete pathway exposure, timing covariance, growth curvature and costs, compare static, cash, same exposure. Original R14-01..03/R15-01..03 retained; R16 later detailed fixed-slate asset distinct."
+      ],
+      "evidence": [
+        "R14 25bp full knowledge two-action mean−5.047bp, adding cash improves diagnostic +33.896bp. R15 hysteresis vs base+6.702bp=exposure4.529,timing−.860,curvature.416,fee2.617; still below cash−11.007bp. Cover221/320 slates positive opportunity but only17 selected positive. Original reports and source code read."
+      ],
+      "limitations": [
+        "Restricted finite candidate/action/scenarios, gross/cost proxy and no independent execution. No hindsight strategy or repeat search."
+      ]
+    },
+    {
+      "id": "same_context_economic_contrast_reducer",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e62dbb5b147d7e923af3a6b0c509509d3b77bbf7"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-r-common-economic-contrast-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "d42b155ba4ad8fc3c4838f81a374b70410b9230c"
+        },
+        {
+          "path": "research/ebr-r-20261228/common-economic-contrast/actual-receipt.json",
+          "ref": "f510ecb43e96047561470793a3b91d6bf0cda3da",
+          "blob": "62bcf282613c54a526342d699138cc6bd4d4adf0"
+        },
+        {
+          "path": "research/ebr-r-20261228/common-economic-contrast/economic-contrast.mjs",
+          "ref": "f510ecb43e96047561470793a3b91d6bf0cda3da",
+          "blob": "a37e3d514fb2183a6b50cb69c154fe41c8b0f081"
+        },
+        {
+          "path": "research/ebr-r-20261228/common-economic-contrast/independent-aggregate-review.json",
+          "ref": "f510ecb43e96047561470793a3b91d6bf0cda3da",
+          "blob": "98b1e964567e08d6d599c90c6c664343b960bfb2"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "same_context_gross_difference",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "same_context_fee_saving",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "mean_difference",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "variance_difference",
+          "type": "scalar",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_economic_difference",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "same_context_ceq_difference",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Within same universe/window/metric and cost convention only; net log diff=gross diff+fee saving; mean-variance CEQΔ=Δμ−γΔvariance/2, indifference γ*=2Δμ/Δvariance where both drops and denominator nonzero. Fixed historical aggregate reducers require source/identity binding; not comparing incompatible strategies."
+      ],
+      "evidence": [
+        "10 fixed aggregates; economic contrast actual checks208 plus6 rejection, independent387. Faber adjacent10/25bp sign flips only two old periods, later none; all cited paired intervals cross0. DGU lower variance sometimes lower CEQ, MM fixed-family tradeoff and R16 oracle separate."
+      ],
+      "limitations": [
+        "No cross-unit ranking; γ* not personal preference, fixed fee grid signs not continuous root; underlying source/fees/borrow unknown, no new confidence intervals or economic agent policy."
+      ],
+      "reason": "No registered authenticated aggregate context and utility convention adapter."
+    },
+    {
+      "id": "lagged_relative_reference_log_allocation",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06g-relative-reference-allocation-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "3e0bb8527e5db7c79911e7f2951eb13c7d39359d"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06g-relative-reference-allocation-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "6899ff93a549208f404420848f5f4884133a0084"
+        },
+        {
+          "path": "research/parallel-20261227/x06g-relative-reference-allocation/RESULT.md",
+          "ref": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+          "blob": "747669e35c1a5894aab91dad204b82bbf5907eeb"
+        },
+        {
+          "path": "research/parallel-20261227/x06g-relative-reference-allocation/aggregate-arithmetic-check.json",
+          "ref": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+          "blob": "639c03f70aca69bfebcd592b262f60868db4a958"
+        },
+        {
+          "path": "research/parallel-20261227/x06g-relative-reference-allocation/aggregate.json",
+          "ref": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+          "blob": "d3ee3f4cb0f834e19a4b15870891579faf16f19f"
+        },
+        {
+          "path": "research/parallel-20261227/x06g-relative-reference-allocation/x06g.py",
+          "ref": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+          "blob": "8ed78c14739f3cadbb1655185cc72893de8dddba"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "btc_eth_daily_reference_log_returns",
+          "type": "vector_series",
+          "unit": "log_return",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "daily_exposure_weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "At day t compare 20 closed reference log-return sums t−21..t−2; leading 3/4, other1/4; tie half each; reverse, equal, single fixed hash 20-day random block, cash and each asset controls. Source arithmetic log proxy Σw_i*r_i−fee*L1 including annual initial entry/terminal exit in risk weights; not drift NAV."
+      ],
+      "evidence": [
+        "8 exposed years mean annual net difference +.07151975 at25bp but 2023–25 −.0045658; turnover261 vs16, max annual DD.84660024. 1477 aggregate checks."
+      ],
+      "limitations": [
+        "Coin Metrics CC BY-NC private source, no raw, actual first availability/execution absent; related annual samples and previous exposure, destructive drawdown proxy. Not valid qualification or actionable capital allocation."
+      ],
+      "reason": "No registered dual-asset calendar/PIT and economic proxy contract; no real execution."
+    },
+    {
+      "id": "effective_spread_double_count_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "79fd4db7a0071990098b06c1f314cf0cb35cfc21"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr09-sec-published-summary-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "8f72b569666ceacac85eda7c2d80e964285654d6"
+        },
+        {
+          "path": "research/ebr-20261228/ebr09-sec-published-summary/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "e9e854b4a92951aebec518023a77d58f7a84de18",
+          "blob": "a3e6b792efd8a25963f78b8782ff0743f4a03093"
+        },
+        {
+          "path": "research/ebr-20261228/ebr09-sec-published-summary/actual.json",
+          "ref": "e9e854b4a92951aebec518023a77d58f7a84de18",
+          "blob": "fcde09ae211d5ad6a97b0e50226576b23baf35ca"
+        },
+        {
+          "path": "research/ebr-20261228/ebr09-sec-published-summary/arithmetic.py",
+          "ref": "e9e854b4a92951aebec518023a77d58f7a84de18",
+          "blob": "cceb704ece251b9fd870939a1daa23eeb3e261c6"
+        },
+        {
+          "path": "research/ebr-20261228/ebr09-sec-published-summary/published-tables.json",
+          "ref": "e9e854b4a92951aebec518023a77d58f7a84de18",
+          "blob": "fc92f1dd4173b0a5169fbf6679e1729c4229ae47"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Effective spread in published study is twice signed midpoint deviation. For symmetric full entry+exit with same quoted metric E, one-side proxy E/2 and round-trip spread-only E, not 2E; realized spread and impact decomposition not additional independent cost. Pooled IQR baseline plus adjusted treatment increments is explicit scenario not observed cost."
+      ],
+      "evidence": [
+        "SEC 2018 pilot tables 1/2/3/8: adjusted increments20–25.8/18.2–26.7/19.5–29bp, hypothetical spread-only scenarios25.9–56.2/24.1–57.1/25.4–59.4. Independent298 cell and500 aggregate checks."
+      ],
+      "limitations": [
+        "Published working paper not policy or complete cost; TAQ/CRSP inaccessible; order threshold >10000 vs≥10000 ambiguity, fees/funding/opportunity unknown; no direct fee calibration."
+      ]
+    }
+  ]
+}

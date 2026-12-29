@@ -1,0 +1,239 @@
+{
+  "batch": 17,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 146,
+  "author_reviewed_after": 158,
+  "components_before": 154,
+  "components_after": 166,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+      "manifest_index": 63,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7e36eea013fe07c9c00d95ab1e07680519bb1215"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2021-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "f21b5f3d430667462b573d20b2d075a2faf5b8ba"
+      },
+      "original_content_hash": "073a7f2c69b01a0ca09ff5fd67403a1430e4c32901a4e0fdfa5466ce529780b3",
+      "result_commit": "be170128c641d7121bdf6d702a6806915c0c49c4",
+      "components": [
+        "fund_subscription_flow_conditional_cohort"
+      ]
+    },
+    {
+      "id": "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1",
+      "manifest_index": 64,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "d10151b6bb31d88fe84492cf3432e98984b4150a"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-nport-fund-flow-2023-replication-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "fcdd857829e711d2364dd052a5d8b8adaaff0f42"
+      },
+      "original_content_hash": "fcf30c183d600121689d33f1e144e0e75774169702ecf8f62b13860dd1338426",
+      "result_commit": "236964492246b57047bf39beccac50074d97c648",
+      "components": [
+        "fund_flow_fixed_historical_replication_boundary"
+      ]
+    },
+    {
+      "id": "URA-EBR-AEMO-VIC1-LAGGED-DEMAND-20261228-1",
+      "manifest_index": 65,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "06b6b0bf280701b2b3cda29a0d955f9e3b8c8867"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-aemo-vic1-lagged-demand-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "ed6c1aa3bb66f85aebcac854834b54e6f68888d6"
+      },
+      "original_content_hash": "72ac7b4f97ad8ecd3982745d4e711a1588983c1b106b9601e57ccda05807840a",
+      "result_commit": "b2369436d29d5206602d7329575dfd38d0143469",
+      "components": [
+        "lagged_demand_price_forecast_non_economic_boundary"
+      ]
+    },
+    {
+      "id": "URA-EBR-FX-CFTC-ECB-RELATIVE-POSITIONING-20261228-1",
+      "manifest_index": 68,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "780c1670490b90637c33897543958cbad6a1bc41"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "5f77d160ad25a017efc662da03db17d5b2989d6b"
+      },
+      "original_content_hash": "fb7b822870f62fd076ab500f9ed71119da211d41f442b6cdc74f9085e419092a",
+      "result_commit": "d303bf17ababcd9eda5ede49eddb9f2a608715be",
+      "components": [
+        "relative_positioning_lagged_reference_forecast"
+      ]
+    },
+    {
+      "id": "URA-EBR-FDIC-FUNDING-RISK-20261228-1",
+      "manifest_index": 69,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "0aee4a0f25b7008f64850abfe59c91497a94b0f7"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-fdic-funding-risk-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "cc9eb197cccb1989ce405d61f49de8b27e88d0cd"
+      },
+      "original_content_hash": "615d62152f32d182d59474fbb6f7200decf6deddc76b00796f5614b198f57714",
+      "result_commit": "10d875d0b93ab67df8d21439e3fc25de0c1288b3",
+      "components": [
+        "funding_stock_contraction_missing_sensitivity"
+      ]
+    },
+    {
+      "id": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+      "manifest_index": 93,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "8d4f9378fe7af950a3c8f210896a0253addc49d0"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/rca-pit-industrial-production-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "5c224cd89461f179a2ca4dd54174ac16c537571c"
+      },
+      "original_content_hash": "b3a4c8d5b6e8615831b4f8571020bd3b9ccceec13543a7eecbf1ce5d6320977e",
+      "result_commit": "b93b5758e06c801b39bb089f78f18b8289260fa5",
+      "components": [
+        "single_vintage_industrial_production_state"
+      ]
+    },
+    {
+      "id": "URA-INVERSE-R09-R15-KNOWLEDGE-VS-ECONOMIC-VALUE-20261228-1",
+      "manifest_index": 81,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7a5778dbadb4691d6f9650e86c2c2031c92e85ec"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-1-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "2704b2a10899ccbb21ae0851e38a3db118774d1b"
+      },
+      "original_content_hash": "dfa0c4cec5851556b53ab8c3e842993237829eb1148d681700c34a4f048f2e84",
+      "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "components": [
+        "knowledge_fit_vs_joint_economic_value_inheritance"
+      ]
+    },
+    {
+      "id": "URA-INVERSE-R09-R15-LOCAL-REPLACEMENT-VS-JOINT-UTILITY-20261228-1",
+      "manifest_index": 82,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "17bae4caae8dd13b524c0d5c0fa56ce988251fa9"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-2-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "3bf0f7c1c1e54a469eeb937cb723a6f3c614216b"
+      },
+      "original_content_hash": "c47a45e4e6c5f442887b898f82fae93078cceee4711e5ea8f675d9509b12371a",
+      "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "components": [
+        "local_replacement_cost_vs_complete_path_inheritance"
+      ]
+    },
+    {
+      "id": "URA-INVERSE-R09-R15-OPPORTUNITY-BOUND-VS-SELECTION-20261228-1",
+      "manifest_index": 83,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "609d81fb194c2e70a39192a37a85fd1650fed339"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r09-r15-inheritance-3-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "cf22337317720b186f5c44611cb02f777cd8822d"
+      },
+      "original_content_hash": "2e59c69f09a4f1a3f891869d914c7cc5d9b2614d0daed660c174eca8c5c3e34c",
+      "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18",
+      "components": [
+        "finite_action_opportunity_and_hysteresis_inheritance"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+      "manifest_index": 85,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "e62dbb5b147d7e923af3a6b0c509509d3b77bbf7"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr-r-common-economic-contrast-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "d42b155ba4ad8fc3c4838f81a374b70410b9230c"
+      },
+      "original_content_hash": "48b328494d3de880af70dcf2e75825a7b4df1b92321f772098d6ca7b07cf0f11",
+      "result_commit": "f510ecb43e96047561470793a3b91d6bf0cda3da",
+      "components": [
+        "same_context_economic_contrast_reducer"
+      ]
+    },
+    {
+      "id": "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1",
+      "manifest_index": 33,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06g-relative-reference-allocation-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "3e0bb8527e5db7c79911e7f2951eb13c7d39359d"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06g-relative-reference-allocation-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "6899ff93a549208f404420848f5f4884133a0084"
+      },
+      "original_content_hash": "db211534b2b90f6b996d456c44a6da816bf543583874f296cfe0956da633288d",
+      "result_commit": "5e592fee71f792f2adb129a1c173bb1e4c2a64f7",
+      "components": [
+        "lagged_relative_reference_log_allocation"
+      ]
+    },
+    {
+      "id": "URA-EBR09-SEC-PUBLISHED-COST-20261228-1",
+      "manifest_index": 46,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "79fd4db7a0071990098b06c1f314cf0cb35cfc21"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr09-sec-published-summary-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "8f72b569666ceacac85eda7c2d80e964285654d6"
+      },
+      "original_content_hash": "a234c98a7bd8d5b9c1f61833e944c03d6ba11af078835556b3e084c0c5768b61",
+      "result_commit": "e9e854b4a92951aebec518023a77d58f7a84de18",
+      "components": [
+        "effective_spread_double_count_boundary"
+      ]
+    }
+  ],
+  "scope": "12 fixed additive asset/evidence, original code, lawful aggregate, independent review. R09–R15 composite prior cold 66 files/10450 checks inherited; this author separately read original seven reports/assets and all listed study scripts, no raw data or repeat. Composite 23 original non-URA IDs are kept, not counted. No private records/frozen/raw or historic reexecution."
+}
