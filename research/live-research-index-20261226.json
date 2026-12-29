@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T11:37:59.606Z",
+  "updated_utc": "2026-12-29T11:43:02.882Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -938,6 +938,12 @@
       "ref": "bfcb54bdc8c209d7e34a3612b0467412c547dd0e",
       "path": "research/stage-b-shadow-20261229/binance-wide-arrival-reference/RESULT.md",
       "scope": "Twelve closed bars, five persisted decisions, 24 independent reference paths, 120 steps; 2648 independent technical checks. Absolute clock HOLD; no fills or formal qualification."
+    },
+    {
+      "name": "Original host D-drive storage migration",
+      "ref": "40a23cba6dba3ebf9ea3b4a97cf702a2b253e0af",
+      "path": "research/stage-b-shadow-20261229/d-drive-storage-migration/RESULT.md",
+      "scope": "Original WSL2 moved to D, old C VHD absent, 11 Windows projects active on D and original path aliases, independent exact copy checks; C rollback duplicates retained pending approval."
     }
   ],
   "active": [
