@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T10:23:04.461Z",
+  "updated_utc": "2026-12-29T10:53:14.787Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -872,6 +872,36 @@
       "ref": "87e8bf997a45a882fd2f09fe74a2ce92b9b22f0c",
       "path": "research/fkd-20261229/FKD20-SCOPED-CLOSURE.md",
       "scope": "Initial FKD01–20 evidence coverage and failure explanation; no new qualifying strategy, general autonomous economic gain unproved; independent prospective HOLD unchanged."
+    },
+    {
+      "name": "Owner strategic shadow admission supplement",
+      "ref": "7d04fce8e4aa54a6307751d3605de6ae2e76676b",
+      "path": "vision/prd/DF-FR-OWNER-SHADOW-RESEARCH-ADMISSION-20261229.md",
+      "scope": "Approved research-only wide entry distinct from formal ESA and real execution; freezes and engineering safety remain."
+    },
+    {
+      "name": "Stage B wide synthetic candidate pool",
+      "ref": "93bfbe110c8f6973c1e80be435d845728a0d2686",
+      "path": "research/stage-b-shadow-20261229/wide-synthetic-pool/RESULT.md",
+      "scope": "Actual isolated 15 generated representatives plus two controls, 68 cases/8160 steps, negative cases preserved, registry refuses, readside repaired. Synthetic only."
+    },
+    {
+      "name": "Binance spot local-only technical preflight",
+      "ref": "8dfc3ac22ad0d4ef3db0f5b9f041b3f4d7496c77",
+      "path": "research/stage-b-shadow-20261229/binance-spot-local-preflight/RESULT.md",
+      "scope": "Owner-selected venue, program-only raw custody; one metadata HTTP200 and exposed historical reference Faber accounting. Not actual market execution."
+    },
+    {
+      "name": "Binance one initial streaming test",
+      "ref": "8d44ec382f28d67eaf98f97de2201339cadff75e",
+      "path": "research/stage-b-shadow-20261229/binance-closed-stream-initial-hold/RESULT.md",
+      "scope": "HTTP101 handshake, zero qualified closed bars; independent HOLD."
+    },
+    {
+      "name": "Binance independent diagnostic event clock conflict",
+      "ref": "2c3a56c64daffcc16b9cbee8323a787914397855",
+      "path": "research/stage-b-shadow-20261229/binance-closed-stream-clock-diagnostic/RESULT.md",
+      "scope": "One new diagnostic window after classification fix, rejects first unclosed event after local receipt timestamp. No qualified closed bars or reference ledger; local host clocks inconsistent."
     }
   ],
   "active": [
