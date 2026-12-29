@@ -1,0 +1,208 @@
+{
+  "schema": "DF_FR_FIXED_PROSPECTIVE_AUTHOR_INVESTMENT_LONG_ONLY_V1",
+  "status": "PROPOSED_PRE_OUTCOME_FREEZE_AWAITING_ROOT_FIXED_COMMIT",
+  "research_id": "KET09-INVESTMENT-CIZ-2027",
+  "preparation_version": "R2_REGENERATED_AFTER_R1_TEMP_LOSS",
+  "predecessor_unavailable": {
+    "protocol_sha256": "c5bdb5dab9db5cf5db223229198b8a348cd3835454b52d87ae1d76870e8b0af0",
+    "readme_sha256": "00252631d5237c484ac513b983a538a8d7f1c6b340f8ffa16aec74eb5f9b0c81",
+    "note": "R1 files actually existed and were hashed, then inaccessible at next original-environment attachment; this is newly generated preparation, not claimed byte-identical. Economic design and observation bounds retained. No market raw file acquisition or economic score occurred."
+  },
+  "scope": "Non-commercial private academic-style author-reference long-only exploratory financial research; not trading, strategy qualification, production or independently tradable replication",
+  "decision_lock": {
+    "deadline_utc_exclusive": "2027-01-01T00:00:00Z",
+    "requires_fixed_github_commit_before_deadline": true,
+    "actual_lock_time_utc": null,
+    "rule_only": true,
+    "market_data_get_before_lock": 0,
+    "history_train_months": 0,
+    "history_selection_scores": 0,
+    "if_late": "HOLD_NO_2027_RESULT_COMPARISON_DO_NOT_RETROLOCK"
+  },
+  "rationale": {
+    "mechanism": "Low trailing firm asset growth versus neutral asset growth controlling outer small/big target mix; economic pattern hypothesis not guaranteed alpha.",
+    "ura219": "bf3ac357ee3ecdd3e61b97039b59874b7ac229af",
+    "inventory": "5117014f773ba8f212c037bebf72a30bffe2a17a",
+    "ff5_factor_identity": "fbc58a7db0042f2cffd1b2985cae5f1b33a31f31",
+    "ff5_note": "July2024 18-sleeve factor identity reconstruction includes CMA exposure but not independent long-only net path.",
+    "literature": [
+      "https://doi.org/10.1016/j.jfineco.2014.10.010",
+      "https://doi.org/10.1111/j.1540-6261.2008.01370.x"
+    ]
+  },
+  "data_contract": {
+    "author": "Kenneth R. French Data Library",
+    "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/ftp/6_Portfolios_ME_INV_2x3_CSV.zip",
+    "public_listing_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html",
+    "csv_listing_position": {
+      "exact_row_text": "6 Portfolios Formed on Size and Investment (2 x 3)",
+      "exact_link_label": "CSV",
+      "observed_listing_line": 172,
+      "observed_search_link_id": 96,
+      "direct_href": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/ftp/6_Portfolios_ME_INV_2x3_CSV.zip",
+      "verification": "Independent engineering seat read official public HTML HTTP200 and extracted literal standard monthly CSV href; no raw file request. Recheck exact public list relationship on actual acquisition day. Mismatch HOLD; no guessed/alternate URLs."
+    },
+    "definition_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/six_portfolios_me_inv.html",
+    "archive_url": "https://mba.tuck.dartmouth.edu/Pages/Faculty/Ken.French/Data_Library/six_portfolios_me_inv_archive.html",
+    "public_metadata_coverage": "1963-07 through 2026-10 observed from definition metadata; no raw values fetched",
+    "formation": "June end t, NYSE median market equity size split, 30th/70th NYSE investment breakpoints. Investment=(total_assets_fiscal_t-1-total_assets_fiscal_t-2)/total_assets_fiscal_t-2. Author NYSE/AMEX/NASDAQ required size and assets; members formed July t through June t+1.",
+    "return_basis": "Current US CIZ monthly value-weighted total-return table including dividends (daily compounding, ex-date reinvestment). Exclude annual/equal-weight, daily, ex-dividends, historical-archive, 25/100 or international variants.",
+    "economic_sleeve_order": [
+      "SMALL_LOW_INV",
+      "SMALL_NEUTRAL_INV",
+      "SMALL_HIGH_INV",
+      "BIG_LOW_INV",
+      "BIG_NEUTRAL_INV",
+      "BIG_HIGH_INV"
+    ],
+    "source_header_semantic_mapping": "Require independently checked exact monthly value-weight table marker, six ordered labels and confirmed units; actual CIZ bytes/header/units NOT_YET_VERIFIED. Do not assume FIZ labels or infer units from magnitude. Ambiguity HOLD.",
+    "number_contract": {
+      "expected_units": "percentage-point monthly simple total returns, subject to actual verified contract",
+      "conversion": "divide confirmed percent-point return by 100; no scale inference",
+      "required_columns": 6,
+      "finite_only": true,
+      "all_required_returns_gt_minus_one": true,
+      "source_missing_sentinels": [
+        "-99.99",
+        "-999"
+      ],
+      "no_fill": true
+    },
+    "rights": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html",
+      "observed_2026_12_29_license": "Author permits academic-style summary statistics/charts/figures and forbids data redistribution in any form; permission may be rescinded.",
+      "raw_private": true,
+      "no_raw_distribution": true,
+      "no_training_or_production_trade": true,
+      "review_same_day_before_get": true
+    },
+    "publication_boundary": "Official archive states July cut released in August and US six portfolios annual archives. Does not prove exact monthly release UTC or constituent/accounting first-vintage availability. Record first actual eligible receipt, not first publication or verified actual investability."
+  },
+  "arms": [
+    {
+      "arm_id": "LOW_INV_LONG_ONLY",
+      "role": "FIXED_MATURE_MECHANISM",
+      "weights_exact": [
+        "1/2",
+        "0",
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "budget": {
+        "paths": 1,
+        "months": 12,
+        "cost_grid_bp": [
+          0,
+          10,
+          25,
+          50
+        ]
+      }
+    },
+    {
+      "arm_id": "MID_INV_LONG_ONLY",
+      "role": "FIXED_SIZE_MATCHED_NEUTRAL_COMPARATOR",
+      "weights_exact": [
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "budget": {
+        "paths": 1,
+        "months": 12,
+        "cost_grid_bp": [
+          0,
+          10,
+          25,
+          50
+        ]
+      }
+    }
+  ],
+  "mechanism": {
+    "target_months": [
+      "2027-01",
+      "2027-07"
+    ],
+    "target_lock": "Both Jan and July weight vectors fixed once before 2027-01-01 00:00Z, no market values, no historical selection or contingent rule.",
+    "other_months": "Hold post-return drifted risk weights, no forced reset; no turnover for unaltered outer holding.",
+    "no_short": true,
+    "no_cash_return_assumed": true,
+    "no_leverage": true,
+    "initial_full_risk_entry_l1": 1,
+    "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "existing_kernel": "faber_kernel.py",
+    "cost_unit": "BP_PER_RISK_SLEEVE_DRIFT_L1_FIRST_ENTRY_ONE",
+    "gross": "g_t=sum(w_t[i]*r_t[i])",
+    "turnover": "T_Jan=1; after Jan T_t=sum(abs(w_t[i]-previous_end_drift[i])); holding unchanged drift T_t=0",
+    "net": "n_t=(1-c*T_t)*(1+g_t)-1; c=cost_bp/10000",
+    "drift": "p_t[i]=w_t[i]*(1+r_t[i])/(1+g_t)",
+    "cash_boundary": "Full-risk entry L1=1 is a research convention, not cash-inclusive 2 or actual account costs; author bottom-layer trading/reconstitution/real execution/fees/taxes/financing unknown."
+  },
+  "observation": {
+    "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/ftp/6_Portfolios_ME_INV_2x3_CSV.zip",
+    "target_months": [
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05",
+      "2027-06",
+      "2027-07",
+      "2027-08",
+      "2027-09",
+      "2027-10",
+      "2027-11",
+      "2027-12"
+    ],
+    "timezone": "Asia/Shanghai",
+    "calendar": "27th day each month 2027-02..2028-03 inclusive (14 bounded windows), nominal 10:00 Asia/Shanghai=02:00Z; actual UTC date 27 and 00:00<=request/receipt UTC time<16:00.",
+    "first_scheduled_utc": "2027-02-27T02:00:00Z",
+    "last_scheduled_utc": "2028-03-27T02:00:00Z",
+    "actual_utc_day": 27,
+    "actual_utc_time_start_inclusive": "00:00:00",
+    "actual_utc_time_end_exclusive": "16:00:00",
+    "max_get_per_window": 1,
+    "max_windows": 14,
+    "stop": "After all December and prior first eligible outcomes secured or March27 2028 final bounded window ends; no extension, renewal or 2028 targets.",
+    "eligibility": "Same-day license checked; official current CSV only. Actual UTC request+receipt must be within window; record source bytes/hash privately and complete receipt journal. Only fully completed 2027 target months before real receipt UTC, no current incomplete/future month scoring or freeze-market access.",
+    "first_observed": "Earliest valid actual acquired complete ended month from complete chronological acquisition journal. Legitimately absent unpublished row may first appear at later scheduled observation, timestamped actual receipt not backdated. Present malformed/missing first row or unknown custody is HOLD, not corrected by later edition; no fill/imputation/substitute/mirror/overwrite or post-hoc version selection. Later corrections only revision diagnostics.",
+    "partial": "Capture valid ended-month observations even if other future months absent.",
+    "failed_observation": "Record all attempts/refusals/missing windows; no retry, bypass, alternate source or manual backfill. Unknown custody means HOLD affected outcomes.",
+    "private_evidence": "Exclusive private source file and target/outcome locks; no original rows, private paths, market values or reconstructive results published. Non-reconstructive lawful aggregates and hashes only."
+  },
+  "evaluation": {
+    "primary_cost_bp": 25,
+    "secondary_cost_bp": [
+      0,
+      10,
+      50
+    ],
+    "primary_outcome": "D=sum_{t=Jan..Dec2027}[log1p(n_LOW,t)-log1p(n_MID,t)]; 12 common valid consecutive months, no gap/reset, difference of full-year compounded log returns.",
+    "materiality_descriptive_log_units": 0.005,
+    "threshold_interpretation": "Predeclared 50bp log magnitude descriptive, not significance, qualification or trading instruction.",
+    "if_insufficient": "HOLD_INCOMPLETE_COMMON_MONTHS; do not report partial window as full-year, fill, drop or reset across gaps.",
+    "report": [
+      "Both arms full path gross/net log and paired D",
+      "Outer realized-path L1 and modeled log cost",
+      "Gross and cost contribution difference",
+      "Fixed 0/10/50bp sensitivity without selecting primary afterward",
+      "Completeness, timing/revisions and negatives"
+    ],
+    "sampling_limit": "12 monthly observations, common equities risk and unknown actual holdings/fees; no statistically robust alpha claim, no independent market replication or formal qualification.",
+    "relation_to_existing_CIZ": "Existing ten-industry 2027 rank-vs-blind fixed experiment unchanged. Different mechanism, common US market/vintage/time not independent market evidence. Separately report both hypotheses and negative outcomes; no pooling/selecting winner, multiplicity claims or retroactive threshold adjustments."
+  },
+  "prohibitions": [
+    "No current historical raw GET or score during preparation",
+    "No Stage A frozen sample",
+    "No real funds, account or orders",
+    "No new fees or external raw sharing",
+    "No PRD or formal qualification change",
+    "No candidate tuning or reverse-by-outcome selection"
+  ]
+}
