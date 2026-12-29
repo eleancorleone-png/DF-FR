@@ -1,0 +1,181 @@
+{
+  "scope": "SYNTHETIC_SPOT_BASE_QUANTITY_DAILY_ONLY",
+  "source_sha": "7062a4309f7d3982e1879659e08fc2bf684a579d5b312af1bf65b55727571e76",
+  "canonical_receipt_sha": "154cff885158008dcb22624ebdcc06e1633f0a3b4d11b48d6aaad2512b8f3fbd",
+  "receipt_literal_chars": 215542,
+  "receipt_parts": [
+    "receipt-part1.txt",
+    "receipt-part2.txt",
+    "receipt-part3.txt",
+    "receipt-part4.txt",
+    "receipt-part5.txt",
+    "receipt-part6.txt"
+  ],
+  "control_total": 3715,
+  "controls": {
+    "prefix": 352,
+    "suffix": 352,
+    "warmup": 88,
+    "first_valid": 88,
+    "id": 88,
+    "finite": 88,
+    "adx_formula": 176,
+    "independent_formula_ta_stoch_k14": 174,
+    "independent_formula_ta_stoch_d14_3": 174,
+    "independent_formula_ta_aroon_up25": 174,
+    "independent_formula_ta_aroon_down25": 174,
+    "independent_formula_ta_cci20": 174,
+    "independent_formula_ta_cmf20": 174,
+    "independent_formula_ta_obv_delta_fraction20": 174,
+    "generated_aroon_delta": 2,
+    "clock": 1248,
+    "zero_denominator_ta_stoch_k14": 1,
+    "zero_denominator_ta_stoch_d14_3": 1,
+    "zero_denominator_ta_cci20": 1,
+    "zero_denominator_ta_cmf20": 1,
+    "zero_denominator_ta_obv_delta_fraction20": 1,
+    "adx_zero_mask": 1,
+    "aroon_earliest_tie": 1,
+    "cmf_flat_price_positive_vol_zero_multiplier": 1,
+    "obv_flat_tie_positive": 1,
+    "cross_unit_reject": 5,
+    "all_16_bound": 1
+  },
+  "counts": {
+    "indicator_instances": 33,
+    "typed_constants": 11,
+    "source_descriptors_bound": 16,
+    "market_consumers": 0,
+    "native_worker_runs": 0
+  },
+  "prior": "R2 archive 15878ee373f31c1b56779354f4051030825ee5c2; exact B descriptor statuses stay HOLD for production",
+  "scenes": [
+    {
+      "seed": 2027,
+      "attempts": 8,
+      "identity_count": 8,
+      "unique_behaviors": 8,
+      "consumed_features": [
+        "ema_rel.10",
+        "rsi2",
+        "sma_rel.10",
+        "ta_adx14",
+        "ta_aroon_down25",
+        "ta_aroon_up25",
+        "ta_cci20",
+        "ta_cmf20",
+        "ta_mfi14",
+        "ta_obv_delta_fraction20",
+        "ta_stoch_d14_3",
+        "ta_stoch_k14"
+      ],
+      "consumed_constants": [
+        "threshold.adx25",
+        "threshold.aroon0",
+        "threshold.cci_neg100",
+        "threshold.cmf0",
+        "threshold.mfi50",
+        "threshold.obv_frac0",
+        "threshold.rsi70"
+      ],
+      "wealths": [
+        [
+          "rsi",
+          1.0066189387805649
+        ],
+        [
+          "mfi",
+          1.0890799993593876
+        ],
+        [
+          "adx",
+          0.9661730351181043
+        ],
+        [
+          "aroon",
+          1
+        ],
+        [
+          "stoch",
+          0.9053945131768096
+        ],
+        [
+          "cci",
+          1.0042666334309744
+        ],
+        [
+          "cmf",
+          1.0343734879108144
+        ],
+        [
+          "obv",
+          1.054032734781439
+        ]
+      ]
+    },
+    {
+      "seed": 2028,
+      "attempts": 8,
+      "identity_count": 8,
+      "unique_behaviors": 8,
+      "consumed_features": [
+        "ema_rel.10",
+        "sma_rel.10",
+        "ta_adx14",
+        "ta_aroon_down25",
+        "ta_aroon_up25",
+        "ta_cci20",
+        "ta_cmf20",
+        "ta_mfi14",
+        "ta_obv_delta_fraction20",
+        "ta_rsi14",
+        "ta_stoch_d14_3",
+        "ta_stoch_k14"
+      ],
+      "consumed_constants": [
+        "threshold.adx25",
+        "threshold.aroon0",
+        "threshold.cci_neg100",
+        "threshold.cmf0",
+        "threshold.mfi50",
+        "threshold.obv_frac0",
+        "threshold.rsi30"
+      ],
+      "wealths": [
+        [
+          "rsi",
+          1.0761327768844562
+        ],
+        [
+          "mfi",
+          1.017239088975874
+        ],
+        [
+          "adx",
+          1.0303494571263498
+        ],
+        [
+          "aroon",
+          0.9760787810466098
+        ],
+        [
+          "stoch",
+          1.009669590323699
+        ],
+        [
+          "cci",
+          0.9640983298376002
+        ],
+        [
+          "cmf",
+          0.9890708844351009
+        ],
+        [
+          "obv",
+          1.041393430936832
+        ]
+      ]
+    }
+  ],
+  "distribution": "Exact selected pinned MIT ta classes executed in memory; no installed TA package. Existing R2 variants preserved; R3 adds 8 output instances (7 raw across five previously unbound descriptors, and derived OBV fraction) and 11 separately counted threshold constants. No advanced search, not all indicators consumed; presets threshold families do not prove broad arbitrary expression generation or economic advantage. No new feedback test, R2 clock rule preserved in original functions, no Worker/market qualification/incremental. Initial connection failure no computation; exact draft reattached and rerun once, exit 0. Six further descriptors and other products defer to actual use."
+}
