@@ -1,0 +1,29 @@
+# FKD: High52 anchoring vs traditional momentum (actual historical observation, 2026-12-29)
+**Disposition:** NOT_SUPPORTED_SCOPED_EXPOSED_HISTORICAL for incremental Top5 sleeve return dominance; separate evidence for lower volatility at the tested source portfolio level. No independent OOS, executable alpha, causal isolated signal comparison, or formal qualification.
+
+## Source / actual execution
+- Open Source Cross-Sectional Asset Pricing, Chen and Zimmermann (2022), Critical Finance Review 11(2), 207–264; data [2026.10 release](https://www.openassetpricing.com/data/), [official dataset](https://huggingface.co/datasets/OpenSourceAP/CrossSection) CC BY 4.0. Fixed release dd1054254c4501776432caa6d7ce5ecd9586f6a9, `Portfolios/Full Sets Alt/PredictorAltPorts_QuintilesVW.parquet` exact 13,896,457B SHA256 1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93 (one HTTP200 acquisition; source private). Fixed SignalDoc 183,100B SHA 0ceb11020c2138c2477b732948beaac2e67ccaad8428753e3a79af2bb5ea0178 verified all three original signal signs +1 and 6/3/3-month formation periods. Author data card states ret percent/month end-to-end. New High52 split-adjustment/current-month max revision; no mixing vintage. [George/Hwang (2004)](https://www.bauer.uh.edu/tgeorge/papers/gh4-paper.pdf); [author portfolio implementation fixed v2.1.0](https://github.com/OpenSourceAP/CrossSection/blob/9f053398c4995651d822e90d81526d0644c6f3e5/Portfolios/Code/01_PortfolioFunction.R) and [alternatives](https://github.com/OpenSourceAP/CrossSection/blob/9f053398c4995651d822e90d81526d0644c6f3e5/Portfolios/Code/30_PredictorAltPorts.R) override VW and quintiles, not cadence. Not the original EW paper reproduction.
+- No duplicate EBR03: older FEDS2021 benchmark BMdec/Mom12m/GP long-short was source-unit descriptive, not this High52 and author VW full-group comparison.
+- Prelock initial 09:35:26 UTC; only one source data GET 09:35:35. Initial score failed pre-economic strict all-month signallag ordering assumption. Source code establishes stale port labels with changing current lagged signal; correct diagnostic not gate. R1 prepared but not executed because nominal formation-month missing/filtered observations may retain stale port. R2 locked at 09:36:59 before first economic kernel, only replace invalid assertion with diagnostic; no hypothesis, arms, fees, windows, source, or sign changes. Actual crossings: formation months 60/120/120 across High52/Mom6/Mom12, all 0; nonformation crossing months 36/6/2. This is portfolio-label vs refreshed signal drift, not a return prediction or illegal data.
+- DuckDB 1.2.2 official wheel installed only in isolated local env, no global installation. 5,400 source long-only sleeve records; two fixed exposed windows DEV1990–2004 and OBS2005–2019 each 180 months; all 5 quintile labels plus artificial family EW5 and shared zero-return cash, all accounted; 0/25/50bp outer drift L1 sensitivities, no cross-family holdings assumptions. Reuse fixed Faber step with explicit prior cash/first=False. 21,600 independent direct-SQL group checks + 184,680 Decimal vs float path invariants, total 206,280, no detected difference. Source dates/returns not redistributed. R2 successful summary SHA b5c3bd8d6833f1db9c23960bdfd13b375250d3d0d5d81db649dfa2bfac101162.
+
+## Results (gross author sleeve monthly arithmetic percent; 12m circular-block 2,000 descriptive draws, not correction for multiple tests)
+|Fixed contrast|DEV mean [95% descriptive]|OBS mean [95% descriptive]|
+|---|---:|---:|
+|High52 Q05−Q01|1.01390 [0.02665, 1.93871]|0.14188 [−0.83553, 0.99414]|
+|Mom6 Q05−Q01|0.73119 [−0.05009, 1.52410]|−0.09996 [−1.00114, 0.69179]|
+|Mom12 Q05−Q01|0.91010 [−0.17864, 1.80054]|0.37130 [−0.64851, 1.34865]|
+|High52 Q05−Mom6 Q05|−0.02848 [−0.48160, 0.39203]|−0.00706 [−0.29313, 0.29342]|
+|High52 Q05−Mom12 Q05|−0.24323 [−0.66395, 0.22375]|−0.08538 [−0.33717, 0.16171]|
+
+|Q05 sleeve, outer-only 25bp|DEV annualized return / volatility / max DD|OBS annualized return / volatility / max DD|Q05 minus family EW5 cum log (DEV→OBS)|
+|---|---:|---:|---:|
+|High52|12.76% / 13.84% / −32.70%|7.17% / 12.62% / −50.05%|+0.70321→−0.05933|
+|Mom6|11.68% / 21.43% / −51.10%|6.53% / 17.18% / −56.12%|+0.28829→−0.26231|
+|Mom12|14.70% / 20.77% / −53.27%|7.68% / 16.40% / −50.30%|+0.77021→+0.02185|
+
+Q05 vs Q01 arithmetic differences not investable LS account returns. High52 early gross extreme separation weakens in second window and Q05−family equal sleeve cumulative log flips negative. Cross-family top sleeve differences are not statistically stable; lower volatility and shallower tested drawdown vs ordinary momentum not equality of risk or proof of economic advantage. High52 compounding exceeds Mom6 despite arithmetic mean slightly below, plausible effect of differing volatility, not causal attribution. No categorical claims about all periods or markets.
+
+## Limits / knowledge
+Only outer hypothetical allocation costs and weight drift, individual fixed sleeve has initial L1=2 and no further outer switching; underlying holdings, constituent turnover, actual spreads, taxes, borrowing/financing, execution and timing are unknown. No complete stock P&L replication, no true common investable market benchmark (family EW5 is synthetic). Different formation cadence and possible overlap mean cannot isolate signal's causal contribution. Author public historical data revised in 2026; original signal availability/real-time vintage not proven. No hard exclusion or reverse trading rule, no strategy admission. Retain anchoring to prior high as distinct conditional mechanism and investigate formation-period/holding mismatch only with lawful prospective evidence and actual cost contract, no new search in these exposed groups. No FRED/Binance/frozen reads, no real money, no fees or orders. 
+
