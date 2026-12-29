@@ -1,0 +1,51 @@
+{
+  "r1_protocol": "6f2978f067651a3f4090048bb64f2593259b8962",
+  "r2_protocol": "5af94e35bab834409f93b752840ad83f90e034b3",
+  "r3_protocol": "8be7bb2b178e9384a3f7b08d28dca54dc7083b41",
+  "r3_code": "95f925b6287672ef4d6163846d33a5336206d785",
+  "march_source_old_gets": 2,
+  "r1_initial": "MONTH_COVERAGE",
+  "march_metadata": {
+    "expected": 744,
+    "actual_rows": 743,
+    "shape_12_and_valid_time": 743,
+    "unique_aligned": 743,
+    "missing_hour_labels": 1,
+    "out_of_window_labels": 0,
+    "duplicate_labels": 0,
+    "strictly_ordered": true,
+    "raw_values_displayed": 0,
+    "economic_values_displayed": 0
+  },
+  "r2_initial": "UTC_OR_OHLC",
+  "march_local_validation": {
+    "rows_checked": 743,
+    "technical_failure_counts": {
+      "open_alignment": 0,
+      "close_time": 1,
+      "finite": 0,
+      "positive_price": 0,
+      "ohlc_relation": 0,
+      "base_volume_relation": 0,
+      "quote_volume_relation": 0
+    },
+    "raw_values_displayed": 0,
+    "economic_values_displayed": 0
+  },
+  "r3_requalification": {
+    "status": "PASS_PRIVATE_CAPTURE",
+    "source": "Binance Vision official spot BTCUSDT 1h",
+    "mode": "requalify",
+    "verified_months": 1,
+    "requests_new": 0,
+    "valid_hours": 742,
+    "missing_hours": 2,
+    "complete_four_hour_buckets": 185,
+    "incomplete_four_hour_buckets": 1,
+    "raw_values_displayed": 0,
+    "economic_values_displayed": 0,
+    "derived_hashes_displayed": 0,
+    "archive_scope": "source identity and technical coverage only"
+  },
+  "scope": "No numeric market or derived economic results, no derived hashes; no Feb repeat; observed source gaps preserved; remaining months running"
+}
