@@ -1,0 +1,51 @@
+{
+  "checks": 25,
+  "frozen_reads": 0,
+  "kernel_pin": "1e3c3a9aaf947ae4d0fb586dff054fba49159d27d657b62af0d05624f2d3c49c",
+  "ledger_postings": 0,
+  "live_collector": "NOT_RUN",
+  "live_coverage": "UNKNOWN",
+  "market_requests": 0,
+  "real_orders": 0,
+  "reference": {
+    "associated_mark": "1100",
+    "decision_clock": 212,
+    "prior_index_only": "900",
+    "risk": {
+      "assumed_maintenance_quote": "11/20",
+      "hypothetical_equity_quote": "100989/100",
+      "reserved_margin_quote": "100",
+      "status": "SYNTHETIC_RISK_NUMERIC_ONLY",
+      "unrealized_pnl_mark_quote": "10",
+      "wallet_quote": "89989/100"
+    },
+    "scope": "REFERENCE_ONLY_NO_POSTINGS",
+    "source_keys": [
+      "03be2a30fc3469f7b04fb7b7b7fa2fac1487f63c2a398e63e40819c3a7d8a235",
+      "ce3d126ded8981ef30e34103c0f64d075ab96c86a3bd716029268d84ac08f00d"
+    ],
+    "value": "-11/100"
+  },
+  "rejected": [
+    "HOLD_UNWITNESSED_PIT",
+    "HOLD_UNWITNESSED_PIT",
+    "HOLD_SOURCE_PRODUCT_IDENTITY",
+    "HOLD_MARK_PRODUCT",
+    "HOLD_FUNDING_BOUNDARY_MISMATCH",
+    "HOLD_MARK_FIELDS",
+    "HOLD_PENDING_SCHEDULE_PIT",
+    "HOLD_HISTORY_PRODUCT_OR_RULE",
+    "FIXED_RATIONAL_TEXT",
+    "HOLD_HISTORY_CLOCK",
+    "HOLD_SOURCE_GAP",
+    "HOLD_WIRE_IDENTITY",
+    "HOLD_SOURCE_PRODUCT_IDENTITY",
+    "HOLD_CROSS_SOURCE_COVERAGE",
+    "HOLD_CROSS_SOURCE_COVERAGE",
+    "HOLD_POSITION_IDENTITY",
+    "HOLD_POSITION_PIT"
+  ],
+  "same_history_duplicate": "PURE_DETERMINISTIC_NO_EFFECT",
+  "status": "PASS_SYNTHETIC_DEFERRED_FUNDING_BINDING_REFERENCE_ONLY",
+  "virtual_fills": 0
+}

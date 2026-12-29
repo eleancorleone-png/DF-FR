@@ -1,0 +1,10 @@
+[Unit]
+Description=DF-FR synthetic host wait b
+[Service]
+Type=simple
+ExecStart=/bin/sh /home/northstarlab/df-fr-shared-arrival-journal-20261229-private/systemd-host-multi-r1/b.sh
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=1s
+RuntimeMaxSec=15s
+UMask=0077

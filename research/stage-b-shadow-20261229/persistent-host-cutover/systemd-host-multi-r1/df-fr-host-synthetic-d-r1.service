@@ -1,0 +1,10 @@
+[Unit]
+Description=DF-FR synthetic foreground host restart
+[Service]
+Type=simple
+ExecStart=/bin/sh /home/northstarlab/df-fr-shared-arrival-journal-20261229-private/systemd-host-multi-r1/d.sh
+Restart=on-failure
+RestartSec=4s
+RestartPreventExitStatus=78
+RuntimeMaxSec=20s
+UMask=0077
