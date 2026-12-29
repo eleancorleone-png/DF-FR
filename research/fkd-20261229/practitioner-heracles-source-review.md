@@ -1,0 +1,9 @@
+# Heracles 4h 实务结构与数据契约独立调查（未评分）
+2026-12-29 14:50+08。继承FKD公开实践种子，不强行把日线回归当四小时原策略，不新增运行器。实际独立席读取 [Freqtrade 固定公开源码](https://github.com/freqtrade/freqtrade-strategies/blob/d504f672030fa9d41240a37c073722c58c97abbf/user_data/strategies/Heracles.py) 与[TA 0.11.0 原始指标实现](https://raw.githubusercontent.com/bukosabino/ta/0.11.0/ta/volatility.py)。源示例4h，仅多头，ROI与止损依赖时间/真实价格顺序。GPL仓，吸收算法知识不引入外部执行代码；作者有限优化不是独立经济证据。
+数学语义：Donchian 10位置 (close−rollingLow)/(rollingHigh−rollingLow)；Keltner original=True 的中线为典型价20窗SMA，带宽百分值为100×2×SMA20(H−L)/SMA20((H+L+C)/3)，`window_atr=10` 在该分支不参与，不应改成现代EMA±ATR或再次除100。原示例用已配置的15（非默认16）与9正移位，构建 DCP(t−15)/KC_width_pct(t−9) 区间 .16–.75 的进入条件；正分母有效、缺口未验证；源原始退出采用ROI时间阶梯与深止损，不从单根OHLC猜成交先后。公开公式和策略机制为静态源码核查，不声称逐值复现或真实收益。
+- 原既有授权七现货日线固定2019-05至2024-12原件本机保管状态实际只查文件尺寸与模式（原收口edd77024…及独立b09a207…）。并非4h；既有本地个人非商研究数据范围及派生信息外传限制仍保留，不把1d插值/合成4h，不由本次研究扩大外部数据权限，故原4h和日线跨尺度转译都暂HOLD。旧七资产项目不重复运行。同一交易所许可不能由第三方镜像替代。
+- [Kraken 官方历史OHLCVT](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data) 确有240m以及日线，完整档截止2026-09-30且多枚大文件，另有2026Q1–Q3增量。 [官方开发指南](https://docs.kraken.com/exchange/guides/general/historical-data) 明确可用于研究/回测，REST仅最近720完整蜡烛且当前棒不可用，官方档无交易间隔不补造。目前未证具体有界合法取得的足够长窗口及允许非重构经济汇总/AI处理的适用条款；已获准私人数据研究不自动拓展输出，候选源HOLD，无行情GET。
+- [Coin Metrics 公共指标库](https://github.com/coinmetrics/data/blob/master/README.md) 既有PriceUSD为参考值非OHLC，实际历史market candles产品及Community 4h完整档、适用许可未证；HOLD。
+- [CryptoDataDownload 免费档](https://www.cryptodatadownload.com/data/) 标示CC BY-NC-SA、1h/1d等，但[服务条款](https://www.cryptodatadownload.com/terms-of-use/)明确其数据来自第三方且未保证第三方权利。未确认原场所允许及固定档身份/发布时间，不选择或用于绕过场所限制。
+- TWSE与旧WIKI数据具体授权/可得性旧HOLD不变，未重复取源。
+如未来具合规原始4h OHLCV，优先依据真实时钟和完整滚动窗口，把固定H信号与DCP-only、HOLD及CASH简洁对照，保留缺失、0/假设成本及真正独立后段，按真实顺序而非后验选停损，原ROI不完整时明确结构转译。若仅取得合规日线，仅当独立日线经济问题成立才另证，不称原4h复现。当前0新增行情GET、0行情数值读取/计算、0Worker或原版执行、无正式资格；只保留指标语义与来源缺口。
