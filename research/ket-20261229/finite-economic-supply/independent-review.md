@@ -1,0 +1,2 @@
+# 独立实际只读复核
+safe result SHAae2de3a0bd4605b8bffbe58efbf42d9082c544799559d1e3d371a77c228e2041 (34937B)，四份pre-score原件SHA及固定blob一致；独立实际JS 28/28。校context/panel/review/profile digest、8 candidate→behavior IDs、4 arms各4独立路径含显式现金、8结构7行为物理去重14次×6m=84步，AB/C共同2父、2月真实前缀4步，B子AB L1=1。现金25bp净log+.0029992502499060296 /净值1.0030037525009374，风险组−.037623至−.031581；知识条件实际成C/AC/BC，不匹配缓存复用前缀记录，无第二次完整打分。无OBS值、UNKNOWN_UNOBSERVED、NOT_EVALUATED、real_orders0。原22/22实际合成接口与独立28/28身份/选择/预算一致，未重新运行经济主函数。限定通过，非真实机制经济优势、正式资格、持久Worker或真实独立OOS。

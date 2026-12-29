@@ -1,0 +1,1100 @@
+{
+  "M_result": {
+    "arm_behavioral_duplicates": {
+      "CULTIVATED_SUPPLY": 0,
+      "FIXED_BASELINE": 0,
+      "KNOWLEDGE_SUPPLY": 0,
+      "RANDOM_SUPPLY": 0
+    },
+    "arm_behavioral_path_counts": {
+      "CULTIVATED_SUPPLY": 4,
+      "FIXED_BASELINE": 4,
+      "KNOWLEDGE_SUPPLY": 4,
+      "RANDOM_SUPPLY": 4
+    },
+    "behavioral_budget_equal": true,
+    "declared_candidate_id_budgets": {
+      "CULTIVATED_SUPPLY": 4,
+      "FIXED_BASELINE": 4,
+      "KNOWLEDGE_SUPPLY": 4,
+      "RANDOM_SUPPLY": 4
+    },
+    "duplicate_structure_paths": 1,
+    "economic_period_steps": 84,
+    "economics_evaluations": 14,
+    "fee_sensitivity_points": 2,
+    "formal_qualification": "NOT_EVALUATED",
+    "independent_financial_evidence": "NOT_ESTABLISHED",
+    "lock": {
+      "arms": [
+        {
+          "candidate_ids": [
+            "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+            "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+            "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd",
+            "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+          ],
+          "name": "RANDOM_SUPPLY"
+        },
+        {
+          "candidate_ids": [
+            "9ed69057824a6882d461b1b89b0de772f3ece86eaec5d5f91a7b710a187844e0",
+            "e744e3f06fafbf2de95ad1eda49f7f2717598054e94bd3d63e486e8a51582238",
+            "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+            "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+          ],
+          "name": "FIXED_BASELINE"
+        },
+        {
+          "candidate_ids": [
+            "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+            "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd",
+            "6154c3b6e41fba4fdb4ddd0c9a0d0962f4756043f87f7d48184b518427c0bda5",
+            "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+          ],
+          "name": "KNOWLEDGE_SUPPLY"
+        },
+        {
+          "candidate_ids": [
+            "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+            "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+            "dd4ba722bbd604285a3a034387f06b08da9b47748f01032548f39d2d986c0bf2",
+            "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+          ],
+          "name": "CULTIVATED_SUPPLY"
+        }
+      ],
+      "context": {
+        "cost_unit": "BP_PER_GROSS_DRIFT_L1_INCLUDING_CASH",
+        "development_months": [
+          202101,
+          202102,
+          202103,
+          202104,
+          202105,
+          202106
+        ],
+        "fee_bp": [
+          0,
+          25
+        ],
+        "information_clock": "PRECEDING_MONTH_LABEL_NOT_AVAILABILITY",
+        "initial_state": "RESET_TO_EXPLICIT_CASH_PER_SEGMENT",
+        "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+        "observation_months": [
+          202107,
+          202108,
+          202109
+        ],
+        "primary_fee_bp": 25,
+        "source": {
+          "cash_sleeve": "CASH",
+          "data_mode": "SYNTHETIC_ONLY",
+          "dataset_id": "SYNTH_SUPPLY_V1",
+          "license_evidence_sha256": "64484afaf29b9509434b8021e98ea748426621d6a0182625e1c6c543a308cfc4",
+          "return_unit": "MONTHLY_SIMPLE_TOTAL_RETURN_TICKS_1E4",
+          "review_evidence_sha256": "b7cc498e9e7eaa63d000e21d402669af8b6003bd39053ce112dc068865ae9c3e",
+          "sleeves": [
+            "RISK_A",
+            "RISK_B",
+            "RISK_C",
+            "CASH"
+          ],
+          "source_contract_sha256": "7c7430b378927cf14cbed6568eade644c14e0adacda2d2e2702cb95f344b7b5a"
+        }
+      },
+      "development_panel_sha256": "7e78468c74a3dde71d77a478bedf5793509bb589617b301c6d2f91084ba5909a",
+      "development_profile_sha256": "a56dab7d1ca2f0ba46b2ad0baff497c5471e5827a2ea74ee03dac0ce0ff7c558",
+      "independent_financial_evidence": "NOT_ESTABLISHED",
+      "observation_candidates": [
+        {
+          "body": {
+            "development_targets": {
+              "dictionary": [
+                [
+                  "0/1",
+                  "0/1",
+                  "0/1",
+                  "1/1"
+                ]
+              ],
+              "indices": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "mechanism_sha256": "f7a9008b8a63afb5355871506be06f2f461e858435401486642830cb99700012",
+            "observation_targets": {
+              "dictionary": [
+                [
+                  "0/1",
+                  "0/1",
+                  "0/1",
+                  "1/1"
+                ]
+              ],
+              "indices": [
+                0,
+                0,
+                0
+              ]
+            },
+            "parent_id": null,
+            "role": "CASH_REFERENCE"
+          },
+          "id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        }
+      ],
+      "observation_ids": [
+        "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+      ],
+      "reference_ids": [
+        "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+      ],
+      "research_id": "SYNTH_SUPPLY_V1",
+      "selection_evidence": [
+        {
+          "arm": "RANDOM_SUPPLY",
+          "candidate_scores": [
+            {
+              "candidate_id": "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+              "primary_net_log_12dp": -0.034613338525
+            },
+            {
+              "candidate_id": "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+              "primary_net_log_12dp": -0.035100164714
+            },
+            {
+              "candidate_id": "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd",
+              "primary_net_log_12dp": -0.03335058113
+            },
+            {
+              "candidate_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e",
+              "primary_net_log_12dp": 0.00299925025
+            }
+          ],
+          "primary_net_log_12dp": 0.00299925025,
+          "reason": "MAX_PRIMARY_NET_LOG_ROUNDED_12DP_TIE_LOWEST_CANDIDATE_ID",
+          "winner_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        },
+        {
+          "arm": "FIXED_BASELINE",
+          "candidate_scores": [
+            {
+              "candidate_id": "9ed69057824a6882d461b1b89b0de772f3ece86eaec5d5f91a7b710a187844e0",
+              "primary_net_log_12dp": -0.031581435056
+            },
+            {
+              "candidate_id": "e744e3f06fafbf2de95ad1eda49f7f2717598054e94bd3d63e486e8a51582238",
+              "primary_net_log_12dp": -0.037623251834
+            },
+            {
+              "candidate_id": "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+              "primary_net_log_12dp": -0.035100164714
+            },
+            {
+              "candidate_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e",
+              "primary_net_log_12dp": 0.00299925025
+            }
+          ],
+          "primary_net_log_12dp": 0.00299925025,
+          "reason": "MAX_PRIMARY_NET_LOG_ROUNDED_12DP_TIE_LOWEST_CANDIDATE_ID",
+          "winner_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        },
+        {
+          "arm": "KNOWLEDGE_SUPPLY",
+          "candidate_scores": [
+            {
+              "candidate_id": "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+              "primary_net_log_12dp": -0.035100164714
+            },
+            {
+              "candidate_id": "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd",
+              "primary_net_log_12dp": -0.03335058113
+            },
+            {
+              "candidate_id": "6154c3b6e41fba4fdb4ddd0c9a0d0962f4756043f87f7d48184b518427c0bda5",
+              "primary_net_log_12dp": -0.036370518557
+            },
+            {
+              "candidate_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e",
+              "primary_net_log_12dp": 0.00299925025
+            }
+          ],
+          "primary_net_log_12dp": 0.00299925025,
+          "reason": "MAX_PRIMARY_NET_LOG_ROUNDED_12DP_TIE_LOWEST_CANDIDATE_ID",
+          "winner_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        },
+        {
+          "arm": "CULTIVATED_SUPPLY",
+          "candidate_scores": [
+            {
+              "candidate_id": "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+              "primary_net_log_12dp": -0.034613338525
+            },
+            {
+              "candidate_id": "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+              "primary_net_log_12dp": -0.035100164714
+            },
+            {
+              "candidate_id": "dd4ba722bbd604285a3a034387f06b08da9b47748f01032548f39d2d986c0bf2",
+              "primary_net_log_12dp": -0.037623251834
+            },
+            {
+              "candidate_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e",
+              "primary_net_log_12dp": 0.00299925025
+            }
+          ],
+          "primary_net_log_12dp": 0.00299925025,
+          "reason": "MAX_PRIMARY_NET_LOG_ROUNDED_12DP_TIE_LOWEST_CANDIDATE_ID",
+          "winner_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        }
+      ],
+      "selection_mode": "PER_ARM_MAX_PRIMARY_NET_LOG_12DP"
+    },
+    "lock_sha256": "6f905401487e8b94489df89a1a01254211cb764ebb7caea7b1deafa3ca434dc7",
+    "observation_status": "UNKNOWN_UNOBSERVED",
+    "panel_sha256": "7e78468c74a3dde71d77a478bedf5793509bb589617b301c6d2f91084ba5909a",
+    "profile_sha256": "a56dab7d1ca2f0ba46b2ad0baff497c5471e5827a2ea74ee03dac0ce0ff7c558",
+    "real_orders": 0,
+    "results": [
+      {
+        "behavioral_path_sha256": "b059f8e8f1905016f142376ac21e8a95ad0075d632ab0041c4a041d0cd25a8f6",
+        "candidate_id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 0.0,
+            "gross_log": 0.0029992502499060296,
+            "gross_wealth": 1.0030037525009374,
+            "max_drawdown": 0.0,
+            "net_log": 0.0029992502499060296,
+            "net_wealth": 1.0030037525009374,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 0.0,
+            "gross_log": 0.0029992502499060296,
+            "gross_wealth": 1.0030037525009374,
+            "max_drawdown": 0.0,
+            "net_log": 0.0029992502499060296,
+            "net_wealth": 1.0030037525009374,
+            "periods": 6
+          }
+        }
+      },
+      {
+        "behavioral_path_sha256": "9dc103721e11f902eff29a219d484d2b522dc31ba3ced647b46e4973f1464f91",
+        "candidate_id": "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 2.0090520582487223,
+            "gross_log": -0.029578166486315272,
+            "gross_wealth": 0.9708549863521504,
+            "max_drawdown": -0.029145013647849605,
+            "net_log": -0.029578166486315272,
+            "net_wealth": 0.9708549863521504,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.0050226301456218056,
+            "gross_l1": 2.0090520582487223,
+            "gross_log": -0.029578166486315272,
+            "gross_wealth": 0.9708549863521504,
+            "max_drawdown": -0.03402114913623544,
+            "net_log": -0.03461333852505725,
+            "net_wealth": 0.9659788508637646,
+            "periods": 6
+          }
+        }
+      },
+      {
+        "behavioral_path_sha256": "74fc9105fe45a35250c7373d2474efe7894ed4e5c6916eb56ce4d79d1aea9051",
+        "candidate_id": "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 2.0,
+            "gross_log": -0.03008762289015607,
+            "gross_wealth": 0.97036050403144,
+            "max_drawdown": -0.02963949596855997,
+            "net_log": -0.03008762289015607,
+            "net_wealth": 0.97036050403144,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.005,
+            "gross_l1": 2.0,
+            "gross_log": -0.03008762289015607,
+            "gross_wealth": 0.97036050403144,
+            "max_drawdown": -0.034491298488717015,
+            "net_log": -0.035100164713700185,
+            "net_wealth": 0.965508701511283,
+            "periods": 6
+          }
+        }
+      },
+      {
+        "behavioral_path_sha256": "9e9d993cd909dcd51d1b062c228f00cfd51f2aa6de5eedfbee19c6abf7d328e1",
+        "candidate_id": "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 2.008039573356812,
+            "gross_log": -0.02831794032479222,
+            "gross_wealth": 0.9720792544703233,
+            "max_drawdown": -0.027920745529676716,
+            "net_log": -0.02831794032479222,
+            "net_wealth": 0.9720792544703233,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.005020098933392028,
+            "gross_l1": 2.008039573356812,
+            "gross_log": -0.02831794032479222,
+            "gross_wealth": 0.9720792544703233,
+            "max_drawdown": -0.03280058172101241,
+            "net_log": -0.033350581130259,
+            "net_wealth": 0.9671994182789876,
+            "periods": 6
+          }
+        }
+      },
+      {
+        "behavioral_path_sha256": "e400fc037e5aa4f7553b7e2fcc7eca2c477a3de5766e980d7493bd7965b49535",
+        "candidate_id": "9ed69057824a6882d461b1b89b0de772f3ece86eaec5d5f91a7b710a187844e0",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 2.0,
+            "gross_log": -0.026568893232403874,
+            "gross_wealth": 0.9737809546069485,
+            "max_drawdown": -0.026219045393051532,
+            "net_log": -0.026568893232403874,
+            "net_wealth": 0.9737809546069485,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.005,
+            "gross_l1": 2.0,
+            "gross_log": -0.026568893232403874,
+            "gross_wealth": 0.9737809546069485,
+            "max_drawdown": -0.031087950166086342,
+            "net_log": -0.03158143505594822,
+            "net_wealth": 0.9689120498339137,
+            "periods": 6
+          }
+        }
+      },
+      {
+        "behavioral_path_sha256": "0322cee0fcef719e7a80dc2e9539543bb3a2809a82bf6ba4d67eade5a0873887",
+        "candidate_id": "e744e3f06fafbf2de95ad1eda49f7f2717598054e94bd3d63e486e8a51582238",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 2.0,
+            "gross_log": -0.032610710010266,
+            "gross_wealth": 0.967915285988112,
+            "max_drawdown": -0.03208471401188795,
+            "net_log": -0.032610710010266,
+            "net_wealth": 0.967915285988112,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.005,
+            "gross_l1": 2.0,
+            "gross_log": -0.032610710010266,
+            "gross_wealth": 0.967915285988112,
+            "max_drawdown": -0.03692429044182843,
+            "net_log": -0.037623251833810205,
+            "net_wealth": 0.9630757095581716,
+            "periods": 6
+          }
+        }
+      },
+      {
+        "behavioral_path_sha256": "7fe7926c7b8d94e034c8ff5c798a6e70487bea086fd470a66aaf10a1d9e08966",
+        "candidate_id": "6154c3b6e41fba4fdb4ddd0c9a0d0962f4756043f87f7d48184b518427c0bda5",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 2.005028810532481,
+            "gross_log": -0.031345404688729754,
+            "gross_wealth": 0.969140769492169,
+            "max_drawdown": -0.030859230507831015,
+            "net_log": -0.031345404688729754,
+            "net_wealth": 0.969140769492169,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.005012572026331202,
+            "gross_l1": 2.005028810532481,
+            "gross_log": -0.031345404688729754,
+            "gross_wealth": 0.969140769492169,
+            "max_drawdown": -0.035717057439955124,
+            "net_log": -0.036370518557181576,
+            "net_wealth": 0.9642829425600449,
+            "periods": 6
+          }
+        }
+      },
+      {
+        "behavioral_path_sha256": "0322cee0fcef719e7a80dc2e9539543bb3a2809a82bf6ba4d67eade5a0873887",
+        "candidate_id": "dd4ba722bbd604285a3a034387f06b08da9b47748f01032548f39d2d986c0bf2",
+        "metrics": {
+          "0": {
+            "fee_rate_sum": 0.0,
+            "gross_l1": 2.0,
+            "gross_log": -0.032610710010266,
+            "gross_wealth": 0.967915285988112,
+            "max_drawdown": -0.03208471401188795,
+            "net_log": -0.032610710010266,
+            "net_wealth": 0.967915285988112,
+            "periods": 6
+          },
+          "25": {
+            "fee_rate_sum": 0.005,
+            "gross_l1": 2.0,
+            "gross_log": -0.032610710010266,
+            "gross_wealth": 0.967915285988112,
+            "max_drawdown": -0.03692429044182843,
+            "net_log": -0.037623251833810205,
+            "net_wealth": 0.9630757095581716,
+            "periods": 6
+          }
+        }
+      }
+    ],
+    "status": "DEVELOPMENT_RESEARCH_ONLY",
+    "structural_candidate_count": 8,
+    "unique_economic_paths": 7
+  },
+  "checks": [
+    "exact_two_common_prefix",
+    "review_context_pin",
+    "profile_digest",
+    "four_arms",
+    "same_risk_plus_cash_budget",
+    "matched_soft_prior",
+    "one_child",
+    "parent_bound",
+    "lineage_before_child",
+    "explicit_cash_shared",
+    "no_observation_panel",
+    "M_complete_dev",
+    "equivalent_target_budget",
+    "physical_dedupe",
+    "cash_selected_all",
+    "cash_explicit_positive",
+    "negative_risk_retained",
+    "risk_outer_initial_l1_two",
+    "no_formal_or_obs",
+    "knowledge_scope_neutral_fallback",
+    "wrong_review_pin",
+    "duplicate_structural_grammar_rejected"
+  ],
+  "declared_module_sha256": "72b784a2011b2950f07e70aae14883ce9b3e7ad880d89185e8f9524b9866f877",
+  "fail": 0,
+  "fallback_cached_prefix_replay": true,
+  "full_development_M_calculate_calls": 1,
+  "generator_receipt": {
+    "common_labels": [
+      "AB",
+      "C",
+      "AC"
+    ],
+    "context_sha256": "d483fafbcce4cd8491890bb29dae4ffd47ae8021865dbbe5b0ee380e9daab77e",
+    "declared_budgets": {
+      "CULTIVATED_SUPPLY": {
+        "candidate_ids": 4,
+        "logical_candidate_month_steps": 48,
+        "unique_target_paths": 4
+      },
+      "FIXED_BASELINE": {
+        "candidate_ids": 4,
+        "logical_candidate_month_steps": 48,
+        "unique_target_paths": 4
+      },
+      "KNOWLEDGE_SUPPLY": {
+        "candidate_ids": 4,
+        "logical_candidate_month_steps": 48,
+        "unique_target_paths": 4
+      },
+      "RANDOM_SUPPLY": {
+        "candidate_ids": 4,
+        "logical_candidate_month_steps": 48,
+        "unique_target_paths": 4
+      }
+    },
+    "development_panel_sha256": "7e78468c74a3dde71d77a478bedf5793509bb589617b301c6d2f91084ba5909a",
+    "formal_qualification": "NOT_EVALUATED",
+    "knowledge_supply": "MATCHED_SOFT_OFFER",
+    "lineage": {
+      "dd4ba722bbd604285a3a034387f06b08da9b47748f01032548f39d2d986c0bf2": {
+        "label": "B",
+        "parent_id": "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+        "parent_label": "AB",
+        "target_l1_distance": "1/1"
+      }
+    },
+    "module_sha256": "72b784a2011b2950f07e70aae14883ce9b3e7ad880d89185e8f9524b9866f877",
+    "observation": "NOT_RUN",
+    "physical_final_unique_target_paths": 7,
+    "profile_sha256": "a56dab7d1ca2f0ba46b2ad0baff497c5471e5827a2ea74ee03dac0ce0ff7c558",
+    "review_sha256": "eb9faa1eaa2d41560357aa44cc25a892c81fd46dce461ab822d3218ad05952e9",
+    "selection_policy": "PER_ARM_MAX_PRIMARY_NET_LOG_12DP_INCLUDING_CASH",
+    "shared_prefix": {
+      "actual_economic_evaluations": 2,
+      "actual_month_steps": 4,
+      "champion_label": "AB",
+      "independent_oracle_evaluations": 2,
+      "labels": [
+        "AB",
+        "C"
+      ],
+      "metrics": {
+        "AB": {
+          "fee_rate_sum": 0.005007552870090634,
+          "gross_l1": 2.003021148036254,
+          "gross_log": -0.012539795625074525,
+          "gross_wealth": 0.9875385000000001,
+          "max_drawdown": -0.017406613956249983,
+          "net_log": -0.017559890347232588,
+          "net_wealth": 0.98259338604375,
+          "periods": 2
+        },
+        "C": {
+          "fee_rate_sum": 0.005,
+          "gross_l1": 2.0,
+          "gross_log": -0.013044713520808512,
+          "gross_wealth": 0.98704,
+          "max_drawdown": -0.0178952,
+          "net_log": -0.018057255344352822,
+          "net_wealth": 0.9821048,
+          "periods": 2
+        }
+      },
+      "months": 2,
+      "primary_fee_bp": 25,
+      "shared_information_not_per_arm_search": true
+    },
+    "status": "GENERATED_DECLARED_PROFILE_RESEARCH_ONLY",
+    "supplied_labels": {
+      "CULTIVATED_SUPPLY": [
+        "AB",
+        "C",
+        "B"
+      ],
+      "FIXED_BASELINE": [
+        "A",
+        "B",
+        "C"
+      ],
+      "KNOWLEDGE_SUPPLY": [
+        "C",
+        "AC",
+        "BC"
+      ],
+      "RANDOM_SUPPLY": [
+        "AB",
+        "C",
+        "AC"
+      ]
+    },
+    "target_behavior_sha256": {
+      "6154c3b6e41fba4fdb4ddd0c9a0d0962f4756043f87f7d48184b518427c0bda5": "7fe7926c7b8d94e034c8ff5c798a6e70487bea086fd470a66aaf10a1d9e08966",
+      "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691": "74fc9105fe45a35250c7373d2474efe7894ed4e5c6916eb56ce4d79d1aea9051",
+      "9ed69057824a6882d461b1b89b0de772f3ece86eaec5d5f91a7b710a187844e0": "e400fc037e5aa4f7553b7e2fcc7eca2c477a3de5766e980d7493bd7965b49535",
+      "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e": "b059f8e8f1905016f142376ac21e8a95ad0075d632ab0041c4a041d0cd25a8f6",
+      "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd": "9e9d993cd909dcd51d1b062c228f00cfd51f2aa6de5eedfbee19c6abf7d328e1",
+      "dd4ba722bbd604285a3a034387f06b08da9b47748f01032548f39d2d986c0bf2": "0322cee0fcef719e7a80dc2e9539543bb3a2809a82bf6ba4d67eade5a0873887",
+      "e744e3f06fafbf2de95ad1eda49f7f2717598054e94bd3d63e486e8a51582238": "0322cee0fcef719e7a80dc2e9539543bb3a2809a82bf6ba4d67eade5a0873887",
+      "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11": "9dc103721e11f902eff29a219d484d2b522dc31ba3ced647b46e4973f1464f91"
+    }
+  },
+  "new_prefix_actual_calls": 2,
+  "new_prefix_exact_calls": 2,
+  "observation_values": 0,
+  "passed": 22,
+  "profile": {
+    "arms": [
+      {
+        "candidate_ids": [
+          "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+          "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+          "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd",
+          "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        ],
+        "name": "RANDOM_SUPPLY"
+      },
+      {
+        "candidate_ids": [
+          "9ed69057824a6882d461b1b89b0de772f3ece86eaec5d5f91a7b710a187844e0",
+          "e744e3f06fafbf2de95ad1eda49f7f2717598054e94bd3d63e486e8a51582238",
+          "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+          "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        ],
+        "name": "FIXED_BASELINE"
+      },
+      {
+        "candidate_ids": [
+          "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+          "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd",
+          "6154c3b6e41fba4fdb4ddd0c9a0d0962f4756043f87f7d48184b518427c0bda5",
+          "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        ],
+        "name": "KNOWLEDGE_SUPPLY"
+      },
+      {
+        "candidate_ids": [
+          "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+          "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691",
+          "dd4ba722bbd604285a3a034387f06b08da9b47748f01032548f39d2d986c0bf2",
+          "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+        ],
+        "name": "CULTIVATED_SUPPLY"
+      }
+    ],
+    "candidates": [
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "0/1",
+                "0/1",
+                "1/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "f7a9008b8a63afb5355871506be06f2f461e858435401486642830cb99700012",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "0/1",
+                "0/1",
+                "1/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": null,
+          "role": "CASH_REFERENCE"
+        },
+        "id": "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+      },
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "1/2",
+                "1/2",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "46709065d87a691fecd4e01329bac8edbc7b219e3365e30f72191ae1714b2109",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "1/2",
+                "1/2",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": null,
+          "role": "BASELINE"
+        },
+        "id": "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11"
+      },
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "0/1",
+                "1/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "5daad1d77a6dd5c8f23933396c3d8fcf12e07045f4f5e4bcba5f5c397242f283",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "0/1",
+                "1/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": null,
+          "role": "BASELINE"
+        },
+        "id": "675a4a8998a7d4458ac50c6fd8094223e06e97e1b417e916953474241a797691"
+      },
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "1/2",
+                "0/1",
+                "1/2",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "fdc1aab31a0c39af4ee62047c7f03e4778490b83bcbe8e580aec107411674d5d",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "1/2",
+                "0/1",
+                "1/2",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": null,
+          "role": "BASELINE"
+        },
+        "id": "af67bb599859b07936c4a9358143d3c776b1781af7227525941b52698e456fbd"
+      },
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "1/1",
+                "0/1",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "e639b8217af150d506d5a9c03e1590f81cee9d5e1666112c809e9ba89f214511",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "1/1",
+                "0/1",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": null,
+          "role": "BASELINE"
+        },
+        "id": "9ed69057824a6882d461b1b89b0de772f3ece86eaec5d5f91a7b710a187844e0"
+      },
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "1/1",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "09ea60c56fd799ea8bc1405c675d6c55cad7ce2d62088f7bdb6740ea2f6b21bd",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "1/1",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": null,
+          "role": "BASELINE"
+        },
+        "id": "e744e3f06fafbf2de95ad1eda49f7f2717598054e94bd3d63e486e8a51582238"
+      },
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "1/2",
+                "1/2",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "305ac850d5a0ae3e86f39087b1795e0528a123878dc71c7e4cde4fd371b71882",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "1/2",
+                "1/2",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": null,
+          "role": "BASELINE"
+        },
+        "id": "6154c3b6e41fba4fdb4ddd0c9a0d0962f4756043f87f7d48184b518427c0bda5"
+      },
+      {
+        "body": {
+          "development_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "1/1",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "mechanism_sha256": "09ea60c56fd799ea8bc1405c675d6c55cad7ce2d62088f7bdb6740ea2f6b21bd",
+          "observation_targets": {
+            "dictionary": [
+              [
+                "0/1",
+                "1/1",
+                "0/1",
+                "0/1"
+              ]
+            ],
+            "indices": [
+              0,
+              0,
+              0
+            ]
+          },
+          "parent_id": "fdabde0256fd9f260fde5563aaf91800af8e9327a2c457f2087d311a8ee6fc11",
+          "role": "CHILD"
+        },
+        "id": "dd4ba722bbd604285a3a034387f06b08da9b47748f01032548f39d2d986c0bf2"
+      }
+    ],
+    "context": {
+      "cost_unit": "BP_PER_GROSS_DRIFT_L1_INCLUDING_CASH",
+      "development_months": [
+        202101,
+        202102,
+        202103,
+        202104,
+        202105,
+        202106
+      ],
+      "fee_bp": [
+        0,
+        25
+      ],
+      "information_clock": "PRECEDING_MONTH_LABEL_NOT_AVAILABILITY",
+      "initial_state": "RESET_TO_EXPLICIT_CASH_PER_SEGMENT",
+      "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+      "observation_months": [
+        202107,
+        202108,
+        202109
+      ],
+      "primary_fee_bp": 25,
+      "source": {
+        "cash_sleeve": "CASH",
+        "data_mode": "SYNTHETIC_ONLY",
+        "dataset_id": "SYNTH_SUPPLY_V1",
+        "license_evidence_sha256": "64484afaf29b9509434b8021e98ea748426621d6a0182625e1c6c543a308cfc4",
+        "return_unit": "MONTHLY_SIMPLE_TOTAL_RETURN_TICKS_1E4",
+        "review_evidence_sha256": "b7cc498e9e7eaa63d000e21d402669af8b6003bd39053ce112dc068865ae9c3e",
+        "sleeves": [
+          "RISK_A",
+          "RISK_B",
+          "RISK_C",
+          "CASH"
+        ],
+        "source_contract_sha256": "7c7430b378927cf14cbed6568eade644c14e0adacda2d2e2702cb95f344b7b5a"
+      }
+    },
+    "family": "reviewed_declared_monthly_target_research_v1",
+    "observation_policy": {
+      "ids": [],
+      "mode": "PER_ARM_MAX_PRIMARY_NET_LOG_12DP",
+      "reference_ids": [
+        "ace18320829eba795d23792bdac051d2468fb3b876316c0b339d9cf6664a7d7e"
+      ]
+    },
+    "panel": {
+      "availability": "SYNTHETIC_LOGICAL_CLOCK_ONLY",
+      "months": [
+        202101,
+        202102,
+        202103,
+        202104,
+        202105,
+        202106
+      ],
+      "raw_capture_sha256": "9d5666420ef99901932e075e8071c7c7a8ba5f02c26a4bacccb6e4612d0af130",
+      "source_contract_sha256": "7c7430b378927cf14cbed6568eade644c14e0adacda2d2e2702cb95f344b7b5a",
+      "ticks": [
+        [
+          -40,
+          -100,
+          -80,
+          5
+        ],
+        [
+          -30,
+          -80,
+          -50,
+          5
+        ],
+        [
+          -60,
+          -50,
+          -30,
+          5
+        ],
+        [
+          -75,
+          -25,
+          -20,
+          5
+        ],
+        [
+          -40,
+          -30,
+          -55,
+          5
+        ],
+        [
+          -20,
+          -40,
+          -65,
+          5
+        ]
+      ]
+    },
+    "research_id": "SYNTH_SUPPLY_V1",
+    "role": "development"
+  },
+  "profile_sha256": "a56dab7d1ca2f0ba46b2ad0baff497c5471e5827a2ea74ee03dac0ce0ff7c558",
+  "real_GET": 0,
+  "review_sha256": "eb9faa1eaa2d41560357aa44cc25a892c81fd46dce461ab822d3218ad05952e9",
+  "status": "PASS_SYNTHETIC_SUPPLY_INTERFACE_ONLY",
+  "worker_db": false
+}
