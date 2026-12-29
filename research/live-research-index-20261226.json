@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T13:54:12.854Z",
+  "updated_utc": "2026-12-29T14:13:17.580Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -1172,6 +1172,42 @@
       "ref": "7131a7893dd19e635e0a9711e298ec8932fc7bcb",
       "path": "research/stage-b-shadow-20261229/mature-reference-audit-r3/ACTUAL-SOL.md",
       "scope": "First 60 mature same segment, 1272 reference steps, 7632 arithmetic fields, 4263 checks. Private scorecard, no actual fills/formal qualification."
+    },
+    {
+      "name": "Cross-market capacity and candidate expansion",
+      "ref": "148087fec82fe647960149592250857dec15009c",
+      "path": "research/stage-b-shadow-20261229/combined-source-capacity/RESOURCE-AND-COMBINED-DECISION.md",
+      "scope": "Actual existing metadata7 unique base proposals; 32 independent checks, future small shard only after actual resource benefit. No new connections."
+    },
+    {
+      "name": "Mature reference timer epoch counterexample HOLD",
+      "ref": "148087fec82fe647960149592250857dec15009c",
+      "path": "research/stage-b-shadow-20261229/mature-reference-timer-r1/RESULT.md",
+      "scope": "18/7/8 controls, actual persisted session lacks boot identity, do not install. No changes to live sources."
+    },
+    {
+      "name": "USDM AST prospective R2 local dependency HOLD",
+      "ref": "148087fec82fe647960149592250857dec15009c",
+      "path": "research/stage-b-shadow-20261229/usdm-ast-proposal/RESULT.md",
+      "scope": "79 original, numeric R1 correction then bounded R2; actual local import failure before source reads, reservation retained, no observer."
+    },
+    {
+      "name": "Second Spot actual witnessed first60",
+      "ref": "148087fec82fe647960149592250857dec15009c",
+      "path": "research/stage-b-shadow-20261229/mature-reference-audit-r3/ACTUAL-LANE01.md",
+      "scope": "Current segment2 separate from 7 old; 1272 reference steps, 7632 fields, 4265 checks, private scorecard, not formal."
+    },
+    {
+      "name": "CM dated bounded timeout state",
+      "ref": "148087fec82fe647960149592250857dec15009c",
+      "path": "research/stage-b-shadow-20261229/coinm-source/dated-timeout-diagnostic-technical.json",
+      "scope": "3 timeout classes, 2 closed/witness, retry failed, no manual restart, cause unknown."
+    },
+    {
+      "name": "USDM new prospective private predicate pair",
+      "ref": "4f12be2fb6160519865278aa6eb956e5737e9ae9",
+      "path": "research/stage-b-shadow-20261229/usdm-ast-proposal/ACTUAL-R3.md",
+      "scope": "Offline fixed dependency assembly, independent preflight; actual 12 predicates committed before one next witnessed close. One prospective technical sample, no positions/economics or formal qualification."
     }
   ],
   "active": [
