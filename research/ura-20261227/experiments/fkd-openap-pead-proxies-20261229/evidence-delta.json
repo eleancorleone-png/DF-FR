@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_PEAD_PROXY_STABLE_RETURN_NOT_SUPPORTED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-OPENAP-PEAD-PROXIES",
+  "base_assets": [
+    "URA-FKD-OPENAP-HIGH52-QUINTILES-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-OPENAP-PEAD-PROXIES-20261229-1",
+  "new_source_result_ref": "git:blob:35cd8a968339ef0912e8dd26970f9ce7b8d521d6",
+  "raw_result_sha256": "9808367c7cb722e41a5b024e6a79fa5cd14716a99b24c30cc159e0708400c7ef",
+  "result_commit": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c",
+  "disposition": "OpenAP 2026.10现有合法CC BY4.0固定作者VW五分位，零新GET。公告反应（Compustat RDQ非IBES，CRSP有效期映射，实际观察行−2..+1四日市场调整ret−(mktrf+rf)，最大窗口实际日所在月归属，最多携带6月）与EPS/每股销售12月季节差减前8季度平均、除滞后8期未标准化惊喜样本SD不同信息代理，后两非分析师一致预期；源公告窗口2024.10旧跨月前视偏差修正与当前Python实现区别已核验。季报可得标签为max(季末+3月,RDQ月)，超6月排除/缺RDQ假设+3月，不等逐项历史发布时间。三族Sign+1、月形成，VW五组作者覆盖非等域：EPS价格>5、另两组实际metadata无该限制。固定1990–2004/2005–2019各180月、5400行，5个完整组+人工同族EW5+现金、0/25/50bp仅外层L1；206280内部核验含21600 SQL和184680 Decimal/float，独立22773项114路径12区块核对一致。公告反应Q05−Q01月均百分点+.7700[.4290,1.1158]→+.2204[−.1231,.5080]，早段未校多重区间排0、后段衰减跨0；EPS−.0135→+.0336、收入−.0628→+.1880，两段区间均跨0，三族Q05两两差所有区间跨0；后窗收入Q03和EPS Q03/Q04年化点值高于Q05，不事后选组。25bp仅外层费Q05各窗年化公告14.58→9.62%、EPS13.07→9.10%、收入10.12→9.98%，不等真实净收益或统一基准。保留公告后信息吸收为限定历史假设及相互竞争的预期差代理，严格绑定信息时钟、覆盖、价格过滤和费用；不将历史衰减归为已证单一根因，无真实独立OOS或正式资格。",
+  "retained_gaps": [
+    "公告市场反应必须完成窗口才可形成，不能提前使用未来收益。2024.10修复不能证明当前重建数据完全PIT；实际公司事件信息、重述和个股级时钟/延迟未知。",
+    "三代理作者分组存在样本过滤/信息差异及未知成分重合，不是同一投资域的机制因果、完整原论文事件研究或分析师预测复现。",
+    "费用仅外层初始现金进入/人工同族EW5权重漂移，不含成分换手、借券、税、融资、真实滑点及容量。外部PEAD流动性/成本文献不等此数据实际净优势。",
+    "历史两段已暴露，区间描述未校正多重检验且无独立经济证据；分组算术差非真实LS账户，不反选、无硬排除、无交易或正式资格、无新GET/frozen。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:7e32e9875c088f62ffcf358ddbe7b9c4eb81b10c",
+  "new_asset_content_hash": "dec6203137263ea4da0796d44fff50b16b26dbfc6a40d15642545e768b704fdf"
+}
