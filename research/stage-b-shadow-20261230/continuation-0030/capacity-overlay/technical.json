@@ -1,0 +1,19 @@
+{
+  "status": "PASS_ISOLATED_HISTORICAL_RESOURCE_OVERLAY_R1",
+  "original_overlay_sha256": "95bd1408ca71a3c33b998b60e273da00d3dc121c45b5cb3a4bda0103da720ded",
+  "r1_overlay_sha256": "8ca26b7c4c757b25c3714271ae77f3ea71d32ed8c2978ec59d66336d1a7c0292",
+  "pinned_technical_receipt_sha256": "87abb67f78062a30fe5efbac958cb4a5b4b3b1c67dbb4cdc3f830a77ce90565b",
+  "author_synthetic_controls": 20,
+  "independent_delta_checks": 6,
+  "domains": 7,
+  "resource_rows": 21,
+  "source_count": 2,
+  "known_read_times": 0,
+  "other_six_domains_unchanged": true,
+  "altered_history_rejected": true,
+  "generic_input_trust": "UNVERIFIED_CALLER_INPUT",
+  "decision_eligible": false,
+  "formal_console_deployed": false,
+  "market_values_output": 0,
+  "real_orders": 0
+}
