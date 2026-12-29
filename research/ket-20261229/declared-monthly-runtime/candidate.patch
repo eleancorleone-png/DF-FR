@@ -1,0 +1,593 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1"
++version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1"
++__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1"
+--- a/src/df_fr_runtime/batch_worker.py
++++ b/src/df_fr_runtime/batch_worker.py
+@@ -19,6 +19,13 @@
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    from .research_catalog import DataBoundCatalogSpec
++    if type(spec) is DataBoundCatalogSpec:
++        try:
++            from .monthly_declared import pin,FAMILY
++            from .research_catalog import verify_family
++            verify_family(FAMILY);pin();return None
++        except (ValueError,OSError):return "FIXED_RESEARCH_FAMILY_PIN_MISMATCH"
+     if type(spec).__module__==__package__+".cultivation_replay":
+         try:
+             from .research_experiment import _verify_fixed_added_family
+@@ -104,7 +111,7 @@
+         # Avoid searching the entire history; deterministic bounded page.
+         rows=db.execute("""SELECT t.task_key FROM tasks t LEFT JOIN fixture_worker_claims c ON t.task_key=c.task_key
+                   WHERE t.state='PENDING' AND (c.task_key IS NULL OR c.claim_state='FENCED') AND t.task_key>? ORDER BY t.task_key LIMIT 65""",(after or '',)).fetchall()
+-    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;mini_seen=False;feedback_seen=False;other_seen=False
++    outcomes=[];attempted=0;last=None;research_seen=False;experiment_seen=False;catalog_seen=False;mini_seen=False;feedback_seen=False;other_seen=False;declared_seen=False
+     for (key,) in rows[:64]:
+         if attempted>=max_tasks:break
+         last=key
+@@ -113,7 +120,9 @@
+                 db.execute('BEGIN');spec,state,_=_load(db,key)
+             if isinstance(spec,EvidenceSpec):research_seen=True
+             if isinstance(spec,CatalogSpec):
+-                if spec.captured_profile()["family"] in (FEEDBACK_FAMILY,FEEDBACK_CHILD_FAMILY):feedback_seen=True
++                from .research_catalog import DataBoundCatalogSpec
++                if type(spec) is DataBoundCatalogSpec:declared_seen=True
++                elif spec.captured_profile()["family"] in (FEEDBACK_FAMILY,FEEDBACK_CHILD_FAMILY):feedback_seen=True
+                 elif spec.captured_profile()["family"]==MINI_FAMILY:mini_seen=True
+                 else:catalog_seen=True
+             elif isinstance(spec,ExperimentSpec):experiment_seen=True
+@@ -133,5 +142,5 @@
+             # Unknown or failed compute is not a success, and a claimed task is
+             # never blindly reclaimed. Retain only structured type, not raw traceback.
+             outcomes.append({'task_key':key,'status':'COMPUTE_OR_COMMIT_FAILED_REVIEW_CLAIM','generation':generation,'reason_type':type(exc).__name__})
+-    return {'status':'BOUNDED_RESEARCH_CATALOG_MATURE_FEEDBACK_DRAIN_COMPLETE' if feedback_seen and not (catalog_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_SCALE_FAMILY_DRAIN_COMPLETE' if mini_seen and not (feedback_seen or catalog_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (feedback_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen or mini_seen or feedback_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
++    return {'status':('BOUNDED_DECLARED_MONTHLY_RESEARCH_DRAIN_COMPLETE' if not (feedback_seen or catalog_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE') if declared_seen else 'BOUNDED_RESEARCH_CATALOG_MATURE_FEEDBACK_DRAIN_COMPLETE' if feedback_seen and not (catalog_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_SCALE_FAMILY_DRAIN_COMPLETE' if mini_seen and not (feedback_seen or catalog_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_RESEARCH_CATALOG_FIXTURE_DRAIN_COMPLETE' if catalog_seen and not (feedback_seen or mini_seen or experiment_seen or research_seen or other_seen) else 'BOUNDED_MIXED_RESEARCH_DRAIN_COMPLETE' if catalog_seen or mini_seen or feedback_seen else 'BOUNDED_RESEARCH_EXPERIMENT_DRAIN_COMPLETE' if experiment_seen else 'BOUNDED_RESEARCH_EVIDENCE_DRAIN_COMPLETE' if research_seen else 'BOUNDED_SYNTHETIC_DRAIN_COMPLETE','worker_id':worker_id,'max_tasks':max_tasks,'attempted':attempted,
+             'scanned':len(outcomes),'additional_candidates_not_scanned':len(rows)>len(outcomes),'next_cursor':last if len(rows)>len(outcomes) else None,'outcomes':outcomes,'real_orders':0,'real_market_requests':0}
+--- a/src/df_fr_runtime/cli.py
++++ b/src/df_fr_runtime/cli.py
+@@ -51,7 +51,7 @@
+     p=sub.add_parser('typed-prepare-submit');p.add_argument('database',type=Path);p.add_argument('--control-sha256',required=True)
+     p=sub.add_parser('typed-native-child-submit');p.add_argument('database',type=Path);p.add_argument('parent_task_key');p.add_argument('--parent-receipt-sha256',required=True)
+     p=sub.add_parser('research-catalog-list');p.add_argument('--catalog-sha256',required=True)
+-    p=sub.add_parser('research-catalog-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('--catalog-sha256',required=True);p.add_argument('--profile-sha256',required=True)
++    p=sub.add_parser('research-catalog-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('--catalog-sha256',required=True);p.add_argument('--profile-sha256',required=True);p.add_argument('--data-stdin',action='store_true')
+     p=sub.add_parser('research-experiment-submit');p.add_argument('database',type=Path);p.add_argument('experiment_id');p.add_argument('protocol_sha256');p.add_argument('implementation_sha256');p.add_argument('seed',type=int);p.add_argument('seed_version');p.add_argument('budget_version');p.add_argument('budget_sha256')
+     p=sub.add_parser('research-check-submit');p.add_argument('database',type=Path);p.add_argument('root',type=Path);p.add_argument('selector',choices=('X06a','X01a'));p.add_argument('run_id')
+     p=sub.add_parser('worker-batch');p.add_argument('database',type=Path);p.add_argument('worker_id');p.add_argument('--max-tasks',type=int,default=8);p.add_argument('--after')
+@@ -170,7 +170,9 @@
+         elif ns.action == 'research-catalog-list':
+             out=research_catalog.list_installed(ns.catalog_sha256)
+         elif ns.action == 'research-catalog-submit':
+-            payload=research_catalog.freeze(ns.experiment_id,ns.catalog_sha256,ns.profile_sha256)
++            if ns.data_stdin:
++                payload=research_catalog.freeze(ns.experiment_id,ns.catalog_sha256,ns.profile_sha256,sys.stdin.buffer.read(LIMIT_BYTES+1))
++            else:payload=research_catalog.freeze(ns.experiment_id,ns.catalog_sha256,ns.profile_sha256)
+             out=task_store.submit(ns.database,payload,_captured_experiment=True)
+         elif ns.action == 'research-experiment-submit':
+             payload=research_experiment.freeze(ns.experiment_id,ns.protocol_sha256,ns.implementation_sha256,ns.seed,ns.seed_version,ns.budget_version,ns.budget_sha256)
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -115,6 +115,9 @@
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema') in ('df-fr/typed-pressure-rank-prepare-spec/v0.1','df-fr/typed-pressure-rank-native-child-spec/v0.1'):
+         from .typed_rank_contract import parse_obj
++        return parse_obj(obj)
++    if type(obj) is dict and obj.get('schema') in ('df-fr/reviewed-monthly-declared-development/v0.1','df-fr/reviewed-monthly-declared-observation/v0.1'):
++        from .research_catalog import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema') in ('df-fr/fixed-catalog-contract-fixture-spec/v0.1','df-fr/fixed-catalog-scale-family-spec/v0.1','df-fr/fixed-catalog-mature-feedback-spec/v0.1','df-fr/fixed-catalog-mature-feedback-child-spec/v0.1'):
+         from .research_catalog import parse_obj
+--- a/src/df_fr_runtime/monthly_declared.py
++++ b/src/df_fr_runtime/monthly_declared.py
+@@ -0,0 +1,265 @@
++"""Finite declared monthly portfolio research profile; data only, no script loader.
++Initial supported domain: long/unlevered, explicit cash return, monthly simple tick returns.
++Review digests bind evidence identity, not an assertion of legal/PIT/independent validity.
++Operator-installed reviewed catalog will be the admission boundary; this module is pre-integration.
++"""
++from fractions import Fraction as Q
++from hashlib import sha256
++from pathlib import Path
++import math
++from .contract import canonical,digest,_fields
++from .research_experiment import ResearchExperimentError
++from .portfolio_target import q
++from .source_bound_portfolio import prevmonth
++from .faber_kernel import step
++
++FAMILY="reviewed_declared_monthly_target_research_v1"
++SCOPE="BOUNDED_DECLARED_MONTHLY_RESEARCH_ONLY"
++KERNEL_SHA="8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
++COST_UNIT="BP_PER_GROSS_DRIFT_L1_INCLUDING_CASH"
++RETURN_UNIT="MONTHLY_SIMPLE_TOTAL_RETURN_TICKS_1E4"
++MAX_PERIODS=600
++MAX_SLEEVES=8
++MAX_CANDIDATES=12
++def need(ok,msg):
++    if not ok:raise ResearchExperimentError(msg)
++def hexhash(h):
++    need(type(h) is str and len(h)==64 and all(c in "0123456789abcdef" for c in h),"HASH")
++    return h
++def label(s):
++    need(type(s) is str and 1<=len(s)<=64 and all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-" for c in s),"LABEL")
++    return s
++def pin():
++    p=Path(__file__).with_name("faber_kernel.py")
++    need(p.is_file() and not p.is_symlink() and sha256(p.read_bytes()).hexdigest()==KERNEL_SHA,"KERNEL_PIN")
++def dates(seq):
++    need(type(seq) is list and 1<=len(seq)<=MAX_PERIODS,"MONTH_COUNT")
++    need(all(type(d) is int and 190001<=d<=210012 and 1<=d%100<=12 for d in seq),"MONTH")
++    need(all(prevmonth(d)==p for p,d in zip(seq,seq[1:])),"MONTH_CONTINUITY")
++    return seq
++def source(x):
++    _fields(x,("dataset_id","source_contract_sha256","license_evidence_sha256","review_evidence_sha256","data_mode","sleeves","cash_sleeve","return_unit"),"SOURCE_FIELDS")
++    label(x["dataset_id"])
++    for k in ("source_contract_sha256","license_evidence_sha256","review_evidence_sha256"):hexhash(x[k])
++    need(x["data_mode"] in ("SYNTHETIC_ONLY","EXPOSED_HISTORICAL_REVIEWED"),"SOURCE_MODE")
++    sl=x["sleeves"];need(type(sl) is list and 2<=len(sl)<=MAX_SLEEVES,"SLEEVES")
++    for v in sl:label(v)
++    need(len(set(sl))==len(sl) and x["cash_sleeve"]==sl[-1] and x["return_unit"]==RETURN_UNIT,"SOURCE_UNIT_OR_CASH")
++    return x
++def context(x):
++    _fields(x,("source","development_months","observation_months","fee_bp","primary_fee_bp","cost_unit","initial_state","kernel_sha256","information_clock"),"CONTEXT_FIELDS")
++    source(x["source"]);d=dates(x["development_months"]);o=dates(x["observation_months"])
++    need(d[-1]<o[0],"OBSERVATION_OVERLAP")
++    fee=x["fee_bp"]
++    need(type(fee) is list and 1<=len(fee)<=4 and all(type(v) is int and 0<=v<=1000 for v in fee) and fee==sorted(set(fee)) and type(x["primary_fee_bp"]) is int and x["primary_fee_bp"] in fee,"COST_GRID")
++    need(x["cost_unit"]==COST_UNIT and x["initial_state"]=="RESET_TO_EXPLICIT_CASH_PER_SEGMENT" and x["kernel_sha256"]==KERNEL_SHA and x["information_clock"]=="PRECEDING_MONTH_LABEL_NOT_AVAILABILITY","COST_OR_KERNEL")
++    return x
++def panel(p,ctx,phase):
++    _fields(p,("source_contract_sha256","raw_capture_sha256","availability","months","ticks"),"PANEL_FIELDS")
++    need(p["source_contract_sha256"]==ctx["source"]["source_contract_sha256"],"PANEL_SOURCE")
++    hexhash(p["raw_capture_sha256"])
++    status="SYNTHETIC_LOGICAL_CLOCK_ONLY" if ctx["source"]["data_mode"]=="SYNTHETIC_ONLY" else "EXPOSED_HISTORICAL_FIRST_AVAILABILITY_UNKNOWN"
++    need(p["availability"]==status and p["months"]==ctx[phase+"_months"],"PANEL_CLOCK")
++    ticks=p["ticks"];n=len(ctx["source"]["sleeves"])
++    need(type(ticks) is list and len(ticks)==len(p["months"]) and all(type(r) is list and len(r)==n and all(type(v) is int and -10000<v<=1000000 and v not in (-9999,-99900) for v in r) for r in ticks),"PANEL_RETURNS_OR_CASH")
++    return ticks
++def weights(w):
++    need(type(w) is list,"WEIGHTS");z=list(map(q,w));need(sum(z)==1,"SIMPLEX")
++    return z
++def targets(rows,months,n):
++    # No per-period expressions or source code. Dictionary order is canonical
++    # first occurrence; one prelocked index per month, implicit prior-month label.
++    _fields(rows,("dictionary","indices"),"TARGET_FIELDS")
++    dd=rows["dictionary"];ii=rows["indices"]
++    need(type(dd) is list and 1<=len(dd)<=64 and type(ii) is list and len(ii)==len(months),"TARGET_COUNT")
++    need(all(type(w) is list and len(w)==n for w in dd),"TARGET_DIMENSION")
++    values=[weights(w) for w in dd]
++    need(len({digest(w) for w in dd})==len(dd),"TARGET_DICTIONARY_DUPLICATE")
++    need(all(type(i) is int and 0<=i<len(dd) for i in ii) and list(dict.fromkeys(ii))==list(range(len(dd))),"TARGET_INDEX_ORDER")
++    return [values[i] for i in ii]
++def candidate_id(body,ctx):return digest({"context_sha256":digest(ctx),"candidate":body})
++def candidate(c,ctx,seen):
++    _fields(c,("id","body"),"CANDIDATE_FIELDS")
++    b=c["body"]
++    _fields(b,("mechanism_sha256","role","parent_id","development_targets","observation_targets"),"CANDIDATE_BODY")
++    hexhash(b["mechanism_sha256"])
++    role=b["role"];parent=b["parent_id"]
++    need(role in ("BASELINE","CASH_REFERENCE","CHILD"),"CANDIDATE_ROLE")
++    need((role=="CHILD" and type(parent) is str and parent in seen and seen[parent]["body"]["role"]!="CASH_REFERENCE") or (role!="CHILD" and parent is None),"CANDIDATE_PARENT")
++    n=len(ctx["source"]["sleeves"]);dev=targets(b["development_targets"],ctx["development_months"],n);obs=targets(b["observation_targets"],ctx["observation_months"],n)
++    if role=="CASH_REFERENCE":need(all(w==[Q(0)]*(n-1)+[Q(1)] for w in dev+obs),"CASH_REFERENCE")
++    need(c["id"]==candidate_id(b,ctx) and c["id"] not in seen,"CANDIDATE_ID")
++    return c
++def validate_dev(p):
++    pin()
++    _fields(p,("family","role","research_id","context","panel","candidates","arms","observation_policy"),"DEV_PROFILE_FIELDS")
++    need(p["family"]==FAMILY and p["role"]=="development","DEV_ROLE")
++    label(p["research_id"]);ctx=context(p["context"]);panel(p["panel"],ctx,"development")
++    seq=p["candidates"];need(type(seq) is list and 1<=len(seq)<=MAX_CANDIDATES,"CANDIDATE_COUNT")
++    seen={}
++    for c in seq:candidate(c,ctx,seen);seen[c["id"]]=c
++    arms=p["arms"];need(type(arms) is list and 1<=len(arms)<=4,"ARMS")
++    names=set();offered=set();counts=[]
++    for a in arms:
++        _fields(a,("name","candidate_ids"),"ARM_FIELDS");name=label(a["name"])
++        ids=a["candidate_ids"];need(name not in names and type(ids) is list and len(ids)>0 and len(ids)==len(set(ids)) and all(i in seen for i in ids),"ARM_CANDIDATES")
++        names.add(name);offered.update(ids);counts.append(len(ids))
++    need(offered==set(seen) and len(set(counts))==1,"UNEQUAL_OR_UNOFFERED_BUDGET")
++    policy=p["observation_policy"];_fields(policy,("mode","ids","reference_ids"),"OBSERVATION_POLICY")
++    mode=policy["mode"];ids=policy["ids"];refs=policy["reference_ids"]
++    need(type(ids) is list and len(ids)==len(set(ids)) and all(i in seen for i in ids) and type(refs) is list and len(refs)==len(set(refs)) and all(i in seen for i in refs),"OBSERVATION_IDS")
++    if mode=="PREDECLARED_IDS_NOT_OUTCOME_SELECTION":
++        need(len(ids)>0 and refs==[],"PREDECLARED_SELECTION")
++    elif mode=="PER_ARM_MAX_PRIMARY_NET_LOG_12DP":
++        cash=[i for i,c in seen.items() if c["body"]["role"]=="CASH_REFERENCE"]
++        need(ids==[] and len(cash)==1 and cash[0] in refs and all(cash[0] in a["candidate_ids"] for a in arms),"SELECTION_CASH_REFERENCE")
++    else:raise ResearchExperimentError("SELECTION_MODE")
++    return p
++def lock_from_dev(p,results):
++    validate_dev(p);by={c["id"]:c for c in p["candidates"]};policy=p["observation_policy"];mode=policy["mode"]
++    evidence=[]
++    if mode=="PREDECLARED_IDS_NOT_OUTCOME_SELECTION":ids=list(policy["ids"])
++    else:
++        key=str(p["context"]["primary_fee_bp"]);scores={r["candidate_id"]:round(r["metrics"][key]["net_log"],12) for r in results}
++        need(set(scores)==set(by) and all(type(v) in (int,float) and math.isfinite(v) for v in scores.values()),"DEVELOPMENT_SELECTION_SCORE")
++        picked=[]
++        for a in p["arms"]:
++            ordered=sorted(a["candidate_ids"],key=lambda i:(-scores[i],i));winner=ordered[0];picked.append(winner)
++            evidence.append({"arm":a["name"],"winner_id":winner,"primary_net_log_12dp":scores[winner],"candidate_scores":[{"candidate_id":i,"primary_net_log_12dp":scores[i]} for i in a["candidate_ids"]],"reason":"MAX_PRIMARY_NET_LOG_ROUNDED_12DP_TIE_LOWEST_CANDIDATE_ID"})
++        ids=list(dict.fromkeys(picked+policy["reference_ids"]))
++    return {"research_id":p["research_id"],"context":p["context"],"development_profile_sha256":digest(p),
++    "development_panel_sha256":digest(p["panel"]),"observation_ids":ids,
++    "observation_candidates":[{"id":i,"body":by[i]["body"]} for i in ids],"arms":p["arms"],
++    "selection_mode":mode,"selection_evidence":evidence,"reference_ids":policy["reference_ids"],"independent_financial_evidence":"NOT_ESTABLISHED"}
++def validate_obs(p):
++    pin()
++    _fields(p,("family","role","parent","lock","lock_sha256","panel"),"OBS_PROFILE_FIELDS")
++    need(p["family"]==FAMILY and p["role"]=="observation","OBS_ROLE")
++    par=p["parent"];_fields(par,("task_key","spec_sha256","receipt_sha256","result_sha256","generation"),"PARENT_FIELDS")
++    for k in ("task_key","spec_sha256","receipt_sha256","result_sha256"):hexhash(par[k])
++    need(type(par["generation"]) is int and par["generation"]>=1,"PARENT_GENERATION")
++    lock=p["lock"];_fields(lock,("research_id","context","development_profile_sha256","development_panel_sha256","observation_ids","observation_candidates","arms","selection_mode","selection_evidence","reference_ids","independent_financial_evidence"),"LOCK_FIELDS")
++    label(lock["research_id"]);ctx=context(lock["context"]);hexhash(lock["development_profile_sha256"]);hexhash(lock["development_panel_sha256"])
++    need(p["lock_sha256"]==digest(lock) and lock["selection_mode"] in ("PREDECLARED_IDS_NOT_OUTCOME_SELECTION","PER_ARM_MAX_PRIMARY_NET_LOG_12DP") and lock["independent_financial_evidence"]=="NOT_ESTABLISHED","LOCK_PIN")
++    cs=lock["observation_candidates"];ids=lock["observation_ids"]
++    need(type(cs) is list and 1<=len(cs)<=MAX_CANDIDATES and type(ids) is list and len(set(ids))==len(ids) and ids==[c["id"] for c in cs],"LOCK_CANDIDATES")
++    # Parent lineage itself is checked against committed dev, including parents
++    # not in observation subset; observation task cannot redefine any candidate.
++    for c in cs:
++        _fields(c,("id","body"),"CANDIDATE_FIELDS");need(c["id"]==candidate_id(c["body"],ctx),"OBS_CANDIDATE_PIN")
++        targets(c["body"]["observation_targets"],ctx["observation_months"],len(ctx["source"]["sleeves"]))
++    need(type(lock["arms"]) is list and 1<=len(lock["arms"])<=4 and all(type(a) is dict and set(a)=={"name","candidate_ids"} and type(a["candidate_ids"]) is list for a in lock["arms"]),"OBS_ARM_LOCK")
++    panel(p["panel"],ctx,"observation")
++    return p
++def bind_parent(child,dev,outer_receipt,actual_task_key,actual_spec_sha,actual_generation):
++    """Arithmetic identity check; caller MUST read actual same-DB committed row/claim.
++    This helper alone does not authenticate a row or authorize source use.
++    """
++    validate_obs(child);validate_dev(dev)
++    r=outer_receipt["result"]
++    expected={"task_key":actual_task_key,"spec_sha256":actual_spec_sha,"receipt_sha256":digest(outer_receipt),"result_sha256":digest(r),"generation":actual_generation}
++    need(child["parent"]==expected and outer_receipt["result_sha256"]==expected["result_sha256"],"PARENT_RECEIPT_ID")
++    need(r["status"]=="DEVELOPMENT_RESEARCH_ONLY" and r["lock"]==lock_from_dev(dev,r["results"]) and child["lock"]==r["lock"] and child["lock_sha256"]==r["lock_sha256"],"PARENT_LOCK_ID")
++    return True
++def _exact(rows,ticks,bp):
++    prev=[Q(0)]*(len(rows[0])-1)+[Q(1)];netwealth=Q(1);grosswealth=Q(1);peak=Q(1);dd=Q(0);turn=Q(0);fee=Q(0)
++    for w,rs in zip(rows,ticks):
++        r=[Q(x,10000) for x in rs];g=sum(a*b for a,b in zip(w,r));z=sum(abs(a-b) for a,b in zip(w,prev))
++        f=Q(bp,10000)*z;n=(1-f)*(1+g)-1
++        need(1+n>0,"NONPOSITIVE_NET_WEALTH");netwealth*=1+n;grosswealth*=1+g;peak=max(peak,netwealth);dd=min(dd,netwealth/peak-1);turn+=z;fee+=f
++        prev=[a*(1+b)/(1+g) for a,b in zip(w,r)]
++    return {"net_wealth":float(netwealth),"net_log":math.log(float(netwealth)),"gross_wealth":float(grosswealth),"gross_log":math.log(float(grosswealth)),
++      "max_drawdown":float(dd),"gross_l1":float(turn),"fee_rate_sum":float(fee),"periods":len(rows)}
++def _actual(rows,ticks,bp):
++    prev=[0.]*(len(rows[0])-1)+[1.];netwealth=1.;grosswealth=1.;peak=1.;dd=0.;turn=0.;fee=0.
++    for w,rs in zip(rows,ticks):
++        wf=list(map(float,w));r=[x/10000 for x in rs];g=sum(a*b for a,b in zip(wf,r))
++        n,z,prev=step(wf,prev,r,bp/10000,False)
++        need(1+n>0,"NONPOSITIVE_NET_WEALTH");netwealth*=1+n;grosswealth*=1+g;peak=max(peak,netwealth);dd=min(dd,netwealth/peak-1);turn+=z;fee+=bp*z/10000
++    return {"net_wealth":netwealth,"net_log":math.log(netwealth),"gross_wealth":grosswealth,"gross_log":math.log(grosswealth),"max_drawdown":dd,"gross_l1":turn,"fee_rate_sum":fee,"periods":len(rows)}
++def close(a,b):
++    return type(a) is dict and set(a)==set(b) and all(type(a[k]) in (float,int) and math.isfinite(a[k]) and math.isclose(a[k],v,abs_tol=2e-11,rel_tol=2e-10) for k,v in b.items())
++def expected_profile(p,fn):
++    role=p["role"]
++    if role=="development":
++        validate_dev(p);ctx=p["context"];cs=p["candidates"];lock=None;status="DEVELOPMENT_RESEARCH_ONLY"
++    else:
++        validate_obs(p);lock=p["lock"];ctx=lock["context"];cs=lock["observation_candidates"];status="OBSERVATION_RESEARCH_ONLY"
++    ticks=panel(p["panel"],ctx,role);n=len(ctx["source"]["sleeves"]);results=[];cache={};behavior={}
++    for c in cs:
++        compact=c["body"][role+"_targets"];bid=digest({"context_sha256":digest(ctx),"role":role,"targets":compact})
++        behavior[c["id"]]=bid
++        if bid not in cache:
++            rows=targets(compact,ctx[role+"_months"],n)
++            cache[bid]={str(bp):fn(rows,ticks,bp) for bp in ctx["fee_bp"]}
++        results.append({"candidate_id":c["id"],"behavioral_path_sha256":bid,"metrics":cache[bid]})
++    if role=="development":lock=lock_from_dev(p,results)
++    out={"status":status,"profile_sha256":digest(p),"panel_sha256":digest(p["panel"]),"lock":lock,"lock_sha256":digest(lock),
++      "structural_candidate_count":len(cs),"unique_economic_paths":len(cache),"duplicate_structure_paths":len(cs)-len(cache),"fee_sensitivity_points":len(ctx["fee_bp"]),"economics_evaluations":len(cache)*len(ctx["fee_bp"]),"economic_period_steps":len(cache)*len(ctx["fee_bp"])*len(ticks),
++      "results":results,"formal_qualification":"NOT_EVALUATED","real_orders":0,"independent_financial_evidence":"NOT_ESTABLISHED"}
++    if role=="development":
++        declared={a["name"]:len(a["candidate_ids"]) for a in p["arms"]}
++        unique={a["name"]:len({behavior[i] for i in a["candidate_ids"]}) for a in p["arms"]}
++        out.update(declared_candidate_id_budgets=declared,arm_behavioral_path_counts=unique,arm_behavioral_duplicates={k:declared[k]-unique[k] for k in declared},behavioral_budget_equal=len(set(unique.values()))==1,observation_status="UNKNOWN_UNOBSERVED")
++    else:out.update(parent=p["parent"],observation_status="SCOPED_DESCRIPTIVE_OBSERVED",arm_observation_coverage={a["name"]:{"offered":len(a["candidate_ids"]),"observed":sum(i in lock["observation_ids"] for i in a["candidate_ids"]),"unobserved":sum(i not in lock["observation_ids"] for i in a["candidate_ids"])} for a in lock["arms"]})
++    return out
++def verify(p,r):
++    """Independent Fraction arithmetic on declared paths, not a generator rerun."""
++    try:
++        e=expected_profile(p,_exact)
++        if type(r) is not dict or set(r)!=set(e):return False
++        if any(r[k]!=v for k,v in e.items() if k!="results"):return False
++        if len(r["results"])!=len(e["results"]):return False
++        for a,b in zip(r["results"],e["results"]):
++            if set(a)!=set(b) or a["candidate_id"]!=b["candidate_id"] or a["behavioral_path_sha256"]!=b["behavioral_path_sha256"] or set(a["metrics"])!=set(b["metrics"]):return False
++            if not all(close(a["metrics"][k],v) for k,v in b["metrics"].items()):return False
++        return True
++    except (ValueError,TypeError,KeyError,ArithmeticError,OSError,RecursionError):return False
++def calculate(p):
++    r=expected_profile(p,_actual);need(verify(p,r),"INDEPENDENT_ECONOMIC_CHECK");return r
++
++SCHEMA_DEV="df-fr/reviewed-monthly-declared-development/v0.1"
++SCHEMA_OBS="df-fr/reviewed-monthly-declared-observation/v0.1"
++ADAPTER="reviewed_monthly_declared_target_v1"
++SEED_VERSION="NO_RANDOMNESS_V1"
++BUDGET_VERSION="DECLARED_MONTHLY_DATA_BUDGET_V1"
++def validate(p):
++    try:
++        if type(p) is dict and p.get("role")=="development":return validate_dev(p)
++        if type(p) is dict and p.get("role")=="observation":return validate_obs(p)
++        raise ResearchExperimentError("DECLARED_PROFILE_ROLE")
++    except (KeyError,TypeError,RecursionError,OverflowError) as exc:
++        raise ResearchExperimentError("DECLARED_PROFILE_INVALID") from None
++def metadata(data):
++    validate(data);role=data["role"];ctx=data["context"] if role=="development" else data["lock"]["context"]
++    cs=data["candidates"] if role=="development" else data["lock"]["observation_candidates"]
++    rid=data["research_id"] if role=="development" else data["lock"]["research_id"]
++    raw=canonical(data);paths=len({digest(c["body"][role+"_targets"]) for c in cs})
++    return {"role":role,"research_id":rid,"capture_sha256":sha256(raw).hexdigest(),"capture_bytes":len(raw),"source_contract_sha256":ctx["source"]["source_contract_sha256"],"context_sha256":digest(ctx),"data_mode":ctx["source"]["data_mode"]}, {"candidates":len(cs),"unique_paths":paths,"months":len(ctx[role+"_months"]),"fee_points":len(ctx["fee_bp"]),"economics_evaluations":paths*len(ctx["fee_bp"])}
++def reviewed_profile(p):
++    import re
++    from .contract import LIMIT_BYTES
++    _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"DECLARED_REVIEW_PROFILE_FIELDS")
++    v=p["parameters"];_fields(v,("role","research_id","capture_sha256","capture_bytes","source_contract_sha256","context_sha256","data_mode"),"DECLARED_REVIEW_META_FIELDS")
++    need(v["role"] in ("development","observation") and v["data_mode"] in ("SYNTHETIC_ONLY","EXPOSED_HISTORICAL_REVIEWED"),"DECLARED_REVIEW_ROLE")
++    need(type(v["research_id"]) is str and re.fullmatch(r"[A-Z][A-Z0-9_]{2,29}",v["research_id"]) is not None,"DECLARED_RESEARCH_ID")
++    need(p["experiment_id"]==v["research_id"]+("_DEV" if v["role"]=="development" else "_OBS") and p["family"]==FAMILY and p["scope"]==SCOPE and type(p["seed"]) is int and p["seed"]==0 and p["seed_version"]==SEED_VERSION and p["budget_version"]==BUDGET_VERSION,"DECLARED_REVIEW_ID")
++    for k in ("capture_sha256","source_contract_sha256","context_sha256"):hexhash(v[k])
++    need(type(v["capture_bytes"]) is int and 1<=v["capture_bytes"]<=LIMIT_BYTES,"DECLARED_REVIEW_CAPTURE_LIMIT")
++    b=p["budget"];_fields(b,("candidates","unique_paths","months","fee_points","economics_evaluations"),"DECLARED_REVIEW_BUDGET")
++    need(all(type(b[k]) is int for k in b) and 1<=b["unique_paths"]<=b["candidates"]<=MAX_CANDIDATES and 1<=b["months"]<=MAX_PERIODS and 1<=b["fee_points"]<=4 and b["economics_evaluations"]==b["unique_paths"]*b["fee_points"],"DECLARED_REVIEW_BUDGET")
++    return p
++def match_review(p,data):
++    reviewed_profile(p);m,b=metadata(data)
++    need(m==p["parameters"] and b==p["budget"],"DECLARED_REVIEW_DATA_BINDING")
++def verify_parent_db(db,spec):
++    """Only same task DB; requires actual parent COMPLETED + generation COMMITTED."""
++    child=spec.data()
++    if child["role"]!="observation":return
++    from . import task_store,worker,research_catalog
++    par=child["parent"];ident=child["lock"]["research_id"]+"_DEV"
++    # Derive exact parent identity before recursive load, preventing self/other role cycles.
++    need(par["task_key"]==digest([ident,"B","catalog-"+ident.lower()]),"DECLARED_PARENT_TASK_KEY")
++    old,state,r=task_store._load(db,par["task_key"]);claim=worker._claim(db,par["task_key"])
++    need(type(old) is research_catalog.DataBoundCatalogSpec and old.data()["role"]=="development" and state=="COMPLETED" and r is not None and claim is not None and claim[2]=="COMMITTED","DECLARED_PARENT_NOT_COMMITTED")
++    bind_parent(child,old.data(),r,par["task_key"],old.spec_sha256,claim[0])
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -65,6 +65,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        declared_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema') IN ('df-fr/reviewed-monthly-declared-development/v0.1','df-fr/reviewed-monthly-declared-observation/v0.1')").fetchone()[0]
++        declared_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='BOUNDED_DECLARED_MONTHLY_RESEARCH_ONLY'").fetchone()[0]
+         cultivation_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-cultivation-replay/v0.1'").fetchone()[0]
+         cultivation_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY_ONLY'").fetchone()[0]
+         feedback_child_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-child-spec/v0.1'").fetchone()[0]
+@@ -176,6 +178,13 @@
+         domains['overview'][2]['label']='已提交任务结果'
+         domains['controls'][0]['label']='已领取任务'
+         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
++    if declared_tasks:
++        scope=scope.replace("LOCAL_SYNTHETIC_RUNTIME_READ_MODEL","LOCAL_RESEARCH_RUNTIME_READ_MODEL",1)
++        scope += "_PLUS_DECLARED_MONTHLY_RESEARCH"
++        domains["overview"][2]["label"]="Submitted research task results"
++        domains["controls"][0]["label"]="Claimed tasks"
++        domains["overview"][0]["value"]="BOUNDED_DECLARED_MONTHLY_RESEARCH_ONLY"
++        domains["research"].append(row("declared-monthly-research-receipts","Declared monthly research receipts",declared_receipts,"tasks","items"))
+     if cultivation_tasks:
+         scope += "_PLUS_SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY"
+         domains["overview"][0]["value"]="SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY_ONLY"
+@@ -224,8 +233,8 @@
+         scope += "_PLUS_SEALED_SYNTHETIC_TYPED_PRESSURE_RANK_BATCH"
+         domains["overview"][0]["value"]="SEALED_SYNTHETIC_PRESSURE_RANK_16_SLOT_RESEARCH_ONLY"
+         domains["research"].append(row("typed-pressure-rank-batch-receipts","固定批次合成候选筛选凭证",typed_batch_receipts,"tasks","项"))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks+typed_tasks+typed_batch_tasks+cultivation_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks,typed_tasks,typed_batch_tasks,cultivation_tasks))>1:
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks+typed_tasks+typed_batch_tasks+cultivation_tasks+declared_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks,typed_tasks,typed_batch_tasks,cultivation_tasks,declared_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status
+--- a/src/df_fr_runtime/research_catalog.py
++++ b/src/df_fr_runtime/research_catalog.py
+@@ -40,14 +40,20 @@
+ from . import catalog_feedback_child_protocol as FC
+ FC_PINS={'catalog_feedback_child_binding.py': '193c58861e12fee4531ecf66611b30a5063b9a11d91003d81c22475fd5e0e1c1', 'catalog_feedback_child_contract.py': 'ee8e0ad116113fa2dc8014113673bb8f767014969eb59ed26dde357bb51b3786', 'catalog_feedback_child_protocol.py': '0fb876b28530c0d6f08d39c496a5f5fa16df14ff691a98d10d1e94c1c04d720c', 'catalog_feedback_child_family.py': '8a48f067dae68c622e81f33037a374a8a61880f9d06b28baad8bc4e9351b9696', 'feedback_continuation.py': '6f8540a31cddafa049d56ee110671c826f920915919283d244ef1b8224952483', 'verify_panel_consistency.py': '2d20f639043fc431f2f1e8ee6e87a04c44cbe1bae68280500ffa60b38e21e236', 'catalog_feedback_protocol.py': '5e146ec841d7b3015c43840a5b21a712bfa9e04767af3e1343d888c47645dea7', 'catalog_feedback_family.py': 'ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd', 'catalog_feedback_contract.py': 'ad3791ab84461222f3bfea96e4783b51e2e29c25e4a8ff94c263d7e80916bc8b'}
+ FC_IMPLEMENTATION_SHA="c9f748c849b69125c489a8a49d684da9623b580503546eab0a3ca6587ca1ca49"
++from . import monthly_declared as M
++DECLARED_PINS={'monthly_declared.py': '72b784a2011b2950f07e70aae14883ce9b3e7ad880d89185e8f9524b9866f877', 'faber_kernel.py': '8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697', 'portfolio_target.py': 'f573168fa07d6c84f3dc3c7fc857510a81f295677744cab98d3ff7a83c0f3c71', 'source_bound_portfolio.py': 'b5d01d2d572d49772a68f96d271666f5f42a59ee889b1a8f1992f3e8287edc57'}
++DECLARED_IMPLEMENTATION_SHA="7343f2de5d8e83bd694649a2ee467f02f373680c39400bd81275a4b9a1fb3120"
+ MAX_CATALOG_BYTES=16384
+ class ResearchCatalogError(ValueError):pass
+ def need(ok,reason):
+     if not ok:raise ResearchCatalogError(reason)
+ def verify_family(family=FAMILY):
+     root=Path(__file__).resolve().parent
+-    need(family in (FAMILY,MINI_FAMILY,FB.FAMILY,FC.FAMILY),"CATALOG_FAMILY_OR_SCOPE")
+-    if family==MINI_FAMILY:
++    need(family in (FAMILY,MINI_FAMILY,FB.FAMILY,FC.FAMILY,M.FAMILY),"CATALOG_FAMILY_OR_SCOPE")
++    if family==M.FAMILY:
++        need(digest(DECLARED_PINS)==DECLARED_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
++        pins=DECLARED_PINS
++    elif family==MINI_FAMILY:
+         need(digest(MINI_PINS)==MINI_IMPLEMENTATION_SHA,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+         pins=MINI_PINS
+     elif family==FB.FAMILY:
+@@ -62,6 +68,7 @@
+         need(len(raw)<=65536 and sha256(raw).hexdigest()==pin,"CATALOG_BUILTIN_IMPLEMENTATION_PIN")
+ 
+ def profile(p):
++    if type(p) is dict and p.get("family")==M.FAMILY:return M.reviewed_profile(p)
+     if type(p) is dict and p.get("family")==FC.FAMILY:
+         _fields(p,("experiment_id","family","scope","seed","seed_version","budget_version","budget","parameters"),"CATALOG_PROFILE_FIELDS")
+         need(p["experiment_id"]==FC.EXPERIMENT and p["scope"]==FC.SCOPE and type(p["seed"]) is int and p["seed"]==FC.SEED
+@@ -168,6 +175,41 @@
+                 "catalog_release":self.catalog_release,"profile_sha256":self.profile_sha256,
+                 "scientific_result":False}
+ 
++@dataclass(frozen=True)
++class DataBoundCatalogSpec(CatalogSpec):
++    data_bytes:bytes
++    def data(self):return json.loads(self.data_bytes)
++    @property
++    def source_sha256(self):return self.captured_profile()["parameters"]["source_contract_sha256"]
++    @property
++    def market_id(self):return "REFERENCE.DECLARED_MONTHLY.DATA_BOUND_RESEARCH_ONLY"
++    def plan(self):
++        p=self.captured_profile();return {**ExperimentSpec.plan(self),
++          "schema":"df-fr/reviewed-monthly-declared-plan/v0.1","scope":M.SCOPE,"adapter":M.ADAPTER,
++          "catalog_sha256":self.catalog_sha256,"catalog_release":self.catalog_release,"profile_sha256":self.profile_sha256,
++          "family":M.FAMILY,"role":p["parameters"]["role"],"source_sha256":self.source_sha256,"capture_sha256":p["parameters"]["capture_sha256"],"context_sha256":p["parameters"]["context_sha256"],
++          "data_mode":p["parameters"]["data_mode"],"source_review_digests_not_legal_proof":True,"first_availability":"UNKNOWN" if p["parameters"]["data_mode"]=="EXPOSED_HISTORICAL_REVIEWED" else "SYNTHETIC_LOGICAL_CLOCK_ONLY",
++          "historical_data_access":p["parameters"]["data_mode"]=="EXPOSED_HISTORICAL_REVIEWED",
++          "independent_financial_evidence":"NOT_ESTABLISHED","decision_eligible":False,"real_execution_authorized":False}
++
++def data_obj_for(m,p,data):
++    from .contract import LIMIT_BYTES
++    M.match_review(p,data);verify_family(M.FAMILY)
++    v=p["parameters"];o={"schema":M.SCHEMA_DEV if v["role"]=="development" else M.SCHEMA_OBS,
++      "experiment_id":p["experiment_id"],"run_id":"catalog-"+p["experiment_id"].lower(),"branch":"B",
++      "scope":M.SCOPE,"adapter":M.ADAPTER,"protocol_sha256":digest(p),"implementation_sha256":DECLARED_IMPLEMENTATION_SHA,
++      "seed":0,"seed_version":M.SEED_VERSION,"budget_version":M.BUDGET_VERSION,"budget_sha256":digest(p["budget"]),
++      "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m,"data":data}
++    need(len(canonical(o))<=LIMIT_BYTES,"DECLARED_CAPTURE_ENVELOPE_LIMIT")
++    return o
++
++def parse_data(o):
++    m=manifest(o["manifest"]);p=find(m,o["experiment_id"]);need(p["family"]==M.FAMILY,"DECLARED_FAMILY")
++    need(canonical(o)==canonical(data_obj_for(m,p,o["data"])),"DECLARED_CAPTURE_SPEC_MISMATCH")
++    return DataBoundCatalogSpec(o["experiment_id"],o["run_id"],"B",o["protocol_sha256"],o["implementation_sha256"],
++      o["seed"],o["seed_version"],o["budget_version"],o["budget_sha256"],digest(o),o["catalog_sha256"],
++      o["catalog_release"],o["profile_sha256"],canonical(m),canonical(o["data"]))
++
+ def find(m,ident):
+     for p in m["profiles"]:
+         if p["experiment_id"]==ident:return p
+@@ -182,6 +224,7 @@
+         "catalog_sha256":digest(m),"catalog_release":m["release"],"profile_sha256":digest(p),"manifest":m}
+ 
+ def parse_obj(o):
++    if type(o) is dict and o.get("schema") in (M.SCHEMA_DEV,M.SCHEMA_OBS):return parse_data(o)
+     _fields(o,("schema","experiment_id","run_id","branch","scope","adapter","protocol_sha256","implementation_sha256","seed",
+        "seed_version","budget_version","budget_sha256","catalog_sha256","catalog_release","profile_sha256","manifest"),"CATALOG_SPEC_FIELDS")
+     m=manifest(o["manifest"]);p=find(m,o["experiment_id"])
+@@ -195,9 +238,18 @@
+       "profiles":[{"experiment_id":p["experiment_id"],"profile_sha256":digest(p),"family":p["family"],"budget":p["budget"]} for p in m["profiles"]],
+       "esa_granted":False,"real_orders":0,"scientific_computation":False}
+ 
+-def freeze(ident,catalog_sha,profile_sha):
++def freeze(ident,catalog_sha,profile_sha,data_raw=None):
+     checked_hash(profile_sha);m=installed(catalog_sha);p=find(m,ident)
+     need(digest(p)==profile_sha,"CATALOG_PROFILE_PIN_MISMATCH")
++    if p["family"]==M.FAMILY:
++        from .contract import LIMIT_BYTES
++        v=p["parameters"]
++        need(type(data_raw) is bytes and len(data_raw)<=LIMIT_BYTES and len(data_raw)==v["capture_bytes"] and sha256(data_raw).hexdigest()==v["capture_sha256"],"DECLARED_PRIVATE_CAPTURE_PIN")
++        try:data=json.loads(data_raw,object_pairs_hook=_pairs,parse_constant=lambda _: (_ for _ in ()).throw(ValueError("NONFINITE")))
++        except (ValueError,TypeError,UnicodeError,RecursionError):raise ResearchCatalogError("DECLARED_PRIVATE_CAPTURE_JSON") from None
++        need(data_raw==canonical(data),"DECLARED_PRIVATE_CAPTURE_CANONICAL")
++        o=data_obj_for(m,p,data);parse_obj(o);return canonical(o)
++    need(data_raw is None,"UNEXPECTED_PRIVATE_CAPTURE")
+     o=obj_for(m,p);parse_obj(o);return canonical(o)
+ 
+ def same_profile(a,b):
+@@ -206,17 +258,24 @@
+         b.experiment_id,b.run_id,b.profile_sha256,b.implementation_sha256,b.budget_sha256)
+ 
+ def wrap(spec,result):
++    if type(spec) is DataBoundCatalogSpec:
++        return {"status":"COMPLETED_DECLARED_MONTHLY_RESEARCH_ONLY",**spec.plan(),"result":result,"result_sha256":digest(result)}
+     status="COMPLETED_FIXED_CATALOG_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK" if spec.captured_profile()["family"]==FC.FAMILY else "COMPLETED_FIXED_CATALOG_MATURE_FEEDBACK_ENGINEERING_CHECK" if spec.captured_profile()["family"]==FB.FAMILY else "COMPLETED_FIXED_CATALOG_SCALE_FAMILY_ENGINEERING_CHECK" if spec.captured_profile()["family"]==MINI_FAMILY else "COMPLETED_FIXED_CATALOG_CONTRACT_FIXTURE"
+     return {"status":status,**spec.plan(),"result":result,"result_sha256":digest(result)}
+ 
+ def validate_captured(spec):
+     m=manifest(json.loads(spec.manifest_bytes));p=find(m,spec.experiment_id)
++    if type(spec) is DataBoundCatalogSpec:
++        need(spec==parse_data(data_obj_for(m,p,spec.data())),"DECLARED_CAPTURE_MISMATCH")
++        return p
+     need(spec==parse_obj(obj_for(m,p)),"CATALOG_CAPTURE_MISMATCH")
+     verify_family(p["family"]);return p
+ 
+ def run(spec):
+     # Compute only the bounded built-in family; data cannot choose a module.
+     p=validate_captured(spec)
++    if type(spec) is DataBoundCatalogSpec:
++        result=M.calculate(spec.data());return wrap(spec,result)
+     if p["family"]==FC.FAMILY:
+         try:actual=version("numpy")
+         except PackageNotFoundError:raise ResearchCatalogError("NUMPY_NOT_INSTALLED") from None
+@@ -252,6 +311,8 @@
+ def verified_receipt(spec,receipt):
+     try:
+         p=validate_captured(spec)
++        if type(spec) is DataBoundCatalogSpec:
++            result=receipt["result"];return M.verify(spec.data(),result) and canonical(receipt)==canonical(wrap(spec,result))
+         if p["family"]==FC.FAMILY:
+             from .catalog_feedback_child_contract import validate_result
+             result=receipt["result"]
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -28,6 +28,8 @@
+ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
+ 
+ def kind(spec):
++    from .research_catalog import DataBoundCatalogSpec
++    if type(spec) is DataBoundCatalogSpec:return "DECLARED_MONTHLY_"+spec.data()["role"].upper()+"_RESEARCH_ONLY"
+     from .cultivation_replay import CultivationReplaySpec,SCOPE as CULTIVATION_SCOPE
+     if type(spec) is CultivationReplaySpec:return CULTIVATION_SCOPE
+     from .source_bound_portfolio import SourceBoundPortfolioSpec,SCOPE as SOURCE_BOUND_SCOPE
+@@ -123,6 +125,12 @@
+ def summary(spec,receipt):
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
++    from .research_catalog import DataBoundCatalogSpec
++    if type(spec) is DataBoundCatalogSpec:
++        ans=take(r,("status","profile_sha256","panel_sha256","lock_sha256","structural_candidate_count","unique_economic_paths","duplicate_structure_paths","fee_sensitivity_points","economics_evaluations","economic_period_steps","observation_status","formal_qualification","independent_financial_evidence"))
++        for k in ("declared_candidate_id_budgets","arm_behavioral_path_counts","arm_behavioral_duplicates","behavioral_budget_equal","arm_observation_coverage"):
++            if k in r:ans[k]=r[k]
++        return ans
+     from .cultivation_replay import CultivationReplaySpec
+     if type(spec) is CultivationReplaySpec:
+         f=r["fixture_result"]
+@@ -208,6 +216,9 @@
+             info[k]=p[k]
+     elif classification=="FIXED_EXPOSED_REFERENCE_DONOR_PANEL_RESEARCH_ONLY":
+         info["limits"]+=["fixed exposed-reference donor panel contract; captured aggregates only, no raw data, no independent OOS or executable evidence; this classification does not authenticate the panel"]
++    elif classification.startswith("DECLARED_MONTHLY_"):
++        for k in ("data_mode","role","capture_sha256","context_sha256","source_sha256","first_availability","independent_financial_evidence"):info[k]=p[k]
++        info["limits"]+=["reviewed capture identity only, source license digests not legal proof; preceding month labels not actual availability; explicit cash and cost; bounded Fraction verification, not market acquisition or qualification"]
+     elif classification=="EXPOSED_HISTORICAL_ARCHIVED_AGGREGATES":
+         info["limits"]+=["previously exposed historical description; not independent OOS; historical first availability UNKNOWN"]
+     elif classification.endswith("ENGINEERING_ONLY") or classification.endswith("FIXTURE_ONLY"):
+--- a/src/df_fr_runtime/task_store.py
++++ b/src/df_fr_runtime/task_store.py
+@@ -99,6 +99,10 @@
+         verify_family(FEEDBACK_CHILD_FAMILY)
+         from .catalog_feedback_child_binding import verify_parent
+         verify_parent(db,spec)
++    from .research_catalog import DataBoundCatalogSpec
++    if type(spec) is DataBoundCatalogSpec:
++        from .monthly_declared import verify_parent_db
++        verify_parent_db(db,spec)
+     r = db.execute('SELECT result,result_sha FROM receipts WHERE task_key=?',(key,)).fetchone()
+     if state == 'PENDING' and r is not None or state == 'COMPLETED' and r is None:
+         raise TaskError('TASK_RECEIPT_CONFLICT')
+@@ -144,6 +148,10 @@
+             verify_family(FEEDBACK_CHILD_FAMILY)
+             from .catalog_feedback_child_binding import verify_parent
+             verify_parent(db,spec)
++        from .research_catalog import DataBoundCatalogSpec
++        if type(spec) is DataBoundCatalogSpec:
++            from .monthly_declared import verify_parent_db
++            verify_parent_db(db,spec)
+         if db.execute('SELECT 1 FROM tasks WHERE task_key=?',(key,)).fetchone() is not None:
+             old,state,_=_load(db,key)
+             if old.spec_sha256!=spec.spec_sha256:

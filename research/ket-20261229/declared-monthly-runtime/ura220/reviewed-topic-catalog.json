@@ -1,0 +1,1448 @@
+{
+  "base_delivery_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "reviewed_manifests": {
+    "0620ce91229f7b953ea4e240e2a4c6086b8b4b0828e697268e62a3ea388b8b74": [
+      "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+      "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+      "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+      "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+      "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+      "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+      "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
+      "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+      "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+      "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+      "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
+      "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+      "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+      "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+      "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+      "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+      "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl"
+    ],
+    "4f11d1e9a088ce813344ba4be829a91e5f6a551774bd6d6b3229a135b22a7e28": [
+      "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+      "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+      "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+      "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+      "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+      "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+      "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl"
+    ],
+    "b4e9dc87a2788ef003a315baaf06b222c2875b983d7d641be8869da07d27db30": [
+      "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+      "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+      "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+      "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl"
+    ],
+    "4e98b82ac9cae284c38d711fdfe2303a04ef57a8c2f542ae9de554cafe3ab9ab": [
+      "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+      "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+      "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+      "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+      "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+      "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+      "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
+      "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+      "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+      "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+      "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
+      "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+      "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+      "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+      "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+      "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+      "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+      "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl",
+      "experiments/ebr-binance-seven-spot-r1-20261228/asset-delta.jsonl",
+      "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
+      "experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-moreira-muir-overlay-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-mm-fixed-family-envelope-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-dgu-ff21-time-transfer-20261228/asset-delta.jsonl",
+      "experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-faber-industry10-rotation-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-faber-industry10-hold5-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-grobys-kolari-industry48-20261228/asset-delta.jsonl",
+      "experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
+      "experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
+      "experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-za-industry48-data-hold-20261228/asset-delta.jsonl",
+      "experiments/inverse-r17-exante-information-value-20261228/asset-delta.jsonl",
+      "experiments/inverse-r18-structure-convergence-20261228/asset-delta.jsonl",
+      "experiments/inverse-r19-factor-matched-20261228/asset-delta.jsonl",
+      "experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl",
+      "experiments/rca-final-representability-20261228/asset-delta.jsonl",
+      "experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl",
+      "experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl",
+      "experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl",
+      "experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl",
+      "experiments/rca-f01-source-bound-worker-20261228/asset-delta.jsonl",
+      "experiments/fusion-f03-exus-contextual-transfer-20261228/asset-delta.jsonl",
+      "experiments/fusion-f05-long-reversal-risk-20261228/asset-delta.jsonl",
+      "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
+      "experiments/fusion-f07-fx-carry-universe-20261228/asset-delta.jsonl"
+    ],
+    "e00b85f2f532c4b46f681d42339d33734055190606aa61ac529d07ff41322862": [
+      "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+      "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+      "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+      "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+      "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+      "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+      "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+      "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+      "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+      "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+      "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+      "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+      "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+      "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
+      "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+      "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+      "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+      "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
+      "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+      "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+      "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+      "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+      "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+      "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+      "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl",
+      "experiments/ebr-binance-seven-spot-r1-20261228/asset-delta.jsonl",
+      "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
+      "experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+      "experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-moreira-muir-overlay-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-mm-fixed-family-envelope-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-dgu-ff21-time-transfer-20261228/asset-delta.jsonl",
+      "experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-faber-industry10-rotation-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-faber-industry10-hold5-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-grobys-kolari-industry48-20261228/asset-delta.jsonl",
+      "experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
+      "experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
+      "experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl",
+      "experiments/ebr-r-za-industry48-data-hold-20261228/asset-delta.jsonl",
+      "experiments/inverse-r17-exante-information-value-20261228/asset-delta.jsonl",
+      "experiments/inverse-r18-structure-convergence-20261228/asset-delta.jsonl",
+      "experiments/inverse-r19-factor-matched-20261228/asset-delta.jsonl",
+      "experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl",
+      "experiments/rca-final-representability-20261228/asset-delta.jsonl",
+      "experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl",
+      "experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl",
+      "experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl",
+      "experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl",
+      "experiments/rca-f01-source-bound-worker-20261228/asset-delta.jsonl",
+      "experiments/fusion-f03-exus-contextual-transfer-20261228/asset-delta.jsonl",
+      "experiments/fusion-f05-long-reversal-risk-20261228/asset-delta.jsonl",
+      "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
+      "experiments/fusion-f07-fx-carry-universe-20261228/asset-delta.jsonl",
+      "experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl"
+    ]
+  },
+  "schema": "DF_FR_URA_REVIEWED_TOPIC_CATALOG_V1",
+  "scope": "RESEARCH_ONLY_NOT_EXPERIMENT_POOL",
+  "topics": {
+    "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "72ac7b4f97ad8ecd3982745d4e711a1588983c1b106b9601e57ccda05807840a",
+      "asset_id": "URA-EBR-AEMO-VIC1-LAGGED-DEMAND-20261228-1",
+      "experiment_id": "EBR-AEMO-VIC1-2024-PRICE-DEMAND",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
+        "asset_sha256": "57d309c98d340d768f5491a12dce7c6d7715281a146491c759c9da45a3ffe85e",
+        "evidence_file": "experiments/ebr-aemo-vic1-lagged-demand-20261228/evidence-delta.json",
+        "evidence_sha256": "25f1f5c154597fbc639285d05143b908eab69741fb2b464a5975d459930ad2d5",
+        "result_commit": "b2369436d29d5206602d7329575dfd38d0143469"
+      },
+      "parent_assets": [
+        "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+        "URA-EBR13-DMO-ADWIN-RISK-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/aemo-vic1-supply-demand-price/actual-aggregate.json",
+      "result_ref": "git:blob:e21c625db90b4f894b1912b28447671e8cacb7cc",
+      "result_sha256": "ef6f30f639d30ad47e187a185b73cc75bf25051de10ae182a261ed3e7c286020"
+    },
+    "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "1ef3e063ecc956b109f7ff4b716f17e61213b14985b924aa310173dde6d7f71b",
+      "asset_id": "URA-EBR-EXTERNAL-COMPONENT-CONTRACTS-20261228-1",
+      "experiment_id": "EBR02/06",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
+        "asset_sha256": "e4a14efd7da083adcab2bfba50908df2885886018bf24dbaaaab1293b57879de",
+        "evidence_file": "experiments/ebr-external-component-contracts-20261228/evidence-delta.json",
+        "evidence_sha256": "ccce588d8c598576ab14cd6d46150c299bd53c77c04950fddc679e8df70001c6",
+        "result_commit": "7e7aaff0ead1393169096f10cee48343f78f6887"
+      },
+      "parent_assets": [
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/qlib-098-ast-scoped-trial/actual.json",
+      "result_ref": "git:blob:cc6097451ad8ad97af3aa2e0a7b2066ba050423c",
+      "result_sha256": "1a6759cea78f864269ab67c67ab7161b04ea7e05ab0be9f9f66b410609c5929c"
+    },
+    "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "073a7f2c69b01a0ca09ff5fd67403a1430e4c32901a4e0fdfa5466ce529780b3",
+      "asset_id": "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+      "experiment_id": "EBR-NPORT-2021-FUND-FLOW",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
+        "asset_sha256": "da11a5078908ce1419806d4f6af29c552a8c6ba15573a2756f7685c2ac2e48e1",
+        "evidence_file": "experiments/ebr-nport-fund-flow-2021-20261228/evidence-delta.json",
+        "evidence_sha256": "9f662dcc5e2d8d8f238d0ab380628af35b2ae5864ff9ed55fa8e20819c674952",
+        "result_commit": "be170128c641d7121bdf6d702a6806915c0c49c4"
+      },
+      "parent_assets": [
+        "URA-EBR03-FF-VINTAGE-20261228-1",
+        "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2021/actual-aggregate.json",
+      "result_ref": "git:blob:e96884a2bb5ad6f7009e13280f0cde77e6a25c5e",
+      "result_sha256": "c9cdf558da372e2731c4ce3736a1748615985184c8d8c2eca57e790eb73ed1fa"
+    },
+    "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "fcf30c183d600121689d33f1e144e0e75774169702ecf8f62b13860dd1338426",
+      "asset_id": "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1",
+      "experiment_id": "EBR-NPORT-2023-FUND-FLOW-REPLICATION",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
+        "asset_sha256": "ab201c1bef019de7aea353ad7cb5e2705faf822a8e079e5eafa98f0805f4c886",
+        "evidence_file": "experiments/ebr-nport-fund-flow-2023-replication-20261228/evidence-delta.json",
+        "evidence_sha256": "c55ff1b9aadd03c75e28b3bec98fc7f77f5f8a0ee1c01b77d7110577b9b5b53b",
+        "result_commit": "236964492246b57047bf39beccac50074d97c648"
+      },
+      "parent_assets": [
+        "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/nport-fund-flow-source/flow-cohort-2023/actual-aggregate.json",
+      "result_ref": "git:blob:5d43cfa390c729c3cde231bdaad5cd6af4c39988",
+      "result_sha256": "d6eafb4135b0f999074bf9e00d683e263a9c6e53e30afb5f7a54904740a12a7f"
+    },
+    "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "b19118ba43fa05056c3f335d1142e70de9ed6ab7119d4196a7c6c799be433790",
+      "asset_id": "URA-EBR00-HISTORICAL-TRANSFER-20261228-1",
+      "experiment_id": "EBR00",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
+        "asset_sha256": "920e1535517f8bf84b15d216445a069293d2a621a8d9bfa6de37427306017e63",
+        "evidence_file": "experiments/ebr00-historical-transfer-20261228/evidence-delta.json",
+        "evidence_sha256": "9aa40bb21f219edcdca10d1177a76e8389fdfc9671269194be7185dc334b6606",
+        "result_commit": "27fc2add4e04f1173b0ab0b126882bf859fe87d3"
+      },
+      "parent_assets": [
+        "URA-R12-1",
+        "URA-ER07-1"
+      ],
+      "result_path": "research/ebr-20261228/EBR00-HISTORICAL-COVERAGE-AND-BLIND-SPOTS.md",
+      "result_ref": "git:blob:d3d3aa9041a22faa711f649b6ea38a05db404fc9",
+      "result_sha256": "9950379f6db74847da95de7a72be3186a7a0ddc6290e9deb9cdcf10955b15308"
+    },
+    "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "c8f794d837a0a9f63d369e3f41e703f09ad27f3ad94d5906ee9bf3b85f1a5ac7",
+      "asset_id": "URA-EBR01-JOINT-FACTOR-MECHANISM-20261228-1",
+      "experiment_id": "EBR01",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
+        "asset_sha256": "cb58c723321c8e616724ed665d4707693ed4ce5a99e13c344b1871c52657be63",
+        "evidence_file": "experiments/ebr01-joint-factor-mechanism-20261228/evidence-delta.json",
+        "evidence_sha256": "f8a38e905fb0f7bf0a87ce5c02a4b43c60743c5f4284063ad820aba39b42b1b7",
+        "result_commit": "60090ae38851292fceff040060708da3e75461ec"
+      },
+      "parent_assets": [
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr01-joint-factor-mechanism/result.json",
+      "result_ref": "git:blob:17a737dc328636345a24dce3facddebf54d5ee11",
+      "result_sha256": "594411420214d88b95bf245371eaca7b83e595192d2c2877f41d337955aae94b"
+    },
+    "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "a35e8808d5497e42b82415ada702febf855e4db7158ec9c5c524aad39c96a143",
+      "asset_id": "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+      "experiment_id": "EBR03",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+        "asset_sha256": "8c18aa013b035530d13f31a70f1aa5e71dea258a2f4b3db8e8e4f9f588541fb3",
+        "evidence_file": "experiments/ebr03-fed2021-aggregate-20261228/evidence-delta.json",
+        "evidence_sha256": "5a225c5f9d28151044c5ffe348031076e1c2299892e3952f8046e64d7bc1412d",
+        "result_commit": "60090ae38851292fceff040060708da3e75461ec"
+      },
+      "parent_assets": [
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr03-osap-fed2021/actual-summary.json",
+      "result_ref": "git:blob:b5ef0fbfce9caddbecb23713be551adba9605fd4",
+      "result_sha256": "fe053aeda82c494404507aee6403cd08a9352c9148dbcdd786070315738c3d1b"
+    },
+    "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "15b04be8918bd78af81d96175246dc0c90a5f5ba559d3de95e2d7aba6528bbf7",
+      "asset_id": "URA-EBR03-FF-VINTAGE-20261228-1",
+      "experiment_id": "EBR03",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
+        "asset_sha256": "810909770e59c3f5804b1f9514750090758cc98701dfeef209d196823ac2d1bb",
+        "evidence_file": "experiments/ebr03-ff-vintage-20261228/evidence-delta.json",
+        "evidence_sha256": "b611fdae64de63a67a7eed5c7516de8e72636265da8cf6dc4a046d191b5c3ac0",
+        "result_commit": "39e79e98f1423d332699a77d2fdbee8295b22eec"
+      },
+      "parent_assets": [
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr03-fama-french-vintage/actual-summary.json",
+      "result_ref": "git:blob:b96c6fad57aae23c3ace4cc47fb362d9d2d4db12",
+      "result_sha256": "e9bd3e4c798ef14099781faaea082fb3ebe19b4acbdec576d54376df6cba1d9f"
+    },
+    "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "d51661173bd1b22b4f297ed3bc125834d95017dee8ac49fd2066dbc02b3fdf08",
+      "asset_id": "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+      "experiment_id": "EBR05-REAL-EXPOSED-STATE-ROUTING",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
+        "asset_sha256": "9c0a0a58512b4bea98377b54751bcafb066eb8c9f290b3921a58ef41ffdd3d52",
+        "evidence_file": "experiments/ebr05-persistent-state-routing-20261228/evidence-delta.json",
+        "evidence_sha256": "54e7bc4e8b49d2c49d09e36b1c1d80992c3bb4144090e463c63ca3c843a30172",
+        "result_commit": "e876a64773061024e777ac963b613c2c7fc0f538"
+      },
+      "parent_assets": [
+        "URA-EBR03-FF-VINTAGE-20261228-1",
+        "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+        "URA-EBR06-HMA-CADENCE-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr05-market-state-routing/worker-integration/actual-worker-aggregate.json",
+      "result_ref": "git:blob:aefd3430199a2722384bddfe8983f51b1d0910ef",
+      "result_sha256": "311d211a7dc5a80396196420255827154e0ec216d341ecd2b16b11457bb010b2"
+    },
+    "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "926a08b5affa676af252758f4d788541b356cba4eac32b8bbc432c19e6c0af85",
+      "asset_id": "URA-EBR06-HMA-CADENCE-20261228-1",
+      "experiment_id": "EBR06/HMA",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
+        "asset_sha256": "a7226b3888e40fc83819b2c885ecc491dfd524f43d5f99c4906a66530cbe2e09",
+        "evidence_file": "experiments/ebr06-hma-cadence-20261228/evidence-delta.json",
+        "evidence_sha256": "0beb3374316f4c94181adbf22e7eb1b736808d27946962e7377bf7c505ce59d9",
+        "result_commit": "567fba57faa36d3c61ac0c6d7235d68169a87261"
+      },
+      "parent_assets": [
+        "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+        "URA-HMA-HORIZON-COST-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/ebr06-fed2021-cadence/result.json",
+      "result_ref": "git:blob:517bcddb30884cd2def62686d157aca23ec37a34",
+      "result_sha256": "e37a669766985de6e0a691e82da7ffa322c1c1422c985f04e3f4454a81433277"
+    },
+    "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "bb622b2769766295ec9c3a746d3daccb5de875400d1a734b6154781122a3c723",
+      "asset_id": "URA-EBR07-DMO-DURATION-GENERATION-20261228-1",
+      "experiment_id": "EBR07-04-DMO-WEEKLY-DURATION",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+        "asset_sha256": "ba9466073ddf0ff0d0aebbed8a019b039a662003e25cc68a4e2cf4f23badb134",
+        "evidence_file": "experiments/ebr07-dmo-duration-generation-20261228/evidence-delta.json",
+        "evidence_sha256": "2d2cff3abeb19e1b1b45cdbf8ecbac60026763d556d0d7253ad466c2058f71cb",
+        "result_commit": "a58e99381ecf0808f81b30a69da6d60e38d2e046"
+      },
+      "parent_assets": [
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+        "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+        "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+        "URA-EBR13-DMO-ADWIN-RISK-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr07-dmo-weekly-duration-generation/actual-aggregate.json",
+      "result_ref": "git:blob:56af7fbc9520aa2bc53ed7d582494208f8491f83",
+      "result_sha256": "ac1bda0149f0d765f31b0f8dc6596055ee3d8cd40597272e4f1e6b3f11886408"
+    },
+    "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "a234c98a7bd8d5b9c1f61833e944c03d6ba11af078835556b3e084c0c5768b61",
+      "asset_id": "URA-EBR09-SEC-PUBLISHED-COST-20261228-1",
+      "experiment_id": "EBR09/HMA04",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
+        "asset_sha256": "5bc0f777a862c80554c7ac51f8485c82c4ed20166abd39368d6e5824ff942968",
+        "evidence_file": "experiments/ebr09-sec-published-summary-20261228/evidence-delta.json",
+        "evidence_sha256": "74fdf9c1f4a9911e496d6c495a115f21b3f60f6907968ae8d970807c9d37e4a3",
+        "result_commit": "e9e854b4a92951aebec518023a77d58f7a84de18"
+      },
+      "parent_assets": [
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr09-sec-published-summary/actual.json",
+      "result_ref": "git:blob:fcde09ae211d5ad6a97b0e50226576b23baf35ca",
+      "result_sha256": "ea585ddca00f766983ff18fef3bfc0b2137764905a23432da4d34d19c28e2a01"
+    },
+    "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "bd668fb126477768a358822a7d0d5e1babc1ea80fac75cdfdcef7926c335e7c6",
+      "asset_id": "URA-EBR11-HMA07-SELECTION-20261228-1",
+      "experiment_id": "EBR11/HMA07",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
+        "asset_sha256": "6dd4df809e7f0689024175e06acde5505238a38c8b499056a90b160c2e2af0e1",
+        "evidence_file": "experiments/ebr11-hma-selection-20261228/evidence-delta.json",
+        "evidence_sha256": "0082cc32e3df4034509cfb97d047b43b3dc0f1e7fa6714e0ef74e7d209ca7026",
+        "result_commit": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67"
+      },
+      "parent_assets": [
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/ebr11-fed2021-selection/result-public.json",
+      "result_ref": "git:blob:4165a6e98783a2b07f2672cfed20f7c111a5850b",
+      "result_sha256": "15484c0eb4777fa378cc701992938288b1f08141d76daf6a3db7b47303db92c1"
+    },
+    "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "7c528b7d4737a884eb2413efc9ef76a7dab6372d729a9a7fb9c2d5df80836b6f",
+      "asset_id": "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+      "experiment_id": "EBR12-HMA-DMO",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+        "asset_sha256": "2ffbcee174483ff1ba49f6afae78778d1b708e1cebb669e3187e499e1dcc1d3c",
+        "evidence_file": "experiments/ebr12-dmo-reference-data-20261228/evidence-delta.json",
+        "evidence_sha256": "2e1742171cbfa22febf2c7b1ce50f5cf6fe37ea619918d6cce8679a1eb62f6a8",
+        "result_commit": "5589d9c8daadfbf317ead6df5047a9d58ed532bf"
+      },
+      "parent_assets": [
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1",
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/dmo-gilt-reference-2013-2016/structure-r3-actual.json",
+      "result_ref": "git:blob:5a465b0fa65b57398298a659cde88c3ce7a27835",
+      "result_sha256": "7f19c2bc334ce04b331193f9e83611cbaddfd29e136f58f1ef458cb1dfc98fd8"
+    },
+    "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "139ccdf68c1ffab8989eb3a5900c60a201d5713e3b3269ffa9fe1901b69eeda4",
+      "asset_id": "URA-EBR12-INTERNATIONAL-FF-20261228-1",
+      "experiment_id": "EBR12/HMA",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+        "asset_sha256": "205d4b067d652de652142f2978e37a4ac41f7d59c482306bd5f6e3ad2520cb1e",
+        "evidence_file": "experiments/ebr12-intl-ff-20261228/evidence-delta.json",
+        "evidence_sha256": "dd059e6d2ff1a767d8dba2ac4fa4b45741bccd4080c19ab6d61365a46d6821ca",
+        "result_commit": "4022fb85782e28178373f69f5e8543727fbfef59"
+      },
+      "parent_assets": [
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr12-international-ff/result.json",
+      "result_ref": "git:blob:cfb8546102d1ad5c96970489ab65764df6b02e98",
+      "result_sha256": "679c3ebfaaf02a3277da8bac6ff8b6fb3e195bceaa60e6a36c1707c26ea50893"
+    },
+    "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "f5727743dca5a030d9388775e51605e57192b106e1ad0bcafdaec6d530ff3114",
+      "asset_id": "URA-EBR13-DMO-ADWIN-RISK-20261228-1",
+      "experiment_id": "EBR13-DMO-YIELD-RISK",
+      "manifest_entry": {
+        "asset_file": "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+        "asset_sha256": "cf4c599387258e697d6069f2a92b4f99d8e542aaf81f9c55297e0c9466fbfb63",
+        "evidence_file": "experiments/ebr13-dmo-adwin-risk-20261228/evidence-delta.json",
+        "evidence_sha256": "6dca43c0261c411bb51a721f99ce76d9198aa35069773004353841af8af2539a",
+        "result_commit": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6"
+      },
+      "parent_assets": [
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+        "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+        "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1"
+      ],
+      "result_path": "research/ebr-20261228/ebr13-dmo-adwin-risk/actual-aggregate.json",
+      "result_ref": "git:blob:7aaa274c9dea6a15949db6c72e6008bb6c21b951",
+      "result_sha256": "8206e532db87f1f8e0a650a7788596b1963d18118695670dab1428e383894ed5"
+    },
+    "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "eae973f135350e0247f2e5a17045a5241b08996b8fd9f9df2e4abfde1a285aeb",
+      "asset_id": "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+      "experiment_id": "HMA04-DMO-ARITH",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+        "asset_sha256": "6ae50b12a069bf549711ec5c8e9afbb01b6e259df4b48e7a4cc5ea8d36d0c41b",
+        "evidence_file": "experiments/hma-dmo-accrued-contract-20261228/evidence-delta.json",
+        "evidence_sha256": "954929443405e0055c642a8a2b57647ab8ed41d35645f3a2d1614219264cd83b",
+        "result_commit": "1e4a315a747e4199c9f5346515eaa29671ce7558"
+      },
+      "parent_assets": [
+        "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+        "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/dmo-2013-contract-arithmetic/contract-actual.json",
+      "result_ref": "git:blob:85bea78b77b0a564d060190c7936523d40bda69e",
+      "result_sha256": "171c00b95ab9c1c13fb3554f1a789e22e75e1db22db4d1225e719c65fa6d2f11"
+    },
+    "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "a7de46ae2affdc7096c794783f1b8cac2e14e366dfb2f797ddbf2f8e1f3911fa",
+      "asset_id": "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+      "experiment_id": "HMA01-DMO-CALENDAR",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+        "asset_sha256": "67a975e86225841d6ed79e5d93d6d6645bfef8b31648db59eb189012d55d7047",
+        "evidence_file": "experiments/hma-dmo-calendar-20261228/evidence-delta.json",
+        "evidence_sha256": "8671a349d620f72a65f1052cc6c72625e4ce2ce2702b984f2817c8dcabe33b37",
+        "result_commit": "90283640cd04e770534d3273b9ac076c78d02a67"
+      },
+      "parent_assets": [
+        "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/dmo-historical-calendar/calendar-actual.json",
+      "result_ref": "git:blob:26b173e5c207c23016f589c4fa9d7ebcf67f0870",
+      "result_sha256": "cc320f7788c0cc98b6a3d01db7d5418b425dd821308d697b5f7a5e7a0ec02cd6"
+    },
+    "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "8274c2d46d06e7e42cd4ed5bdb54d748dc7691fe3b93a523985d7c9b2930228f",
+      "asset_id": "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+      "experiment_id": "HMA02-D1A",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+        "asset_sha256": "714c3dd592ada02c66d54ac23caf1b2dc59141ac2eab88bec8b2cdb437c23c52",
+        "evidence_file": "experiments/hma-dmo-d1a-join-20261228/evidence-delta.json",
+        "evidence_sha256": "263e3fda17ba4ab182d949d01bb643f23d5ed1d4565c8f313917bd6b3677d026",
+        "result_commit": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249"
+      },
+      "parent_assets": [
+        "URA-EBR12-DMO-REFERENCE-DATA-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/dmo-d1a-historical-contract-preflight/structure-actual.json",
+      "result_ref": "git:blob:98df540858a9e8b45bc519ea03f9e00d8941a88a",
+      "result_sha256": "7e0b347af7924e7fa5a4d31d88562dad9040b503f57b3b0f8c2c971b5cc2495d"
+    },
+    "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "527328d5b9a4537125bc81354793184d529db13adcd58bbb9dff3bab161f6164",
+      "asset_id": "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+      "experiment_id": "HMA09-EBR06-DMO",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+        "asset_sha256": "e21cc074024b2355eb85e49278fba07e21206d231322508e3f8c4e698ffc8524",
+        "evidence_file": "experiments/hma-dmo-monthly-matched-20261228/evidence-delta.json",
+        "evidence_sha256": "1de441efb9d2627baea36fafcb4c6a267dd82484098f0736056da1f8216870b3",
+        "result_commit": "c652f7c5040e35a5fb3058c99f70e3483cf20d54"
+      },
+      "parent_assets": [
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+        "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+        "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/dmo-monthly-matched-holding/monthly-run-actual.json",
+      "result_ref": "git:blob:9ebe549c109cc2cad092522b1971c490989948d7",
+      "result_sha256": "14d327b5f0f49fa57a159a38def90ba3a01e38e6ac33acd412a38b01c14f95f2"
+    },
+    "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "f5fcf7dd0fab00cbccac20e97ae6cf96f439eb0edc6ee71c7ccfca037608a4b0",
+      "asset_id": "URA-HMA-FROZEN-CARRY-NEGATIVE-NET-20261228-1",
+      "experiment_id": "HMA04-EBR09-CARRY",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+        "asset_sha256": "51e03ae7ec3e70abb53f08ba6d960e0c454ecfce00fe0024a9a08d9f909d668d",
+        "evidence_file": "experiments/hma-frozen-carry-net-negative-20261228/evidence-delta.json",
+        "evidence_sha256": "ea9a273e242cbabae33e67baeb00b1f6c95ffcc0420b9d2ccc5f7b10c5dcbe2d",
+        "result_commit": "311e95107e2b11e43619505e50dd05360a6490da"
+      },
+      "parent_assets": [
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1"
+      ],
+      "result_path": "research/l1-cross-market-carry-20261226/carry-target-score-public.json",
+      "result_ref": "git:blob:4d1fd60dabbe128c30dea060147c85cc1442f762",
+      "result_sha256": "e44d556079a152b3f0aaaad1bfd5d3c8adc133fea844d4768e20c2722483fa92"
+    },
+    "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "661d6560ae776acdfb2aa8ff7f3fa45593dd350a94556769e942a27d5b686475",
+      "asset_id": "URA-HMA-H7-MECHANISM-RECIPE-20261228-1",
+      "experiment_id": "HMA02-H7",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
+        "asset_sha256": "d48a0af6b83b3dd2a375671e5febf498890d5380bba723b109bf7e28c1676d1d",
+        "evidence_file": "experiments/hma-h7-mechanism-recipe-20261228/evidence-delta.json",
+        "evidence_sha256": "c956e9e3ae85b2911a8f22140358c86d00b43c9a09dff35dd1147fbfea20f448",
+        "result_commit": "9f797b17399aa971a4e55e6b1c0a00071c0992f2"
+      },
+      "parent_assets": [
+        "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1",
+        "URA-X06D-EXPOSED-REFERENCE-CANDIDATE-SCREEN-20261227-1",
+        "URA-HMA-HORIZON-COST-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/h7-ura-mechanism-recipe-scoped/actual.json",
+      "result_ref": "git:blob:67422a0caab1cbc356ac5da41ff8ceaca613a9e0",
+      "result_sha256": "eacb67e5bf4054647f89ae469c60a4ae59a5423847c5e4cc9f45ccbe6aae0852"
+    },
+    "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "fb1e324e551a14412b1a29c14f61268d3547a861276316c44697f1940fb44864",
+      "asset_id": "URA-HMA-HORIZON-WORKER-CONSUMPTION-20261228-1",
+      "experiment_id": "HMA02",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
+        "asset_sha256": "8e7febca4bc75ce5f7a7c82d5caf43ff2eb06d457e4fdedad7019110cd347264",
+        "evidence_file": "experiments/hma-horizon-consumer-20261228/evidence-delta.json",
+        "evidence_sha256": "2175f6c4708abb9432a6f91040bbb0ab7fe738cf8f32aae3bfd9d85bcb12c774",
+        "result_commit": "6da7629c29bf98e26d24493f26ce77233efb74f9"
+      },
+      "parent_assets": [
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/horizon-profile-consumer-scoped/actual.json",
+      "result_ref": "git:blob:0180b64bb971b1d38a2578c5c77aa53979c0b057",
+      "result_sha256": "97083bc5839cdbd5fc6dd90404a9fb286039fa1a5ff3426ed90fc6b8dee3d473"
+    },
+    "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "71b3b3e351206e92d1f9269a4aef33d392384a9fcf9c211d88b0e7984fa2dbf1",
+      "asset_id": "URA-HMA-HORIZON-PROFILE-TASKSTORE-20261228-1",
+      "experiment_id": "HMA01/02",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
+        "asset_sha256": "d95d8d7e544ccc748636c65c4aa3eb8224b5178751bdd127251cdd77c32b772c",
+        "evidence_file": "experiments/hma-horizon-taskstore-profile-20261228/evidence-delta.json",
+        "evidence_sha256": "ce0e0f962a51976a31de9d649da8cd1dbdf22466fc8a1adaa03c7f238981116d",
+        "result_commit": "8dc391a698ed83f6aba2eea0b7be435dc01a25d0"
+      },
+      "parent_assets": [
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/horizon-profile-taskstore-scoped/actual.json",
+      "result_ref": "git:blob:850504e8e77fad0874d56d9ef7d0e330d03d54bc",
+      "result_sha256": "c570de26162b8aaad2d4ade98eb69e057f34b1cce015cfb87d2ee31e565ef96d"
+    },
+    "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "6a3f79082d79fa47263d2bc1ec8c6a57af1f1afc560e1ce67213e9384b615ae4",
+      "asset_id": "URA-HMA-HORIZON-COST-20261228-1",
+      "experiment_id": "HMA",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
+        "asset_sha256": "42e5af44f0031fbbf522b6025f95af74e036a7944b082d42b020f2a6f8358357",
+        "evidence_file": "experiments/hma-initial-horizon-cost-20261228/evidence-delta.json",
+        "evidence_sha256": "25021385b25bf4374dc731c0f521545bea31f471090ba07e79b0bc43c9d13629",
+        "result_commit": "1b7400867c2d3150840ced3040bc4ef2e655c7ef"
+      },
+      "parent_assets": [
+        "URA-EBR03-FF-VINTAGE-20261228-1",
+        "URA-X06-SD-RCA-E2-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/HMA01-04-06-08-INITIAL-EVIDENCE.md",
+      "result_ref": "git:blob:22c5bf8091e368126d14d9331f6a73393b918e7b",
+      "result_sha256": "431899ff8bccafb47f12551395bc145f8bc647ed164db1cd034e5268ba3962e3"
+    },
+    "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "f1b4ecde088dd8ebb676310509faa3daf4ffdc9acd1a207215732efdd2124d62",
+      "asset_id": "URA-HMA-LONG-REFERENCE-TREND-20261228-1",
+      "experiment_id": "HMA09-EBR03",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
+        "asset_sha256": "4daa5aa9844d2d3d115d20150417931a53697dddac5f77b29397eede085d9d37",
+        "evidence_file": "experiments/hma-long-reference-trend-20261228/evidence-delta.json",
+        "evidence_sha256": "23e40af4c4cb3c36cbf332d4a0a2e21597d79a24905bbbd57cc95642c11d6cdd",
+        "result_commit": "78a1c59bd3a27edc40cfe242927f0850ee37e557"
+      },
+      "parent_assets": [
+        "URA-X06G-RELATIVE-REFERENCE-ALLOCATION-20261227-1",
+        "URA-HMA-HORIZON-COST-20261228-1",
+        "URA-HMA-H7-MECHANISM-RECIPE-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/long-horizon-reference-trend/result.json",
+      "result_ref": "git:blob:da7f4925ead01b625afdbd030e40f3daa1e062ed",
+      "result_sha256": "227d42756362d17941ce4f02e38c16079e16e327d30cef9500a55b83d9e99785"
+    },
+    "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "992312daa2556a9e808357d6a6c21f182452a191f58be37bbc9578ca8f6ba3f6",
+      "asset_id": "URA-HMA-TIPS-INITIAL-ADJUSTMENT-20261228-1",
+      "experiment_id": "HMA-TIPS-INITIAL-ADJUSTMENT",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+        "asset_sha256": "2c25becf98aaf39ce0d76e4da3c39b89e779ebf6e9336f0bdb1d0eb713778807",
+        "evidence_file": "experiments/hma-tips-initial-adjustment-20261228/evidence-delta.json",
+        "evidence_sha256": "20182fdd28b9e8e1d4c4110b83a8406e3b3739100fd282c03ff8fd8f9650fd4d",
+        "result_commit": "fa22ec7eee9224125cddd829693fe76550abc337"
+      },
+      "parent_assets": [
+        "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+        "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/tips-inflation-contract-source/stage2-initial-adjustment/actual-aggregate.json",
+      "result_ref": "git:blob:f398a60e37ce76c182906b89a1f245bb4119caf3",
+      "result_sha256": "7689c601ad395ef60ed6097a57c8797fc2747ab3d86ed52ab023dc058c2e05dc"
+    },
+    "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "ec7b2a93fa94ca47b3462ea44070e7c3d80233ae81e677f618713fbddd3fc190",
+      "asset_id": "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+      "experiment_id": "HMA02-EBR03-BILL",
+      "manifest_entry": {
+        "asset_file": "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+        "asset_sha256": "49dc3c61777238361302828a3745940ddc321157a434399513dfc6ef589ee8dd",
+        "evidence_file": "experiments/hma-treasury-bill-contract-20261228/evidence-delta.json",
+        "evidence_sha256": "94f464d906cff507f644a760cabbbf8c90d18627c227da90612d7d81dddfc063",
+        "result_commit": "a5ff2032d23bc368c1f044731cc2989f35f709e5"
+      },
+      "parent_assets": [
+        "URA-HMA-H7-MECHANISM-RECIPE-20261228-1",
+        "URA-HMA-HORIZON-COST-20261228-1"
+      ],
+      "result_path": "research/hma-20261228/treasury-bill-contract-cashflow/result.json",
+      "result_ref": "git:blob:b7d41be1a28412cde77d56218079d48b81376dbc",
+      "result_sha256": "131af13536f1c68aec5def80737fdc972f14f74786a120727a46552853173492"
+    },
+    "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl": {
+      "asset_content_hash": "8e5a1ac026c1c8fb855fc05445d24cfe2d8f70903a26ddb2ae20710f5c13764b",
+      "asset_id": "URA-EBR-HMA-REFERENCE-COMPATIBILITY-20261228-1",
+      "experiment_id": "EBR14-HMA-URA",
+      "manifest_entry": {
+        "asset_file": "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
+        "asset_sha256": "ef273f10bb8570c458cd84ca5ab806679f2d65a4ddc67dd1b67c45053fe6df73",
+        "evidence_file": "experiments/ura167-reference-compatibility-20261228/evidence-delta.json",
+        "evidence_sha256": "69dacc945acf6582ed6467f55bb8f97f398a15a6a88960a688471bf8618ba879",
+        "result_commit": "e57bd0da68c9826520bd134b6981966949af790c"
+      },
+      "parent_assets": [
+        "URA-HMA-HORIZON-WORKER-CONSUMPTION-20261228-1",
+        "URA-EBR00-HISTORICAL-TRANSFER-20261228-1"
+      ],
+      "result_path": "research/parallel-20261227/ura167-topic-compatibility-candidate/actual.json",
+      "result_ref": "git:blob:3b1dc34e76be48061a0e3e3fbdd95b62e1130827",
+      "result_sha256": "050cb2abe34e4342f40333231eaf9d108aa3e12fb31a04cfceb9e1c14875a742"
+    },
+    "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl",
+        "asset_sha256": "fc462fd127d395afc036e84996fb8d2875d7d5d35cb50468b3e85bf2357c186e",
+        "evidence_file": "experiments/inverse-r06-r07-state-conditionality-20261228/evidence-delta.json",
+        "evidence_sha256": "3517e8e35cc5bc3ea7baee6896fab5b1e1117c3232a52b82ca3ff982044354bf",
+        "result_commit": "d80a6918bc325d3adb77769cd8d8ccaa9f651b14"
+      },
+      "experiment_id": "INVERSE-R06-R07-STATE-CONDITIONALITY",
+      "parent_assets": [
+        "URA-X02-SCOPE-20261227-1",
+        "URA-X06C-ACTIVE-MECHANISM-PROBE-20261227-1",
+        "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1"
+      ],
+      "asset_id": "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1",
+      "asset_content_hash": "91022d15f11ea616ff12b4797efdf54bbe0be68e73d8e3e71d6a0493cb7ab03a",
+      "result_ref": "git:blob:76bc3e457d43f1d4909142d2632b45d42dfd2777",
+      "result_sha256": "53c4a0e7d909ba920da2f102bcb10c5eb24cd9f1c66d4cfc10975316e8a1cbcb",
+      "result_path": "research/inverse-adaptation-20261228/r06-independent-reuse/actual-reduction.json"
+    },
+    "experiments/ebr-binance-seven-spot-r1-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-binance-seven-spot-r1-20261228/asset-delta.jsonl",
+        "asset_sha256": "9e87cdfdb68710fa13622705e3f479a4d8f939053c0904b9954c899d6a9fe928",
+        "evidence_file": "experiments/ebr-binance-seven-spot-r1-20261228/evidence-delta.json",
+        "evidence_sha256": "2ec406b6cfd43141a253eca853a1498f97ab17933c053553713b492a17696aec",
+        "result_commit": "b09a2074e132b3f401970909feb45d799496c819"
+      },
+      "experiment_id": "EBR-BINANCE-SEVEN-SPOT-R1",
+      "parent_assets": [
+        "URA-X02C-RV-SAMPLING-SENSITIVITY-20261227-1"
+      ],
+      "asset_id": "URA-EBR-BINANCE-SEVEN-SPOT-R1-20261228-1",
+      "asset_content_hash": "0fd4e52e6fecf3489d24f21fb03eaf6598541dafb692485969d6d6eb9f5cf424",
+      "result_ref": "git:blob:b7ad981c8239e677acc9f641d0dab11467a6287e",
+      "result_sha256": "2aab08f0391e1f84e2e739235c6040dac2674f90b94881be312de5b48f352046",
+      "result_path": "research/ebr-20261228/binance-historical-listing-cohort-2019/resume-r1/actual-result.json"
+    },
+    "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
+        "asset_sha256": "e1ab20a58820d3e47120a90ad7e981ef99a636c31c1b32d2da66ad54111d36f1",
+        "evidence_file": "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/evidence-delta.json",
+        "evidence_sha256": "ac16d3ad1c19f7ac781518b100f447dc209e09c329c04b867e97965d6e1a58ad",
+        "result_commit": "d303bf17ababcd9eda5ede49eddb9f2a608715be"
+      },
+      "experiment_id": "EBR-FX-CFTC-ECB-R1",
+      "parent_assets": [
+        "URA-X02-ECB-CLOCK-20261227-1",
+        "URA-X02-ECB-NUMERAIRE-20261227-1",
+        "URA-X01C-R1-PHYSICAL-INVENTORY-LAG-20261227-1"
+      ],
+      "asset_id": "URA-EBR-FX-CFTC-ECB-RELATIVE-POSITIONING-20261228-1",
+      "asset_content_hash": "fb7b822870f62fd076ab500f9ed71119da211d41f442b6cdc74f9085e419092a",
+      "result_ref": "git:blob:3e20e84bdb7142237bbbc2df3b527f85c8a35c08",
+      "result_sha256": "2005a7c2d5e03783a4bd25286c541f8ef28edadde69131686e4caf241f9e80f4",
+      "result_path": "research/ebr-20261228/fx-cftc-ecb-relative-positioning/layout-r1/actual-r1-aggregate.json"
+    },
+    "experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
+        "asset_sha256": "6bb41d4b3a246b6b143e50cfe9b4542433dca47d78685e1481206889901badc7",
+        "evidence_file": "experiments/ebr-fdic-funding-risk-20261228/evidence-delta.json",
+        "evidence_sha256": "f8a1a05edce2d772864a1d784fdb4943b1eed16214b72903e4eb8d08a4bdf894",
+        "result_commit": "10d875d0b93ab67df8d21439e3fc25de0c1288b3"
+      },
+      "experiment_id": "EBR-FDIC-FUNDING-RISK-RETROSPECTIVE",
+      "parent_assets": [
+        "URA-EBR-NPORT-FUND-FLOW-2021-20261228-1",
+        "URA-EBR-NPORT-FUND-FLOW-2023-REPLICATION-20261228-1"
+      ],
+      "asset_id": "URA-EBR-FDIC-FUNDING-RISK-20261228-1",
+      "asset_content_hash": "615d62152f32d182d59474fbb6f7200decf6deddc76b00796f5614b198f57714",
+      "result_ref": "git:blob:e196a1550111e2eb658e4aaf6cc068d9846573d6",
+      "result_sha256": "614ad4f96db3df3802be5047fc5200f61dbe897d2c469c597d062bd095bc7d8a",
+      "result_path": "research/ebr-20261228/fdic-funding-risk-2022-2023/actual-aggregate.json"
+    },
+    "experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
+        "asset_sha256": "ec9c41a95aa67664af419fb1cd3125888fe25c750c85be8536464f01bbaf915f",
+        "evidence_file": "experiments/hma-dmo-matched-roll-down-20261228/evidence-delta.json",
+        "evidence_sha256": "1b4d4d16a9fe281031f1560beed97595fa3b3c3c4e4b4c0b9ac06fd79abc691f",
+        "result_commit": "67bc28664302679a02bf1450eb0ee44734586064"
+      },
+      "experiment_id": "HMA-DMO-MATCHED-ROLL-DOWN",
+      "parent_assets": [
+        "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+        "URA-HMA-H7-MECHANISM-RECIPE-20261228-1",
+        "URA-EBR07-DMO-DURATION-GENERATION-20261228-1"
+      ],
+      "asset_id": "URA-HMA-DMO-MATCHED-ROLL-DOWN-20261228-1",
+      "asset_content_hash": "b21afd111e419b8264993aff2c7563e398f05ce7bf6c10642a368143a0ab2e6e",
+      "result_ref": "git:blob:cdd099fc1e7197511e08a1483d1acd546f20cf95",
+      "result_sha256": "29683d425825dd919513887db5d2a887eebbbc64b28dd20da41d2b7bcf1237ce",
+      "result_path": "research/hma-20261228/dmo-matched-roll-down-20261228/actual-aggregate.json"
+    },
+    "experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl",
+        "asset_sha256": "8b658966b7cd6e09db87846d797c9c6f00f54dd5797d8c0969bfb0fbb7eca773",
+        "evidence_file": "experiments/ebr-r-ff5-portfolio-identity-20261228/evidence-delta.json",
+        "evidence_sha256": "47aea59f05534d925e92f4b5253db794ebe718d4c6baa5523a8063de51026dc8",
+        "result_commit": "fbc58a7db0042f2cffd1b2985cae5f1b33a31f31"
+      },
+      "experiment_id": "EBR-R-FF5-PORTFOLIO-IDENTITY",
+      "parent_assets": [
+        "URA-EBR03-FF-VINTAGE-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-FF5-PORTFOLIO-IDENTITY-20261228-1",
+      "asset_content_hash": "fd1e175599934a1e89e25e244a520675163a4239e7494e7774540b3f9add3c4b",
+      "result_ref": "git:blob:e6995a5d4da89e3510865b299e9054da035131de",
+      "result_sha256": "8f0b1d6d33c8b3fb690bf4bc3f6272e56ea42efd0378aa3a38d437f45e04f924",
+      "result_path": "research/ebr-r-20261228/ff5-portfolio-reconstruction/resume-r1/aggregate.json"
+    },
+    "experiments/ebr-r-moreira-muir-overlay-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-moreira-muir-overlay-20261228/asset-delta.jsonl",
+        "asset_sha256": "dc6ef637c917deea454be35f4e69993b0d25c80099784d9f8bf42c866e3b2e28",
+        "evidence_file": "experiments/ebr-r-moreira-muir-overlay-20261228/evidence-delta.json",
+        "evidence_sha256": "5bc3bcd0d6135685513791b2f638312a0882b71adbe52cdd9448d4f67efd9784",
+        "result_commit": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee"
+      },
+      "experiment_id": "EBR-R-MM-ORIGINAL-ALLOCATION-LAYER",
+      "parent_assets": [
+        "URA-EBR-R-FF5-PORTFOLIO-IDENTITY-20261228-1",
+        "URA-EBR03-FF-VINTAGE-20261228-1",
+        "URA-HMA-H7-MECHANISM-RECIPE-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-MOREIRA-MUIR-MARKET-OVERLAY-20261228-1",
+      "asset_content_hash": "76d7d0958f2f2c1bcd0b108d7dc880f96af0a89941e84ba7b93ba5780b23dce8",
+      "result_ref": "git:blob:6baaa4e85c5f6102cf31f8a0723e7f628d24ab75",
+      "result_sha256": "6b57ec694f18c77189622d951dab3c0d0033c1b06796c0e151478df1919f8e1e",
+      "result_path": "research/ebr-r-20261228/moreira-muir-market-overlay/actual-aggregate.json"
+    },
+    "experiments/ebr-r-mm-fixed-family-envelope-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-mm-fixed-family-envelope-20261228/asset-delta.jsonl",
+        "asset_sha256": "068e54f97cbcd33b27ac64295e77ed4ed820960252bf36e988a7cec149824269",
+        "evidence_file": "experiments/ebr-r-mm-fixed-family-envelope-20261228/evidence-delta.json",
+        "evidence_sha256": "8e1ec5e23e968e7c8612bd2fb1c050e0ba0a22cf76d00356f1262ed8a7a69e54",
+        "result_commit": "6c69662df816d9ff8f1c90df11da5c93dfcf122c"
+      },
+      "experiment_id": "EBR-R-MM-F-POSTHOC",
+      "parent_assets": [
+        "URA-EBR-R-MOREIRA-MUIR-MARKET-OVERLAY-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-MM-FIXED-FAMILY-ENVELOPE-20261228-1",
+      "asset_content_hash": "227da8ae42d9db4f2277c5389899a436d86c46477073172609efb7784a91aafa",
+      "result_ref": "git:blob:3803f207c655c67957f0411da194fe4b6d61b1cb",
+      "result_sha256": "3ab4cf3ffed63ec4a70b2fc62bac07c41dec297fabf83287190c95ab7e613fcd",
+      "result_path": "research/ebr-r-20261228/moreira-muir-market-overlay/f-fixed-family-envelope/actual-aggregate.json"
+    },
+    "experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl",
+        "asset_sha256": "7cf3f32dadd31324e182063492f209910b0a02647226a6e0f28f7c98599cccf5",
+        "evidence_file": "experiments/ebr-r-tbill-cash-roll-20261228/evidence-delta.json",
+        "evidence_sha256": "8f4f1357f270b52264fdaf0bfda7edf15eca2d4e6a4bc4556bb40d3943b32bb4",
+        "result_commit": "743f1a4450984365629e9265a9198e6dea57ba0c"
+      },
+      "experiment_id": "EBR-R-TBILL-CASH-CONTRACT",
+      "parent_assets": [
+        "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-TREASURY-BILL-CASH-ROLL-20261228-1",
+      "asset_content_hash": "3d02b0ee666c663dd8cae2138815b0a4cdcfdacba379434046372524fcc64bad",
+      "result_ref": "git:blob:021bfbe43374ca93f3dcf11379d9869b0cd700f4",
+      "result_sha256": "cfccf555a4d63ce7507a04f29729bde97a4cbde344face791c20ff9ffb22464f",
+      "result_path": "research/ebr-r-20261228/treasury-bill-cash-2017-19/aggregate.json"
+    },
+    "experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl",
+        "asset_sha256": "0f051893acb499c715b37a500a51b7e6d6930d9ab8bbf417a4df1fab3eb55d2f",
+        "evidence_file": "experiments/ebr-r-dgu-ff21-allocation-20261228/evidence-delta.json",
+        "evidence_sha256": "3941090be09336e2ce612fd9884e51f6e007a35e2dcb3133544caf1e3bdbafcc",
+        "result_commit": "d14a66205ccc81f4648a437b0b075bc3d7a5393f"
+      },
+      "experiment_id": "EBR-R-DGU-FF21",
+      "parent_assets": [
+        "URA-EBR-R-FF5-PORTFOLIO-IDENTITY-20261228-1",
+        "URA-EBR-R-MOREIRA-MUIR-MARKET-OVERLAY-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-DGU-FF21-EQUAL-COVARIANCE-20261228-1",
+      "asset_content_hash": "32f11fbde4fb588f7be073753dfa4c1d1ed4752dfd6a35ac6d89dec86ac938c2",
+      "result_ref": "git:blob:0e572d5eeaf15af41849797bd9cc13d5e10f30c8",
+      "result_sha256": "ab13a395cff1c83078074ba1cdbf9b6e06c6105f25cf33066f383316e5e5436e",
+      "result_path": "research/ebr-r-20261228/dgu-1n-ff21-allocation/actual-aggregate.json"
+    },
+    "experiments/ebr-r-dgu-ff21-time-transfer-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-dgu-ff21-time-transfer-20261228/asset-delta.jsonl",
+        "asset_sha256": "bc638648b7b39966f70672a631d34d80a8d938bc8e0a881e6fe638f6ba9659e5",
+        "evidence_file": "experiments/ebr-r-dgu-ff21-time-transfer-20261228/evidence-delta.json",
+        "evidence_sha256": "13323b3d1ede5b0a7359ffb8ba4862d19f2c0a88d17a592facb952cc49d87b0e",
+        "result_commit": "fac99e1d148bc8587b4661d40b87dc746cd3ce0c"
+      },
+      "experiment_id": "EBR-R-DGU-FF21-TEMPORAL-TRANSFER",
+      "parent_assets": [
+        "URA-EBR-R-DGU-FF21-EQUAL-COVARIANCE-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-DGU-FF21-TIME-TRANSFER-20261228-1",
+      "asset_content_hash": "e3b49f28cbe756b45bb0f158e3bd0a66645a86057ab3b7bf8e4c8415d15ae0f8",
+      "result_ref": "git:blob:e92155faad14308a9aa917616d35e6de5fb22d91",
+      "result_sha256": "a0ed579c6000521a65077eeca3a599d35b5baee104e8aa798dd5c8f2de124c0a",
+      "result_path": "research/ebr-r-20261228/dgu-1n-ff21-allocation/transfer-2005-2019/actual-aggregate.json"
+    },
+    "experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl",
+        "asset_sha256": "4379d93d69631497202d8a3b3f2f9be1e8291d9da2fdfb4b6e51a0304e24dcaa",
+        "evidence_file": "experiments/inverse-r16-fixed-slate-selection-20261228/evidence-delta.json",
+        "evidence_sha256": "55b4a1233f6b1b69d2f0840f07abb975160e6df692e2f93ea54c1e50a4ba4cd4",
+        "result_commit": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74"
+      },
+      "experiment_id": "INVERSE-R16-FIXED-SLATE-SELECTION",
+      "parent_assets": [],
+      "asset_id": "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+      "asset_content_hash": "518ba13548fa0cbe144ba4341621d88a106a0b517466e70038f8eb81b5bacbd4",
+      "result_ref": "git:blob:49991a7f1a6cae9edd9c99ffbdc24db2294e326b",
+      "result_sha256": "0cff8dda4168aa5b2c54573d11a98562be469b58102e7efa777ad30fc44e5dc2",
+      "result_path": "research/inverse-adaptation-20261228/R16/receipt.json"
+    },
+    "experiments/ebr-r-faber-industry10-rotation-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-faber-industry10-rotation-20261228/asset-delta.jsonl",
+        "asset_sha256": "9d9fa40ce370e7562bb5efc6a1419c1e27ed124d34ea1ec5ac5ea950e4417f99",
+        "evidence_file": "experiments/ebr-r-faber-industry10-rotation-20261228/evidence-delta.json",
+        "evidence_sha256": "f3548dc1a3c6824445570d6be37bcd8a3abd3a5b60d01feee5af866c837af803",
+        "result_commit": "aec63fa3ff264431e66f42f9e51179bb24f700b1"
+      },
+      "experiment_id": "EBR-R-FABER-2010-INDUSTRY10",
+      "parent_assets": [],
+      "asset_id": "URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1",
+      "asset_content_hash": "4ea7c81720a14b4f4f2ec0085b1f2e32abd1c3da6acb2f59390ff022a8db7a70",
+      "result_ref": "git:blob:1d3123f9e0541adaa7208773733480d47e365ba2",
+      "result_sha256": "f6a9ec18f75ab3c14ebe9f10417b3157aa12c723dfafc0bc7803c73a05973a38",
+      "result_path": "research/ebr-r-20261228/faber-industry10-rotation/actual-receipt.json"
+    },
+    "experiments/ebr-r-faber-industry10-hold5-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-faber-industry10-hold5-20261228/asset-delta.jsonl",
+        "asset_sha256": "ff23993b69e7e2b907505a2e95d75646f061429c124a238f87a4e600dda5992c",
+        "evidence_file": "experiments/ebr-r-faber-industry10-hold5-20261228/evidence-delta.json",
+        "evidence_sha256": "21d75f4b42706606ac15273de85c6fbb5c8460c6effe609d447fbe7b07fb1f96",
+        "result_commit": "4bad1c499fb442f4c73116ce0caae63cef5ca93d"
+      },
+      "experiment_id": "EBR-R-FABER-2010-TOP3-HOLD5",
+      "parent_assets": [
+        "URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1",
+        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1",
+      "asset_content_hash": "fa41338b081001d073ced9f26c3f21aac8699087838dc32fe831376d68f896eb",
+      "result_ref": "git:blob:6e13b3e41a7bf7200527b27849eaedef31ea4fe9",
+      "result_sha256": "1a33d7072d64c51bb0a4ee63990604c642b1fc3a74f88a9d93c2f799795a6dbe",
+      "result_path": "research/ebr-r-20261228/faber-industry10-rotation/hold5/actual-receipt.json"
+    },
+    "experiments/ebr-r-grobys-kolari-industry48-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-grobys-kolari-industry48-20261228/asset-delta.jsonl",
+        "asset_sha256": "84c0c9e442f3335dd7ae2740391f47987b11f34a9764265a478a4197c2f17f2e",
+        "evidence_file": "experiments/ebr-r-grobys-kolari-industry48-20261228/evidence-delta.json",
+        "evidence_sha256": "e90c3f6f7bb199e6a835871143651fcdac39acd0810ae91d9685604abe1d771b",
+        "result_commit": "29bce67bac67bad64705cf033bff7516c6650f51"
+      },
+      "experiment_id": "EBR-R-GROBYS-KOLARI-2020-INDUSTRY48",
+      "parent_assets": [
+        "URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1",
+        "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-GROBYS-KOLARI-INDUSTRY48-20261228-1",
+      "asset_content_hash": "d579ae538200973f94fafbf51bcfd3359f12ff4d0a9d0b7aa5c65d7eb3302924",
+      "result_ref": "git:blob:e6b0bba9adce1f8e8b6f1732651c08b0b96f5e86",
+      "result_sha256": "89eb2f273ffdc2aa9360b9fb8edd883f6ee15df8fca8c75809b599b2beb76139",
+      "result_path": "research/ebr-r-20261228/grobys-kolari-industry48/actual-receipt.json"
+    },
+    "experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
+        "asset_sha256": "160c2b8d940708a9bd8ef0d6142d7938fa204c65a1d65f7669b7ba19b8f90108",
+        "evidence_file": "experiments/inverse-r09-r15-inheritance-1-20261228/evidence-delta.json",
+        "evidence_sha256": "c7e519c261ac25c429f7f9ee446f9c3dcc4797fc1b82c8cce9f6465808711b51",
+        "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18"
+      },
+      "experiment_id": "INVERSE-R09-R15-INHERITANCE-1",
+      "parent_assets": [],
+      "asset_id": "URA-INVERSE-R09-R15-KNOWLEDGE-VS-ECONOMIC-VALUE-20261228-1",
+      "asset_content_hash": "dfa0c4cec5851556b53ab8c3e842993237829eb1148d681700c34a4f048f2e84",
+      "result_ref": "git:blob:cdda00a37c9ea4cd618943aea8d2b1e475c0fbaf",
+      "result_sha256": "34a9d563adf5c90fa0089ce69a0d3bafad7364d1478d9dff35d1bec09003a762",
+      "result_path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-20261228.json"
+    },
+    "experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
+        "asset_sha256": "e2fda13d2e99914ae465d8ea04466cd36089d6630080bedf586a0fb4e49dcdef",
+        "evidence_file": "experiments/inverse-r09-r15-inheritance-2-20261228/evidence-delta.json",
+        "evidence_sha256": "f7df1b8b1f05f66018ba58a095d8bf20187e42872ceb3f5857e0866410206e78",
+        "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18"
+      },
+      "experiment_id": "INVERSE-R09-R15-INHERITANCE-2",
+      "parent_assets": [],
+      "asset_id": "URA-INVERSE-R09-R15-LOCAL-REPLACEMENT-VS-JOINT-UTILITY-20261228-1",
+      "asset_content_hash": "c47a45e4e6c5f442887b898f82fae93078cceee4711e5ea8f675d9509b12371a",
+      "result_ref": "git:blob:cdda00a37c9ea4cd618943aea8d2b1e475c0fbaf",
+      "result_sha256": "34a9d563adf5c90fa0089ce69a0d3bafad7364d1478d9dff35d1bec09003a762",
+      "result_path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-20261228.json"
+    },
+    "experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
+        "asset_sha256": "b766c50e0534e38a251985ee2c0cec39198648d1185942d92b08ea2cab82bd6b",
+        "evidence_file": "experiments/inverse-r09-r15-inheritance-3-20261228/evidence-delta.json",
+        "evidence_sha256": "f1f2a612548a30938177763c7087748ee13f2d531fefdcd4e542286c8d246c48",
+        "result_commit": "bbff85fbc4042d01c7db971a60c512a97958fc18"
+      },
+      "experiment_id": "INVERSE-R09-R15-INHERITANCE-3",
+      "parent_assets": [
+        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+      ],
+      "asset_id": "URA-INVERSE-R09-R15-OPPORTUNITY-BOUND-VS-SELECTION-20261228-1",
+      "asset_content_hash": "2e59c69f09a4f1a3f891869d914c7cc5d9b2614d0daed660c174eca8c5c3e34c",
+      "result_ref": "git:blob:cdda00a37c9ea4cd618943aea8d2b1e475c0fbaf",
+      "result_sha256": "34a9d563adf5c90fa0089ce69a0d3bafad7364d1478d9dff35d1bec09003a762",
+      "result_path": "research/inverse-adaptation-20261228/R09-R15-INHERITANCE-COLD-20261228.json"
+    },
+    "experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl",
+        "asset_sha256": "9c5d692453202586cfb580d0e4be8714219c2f16d27979235fe15efcc3868fd4",
+        "evidence_file": "experiments/ebr-r-faber-sealed-worker-transfer-20261228/evidence-delta.json",
+        "evidence_sha256": "2f4ca24fb35950883404962c7c43278fb5528130ae8789ba7329bb3e757e3e56",
+        "result_commit": "b456018efd9c962202169856e8b7c4e114e29f59"
+      },
+      "experiment_id": "EBR-R-FABER-HOLD5-FIXED-WORKER-2020-2024",
+      "parent_assets": [
+        "URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1",
+        "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1",
+      "asset_content_hash": "eadd1b2329070eb63aad95ab7f9cd50e32ec906de1fe7f2b543057488f37cb1f",
+      "result_ref": "git:blob:74e1ded58256fa6274bdc1cc70d4c4cc6f0786d2",
+      "result_sha256": "c8ca78b19f921b53a5cd78602baab2426ca901e74044d8a3b5207aa2ac68ffff",
+      "result_path": "research/ebr-r-20261228/faber-industry10-rotation/worker-transfer-2020-24/aggregate-public.json"
+    },
+    "experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl",
+        "asset_sha256": "955ebb6d265137a23ce0a63409efad294d94f895f01e2134588aae8834a8f7d0",
+        "evidence_file": "experiments/ebr-r-common-economic-contrast-20261228/evidence-delta.json",
+        "evidence_sha256": "f5a668cfad0c30f4aba18f046302cc05f631570e7fec5c55424b098c942ee3a0",
+        "result_commit": "f510ecb43e96047561470793a3b91d6bf0cda3da"
+      },
+      "experiment_id": "EBR-R-COMMON-ECONOMIC-CONTRAST-20261228",
+      "parent_assets": [
+        "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1",
+        "URA-EBR-R-GROBYS-KOLARI-INDUSTRY48-20261228-1",
+        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+        "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1",
+        "URA-EBR-R-DGU-FF21-TIME-TRANSFER-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+      "asset_content_hash": "48b328494d3de880af70dcf2e75825a7b4df1b92321f772098d6ca7b07cf0f11",
+      "result_ref": "git:blob:62bcf282613c54a526342d699138cc6bd4d4adf0",
+      "result_sha256": "000fd0bf7edb80c6dd0079abae6a837a0d164dad8eb5ac95d6af7eb4b3820cf3",
+      "result_path": "research/ebr-r-20261228/common-economic-contrast/actual-receipt.json"
+    },
+    "experiments/ebr-r-za-industry48-data-hold-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ebr-r-za-industry48-data-hold-20261228/asset-delta.jsonl",
+        "asset_sha256": "e408e0ae82f1406a1a38bbb1e04c92daaae234d375c4108b6f00e2765fc2fdad",
+        "evidence_file": "experiments/ebr-r-za-industry48-data-hold-20261228/evidence-delta.json",
+        "evidence_sha256": "47d3c0e91781d94a0d2d6d0a55cc75b045eeb421f18c190fca3d624da0e71593",
+        "result_commit": "bcd174dc4fce7cdb989c8846bdd6596585472142"
+      },
+      "experiment_id": "EBR-R-ZA-INDUSTRY48-HOLD-20261228",
+      "parent_assets": [
+        "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+        "URA-EBR-R-GROBYS-KOLARI-INDUSTRY48-20261228-1"
+      ],
+      "asset_id": "URA-EBR-R-ZARATTINI-ANTONACCI-INDUSTRY48-HOLD-20261228-1",
+      "asset_content_hash": "967a43f50b8566ca1159d2af561b3c754469a75bd29794ae914dfd619e063a29",
+      "result_ref": "git:blob:a7985ae771ff74cf61d07c98f3bf54373e71c5c2",
+      "result_sha256": "16c55e0d7df65346558abeea7803431f8fbba2b76ff0420d48c5d96a252e3021",
+      "result_path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/actual/actual.stdout"
+    },
+    "experiments/inverse-r17-exante-information-value-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r17-exante-information-value-20261228/asset-delta.jsonl",
+        "asset_sha256": "96d55890f95972871dc0d6ad0916028d343475f2b11d78042dd03aa2d081db05",
+        "evidence_file": "experiments/inverse-r17-exante-information-value-20261228/evidence-delta.json",
+        "evidence_sha256": "471354adec7035a7bc6227e99b81539fc39a7442f6884d50ff40b02862128411",
+        "result_commit": "f02679579ced1518c05fa814ea3e33b8f8ab4bbf"
+      },
+      "experiment_id": "R17-US-ANNUAL-EXANTE-INFORMATION-20261228",
+      "parent_assets": [
+        "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+      ],
+      "asset_id": "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1",
+      "asset_content_hash": "beef5d7925e4e5bc4558310718894705e2aae93612407a380f94dbb9a3ced22b",
+      "result_ref": "git:blob:a9ae63e3d81ff49f79c573641baf174dde4fc384",
+      "result_sha256": "c03587f71a5ba923cef3016b3158d7ddbe127ee499084c51547192fb6c7f22ef",
+      "result_path": "research/inverse-adaptation-20261228/R17/actual/aggregate.json"
+    },
+    "experiments/inverse-r18-structure-convergence-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r18-structure-convergence-20261228/asset-delta.jsonl",
+        "asset_sha256": "b58c0826a26bd1d5df7d6dc8ab79989d3addc24dbf69cdad3811b0a1e19f70db",
+        "evidence_file": "experiments/inverse-r18-structure-convergence-20261228/evidence-delta.json",
+        "evidence_sha256": "6f47e4a19f519585769e76c7150264ef15005848c6c951f8bdedd1e1202b444b",
+        "result_commit": "30e2842201aa54d6e9fc758dc02b08bcdf20927e"
+      },
+      "experiment_id": "R18-STRUCTURE-CONVERGENCE-20261228",
+      "parent_assets": [
+        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+        "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1",
+        "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1"
+      ],
+      "asset_id": "URA-INVERSE-R18-STRUCTURE-SUPPLY-SELECTION-20261228-1",
+      "asset_content_hash": "fe4732e58f7642965b5bc5c912534e0c411a1f87a993d87f7d387c60f53b1200",
+      "result_ref": "git:blob:f0e880623e7c796e241c07eda2e6589e6c3dfd21",
+      "result_sha256": "7b04cad1508bdcda821e31b63cfc6ffd612df7061a2b522a839dc0d91b23714c",
+      "result_path": "research/inverse-adaptation-20261228/R18/actual/result.json"
+    },
+    "experiments/inverse-r19-factor-matched-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/inverse-r19-factor-matched-20261228/asset-delta.jsonl",
+        "asset_sha256": "02ef899d1c6ca6ed32ffeb6359c8fcbe402f4749ca32014a456f4aa1306dc5f7",
+        "evidence_file": "experiments/inverse-r19-factor-matched-20261228/evidence-delta.json",
+        "evidence_sha256": "b6f14f2c353448cca6fdda53ac3bf34e7a13135a5099b9ccfbc9e9ff3e248178",
+        "result_commit": "b1593d59709fa1150da5bc2f292ff413c22a8149"
+      },
+      "experiment_id": "R19-GRAMMAR-PAIR-DIAGNOSTIC-20261228",
+      "parent_assets": [
+        "URA-INVERSE-R18-STRUCTURE-SUPPLY-SELECTION-20261228-1",
+        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1"
+      ],
+      "asset_id": "URA-INVERSE-R19-FACTOR-MATCHED-ORDER-REVERSAL-20261228-1",
+      "asset_content_hash": "34b66697dacf2a62115ce29f5e18c796d5f9d1682fb91c532071a5c33ffde1e0",
+      "result_ref": "git:blob:04416f82e662b8dcb54b8d256b8ac9652e22a17e",
+      "result_sha256": "7d8cb77ac79a9bac9583890827e8828677b7bbda1585b60f56821e0e651c11ff",
+      "result_path": "research/inverse-adaptation-20261228/R19/actual/result.json"
+    },
+    "experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl",
+        "asset_sha256": "68c3b62578d53e0bb29b097bfd8046f60ffdd7843fb2379c89ab699041580b13",
+        "evidence_file": "experiments/r20-ebr-r-annual-risk-budget-20261228/evidence-delta.json",
+        "evidence_sha256": "2a9bc922a4d6c3db2c317195df7490cbdd96c536bc7f264d63f7d744ee2f7ffe",
+        "result_commit": "d4811c4acb57b0658ac9050b36a767a78d182290"
+      },
+      "experiment_id": "R20-THREE-SLEEVE-ANNUAL-ERC-20261228",
+      "parent_assets": [
+        "URA-PL04-1",
+        "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1",
+        "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1"
+      ],
+      "asset_id": "URA-R20-EBR-R-ANNUAL-RISK-BUDGET-TRANSFER-20261228-1",
+      "asset_content_hash": "96281eddfac7f3851c5d678020e86da99a9da07397c1eaacc02b5260448b33aa",
+      "result_ref": "git:blob:a16c325d7ebb045394cf557bf1f1b24943ab7a9c",
+      "result_sha256": "e6127d87f7301e0ea748e9f458094a6140384baef18b90d86710b10484b1e068",
+      "result_path": "research/inverse-adaptation-20261228/R20/actual/aggregate.json"
+    },
+    "experiments/rca-final-representability-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/rca-final-representability-20261228/asset-delta.jsonl",
+        "asset_sha256": "7dc3e5e670985aebc2d38441435fa94148725cd522c9f6ab71cc15b0ccacdcd0",
+        "evidence_file": "experiments/rca-final-representability-20261228/evidence-delta.json",
+        "evidence_sha256": "8e80a44ebd1abcef11f62db906278ac9558f1e629c1ec9b7d7e739089f9f1603",
+        "result_commit": "022bae965e3a77f7c0aeebdad404bec7e4637437"
+      },
+      "experiment_id": "RCA-FINAL-PARSER-BOUNDARY-20261228",
+      "parent_assets": [
+        "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1",
+        "URA-X06-SD-RCA-E1-20261228-1",
+        "URA-X06-SD-RCA-E2-20261228-1",
+        "URA-HMA-H7-MECHANISM-RECIPE-20261228-1"
+      ],
+      "asset_id": "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+      "asset_content_hash": "fff1ee9240283cf7baaca42599042548ae20e38842cf7afe97e87f6557e5fc53",
+      "result_ref": "git:blob:da9ea7dc7043a3aa159428e5bd28bc5837330e21",
+      "result_sha256": "ff69c903a07f6760a912ab1824f246045e2de5cd4fa6669d0bdbf58bef0cf838",
+      "result_path": "research/rca-final-20261228/parser-boundary-receipt.json",
+      "reviewed_parent": {
+        "commit": "a6aeb86642a583f3c73adacb9058c30fc33dddce",
+        "prefix_count": 91,
+        "prefix_sha256": "c9e9365058086c060a2a1b82e1523d451b680bb6bb88c1ad801a09b5d0bc5598",
+        "manifest_sha256": "7dbf3bc360f90c43dd169118be5e0ed84007fedd82f673cd399b644dca902f66",
+        "base_files_sha256": "c447088540f782e064509eb67c3516140cb5c0d2ebc04692d070eb7cab6eae43"
+      }
+    },
+    "experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl",
+        "asset_sha256": "93e44ba7187fc896ce9977506e5f1c155938168b009a91c218233e35f29b47e3",
+        "evidence_file": "experiments/rca-portfolio-target-expression-20261228/evidence-delta.json",
+        "evidence_sha256": "b06919bc3f7efce7a6083067f274943e66f0416dc8c88914877eff45472db60d",
+        "result_commit": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1"
+      },
+      "experiment_id": "RCA-PORTFOLIO-TARGET-EXPRESSION-20261228",
+      "parent_assets": [
+        "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+        "URA-EBR-R-FABER-SEALED-WORKER-TRANSFER-20261228-1"
+      ],
+      "asset_id": "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+      "asset_content_hash": "0f1a16b6e60728beb0477adbe19766e9af57ed13e4bed1057d8c585f6ad4cd8e",
+      "result_ref": "git:blob:0c66337c8c6a0d262edca98c68b80845490a89c9",
+      "result_sha256": "d7ff49f47584e853bea2d48fd7c10b5f378750e1740d563178a1432f4e0069e6",
+      "result_path": "research/rca-final-20261228/portfolio-target-expression/r1-readback-receipt.json",
+      "reviewed_parent": {
+        "commit": "057863fb279596e2125d59719503c5d2b06e4f01",
+        "prefix_count": 92,
+        "prefix_sha256": "f7b37514f061cb413ef4e30e55b5cc289de511f53f89f560cd1f0e0414d52065",
+        "manifest_sha256": "df50cc7ffce2cf6231b104432196234b0453477600f56ddb115838aba39c8100",
+        "base_files_sha256": "c447088540f782e064509eb67c3516140cb5c0d2ebc04692d070eb7cab6eae43"
+      }
+    },
+    "experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl",
+        "asset_sha256": "d272c19303bd5749717761c4d848cab8927ab289db8b2072d5e8d738ba4b7fd5",
+        "evidence_file": "experiments/rca-pit-industrial-production-20261228/evidence-delta.json",
+        "evidence_sha256": "8baa74dc8cf976cd1fae1914be51f706e79f4af4ad141d320aa43351218447eb",
+        "result_commit": "b93b5758e06c801b39bb089f78f18b8289260fa5"
+      },
+      "experiment_id": "RCA-PIT-IPT-SECTOR-TILTS-20261228",
+      "parent_assets": [
+        "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+        "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1"
+      ],
+      "asset_id": "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+      "asset_content_hash": "b3a4c8d5b6e8615831b4f8571020bd3b9ccceec13543a7eecbf1ce5d6320977e",
+      "result_ref": "git:blob:0eb2f145abed722e94b068bd18e9b8acdc92ef01",
+      "result_sha256": "c3196a4d9659eadeb992ece662724a8b9af6ddc2cb14f3ca0ec47274d61a1cd3",
+      "result_path": "research/rca-final-20261228/pit-industrial-production/actual/aggregate.json"
+    },
+    "experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl",
+        "asset_sha256": "3517667fd13750f1d1fe3e1b0960ee6c3bb6b9732b660212b442fc3a4a3da427",
+        "evidence_file": "experiments/fusion-f01-spf-expectations-20261228/evidence-delta.json",
+        "evidence_sha256": "3697f7046d15b98771d921ea4c1f088fb26dce99492a1d49ef3f4edcbfa56759",
+        "result_commit": "fcb4e1e5614d05491e3b22eefb7424f06f57a70b"
+      },
+      "experiment_id": "F01-SPF-EXPECTATION-RISK-ALLOCATION",
+      "parent_assets": [
+        "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+        "URA-INVERSE-R17-EXANTE-INFORMATION-VALUE-20261228-1",
+        "URA-R20-EBR-R-ANNUAL-RISK-BUDGET-TRANSFER-20261228-1"
+      ],
+      "asset_id": "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1",
+      "asset_content_hash": "2f80ca24a776fd086071dc7c5c7efc71ced3973366ccf79df24f7dc0d731554b",
+      "result_ref": "git:blob:543e7fcf66d0d04e13c1a6f6b8981ea6244cb1b8",
+      "result_sha256": "d95a963bc1ef16cc802f6a88b780d26f5480c50ec09c4529c5ebf7fca2654c40",
+      "result_path": "research/r-ebr-r-fusion-20261228/F01-spf-expectations/actual/aggregate.json"
+    },
+    "experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl",
+        "asset_sha256": "a2c94ab14e484b6972708d80a8585cc3a17554a365b54a4da91946069d4e6962",
+        "evidence_file": "experiments/fusion-f02-conditional-opportunity-20261228/evidence-delta.json",
+        "evidence_sha256": "a9a4df145add852da989f75e0cb7ca1049318dbeb88a437b27e8ab261c9a8a33",
+        "result_commit": "af1a82a267e56cd89ec214cffcd392c281acd105"
+      },
+      "experiment_id": "F02-VALUE-PROFITABILITY-FIXED-DOMAIN-SLATE",
+      "parent_assets": [
+        "URA-RCA-PIT-INDUSTRIAL-PRODUCTION-20261228-1",
+        "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1"
+      ],
+      "asset_id": "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+      "asset_content_hash": "b282ee29f124cb1dd6ce51a65fa8f17e4e358023a7e2602899e44456f0bcc3ff",
+      "result_ref": "git:blob:36f0b24edb743304a4e5dc6600c493405f06ec74",
+      "result_sha256": "807d4938d62c029daf0627c1f2143d1db80edbcaea14ddcf37db0b5cfd23e791",
+      "result_path": "research/r-ebr-r-fusion-20261228/F02-value-profitability-opportunity/actual/aggregate.json"
+    },
+    "experiments/rca-f01-source-bound-worker-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/rca-f01-source-bound-worker-20261228/asset-delta.jsonl",
+        "asset_sha256": "6e4c577bfba300888e0106db4e0b068a6f46cd1b3aa28736e988c1bf723478fa",
+        "evidence_file": "experiments/rca-f01-source-bound-worker-20261228/evidence-delta.json",
+        "evidence_sha256": "7437f366cddc395b7ca446edcc5e4e49025f253189c5636de03bfd6fa5f62db0",
+        "result_commit": "0b9c25d7035809069460257ec5e59d128ce7467b"
+      },
+      "experiment_id": "RCA-F01-PIT25-WORKER-TRANSFER",
+      "parent_assets": [
+        "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+        "URA-FUSION-F01-SPF-EXPECTATIONS-20261228-1"
+      ],
+      "asset_id": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+      "asset_content_hash": "aeb6f1271d5ac36f075fa911bd2a922adb56119de642760439a697c4ce619c3f",
+      "result_ref": "git:blob:cbc7accb824e3bd8690bf4bcb14046824bfe1ca7",
+      "result_sha256": "e1e452eca9145c3ccd41b1eade1934d3a7e0eb352f3e74b1e6129477337b28aa",
+      "result_path": "research/rca-final-20261228/f01-source-bound-worker/actual/history-run/verify-receipt.json"
+    },
+    "experiments/fusion-f03-exus-contextual-transfer-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/fusion-f03-exus-contextual-transfer-20261228/asset-delta.jsonl",
+        "asset_sha256": "9d3225efbb707f98489dd79f99e81c569cfae3be934162d2c6751f673e906e36",
+        "evidence_file": "experiments/fusion-f03-exus-contextual-transfer-20261228/evidence-delta.json",
+        "evidence_sha256": "781e891f2130bc5ea51a86ce1c88dbb5054225e2f050c1406557de26e6ee39d8",
+        "result_commit": "0d757de4f593a9fefd875a001bcf29136cc1c85d"
+      },
+      "experiment_id": "F03-EXUS-CONDITIONAL-KNOWLEDGE-TRANSFER",
+      "parent_assets": [
+        "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+        "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1"
+      ],
+      "asset_id": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+      "asset_content_hash": "c1017f89a9d65b9193d15b3ed43999667eda26a86777631841da38864d6f25f7",
+      "result_ref": "git:blob:170f382eb2df056ae62868497b8291ac154bf14a",
+      "result_sha256": "3f50f271ffd40e665d65755bb08309518b3686c21f0e1bc02d156d42ac91d725",
+      "result_path": "research/r-ebr-r-fusion-20261228/F03-exus-conditional-transfer/actual/aggregate.json"
+    },
+    "experiments/fusion-f05-long-reversal-risk-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/fusion-f05-long-reversal-risk-20261228/asset-delta.jsonl",
+        "asset_sha256": "1f03376f9c59ca7ae01e73c83b61b8f3798026631394365952706adb32d36cfc",
+        "evidence_file": "experiments/fusion-f05-long-reversal-risk-20261228/evidence-delta.json",
+        "evidence_sha256": "cc43cb696d43ce36177722acbaa88898a54ded0468d0bf57ada4f9dd93b84b40",
+        "result_commit": "70ce34cf6fa441f20ad363d19fb2db5beac9b87e"
+      },
+      "experiment_id": "F05-LONG-TERM-REVERSAL-RISK-DIAGNOSTIC",
+      "parent_assets": [
+        "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+        "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1"
+      ],
+      "asset_id": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+      "asset_content_hash": "e96a68a03b45352e4a10fb5950a6f5b3496cbbc212e7cc33091ee42127fb6a13",
+      "result_ref": "git:blob:0bccde8921ee504f8139e97550b689f6c1da8058",
+      "result_sha256": "867710ee64737479e10c280e3be3ae6c579ecb9ca3e745edcd8440453ed620a1",
+      "result_path": "research/r-ebr-r-fusion-20261228/F05-long-term-reversal/actual/aggregate.json"
+    },
+    "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
+        "asset_sha256": "59421bd8135fd8251924c211c8b3892980f9a5fa022a90dc985e1e701370fc20",
+        "evidence_file": "experiments/fusion-f06-policy-event-timing-20261228/evidence-delta.json",
+        "evidence_sha256": "48771934f2dd9acb74048427944dce3c07878afb12dda4a3f06607d5a1e1c30b",
+        "result_commit": "eb5f79611ded2cb24a1cc3f3460871b962935bf6"
+      },
+      "experiment_id": "F06-USMPD-EVENT-TIMING",
+      "parent_assets": [
+        "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1"
+      ],
+      "asset_id": "URA-FUSION-F06-EVENT-TIMING-20261228-1",
+      "asset_content_hash": "bd830e905df849dc875b9ad0266ca020c3a4a363e0704a75f5da1eb9e7ab8b54",
+      "result_ref": "git:blob:4d335dcd3793619e8ab4f9a5658156d91c4b4796",
+      "result_sha256": "7fddbd5d5ebbcaab01e2541d29640e914d28296a03622ad61782ee456e205500",
+      "result_path": "research/r-ebr-r-fusion-20261228/F06-usmpd-event-timing/actual/aggregate.json"
+    },
+    "experiments/fusion-f07-fx-carry-universe-20261228/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/fusion-f07-fx-carry-universe-20261228/asset-delta.jsonl",
+        "asset_sha256": "91ecce8aa2c3d17973e472bbe197dae3a626afdd4eac1cffed086db1b3247230",
+        "evidence_file": "experiments/fusion-f07-fx-carry-universe-20261228/evidence-delta.json",
+        "evidence_sha256": "d4439a773abe0e85097258f9133d452a73fff75a30b67e530940a428c87c3609",
+        "result_commit": "633e58ce54ab350e0b09aa52a7e04631fb3d9978"
+      },
+      "experiment_id": "F07-FX-CARRY-COST-UNIVERSE",
+      "parent_assets": [
+        "URA-FUSION-F06-EVENT-TIMING-20261228-1"
+      ],
+      "asset_id": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "asset_content_hash": "2a39391603d337ca211a0f9c34d2c2347ffa1b7b43b954796572289f4107d6a3",
+      "result_ref": "git:blob:ab7c20e67473be9159f05e6252f4b34c8770c0a6",
+      "result_sha256": "277528f97947ceddafaf3db4d6d170fb2e091edaa606bf13f8fbed6c40a8aff4",
+      "result_path": "research/r-ebr-r-fusion-20261228/F07-fx-carry-cost-universe/actual/aggregate.json"
+    },
+    "experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl": {
+      "manifest_entry": {
+        "asset_file": "experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl",
+        "asset_sha256": "639320ab7237251d7a38d737947090c5b153d6a5e8d4882230e9c3a86ff73269",
+        "evidence_file": "experiments/ket-dp-cultivation-historical-20261229/evidence-delta.json",
+        "evidence_sha256": "55b8db9e7dd56b845c233d15f5a22d3814809e43eca197f0480999c25866cfde",
+        "result_commit": "c4d83074f4c833c64591fd2b755a4ef2ced38bac"
+      },
+      "experiment_id": "KET-DP-WIDE-NURTURE-HISTORICAL",
+      "parent_assets": [
+        "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+        "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1"
+      ],
+      "asset_id": "URA-KET-DP-CULTIVATION-HISTORICAL-20261229-1",
+      "asset_content_hash": "2829559d542deade768551603b213abf31f4511b0327ce215d753a92c3992340",
+      "result_ref": "git:blob:5f593c481c028e152a6c00341230be625390224a",
+      "result_sha256": "2e72ec422e24a7d09d11d8203d951a20bfdba7797111d5d503ee4c7e77529a45",
+      "result_path": "research/ket-20261229/dp-cultivation-historical/observation-summary.json"
+    }
+  }
+}

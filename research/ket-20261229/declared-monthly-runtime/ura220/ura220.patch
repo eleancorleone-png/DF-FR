@@ -1,0 +1,114 @@
+--- a/src/df_fr_runtime/ura_reference.py
++++ b/src/df_fr_runtime/ura_reference.py
+@@ -71,7 +71,7 @@
+     c=_decode(raw)
+     need(type(c) is dict and set(c)=={'schema','scope','base_delivery_commit','reviewed_manifests','topics'} and c['schema']=='DF_FR_URA_REVIEWED_TOPIC_CATALOG_V1' and c['scope']=='RESEARCH_ONLY_NOT_EXPERIMENT_POOL' and c['base_delivery_commit']==BASE_DELIVERY_COMMIT,'TOPIC_CATALOG_SCOPE')
+     topics=c['topics'];manifests=c['reviewed_manifests']
+-    need(type(topics) is dict and 0<len(topics)<=MAX_DELTAS and type(manifests) is dict and 0<len(manifests)<=MAX_DELTAS,'TOPIC_CATALOG_LIMIT')
++    need(type(topics) is dict and 0<len(topics)<=MAX_REVIEWED_DELTAS and type(manifests) is dict and 0<len(manifests)<=MAX_DELTAS,'TOPIC_CATALOG_LIMIT')
+     need(all(type(k) is str and re.fullmatch('[a-f0-9]{64}',k) and type(v) is list and len(set(v))==len(v) and set(v)<=set(topics) for k,v in manifests.items()),'TOPIC_CATALOG_MANIFESTS')
+     for path,t in topics.items():
+         need(type(path) is str and re.fullmatch(r'experiments/[a-zA-Z0-9_.-]{1,128}/asset-delta\.jsonl',path) and type(t) is dict and set(t)-{'reviewed_parent'}=={'manifest_entry','experiment_id','parent_assets','asset_id','asset_content_hash','result_ref','result_sha256','result_path'} and t['manifest_entry']['asset_file']==path,'TOPIC_CATALOG_ENTRY')
+--- a/src/df_fr_runtime/reviewed-topic-catalog.json
++++ b/src/df_fr_runtime/reviewed-topic-catalog.json
+@@ -128,6 +128,73 @@
+       "experiments/fusion-f05-long-reversal-risk-20261228/asset-delta.jsonl",
+       "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
+       "experiments/fusion-f07-fx-carry-universe-20261228/asset-delta.jsonl"
++    ],
++    "e00b85f2f532c4b46f681d42339d33734055190606aa61ac529d07ff41322862": [
++      "experiments/ebr00-historical-transfer-20261228/asset-delta.jsonl",
++      "experiments/ebr03-ff-vintage-20261228/asset-delta.jsonl",
++      "experiments/hma-initial-horizon-cost-20261228/asset-delta.jsonl",
++      "experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
++      "experiments/ebr01-joint-factor-mechanism-20261228/asset-delta.jsonl",
++      "experiments/ebr-external-component-contracts-20261228/asset-delta.jsonl",
++      "experiments/ebr06-hma-cadence-20261228/asset-delta.jsonl",
++      "experiments/ebr11-hma-selection-20261228/asset-delta.jsonl",
++      "experiments/hma-horizon-taskstore-profile-20261228/asset-delta.jsonl",
++      "experiments/ebr09-sec-published-summary-20261228/asset-delta.jsonl",
++      "experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
++      "experiments/hma-horizon-consumer-20261228/asset-delta.jsonl",
++      "experiments/hma-h7-mechanism-recipe-20261228/asset-delta.jsonl",
++      "experiments/ura167-reference-compatibility-20261228/asset-delta.jsonl",
++      "experiments/hma-long-reference-trend-20261228/asset-delta.jsonl",
++      "experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
++      "experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
++      "experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
++      "experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
++      "experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
++      "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
++      "experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
++      "experiments/ebr05-persistent-state-routing-20261228/asset-delta.jsonl",
++      "experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
++      "experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
++      "experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
++      "experiments/ebr-nport-fund-flow-2021-20261228/asset-delta.jsonl",
++      "experiments/ebr-nport-fund-flow-2023-replication-20261228/asset-delta.jsonl",
++      "experiments/ebr-aemo-vic1-lagged-demand-20261228/asset-delta.jsonl",
++      "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl",
++      "experiments/ebr-binance-seven-spot-r1-20261228/asset-delta.jsonl",
++      "experiments/ebr-fx-cftc-ecb-relative-positioning-20261228/asset-delta.jsonl",
++      "experiments/ebr-fdic-funding-risk-20261228/asset-delta.jsonl",
++      "experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-ff5-portfolio-identity-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-moreira-muir-overlay-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-mm-fixed-family-envelope-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-tbill-cash-roll-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-dgu-ff21-allocation-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-dgu-ff21-time-transfer-20261228/asset-delta.jsonl",
++      "experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-faber-industry10-rotation-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-faber-industry10-hold5-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-grobys-kolari-industry48-20261228/asset-delta.jsonl",
++      "experiments/inverse-r09-r15-inheritance-1-20261228/asset-delta.jsonl",
++      "experiments/inverse-r09-r15-inheritance-2-20261228/asset-delta.jsonl",
++      "experiments/inverse-r09-r15-inheritance-3-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-faber-sealed-worker-transfer-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-common-economic-contrast-20261228/asset-delta.jsonl",
++      "experiments/ebr-r-za-industry48-data-hold-20261228/asset-delta.jsonl",
++      "experiments/inverse-r17-exante-information-value-20261228/asset-delta.jsonl",
++      "experiments/inverse-r18-structure-convergence-20261228/asset-delta.jsonl",
++      "experiments/inverse-r19-factor-matched-20261228/asset-delta.jsonl",
++      "experiments/r20-ebr-r-annual-risk-budget-20261228/asset-delta.jsonl",
++      "experiments/rca-final-representability-20261228/asset-delta.jsonl",
++      "experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl",
++      "experiments/rca-pit-industrial-production-20261228/asset-delta.jsonl",
++      "experiments/fusion-f01-spf-expectations-20261228/asset-delta.jsonl",
++      "experiments/fusion-f02-conditional-opportunity-20261228/asset-delta.jsonl",
++      "experiments/rca-f01-source-bound-worker-20261228/asset-delta.jsonl",
++      "experiments/fusion-f03-exus-contextual-transfer-20261228/asset-delta.jsonl",
++      "experiments/fusion-f05-long-reversal-risk-20261228/asset-delta.jsonl",
++      "experiments/fusion-f06-policy-event-timing-20261228/asset-delta.jsonl",
++      "experiments/fusion-f07-fx-carry-universe-20261228/asset-delta.jsonl",
++      "experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl"
+     ]
+   },
+   "schema": "DF_FR_URA_REVIEWED_TOPIC_CATALOG_V1",
+@@ -1356,6 +1423,26 @@
+       "result_ref": "git:blob:ab7c20e67473be9159f05e6252f4b34c8770c0a6",
+       "result_sha256": "277528f97947ceddafaf3db4d6d170fb2e091edaa606bf13f8fbed6c40a8aff4",
+       "result_path": "research/r-ebr-r-fusion-20261228/F07-fx-carry-cost-universe/actual/aggregate.json"
++    },
++    "experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl": {
++      "manifest_entry": {
++        "asset_file": "experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl",
++        "asset_sha256": "639320ab7237251d7a38d737947090c5b153d6a5e8d4882230e9c3a86ff73269",
++        "evidence_file": "experiments/ket-dp-cultivation-historical-20261229/evidence-delta.json",
++        "evidence_sha256": "55b8db9e7dd56b845c233d15f5a22d3814809e43eca197f0480999c25866cfde",
++        "result_commit": "c4d83074f4c833c64591fd2b755a4ef2ced38bac"
++      },
++      "experiment_id": "KET-DP-WIDE-NURTURE-HISTORICAL",
++      "parent_assets": [
++        "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
++        "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
++        "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1"
++      ],
++      "asset_id": "URA-KET-DP-CULTIVATION-HISTORICAL-20261229-1",
++      "asset_content_hash": "2829559d542deade768551603b213abf31f4511b0327ce215d753a92c3992340",
++      "result_ref": "git:blob:5f593c481c028e152a6c00341230be625390224a",
++      "result_sha256": "2e72ec422e24a7d09d11d8203d951a20bfdba7797111d5d503ee4c7e77529a45",
++      "result_path": "research/ket-20261229/dp-cultivation-historical/observation-summary.json"
+     }
+   }
+ }
