@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "causal_hmm_filter_vs_smoother",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r08-market-regime-discovery-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "95390f324622fa36d6fb934678eda9836b38c91f"
+        },
+        {
+          "path": "research/df-fr-r37-regime-transition-online-calibration-20261226.md",
+          "ref": "139b9ef1a04fc1f217785ea52f08e87b01f2fc15",
+          "blob": "131650a91e41342e21e305089eccb302b973f378"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "prior_state_probability",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "transition_matrix",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "observation_likelihood",
+          "type": "vector_series",
+          "unit": "likelihood_density",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filtered_posterior",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Only causal observed prefix x_1:t, fixed train-only model and initial distribution. For each state j, multiply emission likelihood b_j(x_t) by sum_i alpha_(t−1,i)A_ij, normalize by finite strictly positive sum. Valid nonnegative stochastic transition and posterior; use log space where needed. Any zero total/missing feature or unavailable model input unknown rather than fabricated confidence. Full-sample backward smoothing P(z_t|x_1:T) is retrospective only, not decision input. Require prefix invariance under future suffix mutations while fixing model/init/RNG."
+      ],
+      "evidence": [
+        "R37 actual constant/changed suffix shared first ten observations: identical filtered probability .017221..., smoothed probability .00122669 vs .20000574. R08 mathematical filter and causal feature survey. Future perturbation comparison necessary, not sufficient, to prove actual first availability."
+      ],
+      "limitations": [
+        "No calibrated out-of-domain detection merely from posterior; high relative posterior can come from uniformly low likelihood. HMM dwell mean 1/(1−A_jj) only geometric model assumption. No proven real-market K/valid state, dynamic economic gain, or implementation deployment."
+      ],
+      "reason": "Actual standalone toy source recorded; bounded HMM callable and model/availability contract not registered in shared knowledge engine."
+    },
+    {
+      "id": "correlation_zdistance_redundancy",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r09-market-experience-retrieval-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "2c6b6f11bea7b33c29e9ec29afd87907ee097bd0"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For two nonconstant equal length m windows x,y, standardized with population mean and variance (not sample), squared Euclidean distance between normalized vectors equals 2*m*(1−Pearson rho). Thus ranking by this distance and reverse rho is identical for same series; avoid double-counting same similarity. Constant scale is undefined, preserve raw scale, duration and execution context. Search only historically eligible fully mature outcomes, deduplicate overlap and lineage."
+      ],
+      "evidence": [
+        "R09 analytic expansion. Example x and 10*x have rho=1 and normalized distance zero but very different volatility/market economics. No actual retrieval gain benchmark."
+      ],
+      "limitations": [
+        "Different feature blocks, masked dimensions or different normalization may break identity. Do not automatically reject independent context features, infer effective sample independence from KNN count or treat high similarity as economic advantage."
+      ]
+    },
+    {
+      "id": "feedback_delay_backlog_and_observability",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r10-dynamic-strategy-selection-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "f87b87aef133ea11199f4c6f2a2f7b9381c00b00"
+        },
+        {
+          "path": "research/stage-b-external/BSR04.md",
+          "ref": "15f5c436e3f28a849ee6b402a7ba47f621384927",
+          "blob": "7603958cf04a3c1531107541b8170f3b19d5cd3d"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "origin_period",
+          "type": "series",
+          "unit": "period_index",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "delay",
+          "type": "series",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_feedback",
+          "type": "series",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "cumulative_backlog",
+          "type": "scalar",
+          "unit": "count_periods",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Discrete decision periods 1..T, nonnegative integer delay d_s, feedback reveals after decision at s+d_s. At decision t use only s+d_s<t; feedback B_t=sum_{s<t}1{s+d_s>=t}, cumulative sum_t B_t=sum_{s=1}^T min(d_s,T−s). Retain actual arrival order, identity/de-dup, missing distinct from pending, maturity not imputable from nominal market timestamp. Full-information simulated panel may compare all candidates under common exogenous feed but not claim actual unchosen counterfactual fill. Partial feedback needs logged propensity and support; Hedge applies only bounded full-info losses, not mixed missing reward."
+      ],
+      "evidence": [
+        "BSR04 independent analytic backlog identity and T2 example d=(1,0) vs (0,1), cumulative backlog 1 vs 0 despite same mean delay. R10 survey proposes fixed-share/hypothetical panel but actual switch gain not validated."
+      ],
+      "limitations": [
+        "Abstract event-index method not a real-time seconds estimate. No regret guarantee follows backlog identity; delayed feedback, stateful portfolios and switching invalidate immediate standard Hedge bound unless assumptions rechecked. Unobserved reward must not be filled zero."
+      ],
+      "reason": "Existing TaskStore maturity fields may carry this diagnostic, but source formula not independently wired to common engine yet."
+    },
+    {
+      "id": "nested_log_score_information_decomposition",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr02-information-entropy-20261226.md",
+          "ref": "e7a6b4f061018b56b216a24282d0535074b45191",
+          "blob": "de06c4f4fea1805dbd9447bccfb1037975597373"
+        },
+        {
+          "path": "research/df-fr-fsr01-predictability-boundaries-20261226.md",
+          "ref": "1f7700cc79f76cfefb08178e6c6c13beb663098a",
+          "blob": "3157c22a132811bc81532c5737ea936422ce01ca"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "true_baseline_prob",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "true_candidate_prob",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fitted_baseline_prob",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fitted_candidate_prob",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_log_gain",
+          "type": "scalar",
+          "unit": "bit",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Discrete response with nested information B⊆(X,B), true conditional p0(y|B), p1(y|X,B), fitted q0,q1 with positive mass on true support. E[log2 q1(Y)−log2 q0(Y)] = I(Y;X|B) + E KL2(p0||q0) − E KL2(p1||q1). Equal expected KL errors cancel; both true is sufficient, true baseline alone makes gain a lower bound. If unknown true distributions, report only paired held-out fitted score gain, not inferred true MI. Fit strictly before independent labels and use same target/support."
+      ],
+      "evidence": [
+        "FSR02 analytic derivation and synthetic null 1800 repetitions. n=200,k=64 plug-in MI +.278499 bit, held-out gain −.160086 bit, true zero. FSR01 prediction and economic payoff distinct."
+      ],
+      "limitations": [
+        "No plug-in finite-sample guarantee, zero true support handling must be explicit, dependent time blocks need appropriate inference. Negative fitted gain cannot prove absent information; positive gain versus misspecified baseline may not equal information or trading economics."
+      ],
+      "reason": "True probability fields generally unknown in markets; no generic held-out proper-score adapter in current shared engine."
+    },
+    {
+      "id": "low_marginal_entropy_information_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr02-information-entropy-20261226.md",
+          "ref": "e7a6b4f061018b56b216a24282d0535074b45191",
+          "blob": "de06c4f4fea1805dbd9447bccfb1037975597373"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For iid Bernoulli(.9) response Y, marginal H(Y)=−.9 log2(.9)−.1 log2(.1)=~.469 bits, majority prediction accuracy .9, history independent of next Y so I(Y;history)=0. Compare against unconditional and conditioned historical baseline, not absolute accuracy or entropy alone."
+      ],
+      "evidence": [
+        "FSR02 exact independent counterexample, no real-market experiment. Apparent predictability from class imbalance does not imply incremental signal."
+      ],
+      "limitations": [
+        "Binary iid is illustrative only. Low entropy may coexist with genuine conditional signal, and class balance can shift; no hard rejection or automatic action."
+      ]
+    },
+    {
+      "id": "joint_information_xor_negative_screen_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr02-information-entropy-20261226.md",
+          "ref": "e7a6b4f061018b56b216a24282d0535074b45191",
+          "blob": "de06c4f4fea1805dbd9447bccfb1037975597373"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Independent fair bits A and B, Y=A XOR B gives I(Y;A)=I(Y;B)=0, I(Y;A,B)=1 bit. Therefore unilateral feature elimination using only marginal MI can remove a jointly informative pair. Preserve explicit joint-search budget and no-knowledge control; consider costs of extra complexity and avoid testing all pairs repeatedly on held-out data."
+      ],
+      "evidence": [
+        "FSR02 analytic XOR counterexample distinct from later planted suppressor EBR01. No real economic gain proved."
+      ],
+      "limitations": [
+        "XOR is intentionally constructed, not evidence that every low-IC pair should survive; preserve bounded joint experiments, data causality and independent economic validation."
+      ]
+    },
+    {
+      "id": "deterministic_compression_information_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr02-information-entropy-20261226.md",
+          "ref": "e7a6b4f061018b56b216a24282d0535074b45191",
+          "blob": "de06c4f4fea1805dbd9447bccfb1037975597373"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For deterministic Z=f(X) evaluated on same population and target Y, I(Y;X)=I(Y;Z)+I(Y;X|Z), so compression cannot increase true mutual information. Fitted score may improve through shorter representation and smaller estimation error; separately test held-out predictive score and true information claims. Compression model must use only pre-label train information and apply unchanged to test."
+      ],
+      "evidence": [
+        "FSR02 data processing identity and finite-sample categorical null demonstrate estimation error mechanism. No original independent real-market compression experiment."
+      ],
+      "limitations": [
+        "No generic guarantee compressed features retain all relevant information; if encoding learns test labels or population differs, comparison invalid. Avoid equating improved fitted signal with created economic knowledge."
+      ]
+    },
+    {
+      "id": "binary_fano_error_bound",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr02-information-entropy-20261226.md",
+          "ref": "e7a6b4f061018b56b216a24282d0535074b45191",
+          "blob": "de06c4f4fea1805dbd9447bccfb1037975597373"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "conditional_entropy_lower_bound",
+          "type": "scalar",
+          "unit": "bit",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bayes_error_lower_bound",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "accuracy_upper_bound",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "True discrete binary entropy bits; error indicator with X and chosen Bayes decision reconstructs Y, hence H(Y|X) ≤ h2(Pe) on Pe∈[0,.5]. Given justified lower bound h∈[0,1] on true conditional entropy, Pe≥h2^{-1}(h) on lower branch, accuracy≤1−h2^{-1}(h). Endpoint h=0 gives trivial error lower 0 and accuracy upper 1; h=1 => .5/.5. For multiclass use Fano extra Pe log2(K−1); no binary inverse substitution."
+      ],
+      "evidence": [
+        "FSR02 exact theoretical identity/inequality, no real market accuracy estimate."
+      ],
+      "limitations": [
+        "Unknown true entropy or unjustified finite-sample plug-in estimate does not provide rigorous bound. No conversion to probability of profit or strategy qualification."
+      ],
+      "reason": "Pure scalar inversion can be implemented with validated monotone bisection but no adapter registered; entropy estimate prerequisites unresolved."
+    }
+  ]
+}

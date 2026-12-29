@@ -1,0 +1,51 @@
+{
+  "denominator": 234,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-X06-KNOWLEDGE-20261227-1",
+      "components": [
+        "scale_prior_domain_alignment"
+      ]
+    },
+    {
+      "id": "URA-EBR01-JOINT-FACTOR-MECHANISM-20261228-1",
+      "components": [
+        "joint_factor_marginal_mse"
+      ]
+    },
+    {
+      "id": "URA-EBR06-HMA-CADENCE-20261228-1",
+      "components": [
+        "multi_cadence_rank_hold"
+      ]
+    },
+    {
+      "id": "URA-EBR11-HMA07-SELECTION-20261228-1",
+      "components": [
+        "historical_selection_stability_boundary"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-MOREIRA-MUIR-MARKET-OVERLAY-20261228-1",
+      "components": [
+        "inverse_variance_market_overlay",
+        "mature_overlay_reference_retention"
+      ]
+    }
+  ],
+  "batch_reviewed": 5,
+  "batch_components": 6,
+  "batch_status": {
+    "hold": 3,
+    "evidence_only": 3,
+    "executable": 0
+  },
+  "cumulative_unique_reviewed_ura": 23,
+  "cumulative_components": 31,
+  "remaining_unreviewed": 211,
+  "partial_not_counted": [
+    "URA-X02A-STATE-20261227-1 restricted source/derived evidence excluded",
+    "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1 source ZIP partial"
+  ],
+  "scope": "Original source code, original report and URA fixed evidence individually read, no private source panels, future source or frozen samples. HOLD means shared protocol data/adapter readiness not economic failure."
+}

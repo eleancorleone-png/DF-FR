@@ -1,0 +1,27 @@
+# B5 independent source-semantic cold review
+
+Actual exact GitHub source retrieval and declared blob readback: 16/16 distinct fixed path/ref/blob records. No raw market data, future or frozen sample, historical experiment replay, execution/production qualification or deployment. Six components (3 HOLD, 3 evidence-only); source semantics audit only.
+
+1. Scale prior, fixed ref 697fff4d867e167dcf630073eb46754393703b39:
+- research/parallel-20261227/knowledge-scale-prior/knowledge_scale_prior.py, README.md, native-worker/README.md.
+- Verified fixed 64 expressions, 12 distinct evaluations/arm, shared exponential-race priorities and only proposal weights differ, no family excluded; observed scale generated independently before label, fixed synthetic worlds. Actual native isolated Worker report confirms aligned positive Brier point estimate below frozen margin, mismatch harmed, joint hypothesis false, null cash. No hard mechanism rule or economic evidence. Source formalization accurate.
+
+2. EBR01 joint-factor, fixed ref 60090ae38851292fceff040060708da3e75461ec:
+- research/ebr-20261228/ebr01-joint-factor-mechanism/trial.py, README.md, INDEPENDENT-COLD-REVIEW.md.
+- Actual code verifies ridge normal equations and joint L1 cap, anchor-only common reference, identical pair fits/scores, standalone abs(mean IC), correlation filter abs(mean correlation), separate fit/dev/test. Test anchor metric calculated before nomination but not consumed in choice, not physical OOS custody. Source primary +0.211563 is **standalone-selected pair test MSE − marginal-selected pair test MSE**, not anchor-only MSE difference. Anchor-specific incremental diagnostic must be separate. Predictor normalization is cross-sectional per 12-asset row (target not standardized). B-seat correction requested; otherwise HOLD/no financial claims and mismatch/null negative boundaries sound.
+
+3. EBR06/HMA cadence, fixed ref 567fba57faa36d3c61ac0c6d7235d68169a87261:
+- research/hma-20261228/ebr06-fed2021-cadence/cadence.py, README.md, INDEPENDENT-COLD-REVIEW.md.
+- Confirmed month t−14:t−2 slice = t−14..t−3, strictly positive mean and index tiebreak else cash, Jan-aligned period steps 1,3,6, targets held by month labels, inclusion of initial/final L1. Source terms native units, 25bp conversion only conditional. Quarterly and half-year lower target change but paired intervals cross zero (half point estimate worse); no funded NAV, realized holding period or future availability. HOLD appropriate.
+
+4. EBR11/HMA selection, fixed ref 394b4a4f2bd0716a5927b9b84cd9701a88db7f67:
+- research/hma-20261228/ebr11-fed2021-selection/selection.py, README.md, INDEPENDENT-COLD-REVIEW.md.
+- Confirmed 205 original columns, 192 complete across both windows and positive development SD, fixed SE and centered synchronized 12-month circular blocks, maxT empirical95 one-sided descriptive. 54 naive → 12 maxT selected, follow-up positivity proportions improve while many omitted later positive, no false-discovery/false-elimination truth. Important boundary correction requested: retrospective inclusion uses later missingness metadata; development score uses only development returns. Do not claim 'no future data availability leaked'. Ranking identities not released to public output. B draft already notes completeness issue, but final limitation must avoid contradictory wording. No qualification change.
+
+5. Moreira–Muir overlay, fixed ref 89c8a45da9ad5511f7313d29c02d3f5a0fe266ee:
+- research/ebr-r-20261228/moreira-muir-market-overlay/score.py, RESULT.md, transfer-cap1/compare.py, transfer-cap1/RESULT.md.
+- Exact source distinguishes prior calendar month's demeaned sum squared vs sample variance ddof1; retrospective A/B normalize c with entire volatility sample, >1 mean exposure and no live claim. Train-only transfer uses rv sum, c ratio of sample SD train market vs unscaled train return, p {0,.5,1,1.5,2}, lag {1,2,3}, cap {.5,.75,1}, p=0 only lag=1 (39 behavior family candidates). B numeric range metadata is not continuous permission; no direct exposure availability. Train behavior SHA on full target array, 96 scored per search arm, 39 training behaviors and all 12 paired intervals span zero. Direct capped author Sharpe higher but absolute mean lower/different risk, prior always static market. Preserve fixed reference and no superiority/alpha claim. No compounded wealth or actual costs, HOLD for adapter; evidence-only comparison appropriate.
+
+Disposition: B5 source-semantic GO conditional on two minor but material wording revisions (EBR01 primary baseline, EBR11 future missingness); all other records hold/evidence-only accurately. B seat notified. Scope limited to checked evidence source and protocol data, not live or independent financial validity.
+
+Final corrected B5 readback 2026-12-29 17:27:08.931538Z: predictor-only 12-asset cross-sectional normalization now explicit; primary held-out standalone-selected minus marginal-selected **pair** MSE now distinguished from anchor diagnostic. EBR11 last limitation explicitly preserves future completeness metadata influence while development score excludes later outcomes and candidate identity/rank is not released. Both revised statements independently verified against originals. Final scoped source-semantic GO.

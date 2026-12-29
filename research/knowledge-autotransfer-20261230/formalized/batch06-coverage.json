@@ -1,0 +1,92 @@
+{
+  "denominator": 234,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R08-1",
+      "base_line": 8,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "dc531664d0395868f6e951bb1c60fb703bc35a01a028039c0ee18b7def6c39f6",
+      "components": [
+        "causal_hmm_filter_vs_smoother"
+      ]
+    },
+    {
+      "id": "URA-R09-1",
+      "base_line": 9,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "64e23e23eee729463ed5f25d172061f430076cec79f8e2cddc939fe4d3e6d6fa",
+      "components": [
+        "correlation_zdistance_redundancy"
+      ]
+    },
+    {
+      "id": "URA-R10-1",
+      "base_line": 10,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "295b7cdd78e222bb56848425e54bfd0936bf34be7fa69ba1df9a57b3da211cf6",
+      "components": [
+        "feedback_delay_backlog_and_observability"
+      ]
+    },
+    {
+      "id": "URA-FSR02-1",
+      "base_line": 70,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "ca3fcf11b5ab3acd271f1efa8d69b5335470e2b0bd6a155831bb3d2dee166937",
+      "components": [
+        "nested_log_score_information_decomposition"
+      ]
+    },
+    {
+      "id": "URA-FSR02-2",
+      "base_line": 71,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "c5d2c73e76df6ea7002883ac1bfc0617350a11f9f5b4cb2a6e1cfb4bc5f17fb8",
+      "components": [
+        "low_marginal_entropy_information_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR02-3",
+      "base_line": 72,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "0e627424bc6626a9beabba9c6b6d563da22f93bccc80b6b9e3baf0a42c7925c5",
+      "components": [
+        "joint_information_xor_negative_screen_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR02-4",
+      "base_line": 115,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "d1e8fa6a36d2f843859d07c2038abaf23467dfd4c7ad0d14ab02835c5270b068",
+      "components": [
+        "deterministic_compression_information_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR02-5",
+      "base_line": 118,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "df38d640dd481515bba5f8519368bd51be7ba36cd3529fca98f38bf2a22a90ff",
+      "components": [
+        "binary_fano_error_bound"
+      ]
+    }
+  ],
+  "batch_reviewed": 8,
+  "batch_components": 8,
+  "batch_status": {
+    "hold": 4,
+    "evidence_only": 4,
+    "executable": 0
+  },
+  "cumulative_unique_reviewed_ura": 31,
+  "cumulative_components": 39,
+  "remaining_unreviewed": 203,
+  "partial_not_counted": [
+    "URA-X02A-STATE-20261227-1 restricted source/derived evidence excluded",
+    "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1 source ZIP partial"
+  ],
+  "scope": "Eight distinct original immutable base rows, all their original document evidence pins read (seven unique source files). FSR02 five claims are independently identified original assets, not newly inflated count. Theoretical/old synthetic evidence only, no market or frozen data access."
+}

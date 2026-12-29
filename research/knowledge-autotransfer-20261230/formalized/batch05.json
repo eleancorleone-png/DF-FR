@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "scale_prior_domain_alignment",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/parallel-20261227/knowledge-scale-prior/knowledge_scale_prior.py",
+          "ref": "697fff4d867e167dcf630073eb46754393703b39",
+          "blob": "7ae0f64d41a65448b98c0154754ffbc21d9fd328"
+        },
+        {
+          "path": "research/parallel-20261227/knowledge-scale-prior/README.md",
+          "ref": "697fff4d867e167dcf630073eb46754393703b39",
+          "blob": "583e02b46a0576ddfddba90f0176b1abdcbd8ad8"
+        },
+        {
+          "path": "research/parallel-20261227/knowledge-scale-prior/native-worker/README.md",
+          "ref": "697fff4d867e167dcf630073eb46754393703b39",
+          "blob": "cdfad190995e828f71b3743f9bbb611797c72ec6"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Candidate families raw and observed-scale normalized; scale must be known causally before decision, positive finite, no substitution for missing or zero denominator. All fixed 64 threshold/feature/sign candidates remain eligible; weighted exponential-race proposal priority E_i/w_i (w_i>0) selects 12 distinct in source; match scoring and tie order. Compare knowledge, uniform, reversed on same candidate universe and same scoring budget, not total computation claim."
+      ],
+      "evidence": [
+        "Actual fixed-synthetic persisted Worker, aligned normalization prior held-out Brier benefit uncertain and misses frozen lower margin, absolute-scale mismatch harms, null constant cash. Domain-specific weighting not universal exclusion."
+      ],
+      "limitations": [
+        "Synthetic observed scale supplied by DGP; applied 4× weights, 12/64 budget, 0.15 label noise, Brier and cost utilities artificial. Do not deploy source weights or qualification gate. No real financial result."
+      ]
+    },
+    {
+      "id": "joint_factor_marginal_mse",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ebr-20261228/ebr01-joint-factor-mechanism/trial.py",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "6e1866c3dd39d692f20f4519122a0daeb56ae630"
+        },
+        {
+          "path": "research/ebr-20261228/ebr01-joint-factor-mechanism/README.md",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "d8b83786ac960dd5da64457cd8d52a55a42c293b"
+        },
+        {
+          "path": "research/ebr-20261228/ebr01-joint-factor-mechanism/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "ef4e9bef646664c349bcaf0cc8de0495aa90dbf2"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "anchor",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "candidate",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "target",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weights",
+          "type": "vector_series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "marginal_mse",
+          "type": "scalar",
+          "unit": "squared_target_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same aligned fit/development/test panel, exchangeable abstract episodes with per-row cross-sectional normalization of predictors (12 assets in original), not target normalization. Source ridge fit solves 2x2 normal equations without intercept after normalization: A=E[a²]+lambda, B=E[b²]+lambda, C=E[ab], u=E[ay], v=E[by], determinant AB-C², w=(Bu-Cv,Av-Cu)/det, scale both jointly to L1<=cap. Anchor only common baseline. Select candidate by lower development pair MSE vs abs standalone IC or correlation-filter baseline, identical computed fits/scores; primary held-out difference = test MSE of STANDALONE-selected pair minus test MSE of development-MSE-selected MARGINAL pair; anchor-only MSE minus pair MSE is a separate diagnostic. Preserve independent candidate and anchor effects."
+      ],
+      "evidence": [
+        "Planted suppressor selected 12/12 marginal vs 0/12 standalone, test MSE gain +0.21156; mismatch reverses and all economic proxy net negative; null no reliable benefit."
+      ],
+      "limitations": [
+        "Not proven financial factor selection. Training target mature, selection before test-arm outcomes; original fixed anchor diagnostic touches test before nomination but not used for choice, no physical custody. Ridge .02 and cap2 artificial; aggregate IC sensitivity and target economics need separate tests."
+      ],
+      "reason": "Existing standalone synthetic source functions not registered; typed numeric matrix/time contract and degenerate determinant/target support must be validated."
+    },
+    {
+      "id": "multi_cadence_rank_hold",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/hma-20261228/ebr06-fed2021-cadence/cadence.py",
+          "ref": "567fba57faa36d3c61ac0c6d7235d68169a87261",
+          "blob": "760c204d9c94fee0e7c25eea33942221cb6c2d87"
+        },
+        {
+          "path": "research/hma-20261228/ebr06-fed2021-cadence/README.md",
+          "ref": "567fba57faa36d3c61ac0c6d7235d68169a87261",
+          "blob": "2d1c35cf3f790432f61ac1d5a85599d0d7c8a93c"
+        },
+        {
+          "path": "research/hma-20261228/ebr06-fed2021-cadence/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "567fba57faa36d3c61ac0c6d7235d68169a87261",
+          "blob": "1f5d2723a95f72ed0162b2eb67241b25d3f16fb1"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "factor_spread",
+          "type": "vector_series",
+          "unit": "UNKNOWN",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Calendar_month; at fixed January-aligned decision t rank three factor historical means over t−14..t−3 inclusive, 12 observations. Choose strictly positive best, tie by original column index, else cash (zero risk weights). For research cadence 1,3,6 calendar months, update on starting month and hold target unchanged between scheduled decisions. Targets fixed before corresponding outcome, not same-close signal. Original L1 measures target changes with initial/final exit, not drift or real execution."
+      ],
+      "evidence": [
+        "Original choose()/make_arms() source control verifies t−1,t−2 mutations cannot change target t; actual fixed historic quarterly and half-year lower L1 but no robust net value gain. Fixed equal/single/cash controls retained."
+      ],
+      "limitations": [
+        "FEDS author factor spread unit and historical first publication UNKNOWN; native addition and conditional cost only, not compounded funded returns. Slower updates not universal economic improvement. No automatic cadence selection or new formal gate."
+      ],
+      "reason": "Source-specific calendar/history adapter and known units/availability absent from shared execution path."
+    },
+    {
+      "id": "historical_selection_stability_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/hma-20261228/ebr11-fed2021-selection/selection.py",
+          "ref": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67",
+          "blob": "54c3f3945dbb9fbad033a2086dd08a95ecbbacc9"
+        },
+        {
+          "path": "research/hma-20261228/ebr11-fed2021-selection/README.md",
+          "ref": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67",
+          "blob": "296e1b95c7d10631b9ab53cb5a35e9abac1a73c0"
+        },
+        {
+          "path": "research/hma-20261228/ebr11-fed2021-selection/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "394b4a4f2bd0716a5927b9b84cd9701a88db7f67",
+          "blob": "4e129c1b7d01356a15bb54f9e265953fa54fef0e"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Freeze candidate family by information available at selection; separately record missing development, missing later, zero variance, selected and not selected. For source descriptive audit only, t=(mean_dev-cost)/(sd_dev/sqrt(n)); centered common calendar block bootstrap build joint max statistic at fixed dev standard error, compare positive mean, naive t and maxT thresholds. Use distinct independent validation to assess economic validity, not post hoc counts."
+      ],
+      "evidence": [
+        "Actual historical factor panel stricter screening reduces retained count and raises later positive proportion; many omitted later positive; neither identifies true missed alpha nor FDR. Source used both development and later metadata to filter complete columns, hence retrospective only."
+      ],
+      "limitations": [
+        "Source's maxT approximation centered circular 12-month block and fixed-SE, not general HAC, exact FWER, FDR or formal qualification. Costs .25 native conditional unit not confirmed. Later completeness metadata affects eligibility; later outcomes not used for development score; no candidate identities/ranking released."
+      ]
+    },
+    {
+      "id": "inverse_variance_market_overlay",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/score.py",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "d3e8f6432c77fdfbeb4851e2e76e3312074ca1fd"
+        },
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/RESULT.md",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "94e541d337ce034bc95795f74bfa23e9423d9bef"
+        },
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/transfer-cap1/compare.py",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "d045bebd250b46f5a40882f01c88a477ae36a6a9"
+        },
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/transfer-cap1/RESULT.md",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "605bd2e42285e6966885f163aabfcdf5df075fe4"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "daily_market_excess",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        },
+        {
+          "name": "monthly_market_excess",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weights",
+          "type": "series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {
+        "p": {
+          "min": 0,
+          "max": 2,
+          "default": 1,
+          "mutable": true
+        },
+        "lag": {
+          "min": 1,
+          "max": 3,
+          "default": 1,
+          "mutable": true
+        },
+        "cap": {
+          "min": 0.5,
+          "max": 1,
+          "default": 1,
+          "mutable": true
+        }
+      },
+      "dependencies": [],
+      "conditions": [
+        "Calendar_month with variable counted trading days, each completed prior month realized variance v_m=sum_d(r_d-mu_m)^2 in percent², NOT sample variance v/(n−1), which source tested separately. For family exponent p and integer lag ell>=1, compute unscaled train payoff f_t/v_(t−ell)^p. Fit c=sample_sd(f_train)/sample_sd(unscaled_train) using past train only, positive finite. Freeze p/ell/c and cap; w_t=min(cap,c/v_(t−ell)^p) with 0<=w<=1 under cap1 research transfer. Reject invalid variance and inadequate observed release times. Training window not evaluation. Monthly excess w*f not funded total return."
+      ],
+      "evidence": [
+        "Historical forensic replication with both variance definitions close to published market row but uses full-sample posterior scale and is not causal; separate train-fixed capped overlay transfer actually ran and kept mature reference, no comparative author-prior search improvement."
+      ],
+      "limitations": [
+        "Daily market excess percentages as original; scaling c units depend on p and chosen return scale. Do not mix variance estimators or forecast uses. Original A/B >1 mean exposure; full sample cannot drive live w. Target-change proxy does not include actual drift, initial/final funded ledger or leverage/fees. Distinct risk levels and no independent time OOS."
+      ],
+      "reason": "Typed multiscale month/day aggregation and train-lock/causal availability not yet registered. Keep exact p∈{0,.5,1,1.5,2}, lag∈{1,2,3}, cap∈{.5,.75,1} source finite grid; numeric ranges are outer metadata, not permission for continuous mutation."
+    },
+    {
+      "id": "mature_overlay_reference_retention",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/score.py",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "d3e8f6432c77fdfbeb4851e2e76e3312074ca1fd"
+        },
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/RESULT.md",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "94e541d337ce034bc95795f74bfa23e9423d9bef"
+        },
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/transfer-cap1/compare.py",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "d045bebd250b46f5a40882f01c88a477ae36a6a9"
+        },
+        {
+          "path": "research/ebr-r-20261228/moreira-muir-market-overlay/transfer-cap1/RESULT.md",
+          "ref": "89c8a45da9ad5511f7313d29c02d3f5a0fe266ee",
+          "blob": "605bd2e42285e6966885f163aabfcdf5df075fe4"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Keep mature direct implementation and static market/cash baseline; when comparing search, count unique training target behavior hashes, not parameter tuples; preserve exact cost and risk units and independent economic criteria. Equal nominations does not imply equal CPU or independent markets. Prior closeness rank cannot be deemed helpful without paired net outcomes."
+      ],
+      "evidence": [
+        "Moreira–Muir capped direct overlay higher observed Sharpe but lower absolute mean/different risk; prior arm always selected static market, not novel alpha; all 12 paired cost-dependent intervals cross zero."
+      ],
+      "limitations": [
+        "No evidence all strategies fail or mature overlay economically superior in independent horizon. Do not force evolution or claim same risk."
+      ]
+    }
+  ]
+}
