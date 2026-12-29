@@ -1,0 +1,118 @@
+{
+  "schema": "DF_FR_WRITER_BINDING_R0_INDEPENDENT",
+  "candidate": "../r0/source-contract.json",
+  "original_ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+  "original_blob_sha": "af2929abbce14f36c3993d9bdc6f9479ab4a9466",
+  "author_actual": {
+    "actual_connections": 0,
+    "actual_sqlite_constraints_transactions": true,
+    "bridge_sha256": "dfe28ec608a76df118fd0bfbabe5514effbc6b4826c58f4b6191caf7ccae9084",
+    "candidate_journal_sha256": "7a337880a140beceb53697be572e632d2b259d25d0b903e6f015689665756fc1",
+    "checks": 32,
+    "durable_commit_witnesses": 0,
+    "exact_outer_closed_row_retained_in_memory": true,
+    "existing_writer_observe_called": true,
+    "generation_recovery_native": "NOT_RUN",
+    "native_file_init": "NOT_RUN",
+    "native_writer_flock": "NOT_RUN",
+    "raw_market_data": 0,
+    "real_orders": 0,
+    "scope": "SQLITE_MEMORY_ONLY",
+    "source_journal_sha256": "0480500ca1190c976b0e72642b1afaf8bca41170059ba1e9d91793211d2465bc"
+  },
+  "independent_added_py": "\n    # independent cold probes using real journal methods and same seeded SQLite seam\n    independent={}\n    l1,d1=lane('COLD1',11)\n    l2,d2=lane('COLD2',12)\n    try:\n        v=bridge([l1,l2]);independent['mismatched_clock_tuple_accepted']=True\n    except B.BridgeError:\n        independent['mismatched_clock_tuple_accepted']=False\n    # unknown nested receive from callback must stop before any newly received record.\n    l3,d3=lane('COLD3',13);b3=bridge([l3]);nested=[]\n    def recv_reentrant():\n        nested.append(b3.receive_once(lambda:(_ for _ in ()).throw(AssertionError('nested recv invoked'))))\n        return wire(l3)\n    outer=b3.receive_once(recv_reentrant)\n    independent['reentrant_nested']=(nested,outer,d3.execute('SELECT COUNT(*),COUNT(witness_mono) FROM observations').fetchone(),b3.receive_once(lambda:(_ for _ in ()).throw(AssertionError('after hold recv invoked'))))\n    # Rollback vs uncertainty after first commit, existing real SQL transaction body\n    for idx,stage in enumerate(('before_commit','after_commit','before_witness_commit'),20):\n        l,d=lane('COLD'+str(idx),idx);b=bridge([l]);calls=[]\n        original=l.writer.observe\n        def observe(outer,wall,mono,advance,original=original,stage=stage):\n            def hook(s):\n                if s==stage:raise RuntimeError('injected failure')\n            return original(outer,wall,mono,advance,hook=hook)\n        l.writer.observe=observe\n        status=b.receive_once(lambda:wire(l))\n        later=b.receive_once(lambda:calls.append('unexpected'))\n        independent['inject_'+stage]=(status,d.execute('SELECT COUNT(*),COUNT(witness_mono) FROM observations').fetchone(),d.execute('SELECT state FROM sessions').fetchone(),later,len(calls))\n    # Existing local failures stop affected route and never claim a witness on skip.\n    l4,d4=lane('COLD4',30);b4=bridge([l4])\n    invalid=b4.receive_once(lambda:wire(l4,override_symbol='WRONG'))\n    skip=b4.receive_once(lambda:wire(l4))\n    independent['known_invalid_then_skip']=(invalid,skip,d4.execute('SELECT COUNT(*),COUNT(witness_mono) FROM observations').fetchone())\n    print(json.dumps({'independent_probe':independent},sort_keys=True))\n",
+  "independent_actual": {
+    "independent_probe": {
+      "inject_after_commit": [
+        {
+          "status": "SHARD_HOLD_WRITER_OR_WITNESS_UNKNOWN",
+          "writer_called": true
+        },
+        [
+          1,
+          0
+        ],
+        [
+          "HOLD"
+        ],
+        {
+          "status": "SHARD_ALREADY_HELD",
+          "writer_called": false
+        },
+        0
+      ],
+      "inject_before_commit": [
+        {
+          "status": "SHARD_HOLD_WRITER_OR_WITNESS_UNKNOWN",
+          "writer_called": true
+        },
+        [
+          0,
+          0
+        ],
+        [
+          "HOLD"
+        ],
+        {
+          "status": "SHARD_ALREADY_HELD",
+          "writer_called": false
+        },
+        0
+      ],
+      "inject_before_witness_commit": [
+        {
+          "status": "SHARD_HOLD_WRITER_OR_WITNESS_UNKNOWN",
+          "writer_called": true
+        },
+        [
+          1,
+          0
+        ],
+        [
+          "HOLD"
+        ],
+        {
+          "status": "SHARD_ALREADY_HELD",
+          "writer_called": false
+        },
+        0
+      ],
+      "known_invalid_then_skip": [
+        {
+          "status": "HOLD_SOURCE_CONTRACT",
+          "writer_called": true
+        },
+        {
+          "status": "SKIP_BLOCKED_SYMBOL",
+          "writer_called": false
+        },
+        [
+          0,
+          0
+        ]
+      ],
+      "mismatched_clock_tuple_accepted": true,
+      "reentrant_nested": [
+        [
+          {
+            "status": "SHARD_HOLD_REENTRANT",
+            "writer_called": false
+          }
+        ],
+        {
+          "status": "SHARD_HOLD_WRITER_OUTCOME_UNKNOWN",
+          "writer_called": true
+        },
+        [
+          1,
+          1
+        ],
+        {
+          "status": "SHARD_ALREADY_HELD",
+          "writer_called": false
+        }
+      ]
+    }
+  },
+  "conclusion": "HOLD_R0_REENTRANCE_AND_PHYSICAL_EPOCH; actual independent SQLite memory controls otherwise pass; no native writes/flock/durability/source claims."
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "DF_FR_SHARED_WRITER_BINDING_CANDIDATE_R1",
+  "original_ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+  "original_path": "research/stage-b-shadow-20261229/shared-arrival-journal/journal.py",
+  "original_blob_sha": "af2929abbce14f36c3993d9bdc6f9479ab4a9466",
+  "execution": "python -B stdin; call test(old_exact_source,candidate_exact_source,bridge_exact_source,capture_exact_source,parser_exact_source). Exact source pins prior R2. Actual independent sqlite :memory: databases, exact init SQL AST extraction, Writer observe/opened/status. Path/connection seam plus seeded session only; native file initialization/lock NOT_RUN.",
+  "limits": [
+    "Native file initialization, flock, fsync, crash/recovery, actual source identity, network, rate controls and actual market/economy are NOT_RUN/HOLD.",
+    "Writer source path/fence must independently bind to lawful private D/WSL root before native test; no global root mutation during shared run. Every lane keeps existing DB schema/path, no per-symbol process, disk overhead unmeasured.",
+    "Closed admitted rows retain exact original combined envelope text; no claim all unclosed/duplicate/rejected raw retained. Source-level product guard supplied by independently qualified binder; no actual UM/CM proof, no transport opening or reconnect.",
+    "No formal strategy qualification, no real orders or actual market access. Old source untouched."
+  ]
+}
