@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T10:53:14.787Z",
+  "updated_utc": "2026-12-29T11:15:52.367Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -902,6 +902,36 @@
       "ref": "2c3a56c64daffcc16b9cbee8323a787914397855",
       "path": "research/stage-b-shadow-20261229/binance-closed-stream-clock-diagnostic/RESULT.md",
       "scope": "One new diagnostic window after classification fix, rejects first unclosed event after local receipt timestamp. No qualified closed bars or reference ledger; local host clocks inconsistent."
+    },
+    {
+      "name": "Binance official source-time bracket",
+      "ref": "129195afc699387b8377dafb0021ea5c3acb5318",
+      "path": "research/stage-b-shadow-20261229/binance-rest-clock-bracket/technical-receipt.json",
+      "scope": "Single public metadata time request; interval includes zero, no clock calibration authority."
+    },
+    {
+      "name": "Binance actual isolated streaming capture",
+      "ref": "ab7f55cddac9c3afc67faf28aeccc5f2e64fb67d",
+      "path": "research/stage-b-shadow-20261229/binance-isolated-stream-capture/RESULT.md",
+      "scope": "36 actual frames/2 closed locally persisted, strict rejected clock, no scoring; independent source capture only."
+    },
+    {
+      "name": "Official WSL time service repair and strict postfix HOLD",
+      "ref": "8a7ba6b0f7334fb209d8dbf16f008b754715d5a1",
+      "path": "research/stage-b-shadow-20261229/binance-clock-recovery-postfix/RESULT.md",
+      "scope": "Owner performed Canonical recommended duplicate time-service disable; bracket improved, strict cross-clock still rejects first closed event."
+    },
+    {
+      "name": "Stage A wide structural seed supply",
+      "ref": "dfcf12730190700582d0779e3b947ed7c84c6424",
+      "path": "research/stage-b-shadow-20261229/wide-structural-seeds/RESULT.md",
+      "scope": "12 existing-validator structures, 9 new vs union. No scoring, new behavior or financial qualification."
+    },
+    {
+      "name": "Binance actual arrival-order reference research",
+      "ref": "e4c7db42d3775ea5bf2040f29b4e2a3a27be5d37",
+      "path": "research/stage-b-shadow-20261229/binance-arrival-reference/RESULT.md",
+      "scope": "Three actual closed bars, fixed decision persisted before later receives, two reference accounts; independent local computation. Absolute clock, virtual fills and formal B remain unqualified."
     }
   ],
   "active": [
