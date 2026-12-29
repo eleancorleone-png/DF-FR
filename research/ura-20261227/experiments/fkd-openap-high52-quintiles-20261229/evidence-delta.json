@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_HIGH52_INCREMENTAL_RETURN_NOT_SUPPORTED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-OPENAP-HIGH52-QUINTILES",
+  "base_assets": [
+    "URA-EBR03-FEDS2021-MECHANISMS-20261228-1"
+  ],
+  "new_asset_id": "URA-FKD-OPENAP-HIGH52-QUINTILES-20261229-1",
+  "new_source_result_ref": "git:blob:69f1800d0055ccd5919d1eb95a30891a4d81b173",
+  "raw_result_sha256": "b5c3bd8d6833f1db9c23960bdfd13b375250d3d0d5d81db649dfa2bfac101162",
+  "result_commit": "503f683b460d7f91ec221433e1251a554c17e520",
+  "disposition": "OpenAP陈/Zimmermann 2026.10 CC BY4.0 CIZ固定dd105425，作者VW五分位源一次GET200 13896457B、SHA匹配公布值。High52拆股/当月最高修订；原GH并非此VW组合。三固定High52/Mom6m/Mom12m，每组5个作者袖，1990–2004/2005–2019各180月、5400组行，全部观察+人工同族EW5+现金。作者VW五组仅统一分位和权重，High52形成6月vsMom3月，信号按+1月入收益，非同频纯机制。R0因错误要求每月signallag单调而在经济计算前HOLD；作者固定源码证明旧组在持有期间填充、signallag为当期滞后信号，R2修正为诊断，未改经济假设/臂/窗口，R1本地记录未运行。实际名义形成月跨序0/0/0，持有36/6/2，保留而非错误淘汰。High52 Q05−Q01月均百分点1.01390[.02665,1.93871]→.14188[−.83553,.99414]，相对Mom6/12 Q05各窗配对均差均负且2,000个12月block区间跨0。25bp外层L1假设费，High52 Q05对同族EW5累计log增量+.70321→−.05933，后窗年化7.17%低于EW5 7.60%；High52波动较普通动量袖低，但不等增量或风险等价。206280项内部SQL/Decimal交叉对照，独立22772项全114路径/10区块对照无差。科学用途：高点锚定保留为不同条件机制，区分形成与持有时钟、标签/实时信号漂移、费用与全组供给；测试未获稳定增量收益，不硬淘汰或事后反选。非独立OOS/真实执行/正式资格。",
+  "retained_gaps": [
+    "作者历史公开组合CC BY4.0，原始Parquet/SignalDoc未公开转发；历史首次可得及修订vintage未知，非完整原GH论文或从逐股原数据忠实复现。",
+    "作者High52/Mom持有形成频率不同；不同家族同序号组未必同成分，无法识别纯信号增量、成分互补或真实组合换手，不能把Q05-Q01均差当可投资LS账户。",
+    "仅计外层市场权重漂移L1假设费，底层成分换手、流动性、融资/借券/税/费用和成交不可得。人工同族EW5非独立市场基准。",
+    "历史窗口已暴露，区块区间描述、未作多重检验修正；不能据较低波动证明经济优势，不改正式资格、无ESA、无真实交易或PRD变更。",
+    "R0错误源断言纠正不等评价器错误淘汰真实有效策略；独立核验可验证三版哈希及本地未运行记录但无法完全独立证明不存在先前执行。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:fcc82d689b99b9a4ea62ee826840621ba8a955bc",
+  "new_asset_content_hash": "5a935ed754814b92c93f57e17dde434ab8da1a12ab95a15cfb3c746affe41b61"
+}
