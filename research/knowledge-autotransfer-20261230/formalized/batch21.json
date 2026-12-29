@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "native_replay_independent_ledger_differential_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r02-simulation-engines-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "cf0bcb3f8744fc33b1af8f6f103d4d69395f9466"
+        },
+        {
+          "path": "research/df-fr-open-source-market-strategy-fidelity-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "e099c28a458e0812a94cf8c5730472307c07fc8f"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "canonical_events",
+          "type": "series",
+          "unit": "typed_events",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "instrument_rules",
+          "type": "series",
+          "unit": "rule_version",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cash_position_fill_difference",
+          "type": "series",
+          "unit": "typed_difference",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same event identity, causal clock, intent, venue rule version, fees and matching assumptions; compare event order, partial fills, cash, positions and rejections using independent integer/decimal oracle, not engine majority."
+      ],
+      "evidence": [
+        "Original R02 receipt survey cites native rc11 callback parity, synthetic L2 IOC and funding oracle, scoped recovery, negative parallel speed and optimization tests."
+      ],
+      "limitations": [
+        "Candle close fill and precise path can yield similar total return but different economics. No new engine benchmark, applicability or formal acceptance. External documentation version cannot prove installed behavior."
+      ]
+    },
+    {
+      "id": "simulation_fidelity_lane_contract",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r05-synthetic-markets-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "c73b74457ddd3437c36d78bc7d516d8930a0c3ba"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "mechanism_features",
+          "type": "series",
+          "unit": "typed_feature_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fidelity_scope",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Keep deterministic accounting fixtures, exogenous statistical trajectories, state-dependent order flow and endogenous multiagent models distinct. Historical replay separate. Standard stationary GARCH(1,1): ω>0, α,β≥0, α+β<1; standardized innovations. Linear positive Hawkes stable under spectral radius of integrated kernel matrix <1 under standard assumptions."
+      ],
+      "evidence": [
+        "R05 original literature/receipt survey; 31 AST structures only2 behavior fingerprints on constant-feature fixture, no dynamic behavior."
+      ],
+      "limitations": [
+        "No real calibration or new execution. Stress frequencies not real probabilities; added agents do not guarantee realism. Not approval for modeling restricted sources or new component."
+      ]
+    },
+    {
+      "id": "marginal_identity_not_temporal_joint_functional_equivalence",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r06-synthetic-real-validation-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "947f7060fcd2fd7c6383caac579c2590ef66e0d9"
+        },
+        {
+          "path": "research/df-fr-r35-market-realism-20261226.md",
+          "ref": "ce48adc0d0f63724ef053e5c0a833849b50fe156",
+          "blob": "8ce18491e44650ebc3fba08a0f3b024fe01c220a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "x_y",
+          "type": "series",
+          "unit": "common_feature_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "W1",
+          "type": "scalar",
+          "unit": "common_feature_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "dependence_diagnostic",
+          "type": "scalar",
+          "unit": "correlation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Equal n empirical one-dimensional W1=mean absolute sorted differences. Keep common frozen development scale, not independent standardization. Preserve temporal/joint dependencies and distinguish observational vs interventional claims."
+      ],
+      "evidence": [
+        "R35 original deterministic same sorted returns, absolute lag1 autocorrelation .995 vs .00251256; same marginals with cross-variable correlation −1 vs +1. R06 shuffle counterexample and proposed functional transfer."
+      ],
+      "limitations": [
+        "Nonrejection not equivalence; no financial calibration or actual strategy transfer proof. No new tests or accepted tolerances."
+      ]
+    },
+    {
+      "id": "parameter_discrepancy_nonidentification",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r44-feedback-dynamic-calibration-20261226.md",
+          "ref": "6dd000f4436b7753dcce7f0b0b07615794f3db51",
+          "blob": "c18a235c5965103dc4b0da1d740e76e61fb48854"
+        },
+        {
+          "path": "research/df-fr-r01-r46-engineering-coverage-audit-20261226.md",
+          "ref": "4c6ce838e89648a5808683706abf04509cc5a6c6",
+          "blob": "89bb293439929d8cea10ecfa3f023b29007aab84"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "y",
+          "type": "series",
+          "unit": "observable_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "theta_delta",
+          "type": "scalar",
+          "unit": "observable_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "identified_sum",
+          "type": "scalar",
+          "unit": "observable_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "y=θ+δ+ε unchanged under θ→θ+c, δ→δ−c absent additional constraints. Simulation-based calibration tests inference given assumed simulator, not real model validity."
+      ],
+      "evidence": [
+        "R44 original algebra; coverage audit explicitly revised R44 direct implementation to indirect as task feedback not market calibration."
+      ],
+      "limitations": [
+        "Actual market structural vs parameter discrepancy remains unidentified; no dynamic market calibration from task-receipt proof."
+      ]
+    },
+    {
+      "id": "validation_gated_update_information_budget_confounded",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r44-feedback-dynamic-calibration-20261226.md",
+          "ref": "6dd000f4436b7753dcce7f0b0b07615794f3db51",
+          "blob": "c18a235c5965103dc4b0da1d740e76e61fb48854"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "development_validation_test",
+          "type": "series",
+          "unit": "synthetic_scalar",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preupdate_test_MSE",
+          "type": "scalar",
+          "unit": "squared_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "attempts_updates",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Synthetic scalar p initialized0, test scored before update; periodic every5, event |q−p|>.4, gated event additionally independent validation MSE reduction>.05, total attempts≤20; validation available only to gated."
+      ],
+      "evidence": [
+        "100 seeds; fixed, periodic, event, gated mean MSE 1.39914/1.24298/1.14335/1.08268; accepted updates 0/20/19.24/7.79."
+      ],
+      "limitations": [
+        "Equal attempt limit not information, updates, CPU or actual cost parity. Zero-state error proxy not proof of forgetting. No financial validation or policy superiority."
+      ]
+    },
+    {
+      "id": "composite_identity_console_projection_proxy_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r45-console-information-architecture-20261226.md",
+          "ref": "122f0cf155a608c141fc00cf4927352a91040454",
+          "blob": "d4b7464c6b6fc38749fdbbf2621e6970f6db9ce7"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "mode_run_source_version_id",
+          "type": "series",
+          "unit": "identity_tuple",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wrong_mode",
+          "type": "scalar",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "steps_proxy",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same numeric ID across3 modes; ambiguous first item has wrong-mode probability 2/3 under random permutations. Composite identity resolves ambiguity; projections retain source/version/time/units, not authoritative ledger."
+      ],
+      "evidence": [
+        "R45 26,400 synthetic tasks, flat ambiguous 1,599 plus15,959 wrong-mode, filtered/composite zero by construction. Cross-mode proxy at n=240 721.449/243.164/3."
+      ],
+      "limitations": [
+        "Ideal direct link constant step cost assumed, not implementation, human latency/cognition or comparative UI proof. Equal indexed capabilities not tested."
+      ]
+    },
+    {
+      "id": "feedback_lag_vs_fixed_state_mapping",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/msc03-dynamic-selection-20261226/README.md",
+          "ref": "bf8e24f9c3218c753a58c9147ee018466b19499a",
+          "blob": "14a5e5e9f9c37873a9aea638c217567ec5b03160"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "q",
+          "type": "series",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "y_matured",
+          "type": "series",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feedback_score",
+          "type": "series",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "target_weights",
+          "type": "series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Heuristic score_t=.97 score_(t−1)+.03 y_(t−delay) when mature; q from fixed causal observation and one-step forecast, hard=argmax(q), heuristic softmax over log(q+1e−12)+.5 score plus cash logit0. Fixed mappings do not use matured payoff. Net fixture sum(v*y)−2‖v−w‖₁."
+      ],
+      "evidence": [
+        "Original 1024×400 shared paths, stable delay1 vs10 hedge 2.230→1.399 bp/step; hard stays4.763. Structural shift delay1 hedge second half −.950, delay10 −1.529."
+      ],
+      "limitations": [
+        "q is forecast for next state but applied to current z_t payoff; horizon mismatch, known state model; full-information proxy not selected-only feedback, classical Hedge theorem not established, no true execution."
+      ],
+      "reason": "Need horizon alignment, actual matured feedback and approved target path adapter."
+    },
+    {
+      "id": "drift_alarm_threshold_stability_adaptation_tradeoff",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/msc04-drift-adaptation-20261226/README.md",
+          "ref": "9637c7492d05e7c02c92e7d5c6ed53c41e4d82d5",
+          "blob": "14f75350e313e09e798722f9443c5f6be32878e4"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "old_mapping_mature_payoff",
+          "type": "series",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "state",
+          "type": "series",
+          "unit": "categorical",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "alarm_delay",
+          "type": "scalar",
+          "unit": "simulation_steps",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "test_net",
+          "type": "scalar",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Synthetic one-sided accumulator c=max(0,c+4−v−1), prior observed payoff only; threshold60/180 resets on alarm, suppressed for unknown prior state; adaptation remains enabled after first alarm, distinct from formal detector."
+      ],
+      "evidence": [
+        "Original paired threshold trials, stable trigger 2.737→2.913 bp/step, abrupt 1.840→1.185; abrupt first post-change alarm conditional delays6.05→17.59."
+      ],
+      "limitations": [
+        "Old mapping feedback monitored even after adapt, repeated alarms may pause unnecessarily; no true novelty detection, unknown state planted; weight/switch cost proxy not actual turnover, not native ADWIN/Page-Hinkley."
+      ]
+    },
+    {
+      "id": "equal_evaluations_not_equal_genotype_coverage",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/msc05-conditional-evolution-20261226/README.md",
+          "ref": "051f98c7a91e3c50bd9225a837603b698eed4c5e",
+          "blob": "9f06ce586c5e859bb064351ce3175b80563be0ff"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "genotype",
+          "type": "series",
+          "unit": "ternary_coefficients",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "state",
+          "type": "series",
+          "unit": "categorical",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "score",
+          "type": "series",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "unique_genotypes",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "independent_net",
+          "type": "scalar",
+          "unit": "bp_per_step",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Ternary vector length6 (729 genotypes), sign of linear feature combinations; same240 draws per search but mutation repeats. Integrated cost 1 bp per absolute position change; compare distinct+total evals and full joint path; distinguish genotype vs behavioral dedup."
+      ],
+      "evidence": [
+        "Original 24 seeds, planted edge6 random/global/niche test .4701/.1525/.31, unique genotypes205.625/46.8333/75.5417; after shift warm/cold recovery negative across arms. Null edge test all negative."
+      ],
+      "limitations": [
+        "Not native GP or canonical MAP-Elites; no actual execution, formal multiple testing or uncertainty intervals. Conditional isolated score differs from integrated turnover; warm starts use conditional elites even global arm."
+      ]
+    }
+  ]
+}

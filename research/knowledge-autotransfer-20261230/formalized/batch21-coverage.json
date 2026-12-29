@@ -1,0 +1,92 @@
+{
+  "batch": 21,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 194,
+  "author_reviewed_after": 203,
+  "components_before": 202,
+  "components_after": 211,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R02-1",
+      "base_line": 2,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "9ef42cc8a23c9710a861b4d2588a78d3db78e29fc2f9a555731d7f7bfac852e6",
+      "components": [
+        "native_replay_independent_ledger_differential_boundary"
+      ]
+    },
+    {
+      "id": "URA-R05-1",
+      "base_line": 5,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "ebf5017c1f4b2237911704d3a234bee662f2aff6d1cc2335200e29ee625d2b01",
+      "components": [
+        "simulation_fidelity_lane_contract"
+      ]
+    },
+    {
+      "id": "URA-R06-1",
+      "base_line": 6,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "e9158790c004fe4460727ccb0d1da02b80c5addb4c4793c7d41d7b8d462f5211",
+      "components": [
+        "marginal_identity_not_temporal_joint_functional_equivalence"
+      ]
+    },
+    {
+      "id": "URA-R44-1",
+      "base_line": 48,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "850ddf3ff202df2e81fe9e1a856241adb5942a5aea47c3eab5f67c21aa15941c",
+      "components": [
+        "parameter_discrepancy_nonidentification"
+      ]
+    },
+    {
+      "id": "URA-R44-2",
+      "base_line": 49,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "24e929579c6321e7af808842f936cbcafd82cfbeb8293deeca8f5356c521fa11",
+      "components": [
+        "validation_gated_update_information_budget_confounded"
+      ]
+    },
+    {
+      "id": "URA-R45-1",
+      "base_line": 50,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "365125d193ff81b3a4d9a30633b42d437f438865bca2d142ca9a331d59804032",
+      "components": [
+        "composite_identity_console_projection_proxy_boundary"
+      ]
+    },
+    {
+      "id": "URA-MSC03-1",
+      "base_line": 112,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "e289335f54ac0419d6ea13c34153df3d8270b7b0e3caa20fb20d8f05a55105ad",
+      "components": [
+        "feedback_lag_vs_fixed_state_mapping"
+      ]
+    },
+    {
+      "id": "URA-MSC04-1",
+      "base_line": 113,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a985184f5e53cd178726d2a6b42c6bd113d26d70e3cd970f9dca71bcea528da4",
+      "components": [
+        "drift_alarm_threshold_stability_adaptation_tradeoff"
+      ]
+    },
+    {
+      "id": "URA-MSC05-1",
+      "base_line": 114,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "15a5faf3c600ef49f6147f4816138d34798c97ced790de1f5d2bca55eb94da75",
+      "components": [
+        "equal_evaluations_not_equal_genotype_coverage"
+      ]
+    }
+  ],
+  "scope": "Original pinned public reports and embedded synthetic/source survey evidence reviewed, no original market rows, no restricted or frozen data, no re-execution or runtime claim; independent cold pending."
+}

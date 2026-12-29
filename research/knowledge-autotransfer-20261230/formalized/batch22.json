@@ -1,0 +1,846 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "fixed_family_repeated_looks_power_tradeoff",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "d8f43eea5cb3cd69e6d33a2317501a1f4c59b544"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "43601da67947ca9695a566ad87d4bf89e55c5fbf"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/experiment.py",
+          "ref": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+          "blob": "1bb0f10d95f347de4b7ac04266751d38f25a57b5"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/freeze.json",
+          "ref": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+          "blob": "1ddcaea49d49d7215231802e18de62e5f84d975b"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/result.json",
+          "ref": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+          "blob": "14efee639e478f473788d6c89f7b531c18ce6d81"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x05-dependency-peeking-20261227/review-note.md",
+          "ref": "d366ffbf81e3a8fbbce25e2fabd617c0586bbedd",
+          "blob": "103f28a1a147c8c56e84b2b3b377da3b4b38477b"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "bounded_or_gaussian_scores",
+          "type": "series",
+          "unit": "score_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "false_any_rate",
+          "type": "scalar",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "injected_power",
+          "type": "scalar",
+          "unit": "probability",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "K20,T80, looks20/40/60/80, α=.05, exact synthetic marginal p: bounded binomial or known Gaussian AR1 variance n+2∑(n−j)ρ^j. Holm fixed endpoint vs union of four unadjusted-time Holm looks; BY separate FDR. Conditional e-process bounded worlds only, threshold K/α, λ=.5; no AR1 assumed conditional null."
+      ],
+      "evidence": [
+        "4×2000 replicas; global null repeated vs fixed false-any 7.0/3.65%, 8.0/3.4%; injection power 81.35/79.75%, 8.5/6.05%; conditional e-power 63.15%, loss18.2pp exceeds10pp tolerance."
+      ],
+      "limitations": [
+        "Known DGP exact covariance, low AR1 absolute power; not universal financial p-values or adaptive hypothesis-family growth. Paired approximate intervals not simultaneous."
+      ]
+    },
+    {
+      "id": "equal_capacity_mechanism_recovery_no_joint_support",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06a-parallel-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "159a9ae1d2369b3619fc20a2d42898f007c7a5e0"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06a-parallel-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "09baa41892cf77769457f17ba3802316dd94273a"
+        },
+        {
+          "path": "research/parallel-20261227/x06a/aggregate-receipt.json",
+          "ref": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+          "blob": "e1521e5466da5ffab29fda88d0bded773eb081e3"
+        },
+        {
+          "path": "research/parallel-20261227/x06a/experiment.py",
+          "ref": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+          "blob": "5a3f358b1b062d5d9769b956ae33a6eafa5520f7"
+        },
+        {
+          "path": "research/parallel-20261227/x06a/freeze.json",
+          "ref": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+          "blob": "90528c6504e6a783d3a2424fe5b46efe171b4cb8"
+        },
+        {
+          "path": "research/parallel-20261227/x06a/independent-review.md",
+          "ref": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+          "blob": "3772df42b49da9c7b1e35e0314f345ddf1c485c9"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "typed_boolean_candidates",
+          "type": "series",
+          "unit": "synthetic_exposure",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "recovered_truth_classes",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "abstract_net_mean",
+          "type": "scalar",
+          "unit": "synthetic_score_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "32 NULL+32 EDGE, four random/perturb × topK/niche arms, 240 attempts each, common dev-behavior dedup, max capacity3, exact finite125-grid oracle; net mean exposure*y minus 1 per switch incl entry/exit. Co-primary paired niche minus topK averaged generation factors; two individual97.5% t CIs, lower bounds >.25 mechanisms and >.2 units required."
+      ],
+      "evidence": [
+        "61,440 attempts, 21,820 unique arm-local dev behavior and 39,620 repeats; recovery+.234375 [.0366114,.432139], static utility −.0228130 [−.0745874,.0289614], joint unsupported. Shifted dynamic arms all negative."
+      ],
+      "limitations": [
+        "Finite Boolean domain not economic mechanism or future behavior equivalence. Pure synthetic, no actual strategy or native DEAP/Pyribs execution; independent aggregate review not rerun."
+      ]
+    },
+    {
+      "id": "finite_oracle_supply_dedup_retention_loss_decomposition",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06a-evaluation-audit-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "9b67a2d16aa09d1ffaffeab6bc081812bf02fd62"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06a-evaluation-audit-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "ce588f6a9d109e44f8621b1ce8a0fe51bbf31295"
+        },
+        {
+          "path": "research/parallel-20261227/x06a-evaluation-audit/aggregate-result.json",
+          "ref": "ef39abad2e6a126b5d5411dc743d26541ff0d182",
+          "blob": "9fe4ec6890ebf804a35e93a2061f0a4905a9b5da"
+        },
+        {
+          "path": "research/parallel-20261227/x06a-evaluation-audit/audit.py",
+          "ref": "ef39abad2e6a126b5d5411dc743d26541ff0d182",
+          "blob": "b670182958f9e8bcf9da7833e225f117f56786ea"
+        },
+        {
+          "path": "research/parallel-20261227/x06a-evaluation-audit/freeze.json",
+          "ref": "ef39abad2e6a126b5d5411dc743d26541ff0d182",
+          "blob": "04878f25bf5ea54db057643ec6ac35ea5fd74fa3"
+        },
+        {
+          "path": "research/parallel-20261227/x06a-evaluation-audit/independent-review.md",
+          "ref": "ef39abad2e6a126b5d5411dc743d26541ff0d182",
+          "blob": "c0841d64cd7479ccbea3d17c04c17f0644794336"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "P_D_R",
+          "type": "series",
+          "unit": "finite_truth_class_set",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dedup_loss",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "retention_loss",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Compute exact packed-bit AST truth on fixed125-grid. P valid unique proposed, D first accepted per dev hash, R retained; count P∩oracle,D∩oracle,R∩oracle, distinct losses P−D and D−R separately. Same recorded dev hash but different grid truth not SHA collision."
+      ],
+      "evidence": [
+        "EDGE planted class occurrences141→141→33: 0 dedup loss,108 final retention loss. One discordant nonoracle duplicate. NULL coincidental matches113→113→2; 26 false-equivalence duplicates. 61,440 attempts."
+      ],
+      "limitations": [
+        "Posthoc audit only; finite truth match not net economics/qualification; shared proposals and per-arm occurrences not independent; no new evaluation or re-selection."
+      ]
+    },
+    {
+      "id": "global_scope_evidence_does_not_extend_to_conditional_scope",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x02-conditional-scope-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "835ac5e1c68cbe0eca2f79648ccc107132bfeadb"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x02-conditional-scope-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "640493d05dcc6e4000b11612134c9d646c8887ea"
+        },
+        {
+          "path": "research/parallel-20261227/conditional-evaluation/aggregate-result.json",
+          "ref": "fc420128527d22621cfe23fb041cebd69f3621b3",
+          "blob": "103612a36e7e01f210a49317dc6366e2c573a220"
+        },
+        {
+          "path": "research/parallel-20261227/conditional-evaluation/conditional_scope.py",
+          "ref": "fc420128527d22621cfe23fb041cebd69f3621b3",
+          "blob": "6c6223560f2893e9478af597761499a4e6e343fe"
+        },
+        {
+          "path": "research/parallel-20261227/conditional-evaluation/freeze.json",
+          "ref": "fc420128527d22621cfe23fb041cebd69f3621b3",
+          "blob": "b081a79e4a8692b14a11873fd6e88bc8abf94be7"
+        },
+        {
+          "path": "research/parallel-20261227/conditional-evaluation/independent-review.md",
+          "ref": "fc420128527d22621cfe23fb041cebd69f3621b3",
+          "blob": "4177ec5a205525dbd7675969c3c8434810c8b641"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "observable_state_before_score",
+          "type": "series",
+          "unit": "label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "bounded_block_scores",
+          "type": "series",
+          "unit": "synthetic_score_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scope_mean_lower",
+          "type": "scalar",
+          "unit": "synthetic_score_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "coverage",
+          "type": "scalar",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Four pre-specified scopes, 256 independent blocks per replica, block score in [−7,9], α_scope=.0125, Hoeffding radius16√(log(1/.0125)/(2·256)), admit if lower>.25; separately matured review no re-selection. Single abstract opportunity, constant cost1."
+      ],
+      "evidence": [
+        "NARROW global −1 correctly rejected, predeclared observable positive scope2.2 admitted256/256; GLOBAL_POSITIVE global2 valid but blanket extrapolation to label0 −2 overbroad256/256. NULL/unidentifiable all reject."
+      ],
+      "limitations": [
+        "No proof actual profitable strategy was wrongly excluded. State labels constructed causal, no actual state estimator or economic execution. Qualification threshold experiment-only."
+      ]
+    },
+    {
+      "id": "generator_retention_interaction_scope_and_practical_margin",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06b-generator-evaluation-interaction-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "bcd78ad7240a02fc5b741558ca04e191d3e05598"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06b-generator-evaluation-interaction-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "861259dad1a91172c5b6a911391317dfd7b741e6"
+        },
+        {
+          "path": "research/parallel-20261227/generator-evaluation-interaction/aggregate.json",
+          "ref": "71f3ba1fd27255c041346a9099910964f8199edf",
+          "blob": "46824370b55e95efe044e8b1c0690ded7da6756a"
+        },
+        {
+          "path": "research/parallel-20261227/generator-evaluation-interaction/cold-review.md",
+          "ref": "71f3ba1fd27255c041346a9099910964f8199edf",
+          "blob": "6cd6711bc8a3a2f2db6d0e7922882f2bf066d4c8"
+        },
+        {
+          "path": "research/parallel-20261227/generator-evaluation-interaction/freeze.json",
+          "ref": "71f3ba1fd27255c041346a9099910964f8199edf",
+          "blob": "2316338e453922f486208d4c7e65c09ee7dff1a8"
+        },
+        {
+          "path": "research/parallel-20261227/generator-evaluation-interaction/interaction.py",
+          "ref": "71f3ba1fd27255c041346a9099910964f8199edf",
+          "blob": "4b0f35e7fff84a087bbc9b66639458fbb7fad645"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "candidate_dev_brier",
+          "type": "series",
+          "unit": "bounded_loss",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "heldout_balanced_brier",
+          "type": "series",
+          "unit": "bounded_loss",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interaction",
+          "type": "scalar",
+          "unit": "loss_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "64 candidate space; same exponential priority keys, uniform vs 4:1 dimensionless/raw weights; 12 proposals and66 pairs each. Global pooled Brier sum vs conditional equal-tag minimum of pair/constant .25; deployment same dev tag argmin, cash tie. Interaction=(knowledge global−conditional)−(uniform global−conditional) balanced heldout Brier; two97.5% approximate CI, entirely >+.005 or <−.005 needed."
+      ],
+      "evidence": [
+        "192 replicas, 4608 scores and50688 pair criteria. Aligned −.000978 [−.003224,.001267], mismatch −.004371 [−.007969,−.000773], both unresolved. NULL all cash."
+      ],
+      "limitations": [
+        "Same eval counts not CPU. Constructed tag/scale shift not real financial, no Worker or trade. Directional interaction signal not practical proof."
+      ]
+    },
+    {
+      "id": "reference_calendar_gap_state_sensitivity",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x02-ecb-clock-description-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "236ebc55596865448df76900f63987fae50acbf6"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x02-ecb-clock-description-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "2fd12aa2580d9c6d7c4fb8ff2c0343647ef5f36b"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-clock-description/SOURCE-ATTRIBUTION.md",
+          "ref": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+          "blob": "7a5849f6548d74a8ff6619831aa229a4d7c0df0c"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-clock-description/acquisition-receipt.json",
+          "ref": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+          "blob": "77cc075d0abbdfb6db6443d0cc0db101c319d90b"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-clock-description/cold-review.md",
+          "ref": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+          "blob": "a6e6eac2e7c013f98b399d9da1359ace27129556"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-clock-description/ecb_clock.py",
+          "ref": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+          "blob": "92a350efbf60e9ca6cc6af576e338ea53af3f0c0"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-clock-description/freeze.json",
+          "ref": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+          "blob": "29c5d92e361ed6712e448d000d6ce147ae627ce1"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-clock-description/result.json",
+          "ref": "ba33ba07574800ae01fe92b8a7938de3bad716b3",
+          "blob": "497970f661e0baaec7707653cd7f5af298c8234d"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "positive_reference_currency_per_eur",
+          "type": "series",
+          "unit": "fx_reference_rate",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "calendar_gap",
+          "type": "series",
+          "unit": "days",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "raw_abs_logmove",
+          "type": "series",
+          "unit": "log_return",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "sqrt_gap_adjusted",
+          "type": "series",
+          "unit": "log_return_per_sqrt_day",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "independent_high_flags",
+          "type": "series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source: ECB statistics, official reference rates, common prior observation. x=abs(log(r_t/r_prev)), y=x/sqrt(gap days). Fit independent per-currency per-metric linear q75 on 2017–19 by ending date; high≥threshold, 2020–22 fixed description; no fill. Compare 2+ vs1 day disagreement."
+      ],
+      "evidence": [
+        "1537 observations each, 764 calibration and772 description moves, same dates/gaps615 one-day and157 longer; GBP+9.95pp,JPY+11.99pp,USD+12.32pp, all ≥5pp marker."
+      ],
+      "limitations": [
+        "Reference only not execution; actual first availability/vintage/exposure unknown, not independent OOS. Gap adjustment not physical volatility; gaps not automatically missing."
+      ],
+      "reason": "Source-bound observable timestamp and calibration contract not generic registered adapter."
+    },
+    {
+      "id": "reference_numeraire_covariance_identity",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x02-ecb-numeraire-description-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e3be28d5658b1cda09f7ec5359f7f3c896281d29"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x02-ecb-numeraire-description-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "435568433b9a627aef807b0e62b9fad761961444"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-numeraire-description/cold-result.json",
+          "ref": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+          "blob": "29e0ebbcce3f5e92724a96c74bf2268d8173ed6e"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-numeraire-description/numeraire.py",
+          "ref": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+          "blob": "88db8947004c13badb60efbd4f2dad0033656e45"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-numeraire-description/protocol.json",
+          "ref": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+          "blob": "b450387ee8d85b821a1a87ae27a2c8cbc26616d7"
+        },
+        {
+          "path": "research/parallel-20261227/ecb-numeraire-description/result.json",
+          "ref": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+          "blob": "f192a93356452872baed0e1060d1c6edb12e96f7"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "X_GBP_Y_JPY_Z_USD_per_EUR",
+          "type": "series",
+          "unit": "log_return",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "correlation_eur_usd",
+          "type": "scalar",
+          "unit": "correlation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "covariance_identity_residual",
+          "type": "scalar",
+          "unit": "log_return_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source: ECB statistics. Strict same ordered dates and endpoints, X=Δlog(GBP/EUR),Y=Δlog(JPY/EUR),Z=Δlog(USD/EUR), cross returns X−Z,Y−Z; Cov(X−Z,Y−Z)=Cov(X,Y)−Cov(X,Z)−Cov(Y,Z)+Var(Z). Correlations undefined when zero variance, UNKNOWN."
+      ],
+      "evidence": [
+        "1537 shared dates,1536 common endpoints; 2017–19 correlation .08788→.19179 (Δ.10391), 2020–22 .16813→.40783 (Δ.23970); original140 independent aggregates."
+      ],
+      "limitations": [
+        "Different numeraire alters observed correlation, not causal diversification or portfolio alpha; cross rates not added market evidence. No true first availability or executable quote."
+      ],
+      "reason": "Need validated quote direction and source-bound alignment adapter."
+    },
+    {
+      "id": "cmt_same_observation_curve_reconstruction",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x02-us-cmt-curve-description-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "9c2b4b6383e0d6b8e4693ea35f98e1f0c284fd1d"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x02-us-cmt-curve-description-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e3113f1289fdfa2433c93aca0319e05f57f0979d"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/RESULT.md",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "3878874e6600124b6912a4c415f04896a5b047f9"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/acquisition-actual.json",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "ae2628b6e465bf61e8c2f4544e50d640b4bb0471"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/acquisition.stdout",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "9cc03178ce060cfe76b66b4ba2d27b0d55e39a17"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/aggregate-actual.json",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "7ac33595d9b6d9f1a0cb35013e03e84ff3820549"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/aggregate-arithmetic-actual.json",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "171c174ca134097045940c9387f7a4777343e4c6"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/analyze.stdout",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "24e91af6925a0cefb2a696c626079d06a833868c"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/cmt_curve.py",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "2dc35d12330732243f2ee35209ab3ae46f9c71ba"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/control-actual.json",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "6d12487524a69c3c38dab1396ec98f8b6e5cf9b8"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/preregistered-protocol.json",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "2f0f45674d59214ba2eab31a3c734a4be2e632a3"
+        },
+        {
+          "path": "research/parallel-20261227/us-cmt-curve-description/verify_aggregate.py",
+          "ref": "c6c08f7497ad746342cd9375ab785a34903fd783",
+          "blob": "a8b9bddae9c55f9c9061de99ab5cd95bd239a320"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "delta_2_5_10Y",
+          "type": "series",
+          "unit": "bp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "parallel_mae",
+          "type": "scalar",
+          "unit": "bp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "two_endpoint_mae",
+          "type": "scalar",
+          "unit": "bp",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "U.S. Treasury nominal same fitted par curve; within-year adjacent valid dates, no fill or cross-year splice. Parallel Δ5Y proxy=Δ10Y; slope proxy=(5Δ2Y+3Δ10Y)/8; paired mean |actual−parallel|−|actual−slope|. Preset material1bp."
+      ],
+      "evidence": [
+        "2023–24 n498, MAE309/166 vs5135/3984 bp, gain2281/3984≈.57254bp, below 1bp, wins/ties/losses291/54/153. 828 cold aggregate checks per evidence record."
+      ],
+      "limitations": [
+        "Extra contemporaneous tenor means unequal information, not forecasting; first-available vintage unknown, not prices or trades. HTTP/source hashes author receipts; aggregate review not raw recompute."
+      ]
+    },
+    {
+      "id": "physical_inventory_forecast_lag_net_position_nonincrement",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x01c-r1-physical-inventory-lag-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "d0ef740fb1f9c1a0fb5f5baec2ea99b736355979"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x01c-r1-physical-inventory-lag-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "a1caf6d8042f5ac932f1bff60dfe126d6f56719d"
+        },
+        {
+          "path": "research/parallel-20261227/x01c-r1-official-identity-repair/actual-receipt.json",
+          "ref": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+          "blob": "a4ffdc55a46a73212ab51057b0440b4912a309eb"
+        },
+        {
+          "path": "research/parallel-20261227/x01c-r1-official-identity-repair/aggregate-check.json",
+          "ref": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+          "blob": "ad7967c496ccfd0d67fc3745903dc40cb674779f"
+        },
+        {
+          "path": "research/parallel-20261227/x01c-r1-official-identity-repair/aggregate.json",
+          "ref": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+          "blob": "ebc2767d13663e8c25949f76f3cc4c8d5db209cb"
+        },
+        {
+          "path": "research/parallel-20261227/x01c-r1-official-identity-repair/preregistered-r1.json",
+          "ref": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+          "blob": "26ba1b2c2b8556da70f66820e49b1d9b49b939fa"
+        },
+        {
+          "path": "research/parallel-20261227/x01c-r1-official-identity-repair/toy-control.json",
+          "ref": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+          "blob": "26da50f3aabfa237841656a2cc3092fb05acc83c"
+        },
+        {
+          "path": "research/parallel-20261227/x01c-r1-official-identity-repair/x01c_r1.py",
+          "ref": "5c3d16016ba7f849001a68644f386f1da0549dcc",
+          "blob": "90abffa5be170762bcb69070a5d905e01ffd7ff2"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "EIA_inventory",
+          "type": "series",
+          "unit": "thousand_barrels",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "COT_position_share",
+          "type": "series",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "baseline_augmented_MAE",
+          "type": "scalar",
+          "unit": "thousand_barrels",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Friday F, four inventory dates F−35,F−28,F,F+7; latest COT label≤F−24 and age≤31 days; excluded intervals cover full span, no imputation. CFTC067651 FutOnly exact alias identity repair only. Fixed2012–19 train,2020–25 description, OLS base lagged inventory change, augmented position share."
+      ],
+      "evidence": [
+        "376 train284 evaluation; baseline MAE1198.3361 vs augmented1203.4754, delta−5.1394, zero1141.2641. Author 2000 block bootstrap CI[−15.5248,4.5539], below5% material threshold59.9168. Original pre-score identity HOLD not economic result."
+      ],
+      "limitations": [
+        "Physical inventory not return; report labels not actual publication timestamps; vintage unknown. Independent source/calendar and aggregate review not OLS/raw/bootstrap rerun; no permanent economic ban."
+      ]
+    },
+    {
+      "id": "held_missing_return_stops_wealth_path",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr-r-za-industry48-data-hold-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "9b08421ffbbd4b4be177ba289046a845450bae2d"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr-r-za-industry48-data-hold-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "0506ce4ee4e0e58ea2f3b74343fd07d8c6126d91"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/actual/README.md",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "21220b7fee210c554c542c381d15e843e782449d"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/actual/actual-receipt.json",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "6bdc3f874d406547a2e827a7be0058b87c399249"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/actual/actual.stdout",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "a7985ae771ff74cf61d07c98f3bf54373e71c5c2"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/actual/source-acquisition.json",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "08af1279cb2d7ccbe8137129a1908712e1106501"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/independent/receipt.json",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "442b3c779306a610d559faa5e9dd0ec21e4e3c6e"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/pre-score/protocol.json",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "63eb5bea23d30057aa9f96b9482a0130197dd187"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/pre-score/score.py",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "a5e013e359620020c1edaa1cb08d301eda0363ff"
+        },
+        {
+          "path": "research/ebr-r-20261228/zarattini-antonacci-industry48-trend/pre-score/synthetic-actual-receipt.json",
+          "ref": "bcd174dc4fce7cdb989c8846bdd6596585472142",
+          "blob": "8f0a9b126d55496d860f137267b88b73e456e920"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "daily_industry_total_return",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "daily_market_rf",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "next_target",
+          "type": "series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "path_status",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Zarattini–Antonacci scoped industry proxy, synthetic price index ×(1+r), EMA α=2/(n+1), 41 consecutive valid observations, sample sigma14>0. Upper=min(Donchian20 close high,EMA20+2.8 mean20 absolute index change), entry current close≥prior upper; lower=max(Donchian40 close low,EMA40−2.8 mean40 absolute index change), prior trailing strict < exit; otherwise trailing max(previous,current lower), next session only. Active target .015/N/sigma, N all eligible incl inactive, cap gross2. Inactive missing resets and rewarm, held missing permanently HOLD; never fill zero, delete/splice or assumed liquidation."
+      ],
+      "evidence": [
+        "Fixed official later FIZ 48 industry and FF3,25710 sessions,25669 intended eval,56262 missing cells. Trend and eligible equal both HOLD after5038 completed sessions; one exit2. Original independent3397069 checks zero mismatches; market/cash controls not trend proof."
+      ],
+      "limitations": [
+        "Full economic result unavailable because held returns missing; no author exact code/vintage/ETF/execution proof; 1.4 range constant later calibrated. No partial performance; full calendar signals after HOLD not account evidence."
+      ],
+      "reason": "Historical source completeness HOLD; not evidence of strategy failure, cannot run full path without lawful complete source."
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "baseline_total": 234,
+  "reviewed_author": 213,
+  "remaining": 21,
+  "base_remaining": [
+    {
+      "base_line": 1,
+      "id": "URA-R01-1",
+      "sources": [
+        "R01",
+        "base-2"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "base_line": 3,
+      "id": "URA-R03-1",
+      "sources": [
+        "R03",
+        "V9"
+      ],
+      "status": "CHECK_SCOPE: original source may include restricted exchange economics; metadata only"
+    },
+    {
+      "base_line": 7,
+      "id": "URA-R07-1",
+      "sources": [
+        "R07",
+        "G30",
+        "G31"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "base_line": 12,
+      "id": "URA-R12-1",
+      "sources": [
+        "R12",
+        "BSR07",
+        "G34",
+        "G35"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "base_line": 22,
+      "id": "URA-R21-1",
+      "sources": [
+        "R21",
+        "BSR01–03"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "base_line": 27,
+      "id": "URA-R25-1",
+      "sources": [
+        "R25",
+        "R25-2",
+        "R25-3",
+        "R25-4",
+        "R25-5",
+        "R25-6",
+        "R25-7",
+        "R25-8",
+        "R25-9",
+        "R25-10",
+        "R25-11",
+        "R25-12",
+        "R25-13",
+        "R25-14",
+        "R25-15",
+        "R46",
+        "V17"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "base_line": 29,
+      "id": "URA-R27-1",
+      "sources": [
+        "R27",
+        "R27-2"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "base_line": 33,
+      "id": "URA-R31-1",
+      "sources": [
+        "R31",
+        "V4"
+      ],
+      "status": "HOLD: index git blob reference must be matched to authorized public original"
+    },
+    {
+      "base_line": 39,
+      "id": "URA-R36-1",
+      "sources": [
+        "R36"
+      ],
+      "status": "HOLD: original R36 report unavailable; recovered source not necessarily original"
+    },
+    {
+      "base_line": 46,
+      "id": "URA-R42-1",
+      "sources": [
+        "R42",
+        "ER03",
+        "D0"
+      ],
+      "status": "CHECK_SCOPE: frozen-origin development summary; no frozen sample access"
+    }
+  ],
+  "additive_remaining": [
+    {
+      "manifest_index": 1,
+      "asset_file": "experiments/x05-actual-development-description-20261227/asset-delta.jsonl",
+      "result_commit": "90747bfb745eef143cfc57d68590fc837eadc46c",
+      "status": "CHECK_SCOPE: actual development may be frozen"
+    },
+    {
+      "manifest_index": 3,
+      "asset_file": "experiments/x01a-parallel-20261227/asset-delta.jsonl",
+      "result_commit": "db5f099100f64c3c6f0ba46ba906974a898d4cd4",
+      "status": "PENDING"
+    },
+    {
+      "manifest_index": 8,
+      "asset_file": "experiments/x02a-state-measurement-20261227/asset-delta.jsonl",
+      "result_commit": "b1f787af455b5757c6d0f14a1783153fb747eab3",
+      "status": "HOLD: restricted derived data; not assessed"
+    },
+    {
+      "manifest_index": 15,
+      "asset_file": "experiments/x02b-historical-run-continuity-20261227/asset-delta.jsonl",
+      "result_commit": "5e3f569ecadb5b6d8adbc0f13014f51971ff3b58",
+      "status": "CHECK_SCOPE: continuity source potentially restricted"
+    },
+    {
+      "manifest_index": 16,
+      "asset_file": "experiments/x02c-rv-sampling-sensitivity-20261227/asset-delta.jsonl",
+      "result_commit": "54c170213e979b84fb6135f28b2736e2f1e61fb1",
+      "status": "CHECK_SCOPE: sampling source potentially restricted"
+    },
+    {
+      "manifest_index": 17,
+      "asset_file": "experiments/x07a-real-real-fidelity-20261227/asset-delta.jsonl",
+      "result_commit": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+      "status": "PENDING"
+    },
+    {
+      "manifest_index": 18,
+      "asset_file": "experiments/x07b-reference-donor-selection-20261227/asset-delta.jsonl",
+      "result_commit": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+      "status": "PENDING"
+    },
+    {
+      "manifest_index": 20,
+      "asset_file": "experiments/x06d-exposed-reference-candidate-screen-20261227/asset-delta.jsonl",
+      "result_commit": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+      "status": "CHECK_SCOPE: exposed reference potentially restricted"
+    },
+    {
+      "manifest_index": 57,
+      "asset_file": "experiments/hma-frozen-carry-net-negative-20261228/asset-delta.jsonl",
+      "result_commit": "311e95107e2b11e43619505e50dd05360a6490da",
+      "status": "HOLD: frozen carry; no original sample access"
+    },
+    {
+      "manifest_index": 66,
+      "asset_file": "experiments/inverse-r06-r07-state-conditionality-20261228/asset-delta.jsonl",
+      "result_commit": "d80a6918bc325d3adb77769cd8d8ccaa9f651b14",
+      "status": "HOLD: original synthetic ZIP private unavailable; report only partial"
+    },
+    {
+      "manifest_index": 67,
+      "asset_file": "experiments/ebr-binance-seven-spot-r1-20261228/asset-delta.jsonl",
+      "result_commit": "b09a2074e132b3f401970909feb45d799496c819",
+      "status": "HOLD: Binance restricted evidence excluded"
+    }
+  ]
+}
