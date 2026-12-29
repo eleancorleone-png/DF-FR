@@ -1,0 +1,58 @@
+{
+  "schema": "DF_FR_KET_DP_WIDE_NURTURE_V1",
+  "status": "PREOUTCOME_RESEARCH_PROTOCOL",
+  "scope": "historical research portfolio layer only, no Stage A samples, no live or formal qualification",
+  "source": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/ftp_202412/Portfolios_Formed_on_D-P_CSV.zip",
+    "archive": "https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/data_library_202412_archive.html",
+    "archive_html_bytes": 115073,
+    "archive_html_sha256": "8e275273264a7b46d43458d95d0ca2792679db93888480fe6599010bd6a89a38",
+    "head_status": 200,
+    "head_bytes": 198099,
+    "head_last_modified": "Thu, 22 May 2025 19:02:26 GMT",
+    "head_etag": "\"9ea219f4ccbdb1:0\"",
+    "method": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_port_form_dp.html",
+    "rights": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html ; Kenneth R. French and Eugene F. Fama, academic aggregate summary only, no raw redistribution, no securities data, restricted private processing, no account fee",
+    "capture": "One bounded exact HTTPS GET only after fixed protocol, no redirect, retries or substitutions; require HTTP 200 and exact metadata, private raw ZIP byte hash; no source value disclosure. Ex-dividend, E/P, CFP and Size cross-sorts not acquired."
+  },
+  "input": "December 2024 FIZ archive, ordinary author monthly value-weight total simple percentage returns; zero-dividend category and five mutually exclusive positive-D/P quintiles; strict unique header aliases and selected-column order; no guessing/other groups, no missing -99.99/-999, complete common 876 months 1952–2024. Annual June NYSE breakpoints, trailing July–June dividends per market equity; no individual PIT or fill proof; full vintage reconstructed; first availability unknown.",
+  "timeline": {
+    "first_development": "1952-01–1974-12 (276 months)",
+    "second_development": "1975-01–1994-12 (240 months)",
+    "observation": "1995-01–2024-12 (360 months)",
+    "boundary": "Historical one-vintage not true OOS or independent forward. Numeric conversion only requested range; archive and byte-level raw/CRC validation necessarily reads compressed bytes, full dates/header inspected, no future numerical parse in lock mode. Independent second process checks immutable external lock hash before eval values converted. No physical third-party data custody claim."
+  },
+  "candidates": {
+    "six_singles": [
+      "ZERO",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "six_pairs": [
+      "Q1+Q2",
+      "Q2+Q3",
+      "Q3+Q4",
+      "Q4+Q5",
+      "ZERO+Q1",
+      "ZERO+Q5"
+    ],
+    "weights": "fixed long-only equal split within pair, monthly restore target; no overlap of six underlying author formation groups; candidate exposures can overlap and cannot be independent. No leverage.",
+    "seed": "DF-FR-KET-DP-WIDE-NURTURE-V1"
+  },
+  "budget": "Each arm 4 unique candidate IDs, four first-half and four continuation-half calculations, 2064 candidate-month steps per arm exactly. Initial two shared by uniform and cultivation, all 4 shared RNG/ECON. Each arm actually repeats its own calls, same shared rows. Disclosure logical and actual step count, not wall clock equality.",
+  "arms": {
+    "RNG": "first 4 hash-sorted IDs, blind first ID (identity chosen without performance); reject to cash if that candidate nonpositive full-dev net log",
+    "ECON": "identical 4 IDs, select max full-dev 25bp net log, lexical tie, nonpositive cash",
+    "KNOW": "Q4,Q5,Q3+Q4,Q4+Q5 solely high income characteristic preference, not validated positive total-return claim; same economic selection",
+    "CULTIVATE": "first 2 from common slate, evaluate first segment, choose higher net log lexical tie; append 2 unevaluated target neighbors minimizing L1 structural distance then seeded hash then lexical; compute their first segment and all four continuation segments with preserved drift; select same full-dev economic ranking; no further adaptive search."
+  },
+  "benchmarks": "Zero-return cash reference, fixed equal 6, fixed high-D/P Q5, no extra candidate selection budget. Cash has no research fee because no investment; no interest assumption. For observation each locked arm starts fresh from cash at date boundary (initial L1=1), same fixed target monthly; no terminal liquidation. Rejected CASH legal.",
+  "cost": "kernel step exact immutable b814a8eb4b3d44dd3f12fc86e7d1fbf591141140 SHA8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697; gross=sum w_i r_i; net=(1−cost×L1)*(1+gross)−1; drift=w_i(1+r_i)/(1+gross); actual underlying reformation/transactions/borrow/price impact/tax unknown. 0/10/25/50bp hypothetical only; 25 primary. Cash reference is zero and no fee.",
+  "primary": "CULTIVATE minus ECON annualized paired net log (12*mean monthly difference), prespecified material threshold >=0.005 and percentile 95% circular paired 12-month block interval lower bound >0, 2000 draws Random(29001), common months. Other pairs KNOW−ECON, ECON−RNG, CULTIVATE−EW6 diagnostic no multiplicity assertion. One prespecified random slate, common market/date, no statistical independent transfer. Net log, gross log, log cost, annualized monthly sample std, monthly end maxDD, annual L1, wealth proxy; no formal risk qualification. No forced winner.",
+  "integrity": "Private lock with exact source bytes/member SHA, module/protocol/kernel pins, 4 selected/offer identities, write-once fsync before separate evaluate process; external ledger preserves exact hash; if mismatch, schema/missing/cost/return invalid HOLD no retries or adjustment. No original row or per-date weights output; authorized aggregate and structural IDs only.",
+  "code_sha256": "a49ae09fe391e495de110555edd59bdb4b4419db80a0b1d2c9f550f8bb1613ee",
+  "controls": "Before real acquisition use static compile and synthetic controls only: 12 identities unique and valid weights, 4 actual paths × 2 per arm, shared initial and offer, no duplicate cultivation neighbor, identical synthetic positive-path scores rank deterministically, all-zero cash rejection, 2-month Faber drift and costs independently verify, malformed header/ambiguous/missing/date reject. No DGP/real market values in this preparation."
+}
