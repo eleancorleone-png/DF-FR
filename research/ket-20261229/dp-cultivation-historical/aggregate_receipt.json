@@ -1,0 +1,36 @@
+{
+  "scope": "INDEPENDENT_LIMITED_25BP_FRACTION_RECALC_AGGREGATE_ONLY",
+  "checks": 2959,
+  "fail": 0,
+  "months": 360,
+  "unique_economic_paths_recalculated": 2,
+  "Q5": {
+    "annual_gross_log": 0.10375018633188579,
+    "annual_l1": 0.03333333333333333,
+    "annual_log_cost": 0.00008343767393728107,
+    "annual_net_log": 0.1036667486579485,
+    "annual_vol": 0.15939662629091966,
+    "max_month_end_dd": -0.6285254449795029,
+    "months": 360,
+    "wealth_proxy": 22.421099550719283
+  },
+  "EW6": {
+    "annual_gross_log": 0.10982461319971205,
+    "annual_l1": 0.21827287776900625,
+    "annual_log_cost": 0.0005457999606706861,
+    "annual_net_log": 0.10927881323904139,
+    "annual_vol": 0.1498121852139794,
+    "max_month_end_dd": -0.5072593633436732,
+    "months": 360,
+    "wealth_proxy": 26.532340819205444
+  },
+  "difference": -0.005612064581092882,
+  "original_reported_interval": [
+    -0.045692235569452955,
+    0.032902519629027335
+  ],
+  "not_recomputed": "bootstrap, development, other costs",
+  "formal_qualification": "NOT_EVALUATED",
+  "raw_redistribution": false,
+  "new_GET": 0
+}
