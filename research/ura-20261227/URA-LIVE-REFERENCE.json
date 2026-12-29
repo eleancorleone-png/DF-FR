@@ -730,6 +730,13 @@
       "evidence_file": "experiments/fkd-ac-full-label-historical-20261229/evidence-delta.json",
       "evidence_sha256": "ae1d55c6f7ee0b59df9b9300ffcc429f06d63c502efc294601477b5bd16aef26",
       "result_commit": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad"
+    },
+    {
+      "asset_file": "experiments/fkd-practitioner-r2-reference-20261229/asset-delta.jsonl",
+      "asset_sha256": "97fe2156e1f8e1266d38f99512d3bc1383d2edc83f16e33ed92c7883e7e8adab",
+      "evidence_file": "experiments/fkd-practitioner-r2-reference-20261229/evidence-delta.json",
+      "evidence_sha256": "23f5ae3b5878e33fcba1f356b19cb577db6c142c26148de792d92b9a12b21b8e",
+      "result_commit": "c008cea939f4633c9aa8b559edc479d182ace9ba"
     }
   ],
   "limits": [
