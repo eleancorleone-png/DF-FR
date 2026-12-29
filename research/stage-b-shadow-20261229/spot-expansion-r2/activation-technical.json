@@ -1,0 +1,51 @@
+{
+  "account_calls": 0,
+  "candidate_structures": 12,
+  "closed_witnesses_segments": [
+    1,
+    1,
+    1
+  ],
+  "data_hashes_output": 0,
+  "economic_values_output": 0,
+  "handshake_101_inferred_from_post_upgrade_session": true,
+  "market_values_output": 0,
+  "new_GETs": 0,
+  "permanent_marker": false,
+  "quality": {
+    "capacity": 0,
+    "conflict": 0,
+    "consumer_hold": 0,
+    "duplicate": 0,
+    "gap": 0,
+    "invalid": 0,
+    "out_of_order": 0,
+    "raw_cross_clock_fail": 5,
+    "received": 5,
+    "unclosed": 4,
+    "witness_missing": 0
+  },
+  "real_orders": 0,
+  "scope_verified": true,
+  "sessions": [
+    [
+      "ACTIVE",
+      1
+    ]
+  ],
+  "source_time_values_output": 0,
+  "status": "NEW_SPOT_LANE02_ACTIVE_SOURCE_REFERENCE_ONLY",
+  "unit": {
+    "ActiveState": "active",
+    "ExecMainStatus": "0",
+    "MainPID": "22129",
+    "NRestarts": "0",
+    "SubState": "running"
+  },
+  "virtual_fills": 0,
+  "windows_host": "NOT_CREATED_INDEPENDENT_RELOGIN_UNPROVEN",
+  "absolute_cross_clock": "HOLD",
+  "first_start_directory_age_within_2h": true,
+  "selection_freshness": "SNAPSHOT_ONLY_CURRENT_UNKNOWN",
+  "prior_family_conflict": false
+}
