@@ -1,0 +1,104 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2"
++version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2"
++__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1"
+--- a/src/df_fr_runtime/research_experiment.py
++++ b/src/df_fr_runtime/research_experiment.py
+@@ -102,7 +102,7 @@
+     need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
+ 
+ # Additional sealed, previously executed research-only families. No generic loader.
+-_FIXED_ADDED_FAMILIES = {"source_bound_portfolio.py":"7e31b662af4d5fbeedfbee973f8a88f963eee6277b12bab944861a386035dd2d",
++_FIXED_ADDED_FAMILIES = {"source_bound_portfolio.py":"b5d01d2d572d49772a68f96d271666f5f42a59ee889b1a8f1992f3e8287edc57",
+                          "active_probe.py":"8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e",
+                          "reference_donor.py":"e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4",
+                          "ebr05_fixed.py":"830a957d9e554e866d224788c2ce1893b24baf1c1c5eab6b7d9cc87eb3f3351d",
+--- a/src/df_fr_runtime/source_bound_portfolio.py
++++ b/src/df_fr_runtime/source_bound_portfolio.py
+@@ -31,6 +31,21 @@
+  "old_target_receipt_sha256":"0495d55999da2ca98345ef48f62b9ec884734c00a4a96b87f4ed215038ada152"}
+ # Exact already archived strict 25bp metrics, not fitted thresholds.
+ PRIOR={"months":60,"cagr":0.20007276005817398,"ann_vol_sample":0.22842766072858292,"max_month_end_dd":-0.19800532043696306,"ann_total_mean_vol_ratio":0.9133778575167546,"paper_style_sharpe_3_81":0.7090768234527847,"annual_gross_drift_l1":4.579668660987222,"annual_membership_oneway":2.101694915254237}
++
++PROFILES={PROFILE["policy_id"]:PROFILE}
++PROFILE_IDS={PROFILE["policy_id"]:PROFILE_ID}
++PRIORS={PROFILE["policy_id"]:PRIOR}
++PROFILES['COMBO_TOP3_HOLD5']={**PROFILE,**{'target_file_sha256': 'dd10a742719bf84f3718ee8b254ec8daea949125492b0ff97cb82f05fe1bd188', 'target_expression_sha256': 'ba3a0d944633d00dee80c330eccf1ba2ef01b2f55c1eff156633826e7a675475', 'asset_id': 'URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1', 'asset_content_hash': 'fa41338b081001d073ced9f26c3f21aac8699087838dc32fe831376d68f896eb', 'policy_id': 'COMBO_TOP3_HOLD5'}}
++PROFILE_IDS['COMBO_TOP3_HOLD5']='FABER_HOLD5_EXPOSED_2020_24_25BP'
++PRIORS['COMBO_TOP3_HOLD5']={'ann_total_mean_vol_ratio': 0.8933855749023939, 'ann_vol_sample': 0.2043262674157686, 'annual_gross_drift_l1': 2.8500245095941095, 'annual_membership_oneway': 1.2203389830508475, 'cagr': 0.17492515365593375, 'max_month_end_dd': -0.19800532043696306, 'months': 60, 'paper_style_sharpe_3_81': 0.6696405478670946}
++PROFILES['EQUAL10_COMPARATOR']={**PROFILE,**{'target_file_sha256': 'fd5f80824d181cd3b5077f88817214a863d3bd50fd11a42fa78fca7e394c24a3', 'target_expression_sha256': '3fb7ce53b7f6da4400171692d1ab512b9e3695c13da15382beb1922ea8b2fe4f', 'asset_id': 'URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1', 'asset_content_hash': '4ea7c81720a14b4f4f2ec0085b1f2e32abd1c3da6acb2f59390ff022a8db7a70', 'policy_id': 'EQUAL10_COMPARATOR'}}
++PROFILE_IDS['EQUAL10_COMPARATOR']='FABER_EQUAL_EXPOSED_2020_24_25BP'
++PRIORS['EQUAL10_COMPARATOR']={'ann_total_mean_vol_ratio': 0.7575633634447566, 'ann_vol_sample': 0.19392834640324683, 'annual_gross_drift_l1': 0.6028602787314852, 'annual_membership_oneway': 0, 'cagr': 0.1362988542536998, 'max_month_end_dd': -0.2311774605615592, 'months': 60, 'paper_style_sharpe_3_81': 0.506366686845816}
++def select_profile(target):
++ try:k=target["body"]["mechanism"]["policy_id"];p=PROFILES[k]
++ except (KeyError,TypeError):raise ResearchExperimentError("UNREVIEWED_POLICY")
++ return p
++
+ def need(ok,msg):
+  if not ok:raise ResearchExperimentError(msg)
+ def pin():
+@@ -69,14 +84,14 @@
+  return paths
+ def validate_inputs(target,panel):
+  pin();paths=semantic_inputs(target,panel)
+- b=target["body"];m=b["mechanism"]
+- need(digest(panel)==PROFILE["panel_sha256"] and digest(target)==PROFILE["target_file_sha256"] and target["target_expression_sha256"]==PROFILE["target_expression_sha256"],"REVIEWED_PROFILE_PINS")
+- need(m=={"asset_id":PROFILE["asset_id"],"asset_content_hash":PROFILE["asset_content_hash"],"policy_id":PROFILE["policy_id"],"implementation_sha256":KERNEL_SHA,"protocol_sha256":PROFILE["rule_protocol_sha256"]},"REVIEWED_MECHANISM")
++ b=target["body"];m=b["mechanism"];profile=select_profile(target)
++ need(digest(panel)==profile["panel_sha256"] and digest(target)==profile["target_file_sha256"] and target["target_expression_sha256"]==profile["target_expression_sha256"],"REVIEWED_PROFILE_PINS")
++ need(m=={"asset_id":profile["asset_id"],"asset_content_hash":profile["asset_content_hash"],"policy_id":profile["policy_id"],"implementation_sha256":KERNEL_SHA,"protocol_sha256":profile["rule_protocol_sha256"]},"REVIEWED_MECHANISM")
+  need(len(panel["dates"])==PROFILE["panel_months"] and len(paths)==PROFILE["evaluation_months"] and len(paths[0][1])==PROFILE["risk_sleeves"] and paths[0][0]==PROFILE["first_month"] and paths[-1][0]==PROFILE["last_month"],"REVIEWED_DIMENSION")
+  return paths
+ def base_object(target,panel):
+- validate_inputs(target,panel)
+- return {"schema":SCHEMA,"scope":SCOPE,"adapter":ADAPTER,"branch":"B","experiment_id":"SOURCE_BOUND_MONTHLY_FULL_RISK","run_id":"source-bound-faber-strict-25bp-001","implementation_sha256":module_sha(),"protocol_sha256":digest(PROFILE),"profile_id":PROFILE_ID,"profile_sha256":digest(PROFILE),"kernel_sha256":KERNEL_SHA,"target":target,"panel":panel}
++ validate_inputs(target,panel);profile=select_profile(target);pid=PROFILE_IDS[profile["policy_id"]]
++ return {"schema":SCHEMA,"scope":SCOPE,"adapter":ADAPTER,"branch":"B","experiment_id":"SOURCE_BOUND_MONTHLY_FULL_RISK","run_id":"reviewed-pair-"+profile["policy_id"].lower().replace("_","-")+"-25bp-001","implementation_sha256":module_sha(),"protocol_sha256":digest(profile),"profile_id":pid,"profile_sha256":digest(profile),"kernel_sha256":KERNEL_SHA,"target":target,"panel":panel}
+ @dataclass(frozen=True)
+ class SourceBoundPortfolioSpec(ExperimentSpec):
+  target_bytes:bytes
+@@ -87,14 +102,18 @@
+  def source_sha256(self):return PROFILE["source_sha256"]
+  def target(self):return json.loads(self.target_bytes)
+  def panel(self):return json.loads(self.panel_bytes)
++ def profile(self):return select_profile(self.target())
+  def plan(self):
+-  return {**super().plan(),"schema":"df-fr/source-bound-monthly-full-risk-plan/v0.1","scope":SCOPE,"adapter":ADAPTER,"profile_id":PROFILE_ID,"profile_sha256":digest(PROFILE),"source_sha256":self.source_sha256,"panel_sha256":PROFILE["panel_sha256"],"target_expression_sha256":PROFILE["target_expression_sha256"],"target_file_sha256":PROFILE["target_file_sha256"],"kernel_sha256":KERNEL_SHA,"cost_bp":PROFILE["cost_bp"],"cost_unit":PROFILE["cost_unit"],"historical_first_availability":"UNKNOWN","historical_data_access":True,"worker_raw_historical_data_access":False,"independent_oos":False,"decision_eligible":False,"new_scientific_result":False}
++  profile=self.profile();pid=PROFILE_IDS[profile["policy_id"]]
++  return {**super().plan(),"schema":"df-fr/source-bound-monthly-full-risk-plan/v0.1","scope":SCOPE,"adapter":ADAPTER,"profile_id":pid,"profile_sha256":digest(profile),"source_sha256":self.source_sha256,"panel_sha256":PROFILE["panel_sha256"],"target_expression_sha256":profile["target_expression_sha256"],"target_file_sha256":profile["target_file_sha256"],"kernel_sha256":KERNEL_SHA,"cost_bp":PROFILE["cost_bp"],"cost_unit":PROFILE["cost_unit"],"historical_first_availability":"UNKNOWN","historical_data_access":True,"worker_raw_historical_data_access":False,"independent_oos":False,"decision_eligible":False,"new_scientific_result":False}
+ def parse_obj(o):
+  _fields(o,("schema","scope","adapter","branch","experiment_id","run_id","implementation_sha256","protocol_sha256","profile_id","profile_sha256","kernel_sha256","target","panel"),"SOURCE_BOUND_SPEC_FIELDS")
+  need(canonical(o)==canonical(base_object(o["target"],o["panel"])),"SOURCE_BOUND_SPEC_BINDING")
+  return SourceBoundPortfolioSpec(o["experiment_id"],o["run_id"],"B",o["protocol_sha256"],o["implementation_sha256"],0,"NONE_FIXED","SOURCE_BOUND_FIXED_V1",o["profile_sha256"],digest(o),canonical(o["target"]),canonical(o["panel"]))
+ def capture(target_raw,panel_raw):
+- need(type(target_raw) is bytes and type(panel_raw) is bytes and sha256(target_raw).hexdigest()==PROFILE["target_file_sha256"] and sha256(panel_raw).hexdigest()==PROFILE["panel_sha256"],"CAPTURE_EXACT_BYTES")
++ need(type(target_raw) is bytes and type(panel_raw) is bytes and len(target_raw)<=LIMIT_BYTES and len(panel_raw)<=LIMIT_BYTES,"CAPTURE_BYTES")
++ target=json.loads(target_raw);profile=select_profile(target)
++ need(sha256(target_raw).hexdigest()==profile["target_file_sha256"] and sha256(panel_raw).hexdigest()==profile["panel_sha256"],"CAPTURE_EXACT_BYTES")
+  o=base_object(json.loads(target_raw),json.loads(panel_raw));raw=canonical(o);need(len(raw)<=LIMIT_BYTES,"SPEC_LIMIT");parse_obj(o);return raw
+ def paths(s):
+  need(type(s) is SourceBoundPortfolioSpec and s==parse_obj(base_object(s.target(),s.panel())),"SOURCE_BOUND_SPEC");return validate_inputs(s.target(),s.panel())
+@@ -123,8 +142,8 @@
+  r={"status":"COMPLETED_SOURCE_BOUND_FULL_RISK_ENGINEERING_ONLY","months":PROFILE["evaluation_months"],"cost_bp":PROFILE["cost_bp"],"metrics":m,"new_scientific_result":False,"real_orders":0}
+  return {"status":"COMPLETED_SOURCE_BOUND_RESEARCH_ONLY",**s.plan(),"result":r,"result_sha256":digest(r)}
+ def run(s):
+- m=actual(s);need(close(m,oracle(s)) and close(m,PRIOR),"SOURCE_BOUND_ECONOMIC_PARITY");return wrap(s,m)
++ m=actual(s);need(close(m,oracle(s)) and close(m,PRIORS[s.profile()["policy_id"]]),"SOURCE_BOUND_ECONOMIC_PARITY");return wrap(s,m)
+ def verified_receipt(s,r):
+  try:
+-  m=r["result"]["metrics"];return close(m,oracle(s)) and close(m,PRIOR) and canonical(r)==canonical(wrap(s,m))
++  m=r["result"]["metrics"];return close(m,oracle(s)) and close(m,PRIORS[s.profile()["policy_id"]]) and canonical(r)==canonical(wrap(s,m))
+  except (ValueError,TypeError,KeyError,ArithmeticError,OSError,RecursionError):return False

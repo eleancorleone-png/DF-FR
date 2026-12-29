@@ -1,0 +1,98 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_F05_CASH_KERNEL_ONLY",
+  "checks": 56,
+  "max_abs_delta": 6.938893903907228e-17,
+  "rejects": [
+    "mode",
+    "role",
+    "scope",
+    "budget",
+    "weights_twice",
+    "dimension",
+    "fixture_pin"
+  ],
+  "arms": {
+    "LOSER": {
+      "identity": "269a1365fa3995b0076e6bca9fabee3c11bb4addb93360d8f99367062b94292f",
+      "role": "FIXED_NEGATIVE_MECHANISM",
+      "records": [
+        {
+          "month": 202001,
+          "L1": 2.0,
+          "net": -0.0050000000000000044,
+          "wealth": 0.995,
+          "drift": [
+            0.55,
+            0.0,
+            0.0,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "month": 202002,
+          "L1": 0.10000000000000003,
+          "net": 0.04973749999999999,
+          "wealth": 1.0444888125,
+          "drift": [
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "NEUTRAL": {
+      "identity": "c7e31e4c4e55e128f540ab208e91d9791122751bd1645ab4155ada7bca1fef54",
+      "role": "FIXED_COMPARATOR",
+      "records": [
+        {
+          "month": 202001,
+          "L1": 2.0,
+          "net": 0.04475000000000007,
+          "wealth": 1.04475,
+          "drift": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "month": 202002,
+          "L1": 0.0,
+          "net": -0.050000000000000044,
+          "wealth": 0.9925125,
+          "drift": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_sha": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "prototype_sha": "f92fc536a35d1c9d41425bd81807bc103f62ebdfa7433c54384ca50b29e168ad",
+  "worker": "NOT_RUN",
+  "historical": "NOT_RUN",
+  "economic_improvement": "NOT_TESTED",
+  "raw_market_rows": 0
+}

@@ -1,0 +1,97 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_F05_CASH_KERNEL_ONLY",
+  "checks": 55,
+  "max_abs_delta": 6.938893903907228e-17,
+  "rejects": [
+    "mode",
+    "role",
+    "scope",
+    "budget",
+    "weights_twice",
+    "dimension"
+  ],
+  "arms": {
+    "LOSER": {
+      "identity": "b7021652e40c8c16e77db6a04d373139c327f12e5cc690b7a08ccd47ad8308fc",
+      "role": "FIXED_NEGATIVE_MECHANISM",
+      "records": [
+        {
+          "month": 202001,
+          "L1": 2.0,
+          "net": -0.0050000000000000044,
+          "wealth": 0.995,
+          "drift": [
+            0.55,
+            0.0,
+            0.0,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "month": 202002,
+          "L1": 0.10000000000000003,
+          "net": 0.04973749999999999,
+          "wealth": 1.0444888125,
+          "drift": [
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "NEUTRAL": {
+      "identity": "3492094c64ed4e0a57fa81308fbf1f928f27fe79696fa0dec2de4394af6638c9",
+      "role": "FIXED_COMPARATOR",
+      "records": [
+        {
+          "month": 202001,
+          "L1": 2.0,
+          "net": 0.04475000000000007,
+          "wealth": 1.04475,
+          "drift": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "month": 202002,
+          "L1": 0.0,
+          "net": -0.050000000000000044,
+          "wealth": 0.9925125,
+          "drift": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_sha": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "prototype_sha": "433d4bc18ce60153ec2a3757e675a51b268b54d8a263aff5a58e79c4c6b6da87",
+  "worker": "NOT_RUN",
+  "historical": "NOT_RUN",
+  "economic_improvement": "NOT_TESTED",
+  "raw_market_rows": 0
+}
