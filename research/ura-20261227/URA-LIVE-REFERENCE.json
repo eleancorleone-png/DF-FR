@@ -751,6 +751,13 @@
       "evidence_file": "experiments/fkd-price-action-support-resistance-20261229/evidence-delta.json",
       "evidence_sha256": "d83a673c8d5c0a6ed618307a25152bde96d03fb2ed2f6cd856932c0708c0e919",
       "result_commit": "66c876fd1babe82ba40fde448633a4fe22f83611"
+    },
+    {
+      "asset_file": "experiments/fkd-ecb-price-action-transfer-20261229/asset-delta.jsonl",
+      "asset_sha256": "9676af9a1082aba54c5c60b581145cf381c45cb03a3f6dad3ebf616a7f92d4f3",
+      "evidence_file": "experiments/fkd-ecb-price-action-transfer-20261229/evidence-delta.json",
+      "evidence_sha256": "a972fd8c85f60357ed92be772cf44e838c4434c4baea8cc1cdcef8f1c5bc5bbf",
+      "result_commit": "a5630d99bd0c0a23d7765aaa425382322b2efb69"
     }
   ],
   "limits": [
