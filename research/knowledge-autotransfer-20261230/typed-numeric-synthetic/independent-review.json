@@ -1,0 +1,47 @@
+{
+  "disposition": "GO_SCOPED_SYNTHETIC_TYPED_NUMERIC_FORMULA_ONLY",
+  "author_control_count": 32,
+  "author_receipt_exact": true,
+  "author_receipt_bytes": 13622,
+  "author_receipt_sha256": "18c975905d53fe93e3aecb25aa64e2e2dd974356d2ae02a5e6ff135b348786a9",
+  "independent": {
+    "adapter_sha": "4bc344ec7aa44d20319c5b85c12e8af32530833f1a8ce909e931cd3f5d9d870f",
+    "batch_sha": {
+      "B12": "5fbd08507cad69e3ea766c887801a93d7a86e0e266cb6630770ce6a9fdec3996",
+      "B2": "0a19f13a228f408937977fad4ff99d9def25416f35d98afc210efb197da61fc2",
+      "B7": "e9c5958e13911e677e6203fb70ea3bc7757ab73b00ca041c2126358948420057"
+    },
+    "checks": 748,
+    "market": 0,
+    "native": 0,
+    "read_blocked": true,
+    "recipe_sha": "dc6484738e4997c40dba06972a891a39833a6ffcb466c5f7ceb4d0360fec99c5",
+    "recipes": [
+      "conditional_net_cost_envelope",
+      "generator_evaluator_fourcell",
+      "paired_simulator_factorial_effect_scope"
+    ],
+    "seed": 847,
+    "source_git": {
+      "core": "cf731a1518bec7b00236562b2bbc4bb14fb03f0e",
+      "er02": "c1b15e1eedde08013477981c3d44ff0b68739480",
+      "r18": "95665b3b61949494813e626bf7d34fe8f6c09b66",
+      "sr03": "e76fe411b6058936631494b22666e7b61bac1b1b"
+    },
+    "source_sha": {
+      "core": "2332e393dced8df2590ffc925d4eda48d2a453729524505bb063c99cacfb0857",
+      "er02": "917646f3889a34b7e7c3c9e6509cfab74ab2c6fcdbcc8388b40cafc3d7177a7f",
+      "r18": "f179bd7352e65a3600b05d4f626aba23a35947202eda75e2a0af9867089f42a9",
+      "sr03": "c38e442c4f61c29e69e5ec7599eba36f767e3c469c54c7e8806fcb845326b328"
+    },
+    "trusted_table_mutation": "SYNTHETIC_TYPED_EVALUATION_ONLY"
+  },
+  "findings": [
+    "Source formulas match ER02 rectangular net interval with no duplicated fixed costs; SR03 paired factorial main effects and interaction; R18 paired simulator difference in differences over complete rows. All are arithmetic results, not economic or causal identifications.",
+    "One R31 fixed Decimal evaluator reused by declared numerical terminals and bounded allowlisted add/sub/abs, identity and mean. No recipe code is evaluated; fixed source content hashes and Git blobs verified; filesystem read blocked during execution.",
+    "80 seeded oracles for each recipe plus timing, types, units, missing/ambiguous pair, forged plan, numeric bound controls, 748 assertions. Exact author receipt reproduced byte-for-byte.",
+    "External/worker trust boundary remains HOLD. A copied forged plan mismatches independently bound trusted table and is rejected; mutating the caller-supplied trusted table itself and recomputing digest is accepted (tested), consistent with internal-only contract. Do not treat plan digest/table as external authentication. Likewise scenario/stream strings only internal synthetic labels, not proof of equal real budget or actual data custody.",
+    "Original HOLD status preserved for all 3. No market requests, real data, native worker admission, finance/causal inference, orders or deployment."
+  ],
+  "independent_test_body": "\ncore,P,C,R=bind(batches,recipe_raw,sources)\nfrom fractions import Fraction as F\nimport random\nrng=random.Random(847)\nn=0\ndef ok(x):\n global n\n assert x\n n+=1\nids=list(P)\ner,sr,rr=ids\ndef value(v):\n return format(D(v)/D(10000),\"f\")\ndef run(k,rows):\n e=envelope(P[k],rows);z=evaluate(P[k],e,core,P)\n ok(z[\"status\"]==\"SYNTHETIC_TYPED_EVALUATION_ONLY\")\n return {k:F(v[\"value\"]) for k,v in z[\"values\"].items()}\nfor i in range(80):\n g=rng.randrange(-100000,100000)\n c,d,k=[rng.randrange(0,100000) for j in range(3)]\n z=run(er,[dict(gross_reference=value(g),fixed_additive_cost=value(c),max_deterioration=value(d),max_incremental_cost=value(k))])\n ok(z[\"net_lower\"]==F(g-c-d-k,10000));ok(z[\"net_upper\"]==F(g-c,10000))\n a,b,c,d=[rng.randrange(-100000,100000) for j in range(4)]\n z=run(sr,[dict(a_J00=value(a),b_J01=value(b),c_J10=value(c),d_J11=value(d))])\n ok(z[\"generator_main\"]==F(c-a+d-b,20000));ok(z[\"evaluator_main\"]==F(b-a+d-c,20000));ok(z[\"interaction\"]==F(d-c-b+a,10000))\n rows=[];vv=[]\n for j in range(8):\n  a,b,c,d=[rng.randrange(-100000,100000) for j in range(4)]\n  rows.append(dict(outcome_00=value(a),outcome_01=value(b),outcome_10=value(c),outcome_11=value(d)));vv.append(d-c-b+a)\n z=run(rr,rows)\n ok(z[\"paired_interaction\"]==F(sum(vv),80000))\nbase=envelope(P[er],[dict(gross_reference=\"0.1\",fixed_additive_cost=\"0.02\",max_deterioration=\"0.03\",max_incremental_cost=\"0.04\")])\ndef fail(e,reason=None,p=None):\n z=evaluate(P[er] if p is None else p,e,core,P)\n ok(z[\"status\"]==\"HOLD\" and z[\"values\"] is None and (reason is None or z[\"reason\"]==reason))\nfor fld,v in [(\"matured\",True),(\"observed\",11.0),(\"recorded\",-1),(\"recorded\",9),(\"recorded\",100),(\"matured\",12),(\"observed\",99)]:\n e=copy.deepcopy(base);e[\"rows\"][0][\"cells\"][\"gross_reference\"][fld]=v;fail(e,\"HOLD_INFORMATION_NOT_MATURE\")\nfor v in [None,True,1,1.0,\"NaN\",\"Infinity\",\"-Infinity\",\"1e-3\",\"001\",\"1000001\",\"0.12345678901234567\"]:\n e=copy.deepcopy(base);e[\"rows\"][0][\"cells\"][\"gross_reference\"][\"value\"]=v;fail(e)\nfor k,v in [(\"capital\",\"DIFFERENT\"),(\"horizon\",\"DIFFERENT\"),(\"clock\",\"LOCAL\"),(\"cutoff\",True),(\"cutoff\",100.0),(\"cutoff\",0)]:\n e=copy.deepcopy(base);e[k]=v;fail(e)\ne=copy.deepcopy(base);del e[\"rows\"][0][\"cells\"][\"gross_reference\"];fail(e,\"HOLD_CELL_PORTS\")\ne=copy.deepcopy(base);e[\"rows\"][0][\"cells\"][\"max_deterioration\"][\"stream\"]=\"NOT_MATCH\";fail(e,\"HOLD_PAIR_BINDING\")\np=copy.deepcopy(P[er]);p[\"outputs\"][\"net_lower\"][\"trees\"]=[[\"term\",\"n\",\"gross_reference\"]];p[\"plan_sha256\"]=digest({k:v for k,v in p.items() if k!=\"plan_sha256\"});fail(base,\"HOLD_PLAN_NOT_BOUND\",p)\n# trusted caller table is explicitly internal, not security boundary; mutable table can be changed in-place; record scope.\nT=copy.deepcopy(P);t=T[er];t[\"outputs\"][\"net_lower\"][\"trees\"]=[[\"term\",\"n\",\"gross_reference\"]];t[\"plan_sha256\"]=digest({k:v for k,v in t.items() if k!=\"plan_sha256\"})\nalias=evaluate(t,base,core,T)\nok(alias[\"status\"]==\"SYNTHETIC_TYPED_EVALUATION_ONLY\")\nprint(json.dumps({\"checks\":n,\"seed\":847,\"recipes\":ids,\"adapter_sha\":sha(data[\"adapter\"].encode()),\"recipe_sha\":sha(recipe_raw),\"batch_sha\":{k:sha(v) for k,v in batches.items()},\"source_sha\":{k:sha(v) for k,v in sources.items()},\"source_git\":{k:git_blob(v) for k,v in sources.items()},\"trusted_table_mutation\":alias[\"status\"],\"read_blocked\":True,\"market\":0,\"native\":0},sort_keys=True))\n"
+}
