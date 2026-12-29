@@ -1,0 +1,291 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1"
++version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1"
++__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1"
+--- a/src/df_fr_runtime/batch_worker.py
++++ b/src/df_fr_runtime/batch_worker.py
+@@ -19,6 +19,14 @@
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    if type(spec).__module__==__package__+".cultivation_replay":
++        try:
++            from .research_experiment import _verify_fixed_added_family
++            _verify_fixed_added_family("cultivation_replay.py")
++            from .cultivation_replay import CultivationReplaySpec,pin
++            pin()
++            if type(spec) is CultivationReplaySpec:return None
++        except (ValueError,OSError):return "FIXED_RESEARCH_FAMILY_PIN_MISMATCH"
+     if type(spec).__module__==__package__+".source_bound_portfolio":
+         try:
+             from .research_experiment import _verify_fixed_added_family
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -133,6 +133,11 @@
+         from .research_experiment import _verify_fixed_added_family
+         _verify_fixed_added_family('f01_transfer.py')
+         from .f01_transfer import parse_obj
++        return parse_obj(obj)
++    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-cultivation-replay/v0.1':
++        from .research_experiment import _verify_fixed_added_family
++        _verify_fixed_added_family('cultivation_replay.py')
++        from .cultivation_replay import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/synthetic-portfolio-target-expression/v0.1':
+         from .research_experiment import _verify_fixed_added_family
+--- a/src/df_fr_runtime/cultivation_replay.py
++++ b/src/df_fr_runtime/cultivation_replay.py
+@@ -0,0 +1,136 @@
++"""Fixed synthetic cultivation fixture replay; engineering only.
++Original standalone artifact preserved; primary kernel body is unchanged apart
++from replacing file write/read of the pre-evaluation lock with in-memory seal.
++The existing Worker owns all durable admission, fencing and commit.
++"""
++import hashlib,json,math
++from pathlib import Path
++from dataclasses import dataclass
++from fractions import Fraction as Q
++from .contract import canonical,digest,_fields
++from .research_experiment import ExperimentSpec,ResearchExperimentError
++from .faber_kernel import step
++DESIGN_HASH="34554367f9b2d2ad1deabd2ffb82803e3238d43efec4b25128d3783ebaa0045b"
++ORIGINAL_SOURCE_SHA="5573bbaf68699783cb0e09628adf97e44536d4e70d88cc3582f4ec8516a24f51"
++LOCK_FILE_SHA="6dd7742265f52497aefe3cfd2b073681a1d501b6939e41c057a6ef6fea445f27"
++LOCK_CANON_SHA="2a8848ee57324cece102e29e62bf4602a4d6e7bb683a00f39a53cab0dae7ee4c"
++RESULT_CANON_SHA="0ff0b28520b7fabb94e02ab303559e721bc77ceb31f2aa415f72f905158460f8"
++KERNEL_SHA="8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
++SCHEMA="df-fr/fixed-synthetic-cultivation-replay/v0.1"
++SCOPE="SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY_ONLY"
++EXPERIMENT="KET_CULTIVATION_FIXTURE_REPLAY"
++ADAPTER="fixed_synthetic_cultivation_replay_v1"
++RUN_ID="cultivation-fixture-replay-001"
++SEED_VERSION="NO_RANDOMNESS_V1"
++BUDGET_VERSION="CULTIVATION_FIXTURE_REPLAY_BUDGET_V1"
++BUDGET={"dev_periods":12,"eval_periods":12,"dev_effective_candidates_per_arm":4,"dev_unique_candidates":6,"evaluation_slots_per_arm":3,"evaluation_unique_candidates":3,"fee_bp":[0,25,50],"primary_fee_bp":25}
++DESIGN_BYTES=b'{\n  "schema": "DF_FR_EPHEMERAL_CULTIVATION_CONTRACT_FIXTURE_V1",\n  "scope": "SYNTHETIC_ONLY_RESEARCH_NO_ESA",\n  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",\n  "clock": "STATE_AVAILABLE_BEFORE_CURRENT_MONTH; PAYOFF_OBSERVED_AFTER; EVAL_NOT_AVAILABLE_TO_CULTIVATION",\n  "development_periods": 12,\n  "evaluation_periods": 12,\n  "fee_bp": [\n    0,\n    25,\n    50\n  ],\n  "primary_fee_bp": 25,\n  "score": "full_path_compounded_net_log; research selection includes parent and cash; tie lexicographic; no formal qualification",\n  "arms": {\n    "targeted": "top development regime net economic margin from two state choices; children half/full; retain parent & cash; 4 unique evaluations",\n    "blind": "predeclared state B, children half/full; retain parent & cash; 4 unique evaluations; fixed blind comparator not statistically randomized"\n  },\n  "parent": "risk-only all states",\n  "conditions": [\n    "A",\n    "B"\n  ],\n  "cash": "zero-return synthetic cash; turnover L1 including cash; initial 100% cash",\n  "controls": [\n    "parent/cash equal role in both arms",\n    "no evaluation before child identities locked",\n    "one independently generated artificial observation segment with a different sequence",\n    "no formal classification",\n    "zero candidate result is legitimate"\n  ],\n  "limits": [\n    "Not an independent financial experiment or improvement claim",\n    "Only tests engineering semantics for conditioned cultivation; fixed blind comparator is negative control not powered discovery efficacy",\n    "No historical/private source used; no market or trade operation"\n  ]\n}\n'
++def calculate():
++    pin()
++    design=json.loads(DESIGN_BYTES)
++    def h(x):return sha(json.dumps(x,sort_keys=True,separators=(",",":")).encode())
++    def make(policy,phase,strength):return {"scope":design["scope"],"design_sha256":DESIGN_HASH,"policy":policy,"condition":phase,"risk_fraction":strength,"parent_sha256":None}
++    parent=make("PARENT","ALL",1)
++    cash=make("CASH","ALL",0)
++    def child(state,strength):
++        return {**make("CHILD",state,strength),"parent_sha256":h(parent)}
++    # The artificial development fixtures intentionally show a bad global parent
++    # with one favorable domain. State is an explicit pre-period synthetic label,
++    # not inferred from that period's return. No independent market facts.
++    dev=[("A",150),("B",-220),("A",180),("B",-250),("A",130),("B",-210),("A",190),("B",-240),("A",160),("B",-260),("A",200),("B",-230)]
++    def score(c,rows,bp):
++        wealth=1.; prev=[0.,1.]; exact=Q(1); ex=[Q(0),Q(1)]; result=[]
++        for state,tick in rows:
++            strength=Q(str(c["risk_fraction"]))
++            w=[strength if c["condition"] in ("ALL",state) else Q(0),Q(0)]
++            w[1]=1-w[0]
++            r=[Q(tick,10000),Q(0)]
++            n,z,d=step(list(map(float,w)),prev,list(map(float,r)),bp/10000,False)
++            g=sum(a*b for a,b in zip(w,r)); et=sum(abs(a-b) for a,b in zip(w,ex))
++            en=(1-Q(bp,10000)*et)*(1+g)-1; ex=[a*(1+b)/(1+g) for a,b in zip(w,r)]
++            exact*=1+en;wealth*=1+n
++            assert math.isclose(n,float(en),abs_tol=1e-12) and math.isclose(z,float(et),abs_tol=1e-12) and all(math.isclose(a,float(b),abs_tol=1e-12) for a,b in zip(d,ex)) and math.isclose(wealth,float(exact),abs_tol=1e-12)
++            result.append({"state":state,"net":n,"turn":z,"gross":float(g),"wealth":wealth})
++            prev=d
++        return {"log_wealth":math.log(wealth),"path":result,"wealth":wealth,"actual_kernel_oracle_checks":5*len(rows)}
++    def evaluate(c,rows):return {str(bp):score(c,rows,bp) for bp in design["fee_bp"]}
++    # Parent path already paid evaluation budget. Extract development-only
++    # realized state contribution; no additional candidate scoring or future input.
++    p=evaluate(parent,dev);q=evaluate(cash,dev)
++    state_margin={s:sum(math.log1p(r["net"]) for r in p["25"]["path"] if r["state"]==s) for s in design["conditions"]}
++    active=sorted(state_margin,key=lambda s:(-state_margin[s],s))[0]
++    arms={"targeted":[parent,cash,child(active,.5),child(active,1)],"blind":[parent,cash,child("B",.5),child("B",1)]}
++    cache={h(parent):p,h(cash):q}; results={}; nominees={}; never=[]
++    for arm,candidates in arms.items():
++        assert len({h(c) for c in candidates})==4
++        for c in candidates:
++            if h(c) not in cache:cache[h(c)]=evaluate(c,dev)
++        nominee=sorted(candidates,key=lambda c:(-cache[h(c)]["25"]["log_wealth"],h(c)))[0]
++        nominees[arm]=nominee
++        results[arm]={"candidate_ids":[h(c) for c in candidates],"effective_candidate_budget":4,"dev_metrics":[{"id":h(c),"scores":{bp:x["log_wealth"] for bp,x in cache[h(c)].items()}} for c in candidates],"nominee_sha256":h(nominee)}
++    # Freeze candidates, parent/child identities and selection before constructing
++    # the next synthetic segment. This one process is not a custody proof.
++    lock={"design_sha256":DESIGN_HASH,"dev_fixture_sha256":h(dev),"parent":{"id":h(parent),"retention":"RESEARCH_RETAINED","qualification":"NOT_EVALUATED"},"state_margin_from_existing_parent_path":state_margin,"arm_candidates":arms,"nominees":nominees,"qualification":"NOT_EVALUATED"}
++    lock_digest=sha((json.dumps(lock,sort_keys=True,indent=2)+"\n").encode())
++    assert lock_digest==LOCK_FILE_SHA
++    # Artificial independent segment created after child locks, not statistically independent
++    # financial data; deliberate conflicting returns test that failure can be retained.
++    evaluation=[("B",100),("A",-80),("B",160),("A",-30),("B",110),("A",-100),("A",-50),("B",130),("A",-120),("B",90),("A",-60),("B",140)]
++    assert h(evaluation)!=h(dev)
++    eval_cache={}
++    for arm,nominee in nominees.items():
++        slots=[parent,cash,nominee]
++        for c in slots:
++            if h(c) not in eval_cache:eval_cache[h(c)]=evaluate(c,evaluation)
++        results[arm]["evaluation_slots"]=[h(c) for c in slots]
++        results[arm]["evaluation_unique_candidates"]=len({h(c) for c in slots})
++        results[arm]["evaluation_metrics"]=[{"id":h(c),"scores":{bp:x["log_wealth"] for bp,x in eval_cache[h(c)].items()}} for c in slots]
++    receipt={"scope":design["scope"],"status":"ARTIFICIAL_CULTIVATION_CONTRACT_ONLY","design_sha256":DESIGN_HASH,"pre_eval_lock_sha256":lock_digest,"engine_kernel_sha256":design["kernel_sha256"],"development_unique_evaluations":len(cache),"development_effective_budget_per_arm":4,"evaluation_unique_evaluations":len(eval_cache),"economic_kernel_oracle_field_checks":sum(x["actual_kernel_oracle_checks"] for v in [*cache.values(),*eval_cache.values()] for x in v.values()),"parent_net_dev_negative":p["25"]["log_wealth"]<0,"parent_research_retained":True,"results":results,"synthetic_evaluation_fixture_sha256":h(evaluation),"stage_a_access":False,"real_orders":0,"formal_qualification":"NOT_EVALUATED","independent_financial_evidence":"HOLD_NO_NEW_DATA","worker_taskstore_connected":False}
++    return {"status":"SCOPED_OLD_SYNTHETIC_FIXTURE_REPLAY_ONLY","fixture_result":receipt,"pre_evaluation_lock":lock}
++
++def pin():
++    p=Path(__file__).with_name("faber_kernel.py")
++    need(p.is_file() and not p.is_symlink() and sha(p.read_bytes())==KERNEL_SHA,"CULTIVATION_KERNEL_PIN")
++    need(sha(DESIGN_BYTES)==DESIGN_HASH,"CULTIVATION_DESIGN_PIN")
++def need(ok,msg):
++    if not ok:raise ResearchExperimentError(msg)
++def sha(b):return hashlib.sha256(b).hexdigest()
++def module_sha():return sha(Path(__file__).read_bytes())
++def obj():
++    pin()
++    return {"schema":SCHEMA,"experiment_id":EXPERIMENT,"run_id":RUN_ID,"branch":"B","scope":SCOPE,"adapter":ADAPTER,
++      "protocol_sha256":DESIGN_HASH,"implementation_sha256":module_sha(),"seed":0,"seed_version":SEED_VERSION,"budget_version":BUDGET_VERSION,"budget_sha256":digest(BUDGET)}
++@dataclass(frozen=True)
++class CultivationReplaySpec(ExperimentSpec):
++    @property
++    def market_id(self):return "SYNTHETIC.CULTIVATION_FIXTURE_REPLAY_ONLY"
++    def plan(self):
++        return {**super().plan(),"schema":"df-fr/fixed-synthetic-cultivation-replay-plan/v0.1","scope":SCOPE,"adapter":ADAPTER,
++          "design_sha256":DESIGN_HASH,"original_fixture_source_sha256":ORIGINAL_SOURCE_SHA,"kernel_sha256":KERNEL_SHA,
++          "decision_eligible":False,"formal_acceptance":"NOT_ESTABLISHED"}
++def parse_obj(o):
++    need(type(o) is dict and canonical(o)==canonical(obj()),"CULTIVATION_FIXED_SPEC")
++    return CultivationReplaySpec(EXPERIMENT,RUN_ID,"B",DESIGN_HASH,module_sha(),0,SEED_VERSION,BUDGET_VERSION,digest(BUDGET),digest(o))
++def capture(protocol,implementation,seed,seed_version,budget_version,budget_sha):
++    o=obj()
++    need((protocol,implementation,seed,seed_version,budget_version,budget_sha)==(DESIGN_HASH,module_sha(),0,SEED_VERSION,BUDGET_VERSION,digest(BUDGET)),"CULTIVATION_PIN_MISMATCH")
++    parse_obj(o);return canonical(o)
++def verified_result(r):
++    try:
++        return (type(r) is dict and set(r)=={"status","fixture_result","pre_evaluation_lock"} and
++          r["status"]=="SCOPED_OLD_SYNTHETIC_FIXTURE_REPLAY_ONLY" and
++          digest(r["fixture_result"])==RESULT_CANON_SHA and digest(r["pre_evaluation_lock"])==LOCK_CANON_SHA and
++          r["fixture_result"]["pre_eval_lock_sha256"]==LOCK_FILE_SHA)
++    except (TypeError,ValueError,KeyError):return False
++def wrap(spec,result):
++    return {"status":"COMPLETED_FIXED_CULTIVATION_ENGINEERING_REPLAY",**spec.plan(),"result":result,"result_sha256":digest(result)}
++def verified_receipt(spec,receipt):
++    try:
++        return (type(spec) is CultivationReplaySpec and spec==parse_obj(obj()) and verified_result(receipt["result"]) and
++          canonical(receipt)==canonical(wrap(spec,receipt["result"])))
++    except (TypeError,ValueError,KeyError,OSError):return False
++def run(spec):
++    need(type(spec) is CultivationReplaySpec and spec==parse_obj(obj()),"CULTIVATION_SPEC")
++    r=calculate()
++    need(verified_result(r),"CULTIVATION_PREVIOUS_EXACT_RESULT_PIN")
++    return wrap(spec,r)
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -65,6 +65,8 @@
+         if errors or orphans:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         tasks=_count(db,'tasks');pending=_count(db,'tasks',"state='PENDING'");completed=_count(db,'tasks',"state='COMPLETED'");receipts=_count(db,'receipts')
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
++        cultivation_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-cultivation-replay/v0.1'").fetchone()[0]
++        cultivation_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY_ONLY'").fetchone()[0]
+         feedback_child_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-child-spec/v0.1'").fetchone()[0]
+         feedback_child_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_DECLARATIVE_MATURE_FEEDBACK_CHILD_ENGINEERING_CHECK'").fetchone()[0]
+         feedback_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-spec/v0.1'").fetchone()[0]
+@@ -174,6 +176,10 @@
+         domains['overview'][2]['label']='已提交任务结果'
+         domains['controls'][0]['label']='已领取任务'
+         domains['research'].append(row('fixed-research-evidence-checks','固定研究证据核对凭证',evidence_checks,'tasks','项'))
++    if cultivation_tasks:
++        scope += "_PLUS_SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY"
++        domains["overview"][0]["value"]="SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY_ONLY"
++        domains["research"].append(row("fixed-cultivation-replay-receipts","固定合成培养工程复现凭证",cultivation_receipts,"tasks","项"))
+     if probe_tasks:
+         scope += "_PLUS_FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE"
+         domains["overview"][0]["value"]="FIXED_SYNTHETIC_ACTIVE_MECHANISM_PROBE_RESEARCH_ONLY"
+@@ -218,8 +224,8 @@
+         scope += "_PLUS_SEALED_SYNTHETIC_TYPED_PRESSURE_RANK_BATCH"
+         domains["overview"][0]["value"]="SEALED_SYNTHETIC_PRESSURE_RANK_16_SLOT_RESEARCH_ONLY"
+         domains["research"].append(row("typed-pressure-rank-batch-receipts","固定批次合成候选筛选凭证",typed_batch_receipts,"tasks","项"))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks+typed_tasks+typed_batch_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks,typed_tasks,typed_batch_tasks))>1:
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks+typed_tasks+typed_batch_tasks+cultivation_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks,typed_tasks,typed_batch_tasks,cultivation_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status
+--- a/src/df_fr_runtime/research_experiment.py
++++ b/src/df_fr_runtime/research_experiment.py
+@@ -79,6 +79,10 @@
+     return ExperimentSpec(experiment_id,run_id,"B",protocol,implementation,seed,seed_version,budget_version,budget,digest(o))
+ 
+ def freeze(experiment_id,protocol_sha256,implementation_sha256,seed,seed_version,budget_version,budget_sha256):
++    if experiment_id=="KET_CULTIVATION_FIXTURE_REPLAY":
++        _verify_fixed_added_family("cultivation_replay.py")
++        from .cultivation_replay import capture
++        return capture(protocol_sha256,implementation_sha256,seed,seed_version,budget_version,budget_sha256)
+     protocol=checked_hash(protocol_sha256)
+     o={"schema":SCHEMA,"experiment_id":experiment_id,"run_id":RUN_ID,
+        "branch":"B","scope":SCOPE,"adapter":ADAPTER,"protocol_sha256":protocol,
+@@ -102,7 +106,8 @@
+     need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
+ 
+ # Additional sealed, previously executed research-only families. No generic loader.
+-_FIXED_ADDED_FAMILIES = {"source_bound_portfolio.py":"b5d01d2d572d49772a68f96d271666f5f42a59ee889b1a8f1992f3e8287edc57",
++_FIXED_ADDED_FAMILIES = {"cultivation_replay.py":"a489683ba3ace5be222c83e41ec74a2cd263fcf29a391067f7158d0e9ba674e8",
++                         "source_bound_portfolio.py":"b5d01d2d572d49772a68f96d271666f5f42a59ee889b1a8f1992f3e8287edc57",
+                          "active_probe.py":"8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e",
+                          "reference_donor.py":"e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4",
+                          "ebr05_fixed.py":"830a957d9e554e866d224788c2ce1893b24baf1c1c5eab6b7d9cc87eb3f3351d",
+@@ -118,6 +123,11 @@
+     need(len(raw)<=65536 and sha256(raw).hexdigest()==_FIXED_ADDED_FAMILIES[filename],"ADDED_FAMILY_PIN")
+ 
+ def run(spec):
++    if type(spec).__module__==__package__+".cultivation_replay":
++        _verify_fixed_added_family("cultivation_replay.py")
++        from .cultivation_replay import CultivationReplaySpec,run as run_cultivation
++        need(type(spec) is CultivationReplaySpec,"ADDED_FAMILY_SPEC")
++        return run_cultivation(spec)
+     if type(spec).__module__==__package__+".source_bound_portfolio":
+         _verify_fixed_added_family("source_bound_portfolio.py")
+         from .source_bound_portfolio import SourceBoundPortfolioSpec,run as run_source_bound
+@@ -168,6 +178,12 @@
+     return wrap(spec,result)
+ 
+ def verified_receipt(spec,receipt):
++    if type(spec).__module__==__package__+".cultivation_replay":
++        try:
++            _verify_fixed_added_family("cultivation_replay.py")
++            from .cultivation_replay import CultivationReplaySpec,verified_receipt as verify_cultivation
++            return type(spec) is CultivationReplaySpec and verify_cultivation(spec,receipt)
++        except (ValueError,OSError):return False
+     if type(spec).__module__==__package__+".source_bound_portfolio":
+         try:
+             _verify_fixed_added_family("source_bound_portfolio.py")
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -28,6 +28,8 @@
+ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
+ 
+ def kind(spec):
++    from .cultivation_replay import CultivationReplaySpec,SCOPE as CULTIVATION_SCOPE
++    if type(spec) is CultivationReplaySpec:return CULTIVATION_SCOPE
+     from .source_bound_portfolio import SourceBoundPortfolioSpec,SCOPE as SOURCE_BOUND_SCOPE
+     if type(spec) is SourceBoundPortfolioSpec:return SOURCE_BOUND_SCOPE
+     from .f01_transfer import F01Spec,SCOPE as F01_SCOPE,FIXTURE_SCOPE as F01_FIXTURE
+@@ -121,6 +123,11 @@
+ def summary(spec,receipt):
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
++    from .cultivation_replay import CultivationReplaySpec
++    if type(spec) is CultivationReplaySpec:
++        f=r["fixture_result"]
++        return {"status":r["status"],**take(f,("development_unique_evaluations","development_effective_budget_per_arm","evaluation_unique_evaluations","parent_net_dev_negative","parent_research_retained","economic_kernel_oracle_field_checks","independent_financial_evidence","formal_qualification")),
++                "pre_eval_lock_sha256":f["pre_eval_lock_sha256"],"old_fixture_exact_match":True,"new_financial_evidence":False}
+     from .source_bound_portfolio import SourceBoundPortfolioSpec
+     if type(spec) is SourceBoundPortfolioSpec:
+         return {"status":r["status"],"scientific_result":False,"new_scientific_result":False,"months":r["months"],"cost_bp":r["cost_bp"],"metrics":r["metrics"],"decision_eligible":False,"real_orders":0}
