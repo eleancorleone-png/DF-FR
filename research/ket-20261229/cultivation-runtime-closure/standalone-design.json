@@ -1,0 +1,37 @@
+{
+  "schema": "DF_FR_EPHEMERAL_CULTIVATION_CONTRACT_FIXTURE_V1",
+  "scope": "SYNTHETIC_ONLY_RESEARCH_NO_ESA",
+  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "clock": "STATE_AVAILABLE_BEFORE_CURRENT_MONTH; PAYOFF_OBSERVED_AFTER; EVAL_NOT_AVAILABLE_TO_CULTIVATION",
+  "development_periods": 12,
+  "evaluation_periods": 12,
+  "fee_bp": [
+    0,
+    25,
+    50
+  ],
+  "primary_fee_bp": 25,
+  "score": "full_path_compounded_net_log; research selection includes parent and cash; tie lexicographic; no formal qualification",
+  "arms": {
+    "targeted": "top development regime net economic margin from two state choices; children half/full; retain parent & cash; 4 unique evaluations",
+    "blind": "predeclared state B, children half/full; retain parent & cash; 4 unique evaluations; fixed blind comparator not statistically randomized"
+  },
+  "parent": "risk-only all states",
+  "conditions": [
+    "A",
+    "B"
+  ],
+  "cash": "zero-return synthetic cash; turnover L1 including cash; initial 100% cash",
+  "controls": [
+    "parent/cash equal role in both arms",
+    "no evaluation before child identities locked",
+    "one independently generated artificial observation segment with a different sequence",
+    "no formal classification",
+    "zero candidate result is legitimate"
+  ],
+  "limits": [
+    "Not an independent financial experiment or improvement claim",
+    "Only tests engineering semantics for conditioned cultivation; fixed blind comparator is negative control not powered discovery efficacy",
+    "No historical/private source used; no market or trade operation"
+  ]
+}

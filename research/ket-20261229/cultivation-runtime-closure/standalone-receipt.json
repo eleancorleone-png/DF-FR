@@ -1,0 +1,173 @@
+{
+  "design_sha256": "34554367f9b2d2ad1deabd2ffb82803e3238d43efec4b25128d3783ebaa0045b",
+  "development_effective_budget_per_arm": 4,
+  "development_unique_evaluations": 6,
+  "economic_kernel_oracle_field_checks": 1620,
+  "engine_kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "evaluation_unique_evaluations": 3,
+  "formal_qualification": "NOT_EVALUATED",
+  "independent_financial_evidence": "HOLD_NO_NEW_DATA",
+  "parent_net_dev_negative": true,
+  "parent_research_retained": true,
+  "pre_eval_lock_sha256": "6dd7742265f52497aefe3cfd2b073681a1d501b6939e41c057a6ef6fea445f27",
+  "real_orders": 0,
+  "results": {
+    "blind": {
+      "candidate_ids": [
+        "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+        "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+        "f775df2234535fec48177e6dc4a4ac171d7045679921f84b0340a368e47d979b",
+        "5d590e0e83fecabe1d91c767502272fb5f33fe80eb9c906d104cf4b6bb6404fb"
+      ],
+      "dev_metrics": [
+        {
+          "id": "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+          "scores": {
+            "0": -0.042549861649551796,
+            "25": -0.04756240347309629,
+            "50": -0.05260019750305342
+          }
+        },
+        {
+          "id": "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+          "scores": {
+            "0": 0.0,
+            "25": 0.0,
+            "50": 0.0
+          }
+        },
+        {
+          "id": "f775df2234535fec48177e6dc4a4ac171d7045679921f84b0340a368e47d979b",
+          "scores": {
+            "0": -0.07091970066019172,
+            "25": -0.09830448877545676,
+            "50": -0.12575762471066224
+          }
+        },
+        {
+          "id": "5d590e0e83fecabe1d91c767502272fb5f33fe80eb9c906d104cf4b6bb6404fb",
+          "scores": {
+            "0": -0.1426923482312371,
+            "25": -0.19783030829022438,
+            "50": -0.2532460426197533
+          }
+        }
+      ],
+      "effective_candidate_budget": 4,
+      "evaluation_metrics": [
+        {
+          "id": "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+          "scores": {
+            "0": 0.02835227990036057,
+            "25": 0.023339738076816774,
+            "50": 0.018301944046859885
+          }
+        },
+        {
+          "id": "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+          "scores": {
+            "0": 0.0,
+            "25": 0.0,
+            "50": 0.0
+          }
+        },
+        {
+          "id": "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+          "scores": {
+            "0": 0.0,
+            "25": 0.0,
+            "50": 0.0
+          }
+        }
+      ],
+      "evaluation_slots": [
+        "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+        "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+        "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0"
+      ],
+      "evaluation_unique_candidates": 2,
+      "nominee_sha256": "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0"
+    },
+    "targeted": {
+      "candidate_ids": [
+        "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+        "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+        "6f06b26dd1701d340f26174200884790197b0598389bb219ff50051f4cb0e516",
+        "fa900bf21991a2550b6dd7e7832c0076546683cec8529c016f9c56d454406f69"
+      ],
+      "dev_metrics": [
+        {
+          "id": "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+          "scores": {
+            "0": -0.042549861649551796,
+            "25": -0.04756240347309629,
+            "50": -0.05260019750305342
+          }
+        },
+        {
+          "id": "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+          "scores": {
+            "0": 0.0,
+            "25": 0.0,
+            "50": 0.0
+          }
+        },
+        {
+          "id": "6f06b26dd1701d340f26174200884790197b0598389bb219ff50051f4cb0e516",
+          "scores": {
+            "0": 0.0502843815809823,
+            "25": 0.020121328874352206,
+            "50": -0.010117733781260334
+          }
+        },
+        {
+          "id": "fa900bf21991a2550b6dd7e7832c0076546683cec8529c016f9c56d454406f69",
+          "scores": {
+            "0": 0.10014248658168534,
+            "25": 0.039991984699153396,
+            "50": -0.02046154366033209
+          }
+        }
+      ],
+      "effective_candidate_budget": 4,
+      "evaluation_metrics": [
+        {
+          "id": "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+          "scores": {
+            "0": 0.02835227990036057,
+            "25": 0.023339738076816774,
+            "50": 0.018301944046859885
+          }
+        },
+        {
+          "id": "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+          "scores": {
+            "0": 0.0,
+            "25": 0.0,
+            "50": 0.0
+          }
+        },
+        {
+          "id": "fa900bf21991a2550b6dd7e7832c0076546683cec8529c016f9c56d454406f69",
+          "scores": {
+            "0": -0.04419021195444104,
+            "25": -0.0943156301898839,
+            "50": -0.14469357048945555
+          }
+        }
+      ],
+      "evaluation_slots": [
+        "a900369361930c2a324eb469b938c1093769898a9969cce4d2db0ea9a9d25845",
+        "31e07ac0354d253992f2e08d31416732b056568ad753aef09a0065b799da8bc0",
+        "fa900bf21991a2550b6dd7e7832c0076546683cec8529c016f9c56d454406f69"
+      ],
+      "evaluation_unique_candidates": 3,
+      "nominee_sha256": "fa900bf21991a2550b6dd7e7832c0076546683cec8529c016f9c56d454406f69"
+    }
+  },
+  "scope": "SYNTHETIC_ONLY_RESEARCH_NO_ESA",
+  "stage_a_access": false,
+  "status": "ARTIFICIAL_CULTIVATION_CONTRACT_ONLY",
+  "synthetic_evaluation_fixture_sha256": "92ed6329f05e78c97cbf07915270f1c9a4d344e0704eddf5f8faf85916661550",
+  "worker_taskstore_connected": false
+}
