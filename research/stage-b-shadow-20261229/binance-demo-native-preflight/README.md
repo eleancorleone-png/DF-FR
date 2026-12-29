@@ -1,0 +1,3 @@
+# Native Windows Demo read preflight
+
+Official portable CPython 3.14.11 was locally authenticated and isolated on D. The six minimal pinned wheels were verified and imported. Default Binance SDK 15.1.0 was separately inspected without installation or credential use: redirects and sensitive error output are not sufficiently constrained. The chosen Requests path is tested with 49 author and 18 independent synthetic checks; no actual socket, TLS, credential, signature, account or order was used. Owner-confirmed credential entry existence was checked with metadata only; no values were exported. Actual account `HOLD_NOT_READ`, actual execution not evaluated. This is a preflight, not a real connection or financial qualification.
