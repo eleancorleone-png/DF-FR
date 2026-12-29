@@ -1,0 +1,239 @@
+{
+  "batch": 15,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 122,
+  "author_reviewed_after": 134,
+  "components_before": 130,
+  "components_after": 142,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-X06-RANDOM-AUDIT-20261227-1",
+      "manifest_index": 12,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06-random-audit-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "6867cf0b25aac8caf878ab21cb0f4e72c203b733"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06-random-audit-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "da4945c9b3e5d2641ca6c44aa0a792b17939dce8"
+      },
+      "original_content_hash": "eb458c7566b37ef8bd1e8b5d3a12dd07c3578c58f4cc6eaacf0b130f56acba89",
+      "result_commit": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+      "components": [
+        "random_audit_positive_inclusion_calibration"
+      ]
+    },
+    {
+      "id": "URA-X06C-ACTIVE-MECHANISM-PROBE-20261227-1",
+      "manifest_index": 19,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06c-active-mechanism-probes-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "ac28d14fdbad3b361f715878c62a89c4a7be1705"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06c-active-mechanism-probes-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "275650ed3e3ea85acf7d3a14feaa00a47b9723c4"
+      },
+      "original_content_hash": "2659732e1e5b75ab0b739ab2bf02bf0cb2e792e2e7f7b676db27dcd28da729ae",
+      "result_commit": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+      "components": [
+        "target_aware_probe_null_and_margin_boundary"
+      ]
+    },
+    {
+      "id": "URA-X06-SYNTHETIC-TYPED-FAST-NATIVE-LOOP-20261227-1",
+      "manifest_index": 21,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06-synthetic-typed-fast-native-loop-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "c0e786b5bb3ea0c2aaed91af07b92fc8c0c27177"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06-synthetic-typed-fast-native-loop-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "ebd75cb1bc9fd6d81b8ac3436021574cd5c73306"
+      },
+      "original_content_hash": "2ab7b178c225a49adfa7b4130a2a3b5e04515fc0335ff286f658a8cbd1e6274b",
+      "result_commit": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+      "components": [
+        "typed_fast_native_loop_limited_parity"
+      ]
+    },
+    {
+      "id": "URA-X06-SYNTHETIC-PRESSURE-RANK-WORKER-20261227-1",
+      "manifest_index": 22,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-worker-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "6c0a1222740c50fe26040ffb5f7a89753d802cda"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-worker-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "628ad532715144ab57dba943472ac2eaae79d4af"
+      },
+      "original_content_hash": "4bcebfd08cf524c38daabafdec73ef88abef73fc26a14fcd5eeb45a5dc330bac",
+      "result_commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+      "components": [
+        "same_nomination_rank_nonidentification_single_slot"
+      ]
+    },
+    {
+      "id": "URA-X06-SYNTHETIC-PRESSURE-RANK-BATCH16-20261227-1",
+      "manifest_index": 24,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-batch16-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "1ae7d8bf5d5ffc3a041de99730ae648a1d27281a"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-batch16-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "8c185e31881b0def8c037f0eecca5a3f331bf803"
+      },
+      "original_content_hash": "1858374cfe3c1b6bd4dfc585e6e727bb0c99c9257b8987f31f5a1e44a082556c",
+      "result_commit": "aa210ee22d018bae69c1175f102f02fd586353c7",
+      "components": [
+        "batch_rank_competition_coverage_boundary"
+      ]
+    },
+    {
+      "id": "URA-X08A-RECORDED-SCENARIO-BUDGET-20261227-1",
+      "manifest_index": 26,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x08a-scenario-budget-replay-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "36cdb64f4552db094c78b99fca1e5ff642335e40"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x08a-scenario-budget-replay-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "809ededcac03bcf500f691a95228fbf580dd7814"
+      },
+      "original_content_hash": "370be84e120140f0aa2256c2a26830020c9342241cd31e6ea85066b2dc311afa",
+      "result_commit": "27593ad9e82722a4e60ef77495c90df6fb596197",
+      "components": [
+        "staged_scenario_budget_capture_and_regret"
+      ]
+    },
+    {
+      "id": "URA-X06-SD-RCA-E1-20261228-1",
+      "manifest_index": 35,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06-sd-rca-e1-parent-objective-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "104a287b0ed24d59b2101e7126aaeed9b28d4a7e"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06-sd-rca-e1-parent-objective-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "c8bd9f430f34b4d66a86ce2e714e25b0ea0d838d"
+      },
+      "original_content_hash": "0b69c1965ac7dced7c5a124adb83779412cf12afc14d8b24328c6189b7f13d3d",
+      "result_commit": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+      "components": [
+        "economic_parent_objective_same_winner_boundary"
+      ]
+    },
+    {
+      "id": "URA-X06-SD-RCA-E2-20261228-1",
+      "manifest_index": 36,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "60c991fd649894bc2ea13534a5213685a3bb7dd9"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "ab0687a103d299c0d01c741ec3db20bd21798ba7"
+      },
+      "original_content_hash": "4c3231319b79ec3d0a55a7d7c2b976d0a7c7cee7ae4ad56595dde72bd499305d",
+      "result_commit": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+      "components": [
+        "causally_observable_opportunity_before_evaluator_claim"
+      ]
+    },
+    {
+      "id": "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+      "manifest_index": 77,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "9b34dd2082b2762d0698eda933ccbbc3fbcc7fe6"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/inverse-r16-fixed-slate-selection-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "26d8c6698882aecc034bee2bdfb238bef3e7f604"
+      },
+      "original_content_hash": "518ba13548fa0cbe144ba4341621d88a106a0b517466e70038f8eb81b5bacbd4",
+      "result_commit": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+      "components": [
+        "fixed_slate_uniform_selection_loss_decomposition"
+      ]
+    },
+    {
+      "id": "URA-RCA-FINAL-MATURE-STRATEGY-REPRESENTABILITY-20261228-1",
+      "manifest_index": 91,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/rca-final-representability-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "859f1bfabe5f71bd8671dfcf3a6e7628bb8f5333"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/rca-final-representability-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "5b9c7e54f200d5367f12ae13babe8b1e388b6178"
+      },
+      "original_content_hash": "fff1ee9240283cf7baaca42599042548ae20e38842cf7afe97e87f6557e5fc53",
+      "result_commit": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+      "components": [
+        "single_sleeve_vs_multiasset_representation_boundary"
+      ]
+    },
+    {
+      "id": "URA-RCA-PORTFOLIO-TARGET-EXPRESSION-20261228-1",
+      "manifest_index": 92,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "60276556ddac496a94d2c12ebb035fc26a864b0b"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/rca-portfolio-target-expression-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7d1c0a8de33938b82618319cc7f9c56bd6a78b92"
+      },
+      "original_content_hash": "0f1a16b6e60728beb0477adbe19766e9af57ed13e4bed1057d8c585f6ad4cd8e",
+      "result_commit": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+      "components": [
+        "portfolio_target_residual_cash_research_contract"
+      ]
+    },
+    {
+      "id": "URA-KET-DP-CULTIVATION-HISTORICAL-20261229-1",
+      "manifest_index": 101,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "3eef55ba7da53967fc88fdee790ec76994c8c5fb"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ket-dp-cultivation-historical-20261229/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "94b3458492f3009587d00f5e1995ff356be72783"
+      },
+      "original_content_hash": "2829559d542deade768551603b213abf31f4511b0327ce215d753a92c3992340",
+      "result_commit": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+      "components": [
+        "same_parent_child_nomination_cultivation_boundary"
+      ]
+    }
+  ],
+  "scope": "12 original additive source reports/code/protocol+aggregate/review; synthetic packed records not reopened/rerun, E1 external cold refs inherited, actual source and aggregate/paired-mechanism audit read; fixed lawful historical aggregates only; no frozen/private raw or financial claims."
+}

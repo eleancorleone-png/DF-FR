@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "fixed_vintage_factor_complementarity_raw_units",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "61e8ba0140a373838275a799cc80e5d1abf53b92"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr03-fed2021-aggregate-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "8d5b30f170ffa241526a0a0e0ab1bda4d6f50d53"
+        },
+        {
+          "path": "research/ebr-20261228/ebr03-osap-fed2021/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "5b43bb4ccc901383dc7f883e62e3a186d5d54b31"
+        },
+        {
+          "path": "research/ebr-20261228/ebr03-osap-fed2021/actual-summary.json",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "b5ef0fbfce9caddbecb23713be551adba9605fd4"
+        },
+        {
+          "path": "research/ebr-20261228/ebr03-osap-fed2021/score.py",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "695732a9922882151d55c52371c446befd832603"
+        },
+        {
+          "path": "research/ebr-20261228/ebr01-joint-factor-mechanism/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "60090ae38851292fceff040060708da3e75461ec",
+          "blob": "ef4e9bef646664c349bcaf0cc8de0495aa90dbf2"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Author FEDS2021 long-short aggregate BMdec/Mom12m/GP common month labels; arithmetic equal combination in same source units, compare fixed two historical periods and covariance/joint loss; preserve unknown cost/unit and don't convert current doc units into old edition."
+      ],
+      "evidence": [
+        "1140 month source; fixed 2000–19 240 common months split168/72; BMdec .773145→−.327799, Mom12m .228252→1.042806, GP .280631→.631556, equal .427343→.448854 native units. 2645 aggregate cold checks."
+      ],
+      "limitations": [
+        "Source unit not historically proven, no raw redistribution, actual long-short implementation or constituent costs/PIT unknown; not independent market or actionable strategy."
+      ]
+    },
+    {
+      "id": "international_factor_joint_downside_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "8544a3dd18ddd3614d2f548e6cb8c8b0f93cce4d"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr12-intl-ff-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "b98f0a8d47e78a0d9d1e60dd5e634cbaedb2b5e2"
+        },
+        {
+          "path": "research/ebr-20261228/ebr12-international-ff/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "4022fb85782e28178373f69f5e8543727fbfef59",
+          "blob": "00299b9a8811c3a738e289ea6fb376d67f025691"
+        },
+        {
+          "path": "research/ebr-20261228/ebr12-international-ff/international.py",
+          "ref": "4022fb85782e28178373f69f5e8543727fbfef59",
+          "blob": "99808bd3c1180fbbcc3a92afc6ac94608d4635c3"
+        },
+        {
+          "path": "research/ebr-20261228/ebr12-international-ff/result.json",
+          "ref": "4022fb85782e28178373f69f5e8543727fbfef59",
+          "blob": "cfb8546102d1ad5c96970489ab65764df6b02e98"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Six author HML/WML portfolios across Europe/Japan/APAC exJP with common monthly labels, native-unit arithmetic HML/WML mix and three-region joint negative counts; USD reference methodology not actual FX hedge or local cash return. Keep differences local."
+      ],
+      "evidence": [
+        "240 common 2000–19 months; late HML/WML/mix Europe−.246083/.954583/.35425, Japan−.1485/.044583/−.051958, APAC+.315/+1.086/+.70050 native; cross-regional simultaneous negative HML7→22, WML17→20, mix10→21; 450 aggregate checks."
+      ],
+      "limitations": [
+        "Original source in memory not retained/cannot independently recompute raw or interval; no retry, no conversion, financing/PIT unknown, nonindependent historical author sleeves."
+      ]
+    },
+    {
+      "id": "discount_bill_quote_daycount_reference",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "88a037cf3a491b77367a7aff119b3d62f130e0ef"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-treasury-bill-contract-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "2092152be80176764d028d37cd17eb6c51051df6"
+        },
+        {
+          "path": "research/hma-20261228/treasury-bill-contract-cashflow/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+          "blob": "637b15c2d0ea2f65d996dfd18790198553d38260"
+        },
+        {
+          "path": "research/hma-20261228/treasury-bill-contract-cashflow/cashflow.py",
+          "ref": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+          "blob": "5743b8cf5ede825f47dd07d998da63b2a4eb6598"
+        },
+        {
+          "path": "research/hma-20261228/treasury-bill-contract-cashflow/result.json",
+          "ref": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+          "blob": "b7d41be1a28412cde77d56218079d48b81376dbc"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "quoted_discount_percent",
+          "type": "scalar",
+          "unit": "percentage_point_rate",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "price_per_100",
+          "type": "scalar",
+          "unit": "USD_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "issue_date",
+          "type": "scalar",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "maturity_date",
+          "type": "scalar",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "computed_price",
+          "type": "scalar",
+          "unit": "USD_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "holding_return",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "investment_rate_percent",
+          "type": "scalar",
+          "unit": "percentage_point_rate",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "r=actual days>0, p>0, discount d in percentage points; computed price=round half-up 6 decimals [100(1−d*r/(100*360))]; holding=(100−p)/p. y days to same issue date next year; Feb29 unsupported. If r≤y/2 investment rate=100*holding*y/r; otherwise solve a x²+b x+c=0 with a=r/(2y)−.25,b=r/y,c=(p−100)/p, use 100*(−2c)/(b+sqrt(b²−4ac))."
+      ],
+      "evidence": [
+        "418 price checks exact six decimals,416 investment checks all pass,2 Feb29 unchecked. Same issue date208 mean simple annual percentage-point difference .09884; independent377 aggregate checks."
+      ],
+      "limitations": [
+        "Single in-memory historical acquisition not retained; actual auction allotment/tax/tradability unknown; quoted annual rates not future gain. Distinct quote contract vs B13 completed fixed-face roll."
+      ],
+      "reason": "No registered date/decimal quote unit adapter; only scoped contractual comparison."
+    },
+    {
+      "id": "reference_quote_structure_not_instrument_contract",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "f022526421df31e65924691720b2b2c4af314eb3"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr12-dmo-reference-data-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "20cb7f7b85c1ef5c868670060f5aff212b87c204"
+        },
+        {
+          "path": "research/ebr-20261228/dmo-gilt-reference-2013-2016/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+          "blob": "9a4ef53070ea9cbd1741686d14457c7c6a27edab"
+        },
+        {
+          "path": "research/ebr-20261228/dmo-gilt-reference-2013-2016/receive_r3.py",
+          "ref": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+          "blob": "77182457b432b2c4c0b09a5efe532132d637baf9"
+        },
+        {
+          "path": "research/ebr-20261228/dmo-gilt-reference-2013-2016/structure-r3-actual.json",
+          "ref": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+          "blob": "5a465b0fa65b57398298a659cde88c3ce7a27835"
+        },
+        {
+          "path": "research/hma-20261228/dmo-d1a-historical-contract-preflight/structural-parser-privatepath-redacted.py",
+          "ref": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+          "blob": "0627003a444ce0e307f8326cd2693b08e2124a24"
+        },
+        {
+          "path": "research/hma-20261228/dmo-d1a-historical-contract-preflight/structure-actual.json",
+          "ref": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+          "blob": "98df540858a9e8b45bc519ea03f9e00d8941a88a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "DMO historical price sheets fixed header row alias/footer/trim checks and unique date-ISIN identity; reference clean/dirty accrued yield/duration structure alone not proof of type, coupon, entitlement, tradability or publication vintage. Preserve unclassified identity scope."
+      ],
+      "evidence": [
+        "4 fixed OGL original source files archived private; 234670 date-ISIN valid,1012 dates, three structural HOLD retained. Independent original byte identity passed."
+      ],
+      "limitations": [
+        "No raw or individual identities included; metadata structure does not validate economics or fills, do not classify bond type from price names."
+      ]
+    },
+    {
+      "id": "dmo_instrument_identity_asof_join_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "37ba52fe5bbfcf41e6dc16000a4d0dab720a659c"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-d1a-join-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "21a199d81ff49cca53c8f387fe6a96eb63c2c3a5"
+        },
+        {
+          "path": "research/hma-20261228/dmo-d1a-historical-contract-preflight/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+          "blob": "673350210f5fc76917bb3c9cb693743f8a4e2ddf"
+        },
+        {
+          "path": "research/hma-20261228/dmo-d1a-historical-contract-preflight/structural-parser-privatepath-redacted.py",
+          "ref": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+          "blob": "0627003a444ce0e307f8326cd2693b08e2124a24"
+        },
+        {
+          "path": "research/hma-20261228/dmo-d1a-historical-contract-preflight/structure-actual.json",
+          "ref": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+          "blob": "98df540858a9e8b45bc519ea03f9e00d8941a88a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same historical day D1A instrument classification exact ISIN and same-day reference quote join; explicit issuer category plus date columns and maturity, no inferred class for missing. No future survivor filtering. Separate identity matching from economic contract."
+      ],
+      "evidence": [
+        "2013-01-02 single cohort,69 unique D1A IDs matched of241,38 conventional,16/6 index-linked categories,1 undated,8 rump; 172 unmatched unknown,68 cold checks."
+      ],
+      "limitations": [
+        "Single day not full universe, no separate numeric coupon column, no future vintage/admission, contract cashflows not verified. No raw security identifiers."
+      ]
+    },
+    {
+      "id": "conventional_gilt_accrued_dirty_identity",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e7141326ef600c2c4e094978e2402a884dc0b289"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-accrued-contract-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "c2e769840c02fa855c176fa242de2b23d3016edf"
+        },
+        {
+          "path": "research/hma-20261228/dmo-2013-contract-arithmetic/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+          "blob": "3bd9731ea96d52bac9b4d47f63506a9aac24e4f8"
+        },
+        {
+          "path": "research/hma-20261228/dmo-2013-contract-arithmetic/contract-actual.json",
+          "ref": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+          "blob": "85bea78b77b0a564d060190c7936523d40bda69e"
+        },
+        {
+          "path": "research/hma-20261228/dmo-2013-contract-arithmetic/contract-cashflow-header-r1.py",
+          "ref": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+          "blob": "888536492158dda08030791558d4e337a5b983b8"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "annual_coupon_per_100",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "previous_coupon",
+          "type": "scalar",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "following_coupon",
+          "type": "scalar",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "settle_date",
+          "type": "scalar",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "ex_dividend_date",
+          "type": "scalar",
+          "unit": "calendar_date",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "clean_price",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "accrued",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "dirty_price",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Regular semiannual conventional coupon C; prev≤settle<next, prev≤ex<next; accrued=quant(C/2*((settle−prev).days/(next−prev).days−1{settle>ex})); dirty=quant(clean+accrued). Coupon/date schedule parsed only from supported issuer naming/regular terms, otherwise UNKNOWN."
+      ],
+      "evidence": [
+        "38 conventional fixed,33 regular admitted 5 irregular unknown; 99 accrued/two dirty checks exact scope; real 33 cum-dividend only, independent Fraction checks."
+      ],
+      "limitations": [
+        "Negative ex-dividend accrued tested only control not underlying actual sample; not payout/mark/settlement or live pricing; no forced issuer metadata."
+      ],
+      "reason": "No registered exact gilt calendar/issuer terms and decimal price contract adapter."
+    },
+    {
+      "id": "historical_business_calendar_coverage_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "7b4703151ad1899847fa2fb16e60693ec8602f3d"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-calendar-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "59c8cff4942dc076264ae879e303f15881a9bcb0"
+        },
+        {
+          "path": "research/hma-20261228/dmo-historical-calendar/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "90283640cd04e770534d3273b9ac076c78d02a67",
+          "blob": "a7733171541cf27ec59f0030173279f35a9140a4"
+        },
+        {
+          "path": "research/hma-20261228/dmo-historical-calendar/calendar-actual.json",
+          "ref": "90283640cd04e770534d3273b9ac076c78d02a67",
+          "blob": "26b173e5c207c23016f589c4fa9d7ebcf67f0870"
+        },
+        {
+          "path": "research/hma-20261228/dmo-historical-calendar/preregistered-source-protocol.json",
+          "ref": "90283640cd04e770534d3273b9ac076c78d02a67",
+          "blob": "3bbd1887c3fbb232881adc2170b7a4673a3bbb27"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "DMO official calendar dates vs observed reference date set, calendar holidays unique, exclude weekdays holidays; calendar coverage separate from maturity/nominal coupon and actual business-day roll/ex-dividend entitlements. Do not impute missed prices."
+      ],
+      "evidence": [
+        "2013–16 8 holidays/year plus Jan2017 one, 33 unique dates; exact 253 each year official workday and 1012 observed dates. Independent original file recompute."
+      ],
+      "limitations": [
+        "Calendar version2023 not original vintage; cannot prove actual cash settlement, price availability, or endpoint entitlements; finite calendar scope only."
+      ]
+    },
+    {
+      "id": "gilt_reference_cashflow_matched_ticket",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "0f2a648b3b822010fa4ef9a8e08c4e390277cabe"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-monthly-matched-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "00c6a1a25de838269d37096bf97f736e108a4bf0"
+        },
+        {
+          "path": "research/hma-20261228/dmo-monthly-matched-holding/INDEPENDENT-COLD-REVIEW.md",
+          "ref": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+          "blob": "856184dbd0cc0f49d4f0e68bf60d37abfaa8537b"
+        },
+        {
+          "path": "research/hma-20261228/dmo-monthly-matched-holding/dmo-monthly.py",
+          "ref": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+          "blob": "96a301ca3f06ca996e65c700f74100ca35b5bee8"
+        },
+        {
+          "path": "research/hma-20261228/dmo-monthly-matched-holding/monthly-run-actual.json",
+          "ref": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+          "blob": "9ebe549c109cc2cad092522b1971c490989948d7"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "entry_dirty",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "exit_dirty",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "coupon_paid",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "coupon_receivable",
+          "type": "scalar",
+          "unit": "GBP_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "one_side_cost",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ticket_reference_return",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed entry A>0 and exit B prices, eligible coupon iff entry<=ex<exit, cash paid iff pay<=exit, receivable iff pay>exit; pay business-day roll of nominal coupon date and ex seven business days before pay within fixed validated historical calendar. Coupon lookahead bounded 20 calendar days, out-of-scope fails. Paid/receivable distinct and counted once; reference return=(B−A+paid+receivable−c(A+B))/A. Same initial conventional universe and same paired duration/term constraints, signal lock precedes future endpoints. One invalid locked pair invalidates entire month; no posthoc shrinkage."
+      ],
+      "evidence": [
+        "46 planned,43 complete,242 locked/233 completed,15 unknown legs; 5bp one-way H−Equal +1.3457bp/month interval .3714–2.2878 below5bp material. Real cum/ex arithmetic reviewed, not real cash."
+      ],
+      "limitations": [
+        "No continuous compounded NAV, actual execution cost/funding, risk equivalence, or independent OOS; last calendar scope missing coupon entitlements cannot guess."
+      ],
+      "reason": "No registered exact issuer entitlement calendar and selected matched pair ticket adapter."
+    },
+    {
+      "id": "adwin_yield_change_risk_switch_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "daf0cc58d15f7d4fe375fc85f91f9318a9a31c8f"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr13-dmo-adwin-risk-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "cb686a506a33b17c47e6eb4e6ad78cc95430aa8c"
+        },
+        {
+          "path": "research/ebr-20261228/ebr13-dmo-adwin-risk/actual-aggregate.json",
+          "ref": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6",
+          "blob": "7aaa274c9dea6a15949db6c72e6008bb6c21b951"
+        },
+        {
+          "path": "research/ebr-20261228/ebr13-dmo-adwin-risk/ebr13-dmo-risk.py",
+          "ref": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6",
+          "blob": "66ad5a1744f894155f3020d0a55079d879cf0839"
+        },
+        {
+          "path": "research/ebr-20261228/ebr13-dmo-adwin-risk/independent-cold-review.json",
+          "ref": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6",
+          "blob": "b4f77b644e0edcc634afb8ee09afd67a47f82099"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Daily reference risk proxy median fixed24 bonds' |yield_current−yield_prior|×100 bp, at decision t latest matured label t−2; complete-calendar rolling slice t−length−1:t−1 (stop exclusive), calibration-fixed CDF transform, no compressed clock or imputation. ADWIN alarm switches median window60→20 for 20 decision steps; no alarm means ROLL60 identical. Evaluate matched MAE vs simpler controls, not NAV risk."
+      ],
+      "evidence": [
+        "Original River0.24.2 tested artificial alarm; 251 calibration,759 eval; zero alarms, MAE1.984372bp both, gain0 CI[0,0], independent260510 checks."
+      ],
+      "limitations": [
+        "No real drift inference or general detector rejection; actual historical label vintage unknown, shared dependency cold review not independent algorithm reimplementation. No need to install new dependency."
+      ]
+    },
+    {
+      "id": "weekly_duration_basket_grammar_reference",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "651b8fb3eeac8c19da9d8c2df05de0bfb5258aaf"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ebr07-dmo-duration-generation-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "86de5c738ee5ad7d50618959c76e4980f1b66b9e"
+        },
+        {
+          "path": "research/ebr-20261228/ebr07-dmo-weekly-duration-generation/actual-aggregate.json",
+          "ref": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+          "blob": "56af7fbc9520aa2bc53ed7d582494208f8491f83"
+        },
+        {
+          "path": "research/ebr-20261228/ebr07-dmo-weekly-duration-generation/ebr07-weekly-duration.py",
+          "ref": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+          "blob": "c88d22b9ec2127dfc832e4b1b2a533e0d28d5552"
+        },
+        {
+          "path": "research/ebr-20261228/ebr07-dmo-weekly-duration-generation/independent-cold-review.json",
+          "ref": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+          "blob": "989ae37b2d13aa7b3f05c4edd6247bf7fa4c8a6a"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "six_feature_state_signs",
+          "type": "vector_series",
+          "unit": "sign_label",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "candidate_ast_indices_and_signs",
+          "type": "series",
+          "unit": "integer_category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "basket_or_cash",
+          "type": "scalar",
+          "unit": "state_label",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed weekly candidate grammar one feature sign × sign coefficient or two conjunction-like directions: a=f[index]*s; second b when available, if a*b≤0 then cash; else LONG basket if a>0, SHORT-duration basket if a<0, cash if zero. SHORT is shorter-duration long-only basket, not short positions. Unknown features/returns remain missing. Each weekly independent reset cost, positive development score selection only original research."
+      ],
+      "evidence": [
+        "72 finite structures,8 seeds×2 arms×12 offer slots,59 unique scores,6/8 same selection; 5bp knowledge−uniform −.000081915 CI crosses0; fixed long reference higher; independent272339 checks."
+      ],
+      "limitations": [
+        "Same 24 bonds split12/12 and older reference yields, 35 dev/137 of152 eval weeks, unknown final coupons; no continuous account, real trades, independent market or knowledge-wide conclusion."
+      ],
+      "reason": "No registered weekly causal feature and actual bond cashflow/contract adapter."
+    },
+    {
+      "id": "tips_initial_index_adjustment_rounding_contract",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "59cb19df831ac8ba35d79894b0a901d3c626c69d"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-tips-initial-adjustment-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "ddfee48c5794217c735a30420e0fd65688683df7"
+        },
+        {
+          "path": "research/hma-20261228/tips-inflation-contract-source/stage2-initial-adjustment/actual-aggregate.json",
+          "ref": "fa22ec7eee9224125cddd829693fe76550abc337",
+          "blob": "f398a60e37ce76c182906b89a1f245bb4119caf3"
+        },
+        {
+          "path": "research/hma-20261228/tips-inflation-contract-source/stage2-initial-adjustment/independent-cold-review.json",
+          "ref": "fa22ec7eee9224125cddd829693fe76550abc337",
+          "blob": "8ff52800e86ea75b8e7e29a6031e23a01b88d0e1"
+        },
+        {
+          "path": "research/hma-20261228/tips-inflation-contract-source/stage2-initial-adjustment/tips-stage2-initial-adjustment.py",
+          "ref": "fa22ec7eee9224125cddd829693fe76550abc337",
+          "blob": "1e4a2c3b302dc7573f19d5c691f744812e57f1e4"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "reference_cpi_issue",
+          "type": "scalar",
+          "unit": "index_level",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "reference_cpi_dated",
+          "type": "scalar",
+          "unit": "index_level",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "unadjusted_price",
+          "type": "scalar",
+          "unit": "USD_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "unadjusted_accrued",
+          "type": "scalar",
+          "unit": "USD_per_1000_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "index_ratio",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "adjusted_price",
+          "type": "scalar",
+          "unit": "USD_per_100_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "adjusted_accrued",
+          "type": "scalar",
+          "unit": "USD_per_1000_face",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Positive valid CPI reference levels at issue/dated dates. Index ratio truncate positive quotient to6 decimals then half-up5; adjusted price round unadj×ratio to6, accrued per1000 to5. Never confuse accrued units: component per100 = adjusted price + adjusted accrued/10; alias price_per100 not general substitute when missing."
+      ],
+      "evidence": [
+        "11 original TIPS initial settlements, 33 fields exact, issuer date differs from dated for all; 441 independent checks. Source CPI archive 404 and full holding contract unresolved."
+      ],
+      "limitations": [
+        "Actual initial issuer fields not actual cash/payments/auction strategy. Full coupon timeline, final principal floor and return not established. Observed alias equality only 11 cases, no inferred missing fields."
+      ],
+      "reason": "No registered authoritative issuer CPI date/decimal contract and ongoing coupon cashflow source."
+    },
+    {
+      "id": "fixed_yield_roll_down_pair_hindsight_ceiling",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "a5e98c5407ca329af774e62c2e0091caf2362e18"
+        },
+        {
+          "path": "research/ura-20261227/experiments/hma-dmo-matched-roll-down-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "efe52c112dc4f90d06f3a745b00f95cd00838f89"
+        },
+        {
+          "path": "research/hma-20261228/dmo-matched-roll-down-20261228/oracle-diagnostic/actual-aggregate.json",
+          "ref": "67bc28664302679a02bf1450eb0ee44734586064",
+          "blob": "e54710acc13a8f7d426efe814ec3fe9fdb31ae51"
+        },
+        {
+          "path": "research/hma-20261228/dmo-matched-roll-down-20261228/oracle-diagnostic/independent-local-cold-review.json",
+          "ref": "67bc28664302679a02bf1450eb0ee44734586064",
+          "blob": "45ea1d0e86982efb8bf836b402402bbc3b12b6e6"
+        },
+        {
+          "path": "research/hma-20261228/dmo-matched-roll-down-20261228/oracle-diagnostic/oracle_bound_readonly.py",
+          "ref": "67bc28664302679a02bf1450eb0ee44734586064",
+          "blob": "cc5ea07e9a3f6b4c5f146b6d17ffd679ad36b36e"
+        },
+        {
+          "path": "research/hma-20261228/dmo-matched-roll-down-20261228/actual-aggregate.json",
+          "ref": "67bc28664302679a02bf1450eb0ee44734586064",
+          "blob": "cdd099fc1e7197511e08a1483d1acd546f20cf95"
+        },
+        {
+          "path": "research/hma-20261228/dmo-matched-roll-down-20261228/compute_roll_down.py",
+          "ref": "67bc28664302679a02bf1450eb0ee44734586064",
+          "blob": "b41ca4c26c088c023750b66c2f50a944687d0e5f"
+        },
+        {
+          "path": "research/hma-20261228/dmo-matched-roll-down-20261228/independent-local-cold-review.json",
+          "ref": "67bc28664302679a02bf1450eb0ee44734586064",
+          "blob": "cfb83fe162b9dda0061262093f2ecca9422a9ab1"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "pair_yield_pct",
+          "type": "vector_series",
+          "unit": "percentage_point_rate",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "modified_duration",
+          "type": "vector_series",
+          "unit": "years",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "local_annual_yield_slope",
+          "type": "vector_series",
+          "unit": "return_fraction_per_year",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "holding_days",
+          "type": "scalar",
+          "unit": "days",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "matured_pair_ticket",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_roll_reference_score",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fixed_pair_hindsight_ceiling",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Given same-time local slope s and modified duration D, horizon h=days/365.25; source YIELD score=(y/100)h, YIELD+ROLL=(y/100+D*s)h, canonical first tie. Slope from nearest shorter/longer maturity difference 90..1095 days; fixed matched pairs, complete common months. Hindsight maximum per matured pair vs base under identical month and within-month uniform weighting, not ex-ante feasible."
+      ],
+      "evidence": [
+        "Fixed43 complete months174 pairs,58 choices changed. 5bp one-side observed increment−.7701bp/month, posthoc upper increment2.391861bp <5bp material; 242209 and746 independent reported checks."
+      ],
+      "limitations": [
+        "Reference coupon YTM not zero curve, no actual liquidity/tax execution, no real risk equity or independent sample. Posthoc result only fixed pool/time/single leg/fee weights; don't infer all markets exhausted."
+      ],
+      "reason": "No registered lawful paired source/calendar/slope/entitlement adapters and source lock."
+    }
+  ]
+}

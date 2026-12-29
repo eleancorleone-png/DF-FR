@@ -1,0 +1,239 @@
+{
+  "batch": 16,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 134,
+  "author_reviewed_after": 146,
+  "components_before": 142,
+  "components_after": 154,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-EBR03-FEDS2021-MECHANISMS-20261228-1",
+      "manifest_index": 40,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr03-fed2021-aggregate-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "61e8ba0140a373838275a799cc80e5d1abf53b92"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr03-fed2021-aggregate-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "8d5b30f170ffa241526a0a0e0ab1bda4d6f50d53"
+      },
+      "original_content_hash": "a35e8808d5497e42b82415ada702febf855e4db7158ec9c5c524aad39c96a143",
+      "result_commit": "60090ae38851292fceff040060708da3e75461ec",
+      "components": [
+        "fixed_vintage_factor_complementarity_raw_units"
+      ]
+    },
+    {
+      "id": "URA-EBR12-INTERNATIONAL-FF-20261228-1",
+      "manifest_index": 47,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr12-intl-ff-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "8544a3dd18ddd3614d2f548e6cb8c8b0f93cce4d"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr12-intl-ff-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "b98f0a8d47e78a0d9d1e60dd5e634cbaedb2b5e2"
+      },
+      "original_content_hash": "139ccdf68c1ffab8989eb3a5900c60a201d5713e3b3269ffa9fe1901b69eeda4",
+      "result_commit": "4022fb85782e28178373f69f5e8543727fbfef59",
+      "components": [
+        "international_factor_joint_downside_boundary"
+      ]
+    },
+    {
+      "id": "URA-HMA-TREASURY-BILL-CONTRACT-20261228-1",
+      "manifest_index": 52,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/hma-treasury-bill-contract-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "88a037cf3a491b77367a7aff119b3d62f130e0ef"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/hma-treasury-bill-contract-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "2092152be80176764d028d37cd17eb6c51051df6"
+      },
+      "original_content_hash": "ec7b2a93fa94ca47b3462ea44070e7c3d80233ae81e677f618713fbddd3fc190",
+      "result_commit": "a5ff2032d23bc368c1f044731cc2989f35f709e5",
+      "components": [
+        "discount_bill_quote_daycount_reference"
+      ]
+    },
+    {
+      "id": "URA-EBR12-DMO-REFERENCE-DATA-20261228-1",
+      "manifest_index": 53,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr12-dmo-reference-data-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "f022526421df31e65924691720b2b2c4af314eb3"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr12-dmo-reference-data-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "20cb7f7b85c1ef5c868670060f5aff212b87c204"
+      },
+      "original_content_hash": "7c528b7d4737a884eb2413efc9ef76a7dab6372d729a9a7fb9c2d5df80836b6f",
+      "result_commit": "5589d9c8daadfbf317ead6df5047a9d58ed532bf",
+      "components": [
+        "reference_quote_structure_not_instrument_contract"
+      ]
+    },
+    {
+      "id": "URA-HMA-DMO-D1A-CONTRACT-JOIN-20261228-1",
+      "manifest_index": 54,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-d1a-join-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "37ba52fe5bbfcf41e6dc16000a4d0dab720a659c"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-d1a-join-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "21a199d81ff49cca53c8f387fe6a96eb63c2c3a5"
+      },
+      "original_content_hash": "8274c2d46d06e7e42cd4ed5bdb54d748dc7691fe3b93a523985d7c9b2930228f",
+      "result_commit": "b5ecf4cbaa80ac34aa0903090fbf137470e8f249",
+      "components": [
+        "dmo_instrument_identity_asof_join_boundary"
+      ]
+    },
+    {
+      "id": "URA-HMA-DMO-ACCRUED-CONTRACT-20261228-1",
+      "manifest_index": 55,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-accrued-contract-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "e7141326ef600c2c4e094978e2402a884dc0b289"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-accrued-contract-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "c2e769840c02fa855c176fa242de2b23d3016edf"
+      },
+      "original_content_hash": "eae973f135350e0247f2e5a17045a5241b08996b8fd9f9df2e4abfde1a285aeb",
+      "result_commit": "1e4a315a747e4199c9f5346515eaa29671ce7558",
+      "components": [
+        "conventional_gilt_accrued_dirty_identity"
+      ]
+    },
+    {
+      "id": "URA-HMA-DMO-HISTORICAL-CALENDAR-20261228-1",
+      "manifest_index": 56,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-calendar-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "7b4703151ad1899847fa2fb16e60693ec8602f3d"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-calendar-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "59c8cff4942dc076264ae879e303f15881a9bcb0"
+      },
+      "original_content_hash": "a7de46ae2affdc7096c794783f1b8cac2e14e366dfb2f797ddbf2f8e1f3911fa",
+      "result_commit": "90283640cd04e770534d3273b9ac076c78d02a67",
+      "components": [
+        "historical_business_calendar_coverage_boundary"
+      ]
+    },
+    {
+      "id": "URA-HMA-DMO-MONTHLY-MATCHED-20261228-1",
+      "manifest_index": 58,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-monthly-matched-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "0f2a648b3b822010fa4ef9a8e08c4e390277cabe"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-monthly-matched-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "00c6a1a25de838269d37096bf97f736e108a4bf0"
+      },
+      "original_content_hash": "527328d5b9a4537125bc81354793184d529db13adcd58bbb9dff3bab161f6164",
+      "result_commit": "c652f7c5040e35a5fb3058c99f70e3483cf20d54",
+      "components": [
+        "gilt_reference_cashflow_matched_ticket"
+      ]
+    },
+    {
+      "id": "URA-EBR13-DMO-ADWIN-RISK-20261228-1",
+      "manifest_index": 60,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr13-dmo-adwin-risk-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "daf0cc58d15f7d4fe375fc85f91f9318a9a31c8f"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr13-dmo-adwin-risk-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "cb686a506a33b17c47e6eb4e6ad78cc95430aa8c"
+      },
+      "original_content_hash": "f5727743dca5a030d9388775e51605e57192b106e1ad0bcafdaec6d530ff3114",
+      "result_commit": "2a6381ea3e1ae45d5189cd9e175edc8ca9affbb6",
+      "components": [
+        "adwin_yield_change_risk_switch_boundary"
+      ]
+    },
+    {
+      "id": "URA-EBR07-DMO-DURATION-GENERATION-20261228-1",
+      "manifest_index": 61,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/ebr07-dmo-duration-generation-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "651b8fb3eeac8c19da9d8c2df05de0bfb5258aaf"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/ebr07-dmo-duration-generation-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "86de5c738ee5ad7d50618959c76e4980f1b66b9e"
+      },
+      "original_content_hash": "bb622b2769766295ec9c3a746d3daccb5de875400d1a734b6154781122a3c723",
+      "result_commit": "a58e99381ecf0808f81b30a69da6d60e38d2e046",
+      "components": [
+        "weekly_duration_basket_grammar_reference"
+      ]
+    },
+    {
+      "id": "URA-HMA-TIPS-INITIAL-ADJUSTMENT-20261228-1",
+      "manifest_index": 62,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/hma-tips-initial-adjustment-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "59cb19df831ac8ba35d79894b0a901d3c626c69d"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/hma-tips-initial-adjustment-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "ddfee48c5794217c735a30420e0fd65688683df7"
+      },
+      "original_content_hash": "992312daa2556a9e808357d6a6c21f182452a191f58be37bbc9578ca8f6ba3f6",
+      "result_commit": "fa22ec7eee9224125cddd829693fe76550abc337",
+      "components": [
+        "tips_initial_index_adjustment_rounding_contract"
+      ]
+    },
+    {
+      "id": "URA-HMA-DMO-MATCHED-ROLL-DOWN-20261228-1",
+      "manifest_index": 70,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-matched-roll-down-20261228/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "a5e98c5407ca329af774e62c2e0091caf2362e18"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/hma-dmo-matched-roll-down-20261228/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "efe52c112dc4f90d06f3a745b00f95cd00838f89"
+      },
+      "original_content_hash": "b21afd111e419b8264993aff2c7563e398f05ce7bf6c10642a368143a0ab2e6e",
+      "result_commit": "67bc28664302679a02bf1450eb0ee44734586064",
+      "components": [
+        "fixed_yield_roll_down_pair_hindsight_ceiling"
+      ]
+    }
+  ],
+  "scope": "12 fixed original additive asset/evidence plus source code, approved aggregate and cold review. Original missing/unretained public data not reobtained; all original raw restricted, federal/DMO instrument identities and frozen series not accessed. Historical monetary contract arithmetic distinct from real trade and financial validity."
+}

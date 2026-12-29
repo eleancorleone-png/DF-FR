@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "random_audit_positive_inclusion_calibration",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-random-audit-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "6867cf0b25aac8caf878ab21cb0f4e72c203b733"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-random-audit-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "da4945c9b3e5d2641ca6c44aa0a792b17939dce8"
+        },
+        {
+          "path": "research/parallel-20261227/random-audit/aggregate.json",
+          "ref": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+          "blob": "2793c6ff15a1979bcc785e5b306b4970e2624470"
+        },
+        {
+          "path": "research/parallel-20261227/random-audit/audit_study.py",
+          "ref": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+          "blob": "d996dd38867f099dc4806233498db61132db4cbb"
+        },
+        {
+          "path": "research/parallel-20261227/random-audit/cold-review.md",
+          "ref": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+          "blob": "97b24cb5843f6f8971d93c30fb5e94fcefda69b1"
+        },
+        {
+          "path": "research/parallel-20261227/random-audit/freeze.json",
+          "ref": "ed8677c303c9c637ed5cc7f23173cf41b6252aab",
+          "blob": "4adb41c7e8c8e69e3a662117fef3af607bab7159"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "observed_precise_labels",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "inclusion_probability",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "candidate_population_size",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ht_population_total",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Finite population24, rank by cheap score with stable ID, top4 inclusion 0 elsewhere, audit1 keeps top3 plus one uniform among other21 (pi1/21), random4 pi1/6. For target statistic z_i on known population, HT total Σ observed z_i/pi_i only if every target unit has positive inclusion, divide known denominator for mean. Selector sees only precise observations."
+      ],
+      "evidence": [
+        "1536 independent synthetic panels, each arm6144 scores; audit blindspot error −.03825/−.02425, halfwidth .05226/.05184 above frozen .05; not supported target precision. Constructed external improvement +.06604/.06852."
+      ],
+      "limitations": [
+        "No within-panel unconditional variance guarantee when pair inclusion zero; CI across independent synthetic panels descriptive, equal score counts not CPU, no market/profit or false elimination implication."
+      ],
+      "reason": "No registered audited inclusion/precise-label population identity adapter."
+    },
+    {
+      "id": "target_aware_probe_null_and_margin_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06c-active-mechanism-probes-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "ac28d14fdbad3b361f715878c62a89c4a7be1705"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06c-active-mechanism-probes-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "275650ed3e3ea85acf7d3a14feaa00a47b9723c4"
+        },
+        {
+          "path": "research/parallel-20261227/x06c-active-mechanism-probes/README.md",
+          "ref": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+          "blob": "d09ed9ac1f7722c640aed45b7db8a0a49b973902"
+        },
+        {
+          "path": "research/parallel-20261227/x06c-active-mechanism-probes/active_probe.py",
+          "ref": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+          "blob": "5f43c2cfc0d24039946f841dd300553cd7b67c8d"
+        },
+        {
+          "path": "research/parallel-20261227/x06c-active-mechanism-probes/actual-aggregate.json",
+          "ref": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+          "blob": "19d78466dc728124188a22b1e11c6638d7327f21"
+        },
+        {
+          "path": "research/parallel-20261227/x06c-active-mechanism-probes/paired-synthetic-contrasts.json",
+          "ref": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+          "blob": "3e59a7e06c3bf885cdab23632b0f6d8e0bf1266b"
+        },
+        {
+          "path": "research/parallel-20261227/x06c-active-mechanism-probes/preregistered-protocol.json",
+          "ref": "a0ecc5a3672687eedefcfa3207ae7a291cc6d05f",
+          "blob": "c7ea094d1869d904f23d29e6474a303f464d0aa7"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Active query experiment in finite synthetic mechanism signature population, maintain clone common/rare split and null comparator. Separate expected Brier gain on audit target from posterior entropy; primary ALIGNED practical lower bound .01 not mere sign/point gain."
+      ],
+      "evidence": [
+        "64 reps×4 worlds×4 arms×12 unique queries, 12288 labels; ALIGNED target-aware minus uniform improvement .0085801 (CI .00526,.01190), lower bound below .01. NULL −.0227235, all arms worse than constant .25."
+      ],
+      "limitations": [
+        "No financial return/real-market validation; COMMON_ONLY stored rare count zero but checker doesn't universally enforce; no hard active-selection preference."
+      ]
+    },
+    {
+      "id": "typed_fast_native_loop_limited_parity",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-synthetic-typed-fast-native-loop-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "c0e786b5bb3ea0c2aaed91af07b92fc8c0c27177"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-synthetic-typed-fast-native-loop-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "ebd75cb1bc9fd6d81b8ac3436021574cd5c73306"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-typed-loop/RESULT.md",
+          "ref": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+          "blob": "f60d329cef647ebc66d7d36d3585dfd3d861c015"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-typed-loop/aggregate.json",
+          "ref": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+          "blob": "76074d6be3be54ff13b97b9cf949f5d4d4789fc4"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-typed-loop/preregistered-protocol.json",
+          "ref": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+          "blob": "8773bb28752dfc479ca1dd0006f43b6aa48e460e"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-typed-loop/typed_loop.py",
+          "ref": "70ff2a554fa0e146b1fda19c2efeb06083ee8706",
+          "blob": "d4dd18fc64111c68d25f3d9737f0f7245afaca34"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Compare typed grammar→causal signal→fast ledger→native on same fixed scenes/decisions/14 ledger fields. Dedup exact development intent trajectory with stable order; distinguish unique structures vs behavior; select development worst return>0 and score=worst return−max DD>0 only research threshold, then stress separately."
+      ],
+      "evidence": [
+        "48 attempts,30 structures,7 scored distinct dynamic, one eligible dev worst +.0299659%, stress−.004152%; 10080 exact field checks."
+      ],
+      "limitations": [
+        "Synthetic net marked residual not closed profit; no formal qualification or TaskStore integration, unselected detailed ledger missing; control print failure and correction preserved. No new rerun."
+      ]
+    },
+    {
+      "id": "same_nomination_rank_nonidentification_single_slot",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-worker-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "6c0a1222740c50fe26040ffb5f7a89753d802cda"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-worker-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "628ad532715144ab57dba943472ac2eaae79d4af"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-worker/RESULT.md",
+          "ref": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+          "blob": "6b012dc62667ac4f29a9012c5ca66d0c94c874e0"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-worker/aggregate.json",
+          "ref": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+          "blob": "e5e5b432a932120b21a9f7d27146fb71338b9c52"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-worker/preregistered-protocol.json",
+          "ref": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+          "blob": "55a9ef54e5f0513ce24410168b04e7c309410a01"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-worker/reopen-actual.json",
+          "ref": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+          "blob": "561c349142b7b67a562aff3aa9dd2bdc36ff4fbe"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-worker/typed_rank_compute.py",
+          "ref": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+          "blob": "eb9e28947632ba9d84b31503c18db01a37286c65"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Two rank policies use same research eligibility set, lock nominated identities before validation; if same strategy/cash, observed policy effect zero algebraically, not ranking equivalence. Native comparison must bind parent/canonical child spec and environment."
+      ],
+      "evidence": [
+        "Two local interpreter processes same isolated TaskStore gen1; 48 generation attempts,5 unique dynamic; only one shared eligible, D/P same, 5040 matched native fields. Independent synthetic jump negative, other positive ending residual mark."
+      ],
+      "limitations": [
+        "No causal rank competition, no cross-host crash/exact-once, no actual front/economic market qualification. Source aggregate/report read; packed ledgers not reloaded."
+      ]
+    },
+    {
+      "id": "batch_rank_competition_coverage_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-batch16-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "1ae7d8bf5d5ffc3a041de99730ae648a1d27281a"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-synthetic-pressure-rank-batch16-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "8c185e31881b0def8c037f0eecca5a3f331bf803"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-batch/RESULT.md",
+          "ref": "aa210ee22d018bae69c1175f102f02fd586353c7",
+          "blob": "ded869259d80e7a7b95cfdeca9984b0718aaf131"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-batch/aggregate.json",
+          "ref": "aa210ee22d018bae69c1175f102f02fd586353c7",
+          "blob": "9767047609a9e22c57e26588a2799db164c3a23a"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-batch/main-summary-actual.json",
+          "ref": "aa210ee22d018bae69c1175f102f02fd586353c7",
+          "blob": "aaa65ee9245a866c78053ec44baa5c62617f44e6"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-batch/preregistered-protocol.json",
+          "ref": "aa210ee22d018bae69c1175f102f02fd586353c7",
+          "blob": "c9781f1d6e18e610085cf944edf28c4ef271f40e"
+        },
+        {
+          "path": "research/parallel-20261227/synthetic-pressure-rank-batch/typed_rank_batch_compute.py",
+          "ref": "aa210ee22d018bae69c1175f102f02fd586353c7",
+          "blob": "2857ce857d5cf437e6cae2491076760164d037f9"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "16 fixed slots, matched prepare/native per slot. Same winner/cash across policies yields zero comparison; report number multi-eligible, matched policy identity and validation scope separate from score. Same finite research protocol, no extrapolation from aggregate count."
+      ],
+      "evidence": [
+        "768 attempts,121 scored; 12 same winner incl4 multiple eligible,4 common cash. 12 independent synthetic jumps negative; 5/12 PCG64 positive; 60480 native fields exact."
+      ],
+      "limitations": [
+        "Single finite batch not persistent/production or crash proof; no rank-effect identification, no real strategy value; cold counts may overlap."
+      ]
+    },
+    {
+      "id": "staged_scenario_budget_capture_and_regret",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x08a-scenario-budget-replay-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "36cdb64f4552db094c78b99fca1e5ff642335e40"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x08a-scenario-budget-replay-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "809ededcac03bcf500f691a95228fbf580dd7814"
+        },
+        {
+          "path": "research/parallel-20261227/x08a-scenario-budget-replay/README.md",
+          "ref": "27593ad9e82722a4e60ef77495c90df6fb596197",
+          "blob": "e4fae8eb10a3602de38092281b95cf1b5a18fd7a"
+        },
+        {
+          "path": "research/parallel-20261227/x08a-scenario-budget-replay/actual-aggregate-summary.json",
+          "ref": "27593ad9e82722a4e60ef77495c90df6fb596197",
+          "blob": "72e3fe5ee33b700bde198c25cb824b25725f94fc"
+        },
+        {
+          "path": "research/parallel-20261227/x08a-scenario-budget-replay/protocol.json",
+          "ref": "27593ad9e82722a4e60ef77495c90df6fb596197",
+          "blob": "da99eea4a57bb99cb3b00b914cb0faa4826ca092"
+        },
+        {
+          "path": "research/parallel-20261227/x08a-scenario-budget-replay/replay.py",
+          "ref": "27593ad9e82722a4e60ef77495c90df6fb596197",
+          "blob": "6bd5557fcec0de28e8172cd9aefdda337a54ae36"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "early_candidate_scores",
+          "type": "vector_series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "full_candidate_scores",
+          "type": "vector_series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "family_identity",
+          "type": "series",
+          "unit": "category_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "continued_identity",
+          "type": "series",
+          "unit": "identity_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capture_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "miss_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fixed_oracle_regret",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same144 fixed candidates ×4 early scenes and 12 chosen×12 remaining; budget720 logical pair slots. Select using early only, compare full research eligibility and fixed oracle later: capture |continued∩eligible|, misses |eligible\\continued|, regret full oracle−selected (cash if none). Preserve family allocation, propensities, clone diagnostic not automatic elimination."
+      ],
+      "evidence": [
+        "Full11 eligible; top12/quota4 each/top9+audit3/random12 capture3/4/2/0. First3 same winner and regret0; 17 early clone groups124 members no later split in fixed panel."
+      ],
+      "limitations": [
+        "Historical synthetic summaries exposed, no actual additional engine or compute savings, same candidate/path dependencies, random one draw not expectation; no permanent behavior equivalence."
+      ],
+      "reason": "No registered exact scenario-identity budget replay adapter."
+    },
+    {
+      "id": "economic_parent_objective_same_winner_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-sd-rca-e1-parent-objective-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "104a287b0ed24d59b2101e7126aaeed9b28d4a7e"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-sd-rca-e1-parent-objective-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "c8bd9f430f34b4d66a86ce2e714e25b0ea0d838d"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e1-parent-objective/e1.py",
+          "ref": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+          "blob": "fa0f6863a6df85a6dc600134e9bcbf018986eb06"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e1-parent-objective/preregistered-protocol.json",
+          "ref": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+          "blob": "f6fb3cc9e72466496a0f83f13ea05733bdedc05d"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e1-parent-objective/actual/RESULT.md",
+          "ref": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+          "blob": "5857d490f435fe14b5d86fe7777e4f24442880c0"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e1-parent-objective/actual/read-only-paired-mechanism-audit.json",
+          "ref": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+          "blob": "681138909f6cd3b20b80b434d2feb404f3976f2b"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e1-parent-objective/actual/summary.json",
+          "ref": "2a28b84c7ad141adb4b03706927e2825aff963c0",
+          "blob": "8af9bafee2353fa2fa88f80439679aa2277e4741"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Separate parent selection influence from final nomination and independent validation, record explicit proposals/accepted AST/behavior dedup/economic eligibility. Same selected identity implies paired result equality but cannot prove fitness interchangeable. Old activity proxies vs economic objective differ at parents."
+      ],
+      "evidence": [
+        "144 preparations+144 validations; 6912 proposal slots,4731 accepted,114 economic eligible; all48 activity/economic final parent sets differ, all48 nominations/cash same, locked validation ledgers identical; no 10bp improvement. Dual-dev dedup audit 3483 alternatives and no winner change."
+      ],
+      "limitations": [
+        "120-bar single boolean artificial grammar, body=delta1 because O=previous close, finite fixed nonreplenished depth. No true market or complete CPU parity; H2 limited dev ledger, no unselected future. Separate review counts inherited; original code/aggregate and mechanism audit read, not packed records."
+      ]
+    },
+    {
+      "id": "causally_observable_opportunity_before_evaluator_claim",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "60c991fd649894bc2ea13534a5213685a3bb7dd9"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06-sd-rca-e2-causal-mechanism-package-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "ab0687a103d299c0d01c741ec3db20bd21798ba7"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e2-causal-mechanism-package/e2.py",
+          "ref": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+          "blob": "8c351263dc00dbf9649bb14df48fb3ea31a59ba2"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e2-causal-mechanism-package/preregistered-protocol.json",
+          "ref": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+          "blob": "0c9eb06dc8712b31194d1af0de0f108f7f5202d8"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e2-causal-mechanism-package/actual/RESULT.md",
+          "ref": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+          "blob": "fe4e092b3a56ffcc263f90fbfff78a6d3123a98e"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e2-causal-mechanism-package/actual/read-only-mechanism-audit.json",
+          "ref": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+          "blob": "31df47d9e8081ea23a1ca9fe06782c54d2b67f72"
+        },
+        {
+          "path": "research/parallel-20261227/sd-rca-e2-causal-mechanism-package/actual/summary.json",
+          "ref": "93a3799416da71ef0f27787c338bd35d6791d5d2",
+          "blob": "98d7dd8760dea3d1be166c69b904e1942bc1d4b9"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "On fixed synthetic 2×2 G0/G1 by E0/E1, compare observable oracle only using decision-time information vs unavailable latent oracle. Signal previous closed bar and next bar close execution; unknown not low state. G1 feature and template package joint, cannot isolate subparts. Same nomination E0/E1 causes zero comparison."
+      ],
+      "evidence": [
+        "192 prepares,9216 proposed, G1 four eligible G0 zero. Observable oracle worst-two only8/32 positive and mean−1.41935bp vs unavailable latent24/32 and+1.24337bp; 10bp criterion unsupported. ALIGNED visible net .31824bp vs latent3.18652 on matched 64 path means."
+      ],
+      "limitations": [
+        "Synthetic market and fixed fee/depth; no actual financial opportunity or generalized evaluation failure, latent oracle cannot trade. Equal proposal count not CPU. Raw packed paths not reloaded; original summary/source/audit proof only."
+      ]
+    },
+    {
+      "id": "fixed_slate_uniform_selection_loss_decomposition",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/inverse-r16-fixed-slate-selection-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "9b34dd2082b2762d0698eda933ccbbc3fbcc7fe6"
+        },
+        {
+          "path": "research/ura-20261227/experiments/inverse-r16-fixed-slate-selection-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "26d8c6698882aecc034bee2bdfb238bef3e7f604"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R16/independent-review.json",
+          "ref": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+          "blob": "1ef2a28aefd3da7c5b1ba6193118c9062f7b805b"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R16/market-summary.json",
+          "ref": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+          "blob": "66f7b29075f46e8bfd67deaca408d86cffe1244e"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R16/protocol.json",
+          "ref": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+          "blob": "17dcf0fadebcce4d7e5974b891df33ac029e67b1"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R16/r16-analysis.mjs",
+          "ref": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+          "blob": "51a4bcdd07ff22bf673411b3ab2057af708759c8"
+        },
+        {
+          "path": "research/inverse-adaptation-20261228/R16/receipt.json",
+          "ref": "32ce91ce9a26a21e7bd699e01feb28d9e437fc74",
+          "blob": "49991a7f1a6cae9edd9c99ffbdc24db2294e326b"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "later_candidate_scores",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "development_scores",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "locked_selected_identity",
+          "type": "scalar",
+          "unit": "identity_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "uniform_expectation",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "selection_loss",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "opportunity_gap",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed slate, oracle max O, uniform mean U, locked dev winner's latter score W; O−W=(O−U)+(U−W). U−W may be negative, not forced failure. Stable slot tie, compare mean of nearest five nonwinners using dev exposure/turnover diagnostic separately; matching not causal."
+      ],
+      "evidence": [
+        "R16 640 slates/30720 records, Random/Cover U−W≈3.155/3.964bp monthly; oracle .676/1.476bp vs winners−14.419/−14.233; positive opportunities174/221 but selected positive14/17 per320. Cold 3 markets96 slates exact, all20 aggregates."
+      ],
+      "limitations": [
+        "Exposed monthly FX reference, no actual costs/funding/price execution or OOS; residual policy under uniform/cash; no inverse-selection. Distinct from B13 structure frequencies and factor-matched reversal."
+      ],
+      "reason": "No registered trusted market-slate identity/fixed metric adapter."
+    },
+    {
+      "id": "single_sleeve_vs_multiasset_representation_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/rca-final-representability-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "859f1bfabe5f71bd8671dfcf3a6e7628bb8f5333"
+        },
+        {
+          "path": "research/ura-20261227/experiments/rca-final-representability-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "5b9c7e54f200d5367f12ae13babe8b1e388b6178"
+        },
+        {
+          "path": "research/rca-final-20261228/README.md",
+          "ref": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+          "blob": "a6c9057b4981d6017855f57419be1b7ce5bb409f"
+        },
+        {
+          "path": "research/rca-final-20261228/parser-boundary-receipt.json",
+          "ref": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+          "blob": "da9ea7dc7043a3aa159428e5bd28bc5837330e21"
+        },
+        {
+          "path": "research/rca-final-20261228/parser-boundary.py",
+          "ref": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+          "blob": "96f968eba7159685622ba87c6504b673ffed730b"
+        },
+        {
+          "path": "research/rca-final-20261228/read-only-evidence-receipt.json",
+          "ref": "022bae965e3a77f7c0aeebdad404bec7e4637437",
+          "blob": "f3a773a4c2f12aedc75fcc37763ef44be0d409fa"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Research Faber multi-sleeve monthly economics distinct from deployed ordinary typed single-asset bool species. Test fixed baseline parser and same object extended with explicit monthly 10-sleeve target; rejection before score not economic rejection."
+      ],
+      "evidence": [
+        "Accepted synthetic VirtualSpec control and TypedRankSpec prepare; added monthly targets rejected VIRTUAL_CONTROL_INPUT_MISMATCH/TYPED_RANK_SPEC_MISMATCH. 70 source files unchanged, original single actual process zero scoring."
+      ],
+      "limitations": [
+        "Only source candidate and tested parser, not general impossibility; no runtime production, qualification or profit claim."
+      ]
+    },
+    {
+      "id": "portfolio_target_residual_cash_research_contract",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/rca-portfolio-target-expression-20261228/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "60276556ddac496a94d2c12ebb035fc26a864b0b"
+        },
+        {
+          "path": "research/ura-20261227/experiments/rca-portfolio-target-expression-20261228/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "7d1c0a8de33938b82618319cc7f9c56bd6a78b92"
+        },
+        {
+          "path": "research/rca-final-20261228/portfolio-target-expression/README.md",
+          "ref": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+          "blob": "17f348bbc812fdcb16e046328e5fd1759a5ef427"
+        },
+        {
+          "path": "research/rca-final-20261228/portfolio-target-expression/portfolio_target.py",
+          "ref": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+          "blob": "d3c2e0ef9678efef69ed2623892021889d594d64"
+        },
+        {
+          "path": "research/rca-final-20261228/portfolio-target-expression/protocol.json",
+          "ref": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+          "blob": "eae832c997a1580a6dad96d322e54e6c5c310ff4"
+        },
+        {
+          "path": "research/rca-final-20261228/portfolio-target-expression/r1-readback-receipt.json",
+          "ref": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+          "blob": "0c66337c8c6a0d262edca98c68b80845490a89c9"
+        },
+        {
+          "path": "research/rca-final-20261228/portfolio-target-expression/root-independent-oracle-result.json",
+          "ref": "53e176a873ca98ecd64c7abeb411e4f62c2b9fb1",
+          "blob": "90225aea69bc116d06c1e8ec3b9278a8c9bcb489"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "risk_weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "risk_returns",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gross_net_wealth_drift",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed synthetic monthly 2 nonnegative risk weights a,b sum≤1, cash=1−a−b. Target set before outcome as known clock; all step calls first=False so initial all-cash reallocation included, Faber existing economics. L1 incl cash, cost .001, gross w·r, net=(1+gross)*(1−cL1)−1, drift based on gross sleeve growth, no cash-price proxy actual trade."
+      ],
+      "evidence": [
+        "Original mixed→cash→cash, first gross1/40,L1=3/2,net1877/80000, drift22/41,9/41,10/41; terminal wealth40876593/40000000. 2 isolated Worker tasks gen1; R1 projection corrected readback only, independent104."
+      ],
+      "limitations": [
+        "Three fixed artificial months, no generic deployment/market, no new ordinary parser or formal eligibility, output types composite require exact contract. Previous exit1 projection issue retained."
+      ],
+      "reason": "No registered generic calendar multi-vector adapter matching fixed admitted spec; reuse existing scoped engine only."
+    },
+    {
+      "id": "same_parent_child_nomination_cultivation_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/ket-dp-cultivation-historical-20261229/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "3eef55ba7da53967fc88fdee790ec76994c8c5fb"
+        },
+        {
+          "path": "research/ura-20261227/experiments/ket-dp-cultivation-historical-20261229/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "94b3458492f3009587d00f5e1995ff356be72783"
+        },
+        {
+          "path": "research/ket-20261229/dp-cultivation-historical/README.md",
+          "ref": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+          "blob": "19909cedd5d4e9725ab98346f049b9abc63c8914"
+        },
+        {
+          "path": "research/ket-20261229/dp-cultivation-historical/aggregate_receipt.json",
+          "ref": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+          "blob": "a1a10c88b3fecbfd1dbfdaef51f403012052fbdd"
+        },
+        {
+          "path": "research/ket-20261229/dp-cultivation-historical/development-lock.json",
+          "ref": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+          "blob": "f5c58d4803783cb444cf5ec96fa63b589892d4c7"
+        },
+        {
+          "path": "research/ket-20261229/dp-cultivation-historical/independent-review.md",
+          "ref": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+          "blob": "7c6b006f03bf7df09cd6f00be979b31db9f48790"
+        },
+        {
+          "path": "research/ket-20261229/dp-cultivation-historical/observation-summary.json",
+          "ref": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+          "blob": "5f593c481c028e152a6c00341230be625390224a"
+        },
+        {
+          "path": "research/ket-20261229/dp-cultivation-historical/protocol-r3.json",
+          "ref": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+          "blob": "fdb89e5c3aa408607d4526c8fdfea2cd11c09f9d"
+        },
+        {
+          "path": "research/ket-20261229/dp-cultivation-historical/trial-r3.py",
+          "ref": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+          "blob": "ea37cc5d9135db1b6a4eaed2ad0181203155cf38"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "D/P six author total-return sleeves including zero dividend, four arms each4 distinct effective offered identities. Separate blind, economic, structural prior and parent-guided children. Lock development choice before historical observation, retain identity/coverage; nonobserved candidates UNKNOWN, not failed."
+      ],
+      "evidence": [
+        "16 slots7 distinct candidates, all4 nominees Q5 (one identity); parent Q5 and children Q4+Q5/ZERO+Q5 did not win. 12 unselected slots unknown. 25bp Q5 net annual log10.36667% vs EW6 10.92788%, −56.12bp CI crosses0; outer turnover lower; cold249 lock and2959 math checks."
+      ],
+      "limitations": [
+        "Same nomination means main zero algebraic, not equivalence or universally useless knowledge; historical exposed same source not actual constituent fees or Worker native consumer, no financial qualification."
+      ]
+    }
+  ]
+}
