@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_SOURCE_UNIT_SHORT_REVERSAL_FULL_LABEL",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-SHORT-TERM-REVERSAL-COHORT",
+  "base_assets": [
+    "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+    "URA-FKD-AC-FULL-LABEL-HISTORICAL-20261229-1",
+    "URA-FKD-NI-FINANCING-TAIL-HISTORICAL-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-SHORT-TERM-REVERSAL-COHORT-20261229-1",
+  "new_source_result_ref": "git:blob:2d3e520d80b37c2fbb33c699ea69a0f4295f1df5",
+  "raw_result_sha256": "edd506ad9653573b8db4df9fc82fe3bffb48b95b454235be258bf3d7c7b1d89e",
+  "result_commit": "7cabf558c95eda960d196bddd60471354ca71506",
+  "disposition": "French FIZ Dec2024 规模×前一月Prior(1–1)六月度VW互斥组（按月t−1末NYSE规模中位、前月收益30/70分位）一次官方GET200 117230B，1187完整月192602–202412。作者ST Rev构造为EW低两组−EW高两组，未读取原因子序列或复现原论文/真实多空。固定DEV199307–200806、OBS200907–202406各180月及12月空窗，同一已重建历史版；6单组、全六等权EW6、人工零现金8臂全观察，无策略选择。源单位未明确百分，算术差仅本单位，不换算收益率/bp、无R5成本/净值。固定月均差DEV/OBS低两−高两+.439944/+.188194，小规模低−高+.288889/+.333167，大规模低−高+.591000/+.043222，低两−EW6+.178426/+.058509。两段反转相关差同向但总体及大规模大幅收窄，小规模差变化异向；DEV算术均值SL最高，OBS BL最高（SL转第5、BL原第3），全标签诊断不等评价器误淘汰、策略效果或事前投资可选择。独立实际冷核2160原值、88均值/符号计数/八臂排序全部一致零差，原机DEV/OBS原文件哈希记于安全包装；无重GET/主执行。知识用途：短期反转是区别F05长期的条件性研究机制，保持规模分面及同档完整标签、作者构造基准、简单等权/现金，研究市场异质和机会持续性不把历史极端差当净优势；底层成交、股组月度高换手、风险/融资/费用/单位与真正独立验证待合法证据，不在旧段搜参数或永久硬排除。",
+  "retained_gaps": [
+    "同一FIZ Dec2024事后重建历史、首次可得UNKNOWN，非独立前瞻/逐股PIT；作者原档单位百分未明确，仅用原单位，不作百分、收益率/bp/财富、实际成本或净值转换。许可学术汇总，原件私有不得再分发。",
+    "未读取作者ST Rev官方因子原序列，代数重建不等数值核对或原论文复现；多空极端差、长only作者袖均非实际可成交，底层个股月重构、权重、真实换手、价差、税、融资、借券及流动性未知。无R5费用、净值或正式完整经济核验。",
+    "两个历史段共享市场且风险、风格、规模、行业未全面匹配，非因果/统计显著性或真实未来优势；算术排名变化不证明评价器误淘汰、策略供给/生成/培养、资产长期部署能力。正式资格NOT_EVALUATED，独立金融NOT_ESTABLISHED；不硬排除、不事后反选。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:033ebe33702074f6aa903dbf140db59c15fa5831",
+  "new_asset_content_hash": "8da1ca08fe89be5c8d4c49c52dada16ceaeb04464c7ba5a5fc1f91eff6bad211"
+}

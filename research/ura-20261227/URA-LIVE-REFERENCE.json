@@ -765,6 +765,13 @@
       "evidence_file": "experiments/fkd-dividend-yield-decomposition-20261229/evidence-delta.json",
       "evidence_sha256": "f262e7d76022929e2924614ab3e79098c573e1101030577b4a6f079b92f7879f",
       "result_commit": "accecf97ba2f507e0649dce95d2a00d87ad24d82"
+    },
+    {
+      "asset_file": "experiments/fkd-short-term-reversal-cohort-20261229/asset-delta.jsonl",
+      "asset_sha256": "0677dca478d949244fc9d4e243fac36c0eb4aa1e0d350914fe28d37f076f88d8",
+      "evidence_file": "experiments/fkd-short-term-reversal-cohort-20261229/evidence-delta.json",
+      "evidence_sha256": "94dde743dae2df5ee5be935d6cf2b97783d418b48a75b074002bc816cfb849e1",
+      "result_commit": "7cabf558c95eda960d196bddd60471354ca71506"
     }
   ],
   "limits": [
