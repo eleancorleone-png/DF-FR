@@ -1,0 +1,125 @@
+{
+  "schema": "DF_FR_F02_PUBLIC_READBACK_CONSUMPTION_V1",
+  "status": "PASS_SCOPED_PUBLIC_READ_SIDE_ONLY",
+  "fixed_source": {
+    "commit": "74f84d0762519fada8c6b617b907bc76bfbd6d53",
+    "path": "research/r-ebr-r-fusion-20261228/F02-value-profitability-opportunity/actual/aggregate.json",
+    "git_blob_sha1": "36f0b24edb743304a4e5dc6600c493405f06ec74",
+    "latest_readback_commit": "7424e3fc89637b93620ff5e3ba9ec8f9e48ad970",
+    "source_sha256": "a0ad1d0abd3a3db10ff315adfe03fcafaaf69f5d25b6005620a795862aed71d0",
+    "selection_lock_sha256": "8930aec5cf1af61691a47f4cabd6fe2740aaba27df3178c66d42f469d36d83db",
+    "independent_review_commit": "af1a82a267e56cd89ec214cffcd392c281acd105"
+  },
+  "execution": {
+    "executed": "V8 functions.exec using already-fetched fixed public aggregate JSON, exact BigInt Fraction offer/selection accounting",
+    "checks": 328,
+    "failures": 0,
+    "repeat_execution": false,
+    "saved_version": "Equivalent Node.js version with input blob pin; not separately rerun",
+    "historical_score_calls": 0,
+    "market_gets": 0,
+    "raw_private_values_read": 0
+  },
+  "roles": {
+    "domains": [
+      1,
+      4
+    ],
+    "fixed_candidate_role": "OP rank 1..4 within each fixed BM domain, each two author size sleeves with equal target weights",
+    "rf": "candidate 0 mandatory reject comparator; training winner must strictly beat RF or choose 0",
+    "static": "candidate 5 static equal allocation across four OP groups and two sizes; comparison only; not in two-offer search",
+    "training_paths": 12,
+    "training_cost_bp": 25,
+    "offers_per_slate": 2,
+    "distinct_unordered_slates_per_domain": 6
+  },
+  "output": {
+    "checks": 328,
+    "out": {
+      "1": {
+        "eligibleOfferCandidates": 4,
+        "baselineComparators": 2,
+        "law": {
+          "KNOWLEDGE": {
+            "offerSlots": 2,
+            "slates": 6,
+            "distinctCandidateCoverage": 4,
+            "offerMassSum": "2",
+            "selectionMassSum": "1",
+            "differentOfferLawFromUniform": true
+          },
+          "UNIFORM": {
+            "offerSlots": 2,
+            "slates": 6,
+            "distinctCandidateCoverage": 4,
+            "offerMassSum": "2",
+            "selectionMassSum": "1",
+            "differentOfferLawFromUniform": false
+          },
+          "REVERSE_PRIOR": {
+            "offerSlots": 2,
+            "slates": 6,
+            "distinctCandidateCoverage": 4,
+            "offerMassSum": "2",
+            "selectionMassSum": "1",
+            "differentOfferLawFromUniform": true
+          }
+        },
+        "publicEvaluatedPathCoverage": 24
+      },
+      "4": {
+        "eligibleOfferCandidates": 4,
+        "baselineComparators": 2,
+        "law": {
+          "KNOWLEDGE": {
+            "offerSlots": 2,
+            "slates": 6,
+            "distinctCandidateCoverage": 4,
+            "offerMassSum": "2",
+            "selectionMassSum": "1",
+            "differentOfferLawFromUniform": true
+          },
+          "UNIFORM": {
+            "offerSlots": 2,
+            "slates": 6,
+            "distinctCandidateCoverage": 4,
+            "offerMassSum": "2",
+            "selectionMassSum": "1",
+            "differentOfferLawFromUniform": false
+          },
+          "REVERSE_PRIOR": {
+            "offerSlots": 2,
+            "slates": 6,
+            "distinctCandidateCoverage": 4,
+            "offerMassSum": "2",
+            "selectionMassSum": "1",
+            "differentOfferLawFromUniform": true
+          }
+        },
+        "publicEvaluatedPathCoverage": 24
+      }
+    },
+    "trainPathsInArchivedReceipt": 12,
+    "realHistoricalScoresRecomputed": 0,
+    "source": "public aggregate read-side only",
+    "formal": "no strategy qualification or new independent data"
+  },
+  "evaluation": {
+    "cost_proxy_bp": [
+      0,
+      10,
+      25,
+      50
+    ],
+    "public_candidate_cost_metric_count": 48,
+    "paths_per_domain_per_cost": 6,
+    "public_metrics_count_per_path": 7,
+    "diagnostic_distributions_count": 24
+  },
+  "limitations": [
+    "Public already-exposed historical FIZ aggregate. Actual old selection lock hash is referenced; not newly acquired or re-opened.",
+    "The source diagnostics are finite enumeration of two-offer distributions over old 48 evaluated paths; not actual two-call CPU savings or deployable NAV.",
+    "No new economic finding, data or formal eligibility. Existing negative/unresolved knowledge result preserved.",
+    "Different offer law flag is derived from the fixed mode weights, not a separately measured improvement."
+  ]
+}
