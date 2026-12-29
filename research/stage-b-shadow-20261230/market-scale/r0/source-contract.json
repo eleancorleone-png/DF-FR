@@ -1,0 +1,13 @@
+{
+  "schema": "DF_FR_SCALE_SYNTHETIC_CANDIDATE_R0",
+  "source_commit": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+  "source_paths": {
+    "capture": "research/stage-b-shadow-20261229/binance-arrival-reference/capture.py",
+    "parser": "research/stage-b-shadow-20261229/usdm-parameterized-source/parameterized-parser.py"
+  },
+  "source_sha": {
+    "capture": "2a8bb74c22977f6f077d4a9fdcbe9c9b5c0972a6",
+    "parser": "5086b49c0b57a11dff3c2c711b5b12252d92ba9c"
+  },
+  "actual_run": "python -B stdin (concatenate scale.py + controls.py + test(exact capture_source, exact parser_source)); cloud filesystem read-only; no file writes"
+}

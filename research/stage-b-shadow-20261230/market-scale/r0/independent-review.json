@@ -1,0 +1,116 @@
+{
+  "schema": "DF_FR_SCALE_R0_INDEPENDENT_COLD",
+  "candidate_source_note": "./source-contract.json",
+  "source_commit": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+  "source_sha": {
+    "capture": "2a8bb74c22977f6f077d4a9fdcbe9c9b5c0972a6",
+    "parser": "5086b49c0b57a11dff3c2c711b5b12252d92ba9c"
+  },
+  "source_sha256": "4bcc7e9380e7a1b3fa449b90a4d2f8d774000da24961c69e3fe678cb2455d0b3",
+  "parser_sha256": "f7b44eea4418b804c6660ae383a049110151671afae66ebcaac6e87a1da69ab6",
+  "author32_reproduced": true,
+  "cold_run_frames": [
+    180,
+    600,
+    1800
+  ],
+  "cold_run_fps": [
+    3003.6,
+    2870.6,
+    2918
+  ],
+  "cold_run_shards": [
+    2,
+    2,
+    6
+  ],
+  "cold_run_300_wall_ms": 616.856,
+  "scope": "SYNTHETIC_ONLY_NO_ACTUAL_CONNECTIONS_NO_DURABLE_WITNESS_NO_DISK_THROUGHPUT",
+  "independent_test_py": "\nparser,safe=bind_parser(source_capture,source_parser)\nT=1700000040000\ndef row(j, source='SPOT', quote='TESTQ', **kwargs):\n    d={'symbol':f'FIX{j:04d}{quote}','baseAsset':f'FIX{j:04d}','quoteAsset':quote,'status':'TRADING','isSpotTradingAllowed':True,'marginAsset':quote,'contractType':'PERPETUAL','filters':[{'filterType':'PRICE_FILTER','tickSize':'0.1'},{'filterType':'LOT_SIZE','stepSize':'0.01'}]}\n    d.update(kwargs);return d\ndef wire(i,t=T,st='absent',closed=True,hot=False):\n    d={'e':'kline','E':t+60000,'s':i.symbol,'k':{'s':i.symbol,'t':t,'T':t+59999,'i':'1m','x':closed,'o':'1','h':'3','l':'1','c':'3' if hot else '2','v':'3','q':'4'}}\n    if st!='absent':d['st']=st\n    return json.dumps({'stream':i.stream,'data':d})\ndef test_accept(d,i,mono,t=T,st='absent',closed=True,hot=False):\n    return d.accept(wire(i,t,st,closed,hot),(t+60000)*1000000,mono)\ndef init(i,j=None):\n    xs=[i]+([j] if j else [])\n    d=Demux(i.route,xs,parser,safe);d.begin(1,T*1000000,T*1000000-1);d.ack([k.stream for k in xs]);return d\nr={}\na,b=catalog('SPOT',[row(1),row(2)],T)\nu=catalog('UM',[row(1)],T)[0]\nd=init(a,b)\nr['initial_same_label_two_symbols']=[test_accept(d,a,2),test_accept(d,b,3)]\nr['duplicate_conflict_and_isolation']=[test_accept(d,a,4),test_accept(d,a,5,hot=True),test_accept(d,b,6,T+60000)]\nd.begin(7,T*1000000,T*1000000-1);d.ack([a.stream,b.stream])\nr['reconnect_no_stitch']=[test_accept(d,b,8,T+120000),d.states[b.stream].segment_count,d.states[b.stream].index]\nr['clock_regression']=[test_accept(d,b,8,T+180000),d.shard_hold]\nr['route_separation_same_symbol']=[tuple(x[0]) for x in plan([a,u],100,2)[0]]\nd=init(u);r['um_absent_st']=[test_accept(d,u,2),d.states[u.stream].held]\nd=init(u);r['um_explicit_wrong']=[test_accept(d,u,2,st=2),d.states[u.stream].held]\nd=init(u);r['um_explicit_right']=[test_accept(d,u,2,st=1),d.states[u.stream].held]\nd=Demux(a.route,[a],parser,safe)\ntry:\n d.ack([a.stream]);r['ack_before_begin']='ACCEPTED'\nexcept Exception as e:r['ack_before_begin']=type(e).__name__\nr['accept_after_prey_epoch_ack']=test_accept(d,a,2)\nd=Demux(a.route,[a],parser,safe)\ntry:\n d.begin(True,T*1000000,T*1000000-1);r['begin_bool']='ACCEPTED'\nexcept Exception as e:r['begin_bool']=type(e).__name__\nd=Demux(a.route,[a],parser,safe)\ntry:\n d.begin(-0.5,T*1000000,T*1000000-1);r['begin_negative_float']='ACCEPTED'\nexcept Exception as e:r['begin_negative_float']=type(e).__name__\n# Duplicate symbol across type in single metadata source: catalog accepts, planner rejects\nx=catalog('UM',[row(3),row(3,contractType='CURRENT_QUARTER',deliveryDate=T+3600000)],T);r['same_source_symbol_conflict_catalog_count']=len(x)\ntry:plan(x,100,2);r['same_source_symbol_conflict_plan']='ACCEPTED'\nexcept Exception as e:r['same_source_symbol_conflict_plan']=str(e)\n# Basic documented metadata freshness/identity checks\nr['frozen_scope']=[x.reason for x in catalog('SPOT',[row(2,baseAsset='ETH'),row(3,baseAsset='X')],T)]\nr['invalid_base_type']=[]\ntry:catalog('SPOT',[row(1,baseAsset=[])],T);r['invalid_base_type']='ACCEPTED'\nexcept Exception as e:r['invalid_base_type']=type(e).__name__\nr['um_expiry_boundary']=[x.reason for x in catalog('UM',[row(4,contractType='CURRENT_QUARTER',deliveryDate=T)],T)]\nd=init(a);r['label_gap']=[test_accept(d,a,2),test_accept(d,a,3,T+180000),d.states[a.stream].gap,d.states[a.stream].index]\nd=init(a);r['old_label_replay']=[test_accept(d,a,2),test_accept(d,a,3,T+60000),test_accept(d,a,4,T)]\n# strict envelope duplicate key rejects; invalid known preserves other state\nd=init(a,b)\nr['duplicate_json_key']=[d.accept('{\"stream\":\"alien\",\"stream\":\"'+a.stream+'\",\"data\":{}}',T*1000000,2),d.shard_hold]\ncw=ControlWindow(('UM','MARKET'));r['um_control']=[sum(cw.allow(1,'CONTROL') for _ in range(11)),cw.allow(1,'PONG'),cw.allow(1,'PONG'),cw.allow(1000000001,'CONTROL')]\nprint(json.dumps(r,sort_keys=True))\n",
+  "independent_actual_output": {
+    "accept_after_prey_epoch_ack": "SYMBOL_HOLD_CONTRACT",
+    "ack_before_begin": "ACCEPTED",
+    "begin_bool": "ACCEPTED",
+    "begin_negative_float": "ACCEPTED",
+    "clock_regression": [
+      "SHARD_HOLD_CLOCK",
+      true
+    ],
+    "duplicate_conflict_and_isolation": [
+      "DUPLICATE",
+      "SYMBOL_HOLD_CONTRACT",
+      "SYNTHETIC_DISPATCHED"
+    ],
+    "duplicate_json_key": [
+      "SHARD_HOLD_UNBOUND_OR_INVALID",
+      true
+    ],
+    "frozen_scope": [
+      "HOLD_PILOT_FROZEN_SCOPE",
+      "ELIGIBLE_REFERENCE_INPUT_ONLY"
+    ],
+    "initial_same_label_two_symbols": [
+      "SYNTHETIC_DISPATCHED",
+      "SYNTHETIC_DISPATCHED"
+    ],
+    "invalid_base_type": "TypeError",
+    "label_gap": [
+      "SYNTHETIC_DISPATCHED",
+      "SYNTHETIC_DISPATCHED",
+      1,
+      1
+    ],
+    "old_label_replay": [
+      "SYNTHETIC_DISPATCHED",
+      "SYNTHETIC_DISPATCHED",
+      "SYMBOL_HOLD_CONTRACT"
+    ],
+    "reconnect_no_stitch": [
+      "SYNTHETIC_DISPATCHED",
+      2,
+      1
+    ],
+    "route_separation_same_symbol": [
+      [
+        "SPOT",
+        "MARKET_DATA_ONLY"
+      ],
+      [
+        "UM",
+        "MARKET"
+      ]
+    ],
+    "same_source_symbol_conflict_catalog_count": 2,
+    "same_source_symbol_conflict_plan": "ROUTE_ID_COLLISION",
+    "um_absent_st": [
+      "SYMBOL_HOLD_CONTRACT",
+      true
+    ],
+    "um_control": [
+      9,
+      true,
+      false,
+      true
+    ],
+    "um_expiry_boundary": [
+      "HOLD_EXPIRED_OR_UNKNOWN"
+    ],
+    "um_explicit_right": [
+      "SYNTHETIC_DISPATCHED",
+      false
+    ],
+    "um_explicit_wrong": [
+      "SYMBOL_HOLD_CONTRACT",
+      true
+    ]
+  },
+  "documented_um_absent_st": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#kline-candlestick-streams",
+  "defects": [
+    "ack before begin accepted and then invalid initialized phase",
+    "begin bool/float accepted; exact integer clock needed",
+    "same source symbol duplicate across contract types survives catalog but plan rejects",
+    "malformed base list causes untyped exception in scope check",
+    "documented UM kline no st; absent must remain UNKNOWN/HOLD and require actual product proof, current terminal symbol HOLD not actual compatibility"
+  ],
+  "conclusion": "R0 author tests agree, actionable negative controls require R1; actual original machine / transport / storage bridge HOLD."
+}

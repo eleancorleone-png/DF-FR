@@ -1,0 +1,9 @@
+# Exchange-wide shared-stream candidate — synthetic R2
+
+Owner authorized scale-out 2026-12-30 01:12 Beijing. R2 is a **scoped synthetic pass** only. Original machine unavailable; existing source services and prior locked observations were not changed. No actual exchange request, connection, subscription, raw data, durable witness, financial evaluation or real order.
+
+Original journal is single-source (global SOURCE + validator, one unique open_ms per DB). Preserve each source's identity and causality; share receive/demux per product rather than one process per symbol. R0 and R1 are retained with actual failures. R2 uses exact supported synthetic catalog proof types; missing/ambiguous/stale evidence stays HOLD. Current official UM Kline example lacks st; actual product identity requires independently qualified catalog/protocol, not synthetic proof. Options, CM, margin/borrrowing and other distinct economic contracts remain HOLD, not silently projected onto spot or linear futures. 
+
+Actual cloud parse-only 30/100/300 synthetic instruments, 2/2/6 logical shards, 180/600/1800 closed frames; R2 59 author controls and 36 independent checks passed. Mixed 3000 synthetic frames (600 closed/2400 unclosed) is a separate memory-only measurement with tracing disabled. These numbers are not live throughput or a capacity guarantee; no disk tests. The rate-limit plan is a local policy simulation, not enforced exchange traffic. Directory rows are not active market coverage.
+
+Next when original returns: read-only check existing sources and disk; minimal source/validator instance binding of existing Writer with legacy defaults; actual isolated synthetic file persistence, ordering, crash/recovery and cross-product identity; only then bounded lawful batch pilot with actual catalog and per-symbol receipts. No fixed final instrument limit; expand by measured load and legal source readiness, preserve all existing frozen/qualification and no real order boundaries.

@@ -1,0 +1,147 @@
+{
+  "schema": "DF_FR_SCALE_R1_INDEPENDENT_COLD",
+  "candidate_source_note": "./source-contract.json",
+  "r0_cold_note": "../r0/independent-review.json",
+  "source_commit": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+  "source_sha": {
+    "capture": "2a8bb74c22977f6f077d4a9fdcbe9c9b5c0972a6",
+    "parser": "5086b49c0b57a11dff3c2c711b5b12252d92ba9c"
+  },
+  "author_reproduction": {
+    "actual_connections": 0,
+    "actual_economic_evaluations": 0,
+    "actual_market_data": 0,
+    "actual_subscriptions": 0,
+    "capture_sha256": "4bcc7e9380e7a1b3fa449b90a4d2f8d774000da24961c69e3fe678cb2455d0b3",
+    "checks": 49,
+    "continuity_scope": "IN_MEMORY_ONLY_LAST_LABEL_NOT_DURABLE_JOURNAL",
+    "disk_throughput": "NOT_RUN_READ_ONLY",
+    "durable_witnesses": 0,
+    "metrics": [
+      {
+        "cpu_ms": 76.028,
+        "frames": 180,
+        "frames_per_sec": 2367,
+        "p95_dispatch_us": 641.3,
+        "peak_python_traced_bytes": 39840,
+        "process_peak_rss_kib": 17536,
+        "shards": 2,
+        "symbols": 30,
+        "wall_ms": 76.046
+      },
+      {
+        "cpu_ms": 222.868,
+        "frames": 600,
+        "frames_per_sec": 2653,
+        "p95_dispatch_us": 507.3,
+        "peak_python_traced_bytes": 96052,
+        "process_peak_rss_kib": 17536,
+        "shards": 2,
+        "symbols": 100,
+        "wall_ms": 226.156
+      },
+      {
+        "cpu_ms": 603.498,
+        "frames": 1800,
+        "frames_per_sec": 2982.6,
+        "p95_dispatch_us": 416.3,
+        "peak_python_traced_bytes": 257557,
+        "process_peak_rss_kib": 17536,
+        "shards": 6,
+        "symbols": 300,
+        "wall_ms": 603.493
+      }
+    ],
+    "mixed_synthetic": {
+      "closed": 600,
+      "cpu_ms": 76.412,
+      "frames": 3000,
+      "frames_per_sec": 39257,
+      "shards": 6,
+      "symbols": 300,
+      "tracemalloc": "OFF_NOT_COMPARABLE_TO_CLOSED_BENCHMARK",
+      "unclosed": 2400,
+      "wall_ms": 76.419
+    },
+    "parser_sha256": "f7b44eea4418b804c6660ae383a049110151671afae66ebcaac6e87a1da69ab6",
+    "real_orders": 0,
+    "scope": "SYNTHETIC_ONLY"
+  },
+  "independent_test_py": "\nparser,safe=bind_parser(source_capture,source_parser)\nT=1700000040000\ndef row(j, quote='TESTQ', **kwargs):\n    d={'symbol':f'FIX{j:04d}{quote}','baseAsset':f'FIX{j:04d}','quoteAsset':quote,'status':'TRADING','isSpotTradingAllowed':True,'marginAsset':quote,'contractType':'PERPETUAL','filters':[{'filterType':'PRICE_FILTER','tickSize':'0.1'},{'filterType':'LOT_SIZE','stepSize':'0.01'}]}\n    d.update(kwargs);return d\ndef wire(i,t=T,st='absent',closed=True):\n    d={'e':'kline','E':t+60000,'s':i.symbol,'k':{'s':i.symbol,'t':t,'T':t+59999,'i':'1m','x':closed,'o':'1','h':'3','l':'1','c':'2','v':'3','q':'4'}}\n    if st!='absent':d['st']=st\n    return json.dumps({'stream':i.stream,'data':d})\na,b=catalog('UM',[row(1),row(2)],T)\nspot=catalog('SPOT',[row(1)],T)[0]\ndef establish(proof=None,clock_id='K',i=a):\n    d=Demux(i.route,[i],parser,safe);d.begin(1,T*1000000,T*1000000-1,clock_id,proof);d.ack([i.stream]);return d\ndef deliver(d,i=a,t=T,mono=2,st='absent'):\n    return d.accept(wire(i,t,st),(t+60000)*1000000,mono)\ndef proof(**k):\n    args=dict(clock_id='K',um_symbols=frozenset([a.symbol,b.symbol]),cm_symbols=frozenset([b.symbol]),um_received_ns=0,cm_received_ns=0,max_age_ns=2,um_complete=True,cm_complete=True)\n    args.update(k);return SyntheticCatalogProof(**args)\nr={}\nchecks=0\ndef ck(n,actual,expect):\n    global checks\n    assert actual==expect,(n,actual,expect)\n    checks+=1;r[n]=actual\nd=Demux(a.route,[a],parser,safe)\nck('early_accept',deliver(d), 'SHARD_NOT_BEGUN')\ntry:d.ack([a.stream])\nexcept ScaleError as e:ck('early_ack',str(e),'ACK_SCOPE')\nelse:raise AssertionError('early ack')\nfor j,args in enumerate([(True,1,0),(-.5,1,0),(0.0,1,0),(1,True,0),(1,2,-1),(1,2,3),(-1,2,1)]):\n    try:d.begin(*args)\n    except ScaleError as e:ck(f'invalid_begin_{j}',(str(e),d.epoch,d.last_mono),('EPOCH_CLOCK_OR_HOLD',0,-1))\n    else:raise AssertionError('invalid begin')\nd.begin(1,T*1000000,T*1000000-1)\nck('fresh_epoch',d.epoch,1)\ntry:d.ack('FIX')\nexcept ScaleError as e:ck('ack_wrong_type',str(e),'ACK_SCOPE')\nelse:raise AssertionError('ack wrong type')\ntry:catalog('UM',[row(3),row(3,contractType='CURRENT_QUARTER',deliveryDate=T+1)],T)\nexcept ScaleError as e:ck('duplicate_source_symbol',str(e),'DUPLICATE_SOURCE_SYMBOL')\nelse:raise AssertionError('duplicate identity')\nck('malformed_base',catalog('SPOT',[row(1,baseAsset=[])],T)[0].reason,'HOLD_METADATA_SEMANTICS')\nck('absence_no_proof',deliver(establish()),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_valid_proof_inclusive_age',deliver(establish(proof())), 'SYNTHETIC_DISPATCHED')\nck('absence_stale_um',deliver(establish(proof(max_age_ns=1,cm_received_ns=1))), 'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_stale_cm',deliver(establish(proof(max_age_ns=1,um_received_ns=1))), 'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_wrong_clock',deliver(establish(proof(),clock_id='OTHER')),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_future_catalog',deliver(establish(proof(cm_received_ns=3))),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_incomplete_cm',deliver(establish(proof(cm_complete=False))),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_incomplete_um',deliver(establish(proof(um_complete=False))),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_ambiguous_symbol',deliver(establish(proof(cm_symbols=frozenset([a.symbol,b.symbol])))),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('absence_no_um_membership',deliver(establish(proof(um_symbols=frozenset([b.symbol])))),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('explicit_wrong_st_overrides_proof',deliver(establish(proof()),st=2),'SYMBOL_HOLD_CONTRACT')\nck('explicit_bool_st_wrong',deliver(establish(proof()),st=True),'SYMBOL_HOLD_CONTRACT')\nck('explicit_right_st_no_proof',deliver(establish(),st=1),'SYNTHETIC_DISPATCHED')\nd=Demux(a.route,[a,b],parser,safe);d.begin(1,T*1000000,T*1000000-1,'K',proof());d.ack([a.stream,b.stream])\nck('ambiguous_symbol_held',deliver(d,b),'SYMBOL_HOLD_UNKNOWN_PRODUCT')\nck('other_symbol_not_held',deliver(d,a,mono=3,st=1),'SYNTHETIC_DISPATCHED')\nck('hold_not_closed',(d.states[b.stream].closed,d.states[a.stream].closed),(0,1))\n# Report extra negative controls, not expected PASS.\np_bad=proof(um_symbols='prefix'+a.symbol+'suffix',cm_symbols='EMPTY')\nr['malformed_string_membership']=p_bad.unique_um(a.symbol,2,'K')\nr['same_epoch_symbol_hold_persists']=deliver(d,b,mono=4,st=1)\nd.begin(5,T*1000000,T*1000000-1,'K',proof(cm_symbols=frozenset(),max_age_ns=20));d.ack([a.stream,b.stream])\nr['hold_across_begin']=deliver(d,b,mono=6)\nr['negative_catalog_receive_accepted']=proof(um_received_ns=-1,cm_received_ns=0,max_age_ns=3).unique_um(a.symbol,2,'K')\nprint(json.dumps({'checks_pass':checks,'details':r},sort_keys=True))\n",
+  "independent_actual_output": {
+    "checks_pass": 29,
+    "details": {
+      "absence_ambiguous_symbol": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_future_catalog": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_incomplete_cm": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_incomplete_um": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_no_proof": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_no_um_membership": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_stale_cm": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_stale_um": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "absence_valid_proof_inclusive_age": "SYNTHETIC_DISPATCHED",
+      "absence_wrong_clock": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "ack_wrong_type": "ACK_SCOPE",
+      "ambiguous_symbol_held": "SYMBOL_HOLD_UNKNOWN_PRODUCT",
+      "duplicate_source_symbol": "DUPLICATE_SOURCE_SYMBOL",
+      "early_accept": "SHARD_NOT_BEGUN",
+      "early_ack": "ACK_SCOPE",
+      "explicit_bool_st_wrong": "SYMBOL_HOLD_CONTRACT",
+      "explicit_right_st_no_proof": "SYNTHETIC_DISPATCHED",
+      "explicit_wrong_st_overrides_proof": "SYMBOL_HOLD_CONTRACT",
+      "fresh_epoch": 1,
+      "hold_across_begin": "SYMBOL_HOLD",
+      "hold_not_closed": [
+        0,
+        1
+      ],
+      "invalid_begin_0": [
+        "EPOCH_CLOCK_OR_HOLD",
+        0,
+        -1
+      ],
+      "invalid_begin_1": [
+        "EPOCH_CLOCK_OR_HOLD",
+        0,
+        -1
+      ],
+      "invalid_begin_2": [
+        "EPOCH_CLOCK_OR_HOLD",
+        0,
+        -1
+      ],
+      "invalid_begin_3": [
+        "EPOCH_CLOCK_OR_HOLD",
+        0,
+        -1
+      ],
+      "invalid_begin_4": [
+        "EPOCH_CLOCK_OR_HOLD",
+        0,
+        -1
+      ],
+      "invalid_begin_5": [
+        "EPOCH_CLOCK_OR_HOLD",
+        0,
+        -1
+      ],
+      "invalid_begin_6": [
+        "EPOCH_CLOCK_OR_HOLD",
+        0,
+        -1
+      ],
+      "malformed_base": "HOLD_METADATA_SEMANTICS",
+      "malformed_string_membership": true,
+      "negative_catalog_receive_accepted": true,
+      "other_symbol_not_held": "SYNTHETIC_DISPATCHED",
+      "same_epoch_symbol_hold_persists": "SYMBOL_HOLD"
+    }
+  },
+  "additional_findings": [
+    "malformed string membership can pass substring rather than exact set membership",
+    "negative catalog receipt timestamp accepted",
+    "held remains across begin, so do not claim in place recovery; explicit fresh bound instance required"
+  ],
+  "scope": "SYNTHETIC_ONLY; source proof supplied synthetic, not actual independent metadata; neither network nor durable witness, no capacity inference",
+  "conclusion": "R0 corrections independently verified; two proof typing defects need minimal R2 before accepting synthetic proof guard."
+}
