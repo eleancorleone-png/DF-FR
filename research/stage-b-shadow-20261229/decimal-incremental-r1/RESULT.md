@@ -1,0 +1,7 @@
+# Decimal context R1 corrective candidate
+
+Initial candidate and its independent counterexample preserved at 2ba054024e43344132fde19e4af04edddb477ac1. Seven initial files have exact connector byte readback; protocol.md is a legacy encoding file for which the connector normalizes a non-UTF-8 symbol, but local Git blob SHA and returned fixed blob SHA are identical (0db51fe41acff5d10a49209bbd2425f982677b53). This R1 report supplies the explicit ASCII-readable scope.
+
+R1 now uses isolated Decimal Context objects at precision 256/64/40, ROUND_HALF_EVEN, explicit exponent range and traps/flags, bounded input strings/tuples, exact sign comparison domain and refusal outside it. Prior state schema refused. Old fabricated 1e-200 counterexample now rejected under three ambient contexts, valid boundary 1e-64 and near-zero differences produce identical results; main 38 checks, independent 25 newly targeted checks. Three synthetic short 24-event profiles, 17 intervals each: 7,344 Faber comparisons, 2,448 exact Fraction, 3,672 high precision comparisons; all passed. Earlier 512-event test not repeated; old result retained as earlier scoped profile, not R1 production capacity proof.
+
+Risk drift error bounded in the fixed legal numeric domain; previous-risk roundoff contributes to turnover and fee, compounded wealth bound conservative 1e-37 per step, multiplicative over n. No silent guard changes, no actual source requests, no real orders, no formal financial qualification. Eligible for isolated synthetic journal integration only.
