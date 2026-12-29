@@ -814,6 +814,13 @@
       "evidence_file": "experiments/fkd-openap-liquidity-two-proxies-20261229/evidence-delta.json",
       "evidence_sha256": "6a57ddcd8a52ce8942ecd2fbe0bc0781ad36b03ca235b784a15cd8d947357605",
       "result_commit": "3a3581480b64f601eaaa84a772e3194995f0ee79"
+    },
+    {
+      "asset_file": "experiments/fkd-eur-cot-confirm-factor-20261229/asset-delta.jsonl",
+      "asset_sha256": "d496ffd744bb880259109d67e9aa7a9fd21342238499f831cc4c2bcd1293edfd",
+      "evidence_file": "experiments/fkd-eur-cot-confirm-factor-20261229/evidence-delta.json",
+      "evidence_sha256": "2ed986662ee0a15d40bbc2853f0ce2c4161c9f1037ed994d13c6ebbed7690e42",
+      "result_commit": "0fb305496bcda4a52d7e24b76dddc7881cd51e78"
     }
   ],
   "limits": [

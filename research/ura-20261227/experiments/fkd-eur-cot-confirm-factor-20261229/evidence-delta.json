@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_OWN_COT_CONFIRM_FACTOR_NET_INCREMENT_NOT_SUPPORTED",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-EUR-COT-CONFIRM-FACTOR",
+  "base_assets": [
+    "URA-FKD-EUR-COT-LEGACY-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-EUR-COT-CONFIRM-FACTOR-20261229-1",
+  "new_source_result_ref": "git:blob:0bf409ab273ed5ec6d3ce38a11eae824253dbd20",
+  "raw_result_sha256": "55fd3f81abc27a6578182abffb23cf08965de4dc7aff5cd9fcb29d1a9df88755",
+  "result_commit": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+  "disposition": "FKD13–14实际自有单一组合候选，复用合法CFTC EUR Legacy 313和ECB USD/EUR1537原源，零新GET。AND_CONFIRM为净非商仓/OI变化正且对应两报告前参考价变化正才持EUR，其余现金；非历史原水平跟随或GBP/JPY TFF回归，不随结果选择阈值。固定2018–19与2020–22，75/126共同周、七臂、0/5/25bp假设含现金L1；8442内部与10528独立核验。零费用候选累积参考log+.02247/+.02837，25bp−.087802/−.212234。相对变化-only 25bp +.086177→−.012433，零费−.00906/−.00742；相对匹配价-only 25bp+.144337/+.097834，后段改善由成本而非毛增益。相对旧level−.03288/−.24272、旧MOM4−.00677/−.09688，现金0两段均胜。候选行为与单因子不重复，不能证明互补；四格毛收益算术交互+.000144→−.003294，后段翻转；各格样本DEV25/21/16/13、OBS35/23/30/38。以低换手与风险敞口降低分解表面改进，保留因子身份与负结果及适用域；不重复相同机制/时钟/历史成本对照作为新发现，不全局否定仓位信息，不反选，不虚构不适用正向知识。真实独立金融有效性及原生后续消费尚未验证。",
+  "retained_gaps": [
+    "仅CFTC Legacy正负净仓/OI周变化和ECB EURUSD参考率事前标签；严格14–24日COT标签滞后、前报告6–8日与各价格标签前1–4日，但历史实际释放/修订时钟未知，不能证明PIT。",
+    "数据仅2018–19、2020–22已暴露共同周样本。标签gap路径重新置现金不计缺段平仓，不是连续投资净值。",
+    "25bp等为含现金L1的假设成本，非真实交易、期货融资、基差、流动性或风险匹配。",
+    "四格交互及相等长周数均匀分配毛值为历史描述或事后代数期望，并非可交易或显著性证据。研究限定负结果不是永久排除，不提升假设等级、不授予ESA或正式资格。",
+    "周频事件时间不满足当前R5连续月频合同，原本地独立执行已归档，不冒称Worker原生消费或新金融独立性。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:4f7cc9815e5c44395571f738c406894817d1d2af",
+  "new_asset_content_hash": "1b9f1a2c2d987598f6b2dc4dcf0946e2ced23879231b67f83fa21931c5f29e56"
+}
