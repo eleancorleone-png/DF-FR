@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T12:58:15.473Z",
+  "updated_utc": "2026-12-29T13:54:12.854Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -1106,6 +1106,72 @@
       "ref": "bcce5cff0f82a40737092fa6a5261238dc3e300f",
       "path": "research/stage-b-shadow-20261229/spot-parameterized-source/host-recovery/host-recovery-technical.json",
       "scope": "Same task started once, old seven witnesses intact and new segment first observation committed; no source HOLD cleared."
+    },
+    {
+      "name": "Host manager wait isolated candidate",
+      "ref": "bd67d8931839340abac81c4f2156a821d91b258c",
+      "path": "research/stage-b-shadow-20261229/host-manager-wait-r2/RESULT.md",
+      "scope": "20 synthetic controls, same epoch supervision only; not actual reboot recovery."
+    },
+    {
+      "name": "U SOL cross-source causal maturity preflight",
+      "ref": "2084822d82dda4a60d780c3ed56fbe1bea0050a6",
+      "path": "research/stage-b-shadow-20261229/usdm-cross-source-readside/RESULT.md",
+      "scope": "133+73 synthetic checks; no live read at preflight, fixed single readiness."
+    },
+    {
+      "name": "Scoped Chan candidate material and identity binding",
+      "ref": "f511ca5f1f94f7f729cbe958c0e15ca35e73f182",
+      "path": "research/stage-b-shadow-20261229/chan-material-supply/RESULT.md",
+      "scope": "Two existing-scoped candidates and actual identity mutation repair; no market or qualification."
+    },
+    {
+      "name": "Chan incremental local warmup and derived intake",
+      "ref": "d4b391d9d0a037108ce6df72bd5035136177f687",
+      "path": "research/stage-b-shadow-20261229/chan-incremental-daily/RESULT.md",
+      "scope": "Existing local 60 exposed daily bars preheated; next shared observation conditional, no second GET."
+    },
+    {
+      "name": "Coin-M actual metadata expansion",
+      "ref": "eaee45ef2b80dbe8c3d1542b60c875f4ac2da765",
+      "path": "research/stage-b-shadow-20261229/coinm-directory/RESULT.md",
+      "scope": "3 actual public reads, 21 eligible metadata, two proposed product families; no source activation in this result."
+    },
+    {
+      "name": "Knowledge material router R1",
+      "ref": "eaee45ef2b80dbe8c3d1542b60c875f4ac2da765",
+      "path": "research/stage-b-shadow-20261229/knowledge-material-router/RESULT.md",
+      "scope": "20 fixed IDs, three actual URA references; caller injection fixed, real autonomous consumer still not connected."
+    },
+    {
+      "name": "Independent host manager wait review",
+      "ref": "eaee45ef2b80dbe8c3d1542b60c875f4ac2da765",
+      "path": "research/stage-b-shadow-20261229/host-manager-wait-r2/INDEPENDENT.md",
+      "scope": "10 independent synthetic controls, no healthy service changes; stop/reboot lifecycle unproved."
+    },
+    {
+      "name": "Spot first 60 reference preflight",
+      "ref": "eaee45ef2b80dbe8c3d1542b60c875f4ac2da765",
+      "path": "research/stage-b-shadow-20261229/mature-reference-audit-r3/RESULT.md",
+      "scope": "8555 author and 22 independent synthetic checks, fixed prefix arithmetic and one reservation per segment."
+    },
+    {
+      "name": "Coin-M source-only actual activation",
+      "ref": "7131a7893dd19e635e0a9711e298ec8932fc7bcb",
+      "path": "research/stage-b-shadow-20261229/coinm-source/RESULT.md",
+      "scope": "Both actual handshake; perpetual first two witnesses; dated explicit transient auto-backoff resumed active session, first closed not yet."
+    },
+    {
+      "name": "U SOL actual causal association",
+      "ref": "7131a7893dd19e635e0a9711e298ec8932fc7bcb",
+      "path": "research/stage-b-shadow-20261229/usdm-cross-source-readside/ACTUAL.md",
+      "scope": "60/60 prior Mark association one read-only actual snapshot, same epochs, no settlement/BBO/economics."
+    },
+    {
+      "name": "SOL actual first 60 reference",
+      "ref": "7131a7893dd19e635e0a9711e298ec8932fc7bcb",
+      "path": "research/stage-b-shadow-20261229/mature-reference-audit-r3/ACTUAL-SOL.md",
+      "scope": "First 60 mature same segment, 1272 reference steps, 7632 arithmetic fields, 4263 checks. Private scorecard, no actual fills/formal qualification."
     }
   ],
   "active": [
