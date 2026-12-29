@@ -1,0 +1,29 @@
+{
+  "status": "PASS_LIMITED_INDEPENDENT_COLD_R5_ENGINEERING",
+  "checks": 1268,
+  "source_sha256": "1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93",
+  "runtime_version": "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220",
+  "wheel_sha256": "e06befffe3d0c042e272824697f84ede17536f8a0590d24afd3e0a659d64046a",
+  "db_sha256": "acba156a326345e470980900dcf192b2f4518531334a0cfd49e2ada38a201fd7",
+  "copy_sha256": "9470abeec2095f7f69a0c1cc0c95dc1792ec81aa7dcd5923b21f129ff97d4cfc",
+  "record_checks": 83,
+  "source_files": 75,
+  "rows": 60,
+  "ticks": 72,
+  "paths": 14,
+  "fee_evaluations": 42,
+  "period_steps": 252,
+  "tasks": 2,
+  "committed_generation": 1,
+  "projection_domains": 7,
+  "reopen_db_equal": true,
+  "primary_worker_runs_by_reviewer": 0,
+  "new_data_gets": 0,
+  "scope": "EXPOSED_HISTORICAL_ENGINEERING_NOT_FINANCIAL_EFFECTIVENESS",
+  "limits": [
+    "external URA reference only; installed URA220 not 232",
+    "capture order supported by file times and script, not original point-in-time archive proof",
+    "source aggregate author sleeves; underlying transaction costs and actual tradability unknown",
+    "no actual interrupted task tested"
+  ]
+}
