@@ -737,6 +737,13 @@
       "evidence_file": "experiments/fkd-practitioner-r2-reference-20261229/evidence-delta.json",
       "evidence_sha256": "23f5ae3b5878e33fcba1f356b19cb577db6c142c26148de792d92b9a12b21b8e",
       "result_commit": "c008cea939f4633c9aa8b559edc479d182ace9ba"
+    },
+    {
+      "asset_file": "experiments/fkd-ni-financing-tail-historical-20261229/asset-delta.jsonl",
+      "asset_sha256": "af2232c367ddb0f698b2c745d2cfe1da2ad000f64762f0643012d2b130e1fff2",
+      "evidence_file": "experiments/fkd-ni-financing-tail-historical-20261229/evidence-delta.json",
+      "evidence_sha256": "8add77660461e623637c8ab0b96bce7f014d8a5b9449a651c884f6fcd6ae53e8",
+      "result_commit": "3a0cd49370626cebb038f935ddba8109d420d45c"
     }
   ],
   "limits": [
