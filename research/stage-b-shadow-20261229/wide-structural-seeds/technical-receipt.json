@@ -1,0 +1,15 @@
+{
+  "actual_market_requests": 0,
+  "actual_orders": 0,
+  "candidate_file_sha256": "029cc1099e93a69741486885f02f0e3258c87ff64c81d7ec5548dd793634c902",
+  "checks": 50,
+  "economic_scoring_runs": 0,
+  "python_version": "3.12.3",
+  "runtime_distribution": "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234.wide1.readside1",
+  "source_sha256": "e28d8a8ae8aa7ce13e3820d5bf23d48af8729e101f717af5292bf468d9c2bc00",
+  "status": "PASS_VALIDATOR_NATIVE_STRUCTURAL_ID_ONLY",
+  "validator_sha256": {
+    "typed_rank_contract.py": "8e3400b1da165da973e1484edb79cac87fa8112c0f1619a77c6f9eafeef06baa",
+    "typed_rank_generator.py": "6f407641fe2fb2108a8ee7e3dc4abb977dd82281f7dd0ac212a798e4fef734ed"
+  }
+}

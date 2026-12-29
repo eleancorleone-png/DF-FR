@@ -1,0 +1,430 @@
+{
+  "counts": {
+    "distinct_economic_mechanisms": "NOT_ESTABLISHED",
+    "new_behavior_count": "UNKNOWN",
+    "not_in_prior_32_ast_ids": 10,
+    "not_in_prior_union_of_generation_and_pool": 9,
+    "prior_exact_ast_ids": 2,
+    "prior_retained_pool_exact_ids": 3,
+    "valid_structures": 12
+  },
+  "grammar": "M12_S0_TYPED_BOOL_V1",
+  "limitations": [
+    "No score, no behavior dedup run, no actual market, no financial evidence, no formal qualification",
+    "AST identity is structural, not equivalent to economic mechanism, account identity, or source binding",
+    "Sign-based price grammar cannot claim Supertrend, Chan theory, or independent financial-information coverage"
+  ],
+  "previous_reference": {
+    "accepted_ast_count": 32,
+    "commit": "93bfbe110c8f6973c1e80be435d845728a0d2686",
+    "retained_behavior_representatives": 17,
+    "summary_sha256": "e28d8a8ae8aa7ce13e3820d5bf23d48af8729e101f717af5292bf468d9c2bc00"
+  },
+  "risk_input_contract": {
+    "cash": 100000,
+    "guards": "per-step cash/inventory; fail closed on unknown/missing contract; no risk qualification",
+    "leverage": false,
+    "lot_unit": "0.001",
+    "max_inventory_lots": 2000,
+    "reference_only": "existing wide artificial run policy; no real deployment"
+  },
+  "rows": [
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "term",
+        "b",
+        false
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": true,
+      "label": "cash",
+      "mechanism_label": "static cash reference",
+      "native_candidate_id": "10c2cf1f89ce7969d3fa2593284f8e5099670307d3f871dad81a339afa97c421",
+      "nodes": 1,
+      "old_generation_attempt": 19,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "term",
+        "b",
+        true
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": true,
+      "label": "long",
+      "mechanism_label": "static long target reference",
+      "native_candidate_id": "04ec59254076f56f4f519238a82768fc213afcb8e14a112dd0a36cea7213aca0",
+      "nodes": 1,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "gt",
+        [
+          "term",
+          "n",
+          "body"
+        ],
+        [
+          "term",
+          "n",
+          "0"
+        ]
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": false,
+      "label": "body_up",
+      "mechanism_label": "positive signed price difference",
+      "native_candidate_id": "2bf8234a8e0283e893e025bad800bb90610c3c30a6601accef01bad9ce6cc1dc",
+      "nodes": 3,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "lt",
+        [
+          "term",
+          "n",
+          "body"
+        ],
+        [
+          "term",
+          "n",
+          "0"
+        ]
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": false,
+      "label": "body_down",
+      "mechanism_label": "negative signed price difference",
+      "native_candidate_id": "5bb4513752ec6076abe1b69bb25683e38f8b91f0a2d05d8b47c51b92f1bb43ec",
+      "nodes": 3,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "gt",
+        [
+          "term",
+          "n",
+          "delta1"
+        ],
+        [
+          "term",
+          "n",
+          "0"
+        ]
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": false,
+      "label": "delta1_up",
+      "mechanism_label": "positive signed price difference",
+      "native_candidate_id": "756bd0883ea64a7fb64dfdb34ca8f68e4f9ec6d989ee7768dfbe2e1465e5e3fe",
+      "nodes": 3,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "lt",
+        [
+          "term",
+          "n",
+          "delta1"
+        ],
+        [
+          "term",
+          "n",
+          "0"
+        ]
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": false,
+      "label": "delta1_down",
+      "mechanism_label": "negative signed price difference",
+      "native_candidate_id": "a7b09da336930d2a895b4f7bb34743295851d0bcbefceda80fc8c131b0f768e0",
+      "nodes": 3,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "gt",
+        [
+          "term",
+          "n",
+          "delta5"
+        ],
+        [
+          "term",
+          "n",
+          "0"
+        ]
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": false,
+      "label": "delta5_up",
+      "mechanism_label": "positive signed price difference",
+      "native_candidate_id": "3a4e47d9bcbcf5b855343d4bfc4659dda8ccf1be48c937be070f46f55e2f56aa",
+      "nodes": 3,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "lt",
+        [
+          "term",
+          "n",
+          "delta5"
+        ],
+        [
+          "term",
+          "n",
+          "0"
+        ]
+      ],
+      "condition_component_ids": [],
+      "condition_component_labels": [],
+      "in_prior_retained_pool": true,
+      "label": "delta5_down",
+      "mechanism_label": "negative signed price difference",
+      "native_candidate_id": "95db49902f7c162ba70ff8c72c9b47e63d574ff5352da4079a43bccadd65e160",
+      "nodes": 3,
+      "old_generation_attempt": 5,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "and",
+        [
+          "gt",
+          [
+            "term",
+            "n",
+            "delta1"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ],
+        [
+          "gt",
+          [
+            "term",
+            "n",
+            "delta5"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ]
+      ],
+      "condition_component_ids": [
+        "756bd0883ea64a7fb64dfdb34ca8f68e4f9ec6d989ee7768dfbe2e1465e5e3fe",
+        "3a4e47d9bcbcf5b855343d4bfc4659dda8ccf1be48c937be070f46f55e2f56aa"
+      ],
+      "condition_component_labels": [
+        "delta1_up",
+        "delta5_up"
+      ],
+      "in_prior_retained_pool": false,
+      "label": "delta1_up__delta5_up",
+      "mechanism_label": "cross-horizon sign agreement",
+      "native_candidate_id": "765c0909cc338c736ed2007f22f9c3863c284fdbad554263cdbf880a161080f4",
+      "nodes": 7,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "and",
+        [
+          "lt",
+          [
+            "term",
+            "n",
+            "delta1"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ],
+        [
+          "gt",
+          [
+            "term",
+            "n",
+            "delta5"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ]
+      ],
+      "condition_component_ids": [
+        "a7b09da336930d2a895b4f7bb34743295851d0bcbefceda80fc8c131b0f768e0",
+        "3a4e47d9bcbcf5b855343d4bfc4659dda8ccf1be48c937be070f46f55e2f56aa"
+      ],
+      "condition_component_labels": [
+        "delta1_down",
+        "delta5_up"
+      ],
+      "in_prior_retained_pool": false,
+      "label": "delta1_down__delta5_up",
+      "mechanism_label": "cross-horizon sign disagreement",
+      "native_candidate_id": "79f81ffd1d6c4c57b582cff6c2f52b9cb8ed4ae204248c735419c4e9c6c29a6d",
+      "nodes": 7,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "and",
+        [
+          "lt",
+          [
+            "term",
+            "n",
+            "delta1"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ],
+        [
+          "lt",
+          [
+            "term",
+            "n",
+            "delta5"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ]
+      ],
+      "condition_component_ids": [
+        "a7b09da336930d2a895b4f7bb34743295851d0bcbefceda80fc8c131b0f768e0",
+        "95db49902f7c162ba70ff8c72c9b47e63d574ff5352da4079a43bccadd65e160"
+      ],
+      "condition_component_labels": [
+        "delta1_down",
+        "delta5_down"
+      ],
+      "in_prior_retained_pool": false,
+      "label": "delta1_down__delta5_down",
+      "mechanism_label": "cross-horizon sign agreement",
+      "native_candidate_id": "80641a1793ba5c809627f92224a551f8ec29db88504b71f07834639cc85ee476",
+      "nodes": 7,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    },
+    {
+      "ancestry_semantics": "CONSTRUCTED_COMPONENT_REFERENCE_NOT_EVOLUTION_EVENT",
+      "ast": [
+        "and",
+        [
+          "gt",
+          [
+            "term",
+            "n",
+            "delta1"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ],
+        [
+          "lt",
+          [
+            "term",
+            "n",
+            "delta5"
+          ],
+          [
+            "term",
+            "n",
+            "0"
+          ]
+        ]
+      ],
+      "condition_component_ids": [
+        "756bd0883ea64a7fb64dfdb34ca8f68e4f9ec6d989ee7768dfbe2e1465e5e3fe",
+        "95db49902f7c162ba70ff8c72c9b47e63d574ff5352da4079a43bccadd65e160"
+      ],
+      "condition_component_labels": [
+        "delta1_up",
+        "delta5_down"
+      ],
+      "in_prior_retained_pool": false,
+      "label": "delta1_up__delta5_down",
+      "mechanism_label": "cross-horizon sign disagreement",
+      "native_candidate_id": "66c547c2f405e711de0f8647e76c3540d4927399d5c6a8c598ee57691aad027d",
+      "nodes": 7,
+      "old_generation_attempt": null,
+      "qualification": "NOT_EVALUATED",
+      "research_status": "VALID_AST_ONLY_NOT_SCORED"
+    }
+  ],
+  "schema": "df-fr/research-fixed-typed-structure-seeds/v0.1",
+  "scope": "RESEARCH_ONLY_NO_MARKET_NO_ECONOMICS",
+  "signal": {
+    "body": "close_i-open_i",
+    "decision": "after complete bar i; earliest admissible future execution quote strictly subsequent; old synthetic fixture uses next bar close",
+    "decision_ms": 60000,
+    "delta1": "close_i-close_(i-1)",
+    "delta5": "close_i-close_(i-5)",
+    "false": "flat target intent; not short",
+    "price_units": "integer synthetic cents in existing fixture; not source binding",
+    "true": "long target intent",
+    "warmup_bars": 5
+  }
+}
