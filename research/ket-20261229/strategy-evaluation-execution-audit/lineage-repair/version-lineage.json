@@ -1,0 +1,130 @@
+{
+  "schema": "DF_FR_VERSION_CONSUMPTION_LINEAGE_AUDIT_V1",
+  "status": "OBSERVED_VERSION_INTEGRATION_GAP_SCOPED",
+  "main": {
+    "fixed_commit": "5d9df56e69c2dcc031d7d6934dbef1d63432e006",
+    "pyproject_blob": "4a9cca33e8a93fa1562ee49728983b922f5e6f8b",
+    "version": "0.5.1",
+    "runtime_dir_entries": 23,
+    "missing": [
+      "typed_rank_contract.py",
+      "catalog_feedback_family.py",
+      "research_projection.py",
+      "source_bound_portfolio.py"
+    ],
+    "scope": "Actual repository main source, not direct deployed version evidence"
+  },
+  "post4": {
+    "fixed_commit": "dabd71913d67a68bdb6feb004c642c5002a32ee5",
+    "report_commit": "6f747799f29e8098e54db928a88a7e001661ac1f",
+    "patch_blob": "ef767103e188db8441b9abd7944e924a7329ee80",
+    "actual_blob": "760cd760a33cf3f1464625c1c2581d0f195259e7",
+    "version": "0.5.14.post4",
+    "research_projection_sha256": "c669ce5a41eb514e4d2be1153c1fa77e7cbcf3b1fcd6dba6cd685969a38ddc3d",
+    "projection_sha256": "9aba95e8c7956a2bdda2339d8166835a96a81ae07aa9dfbfb714b9e004b76b0b",
+    "wheel_sha256": "32a6bab9611c284cbbd7e23a470709eb6f2b3e3dad6ce990e5164e8b78798963",
+    "wheel_bytes": 169733,
+    "actual_prior_test": "Isolated historical install; 58 package/62 RECORD; 2 PENDING, 0 receipt, 0 claim; old immutable public receipt read-side only; no new score or deployed update.",
+    "current_local_path": "UNKNOWN: public test uses env vars; no guessed path or broad search."
+  },
+  "actual_lineage": [
+    {
+      "version": "post1",
+      "scope": "isolated_installed",
+      "research_projection_sha256": "b07e01c4bb8abdf733f0e5c30ae3601a3c9a51f1c2ca7743321e30242d8d7d5a",
+      "projection_sha256": "0d21704d9a3c664673ca7c4ac11671a59e69ba8aa10a6b9039a3a091b293c825",
+      "actual_ast_typed_prepare_funnel_present": false
+    },
+    {
+      "version": "post2",
+      "scope": "isolated_installed",
+      "research_projection_sha256": "08bc72818c5a2e6096761f197dde10d7b4830f78266a5ba38ab75dd767565792",
+      "projection_sha256": "0d21704d9a3c664673ca7c4ac11671a59e69ba8aa10a6b9039a3a091b293c825",
+      "actual_ast_typed_prepare_funnel_present": false
+    },
+    {
+      "version": "post3",
+      "scope": "isolated_installed",
+      "research_projection_sha256": "08bc72818c5a2e6096761f197dde10d7b4830f78266a5ba38ab75dd767565792",
+      "projection_sha256": "1dec1c6938e008b8e57adba661402f569741b65de53c41cc06eface6cc66efb8",
+      "actual_ast_typed_prepare_funnel_present": false
+    },
+    {
+      "version": "KET01",
+      "scope": "isolated_source_only",
+      "research_projection_sha256": "464ac76854fcdda9502c5be3d51c57e475f06573a0051373db5877dc60b7f706",
+      "projection_sha256": "f99bba6472352a858521a655a84756c2c832e8fcfe91cf15ce300f30e38f69ed",
+      "actual_ast_typed_prepare_funnel_present": false
+    },
+    {
+      "version": "sourcebound2",
+      "scope": "isolated_source_only",
+      "research_projection_sha256": "1cf0bbd429e320cc9b3753a188e6353066a78009a89504918d81793f39b7170b",
+      "projection_sha256": "aea4f21c3baf8e9099f838a594049df20d64fab742f89fdf6fa8e68e94336da5",
+      "actual_ast_typed_prepare_funnel_present": false
+    },
+    {
+      "version": "sourcebound2.pair1",
+      "scope": "isolated_source_only",
+      "research_projection_sha256": "1cf0bbd429e320cc9b3753a188e6353066a78009a89504918d81793f39b7170b",
+      "projection_sha256": "aea4f21c3baf8e9099f838a594049df20d64fab742f89fdf6fa8e68e94336da5",
+      "actual_ast_typed_prepare_funnel_present": false
+    }
+  ],
+  "core_hashes_same_all_five_and_pair1_representative": {
+    "typed_rank_contract": "8e3400b1da165da973e1484edb79cac87fa8112c0f1619a77c6f9eafeef06baa",
+    "catalog_feedback_family": "ddc2212917956f2501bc58a37cfb427f297eb66257939fd70b459919c46114bd",
+    "ura_reference": {
+      "post1_post2_post3": "57a94a3d591f1211a4fa29344bcc2257735adc7213bf10e206cf923aeae38be4",
+      "KET01_sourcebound2_pair1": "979bcceb418a9dd16e23ec1dff3df59214b5b15715d9f67e8ee3a4602395adb3"
+    }
+  },
+  "sourcebound2_manifest": {
+    "sha256": "3ae294cc9bd5d7b973273df9b153af20eb66ba1036b605ab62e7f9ba2ea4a1ee",
+    "verified": 74,
+    "expected": 74,
+    "module_sha256": "7e31b662af4d5fbeedfbee973f8a88f963eee6277b12bab944861a386035dd2d"
+  },
+  "pair1_manifest": {
+    "sha256": "2fae04e18b33b792c11f0dde46b2c7309309d653ea2f182c4b0b3d831efc52bb",
+    "verified": 74,
+    "expected": 74,
+    "module_sha256": "b5d01d2d572d49772a68f96d271666f5f42a59ee889b1a8f1992f3e8287edc57"
+  },
+  "dependency_actual": {
+    "post3_static_shape_probe": "contract.parse(typed_rank_contract.freeze_prepare('1'*64)); typed_rank_contract.dependency(spec)",
+    "actual_exit": 0,
+    "actual_result": "numpy:NOT_INSTALLED",
+    "tasks_submitted": 0,
+    "worker_claims": 0,
+    "research_scores": 0,
+    "meaning": "Shape-only spec, no scientific capture or execution. Typed prepare requires CP312 and NumPy2.3.5+DEAP1.4.3; native child requires CP313 and Nautilus2.0.0rc11. Post3 CP312 candidate has neither; unknown other dedicated environment."
+  },
+  "feedback": {
+    "source_asset": "URA-X06-SR02-TRANSFER-20261227-1",
+    "original_scope": "synthetic known-world, no market",
+    "historical_parent_commit": "4b4443ec96b3631dd73d91b1bd3f8bf32e18fe4a",
+    "parent_blob": "8108250acfe4436c1f92c264cddeef649d037ebe",
+    "parent": {
+      "proposal_slots": 72,
+      "score_calls": 36,
+      "mature_events": 6,
+      "missing": 2,
+      "immature": 4
+    },
+    "historical_child_commit": "b995c7c0abbbdad428fe683cc77d4eaab38bb511",
+    "child_blob": "a3a386d7d9d8a271a5708e83d57f68497faee1b8",
+    "child": {
+      "score_calls": 12,
+      "candidate_rows": 864,
+      "old_reapplied": 0
+    },
+    "current_source": "CatalogSpec extends ExperimentSpec; non-fixture feedback worker dependency is numpy==2.3.5. Modules present across checked versions but not installed dependency in known current venv. No evidence current fixed Faber sourcebound profile consumes this feedback."
+  },
+  "minimal_next": "Reuse exact post4 read-side patch semantics against consolidated pair1 while preserving source-bound additions; no rank/eligibility change, no re-run old score. Validate import, exact stored receipt read-side + source-map, package/install in isolated candidate only if sane and requested. Later activate a genuinely new task with verified compatible dependency and qualified data, not a forced rerun. Formal main/production update and stage qualifications separate approvals.",
+  "limitations": [
+    "All file hashes local authorized project only; no private market rows, unrelated process parameters, or source changes.",
+    "Actual post4 historical isolated install did not change rank/qualification. Current post4 directory unresolved; cannot claim deletion or no other installation.",
+    "No proof that every researcher correction was omitted; this is one concretely traced integration gap and dependency case."
+  ]
+}

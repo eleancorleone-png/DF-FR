@@ -1,0 +1,125 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1"
++version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1"
++__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1"
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -90,6 +90,10 @@
+         ebr05_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_EXPOSED_EBR05_REFERENCE_STATE_RESEARCH_ONLY'").fetchone()[0]
+         donor_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-reference-donor-selection-spec/v0.1'").fetchone()[0]
+         donor_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_EXPOSED_REFERENCE_DONOR_SELECTION_RESEARCH_ONLY'").fetchone()[0]
++        typed_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema') IN ('df-fr/typed-pressure-rank-prepare-spec/v0.1','df-fr/typed-pressure-rank-native-child-spec/v0.1')").fetchone()[0]
++        typed_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_SYNTHETIC_PRESSURE_RANK_EXPLORATORY_ONLY'").fetchone()[0]
++        typed_batch_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema') IN ('df-fr/typed-pressure-rank-batch-prepare-spec/v0.2','df-fr/typed-pressure-rank-batch-child-spec/v0.2')").fetchone()[0]
++        typed_batch_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SEALED_SYNTHETIC_PRESSURE_RANK_16_SLOT_RESEARCH_ONLY'").fetchone()[0]
+         evidence_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-research-evidence-spec/v0.1'").fetchone()[0]
+         evidence_checks=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='FIXED_RESEARCH_EVIDENCE_CHECK_ONLY'").fetchone()[0]
+         virtual_controls=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_VIRTUAL_CONTROL'").fetchone()[0]
+@@ -206,8 +210,16 @@
+         domains["overview"][2]["label"]="已提交任务结果"
+         domains["controls"][0]["label"]="已领取任务"
+         domains["research"].append(row("source-bound-full-risk-receipts","历史组合工程迁移凭证",source_bound_receipts,"tasks","项"))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks))>1:
++    if typed_tasks:
++        scope += "_PLUS_FIXED_SYNTHETIC_TYPED_PRESSURE_RANK"
++        domains["overview"][0]["value"]="FIXED_SYNTHETIC_PRESSURE_RANK_EXPLORATORY_ONLY"
++        domains["research"].append(row("typed-pressure-rank-receipts","固定合成候选筛选凭证",typed_receipts,"tasks","项"))
++    if typed_batch_tasks:
++        scope += "_PLUS_SEALED_SYNTHETIC_TYPED_PRESSURE_RANK_BATCH"
++        domains["overview"][0]["value"]="SEALED_SYNTHETIC_PRESSURE_RANK_16_SLOT_RESEARCH_ONLY"
++        domains["research"].append(row("typed-pressure-rank-batch-receipts","固定批次合成候选筛选凭证",typed_batch_receipts,"tasks","项"))
++    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks+typed_tasks+typed_batch_tasks
++    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks,typed_tasks,typed_batch_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -64,6 +64,60 @@
+ 
+ def take(result,keys):return {k:result[k] for k in keys}
+ 
++def typed_prepare_funnel(spec,result):
++    """Evidence already stored in a verified preparation receipt; no evaluation."""
++    if spec.role!="prepare":
++        return {"status":"PARENT_FUNNEL_SEPARATE","parent":spec.parent}
++    if result.get("status")!="PREPARED_SYNTHETIC_RANK_ONLY":
++        return {"status":"HOLD_OR_INCOMPLETE_NO_FUNNEL","qualification":"NOT_EVALUATED"}
++    try:
++        from collections import Counter
++        gen=result["generation"]["attempts"];out=result["outcomes"]
++        if len(gen)!=48 or len(out)!=48:raise ValueError("ATTEMPT_COUNT")
++        rows=[];seen={};accepted=set();scored=set()
++        for i,(a,o) in enumerate(zip(gen,out),1):
++            if a["attempt"]!=i or o["attempt"]!=i or a["outcome"]!=o["generation_outcome"]:raise ValueError("ATTEMPT_BINDING")
++            row={"attempt":i,"generation_outcome":a["outcome"],"disposition":o["status"]}
++            if a["outcome"]=="ACCEPTED":
++                cid=a["id"];key=o["behavior_sha256"]
++                if cid!=o["id"] or cid in accepted or len(cid)!=64 or len(key)!=64:raise ValueError("ACCEPTED_BINDING")
++                accepted.add(cid);rep=seen.get(key)
++                if rep is not None:
++                    if o["status"]!="BEHAVIOR_DUPLICATE" or o["representative"]!=rep:raise ValueError("REPRESENTATIVE_BINDING")
++                else:
++                    if o["status"] not in ("NON_DYNAMIC","SCORED"):raise ValueError("DISPOSITION")
++                    rep=cid;seen[key]=cid
++                row.update(candidate_id=cid,behavior_group_sha256=key,representative_id=rep,metric_status="NOT_SCORED")
++                if o["status"]=="SCORED":
++                    rank=o["ranking"];metrics=o["metrics"]
++                    if type(rank["eligible"]) is not bool or set(metrics)!={"dev-reversal","dev-alternating","calibration-repeated-jump"}:raise ValueError("METRIC_SHAPE")
++                    row["metric_status"]="STORED_RECEIPT_ONLY"
++                    row["ranking"]={k:rank[k] for k in ("D","P","eligible")}
++                    row["marked_net_risk"]={k:{"return_exact":v["return_exact"],"drawdown_exact":v["drawdown_exact"],"ledger_sha256":v["ledger_sha256"]} for k,v in metrics.items()}
++                    if rank["eligible"]:scored.add(cid)
++            elif a["outcome"]=="DUPLICATE":
++                if o["status"]!="GENERATION_DUPLICATE" or a["id"] not in accepted:raise ValueError("STRUCTURAL_DUPLICATE_BINDING")
++                row.update(candidate_id=a["id"],metric_status="NOT_SCORED")
++            elif a["outcome"]=="REJECTED":
++                if o["status"]!="GENERATION_REJECTED":raise ValueError("REJECTION_BINDING")
++                row["metric_status"]="NOT_SCORED"
++            else:raise ValueError("GENERATION_OUTCOME")
++            rows.append(row)
++        nom=result["nominations"]
++        if set(nom)!={"D","P"} or any(v is not None and v not in scored for v in nom.values()):raise ValueError("NOMINATION_BINDING")
++        return {"status":"OBSERVED_VERIFIED_PREPARE_RECEIPT_ONLY","slot":getattr(spec,"slot",None),"attempts":48,
++                "disposition_counts":dict(Counter(x["disposition"] for x in rows)),"structurally_accepted":len(accepted),
++                "behavior_groups":len(seen),"eligible_research_only":len(scored),"nominations":nom,
++                "rows":rows,"qualification":"NOT_EVALUATED","metric_source":"STORED_RECEIPT_NO_RECOMPUTE"}
++    except (ValueError,KeyError,TypeError,AttributeError) as exc:
++        return {"status":"HOLD_FUNNEL_SHAPE","reason":str(exc),"qualification":"NOT_EVALUATED"}
++
++def typed_readside(spec,result):
++    funnel=typed_prepare_funnel(spec,result)
++    from .ket05_projection import typed_label_coverage
++    coverage=typed_label_coverage(funnel,result) if spec.role=="prepare" else {"status":"PARENT_FUNNEL_SEPARATE","parent":spec.parent,"qualification":"NOT_EVALUATED"}
++    return {"funnel":funnel,"independent_fast_label_coverage":coverage}
++
+ def summary(spec,receipt):
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
+@@ -87,10 +141,10 @@
+                 "decision_eligible":False,"real_orders":0}
+     from .typed_rank_batch_contract import BatchRankSpec
+     if isinstance(spec,BatchRankSpec):
+-        return {"status":r["status"],"slot":spec.slot,"nominations":r.get("nominations",spec.nominations),"case_count":len(r.get("cases",r.get("panel",[]))),"attempts":len(r.get("outcomes",[])),"real_orders":0}
++        return {"status":r["status"],"slot":spec.slot,"nominations":r.get("nominations",spec.nominations),"case_count":len(r.get("cases",r.get("panel",[]))),"attempts":len(r.get("outcomes",[])),"real_orders":0,**typed_readside(spec,r)}
+     from .typed_rank_contract import TypedRankSpec
+     if isinstance(spec,TypedRankSpec):
+-        return {"status":r["status"],"nominations":r.get("nominations",spec.nominations),"case_count":len(r.get("cases",r.get("panel",[]))),"attempts":len(r.get("outcomes",[])),"real_orders":0}
++        return {"status":r["status"],"nominations":r.get("nominations",spec.nominations),"case_count":len(r.get("cases",r.get("panel",[]))),"attempts":len(r.get("outcomes",[])),"real_orders":0,**typed_readside(spec,r)}
+     if isinstance(spec,CatalogSpec):
+         if spec.captured_profile()["family"]==FEEDBACK_CHILD_FAMILY:
+             return {"status":"ENGINEERING_MATURE_FEEDBACK_CHILD_ONLY",**take(r,("seed","resource_counters","scientific_result","financial_inference","clock_scope","parent","state_fingerprint_sha256"))}
