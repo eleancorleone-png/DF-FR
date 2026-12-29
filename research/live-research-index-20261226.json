@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T09:52:40Z",
+  "updated_utc": "2026-12-29T09:59:11.154Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -830,6 +830,12 @@
       "ref": "1bea56f75ae887a458f6f59b9eb883dbf85108d4",
       "path": "research/fkd-20261229/openap-runtime-entry-host-hold-20261229.md",
       "scope": "Prior contract/worker reused; current source-specific actual run HOLD because original host disconnected, not claimed executed."
+    },
+    {
+      "name": "FKD OpenAP unified R5 entry actual isolated execution",
+      "ref": "16611060b82a0e205a9426359fce5b855fd46efd",
+      "path": "research/fkd-20261229/openap-r5-runtime-entry/RESULT.md",
+      "scope": "Resolves prior original host HOLD for this slice only. Two committed Worker tasks, 42 fee evaluations, 252 steps, restoration/7-domain readback, 1268 independent checks. Exposed historical engineering, external URA232 reference vs installed URA220; no qualification or native latest knowledge claim."
     }
   ],
   "active": [
