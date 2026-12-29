@@ -793,6 +793,13 @@
       "evidence_file": "experiments/fkd-openap-high52-quintiles-20261229/evidence-delta.json",
       "evidence_sha256": "5263daa8bed39edbb2b5342009192b9fe6520c7978cac8d7ef99e02e79f9605f",
       "result_commit": "503f683b460d7f91ec221433e1251a554c17e520"
+    },
+    {
+      "asset_file": "experiments/fkd-openap-total-residual-vol-20261229/asset-delta.jsonl",
+      "asset_sha256": "39bc49b0017e57084fa3255ccb5e026dfbec1931fa6487d20b3fedcbfda703b3",
+      "evidence_file": "experiments/fkd-openap-total-residual-vol-20261229/evidence-delta.json",
+      "evidence_sha256": "bd3daeaac7fef1a7427d285a3c78687f6c24ee32f71270f86ba023e9fbc59934",
+      "result_commit": "6eb169806234a0109c12cb97b92cb5c9515229b9"
     }
   ],
   "limits": [
