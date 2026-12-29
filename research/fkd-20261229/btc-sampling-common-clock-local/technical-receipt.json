@@ -1,0 +1,66 @@
+{
+  "schema": "DF-FR.FKD.BTC_COMMON_4H_CLOCK_LOCAL.TECHNICAL.v1",
+  "prelock": "ae9fc3c379d1c5b988ceafde5b6af67a490bd451",
+  "protocol_sha256": "c43daa5af546000d6b5cd7f21fed8e7e1f9144deeb63f6359b3a14cac2e49168",
+  "code_sha256": "63d6ee1576c6c6efc517ad3e3a9b84ea379f0b4bcaecf8b957689a0c022682ec",
+  "independent_source_technical_receipt": "c7d513cc2dd08a33895f4d60d82fc5543d81c871",
+  "new_artificial_controls": {
+    "pass": 9,
+    "market_reads": 0
+  },
+  "development": {
+    "status": "LOCAL_COMPLETE_PRIVATE_ONLY",
+    "actual_runs": 1,
+    "valid_hour_count": 7331,
+    "complete_4h_count": 1828,
+    "invalid_close_rows_excluded": 2,
+    "technical": {
+      "arms": 7,
+      "common_intervals": 1674,
+      "fee_points": 4,
+      "missing_or_incomplete_buckets": 8,
+      "segments": 7,
+      "segments_scored": 5
+    },
+    "economic_values_exported": 0
+  },
+  "observation": {
+    "status": "LOCAL_COMPLETE_PRIVATE_ONLY",
+    "actual_runs": 1,
+    "valid_hour_count": 17503,
+    "complete_4h_count": 4370,
+    "invalid_close_rows_excluded": 4,
+    "technical": {
+      "arms": 7,
+      "common_intervals": 4186,
+      "fee_points": 4,
+      "missing_or_incomplete_buckets": 10,
+      "segments": 8,
+      "segments_scored": 8
+    },
+    "development_technical_receipt_bound_locally": true,
+    "economic_values_exported": 0
+  },
+  "scope": {
+    "common_intervals_total": 5860,
+    "complete_four_hour_buckets_total": 6198,
+    "valid_hours_total": 24834,
+    "incomplete_buckets_total": 18,
+    "isolated_jan_not_loaded": true,
+    "missing_feb_not_retried": true
+  },
+  "boundaries": {
+    "economic_values_exported": 0,
+    "derivative_hashes_exported": 0,
+    "raw_rows_exported": 0,
+    "market_GETs": 0,
+    "private_report_model_reads": 0,
+    "parameter_tuning_from_results": false,
+    "frozen_reads": 0,
+    "real_orders": 0,
+    "formal_qualification": "NOT_EVALUATED",
+    "economic_effect": "NOT_REPORTED_PRIVATE_OWNER_READ_ONLY",
+    "deployment": false
+  },
+  "attribution": "Binance Vision official Spot BTCUSDT 1h; Dataset Terms v1.1 and CC BY-NC-SA 4.0; reconstructed four-hour bars; local personal non-commercial descriptive research."
+}
