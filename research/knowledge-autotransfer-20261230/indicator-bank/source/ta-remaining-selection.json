@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "scope": "24 remaining pinned upstream ta class definitions after initial 16 candidate classes; no actual execution, new financial evidence, formal qualification, or new provider install. Selected descriptors are metadata HOLD, not necessarily future deployment priority; re-use algebra rather than inflate independent economic mechanisms.",
+  "count": {
+    "source_classes": 40,
+    "first_candidate_classes": 16,
+    "remaining": 24,
+    "selected": 6,
+    "deferred": 18
+  },
+  "rows": [
+    {
+      "class_name": "WMAIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Linear weighted close average can be synthesized from common rolling primitives; similar smoothing family to SMA/EMA. Not additional mechanism.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "TRIXIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Triple EWM percentage difference; nested EWM and shift fill uses whole-series mean, fillna=False and correct warmup can mask initial artificial mean. Need prefix verification if used, not assume leak or valid.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "MassIndex",
+      "decision": "SELECT_HOLD",
+      "reason": "Range expansion EWM ratio; independently distinct from absolute volatility level and direction.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "IchimokuIndicator",
+      "decision": "DEFER_CAUSAL_CONTRACT",
+      "reason": "Conversion/base trailing ranges overlap Donchian. visual=True shifts spans with full-sample mean pad; spanB uses min_periods=0. Use visual=False plus full warmup in separately named reviewed output only if demanded.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "KSTIndicator",
+      "decision": "DEFER_CAUSAL_CONTRACT",
+      "reason": "Multi-window smoothed ROC overlap existing ROC; initial lag fill is full-sample mean and signal rolling min_periods=0. Mask complete lag/rolling and signal support, validate prefix before use.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "DPOIndicator",
+      "decision": "DEFER_CAUSAL_CONTRACT",
+      "reason": "Source uses positive shift and mean pad; unlike separate pandas-ta centered version, ta formula at default fillna=False mature prefix may be safe, but need mask n and lag; avoid retrospective chart alignment.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "VortexIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Cross-range movement / true range overlaps directional movement; first close shift padded whole mean, numerator requires previous bar so mature window may exclude pad; confirm prefix and denominator before use.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "PSARIndicator",
+      "decision": "DEFER_SOURCE_DEFECT",
+      "reason": "Recursive state distinct but source down flag wrong series reference and mixed label/position assignment. Up/down trend transition semantics need independent review; no auto fix or runtime claim.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "STCIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "MACD followed by dual stochastic/EMA; composed existing mechanism, additional degenerate denominators.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/trend.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+      }
+    },
+    {
+      "class_name": "TSIIndicator",
+      "decision": "SELECT_HOLD",
+      "reason": "Signed double-smoothed return divided by smoothed absolute movement; overlaps RSI but different smoothing/normalization; selected as compareable feature.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "UltimateOscillator",
+      "decision": "SELECT_HOLD",
+      "reason": "Multiple complete horizons of close pressure/trailing true range; not actual signed trade flow.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "KAMAIndicator",
+      "decision": "DEFER_CAUSAL_CONTRACT",
+      "reason": "np.roll wraps first windows; fillna=False initial finite smoothing only sets current close (does not apply wrapped alpha), then mature recursion. Prefix and minimum length/zero denominator need validation, not claim source unconditionally leaks.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "AwesomeOscillatorIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Fast−slow trailing SMA of median price, easy shared composition; overlapping trend family.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "WilliamsRIndicator",
+      "decision": "DEFER_EQUIVALENCE",
+      "reason": "Exact Williams%R = Stochastic%K−100 for same complete window and nonzero range; no independent search budget if identical ranking after affine shift.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "StochRSIIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Existing RSI then trailing min/max and SMA; analogous composition, only use if unique behavior.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "PercentagePriceOscillator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "EMA difference normalized by slow EMA, MACD-like; future crossasset normalized representation could reuse bank algebra.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "PercentageVolumeOscillator",
+      "decision": "SELECT_HOLD",
+      "reason": "Volume growth relative EWM, absent existing signed/price-volume state.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/momentum.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+      }
+    },
+    {
+      "class_name": "KeltnerChannel",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Original typical-price channel or EMA±ATR alternative already expressed by shared operators; original bands use min_periods=0 and binary comparisons convert unknown to zero; mask.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/volatility.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "3bbf57e1e6cfde105f2c159e29c0e1819c149d9c"
+      }
+    },
+    {
+      "class_name": "UlcerIndex",
+      "decision": "SELECT_HOLD",
+      "reason": "Path drawdown severity vs moving peak, not variance; preserve partial trailing peak source behavior.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/volatility.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "3bbf57e1e6cfde105f2c159e29c0e1819c149d9c"
+      }
+    },
+    {
+      "class_name": "AccDistIndexIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Close location value times volume running sum, same per-bar numerator as CMF; source zero-range CLV zero also missing risk; cumulative anchor definition needed.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/volume.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41"
+      }
+    },
+    {
+      "class_name": "ForceIndexIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "EMA of price difference*volume, price-unit dependent; simple common algebra (not observed order flow).",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/volume.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41"
+      }
+    },
+    {
+      "class_name": "EaseOfMovementIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Change in midpoint*range/volume *1e8; zero-volume invalid, unit-dependent scaling. Could construct if economic reason emerges.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/volume.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41"
+      }
+    },
+    {
+      "class_name": "VolumePriceTrendIndicator",
+      "decision": "DEFER_REDUNDANCY",
+      "reason": "Cumulative percentage close-return * observed volume; overlaps OBV family and depends on anchor, precheck finite to avoid pct_change fill.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/volume.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41"
+      }
+    },
+    {
+      "class_name": "NegativeVolumeIndexIndicator",
+      "decision": "SELECT_HOLD",
+      "reason": "Conditional recursive index only updates on volume decrease; strict tie behavior and fixed index 1000 origin.",
+      "source": {
+        "repository": "bukosabino/ta",
+        "path": "ta/volume.py",
+        "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+        "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41"
+      }
+    }
+  ]
+}

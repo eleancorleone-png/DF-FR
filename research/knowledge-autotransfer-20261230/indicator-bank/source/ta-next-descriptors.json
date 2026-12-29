@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "ta011_ulcer_index_local_peak",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/volatility.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "3bbf57e1e6cfde105f2c159e29c0e1819c149d9c"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/utils.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "close",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ulcer",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {
+        "window": {
+          "min": 2,
+          "max": 200,
+          "default": 14,
+          "mutable": true
+        }
+      },
+      "dependencies": [],
+      "conditions": [
+        "Fixed bukosabino/ta 0.11.0 source; one ordered complete equal-duration closed-bar series from declared venue/instrument/price units; no cross-series contamination; fillna=False, no bfill; finite input, explicit gap invalidation and contiguous reseed; computed only after actual receipt of complete bar; output is a feature, not a target or order.",
+        "For t, peak_t=max(close[max(0,t−n+1):t+1]), r_t=100(close_t−peak_t)/peak_t; UI_t=sqrt(sum_{j=t−n+1}^t r_j²/n). Source uses min_periods=1 for each local trailing peak, full n observations for RMS. First source-valid index n−1. Price strictly positive. Full n-by-n history alternative would be a separately named variant, not source parity."
+      ],
+      "evidence": [
+        "UlcerIndex.ulcer_index; distinct path drawdown severity, not return variance.",
+        "Exact source read, no actual calculation claimed."
+      ],
+      "limitations": [
+        "No proven financial increment, no authorization for missing source or real execution. Finite contiguous history only.",
+        "Initial local peaks have partial history; require explicit origin and preserve exact replay. Missing bars invalidate rather than carrying extrema."
+      ],
+      "reason": "Candidate source descriptor; compilation, synthetic parity, prefix invariance and restart semantics pending A runtime evidence."
+    },
+    {
+      "id": "ta011_pvo_ewm_volume",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/momentum.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/utils.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "volume",
+          "type": "series",
+          "unit": "base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pvo",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "signal",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "histogram",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {
+        "window_fast": {
+          "min": 2,
+          "max": 50,
+          "default": 12,
+          "mutable": true
+        },
+        "window_slow": {
+          "min": 3,
+          "max": 200,
+          "default": 26,
+          "mutable": true
+        },
+        "window_sign": {
+          "min": 2,
+          "max": 50,
+          "default": 9,
+          "mutable": true
+        }
+      },
+      "dependencies": [],
+      "conditions": [
+        "Fixed bukosabino/ta 0.11.0 source; one ordered complete equal-duration closed-bar series from declared venue/instrument/price units; no cross-series contamination; fillna=False, no bfill; finite input, explicit gap invalidation and contiguous reseed; computed only after actual receipt of complete bar; output is a feature, not a target or order.",
+        "0<fast<slow, nonnegative volume in a single invariant per-bar base/quantity unit; no mixed contract, base and quote volume. EWM span n alpha=2/(n+1), adjust=False, seed first finite input, min_periods=n. PVO=100(E_fast−E_slow)/E_slow; signal=E_sign(PVO); hist=PVO−signal. First possible valid index slow−1, signal+hist slow+sign−2, zero slow EMA invalid. No synthetic missing volume fill."
+      ],
+      "evidence": [
+        "PercentageVolumeOscillator.pvo, pvo_signal, pvo_hist; volume-rate state feature distinct from signed price-volume flow.",
+        "Exact source read, no actual calculation claimed."
+      ],
+      "limitations": [
+        "No proven financial increment, no authorization for missing source or real execution. Finite contiguous history only.",
+        "Volume growth is not aggressor direction or order flow; compare dimensionless output only within declared units and scope."
+      ],
+      "reason": "Candidate source descriptor; compilation, synthetic parity, prefix invariance and restart semantics pending A runtime evidence."
+    },
+    {
+      "id": "ta011_mass_index_range_expansion",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/trend.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "553afad82eb2f3456d6601f29b7033a7cad53e89"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/utils.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "high",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "low",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {
+        "window_fast": {
+          "min": 2,
+          "max": 50,
+          "default": 9,
+          "mutable": true
+        },
+        "window_slow": {
+          "min": 2,
+          "max": 200,
+          "default": 25,
+          "mutable": true
+        }
+      },
+      "dependencies": [],
+      "conditions": [
+        "Fixed bukosabino/ta 0.11.0 source; one ordered complete equal-duration closed-bar series from declared venue/instrument/price units; no cross-series contamination; fillna=False, no bfill; finite input, explicit gap invalidation and contiguous reseed; computed only after actual receipt of complete bar; output is a feature, not a target or order.",
+        "R=H−L≥0, E1=EWM_fast(R), E2=EWM_fast(E1), alpha=2/(fast+1), adjust=False, min_periods=fast. Mass=sum over last slow valid E1/E2. First possible valid index 2(fast−1)+slow−1. Zero E2 invalid, no rounding to pretend neutral. Compare magnitude relative to fixed n, not same threshold across different slow windows."
+      ],
+      "evidence": [
+        "MassIndex.mass_index; measures range acceleration/expansion ratio, not direction.",
+        "Exact source read, no actual calculation claimed."
+      ],
+      "limitations": [
+        "No proven financial increment, no authorization for missing source or real execution. Finite contiguous history only.",
+        "No evidence that traditional numerical reversal thresholds transfer; feature only."
+      ],
+      "reason": "Candidate source descriptor; compilation, synthetic parity, prefix invariance and restart semantics pending A runtime evidence."
+    },
+    {
+      "id": "ta011_ultimate_oscillator_multiscale",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/momentum.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/utils.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "high",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "low",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "close",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ultimate",
+          "type": "series",
+          "unit": "index_0_100",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {
+        "window1": {
+          "min": 2,
+          "max": 50,
+          "default": 7,
+          "mutable": true
+        },
+        "window2": {
+          "min": 3,
+          "max": 100,
+          "default": 14,
+          "mutable": true
+        },
+        "window3": {
+          "min": 4,
+          "max": 200,
+          "default": 28,
+          "mutable": true
+        },
+        "weight1": {
+          "min": 4,
+          "max": 4,
+          "default": 4,
+          "mutable": false
+        },
+        "weight2": {
+          "min": 2,
+          "max": 2,
+          "default": 2,
+          "mutable": false
+        },
+        "weight3": {
+          "min": 1,
+          "max": 1,
+          "default": 1,
+          "mutable": false
+        }
+      },
+      "dependencies": [],
+      "conditions": [
+        "Fixed bukosabino/ta 0.11.0 source; one ordered complete equal-duration closed-bar series from declared venue/instrument/price units; no cross-series contamination; fillna=False, no bfill; finite input, explicit gap invalidation and contiguous reseed; computed only after actual receipt of complete bar; output is a feature, not a target or order.",
+        "0<n1<n2<n3, valid L≤C≤H, prior close strictly positive. BP_t=C_t−min(L_t,C_{t−1}); TR_t=max(H−L,|H−Cprev|,|L−Cprev|). Source BP first row missing (skipna=False), TR first row H−L. A_n=rolling_sum(BP,n)/rolling_sum(TR,n); UO=100(4A_n1+2A_n2+A_n3)/7. First possible valid index n3, any zero denominator invalid. Weights fixed source defaults."
+      ],
+      "evidence": [
+        "UltimateOscillator.ultimate_oscillator; multi-horizon close pressure normalized by true range (proxy only).",
+        "Exact source read, no actual calculation claimed."
+      ],
+      "limitations": [
+        "No proven financial increment, no authorization for missing source or real execution. Finite contiguous history only.",
+        "Not actual buying flow; bounded 0–100 only under valid OHLC and strictly positive denominator."
+      ],
+      "reason": "Candidate source descriptor; compilation, synthetic parity, prefix invariance and restart semantics pending A runtime evidence."
+    },
+    {
+      "id": "ta011_tsi_double_smoothed_change",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/momentum.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "69a4cda7b478459f0eda8370ba398e04d73e1110"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/utils.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "close",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tsi",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {
+        "window_slow": {
+          "min": 3,
+          "max": 200,
+          "default": 25,
+          "mutable": true
+        },
+        "window_fast": {
+          "min": 2,
+          "max": 50,
+          "default": 13,
+          "mutable": true
+        }
+      },
+      "dependencies": [],
+      "conditions": [
+        "Fixed bukosabino/ta 0.11.0 source; one ordered complete equal-duration closed-bar series from declared venue/instrument/price units; no cross-series contamination; fillna=False, no bfill; finite input, explicit gap invalidation and contiguous reseed; computed only after actual receipt of complete bar; output is a feature, not a target or order.",
+        "0<fast<slow; d=C_t−C_{t−1}, first difference missing. E_slow then E_fast with alpha=2/(n+1), adjust=False, min_periods=n, first finite seed; TSI=100 E_fast(E_slow(d))/E_fast(E_slow(|d|)). First possible valid index slow+fast−1, zero denominator invalid. Bounded −100 to 100 under valid equation; use percent not 0–100 index."
+      ],
+      "evidence": [
+        "TSIIndicator.tsi; signed momentum relative to smoothed absolute move, distinct from raw ROC and MACD price difference.",
+        "Exact source read, no actual calculation claimed."
+      ],
+      "limitations": [
+        "No proven financial increment, no authorization for missing source or real execution. Finite contiguous history only.",
+        "Overlap with RSI is material; retain as controlled candidate not new economic mechanism count."
+      ],
+      "reason": "Candidate source descriptor; compilation, synthetic parity, prefix invariance and restart semantics pending A runtime evidence."
+    },
+    {
+      "id": "ta011_negative_volume_index_1000_seed",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/volume.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "eabf4d253ca49555fbeaa480fa9345474c9edb41"
+        },
+        {
+          "repository": "bukosabino/ta",
+          "path": "ta/utils.py",
+          "ref": "a890410710a6e483c9ba08da7f3dd5089e4b9dff",
+          "blob": "9f93bab0c7a39abe12e7e3d2ea1d92de5d5849bf"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "close",
+          "type": "series",
+          "unit": "price",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "volume",
+          "type": "series",
+          "unit": "base_quantity",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nvi",
+          "type": "series",
+          "unit": "index_base_1000",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed bukosabino/ta 0.11.0 source; one ordered complete equal-duration closed-bar series from declared venue/instrument/price units; no cross-series contamination; fillna=False, no bfill; finite input, explicit gap invalidation and contiguous reseed; computed only after actual receipt of complete bar; output is a feature, not a target or order.",
+        "Positive C, nonnegative volume in invariant base-quantity unit. NVI_0=1000; if V_t<V_{t−1}, NVI_t=NVI_{t−1}(1+C_t/C_{t−1}−1)=NVI_{t−1} C_t/C_{t−1}; else NVI_t=NVI_{t−1}. Strict decrease only, equal volume unchanged. First index 0 seed, first response at 1; source uses pct_change, precheck all input finite contiguous to avoid pandas fill semantics. Reproduce state from declared epoch; reseeding changes level. No mixing instrument or unit."
+      ],
+      "evidence": [
+        "NegativeVolumeIndexIndicator.negative_volume_index; conditional cumulative return under lower observed volume, not actual price impact.",
+        "Exact source read, no actual calculation claimed."
+      ],
+      "limitations": [
+        "No proven financial increment, no authorization for missing source or real execution. Finite contiguous history only.",
+        "Level is path-dependent base-1000; cross-asset raw levels meaningless without common anchor, and no real volume or economic validity checked."
+      ],
+      "reason": "Candidate source descriptor; compilation, synthetic parity, prefix invariance and restart semantics pending A runtime evidence."
+    }
+  ]
+}

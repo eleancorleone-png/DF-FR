@@ -1,0 +1,49 @@
+{
+  "scope": "SYNTHETIC_FIXED_L1_SOURCE_ONLY",
+  "source_sha": "36d47de45483323aef4703f70a548415d394d92a28b385102b7bd6ec5b25765b",
+  "receipt_canonical_sha": "64c574f21708f6e88b05d0579642448db98532b5791b2ee1719c81b1de177eba",
+  "prior_receipt_canonical_sha": "92ecf6c75dc24460ea1846bd151ce17218f5740fbdbbc47d50614273829aac89",
+  "only_ebr05_context_path_ref_changed": true,
+  "ebr05": {
+    "blob": "10509e9e0c99cdd2db5403d5dac62c36f842eb7e",
+    "path": "research/ebr-20261228/ebr05-market-state-routing/ebr05_compute.py",
+    "ref": "e876a64773061024e777ac963b613c2c7fc0f538",
+    "sha256": "4d5a143c4e6521e50516f73cac3cf6278d131c16ce85300c26aab1b0f50adbe9",
+    "executed": false
+  },
+  "controls": {
+    "independent_exact_rule": 20,
+    "sma_decimal_semantics": 20,
+    "maturity": 20,
+    "future_suffix_invariance": 20,
+    "typed_source_identity": 20,
+    "short_warmup": 1,
+    "same_time_not_yet_known": 1,
+    "before_receipt": 1,
+    "stale_next_bar": 1,
+    "wrong_cadence": 1,
+    "bad_bar_index": 1,
+    "bad_bar_close_ms": 1,
+    "bad_bar_available_ms": 1,
+    "bad_bar_close": 3,
+    "untyped_extra_field": 1,
+    "tampered_unit": 1,
+    "tampered_value": 1,
+    "tampered_identity": 1,
+    "bool_int_spoof": 1,
+    "float_int_scope_spoof": 1,
+    "scope_not_alias": 1,
+    "tampered_pin": 1
+  },
+  "total": 119,
+  "snapshots": 20,
+  "limits": {
+    "L1": "exact selected pure assignments only; no historical or economic run; original next-open proxy not established as executable after close receipt",
+    "R3_bank": "fixed daily floating-point bank not reused as hourly Decimal source; same typed provenance/closed snapshot shape with distinct identity",
+    "match_fixture": "HOLD_FIXED_LITERAL_INPUT_ONLY",
+    "registry": "SOURCE_REVIEW_ONLY_NO_DB_OR_RUNTIME_WRITE",
+    "EBR05": "HOLD_MONTHLY_LAGGED_RETURN_CONTRACT_NOT_L1_CLOSES",
+    "market_worker_deployment": "NOT_RUN",
+    "probability_prediction": "NOT_IMPLEMENTED"
+  }
+}

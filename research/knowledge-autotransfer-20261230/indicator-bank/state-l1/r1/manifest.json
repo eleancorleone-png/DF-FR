@@ -1,0 +1,43 @@
+{
+  "scope": "SYNTHETIC_FIXED_L1_SOURCE_ONLY",
+  "source_sha": "8eefcf26f094d7f4f2c3da69dfd48889ae275102128806e2eb4e59427f795e54",
+  "receipt_canonical_sha": "92ecf6c75dc24460ea1846bd151ce17218f5740fbdbbc47d50614273829aac89",
+  "controls": {
+    "independent_exact_rule": 20,
+    "sma_decimal_semantics": 20,
+    "maturity": 20,
+    "future_suffix_invariance": 20,
+    "typed_source_identity": 20,
+    "short_warmup": 1,
+    "same_time_not_yet_known": 1,
+    "before_receipt": 1,
+    "stale_next_bar": 1,
+    "wrong_cadence": 1,
+    "bad_bar_index": 1,
+    "bad_bar_close_ms": 1,
+    "bad_bar_available_ms": 1,
+    "bad_bar_close": 3,
+    "untyped_extra_field": 1,
+    "tampered_unit": 1,
+    "tampered_value": 1,
+    "tampered_identity": 1,
+    "bool_int_spoof": 1,
+    "float_int_scope_spoof": 1,
+    "scope_not_alias": 1,
+    "tampered_pin": 1
+  },
+  "total": 119,
+  "snapshots": 20,
+  "bound_outputs": 4,
+  "exact_rule_count": 6,
+  "limits": {
+    "L1": "exact selected pure assignments only; no historical or economic run; original next-open proxy not established as executable after close receipt",
+    "R3_bank": "fixed daily floating-point bank not reused as hourly Decimal source; same typed provenance/closed snapshot shape with distinct identity",
+    "match_fixture": "HOLD_FIXED_LITERAL_INPUT_ONLY",
+    "registry": "SOURCE_REVIEW_ONLY_NO_DB_OR_RUNTIME_WRITE",
+    "EBR05": "HOLD_MONTHLY_LAGGED_RETURN_CONTRACT_NOT_L1_CLOSES",
+    "market_worker_deployment": "NOT_RUN",
+    "probability_prediction": "NOT_IMPLEMENTED"
+  },
+  "prior_control": "Initial exact-source test 116 controls; final 119 includes canonical typed spoof refusal and no scope alias; no economic or market rerun."
+}

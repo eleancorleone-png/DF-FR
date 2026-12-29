@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only minimum reuse analysis of exact existing source and prior original research, no historical rerun, market/frozen data, actual fit, financial tests, new execution or authority. Existing isolated candidate source does not establish current installed or deployed runtime.",
+  "runtime_sources": [
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/match_fixture.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "e2ed6dc3d024007c5e7219f1de1c90f9985742f0"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/match_fixture_protocol.json",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "cda5385bcdd712d92acd2d215ad59e99b9cadac9"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_contract.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "5daf9eeed20e7c827dbcb68f28639d40ed0b8d60"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_family.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "d1d550e709b9d57d050bd94eeb4e7f7ed019ffbc"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_protocol.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "d1d534ea609bedce8ea5efde3316d3c5789c18dd"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_child_binding.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "b93d35833c79defeee8502073ec855fe138282fe"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_child_contract.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "7f3cc09179802340f770a687d2814423b3ede8df"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_child_family.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "26d183137b5b4d0596551363de4d8cfc413dd498"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_child_protocol.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "cb26173cb99bd700f16de3f3266ecfdbf621db8d"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/registry.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "8960008e7e7b84af394df90437c9ae1d2148578c"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/worker.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "779d54d7e35eeeab532b6d80d7a04a1eba40e8b0"
+    },
+    {
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/feedback_continuation.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "4d74b8944dd55547da71de035e72fa85a0d3f770"
+    },
+    {
+      "path": "research/msc01-causal-state-20261226/README.md",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "aed2410750946b3c189e93aeadf73c0f7ea6a7af"
+    },
+    {
+      "path": "research/mrl-windows-02-binance-20261226/state-rules-engine.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "40ebd5ee5b537ffda7fc16d19ec723a82ddc677d",
+      "scope": "source code only; no execution or market results"
+    },
+    {
+      "path": "research/mrl-windows-02-binance-20261226/state-match-l1.py",
+      "ref": "e4b2b5b3512ae13e6630db03db212f9abdb5c875",
+      "blob": "ff4288850c52352ed8b7276e5169ad0651f15e57",
+      "scope": "source code only; no execution or market results"
+    }
+  ],
+  "original_research_blobs": [
+    {
+      "study": "BSR01–03",
+      "blob": "63e16a1bfb7d445732f138dac42bf188c1edefbc",
+      "scope": "Original theory archive read; theory only."
+    },
+    {
+      "study": "BSR08",
+      "blob": "7b76ba3a1f6f995833dea2c145e2ee34e9a05d86",
+      "scope": "Original theory archive read; candidate studies not executed."
+    },
+    {
+      "study": "SR04",
+      "blob": "22ddd74eab301400e98674c7850898331dd0d577",
+      "scope": "Original mathematical conditions; previously independently readback scoped synthetic evidence, no new execution."
+    },
+    {
+      "study": "X06e",
+      "blob": "935aea67d83549fc49011ea4204a09893a6b40a7",
+      "scope": "Original fixed protocol only; prior exposed non-Binance historical proxy aggregate summary recorded in URA."
+    },
+    {
+      "study": "EBR05",
+      "blob": "10509e9e0c99cdd2db5403d5dac62c36f842eb7e",
+      "scope": "Original pure bounded routing code; no original market panel."
+    },
+    {
+      "study": "EBR05",
+      "blob": "a7ade4b23deb7b334d95dc05dc6598b89a73763e",
+      "scope": "Original scoped fixed protocol."
+    }
+  ],
+  "findings": [
+    {
+      "component": "Existing L1 state and simple routing",
+      "actual": "state-rules-engine.run consumes prior closed-only values at index t: up=close[t−1]>close[t−48] (47 index intervals, not 48-hour lag), SMA12 vs SMA48 uses prior[:t], 24h momentum prior[−1]>prior[−25]. On next-open proxy computes separate economic path. state-match-l1 reuses exact original run over fixed disjoint previously exposed windows, not independent OOS or executable fills.",
+      "reuse": "Shared feature bank can supply prior-close directional/sign and SMA12/48, with explicit feature snapshot from prior closed bars at decision; no need a second moving average function. Preserve exact earlier L1 index semantics; an ordinary 48-lag ROC is not same. Fixed minute/hour cadence needs distinct identity and lawful source; no market data or output touched."
+    },
+    {
+      "component": "MSC01 feature vector and state probability",
+      "actual": "Official README contains actual seeded known-parameter two-state synthetic likelihood test, three fixed measurements, separate instantaneous, filtered and prior-predicted posterior, structural shift reversing one coordinate. statsmodels 0.14.6 univariate MarkovRegression full-sample convergence smoke only. No fit/deployment/real state proof.",
+      "reuse": "Candidate feature vector is typed and closed as-of: trend distance/sign, momentum ROC, volatility ATR/positive previous close (unit conversion explicit), Ulcer Index, range expansion MassIndex, volume state PVO. Preserve per-feature units, validity, identity, source/availability, calibration-only transforms and missing status. Supply only a subset with measured availability and budget; do not force label or treat unknown liquidity as low. Probability filter must use fixed developmental fit and forward observation only; predicted probability is transition of posterior at t−1, filtered uses x_t when available. Smoothed and full-sample fitting not available in evaluation."
+    },
+    {
+      "component": "EBR05 reusable router shape",
+      "actual": "risk(t)=sample SD of 12 monthly market excess labels [t−14,t−2) = t−14..t−3. Training t=24..117 (94), cutoff training median; strictly greater high. State mean best positive factor else cash; deterministic earliest index tie; require training ≥20 each state, endpoint differences, then comparison both states. Fixed hard, rank soft, static mixture training high fraction, static best, equal3, fixed random, each endpoint, cash. Plan all target weights before comparison outcomes; exposure L1 includes opening and exit. Cost is hypothesis in author-native unit, not actual portfolio fees. Prior scoped negative at 25bp conditional, no independent OOS.",
+      "reuse": "Feature bank replaces only typed lagged risk observation when comparable data and calibration clocks exist; fixed research adapters remain separate, never mutate EBR05 source or reuse exposed period for new evidence. Generic router need not be built: fixed hard/soft/static comparisons and cash refusal already exist as source design. Keep exact lag; ATR/Ulcer percent is different state feature, not drop-in equivalence."
+    },
+    {
+      "component": "X06e conditional routing caveat",
+      "actual": "Original state mean abs log return t−21..t−2 inclusive, threshold per-asset 2017 calibration median, comparison earlier exposed. Candidate pair static/hard matched/swapped/random; static both order directions duplicate; reversal fixed not re-ranked; coverage uncertainty. Prior scoped risk failure despite net proxy improvement. Historical first publication UNKNOWN.",
+      "reuse": "Record candidate identity and effective behavior distinct; freeze routing policy/control/cost before future independent outcomes, compare fixed/static/negative controls (equal effective behavior budget where possible); coverage missing/rare means unknown or HOLD not fabricated conditional result. Do not read historical private candidates or rerun."
+    },
+    {
+      "component": "BSR01–03 information and delay economics",
+      "actual": "Equal prior, symmetric linear utility dynamic minus static=(q−0.5)(a+b)−c; strict improvement q>0.5+c/(a+b) for a+b>0. Total variation bound q*=(1+TV)/2. Single actual switch net g(L−d)−hd−C, 0≤d≤L; positive only d<(gL−C)/(g+h) when g+h>0. Forecast Brier/log score plus net economic evaluation separate; theoretical and conditional.",
+      "reuse": "State classifier accuracy not profit. Use future matured target labels separately from P&L, report calibration, delay and coverage; test net target paths and actual/hypothetical friction separately. No permanent global q or dwell threshold from toy assumptions."
+    },
+    {
+      "component": "SR04 complete path economic conditions",
+      "actual": "Finite state Bellman includes posterior, orders/inventory, authorization/version, risk/finance and continuation option. Compulsory L1 displacement lower cost bound only under fixed c,eta≥0 and n feasible periods; netting weakly saves costs only same accounts, instruments, path and monotone fee function. Unforced no-trade can cost zero. Realized efficacy duration not state duration. No universally positive net value.",
+      "reuse": "Retain same economic ledger path and target/actual inventory distinction, static/hold cash controls, explicit switching cost and maturity. Feature banking doesn't authorize position transitions. Do not turn score/indicator changes into direct trades or unconditional rebalancing."
+    },
+    {
+      "component": "Registry and fixture matching",
+      "actual": "Registry.match read-only compares known/effective logical epoch, expiry and revocation; research-only status, ESA refused, eligible strategy count always0. match_fixture verifies pinned artificial credential/context/receipt/claim generation and returns matched synthetic fixture only, no order, no authority. Not general state classifier/matcher.",
+      "reuse": "Reuse existing binding and research-only admission/readback; no new registry. Feature snapshot can become research evidence in existing task receipt through permitted typed adapter; cannot relabel synthetic fixture as real matching or bypass source/eligibility."
+    },
+    {
+      "component": "SR02 existing mature feedback and continuation",
+      "actual": "catalog_feedback_family.posterior updates only matured artificial error panels: LR=(2η)^errors*(2(1−η))^(DEV−errors); aggregate missing candidates LR=1, Bayesian normalize and reset; proposal uses shared exponential keys divided by floor+(1−floor)*(3q_f+q_3). Applied feedback ordered available step, missing/unmatured status with null evaluation. Child binding validates committed parent and evidence state, applies one new origin, prevents panel reuse. Fixed synthetic limited budget; no actual financial evidence.",
+      "reuse": "Existing TaskStore/Worker, claim generation and commit/replay conflict checks support experiment snapshots plus matured feedback, if exact authorized adapter defined. Do not treat family-level errors as economic ranking without new data evidence; no second scheduler or reward store. Keep missing feedback null, enforce no duplicate evidence and scope identity."
+    },
+    {
+      "component": "BSR08 transfer restraint",
+      "actual": "Covariate shift importance reweighting only identical conditional labels and support; identical marginal features can invert target labels. K_eff/ESS diagnostic neither independent temporal sample size nor proof of robustness. Same gross predictive effect can lose after costs in other domain.",
+      "reuse": "Bind feature bank and routing model scope to venue, product, asset, timeframe, source units, availability and fee scenario. Hold target-domain unknowns; never infer transfer of economically useful state from same indicator distribution."
+    }
+  ],
+  "minimum_next_bridge": {
+    "type": "proposed scoped source-backed reuse, not implemented",
+    "inputs": "immutable feature snapshot ID; feature id/version/operator source digest; instrument+venue+product cadence; event interval, actual availability, decision time; value or UNKNOWN; unit and causal warmup/gap status; calibration/snapshot/training cutoff model id",
+    "steps": [
+      "Consume current feature bank snapshot at actual availability (strict prior or closed-at-decision determined by model contract).",
+      "Use existing fixed rule or known-parameter logical synthetic filter as comparator with explicit filtered vs predicted probability and validity; no forced regime classification.",
+      "Lock scope and rule/target plan, retain static/fixed/cash/random baselines. Stage A frozen qualification untouched.",
+      "Reuse existing Worker/TaskStore and receipt source identities; current fixture adapter is isolated and narrow. Any generic adapter must preserve exact maturity and source binding.",
+      "Connect only authorized local real data when available and lawful; no actual data fetched in B. Compare matured forecasts separately from full-path net virtual economic results including costs/actual inventory, coverage, risk and delay."
+    ]
+  },
+  "held_real_prerequisites": [
+    "Source-permitted actual bar and correct venue/instrument contract; verified operational host and complete cadence/availability; source restriction local-only as applicable.",
+    "L1/L2 real book, transaction direction, funding/basis/OI and options IV input types require distinct lawful data contracts, not derivable from bar indicators.",
+    "Development-only calibration/fit and independent future evaluation; state distributions and net economic outcomes not inferred from synthetic inputs.",
+    "Actual current installed version and routing/Worker connection unknown; exact inspected source is isolated candidate and existing scoped fixture, not production proof.",
+    "No real account, order, fee expansion, or frozen sample access."
+  ]
+}
