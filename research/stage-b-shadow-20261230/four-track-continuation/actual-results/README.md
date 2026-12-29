@@ -1,0 +1,8 @@
+# Two independently verified actual research results
+
+2026-12-30 Beijing.
+
+1. A new prospective shared-source reference comparison started after the decision was durably persisted: 12 future natural closes, 11 common reference intervals, 16 candidate paths (12 existing structures and 4 program-generated candidates) × two identical fee assumptions, 352 reference updates and 13 decision/commit pairs. Exit 0, no terminal HOLD, final guarded technical file digest matched. The source was already running; no new GET or WebSocket subscription, no market or economic values exported. This does not establish comparative profitability, actual virtual fills, independent financial qualification or absolute exchange clock qualification. Cross-boot database custody remains UNKNOWN.
+2. A separate previously unused public Spot source passed a one-off 240 second bounded observation. One connection, four closed observations and four durable witnesses; one closed session, no active session, normal rotation and process exit 0. Four closes are below the six-bar warmup requirement. This establishes limited receipt and durability for the new source, not a reference payoff interval, persistent service, source liquidity, ranking, execution or financial validity. The old source instances and their HOLD records stay unchanged.
+
+Both actual results independently checked by reading only safe technical receipts and file existence/counts. No private decision bodies, raw market data, identities, balances or data-derived hashes were read or published. No new request was made in cold review; real orders and funds remain prohibited.
