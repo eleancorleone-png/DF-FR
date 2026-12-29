@@ -1,0 +1,7 @@
+# R5 实际独立冷核：限定工程通过
+
+事前冷核R4源码/执行脚本、URA220两文件、R5精确继承及依赖脚本均符合；20件固定回读。R4 actual-run不存在且不执行。实际文件 receipt f5988ebc4019810bead85bf27544fdbc71bcc2778241f620b0a9e1f85b262248；URA query dd390fad8a645f6e24970f9114cdd8364997ec5f8d06264d48469958235cab5f；依赖 c2c7ae3c662fbd20b23d4a33fe3aee48ad5b610cfea07e425442bf3ee0891788。
+
+直接只读原机三SQLite库 integrity_check=ok，哈希前后不变；主/恢复各2 completed/2 receipts/2 gen1 COMMITTED/0 assets，混合2 pending/0 receipts/0 claims。同库DEV/OBS spec/payload/outer c55d6c94077eacbe8797f9072655e9a9231d4ad90e73e7bed707b0fed673fc5c / 014e64c773a42b08bf848cd9e8c17ec2f88cf5ac36e773b4ec9bb0afa7f713e9 和inner result、OBS parent锁ade84155e9c2857c5847f15a5f41749c02cb9f6c4d966df7946d727878bc5fee逐字一致。原DB d2d2f53c706102882238187058f34374c2abf7e81d3f3c117c2e7cbbb80ce821，mixed 2df0c112163ca622809d7025b3868ef400e1c3da73b08306c4cde34ea06ce32b，snapshot/restore均da2cb8f296dfc972f406fc845ddd11f02dd8147c0eee82f3c302fc78325a6761。独立Fraction 42 unique path-month-fee steps、112字段复算最大绝对差4.44e−16；DEV结构4/行为3，臂声明3/3实际2/3，观察3/3路径，24/18主步，独立按经济净log12dp/tieID复核两臂选择及观察锁一致。
+
+Wheel79/79、installed83/83、75文件wheel/site/candidate三处完全一致，NumPy/DEAP物理metadata探针一致；所有固定旧源身份保留。七域两completed/混合仅pending分类正确，实际installed URA220 118+102、池10、3父与全部权限false。父拒/registry/快照拒写/重drain0依据固定实际成功脚本和回执；独立未重执行CLI/Worker。此为合成工程候选证明，非真实金融研究数据的实际接入、真实市场适用性、等有效预算优势、正式资格、生产持续运行或实盘。
