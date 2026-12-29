@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T12:27:13.110Z",
+  "updated_utc": "2026-12-29T12:58:15.473Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -1028,6 +1028,84 @@
       "ref": "4d207f626eef41f5ec7a54ad8aedbfd303a47e9a",
       "path": "research/stage-b-shadow-20261229/usdm-mark-funding-binding/RESULT.md",
       "scope": "25 synthetic +11 independent controls, pending vs settled field separation; real cross-source coverage/clock/financial effect unknown."
+    },
+    {
+      "name": "Layered market universe actual snapshot",
+      "ref": "206a455839b7571e1e9ac0df1880bbd121b8dcca",
+      "path": "research/stage-b-shadow-20261229/public-universe-snapshot/RESULT.md",
+      "scope": "U market metadata and budgeted selection actual; full Spot response held; no raw data or market qualification."
+    },
+    {
+      "name": "Limited Spot universe",
+      "ref": "49f6610b5fc773a19cceb1e0e5ae6fc75f287d99",
+      "path": "research/stage-b-shadow-20261229/spot-narrow-universe/RESULT.md",
+      "scope": "Two actual requests, constrained shortlist and independent checks; no all-market completeness."
+    },
+    {
+      "name": "Second USD-M parameterized lane creation",
+      "ref": "49f6610b5fc773a19cceb1e0e5ae6fc75f287d99",
+      "path": "research/stage-b-shadow-20261229/usdm-parameterized-source/RESULT.md",
+      "scope": "Actual initial source session; later interruption and G2 TLS hold recorded separately."
+    },
+    {
+      "name": "USD-M resident mark source",
+      "ref": "49f6610b5fc773a19cceb1e0e5ae6fc75f287d99",
+      "path": "research/stage-b-shadow-20261229/usdm-resident-mark-source/RESULT.md",
+      "scope": "Actual observations with persistent witnesses; pending funding not settled nor actual account evidence."
+    },
+    {
+      "name": "Spot R2 partial causal reference run",
+      "ref": "cdeec562119e7542de1963b44b36205b31f6af2e",
+      "path": "research/stage-b-shadow-20261229/spot-r2-partial-arrival/RESULT.md",
+      "scope": "37/60 closed observations before source hold; 720 reference steps independently checked. No formal economic eligibility."
+    },
+    {
+      "name": "Evening evidence review",
+      "ref": "05142e59725380e068a8f56daf169a42dadad963",
+      "path": "research/stage-b-shadow-20261229/20261229-evening-evidence-review.md",
+      "scope": "FKD and parallel research scope reconciled; no newly qualified strategy."
+    },
+    {
+      "name": "Daily mechanism source warmup",
+      "ref": "71fcab4ce445ab33a7de6816806f86599cb1c18c",
+      "path": "research/stage-b-shadow-20261229/daily-real-preheat/RESULT.md",
+      "scope": "Actual 60 daily closed observations and independent state check, no forward outcome."
+    },
+    {
+      "name": "Daily consumer",
+      "ref": "71fcab4ce445ab33a7de6816806f86599cb1c18c",
+      "path": "research/stage-b-shadow-20261229/daily-arrival-consumer/RESULT.md",
+      "scope": "Local bound state and synthetic causality controls, actual future observation pending."
+    },
+    {
+      "name": "Shared source transport repair",
+      "ref": "71fcab4ce445ab33a7de6816806f86599cb1c18c",
+      "path": "research/stage-b-shadow-20261229/transport-r2-scoped-recovery/RESULT.md",
+      "scope": "Explicit transient reconnect only; unknown/policy/TLS retains HOLD."
+    },
+    {
+      "name": "New Spot reference lane",
+      "ref": "71fcab4ce445ab33a7de6816806f86599cb1c18c",
+      "path": "research/stage-b-shadow-20261229/spot-parameterized-source/RESULT.md",
+      "scope": "Actual new independent source host and local observations; later host lifecycle recovery separately recorded."
+    },
+    {
+      "name": "Controlled source generation 2 activation",
+      "ref": "f474a0378b61b42893ec2050a8c07fde54ba99c5",
+      "path": "research/stage-b-shadow-20261229/transport-g2-activation/README.md",
+      "scope": "Owner-approved single recovery: three resumed, one TLS failure held. Old unknown records retained."
+    },
+    {
+      "name": "Daily first observation timer R1",
+      "ref": "49b8a3452f9945646e61a9c92865e523c0f9ea41",
+      "path": "research/stage-b-shadow-20261229/daily-arrival-timer-r1/installation-technical.json",
+      "scope": "Timer armed for 2026-12-30 08:02 Beijing; no daily request yet or outcome."
+    },
+    {
+      "name": "Spot lane host lifecycle recovery",
+      "ref": "bcce5cff0f82a40737092fa6a5261238dc3e300f",
+      "path": "research/stage-b-shadow-20261229/spot-parameterized-source/host-recovery/host-recovery-technical.json",
+      "scope": "Same task started once, old seven witnesses intact and new segment first observation committed; no source HOLD cleared."
     }
   ],
   "active": [
