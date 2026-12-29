@@ -772,6 +772,13 @@
       "evidence_file": "experiments/fkd-short-term-reversal-cohort-20261229/evidence-delta.json",
       "evidence_sha256": "94dde743dae2df5ee5be935d6cf2b97783d418b48a75b074002bc816cfb849e1",
       "result_commit": "7cabf558c95eda960d196bddd60471354ca71506"
+    },
+    {
+      "asset_file": "experiments/fkd-treasury-term-spread-20261229/asset-delta.jsonl",
+      "asset_sha256": "132d92e104402af9ccbb8bea68d2b86a47436b87342491300379eb743d2a5168",
+      "evidence_file": "experiments/fkd-treasury-term-spread-20261229/evidence-delta.json",
+      "evidence_sha256": "625899f0a3ffb0aa8d5ee2a89f7c3cf6f4682d53b138fe6ee9006f92e4df77e2",
+      "result_commit": "3065c33dca2f68b28c1dbdabe43b340f185a1639"
     }
   ],
   "limits": [
