@@ -1,0 +1,55 @@
+{
+  "status": "HOLD_SOURCE_FINITE_COMPLETENESS_ASSERT_PRE_ECONOMIC",
+  "prelock_sha256": "d938e208038623ec818fd0edb5f9e696103841f0e1da9b99e119f4b6ff384423",
+  "source_sha256": "1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93",
+  "diagnostic_columns": [
+    "signal",
+    "rows",
+    "months",
+    "nonfinite_ret_count",
+    "nonfinite_signallag_count",
+    "invalid_nlong",
+    "invalid_nshort",
+    "first_date",
+    "last_date"
+  ],
+  "aggregate_diagnostics": [
+    [
+      "BetaLiquidityPS",
+      1800,
+      360,
+      0,
+      0,
+      0,
+      0,
+      "1990-01-31",
+      "2019-12-31"
+    ],
+    [
+      "Illiquidity",
+      1800,
+      360,
+      0,
+      0,
+      0,
+      0,
+      "1990-01-31",
+      "2019-12-31"
+    ],
+    [
+      "zerotrade1M",
+      1800,
+      360,
+      0,
+      57,
+      0,
+      0,
+      "1990-01-31",
+      "2019-12-31"
+    ]
+  ],
+  "score_completed": false,
+  "economic_kernel_executed": false,
+  "new_gets": 0,
+  "window_changed": false
+}

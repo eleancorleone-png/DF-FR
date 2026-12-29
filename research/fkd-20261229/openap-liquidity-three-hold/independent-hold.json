@@ -1,0 +1,68 @@
+{
+  "status": "CONFIRM_HOLD_ORIGINAL_THREE_PROXY_SOURCE_CONTRACT",
+  "aggregate_diagnostics": [
+    [
+      "BetaLiquidityPS",
+      1800,
+      360,
+      0,
+      0,
+      0,
+      0,
+      "1990-01-31",
+      "2019-12-31"
+    ],
+    [
+      "Illiquidity",
+      1800,
+      360,
+      0,
+      0,
+      0,
+      0,
+      "1990-01-31",
+      "2019-12-31"
+    ],
+    [
+      "zerotrade1M",
+      1800,
+      360,
+      0,
+      57,
+      0,
+      0,
+      "1990-01-31",
+      "2019-12-31"
+    ]
+  ],
+  "nonfinite_categories_null_inf_nan_ret_le_minus100": [
+    [
+      "BetaLiquidityPS",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "Illiquidity",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "zerotrade1M",
+      0,
+      57,
+      0,
+      0
+    ]
+  ],
+  "duplicate_group_keys": 0,
+  "incomplete_month_groups": 0,
+  "source_sha256": "1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93",
+  "prelock_sha256": "d938e208038623ec818fd0edb5f9e696103841f0e1da9b99e119f4b6ff384423",
+  "no_economic_summary_present": true,
+  "new_gets": 0,
+  "note": "No returns inspected or computed; source structural aggregates only. HOLD remains."
+}

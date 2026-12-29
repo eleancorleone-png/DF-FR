@@ -1,0 +1,27 @@
+{
+  "status": "PASS_LIMITED_COLD_ARITHMETIC_AND_SOURCE_CONTRACT",
+  "checks": 15319,
+  "source_sha256": "1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93",
+  "rows": 3600,
+  "study_sha256": "c449a293ad5f495e895d87465b29850af6e601ad31e88ba7905270a647a98dc6",
+  "result_sha256": "d2f76ad455987ebe7ef1b24aae6b929ba7d4b2ef0bb1f27bd4a8843532567250",
+  "signal_crossings_nominal_then_held": {
+    "Illiquidity": [
+      0,
+      0
+    ],
+    "BetaLiquidityPS": [
+      0,
+      0
+    ]
+  },
+  "paths": 78,
+  "block_contrasts": 6,
+  "limits": [
+    "NO GET",
+    "no original script import or execution",
+    "author historical portfolio sleeve returns and assumed outer turnover only",
+    "constituent identity overlap turnover execution costs and vintage availability unknown",
+    "not independent OOS or financial effectiveness"
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "scope": "EXPOSED HISTORICAL AUTHOR VW QUINTILE SLEEVES; OUTER COST ONLY; NO INDEPENDENT OOS OR TRADABLE STRATEGY",
+  "source_sha256": "1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93",
+  "rows": 3600,
+  "columns": {
+    "signalname": "VARCHAR",
+    "port": "VARCHAR",
+    "date": "DATE",
+    "ret": "DOUBLE",
+    "signallag": "DOUBLE",
+    "nlong": "BIGINT",
+    "nshort": "BIGINT"
+  },
+  "independent_arithmetic_checks": 140760,
+  "source_sql_checks": 14400,
+  "signal_structure_checks": {
+    "formation_months": {
+      "Illiquidity": 30,
+      "BetaLiquidityPS": 30
+    },
+    "formation_months_with_crossings": {
+      "Illiquidity": 0,
+      "BetaLiquidityPS": 0
+    },
+    "held_months_with_crossings": {
+      "Illiquidity": 0,
+      "BetaLiquidityPS": 0
+    }
+  },
+  "fixed_arms_risky": 12,
+  "cash": 1,
+  "phases": {
+    "DEV": {
+      "months": 180,
+      "all_family_arms": {
+        "Illiquidity": {
+          "source_means_monthly_percent": {
+            "01": 0.9423282529506626,
+            "02": 1.1326751062954716,
+            "03": 1.0052068807893462,
+            "04": 1.1003867524249098,
+            "05": 1.0603470139141633
+          },
+          "nlong_mean": {
+            "01": 415.22777777777776,
+            "02": 410.93888888888887,
+            "03": 409.4166666666667,
+            "04": 408.1666666666667,
+            "05": 398.90555555555557
+          },
+          "paths_outer_cost_only": {
+            "01": {
+              "0": {
+                "wealth": 4.714195457594748,
+                "annualized_return": 0.10890371646341301,
+                "annualized_vol_sample": 0.13614753645286945,
+                "max_drawdown_monthly": -0.35327161287377845,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.5505782668692023
+              },
+              "25": {
+                "wealth": 4.6906244803067745,
+                "annualized_return": 0.10853321662125559,
+                "annualized_vol_sample": 0.13632698495689244,
+                "max_drawdown_monthly": -0.35327161287377845,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.5455657250456583
+              },
+              "50": {
+                "wealth": 4.667053503018801,
+                "annualized_return": 0.10816097499926158,
+                "annualized_vol_sample": 0.13651683956128202,
+                "max_drawdown_monthly": -0.35327161287377845,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.540527931015701
+              }
+            },
+            "02": {
+              "0": {
+                "wealth": 6.579798676363078,
+                "annualized_return": 0.13382885973083547,
+                "annualized_vol_sample": 0.13877057076121024,
+                "max_drawdown_monthly": -0.2142739184089293,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.884004148571745
+              },
+              "25": {
+                "wealth": 6.5468996829812625,
+                "annualized_return": 0.13345003205866957,
+                "annualized_vol_sample": 0.13896374320023597,
+                "max_drawdown_monthly": -0.2142739184089293,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.8789916067482006
+              },
+              "50": {
+                "wealth": 6.514000689599447,
+                "annualized_return": 0.133069423456188,
+                "annualized_vol_sample": 0.1391669465855625,
+                "max_drawdown_monthly": -0.2142739184089293,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.8739538127182436
+              }
+            },
+            "03": {
+              "0": {
+                "wealth": 5.356922553662682,
+                "annualized_return": 0.11839278800579489,
+                "annualized_vol_sample": 0.12746072716212287,
+                "max_drawdown_monthly": -0.24905826589587504,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6783896597591657
+              },
+              "25": {
+                "wealth": 5.330137940894368,
+                "annualized_return": 0.11801911773553209,
+                "annualized_vol_sample": 0.1276641165759335,
+                "max_drawdown_monthly": -0.24905826589587504,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6733771179356214
+              },
+              "50": {
+                "wealth": 5.303353328126055,
+                "annualized_return": 0.11764369078073633,
+                "annualized_vol_sample": 0.1278784323369264,
+                "max_drawdown_monthly": -0.24905826589587504,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.668339323905664
+              }
+            },
+            "04": {
+              "0": {
+                "wealth": 6.355345619273013,
+                "annualized_return": 0.13120837439274347,
+                "annualized_vol_sample": 0.12687781525018407,
+                "max_drawdown_monthly": -0.21322537975428016,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.8492962885713986
+              },
+              "25": {
+                "wealth": 6.323568891176648,
+                "annualized_return": 0.13083042226043706,
+                "annualized_vol_sample": 0.12702801526067628,
+                "max_drawdown_monthly": -0.21322537975428016,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.8442837467478543
+              },
+              "50": {
+                "wealth": 6.2917921630802836,
+                "annualized_return": 0.13045069331387005,
+                "annualized_vol_sample": 0.1271899575760687,
+                "max_drawdown_monthly": -0.21701154727884786,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.8392459527178973
+              }
+            },
+            "05": {
+              "0": {
+                "wealth": 5.9135454844159145,
+                "annualized_return": 0.1257877779001655,
+                "annualized_vol_sample": 0.1274738414706356,
+                "max_drawdown_monthly": -0.2217474032877681,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.777245564303013
+              },
+              "25": {
+                "wealth": 5.8839777569938345,
+                "annualized_return": 0.12541163686301093,
+                "annualized_vol_sample": 0.12761810837549628,
+                "max_drawdown_monthly": -0.2217474032877681,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.7722330224794685
+              },
+              "50": {
+                "wealth": 5.854410029571755,
+                "annualized_return": 0.12503372752584796,
+                "annualized_vol_sample": 0.12777412242925415,
+                "max_drawdown_monthly": -0.2217474032877681,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.7671952284495114
+              }
+            },
+            "EW5": {
+              "0": {
+                "wealth": 5.818083548953405,
+                "annualized_return": 0.12456698727092919,
+                "annualized_vol_sample": 0.1244609994988097,
+                "max_drawdown_monthly": -0.20917408412843738,
+                "mean_outer_l1": 0.019788369597275732,
+                "cum_log_wealth": 1.7609709203950297
+              },
+              "25": {
+                "wealth": 5.766432216942027,
+                "annualized_return": 0.12389864104509885,
+                "annualized_vol_sample": 0.12464298712635327,
+                "max_drawdown_monthly": -0.20924464973195006,
+                "mean_outer_l1": 0.019788369597275732,
+                "cum_log_wealth": 1.7520535559875312
+              },
+              "50": {
+                "wealth": 5.715094467393279,
+                "annualized_return": 0.12322879266478348,
+                "annualized_vol_sample": 0.12483640775976591,
+                "max_drawdown_monthly": -0.2093152109122477,
+                "mean_outer_l1": 0.019788369597275732,
+                "cum_log_wealth": 1.7431108268377675
+              }
+            }
+          }
+        },
+        "BetaLiquidityPS": {
+          "source_means_monthly_percent": {
+            "01": 0.7547032339917731,
+            "02": 1.0750106497503362,
+            "03": 1.0242823660737084,
+            "04": 1.0146142076336668,
+            "05": 1.0797530653072387
+          },
+          "nlong_mean": {
+            "01": 793.8333333333334,
+            "02": 804.5333333333333,
+            "03": 809.3944444444444,
+            "04": 802.1722222222222,
+            "05": 789.1722222222222
+          },
+          "paths_outer_cost_only": {
+            "01": {
+              "0": {
+                "wealth": 3.1555997676029093,
+                "annualized_return": 0.07962299904778014,
+                "annualized_vol_sample": 0.16545825777266518,
+                "max_drawdown_monthly": -0.5403035073065722,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1491785785928668
+              },
+              "25": {
+                "wealth": 3.139821768764895,
+                "annualized_return": 0.07926228229230525,
+                "annualized_vol_sample": 0.16559141052997198,
+                "max_drawdown_monthly": -0.5403035073065722,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1441660367693225
+              },
+              "50": {
+                "wealth": 3.1240437699268804,
+                "annualized_return": 0.07889986974887075,
+                "annualized_vol_sample": 0.16573334095193276,
+                "max_drawdown_monthly": -0.5403035073065722,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1391282427393652
+              }
+            },
+            "02": {
+              "0": {
+                "wealth": 5.944453208618694,
+                "annualized_return": 0.1261790936677183,
+                "annualized_vol_sample": 0.13852073213020077,
+                "max_drawdown_monthly": -0.3028424695642499,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.7824585509117246
+              },
+              "25": {
+                "wealth": 5.9147309425756,
+                "annualized_return": 0.12580282188663383,
+                "annualized_vol_sample": 0.13872739620579774,
+                "max_drawdown_monthly": -0.3028424695642499,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.7774460090881803
+              },
+              "50": {
+                "wealth": 5.885008676532507,
+                "annualized_return": 0.12542478119089195,
+                "annualized_vol_sample": 0.1389439093892119,
+                "max_drawdown_monthly": -0.3028424695642499,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.7724082150582232
+              }
+            },
+            "03": {
+              "0": {
+                "wealth": 5.441039661800276,
+                "annualized_return": 0.11955506590663556,
+                "annualized_vol_sample": 0.13731598151628524,
+                "max_drawdown_monthly": -0.3130798500987224,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6939701569093608
+              },
+              "25": {
+                "wealth": 5.413834463491274,
+                "annualized_return": 0.11918100730348824,
+                "annualized_vol_sample": 0.13749096605159497,
+                "max_drawdown_monthly": -0.3130798500987224,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6889576150858165
+              },
+              "50": {
+                "wealth": 5.386629265182273,
+                "annualized_return": 0.11880519019019231,
+                "annualized_vol_sample": 0.13767633272386384,
+                "max_drawdown_monthly": -0.3130798500987224,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6839198210558595
+              }
+            },
+            "04": {
+              "0": {
+                "wealth": 5.351191547351002,
+                "annualized_return": 0.11831298200707341,
+                "annualized_vol_sample": 0.13718325218404612,
+                "max_drawdown_monthly": -0.36329236853750324,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.67731925524072
+              },
+              "25": {
+                "wealth": 5.3244355896142475,
+                "annualized_return": 0.11793933840108228,
+                "annualized_vol_sample": 0.13737056266340156,
+                "max_drawdown_monthly": -0.36329236853750324,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6723067134171756
+              },
+              "50": {
+                "wealth": 5.297679631877492,
+                "annualized_return": 0.11756393823591127,
+                "annualized_vol_sample": 0.13756809625071995,
+                "max_drawdown_monthly": -0.36329236853750324,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6672689193872186
+              }
+            },
+            "05": {
+              "0": {
+                "wealth": 5.319536489554882,
+                "annualized_return": 0.11787073332305509,
+                "annualized_vol_sample": 0.18674495691166584,
+                "max_drawdown_monthly": -0.5219716984839594,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6713861735343423
+              },
+              "25": {
+                "wealth": 5.292938807107108,
+                "annualized_return": 0.1174972374783756,
+                "annualized_vol_sample": 0.18688601643004982,
+                "max_drawdown_monthly": -0.5219716984839594,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6663736317107978
+              },
+              "50": {
+                "wealth": 5.266341124659333,
+                "annualized_return": 0.1171219857691661,
+                "annualized_vol_sample": 0.18703465081216653,
+                "max_drawdown_monthly": -0.5219716984839594,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.6613358376808407
+              }
+            },
+            "EW5": {
+              "0": {
+                "wealth": 5.02691092692311,
+                "annualized_return": 0.11366202974122541,
+                "annualized_vol_sample": 0.14550580502922514,
+                "max_drawdown_monthly": -0.4104398826299561,
+                "mean_outer_l1": 0.021500856829184213,
+                "cum_log_wealth": 1.614805665620317
+              },
+              "25": {
+                "wealth": 4.978445281528984,
+                "annualized_return": 0.11294298361530242,
+                "annualized_vol_sample": 0.14568190176403348,
+                "max_drawdown_monthly": -0.4110944289664338,
+                "mean_outer_l1": 0.021500856829184213,
+                "cum_log_wealth": 1.60511764983029
+              },
+              "50": {
+                "wealth": 4.930321530197257,
+                "annualized_return": 0.11222251623236468,
+                "annualized_vol_sample": 0.14586760068552312,
+                "max_drawdown_monthly": -0.4117482865697736,
+                "mean_outer_l1": 0.021500856829184213,
+                "cum_log_wealth": 1.595404205034874
+              }
+            }
+          }
+        }
+      },
+      "paired_gross_source_contrasts": {
+        "Illiquidity_05_minus_01": {
+          "mean_monthly_percent": 0.1180187609635007,
+          "circular_block_12m_descriptive_95": [
+            -0.4484538520489397,
+            0.6696091214673586
+          ]
+        },
+        "BetaLiquidityPS_05_minus_01": {
+          "mean_monthly_percent": 0.3250498313154657,
+          "circular_block_12m_descriptive_95": [
+            -0.11113591181390142,
+            0.7741699971082228
+          ]
+        },
+        "Illiquidity_05_minus_BetaLiquidityPS_05": {
+          "mean_monthly_percent": -0.01940605139307545,
+          "circular_block_12m_descriptive_95": [
+            -0.692904475244966,
+            0.6667719978405557
+          ]
+        }
+      },
+      "cash_artificial": {
+        "0": {
+          "wealth": 1.0,
+          "annualized_return": 0.0,
+          "annualized_vol_sample": 0.0,
+          "max_drawdown_monthly": 0.0,
+          "mean_outer_l1": 0.0,
+          "cum_log_wealth": 0.0
+        },
+        "25": {
+          "wealth": 1.0,
+          "annualized_return": 0.0,
+          "annualized_vol_sample": 0.0,
+          "max_drawdown_monthly": 0.0,
+          "mean_outer_l1": 0.0,
+          "cum_log_wealth": 0.0
+        },
+        "50": {
+          "wealth": 1.0,
+          "annualized_return": 0.0,
+          "annualized_vol_sample": 0.0,
+          "max_drawdown_monthly": 0.0,
+          "mean_outer_l1": 0.0,
+          "cum_log_wealth": 0.0
+        }
+      }
+    },
+    "OBS": {
+      "months": 180,
+      "all_family_arms": {
+        "Illiquidity": {
+          "source_means_monthly_percent": {
+            "01": 0.686034344748531,
+            "02": 0.8177388441712622,
+            "03": 0.8463049171689824,
+            "04": 0.7288176527194211,
+            "05": 0.7007631549494796
+          },
+          "nlong_mean": {
+            "01": 446.06666666666666,
+            "02": 441.0388888888889,
+            "03": 440.8277777777778,
+            "04": 438.9166666666667,
+            "05": 429.3666666666667
+          },
+          "paths_outer_cost_only": {
+            "01": {
+              "0": {
+                "wealth": 2.9732837593817596,
+                "annualized_return": 0.07534814575109983,
+                "annualized_vol_sample": 0.13652571594337512,
+                "max_drawdown_monthly": -0.5150399500430967,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.0896669849311464
+              },
+              "25": {
+                "wealth": 2.958417340584851,
+                "annualized_return": 0.07498885728236271,
+                "annualized_vol_sample": 0.136592284103268,
+                "max_drawdown_monthly": -0.5150399500430967,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.0846544431076022
+              },
+              "50": {
+                "wealth": 2.9435509217879416,
+                "annualized_return": 0.07462787974027352,
+                "annualized_vol_sample": 0.13667057226524731,
+                "max_drawdown_monthly": -0.5150399500430967,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.0796166490776449
+              }
+            },
+            "02": {
+              "0": {
+                "wealth": 3.4814844867154533,
+                "annualized_return": 0.08671992759255609,
+                "annualized_vol_sample": 0.16971470687447138,
+                "max_drawdown_monthly": -0.5397791207458563,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.2474587794708047
+              },
+              "25": {
+                "wealth": 3.464077064281876,
+                "annualized_return": 0.08635683965654795,
+                "annualized_vol_sample": 0.1697798265444216,
+                "max_drawdown_monthly": -0.5397791207458563,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.2424462376472605
+              },
+              "50": {
+                "wealth": 3.4466696418482985,
+                "annualized_return": 0.08599204478527622,
+                "annualized_vol_sample": 0.16985428472528905,
+                "max_drawdown_monthly": -0.5397791207458563,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.2374084436173032
+              }
+            },
+            "03": {
+              "0": {
+                "wealth": 3.722766406145062,
+                "annualized_return": 0.09158540189022046,
+                "annualized_vol_sample": 0.1640696026506034,
+                "max_drawdown_monthly": -0.5158602238732581,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.3144670494746555
+              },
+              "25": {
+                "wealth": 3.7041525741143366,
+                "annualized_return": 0.09122068833295005,
+                "annualized_vol_sample": 0.16414226846163052,
+                "max_drawdown_monthly": -0.5158602238732581,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.3094545076511113
+              },
+              "50": {
+                "wealth": 3.6855387420836117,
+                "annualized_return": 0.09085426019810683,
+                "annualized_vol_sample": 0.16422453762771078,
+                "max_drawdown_monthly": -0.5158602238732581,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.3044167136211542
+              }
+            },
+            "04": {
+              "0": {
+                "wealth": 3.0553757428183457,
+                "annualized_return": 0.07730243570836315,
+                "annualized_vol_sample": 0.15833905257576622,
+                "max_drawdown_monthly": -0.532391921090652,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1169025777998012
+              },
+              "25": {
+                "wealth": 3.040098864104254,
+                "annualized_return": 0.07694249428472122,
+                "annualized_vol_sample": 0.15840526090461132,
+                "max_drawdown_monthly": -0.532391921090652,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.111890035976257
+              },
+              "50": {
+                "wealth": 3.024821985390162,
+                "annualized_return": 0.07658086071808023,
+                "annualized_vol_sample": 0.1584814950604489,
+                "max_drawdown_monthly": -0.532391921090652,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1068522419462996
+              }
+            },
+            "05": {
+              "0": {
+                "wealth": 2.9442468306298606,
+                "annualized_return": 0.07464481530703959,
+                "annualized_vol_sample": 0.1535183866068174,
+                "max_drawdown_monthly": -0.4791068646518762,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.0798530392779957
+              },
+              "25": {
+                "wealth": 2.9295255964767115,
+                "annualized_return": 0.07428576183058766,
+                "annualized_vol_sample": 0.153531707699324,
+                "max_drawdown_monthly": -0.4791068646518762,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.0748404974544514
+              },
+              "50": {
+                "wealth": 2.914804362323562,
+                "annualized_return": 0.07392502038552062,
+                "annualized_vol_sample": 0.15355595623742133,
+                "max_drawdown_monthly": -0.4791068646518762,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.0698027034244944
+              }
+            },
+            "EW5": {
+              "0": {
+                "wealth": 3.2522793711122837,
+                "annualized_return": 0.08179720814060687,
+                "annualized_vol_sample": 0.15267733768419858,
+                "max_drawdown_monthly": -0.5159345616475703,
+                "mean_outer_l1": 0.018538750607987185,
+                "cum_log_wealth": 1.1793560954718303
+              },
+              "25": {
+                "wealth": 3.2252197081299565,
+                "annualized_return": 0.08119481336462564,
+                "annualized_vol_sample": 0.1527359479683502,
+                "max_drawdown_monthly": -0.516147587187459,
+                "mean_outer_l1": 0.018538750607987185,
+                "cum_log_wealth": 1.1710010744791521
+              },
+              "50": {
+                "wealth": 3.198304157290263,
+                "annualized_return": 0.080590928910244,
+                "annualized_vol_sample": 0.15280499989166754,
+                "max_drawdown_monthly": -0.5163605276746909,
+                "mean_outer_l1": 0.018538750607987185,
+                "cum_log_wealth": 1.1626207184853063
+              }
+            }
+          }
+        },
+        "BetaLiquidityPS": {
+          "source_means_monthly_percent": {
+            "01": 0.7635096508300673,
+            "02": 0.6919811397057093,
+            "03": 0.7502792438346796,
+            "04": 0.8228887268639227,
+            "05": 0.7806134762983447
+          },
+          "nlong_mean": {
+            "01": 885.4666666666667,
+            "02": 895.8944444444444,
+            "03": 899.4722222222222,
+            "04": 896.8666666666667,
+            "05": 880.5888888888888
+          },
+          "paths_outer_cost_only": {
+            "01": {
+              "0": {
+                "wealth": 3.2203498845929,
+                "annualized_return": 0.08108590209500521,
+                "annualized_vol_sample": 0.16242872890387147,
+                "max_drawdown_monthly": -0.5561187300998315,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1694900134647268
+              },
+              "25": {
+                "wealth": 3.2042481351699355,
+                "annualized_return": 0.08072469656368786,
+                "annualized_vol_sample": 0.16254033112507119,
+                "max_drawdown_monthly": -0.5561187300998315,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1644774716411825
+              },
+              "50": {
+                "wealth": 3.188146385746971,
+                "annualized_return": 0.08036179294659673,
+                "annualized_vol_sample": 0.16266116772124636,
+                "max_drawdown_monthly": -0.5561187300998315,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1594396776112255
+              }
+            },
+            "02": {
+              "0": {
+                "wealth": 3.0270455728333223,
+                "annualized_return": 0.07663360323447876,
+                "annualized_vol_sample": 0.13333913717175433,
+                "max_drawdown_monthly": -0.5359486073107972,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1075870853716814
+              },
+              "25": {
+                "wealth": 3.0119103449691558,
+                "annualized_return": 0.07627388527688006,
+                "annualized_vol_sample": 0.13341547709174983,
+                "max_drawdown_monthly": -0.5359486073107972,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.102574543548137
+              },
+              "50": {
+                "wealth": 2.9967751171049892,
+                "annualized_return": 0.07591247622683261,
+                "annualized_vol_sample": 0.13350372205413213,
+                "max_drawdown_monthly": -0.5359486073107972,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.09753674951818
+              }
+            },
+            "03": {
+              "0": {
+                "wealth": 3.347744520754647,
+                "annualized_return": 0.08388570158205044,
+                "annualized_vol_sample": 0.13496861589542025,
+                "max_drawdown_monthly": -0.4736732923756381,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.2082868416972987
+              },
+              "25": {
+                "wealth": 3.3310057981508736,
+                "annualized_return": 0.08352356059957322,
+                "annualized_vol_sample": 0.1350278687269498,
+                "max_drawdown_monthly": -0.4736732923756381,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.2032742998737544
+              },
+              "50": {
+                "wealth": 3.3142670755471006,
+                "annualized_return": 0.08315971713361403,
+                "annualized_vol_sample": 0.1350990835046787,
+                "max_drawdown_monthly": -0.4736732923756381,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1982365058437974
+              }
+            },
+            "04": {
+              "0": {
+                "wealth": 3.790119271572391,
+                "annualized_return": 0.09289102245817804,
+                "annualized_vol_sample": 0.13765509589373368,
+                "max_drawdown_monthly": -0.4819872546925546,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.3323974886710337
+              },
+              "25": {
+                "wealth": 3.771168675214529,
+                "annualized_return": 0.09252587267528489,
+                "annualized_vol_sample": 0.13774582610106986,
+                "max_drawdown_monthly": -0.4819872546925546,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.3273849468474894
+              },
+              "50": {
+                "wealth": 3.752218078856667,
+                "annualized_return": 0.09215900626405138,
+                "annualized_vol_sample": 0.13784792742231516,
+                "max_drawdown_monthly": -0.4819872546925546,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.3223471528175321
+              }
+            },
+            "05": {
+              "0": {
+                "wealth": 3.179436492340597,
+                "annualized_return": 0.0801647745159133,
+                "annualized_vol_sample": 0.1780833561006346,
+                "max_drawdown_monthly": -0.565648957841709,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1567039774231818
+              },
+              "25": {
+                "wealth": 3.163539309878894,
+                "annualized_return": 0.07980387674587197,
+                "annualized_vol_sample": 0.17811928072231495,
+                "max_drawdown_monthly": -0.565648957841709,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1516914355996375
+              },
+              "50": {
+                "wealth": 3.147642127417191,
+                "annualized_return": 0.07944128233689218,
+                "annualized_vol_sample": 0.17816438552828734,
+                "max_drawdown_monthly": -0.565648957841709,
+                "mean_outer_l1": 0.011111111111111112,
+                "cum_log_wealth": 1.1466536415696802
+              }
+            },
+            "EW5": {
+              "0": {
+                "wealth": 3.353016588225862,
+                "annualized_return": 0.08399941243522013,
+                "annualized_vol_sample": 0.14385582959811535,
+                "max_drawdown_monthly": -0.5112274854696739,
+                "mean_outer_l1": 0.019602370227742992,
+                "cum_log_wealth": 1.2098604147506673
+              },
+              "25": {
+                "wealth": 3.3235275809434754,
+                "annualized_return": 0.08336122072362095,
+                "annualized_vol_sample": 0.14393891800615044,
+                "max_drawdown_monthly": -0.5116303561363634,
+                "mean_outer_l1": 0.019602370227742992,
+                "cum_log_wealth": 1.2010267432294626
+              },
+              "50": {
+                "wealth": 3.2942143197098823,
+                "annualized_return": 0.0827215728884394,
+                "annualized_vol_sample": 0.14403290730205473,
+                "max_drawdown_monthly": -0.5120329207265013,
+                "mean_outer_l1": 0.019602370227742992,
+                "cum_log_wealth": 1.1921676933031025
+              }
+            }
+          }
+        }
+      },
+      "paired_gross_source_contrasts": {
+        "Illiquidity_05_minus_01": {
+          "mean_monthly_percent": 0.014728810200948635,
+          "circular_block_12m_descriptive_95": [
+            -0.26696222592376506,
+            0.2897842802762662
+          ]
+        },
+        "BetaLiquidityPS_05_minus_01": {
+          "mean_monthly_percent": 0.01710382546827732,
+          "circular_block_12m_descriptive_95": [
+            -0.32274954961159974,
+            0.38383304559188264
+          ]
+        },
+        "Illiquidity_05_minus_BetaLiquidityPS_05": {
+          "mean_monthly_percent": -0.07985032134886497,
+          "circular_block_12m_descriptive_95": [
+            -0.39789556832182865,
+            0.2616429495909996
+          ]
+        }
+      },
+      "cash_artificial": {
+        "0": {
+          "wealth": 1.0,
+          "annualized_return": 0.0,
+          "annualized_vol_sample": 0.0,
+          "max_drawdown_monthly": 0.0,
+          "mean_outer_l1": 0.0,
+          "cum_log_wealth": 0.0
+        },
+        "25": {
+          "wealth": 1.0,
+          "annualized_return": 0.0,
+          "annualized_vol_sample": 0.0,
+          "max_drawdown_monthly": 0.0,
+          "mean_outer_l1": 0.0,
+          "cum_log_wealth": 0.0
+        },
+        "50": {
+          "wealth": 1.0,
+          "annualized_return": 0.0,
+          "annualized_vol_sample": 0.0,
+          "max_drawdown_monthly": 0.0,
+          "mean_outer_l1": 0.0,
+          "cum_log_wealth": 0.0
+        }
+      }
+    }
+  }
+}
