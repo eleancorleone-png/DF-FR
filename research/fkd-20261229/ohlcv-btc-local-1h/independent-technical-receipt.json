@@ -1,0 +1,48 @@
+{
+  "status": "PASS_TECHNICAL_ONLY",
+  "jan": {
+    "absent_open_hours": 0,
+    "bad_close_rows": 0,
+    "complete_four_hour_buckets": 186,
+    "incomplete_four_hour_buckets": 0,
+    "missing_hours": 0,
+    "month_pairs": 1,
+    "private_numeric_field_checks": 2232,
+    "recorded_attempts": 4,
+    "recorded_http200": 4,
+    "valid_hours": 744
+  },
+  "mar2020_dec2022": {
+    "absent_open_hours": 24,
+    "bad_close_rows": 6,
+    "complete_four_hour_buckets": 6198,
+    "incomplete_four_hour_buckets": 18,
+    "missing_hours": 30,
+    "month_pairs": 34,
+    "private_numeric_field_checks": 74376,
+    "recorded_attempts": 68,
+    "recorded_http200": 68,
+    "valid_hours": 24834
+  },
+  "march2020": {
+    "absent_open_hours": 1,
+    "bad_close_rows": 1,
+    "complete_four_hour_buckets": 185,
+    "incomplete_four_hour_buckets": 1,
+    "missing_hours": 2,
+    "private_numeric_field_checks": 2220,
+    "valid_hours": 742
+  },
+  "feb2020": "HOLD_NO_RAW_OR_DERIVED_RETAINED",
+  "source_pairs_total": 35,
+  "request_attempts_total": 72,
+  "private_numeric_field_checks_total": 76608,
+  "private_numeric_field_differences": 0,
+  "new_requests": 0,
+  "raw_values_output": 0,
+  "derived_values_output": 0,
+  "derived_hashes_output": 0,
+  "main_program_calls": 0,
+  "freeze_exclusion": "only_Jan2020_and_Mar2020_Dec2022_as_prelocked",
+  "economic_validity": "NOT_EVALUATED"
+}
