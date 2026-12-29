@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T12:14:21.149Z",
+  "updated_utc": "2026-12-29T12:27:13.110Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -986,6 +986,48 @@
       "ref": "7ded7d871c037001fbd5270d75b74945bb74f8a2",
       "path": "research/stage-b-shadow-20261229/usdm-source-arrival/RESULT.md",
       "scope": "One actual metadata request and WS, two closed and two witnesses; deadline three-target HOLD, independent40. No economics/fills; absolute HOLD."
+    },
+    {
+      "name": "Native systemd and Spot continuous service candidate",
+      "ref": "538f155f1bb3438e3b84231f7c928af0f75f3146",
+      "path": "research/stage-b-shadow-20261229/persistent-service-candidate/RESULT.md",
+      "scope": "Actual synthetic native restart/permanent isolation, 600 events, independent51. Spot actual cutover after old R2."
+    },
+    {
+      "name": "USDM resident source and Windows host actual",
+      "ref": "3144eb9ba338b24d3a0684c35603f167be8c8784",
+      "path": "research/stage-b-shadow-20261229/usdm-persistent-source/RESULT.md",
+      "scope": "Actual user service and foreground host Running, PID unchanged and source observation persisted; no real or virtual fills; no OS reboot test."
+    },
+    {
+      "name": "Daily material and causal warmup",
+      "ref": "07d8de2143ff86bd2196274fd8a92858c01fc16c",
+      "path": "research/stage-b-shadow-20261229/daily-prototype-material/RESULT.md",
+      "scope": "Actual prior six prototype IDs discoverable; 188 synthetic and 72 independent warmup checks. Real daily consumer NOT_CONNECTED."
+    },
+    {
+      "name": "Universe layered candidate selector",
+      "ref": "07d8de2143ff86bd2196274fd8a92858c01fc16c",
+      "path": "research/stage-b-shadow-20261229/market-universe-selector/RESULT.md",
+      "scope": "Synthetic execution, distinct market metric units and budget; actual source not yet connected; fixed identity binding required."
+    },
+    {
+      "name": "Linear USD-M C5 synthetic ledger",
+      "ref": "07d8de2143ff86bd2196274fd8a92858c01fc16c",
+      "path": "research/stage-b-shadow-20261229/usdm-linear-c5-fixture/RESULT.md",
+      "scope": "Reuse precise old C5 transaction, 16 source/effects/44 balanced postings, independent69; full synthetic economics only, no fills."
+    },
+    {
+      "name": "Native foreground cutover counterexample and procedure",
+      "ref": "4d207f626eef41f5ec7a54ad8aedbfd303a47e9a",
+      "path": "research/stage-b-shadow-20261229/persistent-host-cutover/RESULT.md",
+      "scope": "Synthetic native wait early-return counterexample, corrected host and exact Spot cutover appendix; no reboot claim."
+    },
+    {
+      "name": "USDM mark and settled funding binding",
+      "ref": "4d207f626eef41f5ec7a54ad8aedbfd303a47e9a",
+      "path": "research/stage-b-shadow-20261229/usdm-mark-funding-binding/RESULT.md",
+      "scope": "25 synthetic +11 independent controls, pending vs settled field separation; real cross-source coverage/clock/financial effect unknown."
     }
   ],
   "active": [
