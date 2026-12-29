@@ -1,0 +1,12 @@
+[Unit]
+Description=DF-FR existing mature reference segment gate
+
+[Timer]
+OnBootSec=90s
+OnUnitInactiveSec=60s
+AccuracySec=10s
+Unit=df-fr-mature-reference.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target

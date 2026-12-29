@@ -1,0 +1,12 @@
+[Unit]
+Description=DF-FR private mature reference once-per-continuous-segment gate
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/northstarlab/df-fr-shared-arrival-journal-20261229-private/mature-reference-timer-r1
+ExecStart=/usr/bin/python3 -B /home/northstarlab/df-fr-shared-arrival-journal-20261229-private/mature-reference-timer-r1/gate.py
+TimeoutStartSec=180s
+UMask=0077
+NoNewPrivileges=true
+StandardOutput=null
+StandardError=null
