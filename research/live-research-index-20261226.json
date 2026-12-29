@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T10:06:58.412Z",
+  "updated_utc": "2026-12-29T10:23:04.461Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -848,6 +848,30 @@
       "ref": "3a3581480b64f601eaaa84a772e3194995f0ee79",
       "path": "research/fkd-20261229/openap-liquidity-two-proxies/RESULT.md",
       "scope": "Independent two-proxy fixed historical question, 3600 records, 15319 cold checks; no stable gross or net support; URA233."
+    },
+    {
+      "name": "FKD durable predeclared parent reference",
+      "ref": "f96978fa16ad2e151862544050743bc690176f96",
+      "path": "research/fkd-20261229/r5-parent-retention/RESULT.md",
+      "scope": "Two native synthetic dev/obs tasks retain strictly losing parent; 715 cold checks. Engineering only."
+    },
+    {
+      "name": "FKD own EUR COT confirmation factor",
+      "ref": "0fb305496bcda4a52d7e24b76dddc7881cd51e78",
+      "path": "research/fkd-20261229/eur-cot-confirm-factor/RESULT.md",
+      "scope": "201 exposed historical weeks, 7 arms, 10528 independent checks, net increment not supported, URA234."
+    },
+    {
+      "name": "FKD actual isolated URA234 read-only reference",
+      "ref": "1ef7a526a5e3e38f9f0a9516138b1bcdb5e20328",
+      "path": "research/fkd-20261229/ura234-reference-candidate/RESULT.md",
+      "scope": "220 prefix retained, 14 added actual read-only lookup. Source and runtime independent checks. No native automated consumption or formal deployment."
+    },
+    {
+      "name": "FKD20 scoped current-batch convergence",
+      "ref": "87e8bf997a45a882fd2f09fe74a2ce92b9b22f0c",
+      "path": "research/fkd-20261229/FKD20-SCOPED-CLOSURE.md",
+      "scope": "Initial FKD01–20 evidence coverage and failure explanation; no new qualifying strategy, general autonomous economic gain unproved; independent prospective HOLD unchanged."
     }
   ],
   "active": [
