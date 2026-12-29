@@ -779,6 +779,13 @@
       "evidence_file": "experiments/fkd-treasury-term-spread-20261229/evidence-delta.json",
       "evidence_sha256": "625899f0a3ffb0aa8d5ee2a89f7c3cf6f4682d53b138fe6ee9006f92e4df77e2",
       "result_commit": "3065c33dca2f68b28c1dbdabe43b340f185a1639"
+    },
+    {
+      "asset_file": "experiments/fkd-eur-cot-legacy-20261229/asset-delta.jsonl",
+      "asset_sha256": "015960712304e6e52d853aed4498a7fdbd34a17236f778ab9abae9a6a64bd87b",
+      "evidence_file": "experiments/fkd-eur-cot-legacy-20261229/evidence-delta.json",
+      "evidence_sha256": "2e3db41445c7cbe423866ee587ef582050acb69efcb96fc98d7224320b5925db",
+      "result_commit": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5"
     }
   ],
   "limits": [
