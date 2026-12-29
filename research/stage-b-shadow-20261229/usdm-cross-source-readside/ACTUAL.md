@@ -1,0 +1,3 @@
+# Actual USD-M causal association (one mature local snapshot)
+
+Current active single segment had at least 60 closed bars with witnesses, and Mark source was active. A single local read-only reserved run of the fixed entry completed PASS_ARRIVAL_ASSOCIATION_ONLY: 60 closed bars, 60 causally prior Mark associations, same running epochs before and after; zero new network requests or economic calculations. Pending funding schedule data are not actual settled funding, execution price/BBO/fills and net economic value remain unknown. Absolute cross-clock remains HOLD, no formal qualification. Private pair values, actual source times, identities and data hashes are not exported. Reservation retained, do not repeat.

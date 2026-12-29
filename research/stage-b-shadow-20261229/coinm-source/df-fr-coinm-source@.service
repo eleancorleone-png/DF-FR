@@ -1,0 +1,17 @@
+[Unit]
+Description=DF-FR private CM %i source-only research candidate
+StartLimitIntervalSec=900
+StartLimitBurst=3
+[Service]
+Type=simple
+WorkingDirectory=/home/northstarlab/df-fr-coinm-source-20261229-private
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/bin/python -B /home/northstarlab/df-fr-coinm-source-20261229-private/service.py run %i
+Restart=no
+RestartForceExitStatus=75
+RestartSec=60s
+RestartPreventExitStatus=78
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=15s
+
