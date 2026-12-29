@@ -1,0 +1,34 @@
+# FKD NI financing-tail source lock (research only)
+
+## Scientific question and evidence
+
+Test a predeclared nonlinear economic association: does excluding the highest positive net-issuance group add historical portfolio-layer value versus holding all seven NI groups, rather than asking a development ranking algorithm to pick a winning sleeve? This is distinct from the completed AC rank/evaluation audit and prior dividend/payout D/P study. The URA branch reference retrieved before this study has 103 additive deltas (blob 2f4c30960e721385d6288ca978a00fa55031b851); the original 118-account asset base and delta path names had no explicit NI/repurchase/dilution cohort match. This is limited dedup evidence, not proof every historical mention is absent.
+
+Source: French historical FIZ archive https://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/data_library_202412_archive.html exact displayed href ftp_202412/Portfolios_Formed_on_NI_CSV.zip. Official definition https://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/Data_Library/det_port_form_NI.html : NI is the change in natural log of split-adjusted shares outstanding from fiscal yearend t-2 to t-1; annual June formation with NYSE breakpoints, eligible NYSE/AMEX/NASDAQ firms. The archive is FIZ December 2024 vintage, not point-in-time historical snapshots. Publication availability by observation month and real trading affordability are unproven.
+
+Fama-French 2016 https://doi.org/10.1093/rfs/hhv043, author draft https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=2503174&mirid=1&type=2 section II/Table 5 defines seven groups: negative NI, zero NI, five positive-NI quintiles. The article suggests high issuance returns can reflect profitability and investment exposures; no causal inference. Earlier Fama-French 2008 https://doi.org/10.1111/j.1540-6261.2008.01371.x used a different negative grouping, and Pontiff-Woodgate 2008 https://doi.org/10.1111/j.1540-6261.2008.01335.x reports weaker pre-1970 evidence. The archive's actual exact header and preamble, not these papers alone, must establish mutual exclusivity; if unclear hold rather than map by resemblance.
+
+Rights: https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html grants academic-style use and prohibits redistribution. Raw archive, source lines and return values remain private; publication only allowed attributed aggregate research summaries and code, no reconstructible time series. No trading, fees, frozen data, or public raw archive.
+
+## One exact source acquisition and non-value schema lock
+
+URL https://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/ftp_202412/Portfolios_Formed_on_NI_CSV.zip ; metadata-only HEAD observed status 200 no redirect, 124064 bytes, application/x-zip-compressed, Last-Modified Thu, 22 May 2025 19:03:04 GMT, ETag "22af3b254ccbdb1:0", no Content-Encoding. These are transport identity pins, not an authors' signed content hash; actual SHA-256 captured once. No redirects or retries. Root only after fixed commit and independent cold review may run: cd /home/northstarlab/df-fr-fkd-ni-20261229-private && python3 -B acquire.py . Exact one GET pre-attempt receipt cannot be reused, even if fail. No data conversion, scoring, or observation opens.
+
+Zip gate: single flat safe CSV member only, bounded 10MiB uncompressed, no encrypted/active/other content; stream only non-value preamble, first monthly value-weight section title and next nonblank raw column header. Hard refusal if a date-form row precedes the header or title unknown. Preserve precise metadata private; no output value or row. A named CAPTURED_PENDING_AUTHOR_SEMANTICS receipt does not establish labels or coverage. Next independent schema review verifies title, return units, 7 direct mutually exclusive groups (one negative, zero, five strictly positive quintiles) and excludes overlapping decile/bucket variants. No guess, relabel, share sign or selection based on return values. Exact source preamble may be insufficient despite article; HOLD prior to extraction if semantics unconfirmed. Future label-only date coverage gate and missing sentinel rejection must be fixed before reading labels; only monthly VW rows/required columns. No undocumented numeric units or inferred returns.
+
+## Frozen descriptive research comparison (conditional, no scoring yet)
+
+Two 180-month paths 1993-07..2008-06 and 2009-07..2024-06, each 15 complete July-June author formation cycles; publication-gap buffer 2008-07..2009-06 omitted. Both fixed periods are already historically exposed and neither is independent prospective OOS. No training or re-selection. No early/late selection, no adaptive mapping. If source labels, date coverage, units, data rights, or required return validity unavailable: HOLD. Source value-weighted total simple return percent may be used only when archive semantics confirmed, convert to decimal once; reject missing sentinel -99.99/-999, impossible <=-100% values, gaps, duplicates; no imputations or fill-forward.
+
+Seven distinct anonymous research sleeves after exact label verification: N (NI<0), Z (NI=0), P1..P5 strictly increasing NI among firms with positive NI. Eighth sleeve CASH zero return synthetic bookkeeping contrast, not investable T-bill. Seven fixed candidate policies:
+* EW7 each of N,Z,P1..P5 1/7 (all positive and nonpositive author groups equal weighted, not market portfolio).
+* EW6_EX_P5 each N,Z,P1..P4 1/6, P5 zero.
+* P5 only (opposite/tail control).
+* P1_4 equal 1/4 positive low-to-middle issuers, no other holdings.
+* N only.
+* Z only.
+* CASH only.
+
+Fixed monthly external target allocation with normal drift-to-target turnover; underlying author annual June stock formation/July-June returns are separate, and underlying turnover/cost not known. R5 economic core reused across all arms with exact rational weights, same timestamps and same cost model; outer cost sensitivities 0 and 25 basis points of the existing R5 turnover convention and identical initial/terminal accounting. No separate runtime. Report net log wealth and annualized net log rate (180 months) and paired contrast EW6 minus EW7 primary, P1_4 minus P5 secondary, N/Z/CASH descriptive; both periods separately. Same underlying author stock groups (disjoint economic definitions) and correlated exposures: no independent strategy count claim. Equal monthly sleeve capital targets are not equivalent to the author's stock-level VW portfolio or cost-realistic investment NAV. No stock turnover, spreads, borrowing, beta neutrality or causal effect established. Only aggregate allowed export, no full-label rank calibration or formal strategy qualification.
+
+Independent cold review and fixed commit of source gate before one GET. Independent source metadata review prior to any return extraction; no scoring authorized by this protocol alone. No PRD modifications, no Stage A frozen data, no actual trading, no fee or deployment.
