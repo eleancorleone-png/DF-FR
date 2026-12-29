@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_PRACTITIONER_TRANSFER_NO_ABSOLUTE_NET_INCREMENT",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-PRACTITIONER-R2-REFERENCE",
+  "base_assets": [
+    "URA-HMA-LONG-REFERENCE-TREND-20261228-1",
+    "URA-X07A-REAL-REAL-FIDELITY-20261227-1"
+  ],
+  "new_asset_id": "URA-FKD-PRACTITIONER-R2-REFERENCE-20261229-1",
+  "new_source_result_ref": "git:blob:d9af67a93ec2f8ea1c11ae7f491b2a30f4ee213b",
+  "raw_result_sha256": "a0e147635def737ef365cbe335bc2b46814dfe73ea9c73f0f37a76f71a33e0a2",
+  "result_commit": "c008cea939f4633c9aa8b559edc479d182ace9ba",
+  "disposition": "固定 Connors R2 对 Coin Metrics Inc. PriceUSD（CC BY-NC4.0）BTC/ETH 日参考价跨域研究：DEV 2018–22 1826日、OBS 2023–25 1096日，同一旧已暴露历史。Wilder RSI2三日连降、SMA200趋势域、RSI2>75退出；信号t至t+1参考仓位、收益t+1→t+2；两资产五固定臂×0/25bp假设L1费用，完整标签、不选胜。DEV两资产R2毛净均负；OBS R2毛→25bp净总log BTC .517615→.292615、ETH .488582→.313582；比仅SMA gate净低 .489323/.329566，0bp毛差仍低 .349323/.209566。无趋势R2对照中BTC净差−.163298，ETH+.078239；ETH零费差−.036761，交易节省抵消毛差。OBS持仓日270/1096、199/1096；R2 25bp假设DD约26%/20.5%，仅SMA gate36.6%/45.8%，HOLD32.1%/63.9%；低敞口与较低绝对收益并存，风险未匹配。成本扩大差距但非唯一根因；应核查风险/时间暴露、简单控制、完整经济成本与独立域，不把历史正值、更低DD、单一绝对收益差当作alpha或永久排除依据。DEV独立219项聚合核验，OBS私有源独立Decimal80重建228项，最大差1.24e−14；隔离日频参考代理复用，非真实金融独立证据或正式资格。",
+  "retained_gaps": [
+    "旧固定历史已暴露、BTC/ETH相关非独立前瞻样本；原S&P500策略与原收盘成交未复现，历史信息首次可得性 UNKNOWN。Coin Metrics Inc. CC BY-NC4.0，原始数据保留私有，不再分发。",
+    "参考价与假设成本log代理非实盘净值或真实成交，无实际费用、价差、税、融资、流动性核验。",
+    "未匹配风险或时间暴露，不作纯alpha或因果推断；无新生成、培养或选择，不证明通用评价错误、不泛化、不新增硬排除；独立隔离日频代理不宣称R5月Worker日频能力。正式资格 NOT_EVALUATED；独立金融证据 NOT_ESTABLISHED。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:d9af67a93ec2f8ea1c11ae7f491b2a30f4ee213b",
+  "new_asset_content_hash": "6ec99f0491dc01d815aa48ccb967c25c843bd604e0a6279679c59937bfba0579"
+}
