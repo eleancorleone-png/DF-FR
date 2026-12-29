@@ -1,0 +1,45 @@
+{
+  "schema": "DF-FR.FKD.BTC_COMMON_4H_CLOCK_LOCAL.v1",
+  "capture_source_ref": "95f925b6287672ef4d6163846d33a5336206d785",
+  "source_technical_receipt": "00a819572be7ec35cf6172e3f09bd24a05804af2",
+  "source_scope": "ORIGINAL_HOST_LOCAL_ONLY_APPROVED",
+  "economic_output": "PRIVATE_NO_MODEL_READ_OR_TRANSFER",
+  "code_sha256": "63d6ee1576c6c6efc517ad3e3a9b84ea379f0b4bcaecf8b957689a0c022682ec",
+  "reference_sha256": "184fc436fd85bec4df2f558c044f74a6bb92cc24be43b41f11bfa4ee46727314",
+  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "source_attribution": "Binance Vision official Spot BTCUSDT 1h data, Dataset Terms v1.1 and CC BY-NC-SA 4.0; local personal non-commercial descriptive study; exact 4h bars reconstructed from four complete aligned hours; not official 4h bars.",
+  "development": [
+    "2020-03-01T00:00Z",
+    "2021-01-01T00:00Z exclusive"
+  ],
+  "observation": [
+    "2021-01-01T00:00Z",
+    "2023-01-01T00:00Z exclusive"
+  ],
+  "excluded": "Isolated January 2020 not used; February missing block remains HOLD; malformed hour closes excluded and incomplete 4h buckets removed; no patching or interpolation.",
+  "arms": [
+    "ST 4h ATR10/3",
+    "ST 1h ATR10/3",
+    "ST 1h ATR40/3",
+    "SMA 4h20",
+    "Donchian 4h20",
+    "HOLD",
+    "CASH"
+  ],
+  "common_clock": "Every complete adjacent 4h bucket, target at t uses bucket t−8h closing and aligned hour signals at same completed end; full preceding 4h session delay. Mark open t to next adjacent open, neither actual executable fill nor intrabar order. All arms at same 4h rebalance clock; 1h40 nominal elapsed scale comparable to 4h10, not identical TR/indicator semantics.",
+  "segments": "Reset indicators and cash at phase boundary and after missing or incomplete 4h bucket; 21 complete coarse bars for Donchian then one extra full safe bucket, next adjacent open required. No return across a gap; segment conditional marked terminal wealth not forced liquidation. No continuous full-history economic claim.",
+  "cost_bp_per_gross_l1_including_cash": [
+    0,
+    5,
+    25,
+    50
+  ],
+  "controls": {
+    "new_controls": 9,
+    "status": "PASS_ARTIFICIAL_ONLY",
+    "market_reads": 0,
+    "economic_values_exported": 0
+  },
+  "boundary": "No source download, no raw data redistribution, no values/returns/rankings/derivative hashes in tool output or Git, no tuning from private results, no new model/evaluator, no frozen or real trades, no qualification or deployment.",
+  "independent_source_technical_receipt": "c7d513cc2dd08a33895f4d60d82fc5543d81c871"
+}
