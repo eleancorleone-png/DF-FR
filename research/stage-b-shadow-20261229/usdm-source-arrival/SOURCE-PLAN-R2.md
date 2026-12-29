@@ -1,0 +1,2 @@
+# R2: all accepted frames have nondecreasing source E
+R1 remained unexecuted. The source event sequence is checked across initial and later labels and updated only after accepted frame. Same E is permitted only for exact identical nested kline; equivalent closed replay then reaches unchanged journal dedup. Across later labels or updates a changed payload at same E is refused. All prior scope and source identity, network caps and permissions remain unchanged. No live request in this revision.
