@@ -800,6 +800,13 @@
       "evidence_file": "experiments/fkd-openap-total-residual-vol-20261229/evidence-delta.json",
       "evidence_sha256": "bd3daeaac7fef1a7427d285a3c78687f6c24ee32f71270f86ba023e9fbc59934",
       "result_commit": "6eb169806234a0109c12cb97b92cb5c9515229b9"
+    },
+    {
+      "asset_file": "experiments/fkd-openap-pead-proxies-20261229/asset-delta.jsonl",
+      "asset_sha256": "743acc9efdb3e23bd0c843a896ecc429615f868fcf2790131103eb1a839070c9",
+      "evidence_file": "experiments/fkd-openap-pead-proxies-20261229/evidence-delta.json",
+      "evidence_sha256": "e40db23afee14098ded2f32aae4bdc2b29b7d57e77ff86e64cd5c0d5110b284f",
+      "result_commit": "6e89ddcbe43d484e9e220cc3b5cb894c8488081c"
     }
   ],
   "limits": [
