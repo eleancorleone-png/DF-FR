@@ -1,0 +1,32 @@
+{
+  "status": "PASS_LIMITED_COLD_ARITHMETIC_AND_SOURCE_CONTRACT",
+  "checks": 22772,
+  "source_sha256": "1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93",
+  "rows": 5400,
+  "r2_study_sha256": "3c18eb732762685cfa924f3b3612a054abebad420eff383d48846f251fb94d19",
+  "result_sha256": "b5c3bd8d6833f1db9c23960bdfd13b375250d3d0d5d81db649dfa2bfac101162",
+  "signal_crossings_nominal_then_held": {
+    "High52": [
+      0,
+      36
+    ],
+    "Mom6m": [
+      0,
+      6
+    ],
+    "Mom12m": [
+      0,
+      2
+    ]
+  },
+  "paths": 114,
+  "block_contrasts": 10,
+  "limits": [
+    "NO GET",
+    "no original script import or execution",
+    "author historical portfolio sleeve returns and assumed outer turnover only",
+    "constituent identity overlap turnover execution costs and vintage availability unknown",
+    "not independent OOS or financial effectiveness",
+    "local record supports R1 never-run assertion but cannot independently establish absence of prior execution"
+  ]
+}
