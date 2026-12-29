@@ -1,0 +1,30 @@
+{
+  "status": "PASS_INDEPENDENT_URA234_READ_ONLY_RUNTIME",
+  "checks": 2254,
+  "catalog_sha256": "2bf9a97c64f4279475ea2600dfcdd4dd9308ea2d897ca8deec83fd2f715e56b7",
+  "manifest_sha256": "bbb22a9eb61c454213ca37c817b1174b34f7064e5a5d3a80cb9780dea8489fab",
+  "runtime_wheel_sha256": "604cd35c1c3bd3e181acb7f1c961bc849d739af015b233f60e789739cf6dd8cd",
+  "source_files": 75,
+  "changed_files": [
+    "pyproject.toml",
+    "src/df_fr_runtime/__init__.py",
+    "src/df_fr_runtime/reviewed-topic-catalog.json"
+  ],
+  "wheel_record_checks": 79,
+  "installed_record_checks": 83,
+  "base_count": 118,
+  "additive_count": 116,
+  "new_asset_lookups": 14,
+  "old_manifest_lookup": 1,
+  "reopen_lookup": 1,
+  "reject_controls": 4,
+  "old_mirror_unchanged": true,
+  "new_mirror_unchanged": true,
+  "old_source_unchanged": true,
+  "scope": "READ_ONLY_REFERENCE_NOT_AUTOMATIC_KNOWLEDGE_CONSUMPTION",
+  "worker_runs": 0,
+  "market_gets": 0,
+  "real_orders": 0,
+  "formal_qualification": "NOT_EVALUATED",
+  "formal_deployment": false
+}
