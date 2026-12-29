@@ -1,0 +1,17 @@
+{
+  "absolute_clock": "HOLD",
+  "account_calls": 0,
+  "actual_market_requests": 0,
+  "checks": 57,
+  "economic_values_output": 0,
+  "history": "NOT_RUN",
+  "live_authorization": "ABSENT",
+  "live_db": "ABSENT",
+  "preflight": "PASS_NO_NETWORK_META_IDENTITY_LOCAL_ONLY",
+  "raw_market_values_output": 0,
+  "real_orders": 0,
+  "source": "wss://fstream.binance.com/market/ws/solusdt@markPrice",
+  "source_only": "MARK_INDEX_INDICATIVE_FUNDING",
+  "status": "PASS_SYNTHETIC_MARK_SOURCE_SERVICE_ONLY",
+  "virtual_fills": 0
+}
