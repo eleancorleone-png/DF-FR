@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_RISK_GRADING_NOT_STABLE_RETURN_ADVANTAGE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-OPENAP-TOTAL-RESIDUAL-VOL",
+  "base_assets": [
+    "URA-FKD-OPENAP-HIGH52-QUINTILES-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-OPENAP-TOTAL-RESIDUAL-VOL-20261229-1",
+  "new_source_result_ref": "git:blob:839f22a7361dd16e622c512afdc276dacdf347ad",
+  "raw_result_sha256": "1613892d7078409dba7668084457a28cc503721ad7aad0640aa2d388bd03d856",
+  "result_commit": "6eb169806234a0109c12cb97b92cb5c9515229b9",
+  "disposition": "复用OpenAP 2026.10现有CC BY4.0固定作者VW五分位Parquet，零新GET；旧French RESVAR/VAR仅HEAD200、单位未确证HOLD保持，不重复。作者v2.1.0固定源码同日CRSP+FF3、同permno-month含截距OLS至少15个有效日，RealizedVol=共同残差有效样本日超额收益std（不是SignalDoc误写的CAPM残差），IdioVol3F=同日日频FF3残差std。Var(y)=Var(fitted)+Var(ε)同样本OLS正交，低ε不必低总风险；VolSD成交量std/AHT异时间尺度排除。两者Sign−1、同月形成、VW、五组，Q05低原风险。固定1990–2004/2005–2019各180月、3600组行，所有五袖、人工同族EW5/现金、0/25/50bp假设外层毛L1成本。140760项SQL/Decimal与Faber核内部检查，独立15312项复核含78路径6区块对照全一致。总Q05−Q01月均百分点1.06321→.24742；残差1.16565→.31456；跨家族低风险差−.19753→−.00567，全部六区块区间跨零。25bp外层费总风险Q05年化波动11.02%→9.98%、DD−19.93%→−36.93%；残差12.12%→11.42%、DD−23.30%→−43.94%，两族两窗均从Q01至Q05历史风险逐级下降。低风险不等高收益，后窗两族Q04点值年收益超过Q05，Q05内部实际成分换手未计。保留同样本风险语义与限定风险分级观察，非因果因子增量、风险预测、实际净优势或正式资格。",
+  "retained_gaps": [
+    "作者聚合回报源为已暴露2026修订版；实际逐股持仓、原样本可得时间和底层交易摩擦未获，两个分组不同成分、共同数据不等相同风险暴露。",
+    "费用仅外层组合毛L1假设，固定Q05初始2L1、后无外层切换，不代表逐月成分真实换手/成交/融资/风险控制；人工同族等权非市场基准，Q05−Q01不是实际LS账户。",
+    "历史风险分级单调仅限定观察；全部区块区间跨零，未作多重检验校正，Ang/Bali/Cakici/Huang研究表明细节及上月反转可影响结果；不作长期普适Alpha、真实风险预测或策略资格结论。",
+    "无新数据、无旧研究重跑、无PRD冻结/真实资金或正式部署变更。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:df59d8797feb9c7484e58d80a39c30502be4049d",
+  "new_asset_content_hash": "7bdda99b1cf4a7b9d9a726b4f2dca554cffb4ee144d33536bab7286056580abd"
+}
