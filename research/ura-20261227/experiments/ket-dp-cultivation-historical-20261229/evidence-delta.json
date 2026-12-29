@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "NOT_SUPPORTED_SCOPED_HISTORICAL",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "KET-DP-WIDE-NURTURE-HISTORICAL",
+  "base_assets": [
+    "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1",
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+    "URA-EBR-R-COMMON-ECONOMIC-CONTRAST-20261228-1"
+  ],
+  "new_asset_id": "URA-KET-DP-CULTIVATION-HISTORICAL-20261229-1",
+  "new_source_result_ref": "git:blob:5f593c481c028e152a6c00341230be625390224a",
+  "raw_result_sha256": "2e72ec422e24a7d09d11d8203d951a20bfdba7797111d5d503ee4c7e77529a45",
+  "result_commit": "c4d83074f4c833c64591fd2b755a4ef2ced38bac",
+  "disposition": "D/P 作者组合层限定负知识：Fama–French Dec2024 FIZ 月度价值加权总收益，zero 与正股息 Q1–Q5 六互斥袖；开发 1952–1974/1975–1994、锁后观察 1995–2024，四臂各 4 唯一候选、2064 开发候选月步。盲选、经济选择、高股息结构先验、开发父代邻域培养同锁 Q5；培养父 Q5、子 Q4+Q5/ZERO+Q5 未胜开发选择。16 槽 7 个唯一候选、4 提名仅 1 唯一经济身份、未选 12 槽本臂观察 UNKNOWN，不能判其无效。25bp 假设外层风险袖 L1 交易摩擦下，Q5 年化净 log 10.3666748658%，等权六组 10.9278813239%，差 −56.1206458bp（配对 12 月区块区间 [−456.922356,+329.025196]bp）；Q5 月末最大回撤 −62.8525445% vs 等权 −50.7259363%，尽管外层年化 L1 较低 .033333 vs .218273，未带来更高净经济价值。主 CULTIVATE−ECON 与 KNOW−ECON、ECON−RNG 均严格 0（同策略，非等效检验），不支持预设 0.005 年净 log 增益。独立开发锁 249/249、Q5/EW6 两条 25bp 路径 Fraction 核验 2959/2959，无新 GET 或完整实验重跑。知识用途仅限定域科研：固定高股息及结构邻域培养只能作为候选供给，不能默认财务增益；必须保留等权、父代、现金和未评价候选，先检验真实净价值。不得将结论升级为永久生成禁令、自动反选或正式资格。",
+  "retained_gaps": [
+    "作者 FIZ 同一重构 vintage 历史留出，非真实前瞻、非独立金融样本、非逐股 PIT；组内持仓重构、执行、税、融资、回购及真实费用未知。作者许可仅学术式汇总/图表，原件私有不再分发。",
+    "四臂同 Q5，主差0由身份相同决定，不是普适无效或统计等效。单个固定 hash slate/一次历史窗，风险/行业/因子未匹配；不外推所有市场、持有域或策略。",
+    "未选 12 槽保持 UNKNOWN，不宣称错杀或永久淘汰。真实历史入口尚未接入统一 Worker；本资产未改变正式 PRD、冻结、资格、风险授权。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:7c6b006f03bf7df09cd6f00be979b31db9f48790",
+  "new_asset_content_hash": "2829559d542deade768551603b213abf31f4511b0327ce215d753a92c3992340"
+}
