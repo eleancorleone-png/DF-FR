@@ -1,0 +1,174 @@
+{
+  "status": "PASS_EXACT_COUNTS_TOLERANCE",
+  "source_receipt_sha256": "9cc919b5cf9007659270c3c1ab6534e7ff75955d1be1a498fb41b22adcbd632d",
+  "paired_summary_sha256": "1defd61c7a03764d988690da3b8c097a01b21e6ecf8c4a077bca6f481bb90bc0",
+  "sources": {
+    "T": {
+      "sha256": "1dbd8bc8cc4b88f3b29c9693f6c91f27eef597f32664caa807250147d4db04e7",
+      "bytes": 71797,
+      "full_months": 1170,
+      "scope_months": 720,
+      "numeric_cells": 4320,
+      "unit_explicit_percent": false
+    },
+    "X": {
+      "sha256": "5a0e12d4201c0fd771c6cbc3fa769ea559ffcd04fc421aeff329235ea564bc0e",
+      "bytes": 71749,
+      "full_months": 1170,
+      "scope_months": 720,
+      "numeric_cells": 4320,
+      "unit_explicit_percent": false
+    }
+  },
+  "checks": {
+    "months": 2,
+    "mean": 36,
+    "sign_count": 24,
+    "decomposition": 12,
+    "telescoping": 12
+  },
+  "max_mean_error_float": 4.4444444444444444e-51,
+  "errors": [],
+  "aggregate": {
+    "P1": {
+      "months": 360,
+      "scope": {
+        "small": {
+          "H-L": {
+            "means_exact_rational": [
+              "-373/18000",
+              "-6781/18000",
+              "89/250"
+            ],
+            "positive_total_months": 172,
+            "negative_total_months": 188,
+            "zero_total_months": 0
+          },
+          "M-L": {
+            "means_exact_rational": [
+              "2261/36000",
+              "-1877/18000",
+              "401/2400"
+            ],
+            "positive_total_months": 185,
+            "negative_total_months": 174,
+            "zero_total_months": 1
+          },
+          "H-M": {
+            "means_exact_rational": [
+              "-3007/36000",
+              "-613/2250",
+              "2267/12000"
+            ],
+            "positive_total_months": 162,
+            "negative_total_months": 198,
+            "zero_total_months": 0
+          }
+        },
+        "big": {
+          "H-L": {
+            "means_exact_rational": [
+              "3941/36000",
+              "-3263/12000",
+              "1373/3600"
+            ],
+            "positive_total_months": 184,
+            "negative_total_months": 176,
+            "zero_total_months": 0
+          },
+          "M-L": {
+            "means_exact_rational": [
+              "-179/7200",
+              "-1459/7200",
+              "8/45"
+            ],
+            "positive_total_months": 172,
+            "negative_total_months": 188,
+            "zero_total_months": 0
+          },
+          "H-M": {
+            "means_exact_rational": [
+              "403/3000",
+              "-1247/18000",
+              "733/3600"
+            ],
+            "positive_total_months": 203,
+            "negative_total_months": 155,
+            "zero_total_months": 2
+          }
+        }
+      }
+    },
+    "P2": {
+      "months": 360,
+      "scope": {
+        "small": {
+          "H-L": {
+            "means_exact_rational": [
+              "-623/7200",
+              "-2099/6000",
+              "9479/36000"
+            ],
+            "positive_total_months": 168,
+            "negative_total_months": 192,
+            "zero_total_months": 0
+          },
+          "M-L": {
+            "means_exact_rational": [
+              "-181/1440",
+              "-2063/9000",
+              "3727/36000"
+            ],
+            "positive_total_months": 178,
+            "negative_total_months": 180,
+            "zero_total_months": 2
+          },
+          "H-M": {
+            "means_exact_rational": [
+              "47/1200",
+              "-2171/18000",
+              "719/4500"
+            ],
+            "positive_total_months": 176,
+            "negative_total_months": 184,
+            "zero_total_months": 0
+          }
+        },
+        "big": {
+          "H-L": {
+            "means_exact_rational": [
+              "-301/4500",
+              "-3839/12000",
+              "9109/36000"
+            ],
+            "positive_total_months": 171,
+            "negative_total_months": 188,
+            "zero_total_months": 1
+          },
+          "M-L": {
+            "means_exact_rational": [
+              "-1037/36000",
+              "-67/500",
+              "3787/36000"
+            ],
+            "positive_total_months": 179,
+            "negative_total_months": 180,
+            "zero_total_months": 1
+          },
+          "H-M": {
+            "means_exact_rational": [
+              "-457/12000",
+              "-2231/12000",
+              "887/6000"
+            ],
+            "positive_total_months": 169,
+            "negative_total_months": 189,
+            "zero_total_months": 2
+          }
+        }
+      }
+    }
+  },
+  "unit": "original source units; exact hundredths are arithmetic scaling only, no percent conversion",
+  "limits": "exposed 202412 paired author monthly group averages; residual distribution-related arithmetic, not actual dividend cash, tradable NAV or independent evidence"
+}
