@@ -1,0 +1,17 @@
+[Unit]
+Description=DF-FR private Spot research candidate
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=/home/northstarlab/df-fr-shared-arrival-journal-20261229-private/spot-service-r1
+Environment=PYTHONPATH=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/lib/python3.12/site-packages
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/northstarlab/df-fr-wide-shadow-synthetic-20261229-private/readside-r1/venv/bin/python -B /home/northstarlab/df-fr-shared-arrival-journal-20261229-private/spot-service-r1/service.py
+Restart=on-failure
+RestartSec=60s
+RestartPreventExitStatus=78
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=15s
