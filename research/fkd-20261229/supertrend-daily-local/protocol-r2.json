@@ -1,0 +1,48 @@
+{
+  "schema": "DF-FR.FKD.DAILY_REFERENCE_LOCAL_ONLY.v1",
+  "source": "Existing fixed Binance Vision seven-spot 1d normalized panel, raw and panel identity checked only locally",
+  "source_reference": "edd77024d4b2ab0248b22bf3ce613e6749da90c9",
+  "prelock": "1ab5c6295a2603c51e7d0dc42c0df0e58b4b9d5c",
+  "resume_reference": "cb438b329af0d93c33ea24697c0fa665499fa5c4",
+  "attribution": "Binance Vision historical Spot 1d kline archives; CC BY-NC-SA 4.0; Dataset Terms v1.1 2026-12-21; local personal non-commercial descriptive research only",
+  "code_sha256": "184fc436fd85bec4df2f558c044f74a6bb92cc24be43b41f11bfa4ee46727314",
+  "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+  "asset_ids": [
+    "CELR",
+    "ZEC"
+  ],
+  "asset_rule": "First two identities in fixed old source list, not economic selection. No extrapolation to other five identities.",
+  "warmup": "2019-05-01 onward, causal recursive indicators carry past history; each period economic state starts cash",
+  "development": [
+    "2020-01-01",
+    "2021-12-31"
+  ],
+  "observation": [
+    "2022-01-01",
+    "2024-12-31"
+  ],
+  "execution_clock": "Target at opening d based only on completed d-2 bar; reference open d to d+1 with full session lag; no actual executable fill claim. Last open is terminal mark, no unknown future open, no terminal liquidation assumption.",
+  "arms": [
+    "TradingView reference Supertrend Wilder ATR10 multiplier3 strict switches (not Binance Original)",
+    "SMA20 close strictly above average",
+    "Donchian20 preceding high/low close strict crossing retained long/cash state",
+    "HOLD",
+    "CASH"
+  ],
+  "cost_bp_per_gross_l1_including_cash": [
+    0,
+    5,
+    25,
+    50
+  ],
+  "weights": "Long or zero-interest artificial cash; no leverage, separate sleeve accounting, exact same phase/clock/cost",
+  "evidence": "Existing exposed history; no future/holdout claim or parameters selected; private economic output remains local; no raw or derivative values/hashes transmitted; technical status and fixed source/call evidence only.",
+  "controls": {
+    "status": "PASS_SYNTHETIC_ONLY",
+    "checks": 12,
+    "real_market_reads": 0,
+    "worker_runs": 0,
+    "new_gets": 0
+  },
+  "stop": "HOLD on missing day, symbol mismatch, invalid OHLC, identity mismatch; no replacement or imputation. No new GET, no frozen sample access, no actual trading, no formal qualification."
+}
