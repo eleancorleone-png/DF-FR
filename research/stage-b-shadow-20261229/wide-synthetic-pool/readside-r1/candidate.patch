@@ -1,0 +1,43 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234.wide1"
++version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234.wide1.readside1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234.wide1"
++__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234.wide1.readside1"
+--- a/src/df_fr_runtime/projection.py
++++ b/src/df_fr_runtime/projection.py
+@@ -67,6 +67,8 @@
+         if tasks!=pending+completed or completed!=receipts:raise ProjectionError('TASK_RECEIPT_CONFLICT')
+         declared_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema') IN ('df-fr/reviewed-monthly-declared-development/v0.1','df-fr/reviewed-monthly-declared-observation/v0.1')").fetchone()[0]
+         declared_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='BOUNDED_DECLARED_MONTHLY_RESEARCH_ONLY'").fetchone()[0]
++        wide_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-wide-shadow-synthetic/v0.1'").fetchone()[0]
++        wide_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_WIDE_RESEARCH_SHADOW_ENGINEERING_ONLY'").fetchone()[0]
+         cultivation_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-synthetic-cultivation-replay/v0.1'").fetchone()[0]
+         cultivation_receipts=db.execute("SELECT COUNT(*) FROM receipts WHERE json_extract(CAST(result AS TEXT),'$.scope')='SYNTHETIC_CULTIVATION_ENGINEERING_REPLAY_ONLY'").fetchone()[0]
+         feedback_child_tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE json_extract(CAST(payload AS TEXT),'$.schema')='df-fr/fixed-catalog-mature-feedback-child-spec/v0.1'").fetchone()[0]
+@@ -233,8 +235,12 @@
+         scope += "_PLUS_SEALED_SYNTHETIC_TYPED_PRESSURE_RANK_BATCH"
+         domains["overview"][0]["value"]="SEALED_SYNTHETIC_PRESSURE_RANK_16_SLOT_RESEARCH_ONLY"
+         domains["research"].append(row("typed-pressure-rank-batch-receipts","固定批次合成候选筛选凭证",typed_batch_receipts,"tasks","项"))
+-    research_count=mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks+typed_tasks+typed_batch_tasks+cultivation_tasks+declared_tasks
+-    if sum(x>0 for x in (mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks,typed_tasks,typed_batch_tasks,cultivation_tasks,declared_tasks))>1:
++    if wide_tasks:
++        scope += '_PLUS_WIDE_SHADOW_SYNTHETIC_RESEARCH_ONLY'
++        domains['overview'][0]['value']='SYNTHETIC_WIDE_RESEARCH_SHADOW_ENGINEERING_ONLY'
++        domains['research'].append(row('wide-shadow-synthetic-receipts','独立合成研究候选账本结果',wide_receipts,'tasks','项','READ_ONLY'))
++    research_count=wide_tasks+mini_tasks+catalog_tasks+experiment_tasks+evidence_tasks+feedback_tasks+feedback_child_tasks+probe_tasks+donor_tasks+ebr05_tasks+faber_tasks+portfolio_tasks+f01_tasks+source_bound_tasks+typed_tasks+typed_batch_tasks+cultivation_tasks+declared_tasks
++    if sum(x>0 for x in (wide_tasks,mini_tasks,catalog_tasks,experiment_tasks,evidence_tasks,feedback_tasks,feedback_child_tasks,probe_tasks,donor_tasks,ebr05_tasks,faber_tasks,portfolio_tasks,f01_tasks,source_bound_tasks,typed_tasks,typed_batch_tasks,cultivation_tasks,declared_tasks))>1:
+         domains['overview'][0]['value']='MIXED_LOCAL_RESEARCH_AND_ENGINEERING_SCOPES'
+     if historical_path is not None:
+         from .historical_archive import read_status

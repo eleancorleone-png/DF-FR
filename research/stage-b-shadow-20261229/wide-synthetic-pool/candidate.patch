@@ -1,0 +1,235 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "df-fr-runtime"
+-version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234"
++version = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234.wide1"
+ description = "DF-FR bounded research runtime preparation (synthetic controls, fixed historical research, archived evidence verification, fixed synthetic research experiment, data-only catalog contract fixture, read-only URA, ECB reference and capture metadata and fixed-archive observation cursor and read-only progress projection)"
+ requires-python = ">=3.12,<3.14"
+ dependencies = []
+--- a/src/df_fr_runtime/__init__.py
++++ b/src/df_fr_runtime/__init__.py
+@@ -1,2 +1,2 @@
+ """Bounded DF-FR Stage B engineering preparation; not a trading runtime."""
+-__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234"
++__version__ = "0.5.14.post3+ura170.1.ebr05.faber1.ket01.sourcebound2.pair1.readside1.cultivation1.declared1.ura220.ura234.wide1"
+--- a/src/df_fr_runtime/batch_worker.py
++++ b/src/df_fr_runtime/batch_worker.py
+@@ -19,6 +19,14 @@
+ class BatchError(ValueError):pass
+ 
+ def dependency(spec):
++    if type(spec).__module__==__package__+".wide_shadow":
++        try:
++            from .research_experiment import _verify_fixed_added_family
++            _verify_fixed_added_family("wide_shadow.py")
++            from .wide_shadow import WideShadowSpec,dependency as wide_dependency,pin
++            pin()
++            if type(spec) is WideShadowSpec:return wide_dependency()
++        except (ValueError,OSError):return "FIXED_RESEARCH_FAMILY_PIN_MISMATCH"
+     from .research_catalog import DataBoundCatalogSpec
+     if type(spec) is DataBoundCatalogSpec:
+         try:
+--- a/src/df_fr_runtime/contract.py
++++ b/src/df_fr_runtime/contract.py
+@@ -136,6 +136,11 @@
+         from .research_experiment import _verify_fixed_added_family
+         _verify_fixed_added_family('f01_transfer.py')
+         from .f01_transfer import parse_obj
++        return parse_obj(obj)
++    if type(obj) is dict and obj.get('schema')=='df-fr/fixed-wide-shadow-synthetic/v0.1':
++        from .research_experiment import _verify_fixed_added_family
++        _verify_fixed_added_family('wide_shadow.py')
++        from .wide_shadow import parse_obj
+         return parse_obj(obj)
+     if type(obj) is dict and obj.get('schema')=='df-fr/fixed-synthetic-cultivation-replay/v0.1':
+         from .research_experiment import _verify_fixed_added_family
+--- a/src/df_fr_runtime/research_experiment.py
++++ b/src/df_fr_runtime/research_experiment.py
+@@ -79,6 +79,10 @@
+     return ExperimentSpec(experiment_id,run_id,"B",protocol,implementation,seed,seed_version,budget_version,budget,digest(o))
+ 
+ def freeze(experiment_id,protocol_sha256,implementation_sha256,seed,seed_version,budget_version,budget_sha256):
++    if experiment_id=="WIDE_SHADOW_SYNTHETIC_V1":
++        _verify_fixed_added_family("wide_shadow.py")
++        from .wide_shadow import capture
++        return capture(protocol_sha256,implementation_sha256,seed,seed_version,budget_version,budget_sha256)
+     if experiment_id=="KET_CULTIVATION_FIXTURE_REPLAY":
+         _verify_fixed_added_family("cultivation_replay.py")
+         from .cultivation_replay import capture
+@@ -106,7 +110,7 @@
+     need(digest(BUDGET)==BUDGET_SHA,"FIXED_RESEARCH_BUDGET_PIN")
+ 
+ # Additional sealed, previously executed research-only families. No generic loader.
+-_FIXED_ADDED_FAMILIES = {"cultivation_replay.py":"a489683ba3ace5be222c83e41ec74a2cd263fcf29a391067f7158d0e9ba674e8",
++_FIXED_ADDED_FAMILIES = {"wide_shadow.py":"d8855654a6850bebc986225f052c6cc8b98907cfe41161f81e00591e388ca131", "cultivation_replay.py":"a489683ba3ace5be222c83e41ec74a2cd263fcf29a391067f7158d0e9ba674e8",
+                          "source_bound_portfolio.py":"b5d01d2d572d49772a68f96d271666f5f42a59ee889b1a8f1992f3e8287edc57",
+                          "active_probe.py":"8c05ed318a75ef2403652b38c4bfc501982d57a58c9f9358c202b7aefe71473e",
+                          "reference_donor.py":"e701d55de4d156b988e508c57ae6cbd3be17867ea03fa1048c0f81c6766445b4",
+@@ -123,6 +127,11 @@
+     need(len(raw)<=65536 and sha256(raw).hexdigest()==_FIXED_ADDED_FAMILIES[filename],"ADDED_FAMILY_PIN")
+ 
+ def run(spec):
++    if type(spec).__module__==__package__+".wide_shadow":
++        _verify_fixed_added_family("wide_shadow.py")
++        from .wide_shadow import WideShadowSpec,run as run_wide
++        need(type(spec) is WideShadowSpec,"ADDED_FAMILY_SPEC")
++        return run_wide(spec)
+     if type(spec).__module__==__package__+".cultivation_replay":
+         _verify_fixed_added_family("cultivation_replay.py")
+         from .cultivation_replay import CultivationReplaySpec,run as run_cultivation
+@@ -178,6 +187,12 @@
+     return wrap(spec,result)
+ 
+ def verified_receipt(spec,receipt):
++    if type(spec).__module__==__package__+".wide_shadow":
++        try:
++            _verify_fixed_added_family("wide_shadow.py")
++            from .wide_shadow import WideShadowSpec,verified_receipt as verify_wide
++            return type(spec) is WideShadowSpec and verify_wide(spec,receipt)
++        except (ValueError,OSError):return False
+     if type(spec).__module__==__package__+".cultivation_replay":
+         try:
+             _verify_fixed_added_family("cultivation_replay.py")
+--- a/src/df_fr_runtime/research_projection.py
++++ b/src/df_fr_runtime/research_projection.py
+@@ -28,6 +28,8 @@
+ def is_research(spec):return isinstance(spec,(EvidenceSpec,ExperimentSpec))
+ 
+ def kind(spec):
++    from .wide_shadow import WideShadowSpec,SCOPE as WIDE_SCOPE
++    if type(spec) is WideShadowSpec:return WIDE_SCOPE
+     from .research_catalog import DataBoundCatalogSpec
+     if type(spec) is DataBoundCatalogSpec:return "DECLARED_MONTHLY_"+spec.data()["role"].upper()+"_RESEARCH_ONLY"
+     from .cultivation_replay import CultivationReplaySpec,SCOPE as CULTIVATION_SCOPE
+@@ -125,6 +127,8 @@
+ def summary(spec,receipt):
+     if receipt is None:return {"status":"NO_COMPLETED_RECEIPT"}
+     r=receipt["result"]
++    from .wide_shadow import WideShadowSpec
++    if type(spec) is WideShadowSpec:return {"status":r["status"],"pool_lock_sha256":r["pool_lock_sha256"],"counters":r["counters"],"resources":r["resources"],"qualification":"NOT_EVALUATED","scientific_result":False,"real_orders":0}
+     from .research_catalog import DataBoundCatalogSpec
+     if type(spec) is DataBoundCatalogSpec:
+         ans=take(r,("status","profile_sha256","panel_sha256","lock_sha256","structural_candidate_count","unique_economic_paths","duplicate_structure_paths","fee_sensitivity_points","economics_evaluations","economic_period_steps","observation_status","formal_qualification","independent_financial_evidence"))
+--- /dev/null
++++ b/src/df_fr_runtime/wide_shadow.py
+@@ -0,0 +1,117 @@
++'''Fixed synthetic wide research-candidate batch. No authority, market, generic loader, or order interface.'''
++from dataclasses import dataclass
++from hashlib import sha256
++from pathlib import Path
++from .contract import canonical,digest
++from .research_experiment import ExperimentSpec,ResearchExperimentError
++from . import typed_rank_contract as C
++from . import typed_rank_batch_contract as B
++import sys,math,time,resource
++SCHEMA='df-fr/fixed-wide-shadow-synthetic/v0.1'
++SCOPE='SYNTHETIC_WIDE_RESEARCH_SHADOW_ENGINEERING_ONLY'
++EXPERIMENT='WIDE_SHADOW_SYNTHETIC_V1'
++RUN_ID='wide-shadow-001'
++ADAPTER='fixed_wide_shadow_synthetic_v1'
++SEED=62129
++SEED_VERSION='TYPED_GP_SEED_V1'
++BUDGET_VERSION='WIDE_SYNTHETIC_48_4X120_V1'
++BUDGET={'generation_attempts':48,'scenes':4,'bars_per_scene':120,'maximum_accounts':50}
++SCENES=[('generation-flat',62100,'732102e5ef48e240c685a3b521a7eed6845281045c45d32741668b691b71995c'),('trend-reversal',62101,'85af197a26d387875034631311d69cd4f0b6dd580ac261855f707570a37c5911'),('alternating',62102,'aff3a982bc8708a1ca7c7d2114b918a36f33612e1b88c45424485f9b070743c5'),('observation-pcg64',62103,'7f12d8025d8b7ad9d00568fa06b2d068723010ec100326c1dbd5aa824a8f3ea8')]
++PROTOCOL={'scope':SCOPE,'seed':SEED,'scenes':SCENES,'budget':BUDGET,'clock':'CLOSED_BAR_I_SIGNAL_EXECUTES_AT_ARTIFICIAL_NEXT_BAR_I_PLUS_1_CLOSE_QUOTE','dedup':'GENERATION_AND_TWO_DEV_SIGNAL_BEHAVIOR_ONLY; FIRST_REPRESENTATIVE; CONTROLS_FIRST','account_policy':'FR032_INDEPENDENT_STATIC_DEPTH_PER_ACCOUNT_AND_SCENE; CASH_100000; MAX_2000_LOTS; NO_LEVERAGE; NOT_SHARED_CAPACITY','candidate_admission':'LEGAL_AST_AND_UNIQUE_DEV_BEHAVIOR_ONLY; NO_ECONOMIC_OR_NON_DYNAMIC_GATE; RISK_GUARDS_PER_STEP','qualification':'NOT_EVALUATED','independent_financial_evidence':'NOT_ESTABLISHED'}
++PROTOCOL_SHA=digest(PROTOCOL)
++PINS={'typed_rank_batch_compute.py':'c75f5f808d451364706a6cce5e6bfae2d601f4a638d47c21cf57c608bff71e5a','typed_rank_batch_contract.py':'1752238f9e7238b2cb6836c9a367ca18e585124a81690c9e825776ceb986339f','typed_rank_contract.py':'8e3400b1da165da973e1484edb79cac87fa8112c0f1619a77c6f9eafeef06baa','typed_rank_generator.py':'6f407641fe2fb2108a8ee7e3dc4abb977dd82281f7dd0ac212a798e4fef734ed','typed_rank_fast_kernel.py':'9fc4fa6323b68107b3f6843309183bfb8e4657f1395808e8bd2da8923e08b9d3','typed_rank_compute.py':'7ff5443d7c628fc6e39b5a748e1d4d2698a3a53bfbe7f83630ab845357569878','legacy/fr032_native.py':'c338bef0edba1f0881dca99188b373892e0bbf011765d19ba08a005ade88da61'}
++def need(x,msg):
++    if not x:raise ResearchExperimentError(msg)
++def pin():
++    for n,v in PINS.items():need(sha256(Path(__file__).with_name(n).read_bytes()).hexdigest()==v,'WIDE_KERNEL_PIN') if '/' not in n else need(sha256((Path(__file__).parent/n).read_bytes()).hexdigest()==v,'WIDE_KERNEL_PIN')
++def dependency():
++    from importlib.metadata import version,PackageNotFoundError
++    try:return None if sys.version_info[:2]==(3,12) and version('numpy')=='2.3.5' and version('deap')=='1.4.3' else 'WIDE_DEPENDENCY_MISMATCH'
++    except PackageNotFoundError:return 'WIDE_DEPENDENCY_MISSING'
++def module_sha():return sha256(Path(__file__).read_bytes()).hexdigest()
++def obj():
++    pin();return {'schema':SCHEMA,'experiment_id':EXPERIMENT,'run_id':RUN_ID,'branch':'B','scope':SCOPE,'adapter':ADAPTER,'protocol_sha256':PROTOCOL_SHA,'implementation_sha256':module_sha(),'seed':SEED,'seed_version':SEED_VERSION,'budget_version':BUDGET_VERSION,'budget_sha256':digest(BUDGET)}
++@dataclass(frozen=True)
++class WideShadowSpec(ExperimentSpec):
++    @property
++    def market_id(self):return 'SYNTHETIC.WIDE_SHADOW_ONLY'
++    def plan(self):return {**super().plan(),'schema':'df-fr/fixed-wide-shadow-synthetic-plan/v0.1','scope':SCOPE,'adapter':ADAPTER,'decision_eligible':False,'formal_acceptance':'NOT_ESTABLISHED'}
++def parse_obj(o):
++    need(type(o) is dict and canonical(o)==canonical(obj()),'WIDE_FIXED_SPEC_MISMATCH')
++    return WideShadowSpec(EXPERIMENT,RUN_ID,'B',PROTOCOL_SHA,module_sha(),SEED,SEED_VERSION,BUDGET_VERSION,digest(BUDGET),digest(o))
++def capture(protocol,implementation,seed,seed_version,budget_version,budget_sha):
++    need((protocol,implementation,seed,seed_version,budget_version,budget_sha)==(PROTOCOL_SHA,module_sha(),SEED,SEED_VERSION,BUDGET_VERSION,digest(BUDGET)),'WIDE_FIXED_CAPTURE_PIN')
++    return canonical(obj())
++def delayed(seq):return [None]+seq[:-1]
++def verify_scenes(scenes):
++    need(set(scenes)=={n for n,_,_ in SCENES},'WIDE_SCENES')
++    for n,_,h in SCENES:C.domain(scenes[n]);need(digest(scenes[n])==h,'WIDE_SCENE_HASH')
++def pool(g,scenes):
++    B.verify_generation(g,scenes[SCENES[0][0]],SEED);seen={};reps=[];outs=[]
++    dev=[scenes[n] for n,_,_ in SCENES[:3]]
++    def add(ast,label,attempt):
++        seq=[delayed(C.signals(ast,r)) for r in dev];behavior=digest(seq);id=C.astid(ast)
++        if behavior in seen:return id,behavior,seen[behavior],False
++        seen[behavior]=id;static=all(len({x for x in z if x is not None})<=1 for z in seq)
++        reps.append({'id':id,'ast':ast,'label':label,'attempt':attempt,'behavior_sha256':behavior,'static_per_scene':static,'admission':'RESEARCH_ONLY_RETAINED','qualification':'NOT_EVALUATED'})
++        return id,behavior,id,True
++    add(['term','b',False],'CASH_REFERENCE',None);add(['term','b',True],'FIXED_LONG_REFERENCE',None)
++    for a in g['attempts']:
++        r={'attempt':a['attempt'],'generation_outcome':a['outcome'],'parents':a['parents']}
++        if a['outcome']=='ACCEPTED':
++            id,behavior,rep,yes=add(a['ast'],'GENERATED',a['attempt']);need(id==a['id'],'WIDE_AST_ID')
++            r.update(id=id,behavior_sha256=behavior,representative_id=rep,status='RESEARCH_RETAINED' if yes else 'BEHAVIOR_DUPLICATE')
++        else:r.update(status='STRUCTURAL_DUPLICATE' if a['outcome']=='DUPLICATE' else 'GENERATION_REJECTED',id=a.get('id'),reason=a.get('reason'))
++        outs.append(r)
++    need(2<=len(reps)<=50 and len({x['id'] for x in reps})==len(reps),'WIDE_ACCOUNT_BUDGET')
++    return reps,outs
++def risk_diag(ledger):
++    from collections import Counter
++    need(all(x[12]>=0 and 0<=x[13]<=2000 for x in ledger),'WIDE_RISK_BALANCE')
++    return {'reason_counts':dict(Counter(C.REASONS[x[1]] for x in ledger)),'orders':sum(x[2]!=0 for x in ledger),'zero_fills':sum(x[2]!=0 and x[6]==0 for x in ledger),'partial_fills':sum(x[6]>0 and x[9]>0 for x in ledger),'max_inventory_lot':max(x[13] for x in ledger),'min_cash8':min(x[12] for x in ledger)}
++def calculate():
++    pin();need(dependency() is None,'WIDE_DEPENDENCY')
++    import numpy as np
++    from . import typed_rank_fast_kernel as F,typed_rank_generator as G
++    from .typed_rank_batch_compute import generate,sequence
++    t=time.monotonic();scenes={n:F.rows(seed,120).tolist() for n,seed,_ in SCENES};verify_scenes(scenes)
++    gen=generate(G,scenes[SCENES[0][0]],SEED);reps,outs=pool(gen,scenes);lock=digest({'scope':SCOPE,'reps':reps,'outcomes':outs});n=len(reps)
++    # Fixed invalid state checks exercise guard before any candidate ledger action.
++    risk_reject=[]
++    for k in ('negative_cash','excess_inventory'):
++        st=F.state(1)
++        if k=='negative_cash':st[0][0]=-1
++        else:st[1][0]=2001
++        before=[x.copy() for x in st]
++        try:F.step(st,np.array([1000],dtype=np.int64),np.array([1],dtype=np.int8));raise ResearchExperimentError('WIDE_GUARD_UNEXPECTED_ACCEPT')
++        except ValueError as e:need(str(e)=='STATE','WIDE_GUARD_REASON');risk_reject.append({'case':k,'reason':str(e),'state_unchanged':all(np.array_equal(a,b) for a,b in zip(st,before))})
++    cases=[]
++    for name,_,_ in SCENES:
++        rows=scenes[name];st=F.state(n);sig=[delayed(sequence(x['ast'],rows)) for x in reps];raw=np.array([[-1 if v is None else int(v) for v in z] for z in sig],dtype=np.int8)
++        out=[]
++        for i,r in enumerate(rows):out.append(F.step(st,np.full(n,r[6],dtype=np.int64),raw[:,i]).tolist())
++        for j,c in enumerate(reps):
++            ledger=[x[j] for x in out];need(ledger==C.expected_ledger(rows,sig[j]),'WIDE_LEDGER_ORACLE')
++            cases.append({'candidate':c['id'],'scene':name,'signal_sha256':digest(sig[j]),'ledger':ledger,'metrics':C.metric(ledger,rows),'risk':risk_diag(ledger)})
++    steps=len(cases)*120;elapsed=time.monotonic()-t
++    return {'status':'COMPLETED_WIDE_SYNTHETIC_RESEARCH_SHADOW_ONLY','scenes':scenes,'generation':gen,'outcomes':outs,'candidate_pool':reps,'pool_lock_sha256':lock,'cases':cases,'risk_rejections':risk_reject,'counters':{'attempts':48,'unique_accounts':n,'generated_representatives':sum(r['label']=='GENERATED' for r in reps),'case_count':len(cases),'ledger_steps':steps,'risk_guard_controls':len(risk_reject),'static_accounts':sum(r['static_per_scene'] for r in reps)},'resources':{'primary_elapsed_seconds':elapsed,'steps_per_second':steps/max(elapsed,1e-9),'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss},'scientific_result':False,'independent_financial_evidence':'NOT_ESTABLISHED','formal_qualification':'NOT_EVALUATED','real_orders':0,'real_market_data':False,'no_frozen_oos_read':True}
++def verified_result(r):
++    pin();need(type(r) is dict and set(r)=={'status','scenes','generation','outcomes','candidate_pool','pool_lock_sha256','cases','risk_rejections','counters','resources','scientific_result','independent_financial_evidence','formal_qualification','real_orders','real_market_data','no_frozen_oos_read'},'WIDE_RESULT_FIELDS')
++    need(r['status']=='COMPLETED_WIDE_SYNTHETIC_RESEARCH_SHADOW_ONLY' and r['real_orders']==0 and r['real_market_data'] is False and r['scientific_result'] is False and r['no_frozen_oos_read'] is True and r['formal_qualification']=='NOT_EVALUATED' and r['independent_financial_evidence']=='NOT_ESTABLISHED','WIDE_SCOPE')
++    scenes=r['scenes'];verify_scenes(scenes);reps,outs=pool(r['generation'],scenes)
++    need(r['candidate_pool']==reps and r['outcomes']==outs and r['pool_lock_sha256']==digest({'scope':SCOPE,'reps':reps,'outcomes':outs}),'WIDE_POOL_LOCK')
++    n=len(reps);need(len(r['cases'])==n*4,'WIDE_CASE_COUNT')
++    for z,(name,c) in zip(r['cases'],[(name,c) for name,_,_ in SCENES for c in reps]):
++        rows=scenes[name];sig=delayed(C.signals(c['ast'],rows));ledger=C.expected_ledger(rows,sig)
++        want={'candidate':c['id'],'scene':name,'signal_sha256':digest(sig),'ledger':ledger,'metrics':C.metric(ledger,rows),'risk':risk_diag(ledger)}
++        need(z==want,'WIDE_CASE_ORACLE')
++    need(r['risk_rejections']==[{'case':k,'reason':'STATE','state_unchanged':True} for k in ('negative_cash','excess_inventory')],'WIDE_RISK_GUARDS')
++    need(r['counters']=={'attempts':48,'unique_accounts':n,'generated_representatives':sum(x['label']=='GENERATED' for x in reps),'case_count':n*4,'ledger_steps':n*480,'risk_guard_controls':2,'static_accounts':sum(x['static_per_scene'] for x in reps)},'WIDE_COUNTERS')
++    need(set(r['resources'])=={'primary_elapsed_seconds','steps_per_second','peak_rss_kib'} and all(type(v) in (int,float) and math.isfinite(v) and v>0 for v in r['resources'].values()),'WIDE_RESOURCES')
++    return True
++def wrap(spec,result):return {'status':'COMPLETED_FIXED_WIDE_SHADOW_SYNTHETIC',**spec.plan(),'result':result,'result_sha256':digest(result)}
++def run(spec):
++    need(type(spec) is WideShadowSpec and spec==parse_obj(obj()),'WIDE_SPEC');r=calculate();return wrap(spec,r)
++def verified_receipt(spec,receipt):
++    try:return type(spec) is WideShadowSpec and spec==parse_obj(obj()) and verified_result(receipt['result']) and canonical(receipt)==canonical(wrap(spec,receipt['result']))
++    except (ValueError,OSError,KeyError,TypeError,IndexError,ArithmeticError):return False
