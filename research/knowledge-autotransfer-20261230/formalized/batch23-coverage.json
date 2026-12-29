@@ -1,0 +1,94 @@
+{
+  "batch": 23,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 213,
+  "author_reviewed_after": 220,
+  "components_before": 221,
+  "components_after": 228,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R01-1",
+      "base_line": 1,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "ad1728b21f5741da39053e29619fd2836afc2791cb26e7ee22a4a55b382b3ae2",
+      "components": [
+        "source_visibility_rule_version_contract"
+      ]
+    },
+    {
+      "id": "URA-R12-1",
+      "base_line": 12,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "6fc5a70a7a66a89774890ef836429d0cc420bba654e1dd465cf25494d4a7167f",
+      "components": [
+        "typed_strategy_structure_vs_panel_behavior_identity"
+      ]
+    },
+    {
+      "id": "URA-R21-1",
+      "base_line": 22,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "34d8e1a6165f09acb5070b419c8bc49566af4d983b4df18715bc5b7d27709819",
+      "components": [
+        "shadow_observation_counterfactual_fill_nonidentification"
+      ]
+    },
+    {
+      "id": "URA-R27-1",
+      "base_line": 29,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a3f6461dd7a7e3282fc21c0f1047e7c5f80f87219932d2bc4b577faf09e7ddf4",
+      "components": [
+        "source_access_rights_replayability_independent"
+      ]
+    },
+    {
+      "id": "URA-R31-1",
+      "base_line": 33,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "1498c518a296596bf6abcee7aae564eb37795772329f06034108fc3297e3f825",
+      "components": [
+        "research_ir_compilation_not_qualification"
+      ]
+    },
+    {
+      "id": "URA-X07A-REAL-REAL-FIDELITY-20261227-1",
+      "manifest_index": 17,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x07a-real-real-fidelity-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "a526073e26dd180ce0b643032859c0305af843c8"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x07a-real-real-fidelity-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "f789b82df0c7b12a830ab5b5240e3becdbeac616"
+      },
+      "original_content_hash": "d80e0d85e0d845146c8b8464832bba11a4484974a76e08f9f6b08b631bcbb6a8",
+      "result_commit": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+      "components": [
+        "real_real_marginal_temporal_rank_disagreement"
+      ]
+    },
+    {
+      "id": "URA-X07B-REFERENCE-DONOR-SELECTION-20261227-1",
+      "manifest_index": 18,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x07b-reference-donor-selection-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "c92070bb7a8bc2f1f3b1372e5fcc3d75e95c37f7"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x07b-reference-donor-selection-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "f98a2be91edab78778bb4d122f4d46ad369e95ad"
+      },
+      "original_content_hash": "2ec449491b05a418ec5218ab7b84ea5c4b017659d35ce205a9af68f1b152acf1",
+      "result_commit": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+      "components": [
+        "joint_rank_donor_selection_negative_transfer"
+      ]
+    }
+  ],
+  "scope": "Pinned original public source documents, synthetic receipts, lawful public attributed reference historical aggregates only. R31 V4 exact original blob resolved at fixed repository tree, verified body; no bypass. R07 partial main theoretical report assessed separately but two source receipts include restricted/frozen scopes and not fully read/count. No original market raw/frozen, no rerun."
+}

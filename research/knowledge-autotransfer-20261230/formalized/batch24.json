@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "mature_component_reuse_requires_differential_recovery_evidence",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r25-global-component-selection-20261226-evidence.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "1f29b49058b2b280d3607247091b15c640d3d8f8"
+        },
+        {
+          "path": "research/df-fr-r25-global-component-selection-20261226-probes.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "48b75d943f16887f4a5a9dddc1da480320c325df"
+        },
+        {
+          "path": "research/df-fr-r25-global-component-selection-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "b240a6f1f7c11774993af4e758eff46c68e8177c"
+        },
+        {
+          "path": "research/df-fr-r25-p0-20261226/README.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "b2b389aa672bb6272452767a974da47eafcfae04"
+        },
+        {
+          "path": "research/df-fr-r25-p0-20261226/challenge.py",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "2b9b6ed6335804030208ad36eb8dcaba0cec3eeb"
+        },
+        {
+          "path": "research/df-fr-r25-p0-20261226/probe.py",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "1208dc86c95fe70ba7cb821b81e1c46836c50c63"
+        },
+        {
+          "path": "research/df-fr-r25-p0-20261226/receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "18929d44aea52b7e8987644a963af72d071ac26a"
+        },
+        {
+          "path": "research/df-fr-r25-p1-20261226/README.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "765365550d17d1d22fee94f88b879274817f0d60"
+        },
+        {
+          "path": "research/df-fr-r25-p1-20261226/p1a.py",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "9d4c4cd5c89b8d961ddc51a0a222594daaf1588b"
+        },
+        {
+          "path": "research/df-fr-r25-p1-20261226/p1b-baseline/README.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "d61998ba43f2b0f548adc5b45c46f2dfa6fffd93"
+        },
+        {
+          "path": "research/df-fr-r25-p1-20261226/p1b-baseline/original-baseline.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "ee8431fe2e23993cd0bdbae85c6c595a4009cddf"
+        },
+        {
+          "path": "research/df-fr-r25-p1-20261226/receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "9f7522ac27a516629cd071f1753912f037258a6c"
+        },
+        {
+          "path": "research/df-fr-r25-p1-20261226/verify.py",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "3dc123babb4600d364f86ff2162517e468c34160"
+        },
+        {
+          "path": "research/df-fr-r25-u1-20261226/label_patch.py",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "e91010d5377a99e3a8bf5515cc1615b590ee8ed3"
+        },
+        {
+          "path": "research/df-fr-r25-u1-20261226/receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "6ab563890fcaf91be7aa56b267e0e18211fe0db2"
+        },
+        {
+          "path": "research/df-fr-r46-convergence-integration-20261226.md",
+          "ref": "956522ad7357c480bd6ed2a8fe0bd104d8f06bf3",
+          "blob": "1ad675544774c1bb097b67832b7dca38c7ae7cea"
+        },
+        {
+          "path": "research/df-fr-r46-rc11-release-qualification-20261226.json",
+          "ref": "5ab941f63f7295a175b902f113d1846d5a945521",
+          "blob": "df9a491287b17501f12a11e512068e4caa8309bb"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "candidate_engine_version_and_source_bindings",
+          "type": "series",
+          "unit": "typed_metadata",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "expected_event_and_accounting_result",
+          "type": "series",
+          "unit": "typed_result",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "semantic_equivalence_scope",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "recovery_scope",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "replacement_value_status",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Keep incumbent fast screen/native precise replay and independent exact economic arithmetic; one settlement writer, local SQLite effects/outbox/watermark transactional. Select replacements by equivalent semantics, source/task/result trusted binding, recovery and actual added value including resource budget. Syntax validation separate from evidence and qualification; projection never authoritative. Exact fixed package and source metadata not runtime equivalence; read/version obligations separate."
+      ],
+      "evidence": [
+        "R25 actual P0 29 frozen conditions, four allowed cash-context variants and25 rejected, empty abstains. FR050 11 funding controls five postings/six refusal, not all finalized payments. P1A 167 case effects and outbox rows, precommit rollback/postcommit replay, concurrent same-key applied/replay, 26 named controls, original result exact; not engine recovery. P1B restored original eight-case4096 synthetic events FR044 baseline exact; candidate integration then pending. U1 two reversible static label edits, browser/deployment NOT_RUN. R46 I4B8 local race cases 5 pause-first/3 tick-first, X06A one timing/configuration not formal benchmark. V17 exact rc11 CP313 wheel metadata and D4 lock membership; prior import passed, current wheel bytes/replay/redistribution not established."
+      ],
+      "limitations": [
+        "No product promotion/formal acceptance, no new environment, data or run; fixed synthetic evidence and prior survey only. No implication of full production revocation/HA or economic strategy discovery. Avoid new components without measured need."
+      ]
+    },
+    {
+      "id": "exposed_reference_guided_candidate_screen_negative_scope",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x06d-exposed-reference-candidate-screen-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "e2e908e5d1990f243e9ec193c291ce81e4039d5b"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x06d-exposed-reference-candidate-screen-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "bb0e0069ea6c2d9f537acdcc1880a43a7df3a5d1"
+        },
+        {
+          "path": "research/parallel-20261227/x06d-exposed-reference-candidate-screen/actual-aggregate.json",
+          "ref": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+          "blob": "2f2492e8e67f0f77331a6d426bda9737ac6719cf"
+        },
+        {
+          "path": "research/parallel-20261227/x06d-exposed-reference-candidate-screen/actual-original-host-receipt.json",
+          "ref": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+          "blob": "57f14cd75cc34b1a512c736a33ae65830d0cb9c7"
+        },
+        {
+          "path": "research/parallel-20261227/x06d-exposed-reference-candidate-screen/posthoc-descriptive.json",
+          "ref": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+          "blob": "1963e3ead372d1c7ed925fc07c1464b42f09b052"
+        },
+        {
+          "path": "research/parallel-20261227/x06d-exposed-reference-candidate-screen/preregistered-protocol.json",
+          "ref": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+          "blob": "9d8d357e61c5d5f0c1a54a5394dcf391b4413fe5"
+        },
+        {
+          "path": "research/parallel-20261227/x06d-exposed-reference-candidate-screen/x06d_driver.py",
+          "ref": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+          "blob": "a398b713891f9e6b1c6090fa2512923fa3642853"
+        },
+        {
+          "path": "research/parallel-20261227/x06a/experiment.py",
+          "ref": "1ec1a5de26a7f7dd13bbdf639cd317f73fb639ff",
+          "blob": "5a3f358b1b062d5d9769b956ae33a6eafa5520f7"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "causal_label_lag_reference_log_return",
+          "type": "series",
+          "unit": "log_return",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "typed_boolean_candidate",
+          "type": "series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "unique_behavior_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "nomination_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "worst_year_net_proxy",
+          "type": "scalar",
+          "unit": "log_return",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Coin Metrics, Inc., CC BY-NC4.0, modified reference aggregate. Per asset scale median |r| in 2017, features for target t are quantized r[t−2]/m, (r[t−2]−r[t−3])/m and sum of r[t−6..t−2]/(√5 m); thresholds .5,1.5 absolute, signs. Reference labels not true publication time. Three arms 64 attempts each: uniform all random, knowledge/permutation even shared random, odd fixed paired template/feature derangement. Same typed AST space, every valid duplicate evaluated first, then arm-local dedup. Binary exposure, each year cash entry and terminal close; proxy a_t r_t−f|a_t−a_(t−1)| and terminal cost f a_last. Three f=.0005,.001,.0025 stress, not actual cost. 2018–22 ten dev asset-years; this experiment alone nomination min net log proxy at25bp>0, top≤3; no replacements. 2023–25 retrospective comparison after fixed selection."
+      ],
+      "evidence": [
+        "All192 attempts valid; unique dev behaviors uniform22,knowledge34,feature-permuted36; all WORST_NONPOSITIVE, zero nominee, all cash. Posthoc best active worst-year −.15506/−.06738/−.03612, median −1.46464/−.35169/−.52702. More diverse supply does not imply economic opportunity. Comparison only cash/hold baselines; independent fixed public aggregate checks not raw replay."
+      ],
+      "limitations": [
+        "Known exposed reference data, causal label lag not PIT proof, no independent OOS, no execution or actual costs, no strategy qualification. Original one trial and a restrictive historical screen, cannot generalize failure to other domains or formal rules. Posthoc best not ex-ante attainable; no need rerun."
+      ]
+    }
+  ]
+}

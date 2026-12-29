@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "source_visibility_rule_version_contract",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r01-binance-data-coverage-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "55d0f7cd7e7bacdec241177e7579f7dc98e261c6"
+        },
+        {
+          "path": "research/df-fr-v09-strategic-research-index-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "bd471aaf5e7403fc9b8c892c6447c26730e2c78c"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "source_events",
+          "type": "series",
+          "unit": "typed_events",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "rule_history",
+          "type": "series",
+          "unit": "versioned_rules",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "causally_available_events",
+          "type": "series",
+          "unit": "typed_events",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Bind venue/product/sequence/source hash, original timestamp units, event and availability times, contemporaneous rule version. Backward as-of join by demonstrably available time; unknown availability cannot be inferred from event label or later retrieval; version corrections immutable. No universal fixed funding schedule."
+      ],
+      "evidence": [
+        "R01 source survey and fixed engineering receipt scope; two symbols ×3 one-minute series ×525600 bars/year =3153600 illustrative rows; no measured storage/compression."
+      ],
+      "limitations": [
+        "Coverage estimate not actual capture, queue cannot be inferred from bars. No market data acquisition or new rights from source plan. Historical docs not proof current rule/terms."
+      ]
+    },
+    {
+      "id": "typed_strategy_structure_vs_panel_behavior_identity",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r12-symbolic-strategy-discovery-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "7051d2ae2441c820aca1f555f7d50e431088772b"
+        },
+        {
+          "path": "research/stage-b-external/BSR07.md",
+          "ref": "941bd3d1f1fcd6d28a4f02e656e839a5d357b183",
+          "blob": "812278089d5d872baf1240fe3e217d63497dcc17"
+        },
+        {
+          "path": "research/financial-lab/DF-FR-015-receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "637dcb265aebef47f6544f32177e66dafd8eab90"
+        },
+        {
+          "path": "research/financial-lab/DF-FR-016-receipt.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "eb7fa2cbb6d6bb3eaf4b6a98910de0bc90759475"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "typed_ast",
+          "type": "series",
+          "unit": "grammar_expression",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "causal_feature_panel",
+          "type": "series",
+          "unit": "feature_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "structural_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "behavior_class_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Exact type/unit/time/unknown and bounded AST semantics; for fixed deterministic scenarios and initial states, group by full action/holding/fill/cost trajectory equality; N structures K exact classes, duplicate ratio1−K/N. Own finite Boolean signal fingerprints are narrower. Approximate ε-neighbor nontransitive (0,.09,.18 at ε=.1). Preserve lineage."
+      ],
+      "evidence": [
+        "FR015 actual synthetic generation48 attempts31 accepted/17 duplicate/0 rejected, constant panel2 signal hashes (16 always true/15 always false), 0 nonconstant. FR016 same31 candidates in four deterministic120-row scenes, 124 pairs,28 dynamic pairs,11 candidates dynamic in≥1 scene and11 combined fingerprints."
+      ],
+      "limitations": [
+        "No new candidate, return or rankings, not financial diversity. Different future panels can split classes, no permanent discard; no general GP ineffectiveness. Original score complexity/true count not net economics."
+      ],
+      "reason": "Existing typed Boolean diagnostic not yet general complete economic behavior contract for new recipe types."
+    },
+    {
+      "id": "shadow_observation_counterfactual_fill_nonidentification",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r21-readonly-shadow-feedback-sim-to-real-calibration-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "253ccb6561e60c98e7ff13ba8d72c39419267e24"
+        },
+        {
+          "path": "research/stage-b-external/BSR01-BSR03.md",
+          "ref": "0e2ebd44b570e05890aec64ca94d8884717f63ab",
+          "blob": "63e16a1bfb7d445732f138dac42bf188c1edefbc"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "observable_market_X",
+          "type": "series",
+          "unit": "typed_market_observation",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "hypothetical_intent_A",
+          "type": "series",
+          "unit": "typed_intent",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "observable_proxy_and_scenario_fill",
+          "type": "series",
+          "unit": "typed_scenario",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Simulator f(X,A,θ) identifiable only within assumptions; actual hypothetical g(X,A,Q,I,L) depends on hidden queue, impact and latency. Same public traded amount100 can permit fill at queue front and no fill behind100. Walk-forward calibration targets observable data only; retain factual vs scenario type."
+      ],
+      "evidence": [
+        "R21 and BSR02 source survey, independent analytical observation-equivalence counterexample, proposed calibration/depth/lag diagnostics not executed."
+      ],
+      "limitations": [
+        "Even L2/L3 not proof of unsubmitted-order impact or actual fills; calibration no real efficacy. No new data acquisition or live session."
+      ]
+    },
+    {
+      "id": "source_access_rights_replayability_independent",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r27-real-market-data-supplement-20261226.md",
+          "ref": "173440e3327335752e78f75f9bc9ba8d30b12868",
+          "blob": "ea293bc063f665efa26e523e5c05eb230130883c"
+        },
+        {
+          "path": "research/r27-q0-vendor-authorization-reply-20261226.md",
+          "ref": "f71bab8ffdf52be25a424823b28a1ac5fc3fd649",
+          "blob": "fab9978d10099302f519c99b9cdc09d2133f6e94"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "source_manifest",
+          "type": "series",
+          "unit": "metadata",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "sequence_time_rule",
+          "type": "series",
+          "unit": "typed_contract",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "access_status",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "rights_status",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "replayability_status",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Provider reachability, upstream rights, processing scope and continuity are distinct; immutable source original with explicit snapshot/reset, sequence, event/receive clocks, exact quantities and rule semantics. Snapshot-only cannot prove continuous event replay."
+      ],
+      "evidence": [
+        "R27 survey: hypothetical 2×365×24=17520 files,20MB each≈350.4GB decimal; scoped documented vendor response left upstream authorization unresolved."
+      ],
+      "limitations": [
+        "Provider statement not grant on exchange behalf or finding of illegality; no repeated vendor inquiry/action, actual exact coverage/data license not established. No new acceptance requirement."
+      ]
+    },
+    {
+      "id": "research_ir_compilation_not_qualification",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r31-research-compiler-strategy-ir-20261226.md",
+          "ref": "e843bac1f12f1a378fc275be9b4a6851fce0485a",
+          "blob": "4cbfbadef54091e08dd0bee4afd77e161f47737c"
+        },
+        {
+          "path": "research/df-fr-r25-p3c-20261226/README.md",
+          "ref": "e843bac1f12f1a378fc275be9b4a6851fce0485a",
+          "blob": "64124b42d95ee8193c7af66bd3debed281152991"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "knowledge_claims_and_ir",
+          "type": "series",
+          "unit": "typed_expression",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "availability_and_identity",
+          "type": "series",
+          "unit": "typed_contract",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "research_compilation_status",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "eligibility_status",
+          "type": "scalar",
+          "unit": "category",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Canonical typed pure expression, price/qty/money/return/duration/bool/unknown distinct; event, observed, publication, discovery, qualification, record/invalidation clocks separated. Historical knowledge replay only knowledge recorded and qualified by simulated time with current rights recheck. Exact binding and independent evidence separate from compiler."
+      ],
+      "evidence": [
+        "R31 original design only; original V4 P3-C README recovered exact blob via public tree path: 93 records31 candidates, 31 substituted/rehash wrong bindings rejected, unchanged cash positive control, no noncash admission."
+      ],
+      "limitations": [
+        "P3-C bounded refusal contract, not implemented R31 compiler/selector or qualified profit. Algebraic equality not enough when missing/rounding/domain differ. No future rule retrojection."
+      ]
+    },
+    {
+      "id": "real_real_marginal_temporal_rank_disagreement",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x07a-real-real-fidelity-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "a526073e26dd180ce0b643032859c0305af843c8"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x07a-real-real-fidelity-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "f789b82df0c7b12a830ab5b5240e3becdbeac616"
+        },
+        {
+          "path": "research/parallel-20261227/x07a-real-real-fidelity/aggregate.json",
+          "ref": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+          "blob": "214fc24be3cf0100054c8e1b1889b7d4756f6a9d"
+        },
+        {
+          "path": "research/parallel-20261227/x07a-real-real-fidelity/preregistered-protocol.json",
+          "ref": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+          "blob": "6e86e4e8a4d06aaaa2423476174b454949c96b69"
+        },
+        {
+          "path": "research/parallel-20261227/x07a-real-real-fidelity/x07a.py",
+          "ref": "34620370f753e4fbcef6c6203cff7f6bab81cf77",
+          "blob": "188b329d340ad0fe0eac5a12bc456a24de554b0e"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "positive_daily_reference_price",
+          "type": "series",
+          "unit": "reference_currency_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "empirical_W1",
+          "type": "scalar",
+          "unit": "normalized_return_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "abs_lag1_acf_distance",
+          "type": "scalar",
+          "unit": "correlation_distance",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "rank_discordance",
+          "type": "scalar",
+          "unit": "fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source Coin Metrics, Inc., CC BY-NC4.0. Δlog price scaled by median abs 2017 364 returns per asset, fixed positive scale, no per-block norm. 2018–25 four disjoint90-return blocks/year; each first3 anchor compared with same-asset next block(A) and another asset same-calendar block(B). W1 sorted mean abs diff, T absolute distance between Pearson lag1 correlations of absolute returns. Ties ≤1e−12 or zero-variance temporal invalid, no impute. Opposite nonzero signs of A−B indicate discordance."
+      ],
+      "evidence": [
+        "48 comparable anchor pairs,22/48 opposite ranks=.45833 >1/3 preregistered descriptive threshold, each asset11/24; W_A/W_B .360642/.259842, T_A/T_B .129536/.098979. 96 self checks zero."
+      ],
+      "limitations": [
+        "Historical exposed reference prices not executable or independent observations. Reused/dependent blocks, symmetric distances; no population rate, generator value or real calibration. No original raw read."
+      ],
+      "reason": "No authorized general registered reference fidelity adapter; distinct marginal/temporal diagnostics only."
+    },
+    {
+      "id": "joint_rank_donor_selection_negative_transfer",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ura-20261227/experiments/x07b-reference-donor-selection-20261227/asset-delta.jsonl",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "c92070bb7a8bc2f1f3b1372e5fcc3d75e95c37f7"
+        },
+        {
+          "path": "research/ura-20261227/experiments/x07b-reference-donor-selection-20261227/evidence-delta.json",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "f98a2be91edab78778bb4d122f4d46ad369e95ad"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/README.md",
+          "ref": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+          "blob": "344d4ada761bdcf6c77dae9223f9e58f0d1c8ca8"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/actual-control.json",
+          "ref": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+          "blob": "b3e463c39289f5a6f8ce60bc08a05457f16605a7"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/actual-prepare.json",
+          "ref": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+          "blob": "e1133be70551b55516621db8285af2c17af7e671"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/aggregate.json",
+          "ref": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+          "blob": "1b5871be89500d2b4cfc6a2f8e2257511ac2a71e"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/preregistered-protocol.json",
+          "ref": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+          "blob": "6261496dd1e37aa0471fd11f4ca618ed0f87fbfb"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/reference_donor.py",
+          "ref": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+          "blob": "25ab7efcf10fb626995a8aa79da7ed338b2ff1dc"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/x07b_driver.py",
+          "ref": "43cdd59eae8d6d974a34ab77a5893e9d740ac41e",
+          "blob": "c7099478b895bc7f83851b41951c10b8ce5b2e27"
+        },
+        {
+          "path": "research/parallel-20261227/x07b-reference-donor-selection/independent-review-clarification.md",
+          "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+          "blob": "b45afce3e69457b6aa808fa6f219ccb176f18f1e"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [
+        {
+          "name": "historical_visible_review_distances",
+          "type": "series",
+          "unit": "normalized_distance",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "review_joint_rank_regret",
+          "type": "scalar",
+          "unit": "rank_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Source Coin Metrics, Inc., CC BY-NC4.0; same fixed old reference, 16 year×asset anchors third block, 4 candidates first two blocks×assets; fourth block held for retrospective scoring only. Pairwise midrank tolerance1e−12, no transitive merge; select W1, temporal, sum ranks or deterministic random from visible only, lowest candidate ID tie. Review regret selected rank-sum minus minimum review rank-sum. Support requires gain≥.5 and both rank deteriorations≤.25."
+      ],
+      "evidence": [
+        "Joint regret1.4375 vs W1 1.25, temporal2.125, random2.25; joint gain−.1875 and W rank deterioration+.3125, T−.125, W/T/L3/11/2; no support. Actual one isolated Worker commit, same stored replay receipt; independent correction confirms verifier recomputes bounded ranks on captured panel."
+      ],
+      "limitations": [
+        "Dependent previously exposed anchors not OOS or market efficacy; per-anchor/private panel not independently recomputed from public aggregate. Replay no new main or distance acquisition, not zero arithmetic. No economic strategy inference."
+      ]
+    }
+  ]
+}

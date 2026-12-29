@@ -1,0 +1,39 @@
+{
+  "batch": 24,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 220,
+  "author_reviewed_after": 222,
+  "components_before": 228,
+  "components_after": 230,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R25-1",
+      "base_line": 27,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "cb8130f1178af0c57f68b6a156dd7a45398da72bbf66807c1746234e1e8e970f",
+      "components": [
+        "mature_component_reuse_requires_differential_recovery_evidence"
+      ]
+    },
+    {
+      "id": "URA-X06D-EXPOSED-REFERENCE-CANDIDATE-SCREEN-20261227-1",
+      "manifest_index": 20,
+      "asset_ref": {
+        "path": "research/ura-20261227/experiments/x06d-exposed-reference-candidate-screen-20261227/asset-delta.jsonl",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "e2e908e5d1990f243e9ec193c291ce81e4039d5b"
+      },
+      "evidence_ref": {
+        "path": "research/ura-20261227/experiments/x06d-exposed-reference-candidate-screen-20261227/evidence-delta.json",
+        "ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+        "blob": "bb0e0069ea6c2d9f537acdcc1880a43a7df3a5d1"
+      },
+      "original_content_hash": "64a11ac131c3c5dd49a207bd27546af88ed297a0a3dc38b08d6e6cd62a6edf93",
+      "result_commit": "3641011ded9cba95b1c470cc42c50550dd77edfd",
+      "components": [
+        "exposed_reference_guided_candidate_screen_negative_scope"
+      ]
+    }
+  ],
+  "scope": "R25 exact 17 indexed sources public design/synthetic receipts/code; X06d public attributed CC BY-NC Coin Metrics reference aggregate and original protocol/source, no private history read. Remaining twelve identities dispositioned separately without counting complete. No historical rerun."
+}
