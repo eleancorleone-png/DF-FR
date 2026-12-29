@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_RANKING_CHANGE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-AC-FULL-LABEL-HISTORICAL",
+  "base_assets": [
+    "URA-KET-DP-CULTIVATION-HISTORICAL-20261229-1",
+    "URA-INVERSE-R16-FIXED-SLATE-SELECTION-20261228-1",
+    "URA-FUSION-F02-CONDITIONAL-OPPORTUNITY-SLATES-20261228-1"
+  ],
+  "new_asset_id": "URA-FKD-AC-FULL-LABEL-HISTORICAL-20261229-1",
+  "new_source_result_ref": "git:blob:45d35860842e7baa1e755eac8c048b9e03f4c9cc",
+  "raw_result_sha256": "e580cfc53e3594bd477243101e129247a8f17b652ff3e69af5d4e7745c444ddf",
+  "result_commit": "5c2d1bbf6854999aaf40690e60a5e25e866c63ad",
+  "disposition": "FKD 应计利润 AC 作者组合层限定观察：Dec2024 FIZ 价值加权月度总收益，五互斥分位袖 Q1–Q5、月度等权 EW5、人工零收益现金；DEV 196307–199506(384月)，OBS 199507–202412(354月)，同一已重构历史版本。七个独特行为全先验锁定观察；普通提名仅以 DEV 主25bp净log四舍五入12位后固定ID tie，实际 Q1；真实既有R5 Worker每阶段 gen1 COMMITTED，0/25bp两档假设外层L1含现金(各段从现金开始, 首买入100%风险L1=2)，DEV 5376、OBS 4956主经济月步，最终 7/7 观察标签、0未知。OBS 年化净log Q1 11.27493936%、Q4 11.34721684%、EW5 10.37242629%；未提名 Q4−提名 Q1 +7.227748bp/年，月末DD −42.1301% vs −55.3674%，区间[−300.95,+325.61]bp；Q1−EW5 +90.251307bp/年但回撤更差，区间[−121.55,+294.82]bp。两个探索性配对12月循环区块区间均跨零；1/6未提名路径超过实际提名。0与25bp名次一致，不能归因于本设定外层摩擦，但底层成本仍未知。独立60位Decimal冷核224指标全一致(最大绝对差1.066e−13)，非重跑评分器。知识用途：当固定小候选组可全标签观察，用现有预声明锁定模式保留提名、非提名、静态基准及现金并记录独特路径覆盖，以区分供给不足、观察信息缺失与历史排序变化；有标签的非提名路径历史领先不等同可事前预测、正式误淘汰或普适评价错误。两期的差异、风险和统计噪声未隔离；不将Q4反选或提升正式资格，不新增硬门，不重开已暴露组。",
+  "retained_gaps": [
+    "作者 Dec2024 FIZ 同一重构历史 vintage、first availability UNKNOWN，并非真正前瞻/独立金融样本或逐股 PIT；原作者组合非原始 Sloan 逐股策略完整复现。原件私有，许可仅学术式摘要及图表。",
+    "只核一组七条静态袖/组合、一个锁后历史区间；区间探索性而非事前显著性检验、无多重调整，风险暴露不同。后段排序变化不能证明经济机会可事前识别或正式误淘汰、普适评价错误。",
+    "0/25bp假设外层 L1 含现金重置，不等实际底层个股重构、执行、税、融资、流动性与真实费用。无新生成、培养、动态匹配，不作相应成功或失败归因；正式资格 NOT_EVALUATED、独立金融 NOT_ESTABLISHED。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:aa4f75c3717d6a7e85cc4878051e367bd2d7c8bb",
+  "new_asset_content_hash": "c55d4af94df48a82233d28499df524fb4755c32595b2f6f1e51b7d8d61b4eef4"
+}
