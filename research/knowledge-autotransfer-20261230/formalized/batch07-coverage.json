@@ -1,0 +1,101 @@
+{
+  "denominator": 234,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-FSR03-1",
+      "base_line": 73,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "125821ef2dd74846edee159653be48438fda3e527bb0d26247a5123ba9beee11",
+      "components": [
+        "omitted_factor_intercept_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR03-3",
+      "base_line": 116,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "d1842b5c538a5aa1408181a93d86d3be4cb4db395f0ab196df645af61664c6a8",
+      "components": [
+        "dynamic_exposure_covariance_attribution"
+      ]
+    },
+    {
+      "id": "URA-FSR04-1",
+      "base_line": 75,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a9408acaf8d04aadbeae5e8351ad9997fb56bbf9c32173fea747d7119be9beb5",
+      "components": [
+        "exponential_gross_vs_economic_lifetime"
+      ]
+    },
+    {
+      "id": "URA-FSR04-2",
+      "base_line": 76,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "95db9c0b399c110ceac64cb88472ec22f4f6252e2d95b8e2927092034b4b923f",
+      "components": [
+        "mean_alarm_and_variance_confound"
+      ]
+    },
+    {
+      "id": "URA-ER02-1",
+      "base_line": 87,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "6ba0a2b9f9290dfdc0bcab292bf20c5cd43f9026b70894adeed2b46173fd7668",
+      "components": [
+        "observational_equivalence_intervention_boundary"
+      ]
+    },
+    {
+      "id": "URA-ER02-2",
+      "base_line": 88,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "a5662176f30a51c50aa5161dcf98b05181592ab962e5d0783c9149c37db1833b",
+      "components": [
+        "conditional_net_cost_envelope"
+      ]
+    },
+    {
+      "id": "URA-ER06-1",
+      "base_line": 91,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "1eef8d3091176fc74324d721197451f6701feaf9a073018474bb6b145819d4a7",
+      "components": [
+        "discrete_joint_tail_dependence"
+      ]
+    },
+    {
+      "id": "URA-ER06-2",
+      "base_line": 92,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "352d6736d57c3c79e152244786e565f1b53776e624da56c7aa5343fe8793fa8f",
+      "components": [
+        "bounded_pressure_feedback_sensitivity"
+      ]
+    },
+    {
+      "id": "URA-ER07-1",
+      "base_line": 93,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "410eacf3556d1b283d12e1c61813bd4037d06393489f885a35334bbb709dd9bc",
+      "components": [
+        "expected_successful_family_coverage"
+      ]
+    }
+  ],
+  "batch_reviewed": 9,
+  "batch_components": 9,
+  "batch_status": {
+    "hold": 6,
+    "evidence_only": 3,
+    "executable": 0
+  },
+  "cumulative_unique_reviewed_ura": 40,
+  "cumulative_components": 48,
+  "remaining_unreviewed": 194,
+  "partial_not_counted": [
+    "URA-X02A-STATE-20261227-1 restricted source/derived evidence excluded",
+    "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1 source ZIP partial"
+  ],
+  "scope": "Nine original base rows independently inspected with seven exact original source documents, not duplicated papers or new assets. Mathematical/synthetic evidence and source-era epistemic limits preserved; no live evidence, market/frozen records or repeat executions."
+}

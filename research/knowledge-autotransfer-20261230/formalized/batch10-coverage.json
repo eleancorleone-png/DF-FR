@@ -1,0 +1,119 @@
+{
+  "batch": 10,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 62,
+  "author_reviewed_after": 74,
+  "components_before": 70,
+  "components_after": 82,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R04-1",
+      "base_line": 4,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "f5a228c12828326247474a977ac1a87a991e7d1e5e08f5ae99030c5eabaac2ca",
+      "components": [
+        "executed_quantity_shortfall_decomposition"
+      ]
+    },
+    {
+      "id": "URA-R14-1",
+      "base_line": 14,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "11d3c596c5525f141a54b444d077df2eea0fac12f0d3c7c33ea7bef21f4fa7da",
+      "components": [
+        "hypothetical_impact_capacity_curve"
+      ]
+    },
+    {
+      "id": "URA-R15-1",
+      "base_line": 15,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "0f24fe83c5dc449306f6fb52dbe4da1ef8bcd523cd1431ea7405a7495cd619f0",
+      "components": [
+        "synchronized_finite_cofailure_frequency"
+      ]
+    },
+    {
+      "id": "URA-R20-1",
+      "base_line": 21,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "2683750e5819580cc48ea9899ea9c3e5f7f2a213e495549b93a1dc608277f315",
+      "components": [
+        "atomic_expected_shortfall_boundary"
+      ]
+    },
+    {
+      "id": "URA-R26-1",
+      "base_line": 28,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "7369488247a022f71bf0749cf156f03e2e44e5810bc128c8ec003da12ebb1f94",
+      "components": [
+        "conditional_maker_fallback_cost_boundary"
+      ]
+    },
+    {
+      "id": "URA-R30-2",
+      "base_line": 32,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "c01fa5427ad37f5c9d3b884180afa3e3d6aad3583ea233166eb060b730bd3bca",
+      "components": [
+        "discrete_capacity_noninterpolation_boundary"
+      ]
+    },
+    {
+      "id": "URA-R37-1",
+      "base_line": 40,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "06461b486d078c8ff8a8eb89b3b4681a32a61742069b18bcaef074ea77d6327a",
+      "components": [
+        "geometric_dwell_age_hazard_boundary"
+      ]
+    },
+    {
+      "id": "URA-R37-3",
+      "base_line": 41,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "c651fff5f6511b5468b8da3e1635c3a263ae0e01f486bb32912d21c1378305ac",
+      "components": [
+        "prequential_mean_adaptation_tradeoff"
+      ]
+    },
+    {
+      "id": "URA-R38-1",
+      "base_line": 42,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "39f7e18ed3eb20329f7548c8ac04b2e2cf9714d0c1bfb8acb6260ee49203a81d",
+      "components": [
+        "fixed_adversary_nested_policy_certificate"
+      ]
+    },
+    {
+      "id": "URA-TR01-1",
+      "base_line": 51,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "c6fa5769167906133c169694cd79d3b02e30f9cf37b6f3984d70632e7debb349",
+      "components": [
+        "exposure_turnover_path_cost_boundary"
+      ]
+    },
+    {
+      "id": "URA-TR01-2",
+      "base_line": 52,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "17f53ca73e135f0b41d49fbc407f4d8c466c35046cbe98e6603bc7c303d7ce2c",
+      "components": [
+        "partial_exit_mark_loss_identity"
+      ]
+    },
+    {
+      "id": "URA-TR07-1",
+      "base_line": 58,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "8d2f935f35c7c1acf46f8423d599a65800f30d71ca87c850d9ddd78cf5af9100",
+      "components": [
+        "static_hedge_regime_decay_boundary"
+      ]
+    }
+  ],
+  "scope": "Fixed original public report/technical evidence only, no market raw or frozen, no historical rerun. Existing partial and restricted excluded. Formalization distinct from runtime consumption/financial validation."
+}

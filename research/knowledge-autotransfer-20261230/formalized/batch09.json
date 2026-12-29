@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "fixed_grid_occupancy_baseline",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r13-quality-diversity-financial-niches-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "473d7c10fcbd1cd52d1cdccd78ad468aa8e4d403"
+        },
+        {
+          "path": "research/stage-b-external/BSR07.md",
+          "ref": "941bd3d1f1fcd6d28a4f02e656e839a5d357b183",
+          "blob": "812278089d5d872baf1240fe3e217d63497dcc17"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "cell_probability",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "draw_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_occupied",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For n iid draws and fixed reachable cells with probabilities p_j summing to one, E occupied=Σ_j[1−(1−p_j)^n]; uniform maximizes by concavity. Upper bound min(n,M); fixed reference descriptors, partition and overflow policy, distinguish context coverage."
+      ],
+      "evidence": [
+        "R13 fixed synthetic FR015 receipt excerpt reported 31 structures, 2 behaviors, no dynamic behavior; BSR07 analytical 100 cells,100 uniform draws ≈63.4% occupied; six axes ten bins each and 1000 draws ≤0.1%."
+      ],
+      "limitations": [
+        "No iid assumption for adaptive search; behavior coverage not economic quality; no new experiment in original R13/BSR07."
+      ],
+      "reason": "No registered grid/descriptor adapter and frozen development reference identity required."
+    },
+    {
+      "id": "multifidelity_rank_rejection_diagnostic",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r16-unified-suitability-surrogate-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "e6578b78f8f028fb18850fe533ea2825d1b2d82b"
+        },
+        {
+          "path": "research/stage-b-external/BSR09.md",
+          "ref": "0033459b8a345fa4886a6a260d003c05f6c3583b",
+          "blob": "bfad4ea006d75038cb15a765f3361e3b451bfa5a"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "low_score",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "full_score",
+          "type": "series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "audit_probability",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rank_error_margin",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "conditional_survival",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "If |L_i−F_i|≤epsilon uniformly, L_j−L_i>2epsilon guarantees F_j>F_i; no guarantee without bound. Survival across rounds equals product of conditional retention probabilities, not independent events. Audit sampled rejects and record positive inclusion probabilities; target fidelity and exact context/ledger fixed."
+      ],
+      "evidence": [
+        "BSR09 early A +5,B −1 versus complete A −5,B +10; five .9 conditional retentions yield .59049. R16 original FR040 performance report rank NOT_RUN."
+      ],
+      "limitations": [
+        "No label for unsampled zero-inclusion strata; censor not economic failure; no empirical R16 proxy superiority."
+      ],
+      "reason": "No paired low/high fidelity trusted label and audit-probability adapter."
+    },
+    {
+      "id": "scoped_negative_evidence_reuse",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r23-r2-research-compiler-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "57bca35bf3a17ad37723f2eb65fafb03109e7709"
+        },
+        {
+          "path": "research/df-fr-r23-scientific-knowledge-assets-research-to-execution-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "a6d65d43b961f5d97b129fa478ea3d210b639bec"
+        },
+        {
+          "path": "research/stage-b-external/BSR09.md",
+          "ref": "0033459b8a345fa4886a6a260d003c05f6c3583b",
+          "blob": "bfad4ea006d75038cb15a765f3361e3b451bfa5a"
+        },
+        {
+          "path": "research/df-fr-r25-p3a-20261226/README.md",
+          "ref": "b6305c6a597fc4176a789636c953d3381ad75d42",
+          "blob": "a526df7910fcfb35e9122347c85631123c0e0cd6"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Reuse negative only if source, candidate/grammar, context, version, rule and time validity match; engineering failure, low power, incomplete and scientific refutation distinct. Deterministic copied observation adds conditional mutual information zero; independent replication may add evidence."
+      ],
+      "evidence": [
+        "P3-A 93 synthetic queue rows: 51 reuse scoped negative,11 research only,31 revalidation; 18 controls, two identical runs. No measured saved resource or production results."
+      ],
+      "limitations": [
+        "Original report's unqualified counterexample cannot globally ban a strategy; source/rights drift prompts revalidation. No hard automatic exclusion."
+      ]
+    },
+    {
+      "id": "knowledge_bitemporal_scope_guard",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/df-fr-r23-r2-research-compiler-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "57bca35bf3a17ad37723f2eb65fafb03109e7709"
+        },
+        {
+          "path": "research/df-fr-r23-scientific-knowledge-assets-research-to-execution-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "a6d65d43b961f5d97b129fa478ea3d210b639bec"
+        },
+        {
+          "path": "schemas/research-asset-contract-v0.1.json",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "012f1188bc3aadd678b99bee7fa14713403fef1c"
+        },
+        {
+          "path": "runtime/src/df_fr_runtime/registry.py",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "9171dd364965bfad51eaee8c4d1aaf7613f1b54b"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "known_epoch",
+          "type": "scalar",
+          "unit": "logical_epoch",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "effective_epoch",
+          "type": "scalar",
+          "unit": "logical_epoch",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "valid_until_epoch",
+          "type": "scalar",
+          "unit": "logical_epoch",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "as_of_epoch",
+          "type": "scalar",
+          "unit": "logical_epoch",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "revocation",
+          "type": "series",
+          "unit": "logical_epoch",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "availability_state",
+          "type": "scalar",
+          "unit": "state_label",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Actual synthetic registry enforces effective<until and known<until; available only max(known,effective)≤as_of, invalidated when revocation max(known,effective)≤as_of; expiry is exclusive. Bind task/key/spec/receipt and version. Separate actual data event/availability wall time from logical epochs."
+      ],
+      "evidence": [
+        "G17 code implements registration, validation, revocation and retrieval with digest and windows; R23/R23-R2 proposed evidence qualification and scope. No authority or actual ESA credentials."
+      ],
+      "limitations": [
+        "Late-discovered revocation cannot rewrite history; logical epochs not UTC; source schema and registry are not fully equivalent."
+      ],
+      "reason": "Engine registry integration/cross-schema scope not cold validated; no registered adapter."
+    },
+    {
+      "id": "expected_value_of_sample_information",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r33-autonomous-research-objectives-scheduling-20261226.md",
+          "ref": "1dd6a3f80180d77c9fd547f12988a8a0e3fdba58",
+          "blob": "d9fb578b7fd961b7cd08ac9ada4cfd349049a37a"
+        },
+        {
+          "path": "research/stage-b-external/BSR09.md",
+          "ref": "0033459b8a345fa4886a6a260d003c05f6c3583b",
+          "blob": "bfad4ea006d75038cb15a765f3361e3b451bfa5a"
+        },
+        {
+          "path": "research/stage-b-external/BSR10.md",
+          "ref": "79aaeb95d970a407d29720f30154d8f77b4336a8",
+          "blob": "ea05492b8092640f278a2ba35a39571c5d8ac3bf"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "prior",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "likelihood",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "utility",
+          "type": "vector_series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "cost",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gross_evsi",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "net_evsi",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For coherent prior and likelihood, fixed finite action set and integrable utility, gross EVSI=E_y max_a E[U(a,H)|y]−max_a E U(a,H)≥0. Net subtract incremental costs once in utility units. Can disregard observations; if acquisition optional choose zero when net negative. EIG bits separate."
+      ],
+      "evidence": [
+        "R33 +/-10 and cash perfect signal gross5; symmetric 80% signal gross3; net4 and2.8 after costs1 and.2. BSR10 +/-1 complete information costs1.1 -> forced net−.1."
+      ],
+      "limitations": [
+        "Unknown posterior/calibration; one-step not universal dynamic optimum; no actual independent financial experiment."
+      ],
+      "reason": "No calibrated posterior/utility decision adapter or supported matrix contract."
+    },
+    {
+      "id": "discrete_research_budget_counterexample",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r33-autonomous-research-objectives-scheduling-20261226.md",
+          "ref": "1dd6a3f80180d77c9fd547f12988a8a0e3fdba58",
+          "blob": "d9fb578b7fd961b7cd08ac9ada4cfd349049a37a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Finite indivisible task budget and additive values alone do not guarantee greedy value/cost optimal. Correlated task marginal value and separate exposure/statistical budgets required."
+      ],
+      "evidence": [
+        "Budget10; tasks (6,12),(5,9),(5,9): ratio greedy12, optimum18."
+      ],
+      "limitations": [
+        "Not a measured scheduler improvement; resource accounting not reducible to bit/CPU/alpha exchange. Do not return consumed exposure after restart."
+      ]
+    },
+    {
+      "id": "qd_elite_selection_bias",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR07.md",
+          "ref": "941bd3d1f1fcd6d28a4f02e656e839a5d357b183",
+          "blob": "812278089d5d872baf1240fe3e217d63497dcc17"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For m independent standard normal null scores P(max Z>z)=1−Phi(z)^m; under dependence not exact. QD score Σ(q_i−offset) over occupied cells compare only same partition, floor and units. Search history remains even after behavioral deduplication."
+      ],
+      "evidence": [
+        "m100,z1.645 ≈99.4%; two occupied cells each3 vs one7 rank reverses at offset −2 (10 vs9)."
+      ],
+      "limitations": [
+        "Analytical counterexamples, not measured actual false discovery rate; no global rule against diversity or QD."
+      ]
+    },
+    {
+      "id": "fixed_state_expert_oracle_coverage",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR07.md",
+          "ref": "941bd3d1f1fcd6d28a4f02e656e839a5d357b183",
+          "blob": "812278089d5d872baf1240fe3e217d63497dcc17"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "state_probability",
+          "type": "vector_series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "state_utility_table",
+          "type": "vector_series",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "oracle_value",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "marginal_coverage_value",
+          "type": "scalar",
+          "unit": "utility_same_units",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed finite states, utility table and nonempty expert library A: V(A)=Σp_s max_{pi∈A}u(pi,s); addition increment Σp_s max(0,u(new,s)−max_A u); nonnegative and weakly decreasing as library grows."
+      ],
+      "evidence": [
+        "Two equal states, experts (1,−1),(−1,1) oracle1; random0, cost .1 → −.1."
+      ],
+      "limitations": [
+        "Oracle not causal action. Not a universal upper bound under path-dependent switching, effects on future state or differing utility; no real performance evidence."
+      ],
+      "reason": "No fixed state/utility matrix adapter; no execution or qualification."
+    },
+    {
+      "id": "adoption_feedback_state_amplification",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr07-reflexivity-20261226.md",
+          "ref": "24e4cd975f51c2097090ae73ed13b463534ed0cf",
+          "blob": "62bfd464d5c131472e645cdbaf3ee8b615ad5dca"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Continuous adoption da/dt=eta a(1−a)(b−ka), eta>0 and 0<b<k gives stable interior a*=b/k. Original discrete clipped update and state x'=0.6x+g a tanh(x)+noise are one-way. At a*=.5 slope .6+.5g, g>.8 destabilizes origin."
+      ],
+      "evidence": [
+        "1000 paired synthetic paths ×400 innovations; g0→1.2 RMS .124679→1.089709; |x|>1 fraction0→.66296; same deterministic adoption."
+      ],
+      "limitations": [
+        "No actual market adoption observable, no market causal estimate; cannot extrapolate to two-way coevolution."
+      ]
+    },
+    {
+      "id": "target_domain_partial_parameter_pooling",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr08-knowledge-transfer-20261226.md",
+          "ref": "a4d002438c11f694f50e9ed26105cf9b716e7145",
+          "blob": "ee00e0448f597a6fed59db37730bc78664f9e821"
+        },
+        {
+          "path": "research/stage-b-external/BSR08.md",
+          "ref": "baacb63394a852a7ec4710b2d2ca2052d933d2ee",
+          "blob": "7b76ba3a1f6f995833dea2c145e2ee34e9a05d86"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "target_variance",
+          "type": "scalar",
+          "unit": "parameter_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "source_variance",
+          "type": "scalar",
+          "unit": "parameter_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "true_difference",
+          "type": "scalar",
+          "unit": "parameter",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "covariance",
+          "type": "scalar",
+          "unit": "parameter_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "source_weight",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "target_mse",
+          "type": "scalar",
+          "unit": "parameter_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For marginally unbiased estimators, target risk a²(delta²+v_s)+(1−a)²v_t+2a(1−a)Cov. When Cov=0 and positive denominator, oracle a*=v_t/(delta²+v_s+v_t); cannot know delta using test outcomes. Covariate shift reweighting requires support and conditional invariance."
+      ],
+      "evidence": [
+        "FSR08 2000 paired synthetic replications at delta .25,target100 rows MSE source .063529,target .009798,half .018227. BSR08 v_t1,v_s.1,delta3,a.5 ->2.525."
+      ],
+      "limitations": [
+        "Parameter MSE not net financial performance, no simulated independent holdout; target weighting must be chosen in development. Equal predictor marginal insufficient."
+      ],
+      "reason": "No calibrated target shift/variance contract or registered pooling adapter."
+    },
+    {
+      "id": "importance_weight_concentration_ess",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR08.md",
+          "ref": "baacb63394a852a7ec4710b2d2ca2052d933d2ee",
+          "blob": "7b76ba3a1f6f995833dea2c145e2ee34e9a05d86"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "weights",
+          "type": "series",
+          "unit": "nonnegative_weight",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "concentration_ess",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Nonnegative not-all-zero w: ESS=(Σw)^2/Σw² ∈[1,n]. Not temporal effective sample size. Clipping changes estimand; missing support cannot be recovered."
+      ],
+      "evidence": [
+        "1000 weights one100 and rest1 ->1099²/10999=109.8100736."
+      ],
+      "limitations": [
+        "Analytical diagnostic only, no implied independent records or financial efficacy."
+      ],
+      "reason": "No registered weighted concentration adapter."
+    },
+    {
+      "id": "domain_cost_net_transfer_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR08.md",
+          "ref": "baacb63394a852a7ec4710b2d2ca2052d933d2ee",
+          "blob": "7b76ba3a1f6f995833dea2c145e2ee34e9a05d86"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Net gain differences across domains equal gross gain differences minus incremental cost differences; harmonize units, holding horizon, support, rules, execution and label maturity. Evaluated domain and lawful data availability explicit."
+      ],
+      "evidence": [
+        "Same gross3bp, source cost1bp, target cost5bp -> source+2,target−2bp under hypothetical same gross effect."
+      ],
+      "limitations": [
+        "Analytical example only; cross-market returns may share risk and dependence; no universal transfer veto."
+      ]
+    }
+  ]
+}

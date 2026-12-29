@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "executed_quantity_shortfall_decomposition",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r04-liquidity-impact-capacity-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "741a53d8e47693cdfd2c23a5c694581f40518984"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "quantity",
+          "type": "series",
+          "unit": "asset_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fill_price",
+          "type": "series",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "side",
+          "type": "scalar",
+          "unit": "signed_direction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "decision_mid",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "arrival_mid",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "arrival_best_quote",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "decision_shortfall",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For absolute x_i≥0 and Σx_i>0, VWAP=Σx_i p_i/Σx_i; d=+1 purchase,−1 sale; d(VWAP−m_dec)=d(m_arr−m_dec)+d(q_best−m_arr)+d(VWAP−q_best). Single coherent arrival snapshot; multi-time fills require explicit residual/per-fill reference."
+      ],
+      "evidence": [
+        "Exact algebra R04; no new empirical run."
+      ],
+      "limitations": [
+        "Zero fill undefined VWAP; missed opportunities separate; execution cash cost not double-counted; cannot infer actual counterfactual fills/impact from public snapshots."
+      ],
+      "reason": "No registered reference/fill accounting adapter; keep using existing ledger, avoid duplicate cost."
+    },
+    {
+      "id": "hypothetical_impact_capacity_curve",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r14-capital-capacity-clam-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "4448275b2ce2dba53747d53ee28b551aad8cf201"
+        },
+        {
+          "path": "research/df-fr-r30-adaptive-capacity-liquidity-20261226.md",
+          "ref": "1f8b234226efb161980c7723d448d50dd3864c6e",
+          "blob": "fcd69008f06309b5c75afca362c02c0cff64b3db"
+        },
+        {
+          "path": "research/df-fr-er05-shared-liquidity-capacity-20261226.md",
+          "ref": "ed73347901145f6663679cd19aac3e3978c22a48",
+          "blob": "920763ee7f16ec59cd451963cb62ce917ac44c83"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "trade_notional",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "reference_volume",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "nonimpact_net_rate",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "average_impact_coefficient",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "impact_exponent",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fixed_cost",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "profit",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "unfixed_profit_optimal_notional",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Given a,k,p,V>0, full-fill same-horizon/same-unit turnover Q>0, P(Q)=Q[a−k(Q/V)^p]−F. Unfixed break-even B=V(a/k)^(1/p); positive-domain optimum Q*=B/(1+p)^(1/p), strict concavity. No strictly positive profit if F≥P_without_F(Q*). Equity A distinct, Q=fA only with fixed turnover."
+      ],
+      "evidence": [
+        "R14/R30 a=.002,k=.02,p=.5,V=10m: B=100000, Q*=44444.44, unfixed P*=29.63. ER05 36 synthetic grid sets ×10001 points max normalized discrepancy <.00004445."
+      ],
+      "limitations": [
+        "Average impact not peak impact; fees/partial fills/risk/context can create disconnected feasible set; no actual capacity or recommended amount."
+      ],
+      "reason": "No calibrated lawful average-impact model or adapter; formula suffices only hypothetical scenario."
+    },
+    {
+      "id": "synchronized_finite_cofailure_frequency",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r15-complementarity-joint-risk-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "753aec4d42965a3395dd0fdc523f05b453f184c0"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "aligned_net_paths",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "valid_mask",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "failure_threshold",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditional_cofailure",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "conditioning_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "On same valid clock/scenario/currency/capital/rules, count joint failures conditional on reference failure; ratio only when conditioning count positive. Distinguish financial threshold from operational outage, no opportunity, valid cash. Report missingness; no imputed zero."
+      ],
+      "evidence": [
+        "R15 theoretical common shock q=.05, independent conditional p=.2 otherwise: all N fail q+(1−q)p^N; marginal .24; not actual estimate."
+      ],
+      "limitations": [
+        "Finite threshold not a tail-limit coefficient; correlation or independent account ledger not joint portfolio; common-state dependence needs paired blocks."
+      ],
+      "reason": "No registered aligned panel and failure taxonomy adapter."
+    },
+    {
+      "id": "atomic_expected_shortfall_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r20-extreme-market-adversarial-stress-testing-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "f30c5ca07c59729c8539dce346a4712e406b2c53"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For loss quantile v at q∈(0,1), ES=v+E[(L−v)_+]/(1−q) with finite first moment; atom at quantile contributes only mass needed to fill upper tail, not full conditional L≥v."
+      ],
+      "evidence": [
+        "R20 99% loss0,1% loss100: q=.95 ES20, incorrectly averaging all L≥0 gives1."
+      ],
+      "limitations": [
+        "Unweighted stress scenarios are not probability forecast; complementary special case of ER06 weighted-tail component, not another risk engine."
+      ]
+    },
+    {
+      "id": "conditional_maker_fallback_cost_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r26-zero-maker-fee-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "afba93d0132d294736ea21cfc213387221b8552a"
+        },
+        {
+          "path": "research/df-fr-r26-zero-maker-fee-research-addendum-20261225.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "9a0a67ba4f423e4c424b4545f3a47ff9eb778c91"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For specified binary fill outcome probability p, conditional net returns G_M,G_F and immediate alternative G_T, E_M=pG_M+(1−p)G_F. If G_M>G_F strict advantage requires p>(G_T−G_F)/(G_M−G_F); denominator negative reverses, zero compare directly. Partial fills need full conditional distribution; do not omit adverse selection/missed intents."
+      ],
+      "evidence": [
+        "Hypothetical p=.6,G_M8bp,G_F−3bp,G_T3bp ->3.6bp vs3. Test design retained; no real venue fee assumptions validated."
+      ],
+      "limitations": [
+        "Zero fees not total cost or execution superiority; do not infer current fee entitlement, no real order or selection recommendation."
+      ]
+    },
+    {
+      "id": "discrete_capacity_noninterpolation_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r30-adaptive-capacity-liquidity-20261226.md",
+          "ref": "1f8b234226efb161980c7723d448d50dd3864c6e",
+          "blob": "fcd69008f06309b5c75afca362c02c0cff64b3db"
+        },
+        {
+          "path": "research/df-fr-r25-p2i-20261226/README.md",
+          "ref": "f566e1800f53f9727aeb47937caa8c629b5132da",
+          "blob": "51ca5c0f2c2f92fc4eda577bf4e672ce0af0fe70"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Finite grid cannot exclude narrow unsampled failure interval. If credible Lipschitz L in log-capital and simultaneous lower bounds l_i hold within domain, conservative lower estimate max_i(l_i−L*d(x,x_i)); otherwise untested UNKNOWN."
+      ],
+      "evidence": [
+        "P2I constructed virtual single-IOC book: 64 fresh cases plus 32 old=96, 12 capital tiers, shallow/deep fill boundaries 3000/30000 at10% intent; 5000/50000 fill60%. Exact synthetic checks only."
+      ],
+      "limitations": [
+        "Not financial capacity; lots, fees and rules may violate continuity. No autonomous interpolation/promotion."
+      ]
+    },
+    {
+      "id": "geometric_dwell_age_hazard_boundary",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/df-fr-r37-regime-transition-online-calibration-20261226.md",
+          "ref": "139b9ef1a04fc1f217785ea52f08e87b01f2fc15",
+          "blob": "131650a91e41342e21e305089eccb302b973f378"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "self_transition_probability",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "duration",
+          "type": "scalar",
+          "unit": "step_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "survival_probability",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For homogeneous HMM p∈[0,1), duration D starts at step1; P(D≥k)=p^(k−1), E D=1/(1−p). Same mean of fixed-duration and geometric processes does not imply same survival/exit risk."
+      ],
+      "evidence": [
+        "p=.95 E D20, P(D<20)=.6226464, P(D>20)=.3584859,P(D≥40)=.135276; fixed D20 all zero."
+      ],
+      "limitations": [
+        "Abstract step not duration in seconds; no estimated real regimes or actual dwell distribution."
+      ],
+      "reason": "No registered recurrence/duration adapter; do not replace causal HMM filter."
+    },
+    {
+      "id": "prequential_mean_adaptation_tradeoff",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r37-regime-transition-online-calibration-20261226.md",
+          "ref": "139b9ef1a04fc1f217785ea52f08e87b01f2fc15",
+          "blob": "131650a91e41342e21e305089eccb302b973f378"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Score forecast before revealing x_t; EWMA m_{t+1}=m_t+.05(x_t−m_t) in source. Adaptation may lower abrupt-change bias but raise stationary variance. Same seeds paired across synthetic conditions, not independent across regimes."
+      ],
+      "evidence": [
+        "100 paired seeds,500 scored points each: fixed/EWMA MSE stable .99930235/1.01457084, step1.79047848/1.03477715, gradual1.5261463/1.0182387, return1.39832151/1.05644472."
+      ],
+      "limitations": [
+        "Scalar mean toy, no paired CIs or real financial inference; no globally mandatory adaptive update."
+      ]
+    },
+    {
+      "id": "fixed_adversary_nested_policy_certificate",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r38-coevolution-cycling-20261226.md",
+          "ref": "aaecc14c3475d2097643fc0bdc207db1088157f0",
+          "blob": "8dfa82c80b103e62ab19ba7a1034d9d5b21c445f"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed finite payoff matrix, nested nonempty row-policy sets, max over mixed row probabilities min over fixed opponent columns; value nondecreasing by zero-weight extension. Not strict improvement or actual policy realization."
+      ],
+      "evidence": [
+        "RPS uniform value0; recent best-response cycles pure worst−1; adding all−2 opponent column lowers value to−2."
+      ],
+      "limitations": [
+        "Market not necessarily zero-sum; no changing opponents/archive pruning guarantee; no qualification from this theorem."
+      ]
+    },
+    {
+      "id": "exposure_turnover_path_cost_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr01-lifecycle-supplement-20261226/README.md",
+          "ref": "87fbbe1f09b9073158f0399fc70afff05def3dcd",
+          "blob": "6896693986c02ab99882f210bfa8c71d6e520815"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Additive return proxy Σw_t r_t−cΣ|w_t−w_{t−1}| with initial/terminal w=0; equal mean |w| doesn't fix turnover. Compare equal capital/horizon; no double charge. Original normalization uses path cross-section, not one-account executable."
+      ],
+      "evidence": [
+        "512×120 synthetic, fixed/dynamic no-signal net−.04947/−.06254, planted edge .20617/.19457. Planted direction depends on future sign, positive control only."
+      ],
+      "limitations": [
+        "No compounding, genuine trading/funding/margin, uncertainty or financial inference. Cannot use future sign/normalization in a causal policy."
+      ]
+    },
+    {
+      "id": "partial_exit_mark_loss_identity",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/tr01-lifecycle-supplement-20261226/README.md",
+          "ref": "87fbbe1f09b9073158f0399fc70afff05def3dcd",
+          "blob": "6896693986c02ab99882f210bfa8c71d6e520815"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "signed_side",
+          "type": "scalar",
+          "unit": "signed_direction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "original_quantity",
+          "type": "scalar",
+          "unit": "asset_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "entry_price",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "exit_mark_price",
+          "type": "scalar",
+          "unit": "quote_per_asset",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "filled_quantity",
+          "type": "scalar",
+          "unit": "asset_quantity",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "realized",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "residual_unrealized",
+          "type": "scalar",
+          "unit": "quote_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "When exit fills and residual mark use same p, 0≤q≤Q, realized=dq(p−e), residual=d(Q−q)(p−e), total=dQ(p−e), excluding fees. A trigger price alone does not bound gap loss."
+      ],
+      "evidence": [
+        "18 Fraction cases; long Q10,e100, trigger95, p75, q2.5: realized−62.5, residual−187.5,total−250 vs naive−50."
+      ],
+      "limitations": [
+        "Actual residual mark may differ, fees and funding separate; no actual trigger/stop-limit behavior or fill guarantee."
+      ],
+      "reason": "No registered ledger reconciliation adapter; existing economic kernel is authoritative."
+    },
+    {
+      "id": "static_hedge_regime_decay_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/tr07-hedging-20261226/README.md",
+          "ref": "afb147a94477c39acf44365610c8b14e0882a226",
+          "blob": "4ce20b8bcdc019f6b9178d935c2848e5f94491c8"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For finite second moments and Var(y)>0, variance-minimizing scalar hedge h*=Cov(x,y)/Var(y). Initial population coefficient may fail under changed covariance; residual trade timing and costs distinct. Source rolling estimator uses prior20 steps uncentered regression."
+      ],
+      "evidence": [
+        "4096 shared synthetic paths×120, rho .9→.1, fixed h1.125 step volatility .008712→.025529; later unhedged .020003, delayed10-step first-leg residual abs p95 .12266."
+      ],
+      "limitations": [
+        "Known initial parameters and constructed funding proxy, no native execution, margin, compounding, real basis/cointegration or hedge recommendation; delay first-leg only."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "omitted_factor_intercept_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr03-alpha-attribution-20261226.md",
+          "ref": "4d68554be65e4f8f0e103081d28faf58c8eb3898",
+          "blob": "7afb65a2e635ec36c52a91010fa61cea41d2fca0"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For excess y=beta_m*M+beta_f*F+e, E[e]=0, Cov(M,e)=0, Var(M)>0, population intercept from regression y on M alone = beta_f*(E[F]−Cov(M,F)*E[M]/Var(M)). In particular independent F can produce a nonzero omitted-factor intercept with zero intercept in full model. Compare pre-frozen factor families and gross/net returns on common denominator."
+      ],
+      "evidence": [
+        "FSR03 actual 1000-row synthetic regression apparent one-factor intercept 1.662755 bp, two-factor −.045894 bp, gross mean 3.83749 bp, artificial 4bp cost makes net −.16251 bp. No significance or real-market claim."
+      ],
+      "limitations": [
+        "Model-relative attribution not causal inference or automatic strategy rejection. Factors built from same signal can absorb genuine predictive information; omission can inflate alpha. No claim full factor model always right."
+      ]
+    },
+    {
+      "id": "dynamic_exposure_covariance_attribution",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr03-alpha-attribution-20261226.md",
+          "ref": "4d68554be65e4f8f0e103081d28faf58c8eb3898",
+          "blob": "7afb65a2e635ec36c52a91010fa61cea41d2fca0"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For integrable beta_t,M_t with finite cross moments, E[beta_t*M_t]=E[beta_t]E[M_t]+Cov(beta_t,M_t). Decompose dynamic-exposure return into fixed average-exposure contribution and covariance term with consistent sample/weights; require beta known before applicable outcome, not post-hoc inferred. Preserve costs, actual net holdings and factor definitions."
+      ],
+      "evidence": [
+        "FSR03 analytic identity: constant long positive drift can have zero intercept; dynamic covariance may be induced by common state, not selection skill."
+      ],
+      "limitations": [
+        "No automatic causal alpha attribution or investment advice. Distinguish exposure timing, risk premiums and independently validated economic value, not post-outcome exposure estimation."
+      ]
+    },
+    {
+      "id": "exponential_gross_vs_economic_lifetime",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr04-alpha-lifetime-20261226.md",
+          "ref": "842c2c71f7e051c782671022a0d96a46d4b941f2",
+          "blob": "b61968f4a6b56f64fa72baa4f63c22fda773cdbc"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "gross_initial",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "decay_rate",
+          "type": "scalar",
+          "unit": "per_period",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fixed_cost",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gross_half_life",
+          "type": "scalar",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "net_break_even_time",
+          "type": "scalar",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Hypothetical gross advantage g(t)=a*exp(−lambda*t), a>0, lambda>0, fixed additive cost 0<c<a on same unit and horizon. Gross half-life ln2/lambda, net crossing time ln(a/c)/lambda. Positive net only before crossing; if c>=a no positive interval under this model, c=0 no finite crossing. Do not fit lambda from changing cost or state occupancy without identification."
+      ],
+      "evidence": [
+        "FSR04 analytic formula; constant conditional advantage with rising cost, lower favorable-state occupancy, or volatility changes can be mistaken for decay. No market lifetime estimated."
+      ],
+      "limitations": [
+        "Continuous t in abstract periods, do not annualize without real calendar conversion. Real censoring, data gaps and competing retirement causes matter; no fixed hard expiry rule or automatic qualification change."
+      ],
+      "reason": "Standalone scalar formula not yet registered; actual market decay and coherent costs unknown."
+    },
+    {
+      "id": "mean_alarm_and_variance_confound",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr04-alpha-lifetime-20261226.md",
+          "ref": "842c2c71f7e051c782671022a0d96a46d4b941f2",
+          "blob": "b61968f4a6b56f64fa72baa4f63c22fda773cdbc"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "standardized_residual",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "eta",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "alpha",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "e_process",
+          "type": "series",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "crossed",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For fixed eta>0 and alpha∈(0,1), null conditional E[X_t|past]≥0 and centered conditional sub-Gaussian mgf scale proxy≤1, E_t=exp(−eta Σ_{i≤t} X_i −t*eta²/2) is nonnegative supermartingale starting E_0=1; Ville P(sup E_t≥1/alpha)≤alpha under exact assumptions. Compute in log space; validity not granted by bounded data alone absent scale check. Choose threshold/budget before observation; no unbudgeted resets, concurrent allocation of error budgets. Keep CUSUM separate descriptive detector."
+      ],
+      "evidence": [
+        "FSR04 actual artificial CUSUM h10 all-path alarm rates .0818 stable, .807 variance-only, .989 drop; variance alarms false for mean-decline target but may detect distribution change. Delay conditional on detected excludes misses."
+      ],
+      "limitations": [
+        "No actual e-process simulation or market calibration in source, only derivation and distinct CUSUM run. Estimated residual scale, serial dependence, thick tails invalidate naïve claim; no guaranteed online alarm or policy switching."
+      ],
+      "reason": "Need valid conditional residual scale and dedicated independent implementation/calibration; no common-engine approved sequential adapter."
+    },
+    {
+      "id": "observational_equivalence_intervention_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-er02-alpha-causal-net-envelope-20261226.md",
+          "ref": "f8d8b0a211c04abf75fa980cc1f06f8fd84245c8",
+          "blob": "c1b15e1eedde08013477981c3d44ff0b68739480"
+        },
+        {
+          "path": "research/df-fr-fsr07-reflexivity-20261226.md",
+          "ref": "24e4cd975f51c2097090ae73ed13b463534ed0cf",
+          "blob": "62bfd464d5c131472e645cdbaf3ee8b615ad5dca"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "U fair sign; observed X=U and Y=bX+e versus Y=bU+e with independent centered noise yield identical observed law but interventions do(X=x) give means bx and 0, respectively. Changing recorded feature is not market intervention. Likewise adoption a=t and g(t)=g0−d*t cannot separate adoption-induced from exogenous time drift without additional credible variation."
+      ],
+      "evidence": [
+        "ER02 and FSR07 explicit counterexamples and scoped exploratory feedback; no observational regression or decay alone determines mechanism. FSR07 synthetic adoption-state one-way coupling does not prove full coevolution."
+      ],
+      "limitations": [
+        "Do not assert real causality, systemic reflexivity or actual market manipulation. Predictive, interventional and economic hypotheses must have separate evidence; lack of identification does not imply economic failure."
+      ]
+    },
+    {
+      "id": "conditional_net_cost_envelope",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-er02-alpha-causal-net-envelope-20261226.md",
+          "ref": "f8d8b0a211c04abf75fa980cc1f06f8fd84245c8",
+          "blob": "c1b15e1eedde08013477981c3d44ff0b68739480"
+        },
+        {
+          "path": "research/stage-b-external/BSR01-BSR03.md",
+          "ref": "0e2ebd44b570e05890aec64ca94d8884717f63ab",
+          "blob": "63e16a1bfb7d445732f138dac42bf188c1edefbc"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "gross_reference",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "fixed_additive_cost",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "max_deterioration",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "max_incremental_cost",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_lower",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "net_upper",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same capital/horizon/unit. D∈[0,d], K∈[0,k], fixed c≥0; N=g−D−c−K. Under rectangular feasible joint set, interval [g−d−c−k,g−c]; lower>0 robust under assumptions, upper≤0 nonpositive, otherwise unresolved. For constrained correlated costs/returns, optimize over coherent joint scenarios, not marginal extrema blindly. Exclude already-embedded costs from additive deductions, sample uncertainty separately."
+      ],
+      "evidence": [
+        "ER02 exact integer-bp grid 29106 combinations checked all endpoints; 10/3/6/4 gives [−3,7] bp. BSR02 fixed gross additive-case identities. Grid not real probability distribution."
+      ],
+      "limitations": [
+        "No statistical confidence or guarantee, changing fill size/market impact alters gross and requires joint economic recomputation; not a new hard admission rule."
+      ],
+      "reason": "Existing economic kernel supports net calculations but shared interval-evaluation adapter/unit and joint-scenario contract not registered."
+    },
+    {
+      "id": "discrete_joint_tail_dependence",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-er06-systemic-tail-risk-20261226.md",
+          "ref": "82689a6487632b56c8885dba941b42ca893e98ef",
+          "blob": "3ee7ebc0cccfcdd4f3846f5b45c3cd9ea17a199e"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "loss_values",
+          "type": "series",
+          "unit": "loss_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "probability_mass",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "tail_mass",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_shortfall",
+          "type": "scalar",
+          "unit": "loss_notional",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For exact discrete joint loss distribution probabilities nonnegative summing 1 and tail mass q∈(0,1], sort descending loss; accumulate fractional probability until total q, ES=sum(partial_mass*loss)/q. Quantile atom must be fractionally included rather than selecting all ties. Same marginal losses do not identify joint tail. Original independent ten Bernoulli failures p=.01 severity 10000 versus common-all-fail mixture preserves each marginal and total expected loss; common-shock ES99 max=100000 by subadditivity."
+      ],
+      "evidence": [
+        "Actual original deterministic JS mixture: ES99 14382.075 independent, 35786.556 w=.25, 57191.038 w=.5, 100000 all-common. No simulation-noise claim. Risk depends on common joint scenarios."
+      ],
+      "limitations": [
+        "No calibrated copula or true liabilities; joint distribution requires valid data and cost/holding exposure contracts. Pairwise correlations insufficient; ES estimate sampling error separate. No market/funding conclusions."
+      ],
+      "reason": "Existing ledger risk may supply aligned loss scenarios, but generic weighted-atom ES adapter not yet independently connected."
+    },
+    {
+      "id": "bounded_pressure_feedback_sensitivity",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-er06-systemic-tail-risk-20261226.md",
+          "ref": "82689a6487632b56c8885dba941b42ca893e98ef",
+          "blob": "3ee7ebc0cccfcdd4f3846f5b45c3cd9ea17a199e"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "initial_pressure",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "gain",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "cap",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "periods",
+          "type": "scalar",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "terminal_pressure",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "cumulative_pressure",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For nonnegative x0, r≥0, cap≥x0 and integer T≥1, iterate x_(t+1)=min(cap,r*x_t); sum x_t over t=0..T−1, excluding terminal x_T. Same scenario initial condition. Pressure is a toy state, not realized trading loss or clearing liabilities."
+      ],
+      "evidence": [
+        "ER06 actual deterministic x0=10, cap100, T12, r=.5/1/1.2 cumulative 19.995117/120/395.805022 and terminal .002441/10/89.1610. Source explored pre-cap regime only."
+      ],
+      "limitations": [
+        "No debt network or liquidation engine, calibrated financial data, actual systemic loss or universal gain estimate. Distinguish inventory/mark losses and actual execution fees."
+      ],
+      "reason": "Pure sensitivity routine unregistered, economic pressure semantics not calibrated; retain without expanding current engine."
+    },
+    {
+      "id": "expected_successful_family_coverage",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-er07-discovery-diversity-20261226.md",
+          "ref": "19b34ff39b69ae4169b8c22f5405e63688e241c9",
+          "blob": "380d4a1bcf4bf8d500886442dd699683c565b3f4"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "family_proposal_prob",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "conditional_success_prob",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "trial_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_successful_families",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Each independent draw selects one distinct family identity j with probability pi_j, sum pi=1, then succeeds conditionally with probability s_j∈[0,1]. Under identical independent draws, E[distinct successful families after N]=Σ_j[1−(1−pi_j*s_j)^N]. For fixed allocated n_j independent trials per family, sum 1−(1−s_j)^n_j, next marginal gain s_j(1−s_j)^n_j. Equal s/value and fixed iid budget concavity favors uniform, not unequal success/value or adaptive tasks. Count true behavior/mechanism identities, not mere syntax."
+      ],
+      "evidence": [
+        "ER07 analytic formula and JS simulation: uniform/cyclic values near theoretical; biased arm shared random variable for selection and success, so its reported lower value is confounded rather than proof of uniform superiority."
+      ],
+      "limitations": [
+        "Conditional success unknown in real markets, shared scenarios not independent, no permanent family allocation or rejection rule. Any application must use matched budget, distinct behavior and independently validated economics."
+      ],
+      "reason": "Source formula can be standalone but production allocation dependence and independently estimated success need explicit contract; no registered adapter."
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "combinatorial_validation_dependence",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-r19-backtest-overfitting-multiple-testing-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "b2bad113400bcf2d45f173a6efb780c380f48ea7"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Partition N contiguous groups, K test groups, 1≤K<N. Number of splits C(N,K), each group appears in C(N−1,K−1) test splits, reconstructed path count C(N−1,K−1). Overlap makes paths dependent, not independent statistical sample. Purge training observations whose full information/label spans overlap test, embargo defined event-time edge where needed, fit global normalization/feature/selection only within authorized training. Preserve every considered trial and split identity, independent chronological outer validation separate."
+      ],
+      "evidence": [
+        "R19 actual literature/engineering survey and mathematical counting, no CPCV empirical proof. Existing archive retry/dedup and structural versus behavior count are different from independence count."
+      ],
+      "limitations": [
+        "No arbitrary effective trial count, no automatic recovery of exposed holdout via CSCV/PBO, DSR or multiplicity. Chronological deployment and statistical assumptions still required."
+      ]
+    },
+    {
+      "id": "multiplicity_valid_family_holm_bh_by",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-r19-backtest-overfitting-multiple-testing-20261226.md",
+          "ref": "e3f2f8a81adae4eb4a8749d716f9d26f72fa4651",
+          "blob": "b2bad113400bcf2d45f173a6efb780c380f48ea7"
+        },
+        {
+          "path": "research/df-fr-r25-s1-20261226/correction.md",
+          "ref": "3ef324c0dda86ef68ff357293546786ea5f2535a",
+          "blob": "fafa662354065467cf9acbed0a87e24e949be604"
+        },
+        {
+          "path": "research/df-fr-r25-s1-20261226/README.md",
+          "ref": "3ef324c0dda86ef68ff357293546786ea5f2535a",
+          "blob": "233232d1e4c1a45d5373259b41104dfc75ea4c96"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "p_values",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "alpha",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "holm_rejected",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "bh_rejected",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "by_rejected",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Declare full family m before outcome filtering, all finite p∈[0,1] individually valid under appropriate hypothesis/selection protocol. Sort p ascending with stable identity. Holm step-down compare p_(i)≤alpha/(m−i+1) for i=1..m and stop at first failure. BH step-up largest i with p_(i)≤i alpha/m; reject through i. BY uses alpha/(sum_{j=1}^m 1/j) in BH criterion. Report failed/missing tests and eligibility separately; no shrinking m after choosing low p. Holm FWER with valid p under arbitrary dependence, BH FDR requires independence or appropriate positive dependence; BY broader dependence conservative. FDR not individual failure probability."
+      ],
+      "evidence": [
+        "S1 actual isolated statsmodels v0.14.5 exact vector comparison and 4000 null families with synthetic valid marginal p. Full 100-family fixed negative versus invalid top-two truncation. Preserved initial false BY p=.0001 assertion; .0001 *100*H_100≈.05187, correctly fails .05; separate .00001 example passes."
+      ],
+      "limitations": [
+        "No new actual financial valid p-values, serial/adaptive families unverified. This is validation method, not revised formal qualification. Peeking/selection and invalid single p cannot be repaired by correction; no exact empirical finite-sample ≤alpha promise."
+      ],
+      "reason": "Existing isolated mature library source actually verified, shared runtime adapter and complete hypothesis-family provenance not yet registered. Reuse library, not reimplement permanent framework."
+    },
+    {
+      "id": "latent_state_identifiability_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr05-regime-identifiability-20261226.md",
+          "ref": "4ec997471cdae2001ef6a66f6ab9c69bc0774449",
+          "blob": "9ca2e3393b98ef33ee5998e3c9811c4db4623876"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [
+        {
+          "id": "causal_hmm_filter_vs_smoother",
+          "version": 1
+        }
+      ],
+      "conditions": [
+        "Equal-prior binary state discrimination from observable distributions P0,P1 has Bayes error (1−TV(P0,P1))/2; equal-unit variance Gaussian emissions N(−d,1),N(d,1) with nonnegative separation d give single-observation accuracy Phi(d). Distinguish parameter recovery up to label permutation from causal filtering and next observation forecasting. Identical emissions with independent observation noise make latent transition chain unidentifiable from iid observations. Do not equate arbitrary continuous-volatility bins or code label IDs with true market regimes."
+      ],
+      "evidence": [
+        "FSR05 synthetic true-known HMM parameters filter accuracy .82697 and smoother .88506 at d=.5, short-window missed classification .11401. Smoother uses future, hence better retrospective only."
+      ],
+      "limitations": [
+        "No estimated real true state, latent truth unavailable; parameters/priors and observation model assumptions essential. Lucky transient hit detection and censoring not sustained accuracy. Related causal filter contract is distinct existing component."
+      ]
+    },
+    {
+      "id": "next_state_posterior_action_utility",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr05-regime-identifiability-20261226.md",
+          "ref": "4ec997471cdae2001ef6a66f6ab9c69bc0774449",
+          "blob": "9ca2e3393b98ef33ee5998e3c9811c4db4623876"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "current_state_probability",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "switch_probability",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "active_cost",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "next_state_probability",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "net_expected_utility",
+          "type": "series",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "active",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Symmetric binary Markov flip q∈[0,.5], causal current posterior p∈[0,1]. p_next=q+(1−2q)*p. Toy long/cash active payoff +1 if next state1, −1 otherwise, additive per-active-period cost c≥0, cash0. E[net active payoff]=2*p_next−1−c; activate only if strictly positive under these toy assumptions. Fixed .2 gives p_next>.6. General financial decisions require full available action utility/risk/cost/holdings, not MAP label. q≤.5 implies even perfectly known current state best next-state accuracy≤1−q."
+      ],
+      "evidence": [
+        "FSR05 actual synthetic q=.05,d=.5 active share .44312, gross toy .28745, net gross −.2*share=.198826. Known true parameters and abstract periods, not trading execution."
+      ],
+      "limitations": [
+        "Cost is per-active observation, not switching or actual fees. No inferred general state thresholds, calibration or risk constraints. Never consume future smoothed probabilities."
+      ],
+      "reason": "Standalone scalar predictor/utility calculation not yet registered; toy unit and cost path distinct from market interface."
+    },
+    {
+      "id": "equicorrelation_portfolio_risk_and_regimes",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr06-strategy-ecology-20261226.md",
+          "ref": "d84770270ebcc1f4665e04993718277be3f19a6f",
+          "blob": "6e3ddd4145398dd92db58cd2e7028639dec0e2c4"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "variance",
+          "type": "scalar",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "correlation",
+          "type": "scalar",
+          "unit": "dimensionless",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "asset_count",
+          "type": "scalar",
+          "unit": "count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equal_weight_variance",
+          "type": "scalar",
+          "unit": "return_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For n≥1 equal-variance components with common pair correlation rho, equal weights and valid equicorrelation PSD (n>1: −1/(n−1)≤rho≤1), Var(mean)=sigma²[rho+(1−rho)/n]; n=1 simply sigma². For regime S, Cov(R)=E[Cov(R|S)]+Cov(E[R|S]), not just within normal regime. Effective correlation rank tr(C)^2/tr(C²) is dependence concentration diagnostic, not independent sample count."
+      ],
+      "evidence": [
+        "FSR06 paired 200k synthetic six-strategy observations share common shock; zero normal-regime correlation effective rank ~6 yet shock mean ~−6; larger rho increases portfolio sd but fixed tail threshold probabilities can fall."
+      ],
+      "limitations": [
+        "Does not identify real joint loss distribution, tail dependence or estimated covariance uncertainty. Counterexample threshold effects forbid monotonic blanket tail inference. Use common scenario risk and actual economic rights; no risk limits changed."
+      ],
+      "reason": "Pure variance identity and regime covariance inputs not yet common-engine bound; preserve as diagnostic, not actual portfolio allocation."
+    },
+    {
+      "id": "replicator_cycle_and_library_cost_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/df-fr-fsr06-strategy-ecology-20261226.md",
+          "ref": "d84770270ebcc1f4665e04993718277be3f19a6f",
+          "blob": "6e3ddd4145398dd92db58cd2e7028639dec0e2c4"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Normalized conceptual weights w_i≥0, sum=1, replicator dw_i/dt=w_i(a_i−Σ_j w_j a_j). Zero weight is absorbing absent exploration. For symmetric rock-paper-scissors cycle with equal intrinsic payoffs and antisymmetric payoff interaction matrix whose column sums zero, positive weight product conserved as derivative of Σ log(w_i)=Σ a_i−n*w·a=0; generic convergence not guaranteed. Antisymmetry alone insufficient for stated product identity. Adding optional candidate increases attainable maximum only if feasible set unchanged and no search cost."
+      ],
+      "evidence": [
+        "FSR06 analytic ecology counterexample, not financial account law; actual synthetic shared-resource cost split labels fails to create liquidity. No universal convergence."
+      ],
+      "limitations": [
+        "Do not directly route real funds, set hard dormant policies or assume niche diversity creates alpha. Payoff interactions and costs model-dependent; zero recovery can require deliberate valid exploration."
+      ]
+    },
+    {
+      "id": "symmetric_state_match_net_gain",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR01-BSR03.md",
+          "ref": "0e2ebd44b570e05890aec64ca94d8884717f63ab",
+          "blob": "63e16a1bfb7d445732f138dac42bf188c1edefbc"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "correct_payoff",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "error_loss",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "state_accuracy",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "incremental_cost",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dynamic_minus_static",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "required_accuracy",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Equal-prior symmetric binary states/actions, linear per-period utility, correct payoff a≥0, wrong loss b≥0, a+b>0, classifier correct probability q∈[0,1], incremental cost c≥0. Dynamic q*a−(1−q)*b−c versus static equal mix (a−b)/2; difference (q−.5)*(a+b)−c. Strict gain iff q>.5+c/(a+b); if threshold≥1 no possible strict gain under model. Compare fixed equal static, not arbitrary optimized static."
+      ],
+      "evidence": [
+        "BSR01 analytical examples a=b=10, q=.9,c=1 gives +7; q=.95,c=10 gives −1. No program/market experiment."
+      ],
+      "limitations": [
+        "Symmetry, equal prior, payoffs and incremental cost are assumptions, not real market identification or automatic action. Unachievable/unresolved threshold should be status, not clipped to imply feasible."
+      ],
+      "reason": "Scalar diagnostic not yet common-engine registered; actual q and economic utility/cost model need independently valid inputs."
+    },
+    {
+      "id": "prospective_prediction_vs_net_value_contract",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR01-BSR03.md",
+          "ref": "0e2ebd44b570e05890aec64ca94d8884717f63ab",
+          "blob": "63e16a1bfb7d445732f138dac42bf188c1edefbc"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Before observed target, persist forecast distribution/point, candidate/config/source identity, decision time and target horizon. Only evaluate on mature correctly bound outcomes. Use target-appropriate proper scores (Brier/log for discrete probabilities, CRPS for distribution, pinball for quantile), inspect calibration/sharpness and missingness. Compare held-out forecast and economic path separately (actual fees, exposure, risk and lawful virtual fill context). PIT uniformity for continuous distributions not alone conditional calibration."
+      ],
+      "evidence": [
+        "BSR02 theoretical design, actual experiment NOT_RUN. Same public tape can support different queue position/impact and hence different actual fills; simulated outcome not actual economic counterfactual."
+      ],
+      "limitations": [
+        "Proper expected scoring optimum under true distribution does not optimize trading payoff or costs. No new mandatory qualification condition; no real fills presumed from public data."
+      ]
+    },
+    {
+      "id": "state_information_tv_economic_upper_bound",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR01-BSR03.md",
+          "ref": "0e2ebd44b570e05890aec64ca94d8884717f63ab",
+          "blob": "63e16a1bfb7d445732f138dac42bf188c1edefbc"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "total_variation",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "correct_payoff",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "error_loss",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "incremental_cost",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "accuracy_upper_bound",
+          "type": "scalar",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "net_gain_upper_bound",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [
+        {
+          "id": "symmetric_state_match_net_gain",
+          "version": 1
+        }
+      ],
+      "conditions": [
+        "Equal-prior binary state, decision-time joint observable distributions P0,P1, TV=0.5 integral|p0−p1|∈[0,1]. Best classification q*=(1+TV)/2. Under same symmetric payoff assumptions and fixed comparable static/cost baseline as BSR01, dynamic-minus-static maximum=(a+b)*TV/2−c; positive possible only if TV>2c/(a+b). No apparent state separation measured by hindsight/full smoothing."
+      ],
+      "evidence": [
+        "BSR03 analytical bound; identical observation laws TV=0 cannot improve beyond chance classification. Related FSR05 latent-state bound extends distinct economic application."
+      ],
+      "limitations": [
+        "Unknown distributions or labels prevent reliable true TV estimate; no causal classification/economic upper bound from fitted score alone. Actions with unequal or nonlinear payoff require another derivation; no trading advice."
+      ],
+      "reason": "True justified decision-time TV and comparable actual payoffs not established, no common-engine adapter."
+    },
+    {
+      "id": "state_duration_delay_switch_cost",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/stage-b-external/BSR01-BSR03.md",
+          "ref": "0e2ebd44b570e05890aec64ca94d8884717f63ab",
+          "blob": "63e16a1bfb7d445732f138dac42bf188c1edefbc"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "state_lifetime",
+          "type": "scalar",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "detection_delay",
+          "type": "scalar",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "gain_per_period",
+          "type": "scalar",
+          "unit": "utility_per_period",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "delay_loss_per_period",
+          "type": "scalar",
+          "unit": "utility_per_period",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "switch_cost",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_switch_value",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "latest_profitable_delay",
+          "type": "scalar",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Fixed actual single-switch stylized scenario, state lifetime L≥0, detection delay d∈[0,L], per-period gain g≥0, delay loss h≥0,g+h>0, switch cost C≥0. Net V=g(L−d)−h*d−C; strict V>0 iff d<(gL−C)/(g+h). If gL≤C then no nonnegative delay supports strict gain. Not switching incurs no switch cost. If effective remaining duration already L−d, do not subtract foregone gain again as extra delay loss."
+      ],
+      "evidence": [
+        "BSR03 analytic delay/utility analysis, no program experiment."
+      ],
+      "limitations": [
+        "Actual opportunity lifetime (advantage not necessarily state duration), delay loss, switching price, changing risk and survival uncertain. No universal timing threshold or actual execution action."
+      ],
+      "reason": "Shared adapter lacks independently validated dynamic opportunity timing and cost inputs."
+    }
+  ]
+}

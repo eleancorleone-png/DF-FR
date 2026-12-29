@@ -1,0 +1,119 @@
+{
+  "batch": 9,
+  "baseline_ura_total": 234,
+  "author_reviewed_before": 50,
+  "author_reviewed_after": 62,
+  "components_before": 58,
+  "components_after": 70,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R13-1",
+      "base_line": 13,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "6a0bc701f55eaaf0b0d1c8b739abd2260f351106783800db0800714eb21448d3",
+      "components": [
+        "fixed_grid_occupancy_baseline"
+      ]
+    },
+    {
+      "id": "URA-R16-1",
+      "base_line": 16,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "b55c59031a4e56a99330790edda05dfe9468f8a7e68dc7717d737763a5bb9bc9",
+      "components": [
+        "multifidelity_rank_rejection_diagnostic"
+      ]
+    },
+    {
+      "id": "URA-R23-1",
+      "base_line": 24,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "debebbcd431362fe783d0991f4d5f29cf700f122bbb0e0ddc87621d8d09f9697",
+      "components": [
+        "scoped_negative_evidence_reuse"
+      ]
+    },
+    {
+      "id": "URA-R23-2",
+      "base_line": 25,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "4bed55e9d44591450eb512de36f7e57cb2e233a27b7cc7807a94ec271e45da01",
+      "components": [
+        "knowledge_bitemporal_scope_guard"
+      ]
+    },
+    {
+      "id": "URA-R33-1",
+      "base_line": 36,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "3a03dcecbc546a3182576d07574acda95e7ec11c71a16e6c1506bb7af045a712",
+      "components": [
+        "expected_value_of_sample_information"
+      ]
+    },
+    {
+      "id": "URA-R33-2",
+      "base_line": 37,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "d2c45faceca41fd2e16c514fbe16c00e109dbac47f2c6eb7441d7e767e920189",
+      "components": [
+        "discrete_research_budget_counterexample"
+      ]
+    },
+    {
+      "id": "URA-BSR07-3",
+      "base_line": 105,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "f45afe5dd254d780e574fb76797e516544b395a87dad4647323330955b940e10",
+      "components": [
+        "qd_elite_selection_bias"
+      ]
+    },
+    {
+      "id": "URA-BSR07-4",
+      "base_line": 106,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "aa6a3c71b13adbfeb8985479df40f8499db7866d4a0ce4ef030234217dbb04a3",
+      "components": [
+        "fixed_state_expert_oracle_coverage"
+      ]
+    },
+    {
+      "id": "URA-FSR07-1",
+      "base_line": 81,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "37c9ad45dceef6b8bfda166fe4bae4c0ffd4043e4095dffd214ec59550597147",
+      "components": [
+        "adoption_feedback_state_amplification"
+      ]
+    },
+    {
+      "id": "URA-FSR08-1",
+      "base_line": 82,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "893457701f81e181ec4414242eb509ee2c7f09aca7d7eaf6744118468c02fa03",
+      "components": [
+        "target_domain_partial_parameter_pooling"
+      ]
+    },
+    {
+      "id": "URA-BSR08-2",
+      "base_line": 108,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "9d13057d8695c9f69e72c8d9bd5fdc89f8dc611a16eafca2244cff7b7527fec2",
+      "components": [
+        "importance_weight_concentration_ess"
+      ]
+    },
+    {
+      "id": "URA-BSR08-4",
+      "base_line": 109,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "41dd43f029e157a917c21797d8254e81b765a85d7032f4e2b5b3b77b3e5211f1",
+      "components": [
+        "domain_cost_net_transfer_boundary"
+      ]
+    }
+  ],
+  "scope": "Public fixed base source texts, original JSONL identities; no raw market/frozen/private source; no rerun. Source formalization only, parser/consumption/finance unverified; existing 2 partial/excluded not counted."
+}

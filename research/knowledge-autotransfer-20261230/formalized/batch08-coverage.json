@@ -1,0 +1,110 @@
+{
+  "denominator": 234,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-R19-1",
+      "base_line": 19,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "dde7bcb7462801204190480a9b07ec00783ebda12968f408f82e9a2332d5d82f",
+      "components": [
+        "combinatorial_validation_dependence"
+      ]
+    },
+    {
+      "id": "URA-R19-2",
+      "base_line": 20,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "9dc661ce1b6ce7fe96fa8fb93dab4b4ee2af8580cc09b232c8cba111a4f4badb",
+      "components": [
+        "multiplicity_valid_family_holm_bh_by"
+      ]
+    },
+    {
+      "id": "URA-FSR05-1",
+      "base_line": 77,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "7136da68e550705bf564b2cc2c5b3f6f3412bbebfbc361c71f70c87144ad1601",
+      "components": [
+        "latent_state_identifiability_boundary"
+      ]
+    },
+    {
+      "id": "URA-FSR05-2",
+      "base_line": 78,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "1d96e339a239523cc16d10155c9e76cc9dce63198310b8aa07df0190b27b44a3",
+      "components": [
+        "next_state_posterior_action_utility"
+      ]
+    },
+    {
+      "id": "URA-FSR06-1",
+      "base_line": 79,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "ea40557c7dbf0779bbf3b537191a4501c88b673c9ca0f39ce07312bd92739d95",
+      "components": [
+        "equicorrelation_portfolio_risk_and_regimes"
+      ]
+    },
+    {
+      "id": "URA-FSR06-2",
+      "base_line": 80,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "9d95ab8e0525faee300e81672b2e2a6b10035a7b65377f181c7c3a4db455a3ef",
+      "components": [
+        "replicator_cycle_and_library_cost_boundary"
+      ]
+    },
+    {
+      "id": "URA-BSR01-1",
+      "base_line": 95,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "d9b8f2aaf3aa3e569e95d4fbad9dd99d591511a863410c8036778a6d65fb79ce",
+      "components": [
+        "symmetric_state_match_net_gain"
+      ]
+    },
+    {
+      "id": "URA-BSR02-1",
+      "base_line": 96,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "57c34ed1eecd62d076f9c15c233cb991e2a9a6856df6239766626305d8d8e5ba",
+      "components": [
+        "prospective_prediction_vs_net_value_contract"
+      ]
+    },
+    {
+      "id": "URA-BSR03-1",
+      "base_line": 97,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "630a223aeb84eb65c4c54785c5fb8b794f331d761943aaec25755c1697f78eb4",
+      "components": [
+        "state_information_tv_economic_upper_bound"
+      ]
+    },
+    {
+      "id": "URA-BSR03-2",
+      "base_line": 98,
+      "base_ref": "e9d8e498b9ec8b475939133625c984c5f768c303",
+      "original_content_hash": "d55df07f7d9322fdc23907498cc48eb6f477b7051283d972d2f35b088025422a",
+      "components": [
+        "state_duration_delay_switch_cost"
+      ]
+    }
+  ],
+  "batch_reviewed": 10,
+  "batch_components": 10,
+  "batch_status": {
+    "hold": 6,
+    "evidence_only": 4,
+    "executable": 0
+  },
+  "cumulative_unique_reviewed_ura": 50,
+  "cumulative_components": 58,
+  "remaining_unreviewed": 184,
+  "partial_not_counted": [
+    "URA-X02A-STATE-20261227-1 restricted source/derived evidence excluded",
+    "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1 source ZIP partial"
+  ],
+  "scope": "Ten original distinct base assets, six original source documents (five newly read, BSR01–03 previously exactly fetched and reread via source content) and base JSONL rows. Underlying documents share themes, not identical asset claims. No repeated experiment, raw market or frozen source; no live evidence."
+}
