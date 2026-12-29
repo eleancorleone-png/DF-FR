@@ -1,0 +1,41 @@
+{
+  "status": "HOLD_NEW_USDM_LANE003_TLS_OR_PROTOCOL_NO_RETRY",
+  "unit": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "MainPID": "0",
+    "ExecMainStatus": "78",
+    "NRestarts": "0"
+  },
+  "permanent_marker": true,
+  "transport": {
+    "category": "TLS_OR_PROTOCOL",
+    "exception_class": "SSLEOFError",
+    "close_kind": "NONE",
+    "count": 1
+  },
+  "scope_verified": true,
+  "handshake_101_inferred_from_post_upgrade_session": false,
+  "sessions": [],
+  "closed_witnesses_segments": [
+    0,
+    0,
+    0
+  ],
+  "local_file_age_proxy_within_2h_at_start": true,
+  "persisted_receipt_mono": "ABSENT",
+  "current_status": "UNKNOWN",
+  "source_only": true,
+  "formal_qualification": "NOT_EVALUATED",
+  "market_values_output": 0,
+  "source_time_values_output": 0,
+  "data_hashes_output": 0,
+  "economic_values_output": 0,
+  "new_GETs": 0,
+  "account_calls": 0,
+  "real_orders": 0,
+  "virtual_fills": 0,
+  "manual_start_requests": 1,
+  "windows_host": "NOT_CREATED",
+  "interpretation": "TLS/protocol failure class during initial connection; upstream root cause unknown; permanent HOLD and no manual retry or alternative route."
+}
