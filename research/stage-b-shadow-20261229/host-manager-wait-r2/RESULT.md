@@ -1,0 +1,3 @@
+# Host manager wait R2 (isolated candidate)
+
+20 synthetic checks across 10 scenarios using the actual shell candidate with mocked systemctl. No currently running unit or Windows task was changed. Only an already observed active unit may be monitored through bounded same-epoch manager unavailability; confirmed active after the wait permits continued supervision, not an extra start. A changed epoch, inactive/failed/unknown unit, explicit stop, permanent source hold or exhausted wait does not trigger a restart. The real prior host manager lifecycle interruption is separately documented; this isolated candidate does not prove automatic recovery of the terminated source after epoch change. No real orders or source requests.
