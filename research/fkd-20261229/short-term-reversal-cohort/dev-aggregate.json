@@ -1,0 +1,63 @@
+{
+  "source_commit": "83aaf4c109de8ee262e5cdd7388c9e2e80993aba",
+  "protocol_commit": "7c2c62904891c260e2267325d0c099cc2d932a9e",
+  "obs_parsed": false,
+  "result": {
+    "months": 180,
+    "source_unit_only": true,
+    "means_exact": {
+      "SL": "833/750",
+      "SM": "4789/4500",
+      "SH": "1849/2250",
+      "BL": "19153/18000",
+      "BM": "5519/6000",
+      "BH": "1703/3600",
+      "EW6": "19633/21600",
+      "CASH0": "0/1",
+      "LOW_MINUS_HIGH": "7919/18000",
+      "SL_MINUS_SH": "13/45",
+      "BL_MINUS_BH": "591/1000",
+      "LOW_MINUS_EW6": "1927/10800"
+    },
+    "positive_counts": {
+      "SL": 110,
+      "SM": 111,
+      "SH": 107,
+      "BL": 108,
+      "BM": 116,
+      "BH": 110,
+      "EW6": 114,
+      "CASH0": 0,
+      "LOW_MINUS_HIGH": 103,
+      "SL_MINUS_SH": 91,
+      "BL_MINUS_BH": 105,
+      "LOW_MINUS_EW6": 98
+    },
+    "negative_counts": {
+      "SL": 70,
+      "SM": 69,
+      "SH": 73,
+      "BL": 72,
+      "BM": 64,
+      "BH": 70,
+      "EW6": 66,
+      "CASH0": 0,
+      "LOW_MINUS_HIGH": 77,
+      "SL_MINUS_SH": 88,
+      "BL_MINUS_BH": 75,
+      "LOW_MINUS_EW6": 82
+    },
+    "arithmetic_rank_all_fixed_arms": [
+      "SL",
+      "SM",
+      "BL",
+      "BM",
+      "EW6",
+      "SH",
+      "BH",
+      "CASH0"
+    ],
+    "phase": "DEV",
+    "file_sha256": "3d367bc8ed555e73879397752a1362aa560732dfdf27846380ddd41b34935a57"
+  }
+}
