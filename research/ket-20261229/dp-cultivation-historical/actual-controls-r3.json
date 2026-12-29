@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "reverse_exact_original_r2",
+    "actual_metadata_unique_columns",
+    "exact_actual_title_parser_and_receipt",
+    "refuse_average_title",
+    "refuse_equal_title"
+  ],
+  "failed": 0,
+  "full_r2_controls_rerun": false,
+  "market_get": 0,
+  "passed": 5,
+  "r2_sha256": "650988952f890f18ad68b7a384dbe440f0ac27fe4a3e1763be21efaa3b46e820",
+  "r3_sha256": "e7edc55e16f53fcae7cfbf8626c6f7f68d4d8e521b3c930389ec69e4642de938",
+  "real_value_parse": 0,
+  "scientific_run": 0,
+  "status": "PASS_FOCUSED_FORMAT_CONTROL_ONLY"
+}
