@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_CONDITIONAL_RESISTANCE_SORTING_SUPPORT_MIRROR_COUNTEREXAMPLE",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-PRICE-ACTION-SUPPORT-RESISTANCE",
+  "base_assets": [
+    "URA-X07A-REAL-REAL-FIDELITY-20261227-1",
+    "URA-HMA-LONG-REFERENCE-TREND-20261228-1",
+    "URA-FKD-PRACTITIONER-R2-REFERENCE-20261229-1"
+  ],
+  "new_asset_id": "URA-FKD-PRICE-ACTION-SUPPORT-RESISTANCE-20261229-1",
+  "new_source_result_ref": "git:blob:aa8edac91b2c05fa4943d7c69e01a4f57711465d",
+  "raw_result_sha256": "a83219f9e22e89fcfb6ce861f9048c936e4d86c8a9f61fb35d888320b0aa3f43",
+  "result_commit": "66c876fd1babe82ba40fde448633a4fe22f83611",
+  "disposition": "Osler 外汇日内支撑阻力与条件订单聚集文献启发的限定收盘事件，不是原论文复现。在 Coin Metrics Inc. CC BY-NC4.0 固定旧 BTC/ETH 日参考价（2017暖机、DEV2018–22、OBS2023–25），确认日t前完整t−21…t−2的20收盘最高/最低作为固定原界，t−1严格越界，t确认仍在界外STAY或回归界内FAIL；五日参考结果log(P[t+6]/P[t+1])，最早事件统一锁间隔≥5日且区间不重叠，0/25bp假设单向风险权重变化两次费用，不同资产事件可重叠。DEV先完成锁定、OBS一次，549事件/2745参考日区间；独立Decimal60重建96计数+112数学指标通过，最大误差1.11111e−15。压力位STAY相对FAIL在两资产两历史段均条件均值更高；OBS差BTC+2.682、ETH+1.521 log百分点，费用前后差相同，25bp OBS STAY均值BTC+1.297%、ETH+.762%，FAIL−1.384%/−.760%；STAY净亏损事件42.2%/47.8%。支撑位FAIL相对STAY在DEV高+4.873/+8.915log百分点，OBS反为−2.716/−.655，后段均正。价格高低方向不能视为稳定镜像，费用未创造相对排序；保留事前固定价格界及确认行为作为条件知识和对照基础，严格区分条件均值、事件风险与可执行策略。下一步优先不同合法市场或新前瞻数据固定同定义、风险/波动/时间/未越界匹配负对照，避免旧窗口调参或后见反选。",
+  "retained_gaps": [
+    "同一旧历史已暴露，BTC/ETH相关；历史首次可得性UNKNOWN，非独立金融前瞻或549个独立市场样本。事件组非随机、样本小、未给出验证期显著性、风险/市场条件匹配或独立效用。",
+    "只有日收盘参考价，20点最高/最低不是精准实际压力/支撑，未观察日内触碰、回踩、委托、订单聚集、止损级联、主观情绪/心理；非因果或原Osler外汇日内论文真实订单复现。",
+    "假设0/25bp参考log扣费不是实际成交、可交易NAV、真实费用、短仓利润或独立策略资格。来源 Coin Metrics Inc. CC BY-NC4.0，原数据私有不再分发；不作全局硬排除，不作后见交易选择，正式资格 NOT_EVALUATED、独立金融 NOT_ESTABLISHED。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:b24d46751e920775318d85318a6bedc9a084e121",
+  "new_asset_content_hash": "405c23f23a67b5715d50f6da095b0f2dcfbe3d747e2bc97ddf1fa564c2685e3f"
+}
