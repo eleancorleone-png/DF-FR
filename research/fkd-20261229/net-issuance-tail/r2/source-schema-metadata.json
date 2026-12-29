@@ -1,0 +1,27 @@
+{
+  "column_count": 17,
+  "exact_semantics": "PENDING_AUTHOR_REVIEW",
+  "member": "Portfolios_Formed_on_NI.csv",
+  "member_crc32": "2625a5f5",
+  "member_declared_bytes": 531646,
+  "preamble_lines": [
+    "This file was created by CMPT_EP_CFP_OP_INV_NI_AC_RETS using the 202412 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on NI.",
+    "",
+    "The portfolios are constructed at the end of June. NI (net stock issues), the change in the natural ",
+    "log of the split-adjusted shares outstanding from the fiscal year-end in t-2 to t-1.",
+    "",
+    "Annual returns are from January to December.",
+    "",
+    "Missing data are indicated by -99.99 or -999.",
+    "",
+    "The break points include utilities and include financials.",
+    "",
+    "The  portfolios  include utilities and include financials.",
+    "",
+    ""
+  ],
+  "raw_header_line": ",< 0 ,ZERO,Lo 20,Qnt 2,Qnt 3,Qnt 4,Hi 20,Lo 10,Dec 2,Dec 3,Dec 4,Dec 5,Dec 6,Dec 7,Dec 8,Dec 9,Hi 10",
+  "return_value_conversions": 0,
+  "section_title": "Value Weighted Returns -- Monthly"
+}
