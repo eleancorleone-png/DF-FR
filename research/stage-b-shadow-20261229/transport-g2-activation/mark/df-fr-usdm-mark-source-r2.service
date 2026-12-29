@@ -1,0 +1,18 @@
+[Unit]
+Description=DF-FR private independent USD-M mark/index indicative funding source only R2
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=/home/northstarlab/df-fr-usdm-mark-field-service-r2-20261229-private
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/bin/python -B /home/northstarlab/df-fr-usdm-mark-field-service-r2-20261229-private/service.py
+Restart=no
+RestartForceExitStatus=75
+RestartSec=60s
+RestartPreventExitStatus=78
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=15s
+

@@ -1,0 +1,17 @@
+[Unit]
+Description=DF-FR USD-M source-only recovery generation %i
+StartLimitIntervalSec=900
+StartLimitBurst=3
+[Service]
+Type=simple
+WorkingDirectory=/home/northstarlab/df-fr-usdm-transport-recovery-r2-20261229-private
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/bin/python -B /home/northstarlab/df-fr-usdm-transport-recovery-r2-20261229-private/recover-service.py run %i
+Restart=no
+RestartForceExitStatus=75
+RestartSec=60s
+RestartPreventExitStatus=78
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=15s
+
