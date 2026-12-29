@@ -1,0 +1,6 @@
+# Binance 原机校时恢复与严格资格新窗（仍 HOLD）
+用户 18:51 实际完成 Windows 官方立即同步。原机只读检查发现 Ubuntu 24.04.5 / WSL2 3.0.5.0、内核6.18.58.1，Hyper-V implicit time synchronization=1，同时 Linux systemd-timesyncd active/enabled，chrony inactive。参考 [Canonical Ubuntu on WSL 官方说明](https://ubuntu.com/wsl/docs/stable/explanation/time-sync/)、[Microsoft WSL #10006](https://github.com/microsoft/WSL/issues/10006)、[#11790](https://github.com/microsoft/WSL/issues/11790)、[#5324](https://github.com/microsoft/WSL/issues/5324)；双重时间校正可能发生冲突。实际同机Windows UTC请求前后括住WSL读时，早前WSL consistently outside/偏晚数百ms；这不是场所源时间误差的直接证据。Owner批准一次限定服务调整（19:01），root普通非交互sudo要求密码而未改变设置；Owner自行执行官方推荐停用重复 systemd-timesyncd，回执显示服务链接被移除。随后原机实际核验inactive/disabled，Hyper-V implicit仍1，chrony inactive；最初4括号内1个，之后4个相邻样本全部落在Windows前后括号内。未重启机器或WSL，不手动篡改时间，未中断研究进程（先核对相关运行进程数为零）。
+
+基于实际系统干预，新独立参考预锁与捕获代码仅变更三个身份字段（目录/锁目录/锁ms），原26控制和独立字节差验证，原严格合同不变。单一官方公共SOLUSDT 1min WS，HTTP101，首条标为closed的帧在 EVENT_AFTER_LOCAL_RECEIVE 被拒绝，合格闭合0、私有数据文件为空、参考账未执行。30项独立技术冷核确认状态。零新真实订单/账户/费用/原始金融值/经济结果及衍生hash外传，未重试、未降低容差。
+
+**结论**：原机双重NTP冲突已按官方方案处理、跨宿主相对一致性改善；这并未证明与交易所WS源时钟完全一致，具体源与本机哪个时钟误差、实际网络延迟均未确定。原严格绝对时钟资格HOLD保留。对于独立参考研究，须明确区分源标签、源内闭合与排序、本机实际到达与单调顺序及未知的跨时钟偏移；不能以任意阈值或改写原始时间戳制造资格。可单独验证只使用实际收到信息的因果性，不能将其冒称真实成交或绝对时间资格。冻结任务和各阶段正式验收不变。
