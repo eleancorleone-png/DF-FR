@@ -1,0 +1,91 @@
+{
+  "schema": "DF_FR_FABER_HOLD5_SYNTHETIC_INDEPENDENT_COLD",
+  "source_ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+  "exact_author_reproduced": true,
+  "author_controls": [
+    "original_hold_preserved",
+    "bad_batch_B1",
+    "bad_batch_B4",
+    "bad_source_study",
+    "bad_source_hold5",
+    "bad_source_kernel",
+    "missing_prior",
+    "duplicate_prior",
+    "current_label_not_visible",
+    "late_publication",
+    "wrong_unit",
+    "noncontiguous_calendar",
+    "unknown_return_not_zero",
+    "bad_initial_incumbent",
+    "bad_prior_state_month",
+    "bad_duplicate_state",
+    "earlier_decision_time",
+    "plan_mutated_with_original_hash_reject",
+    "wrong_outcome_month",
+    "fixed_prior_plan_outcome_change",
+    "stateful_hold5_diff",
+    "same_fixed_interval_budget",
+    "first_entry_once_per_arm"
+  ],
+  "author_receipt_sha256": "acd4279ae0a31a37e91dd2da4cb061e9777b2efd20e25d964e58f9471fd2dfa2",
+  "author_receipt_bytes": 67883,
+  "exact_receipt_equal": true,
+  "source_result_sha": {
+    "adapter_sha256": "c5321fa3d295e6bb0dcff9739e593d484f4d033bba90accdc374bafeefe745ba",
+    "dif_months": [
+      203102,
+      203104,
+      203105,
+      203108,
+      203109,
+      203112,
+      203201,
+      203204,
+      203205,
+      203206,
+      203207,
+      203208
+    ],
+    "ledger_counts": {
+      "EQUAL10": 20,
+      "HOLD5": 20,
+      "TOP3": 20
+    },
+    "pilot_sha256": "fcd83456af2c46ae79d4ddfe8f40f6304a6ec52a63f9b12466603d0ef9833f36",
+    "plans": 20,
+    "raws": {
+      "B1": "f64794da553ef46459be1b9c7894dcc79176f42efb1302e7218e244609caaa7c",
+      "B4": "dbb363c514572f4b085e55e6f8640fd612aad8e325f420599fdeade6c9d251c5"
+    },
+    "result_sha256": "d6992d5da59bdb4bd07f229a5f801a5e88bbb701cf054e9bb66ebac1b1abaf7c",
+    "sources": {
+      "hold5": {
+        "blob": "61fd3dba2b9162dcde7fc0b06c9ce08006c96c25",
+        "sha256": "a3917a89056788e53d23a9842e1a67392358516177fb7a1668eb6b86a56dd3e3"
+      },
+      "kernel": {
+        "blob": "b814a8eb4b3d44dd3f12fc86e7d1fbf591141140",
+        "sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697"
+      },
+      "study": {
+        "blob": "1c56e9ed8eb85206dfef027a746e1619f90959d3",
+        "sha256": "c7bc6843cb51d39309ef3599b997ae1331e6f9c8b432e7afe60fb958e87d175f"
+      }
+    }
+  },
+  "independent_test_py": "\nchecks=0\ndef ck(ok,what='cold'):\n global checks\n assert ok,what\n checks+=1\ndef df(x):return F(x)\nprev={k:None for k in ('TOP3','HOLD5','EQUAL10')};inc=[];prev_month=None\nwealth={k:F(1) for k in prev};ts={k:F(0) for k in prev};grosses={k:F(0) for k in prev}\nrows=result['synthetic_fixture']\ndifferent=[]\nfor i,plan in enumerate(result['plans'],12):\n t=rows[i]['month'];known=rows[i-12:i]\n # independently infer chronology and no current/future reading from labels and explicit clocks.\n ck(plan['target_month']==t)\n ck(plan['prior_months']==[r['month'] for r in known])\n ck(all(x['month']<t and x['published_at']<=plan['decision_at'] for x in known))\n ck(rows[i]['published_at']>plan['decision_at'] and rows[i]['reference_start']>plan['decision_at'])\n ck(plan['visible_input_sha256']==pilot.digest(known))\n ck(plan['incumbents_before']==inc and plan['state_month_before']==prev_month)\n scores=[]\n for j in range(10):\n  vals=[]\n  for h in (1,3,6,9,12):\n   z=F(1)\n   for k in range(i-h,i):z*=F(10000+rows[k]['return_bps'][j],10000)\n   vals.append(z-1)\n  scores.append(sum(vals,F(0))/5)\n ck([F(v) for v in plan['score_exact']]==scores)\n rank=sorted(range(10),key=lambda j:(-scores[j],j))\n ck(plan['rank']==rank)\n strict=sorted(rank[:3]);keep=sorted(set(inc).intersection(rank[:5]));hold=list(keep)\n for j in rank:\n  if len(hold)>=3:break\n  if j not in hold:hold.append(j)\n hold.sort()\n ck(plan['strict_members']==strict and plan['retained_top5']==keep and plan['hold5_members']==hold)\n ck(plan['plan_sha256']==pilot.digest({k:v for k,v in plan.items() if k!='plan_sha256'}))\n if strict!=hold:different.append(t)\n for name,members in [('TOP3',strict),('HOLD5',hold),('EQUAL10',range(10))]:\n  w=[F(1,len(members)) if j in members else F(0) for j in range(10)]\n  ck([F(x) for x in plan['weights'][name]]==w)\n  receipt=result['reference_economic_ledgers'][name][i-12]\n  ret=[F(x,10000) for x in rows[i]['return_bps']]\n  turn=F(1) if prev[name] is None else sum(abs(x-y) for x,y in zip(w,prev[name]))\n  gross=sum(x*y for x,y in zip(w,ret))\n  cost=F(25,10000)\n  net=(1-cost*turn)*(1+gross)-1\n  drift=[x*(1+y)/(1+gross) for x,y in zip(w,ret)]\n  ck(receipt['plan_sha256']==plan['plan_sha256'] and receipt['target_month']==t and receipt['outcome_mature_at']==rows[i]['published_at'])\n  ck(receipt['first_entry']==(i==12))\n  ck(F(receipt['gross'])==gross and F(receipt['net'])==net and F(receipt['gross_drift_l1'])==turn)\n  ck([F(x) for x in receipt['next_drift']]==drift and sum(drift)==1)\n  prev[name]=drift;wealth[name]*=1+net;ts[name]+=turn;grosses[name]+=gross\n inc=hold;prev_month=t\nfor name in prev:\n s=result['summary'][name];ck((s['intervals'],F(s['wealth']),F(s['total_turnover']),F(s['total_gross_return_arithmetic']))==(20,wealth[name],ts[name],grosses[name]))\nck(different==result['stateful_membership_difference_months'] and len(different)==12)\nconv,env,policy=A.bind(raws,sources);rows=A.fixture();known=rows[:12];t=rows[12]['month'];plan=A.rank_plan(conv,env,policy,known,t,[],None)\nneg={}\ndef reject(name,fn,why):\n try:fn()\n except A.Hold as e:ck(str(e)==why);neg[name]=str(e)\n else:raise AssertionError('accepted '+name)\nwrong=copy.deepcopy(known);wrong[-1]=rows[13]\nreject('future_label',lambda:A.rank_plan(conv,env,policy,wrong,t,[],None),'HOLD_NOT_AVAILABLE_BEFORE_DECISION')\nwrong=copy.deepcopy(known);wrong.reverse()\nreject('reverse_calendar_order',lambda:A.rank_plan(conv,env,policy,wrong,t,[],None),'HOLD_PRIOR_CALENDAR_GAP')\nwrong=copy.deepcopy(known);wrong[0]['return_bps'][0]=True\nreject('boolean_return',lambda:A.rank_plan(conv,env,policy,wrong,t,[],None),'HOLD_RETURN_DOMAIN')\nwrong=copy.deepcopy(known);wrong[-1]['published_at']=A.instant(t,0)\nreject('impossible_early_publication',lambda:A.rank_plan(conv,env,policy,wrong,t,[],None),'HOLD_PUBLICATION_CLOCK')\n# All equal return sleeves -> stable ordinal tie ranks and state retention.\nties=[A.record(x['month'],[0]*10) for x in known]\ntp=A.rank_plan(conv,env,policy,ties,t,[1,3,4],A.advance(t,-1))\nck(tp['rank']==list(range(10)) and tp['strict_members']==[0,1,2] and tp['hold5_members']==[1,3,4] and tp['retained_top5']==[1,3,4])\nreceipt,_=A.settle(tp,A.record(t,[0]*10),'HOLD5',None,F(25,10000),env)\nck(F(receipt['gross'])==0 and F(receipt['net'])==-F(25,10000) and F(receipt['gross_drift_l1'])==1)\n# Integrity hash is not an authenticated plan lock; this is an internal helper only.\nmut=copy.deepcopy(plan);mut['weights']['TOP3']=['1/10']*10;mut['plan_sha256']=pilot.digest({k:v for k,v in mut.items() if k!='plan_sha256'})\ntry:\n rr,_=A.settle(mut,rows[12],'TOP3',None,F(25,10000),env)\n rehash_accepted=True\nexcept A.Hold:rehash_accepted=False\nprint(pilot.canon({'independent_checks':checks,'negative_reasons':neg,'state_differences':len(different),'fraction_reconstructed_steps':60,'rehash_internal_plan_helper_accepts':rehash_accepted,'scope':'SYNTHETIC_FIXED_IN_MEMORY_ONLY'}).decode())\n",
+  "independent_actual": {
+    "fraction_reconstructed_steps": 60,
+    "independent_checks": 510,
+    "negative_reasons": {
+      "boolean_return": "HOLD_RETURN_DOMAIN",
+      "future_label": "HOLD_NOT_AVAILABLE_BEFORE_DECISION",
+      "impossible_early_publication": "HOLD_PUBLICATION_CLOCK",
+      "reverse_calendar_order": "HOLD_PRIOR_CALENDAR_GAP"
+    },
+    "rehash_internal_plan_helper_accepts": true,
+    "scope": "SYNTHETIC_FIXED_IN_MEMORY_ONLY",
+    "state_differences": 12
+  },
+  "conclusion": "GO_SYNTHETIC_CALENDAR_CONVERSION_ONLY. Actual fixed internal run consumes two original HOLD components to create 20 causal plans/60 reference settlements. Neither original asset HOLD status, actual PIT/source qualification nor any finance/Worker/native/formal status changed. settle helper verifies self digest integrity only; caller-rehashed arbitrary plans are accepted (not a supported interface). Fixed run constructs the plan internally before outcomes, no external plan admission. Future real/native integration must bind plan to independently trusted committed identity."
+}
