@@ -1,0 +1,32 @@
+{
+  "schema": "DF_FR_RUNTIME_SELECTION_AUDIT_POST3_SUPPLEMENT_V1",
+  "predecessor_receipt_sha256": "ce8e057d5f2790e25d2a4c0d30254525777cb96d62eadf276f39967b5f19b236",
+  "historical_fixed_commit": "e40f62703ad7a354598745af6107b5003e24897e",
+  "current_actual": {
+    "isolated_post3_installed": true,
+    "version": "0.5.14.post3",
+    "dist_files": 121,
+    "package_RECORD_hashes": 58,
+    "matching": 58,
+    "entry_help_exit": 0,
+    "optional_pins": [
+      "nautilus-trader==2.0.0rc11 native",
+      "numpy==2.3.5 fast"
+    ],
+    "external_dependencies_not_installed": [
+      "nautilus-trader",
+      "numpy",
+      "deap",
+      "pyribs",
+      "pyarrow"
+    ],
+    "same_prior_pending_controls_db": {
+      "integrity": "ok",
+      "pending": 2,
+      "receipts": 0,
+      "sha_unchanged": true,
+      "open_file_pid_count": 0
+    }
+  },
+  "interpretation": "post1/post2/post3 coexist as separate isolated candidate installs. Historical post3 fixed admission/read-only projection proof reported primary research runs=0. Current pending controls still pending, no observed task DB holder. No formal B launch/production/general running state or new economic evidence."
+}

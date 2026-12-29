@@ -1,0 +1,314 @@
+{
+  "schema": "DF_FR_RUNTIME_SELECTION_AUDIT_SCOPED_V1",
+  "status": "PASS_SCOPED_RUNTIME_AND_STORED_SYNTHETIC_SCORE_READBACK",
+  "execution": {
+    "actual": "V8 BigInt Fraction arithmetic, 15/15 checks for 5 scored candidates; saved Node equivalent not rerun",
+    "historical_market_score_calls": 0,
+    "raw_market_rows_read": 0,
+    "new_market_get": 0
+  },
+  "sources": {
+    "funnel_blob": "760cd760a33cf3f1464625c1c2581d0f195259e7",
+    "old_prepare_commit": "c5d3856270af5e5c7a7d0256d708884fcc68ab40",
+    "old_encoded_blob": "86775d384b85dbcd2e458c48bdc2118f06a1e2d7",
+    "old_receipt_sha256": "276b6693c51dcb0af6f6b713ffd267b48ec75709bdc53b1dfc4681a4e1c321a0",
+    "old_result_sha256": "f317c3adb8500488b45eebf7555076e78f35f9b9102d463bc7ce4dcf37b1110c",
+    "typed_rank_contract_blob": "8a69d9435b9cca313da8124d1bfcb6f7fc5001e8",
+    "typed_rank_protocol_blob": "55a9ef54e5f0513ce24410168b04e7c309410a01",
+    "native_child_blob": "b305b3dc5cc00d9763dea1e9b40aa853ef558dee",
+    "aggregate_blob": "e5e5b432a932120b21a9f7d27146fb71338b9c52",
+    "batch16_aggregate_blob": "9767047609a9e22c57e26588a2799db164c3a23a",
+    "URA_branch": "bf3ac357ee3ecdd3e61b97039b59874b7ac229af"
+  },
+  "formula": {
+    "D": "min(two dev marked net returns)-max(two dev max drawdown)",
+    "P": "min(dev+cal marked net returns)-max(dev+cal max drawdown)",
+    "eligible": "min(dev returns)>0 AND D>0",
+    "tie": "earliest attempt",
+    "pressure_veto": false
+  },
+  "funnel": {
+    "attempts": 48,
+    "distinct_generated": 28,
+    "counts": {
+      "BEHAVIOR_DUPLICATE": 21,
+      "GENERATION_DUPLICATE": 20,
+      "NON_DYNAMIC": 2,
+      "SCORED": 5
+    },
+    "eligible_research_only": 1,
+    "nominations": {
+      "D": "853659a3e5198e35ad595316bbe44a15a6e5823dbaa43c8987eab43e51580bd4",
+      "P": "853659a3e5198e35ad595316bbe44a15a6e5823dbaa43c8987eab43e51580bd4"
+    },
+    "scored_rows": [
+      {
+        "attempt": 4,
+        "candidate_id": "f0224b886198b3706e8adb8eb18795cae0114712d3b83594f9d75a91c9667a02",
+        "representative_id": "f0224b886198b3706e8adb8eb18795cae0114712d3b83594f9d75a91c9667a02",
+        "disposition": "SCORED",
+        "ranking": {
+          "D": "-60000/59092147",
+          "P": "-405077902823/369325918750000",
+          "eligible": false
+        },
+        "marked_net_risk": {
+          "calibration-repeated-jump": {
+            "drawdown_exact": "509/6250000",
+            "ledger_sha256": "b90ff9718a9669d5b162af2a9332afe97d94a17d79176586c763d1a1d0949b20",
+            "return_exact": "-509/6250000"
+          },
+          "dev-alternating": {
+            "drawdown_exact": "60000/59092147",
+            "ledger_sha256": "a1de2e9eb661ba4eb81307b75d047a4ca6458a6fa96591fc866cff0793944ee1",
+            "return_exact": "3806499/1000000000"
+          },
+          "dev-reversal": {
+            "drawdown_exact": "0",
+            "ledger_sha256": "179815dcc1f6280b302e357202ce60f93d066fd872a41ba8375b3a55635869c3",
+            "return_exact": "0"
+          }
+        },
+        "independent_fast_status": "UNKNOWN_NOT_TESTED"
+      },
+      {
+        "attempt": 5,
+        "candidate_id": "22a47146b85cd4e89cc8b1ff6a22ff127c121241981a8a921d446698bdc21d7e",
+        "representative_id": "22a47146b85cd4e89cc8b1ff6a22ff127c121241981a8a921d446698bdc21d7e",
+        "disposition": "SCORED",
+        "ranking": {
+          "D": "-147813/12500000",
+          "P": "-147813/12500000",
+          "eligible": false
+        },
+        "marked_net_risk": {
+          "calibration-repeated-jump": {
+            "drawdown_exact": "529/12500000",
+            "ledger_sha256": "32510e12a248df63d4fca4493b644b423fecdee4e30c6e871855468170767af9",
+            "return_exact": "-529/12500000"
+          },
+          "dev-alternating": {
+            "drawdown_exact": "147813/25000000",
+            "ledger_sha256": "151b0f3842afba111417e3df8d8d1ffcd9cebf8761d6052dc5692683ca2d5605",
+            "return_exact": "-147813/25000000"
+          },
+          "dev-reversal": {
+            "drawdown_exact": "82039/1001859779",
+            "ledger_sha256": "8185847a00cf3f810b0f4309ef986ed7560b7a5619997c3ffd5c2fd8d83a6c89",
+            "return_exact": "88887/50000000"
+          }
+        },
+        "independent_fast_status": "UNKNOWN_NOT_TESTED"
+      },
+      {
+        "attempt": 8,
+        "candidate_id": "92103b793f7b9f0a2333428966ba66c85073988a93fa8c10cc01869d03c935e3",
+        "representative_id": "92103b793f7b9f0a2333428966ba66c85073988a93fa8c10cc01869d03c935e3",
+        "disposition": "SCORED",
+        "ranking": {
+          "D": "-147813/12500000",
+          "P": "-147813/12500000",
+          "eligible": false
+        },
+        "marked_net_risk": {
+          "calibration-repeated-jump": {
+            "drawdown_exact": "529/12500000",
+            "ledger_sha256": "32510e12a248df63d4fca4493b644b423fecdee4e30c6e871855468170767af9",
+            "return_exact": "-529/12500000"
+          },
+          "dev-alternating": {
+            "drawdown_exact": "147813/25000000",
+            "ledger_sha256": "151b0f3842afba111417e3df8d8d1ffcd9cebf8761d6052dc5692683ca2d5605",
+            "return_exact": "-147813/25000000"
+          },
+          "dev-reversal": {
+            "drawdown_exact": "62059/1001859779",
+            "ledger_sha256": "48eac1cbf3bfea0e7bcbf7fd03e5ac52ae5c492fe095b9d61f6eecf343a966cd",
+            "return_exact": "44943/25000000"
+          }
+        },
+        "independent_fast_status": "UNKNOWN_NOT_TESTED"
+      },
+      {
+        "attempt": 17,
+        "candidate_id": "853659a3e5198e35ad595316bbe44a15a6e5823dbaa43c8987eab43e51580bd4",
+        "representative_id": "853659a3e5198e35ad595316bbe44a15a6e5823dbaa43c8987eab43e51580bd4",
+        "disposition": "SCORED",
+        "ranking": {
+          "D": "29956467288623/50045980950000000",
+          "P": "-3779486478451/12511495237500000",
+          "eligible": true
+        },
+        "marked_net_risk": {
+          "calibration-repeated-jump": {
+            "drawdown_exact": "529/12500000",
+            "ledger_sha256": "2bb48e3180e8293aad4df5e3a81b09402f2a728e74518d7a52da00a884839a03",
+            "return_exact": "-529/12500000"
+          },
+          "dev-alternating": {
+            "drawdown_exact": "260000/1000919619",
+            "ledger_sha256": "2330fcd430d8034e72f6fae3c711e05b11676400ef5285fa544a2964e7922a09",
+            "return_exact": "42917/50000000"
+          },
+          "dev-reversal": {
+            "drawdown_exact": "82039/1001859779",
+            "ledger_sha256": "8185847a00cf3f810b0f4309ef986ed7560b7a5619997c3ffd5c2fd8d83a6c89",
+            "return_exact": "88887/50000000"
+          }
+        },
+        "independent_fast_status": "TWO_FIXED_SYNTHETIC_TEST_PATHS"
+      },
+      {
+        "attempt": 42,
+        "candidate_id": "ab36d4f34b19b1ccc93da754c2fd9d5f70e3f62fde5586f3cd590894b93bf282",
+        "representative_id": "ab36d4f34b19b1ccc93da754c2fd9d5f70e3f62fde5586f3cd590894b93bf282",
+        "disposition": "SCORED",
+        "ranking": {
+          "D": "-83759829557907/59092147000000000",
+          "P": "-83759829557907/59092147000000000",
+          "eligible": false
+        },
+        "marked_net_risk": {
+          "calibration-repeated-jump": {
+            "drawdown_exact": "621161/1000358080",
+            "ledger_sha256": "7329b2895bc4093a11cf5d40b5818b2eb2a24b7862e2e3f7a04db7639611a13b",
+            "return_exact": "-263081/1000000000"
+          },
+          "dev-alternating": {
+            "drawdown_exact": "60000/59092147",
+            "ledger_sha256": "a1de2e9eb661ba4eb81307b75d047a4ca6458a6fa96591fc866cff0793944ee1",
+            "return_exact": "3806499/1000000000"
+          },
+          "dev-reversal": {
+            "drawdown_exact": "402081/1000000000",
+            "ledger_sha256": "a4c18e0ccb2769fe75128ee3b4dd70f1df81d20c281d09e2d08fb19d2e1ffdd2",
+            "return_exact": "-402081/1000000000"
+          }
+        },
+        "independent_fast_status": "UNKNOWN_NOT_TESTED"
+      }
+    ]
+  },
+  "coverage": {
+    "scored": 5,
+    "independent_fast_tested": 1,
+    "untested": 4,
+    "qualification": "NOT_EVALUATED",
+    "native_original_author_record": {
+      "version": "0.5.12",
+      "parent_child_gen1_committed": 2,
+      "cal_return_exact": "-529/12500000",
+      "jump_return_exact": "-1037/25000000",
+      "pcg64_return_exact": "122139/1000000000",
+      "pcg64_marked_residual_lots": 2000,
+      "exact_fields": 5040,
+      "mismatches": 0
+    }
+  },
+  "batch16_inherited": {
+    "version": "0.5.13",
+    "committed_receipts": 32,
+    "attempts": 768,
+    "accepted": 505,
+    "structural_duplicates": 262,
+    "rejected": 1,
+    "behavior_duplicates": 352,
+    "nondynamic": 32,
+    "scored": 121,
+    "same_nominees": 12,
+    "common_cash": 4,
+    "jump_negative": 12,
+    "pcg64_positive": 5,
+    "pcg64_negative": 7,
+    "exact_fields": 60480,
+    "mismatches": 0
+  },
+  "runtime_current": {
+    "host": "authorized ordinary NorthStarLab WSL; private paths omitted",
+    "python": "3.12.3",
+    "default_runtime_installed": false,
+    "installed_isolated": [
+      {
+        "version": "0.5.14.post1",
+        "dist_files": 117,
+        "package_RECORD_hashes": 56,
+        "verified": 56,
+        "help_exit": 0
+      },
+      {
+        "version": "0.5.14.post2",
+        "dist_files": 121,
+        "package_RECORD_hashes": 58,
+        "verified": 58,
+        "help_exit": 0
+      }
+    ],
+    "entry": "df-fr -> df_fr_runtime.cli:main",
+    "both_missing": [
+      "nautilus-trader",
+      "numpy",
+      "deap",
+      "pyribs",
+      "pyarrow"
+    ],
+    "optional_pins": [
+      "nautilus-trader==2.0.0rc11 native",
+      "numpy==2.3.5 fast"
+    ],
+    "toolchain": [
+      "pip26.3.1",
+      "setuptools84.2.1",
+      "wheel0.48.0"
+    ],
+    "sourcebound2": {
+      "source_only": true,
+      "mapped_files": 74,
+      "verified": 74,
+      "map_sha256": "3ae294cc9bd5d7b973273df9b153af20eb66ba1036b605ab62e7f9ba2ea4a1ee"
+    },
+    "sqlite": [
+      {
+        "scope": "KET01",
+        "completed": 2,
+        "receipts": 2,
+        "integrity": "ok",
+        "sha_unchanged": true,
+        "target_db_open_pid_count": 0
+      },
+      {
+        "scope": "KET03",
+        "completed": 1,
+        "receipts": 1,
+        "integrity": "ok",
+        "sha_unchanged": true,
+        "target_db_open_pid_count": 0
+      },
+      {
+        "scope": "KET06",
+        "completed": 1,
+        "receipts": 1,
+        "integrity": "ok",
+        "sha_unchanged": true,
+        "target_db_open_pid_count": 0
+      },
+      {
+        "scope": "Source-bound2",
+        "completed": 1,
+        "receipts": 1,
+        "integrity": "ok",
+        "sha_unchanged": true,
+        "target_db_open_pid_count": 0
+      }
+    ],
+    "exact_comm_counts": {
+      "df-fr": 0,
+      "df_fr_runtime": 0
+    },
+    "scope": "No observed exact-name running entry or PID holding four target DBs; not comprehensive Python/host/service state."
+  },
+  "limits": [
+    "Stored synthetic metrics only; no true market or economic false rejection proof.",
+    "Four noneligible failed dev min>0 and were not independently tested. Unique eligible P<0 was not pressure-vetoed.",
+    "Retention/dormancy/revival registry status UNKNOWN; no formal qualification, deployment or continuous service established."
+  ]
+}

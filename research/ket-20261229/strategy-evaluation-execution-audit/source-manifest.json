@@ -1,0 +1,240 @@
+{
+  "schema": "DF_FR_KET04_06_ACTUAL_EVALUATION_SOURCE_MANIFEST_V1",
+  "head": {
+    "main": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+    "research": "bf3ac357ee3ecdd3e61b97039b59874b7ac229af",
+    "stage_c": "f4e1efaf27e4eb6a099b357bc56e8f19e52d2b27"
+  },
+  "evidence_kind": "actual fixed source/readback and previously executed records; not uniform deployed runtime",
+  "sources": [
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md",
+      "blob": "3731d53c93c252a5329caeb5957b39e2f02ccc20",
+      "role": "PRD scope"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "vision/prd/DF-FR-PRD-STAGE-B-PRELAUNCH-DRAFT-20261227.md",
+      "blob": "d02d9f47bb4fce4ec92b207a48867883408eadee",
+      "role": "draft only, later owner precedence"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "research/prd-constraint-review-20261227/OWNER-APPROVAL-SECTION-5-20261227.md",
+      "blob": "8b1cb3ca8f40d5c4a384236515609d7b7fb91b23",
+      "role": "effective interpretation"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "schemas/research-asset-contract-v0.1.json",
+      "blob": "012f1188bc3aadd678b99bee7fa14713403fef1c",
+      "role": "scope schema not positive authority"
+    },
+    {
+      "ref": "1b4f325027f42860216e52c81bb210ceac91bb21",
+      "path": "research/l1-year-fast-screen-20261226/fast-screen-year.py",
+      "blob": "aa5f7cb7bf166883cf6b9a4595eb849b287577d4",
+      "role": "previous exposed historical screen"
+    },
+    {
+      "ref": "1b4f325027f42860216e52c81bb210ceac91bb21",
+      "path": "research/l1-year-fast-screen-20261226/fast-screen-year-summary.json",
+      "blob": "1443332a4668318fb13fa92e41b4be8fe442f383",
+      "role": "actual historical execution"
+    },
+    {
+      "ref": "1b4f325027f42860216e52c81bb210ceac91bb21",
+      "path": "research/l1-year-fast-screen-20261226/fast-screen-failure-summary.json",
+      "blob": "a52de9738c0c2b087e0ebdf02482f192474c632c",
+      "role": "actual failure counts"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/typed_rank_generator.py",
+      "blob": "6566da73b3bbc6767d3582031bdfad538faeac67",
+      "lines": "14-25,66-126",
+      "role": "structural fitness, not economic"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/typed_rank_compute.py",
+      "blob": "eb9e28947632ba9d84b31503c18db01a37286c65",
+      "lines": "6-19,59-106",
+      "role": "behavior/dynamic/nominee/native"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/typed_rank_contract.py",
+      "blob": "8a69d9435b9cca313da8124d1bfcb6f7fc5001e8",
+      "lines": "133-146",
+      "role": "scores D/P and eligibility"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/typed_rank_fast_kernel.py",
+      "blob": "e46b46c4ceb2c8fe8533b8f1718dd86f25196ac4",
+      "lines": "7,51-55",
+      "role": "artificial ledger cost and inventory"
+    },
+    {
+      "ref": "bf3ac357ee3ecdd3e61b97039b59874b7ac229af",
+      "path": "research/parallel-20261227/synthetic-pressure-rank-batch/aggregate.json",
+      "blob": "9767047609a9e22c57e26588a2799db164c3a23a",
+      "role": "actual 16 slot"
+    },
+    {
+      "ref": "bf3ac357ee3ecdd3e61b97039b59874b7ac229af",
+      "path": "research/parallel-20261227/synthetic-pressure-rank-batch/preregistered-protocol.json",
+      "blob": "c9781f1d6e18e610085cf944edf28c4ef271f40e",
+      "role": "fixed synthetic protocol"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/ebr05_compute.py",
+      "blob": "10509e9e0c99cdd2db5403d5dac62c36f842eb7e",
+      "lines": "3-10,28-61,83-120",
+      "role": "separate condition router, not GP"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/knowledge_scale_prior.py",
+      "blob": "7ae0f64d41a65448b98c0154754ffbc21d9fd328",
+      "lines": "29-41",
+      "role": "synthetic knowledge prior"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_family.py",
+      "blob": "d1d550e709b9d57d050bd94eeb4e7f7ed019ffbc",
+      "lines": "7-21,31-77",
+      "role": "logical maturity feedback"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/catalog_feedback_protocol.py",
+      "blob": "d1d534ea609bedce8ea5efde3316d3c5789c18dd",
+      "lines": "9-23",
+      "role": "fixed synthetic duration"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/portfolio_target.py",
+      "blob": "d3c2e0ef9678efef69ed2623892021889d594d64",
+      "lines": "16,76-107",
+      "role": "fixed target composition"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/task_store.py",
+      "blob": "e2bc65e2af64b7cc683e71a43f87ce7d9c27708b",
+      "lines": "79-99,126-157",
+      "role": "durable task not strategy lifecycle"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/registry.py",
+      "blob": "8960008e7e7b84af394df90437c9ae1d2148578c",
+      "lines": "48-60,83-100,128-143",
+      "role": "research only no ESA"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "runtime/src/df_fr_runtime/registry.py",
+      "blob": "9171dd364965bfad51eaee8c4d1aaf7613f1b54b",
+      "role": "main 0.5.1 synthetic registry"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/match_fixture.py",
+      "blob": "e2ed6dc3d024007c5e7219f1de1c90f9985742f0",
+      "lines": "72-113",
+      "role": "artificial matching"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/cli.py",
+      "blob": "cc238dd42d0e423eca3feae9f14faa69ce5546c7",
+      "lines": "8-65",
+      "role": "isolated CLI no actual dormancy dispatch"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/engine.py",
+      "blob": "591abcd64d49a1a0d58551339580bdea50b11d37",
+      "lines": "23-29,57-62",
+      "role": "isolated dispatch"
+    },
+    {
+      "ref": "1ffb31bbdbfe71d5a67489fac838ff15ba2455cf",
+      "path": "research/ket-20261229/ket01-research-runtime/candidate/src/df_fr_runtime/contract.py",
+      "blob": "a611fc37cfed1b0a7be72db30d35b338ccd1f578",
+      "lines": "111-120",
+      "role": "isolation contract"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "research/ae01-20261227/extension.py",
+      "blob": "033cb40807487f5f77249d0f0677dd99f2e37354",
+      "role": "isolated synthetic dormancy research"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "research/ae01-20261227/run.py",
+      "blob": "a0c4a4903689cd5b310efc26618bc3b3d2f1d21e",
+      "role": "isolated synthetic pool"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "research/rca-final-20261228/README.md",
+      "blob": "a6c9057b4981d6017855f57419be1b7ce5bb409f",
+      "role": "inherited root cause"
+    },
+    {
+      "ref": "2b5a359d7707a88000b7b6aad2b94549fc6d7a25",
+      "path": "research/ket-20261229/ket06-08-continuation/README.md",
+      "blob": "e7bdf1d5b4251f9d3887f8fd58ff53bbef1a3442",
+      "role": "actual limited prior composition and maturity"
+    },
+    {
+      "ref": "e154cd3d86ff79d0166f7c0147ee256591e33322",
+      "path": "research/stage-a-convergence-20261227/frozen-strategy-oos-20270103-plan.json",
+      "blob": "ced55ca202d368d3b2ddaa101f854f273d6edf76",
+      "role": "public plan only; no frozen data"
+    },
+    {
+      "ref": "55dd4448501967592cbb95ace7ce05607c381e67",
+      "path": "research/stage-a-convergence-20261227/frozen_strategy_oos.py",
+      "blob": "757b0e7c4cbfc3daf2347cf26cf5064a02ef0975",
+      "role": "public code only; NOT_RUN"
+    }
+  ],
+  "status": {
+    "formal_A": "HOLD",
+    "formal_B": "NOT_RUN",
+    "real_C": "NOT_AUTHORIZED",
+    "actual_false_rejection_rate": "UNKNOWN",
+    "new_market_score_calls": 0,
+    "raw_frozen_rows_read": 0,
+    "real_orders": 0,
+    "formal_qualification_change": false
+  },
+  "math_checks": {
+    "hist_points": 1000,
+    "low_fee_positive": 97,
+    "high_fee_positive": 0,
+    "negative_both": 903,
+    "batch_eligible": 19,
+    "batch_nominee": 12,
+    "batch_scored": 121,
+    "eligible_unverified": 7,
+    "scored_unverified": 109,
+    "actual_synthetic_candidate_score_checks_each_seat": 15
+  },
+  "source_readback": {
+    "total": 31,
+    "matched": 31,
+    "initial_wrong_ref_count": 2,
+    "correction": "AE01 paths are main not research branch, corrected reference only; blob identities match exact after lookup."
+  }
+}
