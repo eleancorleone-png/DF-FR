@@ -1,0 +1,42 @@
+{
+  "status": "HOLD_CM_DATED_RESTART_BUDGET_REACHED_TIMEOUT_ONLY",
+  "closed_witnesses": [
+    2,
+    2
+  ],
+  "sessions": {
+    "CLOSED": 3
+  },
+  "transport_log_schema_verified": true,
+  "transport_categories": [
+    {
+      "category": "TRANSPORT_TIMEOUT",
+      "exception_class": "WebSocketTimeoutException",
+      "close_kind": "NONE",
+      "count": 3
+    }
+  ],
+  "unit": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "Result": "exit-code",
+    "MainPID": 0,
+    "ExecMainStatus": 75,
+    "NRestarts": 3,
+    "Restart": "no",
+    "RestartForceExitStatus": 75,
+    "RestartPreventExitStatus": 78,
+    "RestartUSec": "1min",
+    "StartLimitBurst": 3,
+    "StartLimitIntervalUSec": "15min",
+    "StartLimitAction": "none"
+  },
+  "permanent_marker_exists": false,
+  "interpretation": "Consistent with exhausted bounded restart opportunity; Result exit-code does not establish start-limit-hit. Timeout reason upstream remains UNKNOWN. Retain existing source and sessions; no manual recovery.",
+  "actions_taken": 0,
+  "market_requests": 0,
+  "market_values_output": 0,
+  "source_time_values_output": 0,
+  "economic_values_output": 0,
+  "data_hashes_output": 0
+}
