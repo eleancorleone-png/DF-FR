@@ -1,0 +1,43 @@
+{
+  "status": "PASS_LOCAL_TECHNICAL_ONLY",
+  "fixed_pre_run_commit": "bc6aa4c275e1d58ebfff6e0b48c05641f93593b3",
+  "fixed_source": "daily.py",
+  "source_sha256": "17468e5b8d371f33746913eb23f09699027f5f07bf1d98c86ac24b4fee5b2d19",
+  "trial_sha256": "daf3709b5ce34fe547d2b74a518d803441a11d99cc3a94b089b5644e99783848",
+  "synthetic_controls": {
+    "upstream": 18,
+    "daily": 5
+  },
+  "source_schema": "DF-FR.BINANCE.VISION.SEVEN_SPOT.DAILY.2019_2024.v1",
+  "fixed_assets": [
+    "CELR",
+    "ZEC"
+  ],
+  "warmup": "2019-05 through 2019-12",
+  "windows": {
+    "DEV": "2020-2021",
+    "OBS": "2022-2024"
+  },
+  "launcher_pre_main_failure": {
+    "exit": 1,
+    "scope": "Outer shell quoting failed before Python main was invoked; no historical calculation started."
+  },
+  "actual": {
+    "main_invocations": 1,
+    "exit": 0,
+    "private_report_exists": true,
+    "private_report_mode": "0600",
+    "report_content_read_by_model": false
+  },
+  "boundary": {
+    "economic_values_exported": false,
+    "events_exported": false,
+    "derived_hashes_exported": false,
+    "private_paths_exported": false,
+    "new_data_requests": 0,
+    "real_orders": 0,
+    "real_funds": false,
+    "parameter_tuning": false,
+    "scientific_or_qualification_conclusion": "NOT_ASSERTED"
+  }
+}
