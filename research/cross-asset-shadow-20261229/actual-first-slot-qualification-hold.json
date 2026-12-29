@@ -1,0 +1,88 @@
+{
+  "schema": "DF_FR_XETRA_DELAYED_SCOPE_ACTUAL_RECEIPT_V1",
+  "status": "HOLD_ORIGINAL_PRE_LIST_UNAVAILABLE_AND_POST_CONSENT_REQUIRED",
+  "scheduled_trial_date": "2026-12-29",
+  "protocol_commit": "428a1ba619bf8d844e164ce02bbe2999c20d0aa0",
+  "protocol_blob": "20c7ccf85eb7a5ddba532613f5c670ca9dba5fab",
+  "preflight_commit": "b4e6313b0993fc6be4896fbb2f55c4aa349ee66a",
+  "source_scope": "Original dedicated host, official same in-app browser file-service entries, only predeclared DE0005933931/XETR/EUR",
+  "official_documentation_observed": "Before first permitted slot, official public document only; exact PRE and POST file-service links visible; no file list or market fetch before slot",
+  "slots": [
+    {
+      "publication_minute_utc": "09:00",
+      "authorized_observation_window_utc": "09:16–09:20",
+      "pre": {
+        "status": "HOLD",
+        "list_observation_attempts": 3,
+        "market_file_fetches": 0,
+        "reason": "Official navigation timed out; existing same tab then loaded the generic file-service shell in the allowed window. Available-files heading, generation-time heading, file-count heading all had no populated metadata, and subsequent same-tab AX examination was unchanged. No target minute binding or verified source JSON mapping, no claim zero files or outage; no explicit consent proof in loaded shell."
+      },
+      "post": {
+        "status": "HOLD",
+        "list_observation_attempts": 1,
+        "market_file_fetches": 0,
+        "reason": "Official POST page showed new Terms of Use modal requiring I agree; prior consent was PRE only. No new assent. Daily consolidated link behind modal was generic; no minute-version binding or official JSON mapping. No file action."
+      }
+    },
+    {
+      "publication_minute_utc": "09:20",
+      "authorized_observation_window_utc": "09:36–09:40",
+      "pre": {
+        "status": "HOLD_NOT_ATTEMPTED_SAME_BLOCKER",
+        "list_observation_attempts": 0,
+        "market_file_fetches": 0
+      },
+      "post": {
+        "status": "HOLD_NOT_ATTEMPTED_SAME_BLOCKER",
+        "list_observation_attempts": 0,
+        "market_file_fetches": 0
+      }
+    },
+    {
+      "publication_minute_utc": "09:40",
+      "authorized_observation_window_utc": "09:56–10:00",
+      "pre": {
+        "status": "HOLD_NOT_ATTEMPTED_SAME_BLOCKER",
+        "list_observation_attempts": 0,
+        "market_file_fetches": 0
+      },
+      "post": {
+        "status": "HOLD_NOT_ATTEMPTED_SAME_BLOCKER",
+        "list_observation_attempts": 0,
+        "market_file_fetches": 0
+      }
+    },
+    {
+      "publication_minute_utc": "09:59",
+      "authorized_observation_window_utc": "10:15–10:19",
+      "pre": {
+        "status": "HOLD_NOT_ATTEMPTED_SAME_BLOCKER",
+        "list_observation_attempts": 0,
+        "market_file_fetches": 0
+      },
+      "post": {
+        "status": "HOLD_NOT_ATTEMPTED_SAME_BLOCKER",
+        "list_observation_attempts": 0,
+        "market_file_fetches": 0
+      }
+    }
+  ],
+  "termination": "Stopped affected lanes after structural/source-consent blockers in first allowed window per saved no-retry rule. Later slots not attempted, not backfilled, not yet elapsed at receipt generation. No alternate endpoints, source, cookie, account or consent change.",
+  "market_files_requested": 0,
+  "market_rows_read": 0,
+  "market_raw_output": 0,
+  "eligible_bbo_or_trade_records": "UNKNOWN_NOT_READ",
+  "source_hash": "NOT_OBTAINED",
+  "wall_monotonic_market_receipt": "NOT_APPLICABLE_NO_MARKET_RECEIPT",
+  "virtual_account_execution": "NOT_RUN_NO_QUALIFIED_INPUT; planned synthetic 10000 EUR, no claim persisted runtime ledger",
+  "virtual_orders": 0,
+  "virtual_fills": 0,
+  "real_orders": 0,
+  "real_fees": 0,
+  "frozen_reads": 0,
+  "fee_purchases": 0,
+  "formal_stage_a_or_b_status_change": false,
+  "qualification": "NOT_ESTABLISHED",
+  "limitations": "Original browser file-service shell observed, not proof of delivery, latency, source qualification, executable quote, market effect, virtual runtime ledger, or formal Stage B acceptance. No report of prices or actual economic success.",
+  "local_receipt_created_utc": "2026-12-29T09:18:24.292991+00:00"
+}
