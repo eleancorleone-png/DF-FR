@@ -1,0 +1,12 @@
+[Unit]
+Description=DF-FR one fixed daily research observation; no orders
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/df-fr-daily-arrival-consumer-20261229-private/timer-candidate-r1
+ExecStart=/usr/bin/python3 %h/df-fr-daily-arrival-consumer-20261229-private/timer-candidate-r1/daily-once.py actual
+UMask=0077
+NoNewPrivileges=true
+Environment=PYTHONDONTWRITEBYTECODE=1
+TimeoutStartSec=45
+Restart=no

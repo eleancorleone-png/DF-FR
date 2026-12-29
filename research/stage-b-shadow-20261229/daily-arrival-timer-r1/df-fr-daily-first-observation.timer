@@ -1,0 +1,11 @@
+[Unit]
+Description=DF-FR one prospective complete UTC daily label
+
+[Timer]
+OnCalendar=2026-12-30 00:02:00 UTC
+Persistent=false
+AccuracySec=1s
+Unit=df-fr-daily-first-observation.service
+
+[Install]
+WantedBy=timers.target
