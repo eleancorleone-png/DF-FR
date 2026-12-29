@@ -786,6 +786,13 @@
       "evidence_file": "experiments/fkd-eur-cot-legacy-20261229/evidence-delta.json",
       "evidence_sha256": "2e3db41445c7cbe423866ee587ef582050acb69efcb96fc98d7224320b5925db",
       "result_commit": "bb5d6b23e95fbd60d7dc20926fa26cd7841a37c5"
+    },
+    {
+      "asset_file": "experiments/fkd-openap-high52-quintiles-20261229/asset-delta.jsonl",
+      "asset_sha256": "e7cbff2f3a48177dff3a5a11703422bca99eca6eacaa6539c8e054f1465ccd21",
+      "evidence_file": "experiments/fkd-openap-high52-quintiles-20261229/evidence-delta.json",
+      "evidence_sha256": "5263daa8bed39edbb2b5342009192b9fe6520c7978cac8d7ef99e02e79f9605f",
+      "result_commit": "503f683b460d7f91ec221433e1251a554c17e520"
     }
   ],
   "limits": [
