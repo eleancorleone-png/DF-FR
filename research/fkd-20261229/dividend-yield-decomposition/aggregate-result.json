@@ -1,0 +1,114 @@
+{
+  "source_ref": "5cb965060bb05e7f10734ba9cf2021e4eefc6f0b",
+  "protocol_ref": "2a21cce0a37044bde893d64d3000ced697bcddbb",
+  "r1_ref": "587abf9b3e1f3bcb4d8e17c3fbd6fce1675a7d53",
+  "scope": "descriptive matched historical, units as published only; no portfolio or cash attribution",
+  "run_exit": 0,
+  "source_gets": 2,
+  "additional_gets_after_metadata": 0,
+  "summary_sha256": "1defd61c7a03764d988690da3b8c097a01b21e6ecf8c4a077bca6f481bb90bc0",
+  "result": {
+    "P1": {
+      "months": 360,
+      "same_size": {
+        "small": {
+          "H-L": {
+            "mean_total_source_units": "-0.020722222222222222222222222222222222222222222222222",
+            "mean_ex_div_source_units": "-0.37672222222222222222222222222222222222222222222222",
+            "mean_distrib_related_source_units": "0.356",
+            "positive_total_months": 172,
+            "negative_total_months": 188
+          },
+          "M-L": {
+            "mean_total_source_units": "0.062805555555555555555555555555555555555555555555556",
+            "mean_ex_div_source_units": "-0.10427777777777777777777777777777777777777777777778",
+            "mean_distrib_related_source_units": "0.16708333333333333333333333333333333333333333333333",
+            "positive_total_months": 185,
+            "negative_total_months": 174
+          },
+          "H-M": {
+            "mean_total_source_units": "-0.083527777777777777777777777777777777777777777777778",
+            "mean_ex_div_source_units": "-0.27244444444444444444444444444444444444444444444444",
+            "mean_distrib_related_source_units": "0.18891666666666666666666666666666666666666666666667",
+            "positive_total_months": 162,
+            "negative_total_months": 198
+          }
+        },
+        "big": {
+          "H-L": {
+            "mean_total_source_units": "0.10947222222222222222222222222222222222222222222222",
+            "mean_ex_div_source_units": "-0.27191666666666666666666666666666666666666666666667",
+            "mean_distrib_related_source_units": "0.38138888888888888888888888888888888888888888888889",
+            "positive_total_months": 184,
+            "negative_total_months": 176
+          },
+          "M-L": {
+            "mean_total_source_units": "-0.024861111111111111111111111111111111111111111111111",
+            "mean_ex_div_source_units": "-0.20263888888888888888888888888888888888888888888889",
+            "mean_distrib_related_source_units": "0.17777777777777777777777777777777777777777777777778",
+            "positive_total_months": 172,
+            "negative_total_months": 188
+          },
+          "H-M": {
+            "mean_total_source_units": "0.13433333333333333333333333333333333333333333333333",
+            "mean_ex_div_source_units": "-0.069277777777777777777777777777777777777777777777778",
+            "mean_distrib_related_source_units": "0.20361111111111111111111111111111111111111111111111",
+            "positive_total_months": 203,
+            "negative_total_months": 155
+          }
+        }
+      }
+    },
+    "P2": {
+      "months": 360,
+      "same_size": {
+        "small": {
+          "H-L": {
+            "mean_total_source_units": "-0.086527777777777777777777777777777777777777777777778",
+            "mean_ex_div_source_units": "-0.34983333333333333333333333333333333333333333333333",
+            "mean_distrib_related_source_units": "0.26330555555555555555555555555555555555555555555556",
+            "positive_total_months": 168,
+            "negative_total_months": 192
+          },
+          "M-L": {
+            "mean_total_source_units": "-0.12569444444444444444444444444444444444444444444444",
+            "mean_ex_div_source_units": "-0.22922222222222222222222222222222222222222222222222",
+            "mean_distrib_related_source_units": "0.10352777777777777777777777777777777777777777777778",
+            "positive_total_months": 178,
+            "negative_total_months": 180
+          },
+          "H-M": {
+            "mean_total_source_units": "0.039166666666666666666666666666666666666666666666667",
+            "mean_ex_div_source_units": "-0.12061111111111111111111111111111111111111111111111",
+            "mean_distrib_related_source_units": "0.15977777777777777777777777777777777777777777777778",
+            "positive_total_months": 176,
+            "negative_total_months": 184
+          }
+        },
+        "big": {
+          "H-L": {
+            "mean_total_source_units": "-0.066888888888888888888888888888888888888888888888889",
+            "mean_ex_div_source_units": "-0.31991666666666666666666666666666666666666666666667",
+            "mean_distrib_related_source_units": "0.25302777777777777777777777777777777777777777777778",
+            "positive_total_months": 171,
+            "negative_total_months": 188
+          },
+          "M-L": {
+            "mean_total_source_units": "-0.028805555555555555555555555555555555555555555555556",
+            "mean_ex_div_source_units": "-0.134",
+            "mean_distrib_related_source_units": "0.10519444444444444444444444444444444444444444444444",
+            "positive_total_months": 179,
+            "negative_total_months": 180
+          },
+          "H-M": {
+            "mean_total_source_units": "-0.038083333333333333333333333333333333333333333333333",
+            "mean_ex_div_source_units": "-0.18591666666666666666666666666666666666666666666667",
+            "mean_distrib_related_source_units": "0.14783333333333333333333333333333333333333333333333",
+            "positive_total_months": 169,
+            "negative_total_months": 189
+          }
+        }
+      }
+    }
+  }
+}
