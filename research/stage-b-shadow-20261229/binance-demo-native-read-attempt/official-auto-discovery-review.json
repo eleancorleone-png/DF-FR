@@ -1,0 +1,22 @@
+{
+  "status": "HOLD_AUTO_PROXY_DISCOVERY_CONFIGURED",
+  "owner_confirmed_lawful_direct_read_only": true,
+  "winhttp_current_user_ie_proxy_configuration_query_ok": true,
+  "auto_detect": true,
+  "static_proxy_present": false,
+  "pac_present": false,
+  "winhttp_default_direct": true,
+  "independent_match": true,
+  "synthetic_controls_passed": 20,
+  "actual_proxy_connection_proven": false,
+  "actual_direct_connection_proven": false,
+  "real_api_calls": 0,
+  "actual_credentials_read": 0,
+  "actual_signatures": 0,
+  "orders": 0,
+  "settings_modified": false,
+  "previous_attempt_preserved": true,
+  "new_actual_attempt_started": false,
+  "reason": "Automatic proxy discovery remains enabled. Current strict direct route is not established; no alternate route or configuration change attempted.",
+  "official_reference": "https://learn.microsoft.com/en-us/windows/win32/api/winhttp/ns-winhttp-winhttp_current_user_ie_proxy_config"
+}
