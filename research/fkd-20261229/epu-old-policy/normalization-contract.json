@@ -1,0 +1,37 @@
+{
+  "boundary": "Root precommit and cold review required before actual unique invocation. No real value conversion, no score, no frozen or external write by preparer.",
+  "compiler_sha256": "b6a009595d11868a78f408607974579bca5522c0d0839a834492cba2fb456f75",
+  "exact_normalization_invocation": "python3 -B normalize_epu.py --source source-epu.zip --review independent-source-structure.json --output normalized-epu.json",
+  "excluded_daily_and_components": true,
+  "member": "US_Policy_Uncertainty_Data.xlsx",
+  "member_sha256": "d1d2e277438967e4e854469f7810c73de6e95c6910d9457960459711dd48b399",
+  "numeric_semantics": "exact Decimal lexical conversion to canonical finite nonnegative index string, no rounding; up to 16 fractional digits in normalized contract; unsupported precision HOLD",
+  "original_date_range": [
+    198501,
+    201209
+  ],
+  "original_header": [
+    "Year",
+    "Month",
+    "Baseline_overall_index"
+  ],
+  "parser_sha256": "5f50b4ebf68ed4b57b1c78838af8a164aeaef0cdd6ec71f59cf113dceabd9061",
+  "protocol_sha256": "389632ea69ddfafc8dd9eeb6e3e88930a672ff58780fbee726ebf04bd0949f13",
+  "required_input_range": [
+    198611,
+    201110
+  ],
+  "required_input_rows": 300,
+  "shared_strings_sha256": "d53fa102fc39e7426200b095e3ebdc81076c6f6a89a3a4aa4570f52f0d366f",
+  "source_bytes": 138933,
+  "source_parser_policy": "Only required headline C values logically read, other dates and C metadata structural only; all labels contiguous and formula-free; strict pinned original header/footer; no new data GET or FF return access.",
+  "source_review_bytes": 2000,
+  "source_review_sha256": "c90ee63c64951d2c51aea56d4b8c2bc81e66856c0b567316da2a18711c7f6bfa",
+  "source_sha256": "65726ae20e1ef3b8efaffb3160c0240830c5a61cd2ebe004516efe77f3301ad8",
+  "status": "PARSER_PREPARED_SOURCE_VALUES_NOT_RUN",
+  "synthetic_checks": 5,
+  "synthetic_test_sha256": "f1c3c7bc93935af613d1abb74fb171e6bd521bfa7496c27c52033cded40103d0",
+  "target_compiler_invocation": "python3 -B compile_targets.py normalized-epu.json --normalized-sha <actual normalization SHA> --raw-sha 65726ae20e1ef3b8efaffb3160c0240830c5a61cd2ebe004516efe77f3301ad8 --review-sha c90ee63c64951d2c51aea56d4b8c2bc81e66856c0b567316da2a18711c7f6bfa --output target-lock.json",
+  "worksheet": "Main Index",
+  "worksheet_sha256": "813488b4b1c8775e7975c4e56fa040ed8b8c12f021d22f9e6e3ac6fbc0abdeb3"
+}
