@@ -1,6 +1,6 @@
 {
   "schema": "DF_FR_L1_PROGRESS_INDEX",
-  "updated_utc": "2026-12-29T11:43:02.882Z",
+  "updated_utc": "2026-12-29T11:58:13.762Z",
   "purpose": "Navigation for already archived evidence, not a formal gate or end of work.",
   "evidence": [
     {
@@ -944,6 +944,30 @@
       "ref": "40a23cba6dba3ebf9ea3b4a97cf702a2b253e0af",
       "path": "research/stage-b-shadow-20261229/d-drive-storage-migration/RESULT.md",
       "scope": "Original WSL2 moved to D, old C VHD absent, 11 Windows projects active on D and original path aliases, independent exact copy checks; C rollback duplicates retained pending approval."
+    },
+    {
+      "name": "D-drive verified duplicate cleanup",
+      "ref": "9591ef00391e83449dceacde7f1096f8aa795565",
+      "path": "research/stage-b-shadow-20261229/d-drive-storage-migration/CLEANUP.md",
+      "scope": "Owner approved; 11 old copies removed, active D and official rollback retained."
+    },
+    {
+      "name": "Shared arrivals and atomic incremental reference recovery",
+      "ref": "42df0f26a0ae3e08f5f323076008fe6d7d24a403",
+      "path": "research/stage-b-shadow-20261229/shared-arrival-journal/RESULT.md",
+      "scope": "78 synthetic fault checks, 369 independent assertions and 720 exact fields; observed numeric cap after 132 events; no market/fills."
+    },
+    {
+      "name": "Decimal incremental state initial negative context control",
+      "ref": "2ba054024e43344132fde19e4af04edddb477ac1",
+      "path": "research/stage-b-shadow-20261229/decimal-incremental-initial/RESULT.md",
+      "scope": "Three 512-event synthetic profiles, observed lower state footprint. Independent ambient context counterexample HOLD retained."
+    },
+    {
+      "name": "Decimal context R1 corrective candidate",
+      "ref": "eb539f0e9dcac19de786f27a64ec59f4d6000801",
+      "path": "research/stage-b-shadow-20261229/decimal-incremental-r1/RESULT.md",
+      "scope": "Explicit isolated Context and bounded price input; 38 main and 25 independent targeted checks, short exact/high precision controls. Synthetic only."
     }
   ],
   "active": [
