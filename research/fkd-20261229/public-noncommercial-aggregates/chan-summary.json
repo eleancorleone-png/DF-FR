@@ -1,0 +1,272 @@
+{
+  "attribution": {
+    "endorsement": "Not affiliated with or endorsed by Binance.",
+    "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "noncommercial": true,
+    "source": "Binance Vision public historical market data",
+    "source_url": "https://data.binance.vision/",
+    "transformation": "Rounded aggregate statistics calculated from fixed local historical indicator comparisons. No original market rows, events, transaction details, or reconstructable return series included."
+  },
+  "cost_unit": "basis points per full target exposure change (assumed, not actual fee)",
+  "metrics": {
+    "CELR": {
+      "DEV": {
+        "breakout": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "81",
+            "net_log_rounded_0_01": "0.51",
+            "switches_rounded_5": "75"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "82",
+            "net_log_rounded_0_01": "0.32",
+            "switches_rounded_5": "75"
+          }
+        },
+        "cash": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          }
+        },
+        "raw_pivot": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "74",
+            "net_log_rounded_0_01": "1.31",
+            "switches_rounded_5": "225"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "75",
+            "net_log_rounded_0_01": "0.74",
+            "switches_rounded_5": "225"
+          }
+        },
+        "sealed": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "69",
+            "net_log_rounded_0_01": "1.47",
+            "switches_rounded_5": "235"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "72",
+            "net_log_rounded_0_01": "0.88",
+            "switches_rounded_5": "235"
+          }
+        },
+        "static": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "80",
+            "net_log_rounded_0_01": "3.05",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "80",
+            "net_log_rounded_0_01": "3.05",
+            "switches_rounded_5": "0"
+          }
+        }
+      },
+      "OBS": {
+        "breakout": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "72",
+            "net_log_rounded_0_01": "0.36",
+            "switches_rounded_5": "100"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "74",
+            "net_log_rounded_0_01": "0.11",
+            "switches_rounded_5": "100"
+          }
+        },
+        "cash": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          }
+        },
+        "raw_pivot": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "80",
+            "net_log_rounded_0_01": "-0.82",
+            "switches_rounded_5": "360"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "90",
+            "net_log_rounded_0_01": "-1.72",
+            "switches_rounded_5": "360"
+          }
+        },
+        "sealed": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "47",
+            "net_log_rounded_0_01": "1.28",
+            "switches_rounded_5": "370"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "53",
+            "net_log_rounded_0_01": "0.35",
+            "switches_rounded_5": "370"
+          }
+        },
+        "static": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "90",
+            "net_log_rounded_0_01": "-1.20",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "90",
+            "net_log_rounded_0_01": "-1.21",
+            "switches_rounded_5": "0"
+          }
+        }
+      }
+    },
+    "ZEC": {
+      "DEV": {
+        "breakout": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "51",
+            "net_log_rounded_0_01": "1.57",
+            "switches_rounded_5": "65"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "53",
+            "net_log_rounded_0_01": "1.41",
+            "switches_rounded_5": "65"
+          }
+        },
+        "cash": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          }
+        },
+        "raw_pivot": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "70",
+            "net_log_rounded_0_01": "0.40",
+            "switches_rounded_5": "235"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "74",
+            "net_log_rounded_0_01": "-0.19",
+            "switches_rounded_5": "235"
+          }
+        },
+        "sealed": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "59",
+            "net_log_rounded_0_01": "0.93",
+            "switches_rounded_5": "250"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "64",
+            "net_log_rounded_0_01": "0.31",
+            "switches_rounded_5": "250"
+          }
+        },
+        "static": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "73",
+            "net_log_rounded_0_01": "1.72",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "73",
+            "net_log_rounded_0_01": "1.72",
+            "switches_rounded_5": "0"
+          }
+        }
+      },
+      "OBS": {
+        "breakout": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "82",
+            "net_log_rounded_0_01": "-0.62",
+            "switches_rounded_5": "100"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "86",
+            "net_log_rounded_0_01": "-0.88",
+            "switches_rounded_5": "100"
+          }
+        },
+        "cash": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "0",
+            "net_log_rounded_0_01": "0.00",
+            "switches_rounded_5": "0"
+          }
+        },
+        "raw_pivot": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "76",
+            "net_log_rounded_0_01": "-0.35",
+            "switches_rounded_5": "325"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "86",
+            "net_log_rounded_0_01": "-1.16",
+            "switches_rounded_5": "325"
+          }
+        },
+        "sealed": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "88",
+            "net_log_rounded_0_01": "-1.30",
+            "switches_rounded_5": "350"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "94",
+            "net_log_rounded_0_01": "-2.17",
+            "switches_rounded_5": "350"
+          }
+        },
+        "static": {
+          "0": {
+            "max_drawdown_pct_rounded_1": "91",
+            "net_log_rounded_0_01": "-0.92",
+            "switches_rounded_5": "0"
+          },
+          "25": {
+            "max_drawdown_pct_rounded_1": "91",
+            "net_log_rounded_0_01": "-0.92",
+            "switches_rounded_5": "0"
+          }
+        }
+      }
+    }
+  },
+  "schema": "DF-FR.FKD.CHAN.LOCAL.DAILY.AGGREGATE.v1",
+  "scope": "Previously exposed historical descriptive study of a partial Chan strict fractal rule and simple controls; no complete Chan, no independent OOS, no trading, no strategy qualification.",
+  "window_definitions": {
+    "DEV": "2020-2021",
+    "OBS": "2022-2024"
+  }
+}

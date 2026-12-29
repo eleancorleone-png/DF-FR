@@ -1,0 +1,764 @@
+{
+  "attribution_and_license": {
+    "attribution_notice": "Retain applicable source attribution and notices; this summary is supplied under CC BY-NC-SA 4.0, without suggesting source endorsement.",
+    "changes": "Coarse rounded aggregate of fixed local retrospective calculations; reference signals, artificial cash, hypothetical costs; no source rows, path, fills or transaction details provided.",
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "non_endorsement": "Independent personal non-commercial research. Binance and TradingView did not endorse this report. No advertising, paid access, commercial solicitation or acquisition of customers.",
+    "origin": "Binance Vision official Spot historical klines",
+    "source_url": "https://data.binance.vision/"
+  },
+  "btc_common_4h": {
+    "fixed_reference": "4h ST10/3, 1h ST10/3, 1h ST40/3, common 4h SMA20/Donchian20, hold, cash; reconstructed 4h not official",
+    "fixed_technical_commit": "4a5746f180d5ce491e21071cd5e8a85bfe6d3d2c",
+    "phases": {
+      "development": {
+        "common_intervals": 1674,
+        "metrics": {
+          "CASH": {
+            "0": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            },
+            "25": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            },
+            "5": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            },
+            "50": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            }
+          },
+          "DONCHIAN_4H_20": {
+            "0": {
+              "net_log_rounded_0_01": "1.04",
+              "switches_rounded_5": "30"
+            },
+            "25": {
+              "net_log_rounded_0_01": "0.90",
+              "switches_rounded_5": "30"
+            },
+            "5": {
+              "net_log_rounded_0_01": "1.01",
+              "switches_rounded_5": "30"
+            },
+            "50": {
+              "net_log_rounded_0_01": "0.75",
+              "switches_rounded_5": "30"
+            }
+          },
+          "HOLD": {
+            "0": {
+              "net_log_rounded_0_01": "0.95",
+              "switches_rounded_5": "5"
+            },
+            "25": {
+              "net_log_rounded_0_01": "0.93",
+              "switches_rounded_5": "5"
+            },
+            "5": {
+              "net_log_rounded_0_01": "0.95",
+              "switches_rounded_5": "5"
+            },
+            "50": {
+              "net_log_rounded_0_01": "0.90",
+              "switches_rounded_5": "5"
+            }
+          },
+          "SMA_4H_20": {
+            "0": {
+              "net_log_rounded_0_01": "0.92",
+              "switches_rounded_5": "200"
+            },
+            "25": {
+              "net_log_rounded_0_01": "-0.09",
+              "switches_rounded_5": "200"
+            },
+            "5": {
+              "net_log_rounded_0_01": "0.72",
+              "switches_rounded_5": "200"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-1.09",
+              "switches_rounded_5": "200"
+            }
+          },
+          "ST_1H_10_3": {
+            "0": {
+              "net_log_rounded_0_01": "0.81",
+              "switches_rounded_5": "110"
+            },
+            "25": {
+              "net_log_rounded_0_01": "0.26",
+              "switches_rounded_5": "110"
+            },
+            "5": {
+              "net_log_rounded_0_01": "0.70",
+              "switches_rounded_5": "110"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-0.29",
+              "switches_rounded_5": "110"
+            }
+          },
+          "ST_1H_40_3": {
+            "0": {
+              "net_log_rounded_0_01": "0.79",
+              "switches_rounded_5": "130"
+            },
+            "25": {
+              "net_log_rounded_0_01": "0.15",
+              "switches_rounded_5": "130"
+            },
+            "5": {
+              "net_log_rounded_0_01": "0.66",
+              "switches_rounded_5": "130"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-0.50",
+              "switches_rounded_5": "130"
+            }
+          },
+          "ST_4H_10_3": {
+            "0": {
+              "net_log_rounded_0_01": "0.69",
+              "switches_rounded_5": "35"
+            },
+            "25": {
+              "net_log_rounded_0_01": "0.51",
+              "switches_rounded_5": "35"
+            },
+            "5": {
+              "net_log_rounded_0_01": "0.66",
+              "switches_rounded_5": "35"
+            },
+            "50": {
+              "net_log_rounded_0_01": "0.32",
+              "switches_rounded_5": "35"
+            }
+          }
+        },
+        "window": [
+          "2020-03-01",
+          "2021-01-01 exclusive"
+        ]
+      },
+      "observation": {
+        "common_intervals": 4186,
+        "metrics": {
+          "CASH": {
+            "0": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            },
+            "25": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            },
+            "5": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            },
+            "50": {
+              "net_log_rounded_0_01": "0.00",
+              "switches_rounded_5": "0"
+            }
+          },
+          "DONCHIAN_4H_20": {
+            "0": {
+              "net_log_rounded_0_01": "-1.00",
+              "switches_rounded_5": "90"
+            },
+            "25": {
+              "net_log_rounded_0_01": "-1.44",
+              "switches_rounded_5": "90"
+            },
+            "5": {
+              "net_log_rounded_0_01": "-1.08",
+              "switches_rounded_5": "90"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-1.88",
+              "switches_rounded_5": "90"
+            }
+          },
+          "HOLD": {
+            "0": {
+              "net_log_rounded_0_01": "-1.00",
+              "switches_rounded_5": "10"
+            },
+            "25": {
+              "net_log_rounded_0_01": "-1.04",
+              "switches_rounded_5": "10"
+            },
+            "5": {
+              "net_log_rounded_0_01": "-1.01",
+              "switches_rounded_5": "10"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-1.08",
+              "switches_rounded_5": "10"
+            }
+          },
+          "SMA_4H_20": {
+            "0": {
+              "net_log_rounded_0_01": "-0.20",
+              "switches_rounded_5": "470"
+            },
+            "25": {
+              "net_log_rounded_0_01": "-2.55",
+              "switches_rounded_5": "470"
+            },
+            "5": {
+              "net_log_rounded_0_01": "-0.67",
+              "switches_rounded_5": "470"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-4.92",
+              "switches_rounded_5": "470"
+            }
+          },
+          "ST_1H_10_3": {
+            "0": {
+              "net_log_rounded_0_01": "-0.57",
+              "switches_rounded_5": "360"
+            },
+            "25": {
+              "net_log_rounded_0_01": "-2.38",
+              "switches_rounded_5": "360"
+            },
+            "5": {
+              "net_log_rounded_0_01": "-0.93",
+              "switches_rounded_5": "360"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-4.19",
+              "switches_rounded_5": "360"
+            }
+          },
+          "ST_1H_40_3": {
+            "0": {
+              "net_log_rounded_0_01": "-0.05",
+              "switches_rounded_5": "350"
+            },
+            "25": {
+              "net_log_rounded_0_01": "-1.81",
+              "switches_rounded_5": "350"
+            },
+            "5": {
+              "net_log_rounded_0_01": "-0.40",
+              "switches_rounded_5": "350"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-3.59",
+              "switches_rounded_5": "350"
+            }
+          },
+          "ST_4H_10_3": {
+            "0": {
+              "net_log_rounded_0_01": "-0.29",
+              "switches_rounded_5": "95"
+            },
+            "25": {
+              "net_log_rounded_0_01": "-0.78",
+              "switches_rounded_5": "95"
+            },
+            "5": {
+              "net_log_rounded_0_01": "-0.39",
+              "switches_rounded_5": "95"
+            },
+            "50": {
+              "net_log_rounded_0_01": "-1.26",
+              "switches_rounded_5": "95"
+            }
+          }
+        },
+        "window": [
+          "2021-01-01",
+          "2023-01-01 exclusive"
+        ]
+      }
+    }
+  },
+  "cost_unit": "Basis points per gross drift L1 including artificial cash; hypothetical sensitivity only, not actual venue fees.",
+  "daily": {
+    "fixed_reference": "TradingView-style Supertrend ATR10/3, SMA20, Donchian20, hold, cash; not Binance Original",
+    "fixed_technical_commit": "89936c1eef40235d7da211caf27206316a57610b",
+    "phases": {
+      "development": {
+        "common_intervals_per_asset": 730,
+        "metrics": {
+          "CELR": {
+            "CASH": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              }
+            },
+            "DONCHIAN20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "3.60",
+                "switches_rounded_5": "10"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "3.54",
+                "switches_rounded_5": "10"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "3.59",
+                "switches_rounded_5": "10"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "3.48",
+                "switches_rounded_5": "10"
+              }
+            },
+            "HOLD": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "80",
+                "net_log_rounded_0_01": "3.05",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "80",
+                "net_log_rounded_0_01": "3.05",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "80",
+                "net_log_rounded_0_01": "3.05",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "80",
+                "net_log_rounded_0_01": "3.04",
+                "switches_rounded_5": "0"
+              }
+            },
+            "SMA20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "62",
+                "net_log_rounded_0_01": "3.34",
+                "switches_rounded_5": "65"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "64",
+                "net_log_rounded_0_01": "3.00",
+                "switches_rounded_5": "65"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "62",
+                "net_log_rounded_0_01": "3.27",
+                "switches_rounded_5": "65"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "65",
+                "net_log_rounded_0_01": "2.67",
+                "switches_rounded_5": "65"
+              }
+            },
+            "TV_ST10_3": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "55",
+                "net_log_rounded_0_01": "4.32",
+                "switches_rounded_5": "10"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "56",
+                "net_log_rounded_0_01": "4.27",
+                "switches_rounded_5": "10"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "56",
+                "net_log_rounded_0_01": "4.31",
+                "switches_rounded_5": "10"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "57",
+                "net_log_rounded_0_01": "4.22",
+                "switches_rounded_5": "10"
+              }
+            }
+          },
+          "ZEC": {
+            "CASH": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              }
+            },
+            "DONCHIAN20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "58",
+                "net_log_rounded_0_01": "1.49",
+                "switches_rounded_5": "15"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "60",
+                "net_log_rounded_0_01": "1.41",
+                "switches_rounded_5": "15"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "59",
+                "net_log_rounded_0_01": "1.47",
+                "switches_rounded_5": "15"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "61",
+                "net_log_rounded_0_01": "1.33",
+                "switches_rounded_5": "15"
+              }
+            },
+            "HOLD": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "73",
+                "net_log_rounded_0_01": "1.72",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "73",
+                "net_log_rounded_0_01": "1.72",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "73",
+                "net_log_rounded_0_01": "1.72",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "73",
+                "net_log_rounded_0_01": "1.71",
+                "switches_rounded_5": "0"
+              }
+            },
+            "SMA20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "43",
+                "net_log_rounded_0_01": "1.80",
+                "switches_rounded_5": "75"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "45",
+                "net_log_rounded_0_01": "1.43",
+                "switches_rounded_5": "75"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "44",
+                "net_log_rounded_0_01": "1.73",
+                "switches_rounded_5": "75"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "46",
+                "net_log_rounded_0_01": "1.06",
+                "switches_rounded_5": "75"
+              }
+            },
+            "TV_ST10_3": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "67",
+                "net_log_rounded_0_01": "1.05",
+                "switches_rounded_5": "20"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "67",
+                "net_log_rounded_0_01": "0.94",
+                "switches_rounded_5": "20"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "67",
+                "net_log_rounded_0_01": "1.03",
+                "switches_rounded_5": "20"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "68",
+                "net_log_rounded_0_01": "0.83",
+                "switches_rounded_5": "20"
+              }
+            }
+          }
+        },
+        "window": [
+          "2020-01-01",
+          "2021-12-31"
+        ]
+      },
+      "observation": {
+        "common_intervals_per_asset": 1095,
+        "metrics": {
+          "CELR": {
+            "CASH": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              }
+            },
+            "DONCHIAN20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "-0.24",
+                "switches_rounded_5": "20"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "72",
+                "net_log_rounded_0_01": "-0.34",
+                "switches_rounded_5": "20"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "-0.26",
+                "switches_rounded_5": "20"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "73",
+                "net_log_rounded_0_01": "-0.45",
+                "switches_rounded_5": "20"
+              }
+            },
+            "HOLD": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "90",
+                "net_log_rounded_0_01": "-1.20",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "90",
+                "net_log_rounded_0_01": "-1.21",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "90",
+                "net_log_rounded_0_01": "-1.20",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "90",
+                "net_log_rounded_0_01": "-1.21",
+                "switches_rounded_5": "0"
+              }
+            },
+            "SMA20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "69",
+                "net_log_rounded_0_01": "0.05",
+                "switches_rounded_5": "110"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "72",
+                "net_log_rounded_0_01": "-0.51",
+                "switches_rounded_5": "110"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "70",
+                "net_log_rounded_0_01": "-0.07",
+                "switches_rounded_5": "110"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "82",
+                "net_log_rounded_0_01": "-1.07",
+                "switches_rounded_5": "110"
+              }
+            },
+            "TV_ST10_3": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "62",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "25"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "63",
+                "net_log_rounded_0_01": "-0.13",
+                "switches_rounded_5": "25"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "62",
+                "net_log_rounded_0_01": "-0.02",
+                "switches_rounded_5": "25"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "65",
+                "net_log_rounded_0_01": "-0.26",
+                "switches_rounded_5": "25"
+              }
+            }
+          },
+          "ZEC": {
+            "CASH": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "0",
+                "net_log_rounded_0_01": "0.00",
+                "switches_rounded_5": "0"
+              }
+            },
+            "DONCHIAN20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "-0.15",
+                "switches_rounded_5": "25"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "73",
+                "net_log_rounded_0_01": "-0.27",
+                "switches_rounded_5": "25"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "-0.17",
+                "switches_rounded_5": "25"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "75",
+                "net_log_rounded_0_01": "-0.39",
+                "switches_rounded_5": "25"
+              }
+            },
+            "HOLD": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "91",
+                "net_log_rounded_0_01": "-0.92",
+                "switches_rounded_5": "0"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "91",
+                "net_log_rounded_0_01": "-0.93",
+                "switches_rounded_5": "0"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "91",
+                "net_log_rounded_0_01": "-0.92",
+                "switches_rounded_5": "0"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "91",
+                "net_log_rounded_0_01": "-0.93",
+                "switches_rounded_5": "0"
+              }
+            },
+            "SMA20": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "63",
+                "net_log_rounded_0_01": "-0.11",
+                "switches_rounded_5": "140"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "77",
+                "net_log_rounded_0_01": "-0.81",
+                "switches_rounded_5": "140"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "66",
+                "net_log_rounded_0_01": "-0.25",
+                "switches_rounded_5": "140"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "87",
+                "net_log_rounded_0_01": "-1.51",
+                "switches_rounded_5": "140"
+              }
+            },
+            "TV_ST10_3": {
+              "0": {
+                "max_drawdown_pct_rounded_1": "66",
+                "net_log_rounded_0_01": "-0.10",
+                "switches_rounded_5": "25"
+              },
+              "25": {
+                "max_drawdown_pct_rounded_1": "69",
+                "net_log_rounded_0_01": "-0.22",
+                "switches_rounded_5": "25"
+              },
+              "5": {
+                "max_drawdown_pct_rounded_1": "66",
+                "net_log_rounded_0_01": "-0.12",
+                "switches_rounded_5": "25"
+              },
+              "50": {
+                "max_drawdown_pct_rounded_1": "71",
+                "net_log_rounded_0_01": "-0.35",
+                "switches_rounded_5": "25"
+              }
+            }
+          }
+        },
+        "window": [
+          "2022-01-01",
+          "2024-12-31"
+        ]
+      }
+    }
+  },
+  "limits": "No contemporaneous availability proof, true independent OOS, actual fills, capacity, strategy qualification, or financial advice. BTC net log is sum over separately reset marked segments; gaps excluded, not continuous NAV. Daily drawdown is opening reference marked path, no forced terminal sale. Do not infer untouched market or actual trade results.",
+  "rounding": "Net log rounded 0.01; switch count rounded 5; daily drawdown magnitude rounded 1 percentage point. No source series preserved. Rounding limits precision, is not differential privacy or a formal non-reconstruction guarantee.",
+  "schema": "DF-FR.FKD.COARSE_AGGREGATE_CANDIDATE.v1",
+  "status": "EXPOSED_HISTORICAL_DESCRIPTIVE_ONLY"
+}
