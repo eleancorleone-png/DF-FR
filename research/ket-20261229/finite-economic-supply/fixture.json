@@ -1,0 +1,182 @@
+{
+  "scope": "SYNTHETIC_ONLY_NO_OBSERVATION_VALUES",
+  "review_sha256": "eb9faa1eaa2d41560357aa44cc25a892c81fd46dce461ab822d3218ad05952e9",
+  "review": {
+    "schema": "DF_FR_FINITE_DECLARED_SUPPLY_V1",
+    "context_sha256": "d483fafbcce4cd8491890bb29dae4ffd47ae8021865dbbe5b0ee380e9daab77e",
+    "panel_sha256": "7e78468c74a3dde71d77a478bedf5793509bb589617b301c6d2f91084ba5909a",
+    "research_id": "SYNTH_SUPPLY_V1",
+    "seed": "a6732e9d519fe3ba5a22bb2c501ff96461dc226c2fd20c2afba3a87504133ba8",
+    "risk_budget": 3,
+    "prefix_months": 2,
+    "initial_parents": 2,
+    "grammar": [
+      {
+        "label": "A",
+        "mechanism_sha256": "e639b8217af150d506d5a9c03e1590f81cee9d5e1666112c809e9ba89f214511",
+        "weights": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ]
+      },
+      {
+        "label": "B",
+        "mechanism_sha256": "09ea60c56fd799ea8bc1405c675d6c55cad7ce2d62088f7bdb6740ea2f6b21bd",
+        "weights": [
+          "0/1",
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      },
+      {
+        "label": "C",
+        "mechanism_sha256": "5daad1d77a6dd5c8f23933396c3d8fcf12e07045f4f5e4bcba5f5c397242f283",
+        "weights": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "0/1"
+        ]
+      },
+      {
+        "label": "AB",
+        "mechanism_sha256": "46709065d87a691fecd4e01329bac8edbc7b219e3365e30f72191ae1714b2109",
+        "weights": [
+          "1/2",
+          "1/2",
+          "0/1",
+          "0/1"
+        ]
+      },
+      {
+        "label": "AC",
+        "mechanism_sha256": "fdc1aab31a0c39af4ee62047c7f03e4778490b83bcbe8e580aec107411674d5d",
+        "weights": [
+          "1/2",
+          "0/1",
+          "1/2",
+          "0/1"
+        ]
+      },
+      {
+        "label": "BC",
+        "mechanism_sha256": "305ac850d5a0ae3e86f39087b1795e0528a123878dc71c7e4cde4fd371b71882",
+        "weights": [
+          "0/1",
+          "1/2",
+          "1/2",
+          "0/1"
+        ]
+      }
+    ],
+    "fixed_baseline": [
+      "A",
+      "B",
+      "C"
+    ],
+    "knowledge": {
+      "status": "MATCHED",
+      "scope_sha256": "d1f2d0787bc5d7614125fa50523cce580a1b3b65a7d0aea3b88854a1757c901c",
+      "evidence_sha256": "15e52a5b3d4818e22b9435b8c8862e4ff898da78a9af84a3f6cb144f864b3586",
+      "candidate_labels": [
+        "C",
+        "AC",
+        "BC"
+      ]
+    },
+    "cash_mechanism_sha256": "f7a9008b8a63afb5355871506be06f2f461e858435401486642830cb99700012"
+  },
+  "context": {
+    "source": {
+      "dataset_id": "SYNTH_SUPPLY_V1",
+      "source_contract_sha256": "7c7430b378927cf14cbed6568eade644c14e0adacda2d2e2702cb95f344b7b5a",
+      "license_evidence_sha256": "64484afaf29b9509434b8021e98ea748426621d6a0182625e1c6c543a308cfc4",
+      "review_evidence_sha256": "b7cc498e9e7eaa63d000e21d402669af8b6003bd39053ce112dc068865ae9c3e",
+      "data_mode": "SYNTHETIC_ONLY",
+      "sleeves": [
+        "RISK_A",
+        "RISK_B",
+        "RISK_C",
+        "CASH"
+      ],
+      "cash_sleeve": "CASH",
+      "return_unit": "MONTHLY_SIMPLE_TOTAL_RETURN_TICKS_1E4"
+    },
+    "development_months": [
+      202101,
+      202102,
+      202103,
+      202104,
+      202105,
+      202106
+    ],
+    "observation_months": [
+      202107,
+      202108,
+      202109
+    ],
+    "fee_bp": [
+      0,
+      25
+    ],
+    "primary_fee_bp": 25,
+    "cost_unit": "BP_PER_GROSS_DRIFT_L1_INCLUDING_CASH",
+    "initial_state": "RESET_TO_EXPLICIT_CASH_PER_SEGMENT",
+    "kernel_sha256": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "information_clock": "PRECEDING_MONTH_LABEL_NOT_AVAILABILITY"
+  },
+  "panel": {
+    "source_contract_sha256": "7c7430b378927cf14cbed6568eade644c14e0adacda2d2e2702cb95f344b7b5a",
+    "raw_capture_sha256": "9d5666420ef99901932e075e8071c7c7a8ba5f02c26a4bacccb6e4612d0af130",
+    "availability": "SYNTHETIC_LOGICAL_CLOCK_ONLY",
+    "months": [
+      202101,
+      202102,
+      202103,
+      202104,
+      202105,
+      202106
+    ],
+    "ticks": [
+      [
+        -40,
+        -100,
+        -80,
+        5
+      ],
+      [
+        -30,
+        -80,
+        -50,
+        5
+      ],
+      [
+        -60,
+        -50,
+        -30,
+        5
+      ],
+      [
+        -75,
+        -25,
+        -20,
+        5
+      ],
+      [
+        -40,
+        -30,
+        -55,
+        5
+      ],
+      [
+        -20,
+        -40,
+        -65,
+        5
+      ]
+    ]
+  }
+}

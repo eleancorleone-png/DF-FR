@@ -1,0 +1,8 @@
+{
+  "scope": "SYNTHETIC_INTERFACE_CONTROL_ONLY",
+  "status": "PREOUTCOME_SOURCE_DRAFT_NO_RUN",
+  "code_sha256": "b7bf5b75e6d9ea38c9085f827b1a8ad29f6e96bf0fb3a34cb305cb34452ae789",
+  "dependency": "monthly_declared.py SHA72b784a2011b2950f07e70aae14883ce9b3e7ad880d89185e8f9524b9866f877 exact existing M._actual, M._exact, M.validate_dev and M.calculate",
+  "design": "Four arms RANDOM_SUPPLY, FIXED_BASELINE, KNOWLEDGE_SUPPLY, CULTIVATED_SUPPLY; each k=3 risk IDs plus shared explicit cash. Common fixed deterministic seed supports. Two shared parent prefixes actual M arithmetic + existing exact oracle, no independent arm-only extra budget; selected parent by rounded12 net log, target L1 neighbor. Frozen risk_budget 3, prefix2, initial2. Final profile exact M data contract, same per-arm max net log incl actual cash; source/clock/fees/initial explicit. Full development M scores unique target paths once. No observation inputs, no actual market, no qualification. Knowledge exact context source domain semantics soft slate else neutral. Fixed constant rational target grammar; no GP, state inference, arbitrary code. Cash tie not forced; current M policy unchanged.",
+  "note": "Before running synthetic test, freeze source and review configuration. Cash can win; nonselected candidates retained by producer lock and M observation UNKNOWN; no financial conclusions."
+}
