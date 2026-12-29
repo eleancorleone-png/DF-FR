@@ -1,0 +1,42 @@
+{
+  "denominator": {
+    "manifest_ref": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+    "base_index_count": 118,
+    "unique_delta_file_count": 116,
+    "total": 234,
+    "main_manifest_stale_additive_count": 2
+  },
+  "reviewed_ura": [
+    {
+      "id": "URA-FKD-PRACTITIONER-R2-REFERENCE-20261229-1",
+      "components": [
+        "rsi2",
+        "r2_short_reversal_boundary"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-FABER-INDUSTRY10-ROTATION-20261228-1",
+      "components": [
+        "faber_rank_equal"
+      ]
+    },
+    {
+      "id": "URA-FUSION-F07-FX-CARRY-UNIVERSE-20261228-1",
+      "components": [
+        "fx_carry_f07"
+      ]
+    },
+    {
+      "id": "URA-X02-SR01-TRANSFER-20261227-1",
+      "components": [
+        "conditional_net_mean"
+      ]
+    }
+  ],
+  "additional_non_ura_subjects": [
+    "supertrend_tv_10_3",
+    "chan_sealed_pivot"
+  ],
+  "formalized_components": 7,
+  "scope": "Source-level review and formalization, not runtime consumption or independently verified finance. 230 URA assets still not reviewed in current effort; initial isolated supplement identities outside denominator. No market data accessed."
+}

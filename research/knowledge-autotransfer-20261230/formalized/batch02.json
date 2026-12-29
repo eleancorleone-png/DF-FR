@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "knowledge_transfer_decomposition",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/sr02-20261227/run.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "ab4601f4f85d272970f0c4f90ab3fdcb9f559aa8"
+        },
+        {
+          "path": "research/sr02-20261227/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "03b1fc3811e59ef57789eaa140da20d2319eb67d"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same target algorithm, equal effective candidate budget, pre-label proposal and fixed scoring. For F equal-width families J and budget B, with target family f and uniformly unknown target within f, H=E[K_f]/J vs uniform B/(FJ); R=H*P(selected and activated|hit). Distinguish candidate unavailable, not sampled, sampled but not selected, and failed held-out evaluation.",
+        "For loss (lower better), source knowledge increment = loss(knowledge initialized adaptive)-loss(neutral initialized same adaptive); adaptation increment = loss(neutral adaptive)-loss(uniform). Total difference equals sum. Preserve neutral and free exploration; untested or absent family is not negative evidence."
+      ],
+      "evidence": [
+        "In fixed synthetic budget6, matching knowledge improved recovery relative to neutral adaptive by 3.40pp; mismatched prior harmed by 2.05pp despite uniform comparison +4.59pp. Null increased activation as budget grew 6 to12. Original code uses read/product bounded operators, weighted exponential keys and a model-specific posterior."
+      ],
+      "limitations": [
+        "Exploratory independent balanced artificial inputs and planted operator. Do not transport .15/.55 pause, .2 floor, known noise or family posterior as validated economic thresholds. No formal finance qualification."
+      ]
+    },
+    {
+      "id": "generator_evaluator_fourcell",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/sr03-20261227/run.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "e76fe411b6058936631494b22666e7b61bac1b1b"
+        },
+        {
+          "path": "research/sr03-20261227/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "0fc8fb738f8b02f52e0ddb071cec3bddcb6f0693"
+        },
+        {
+          "path": "research/sr03-20261227/DESIGN.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "bd21c66a2c44fe06475e3555bfacd25f1630fd14"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "a_J00",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "b_J01",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "c_J10",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "d_J11",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generator_main",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "evaluator_main",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "interaction",
+          "type": "scalar",
+          "unit": "utility",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Common independent external utility definition; same fixed four cell population, paired environment/seed, equal effective evaluation budgets, not wall-clock claim. Gmain=(c+d-a-b)/2; Emain=(b+d-a-c)/2; I=d-c-b+a. Opposite signs of c-a and d-b imply generator preference reversal. No cause implied merely by nonzero interaction. Input utility must share exact unit and mature before comparison."
+      ],
+      "evidence": [
+        "Actual synthetic SR03 complementary world interaction +.25616 with interval [.24393,.26840], but joint versus separate learned choice +.00794 with interval crossing zero; second seed same pattern; independent readback aggregate only."
+      ],
+      "limitations": [
+        "Abstract research episodes, not seconds. Fixed effect does not imply online adaptation gain. No direct live-control rule or estimate without paired uncertainty."
+      ],
+      "reason": "Original calculation embedded in scenario script; no validated standalone paired-cell adapter in current first engine."
+    },
+    {
+      "id": "mature_feedback_and_failure_states",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/sr03-20261227/run.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "e76fe411b6058936631494b22666e7b61bac1b1b"
+        },
+        {
+          "path": "research/sr03-20261227/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "0fc8fb738f8b02f52e0ddb071cec3bddcb6f0693"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For each proposal, freeze generator/evaluator version and budget, record decision clock, expected feedback maturity, scored proxy, mature outcome and external-audit identity. Only mature outcomes available before next update can affect weights. Preserve negative reward; unknown/unmeasured/failure/unmatured distinct from numeric zero. External audit never fed into online training in comparison.",
+        "If sampling unselected candidates for unbiased diagnostic, use known nonzero observation probability pi and estimator sum(I_i U_i/pi_i)/N under correct sampling, maturity and no additional confounding."
+      ],
+      "evidence": [
+        "Original synthetic experiment explicitly delays feedback two rounds and excludes audit from adaptive controller; proxy-driven minus mature-feedback arm −.23292, second seed −.23109; dynamic resource gain unresolved. Truncating negatives changes target estimation."
+      ],
+      "limitations": [
+        "Two-round lag, fixed 28 artificial cost units, discount .88 and elite decay .82 are artificial setup, not prescribed real-market values. No forced adaptive model, formal qualifier unaffected."
+      ]
+    },
+    {
+      "id": "forced_target_displacement_cost_floor",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/sr04-20261227/THEORY.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "22ddd74eab301400e98674c7850898331dd0d577"
+        },
+        {
+          "path": "research/sr04-20261227/run.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "a3d30e6d11f61dfba6438c287e528ee2856b4489"
+        },
+        {
+          "path": "research/sr04-20261227/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "c14e43b88fe62d8beb2a07bad9dd67001f7043e8"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "displacement",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "linear_cost_coeff",
+          "type": "scalar",
+          "unit": "return_fraction_per_exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "quadratic_cost_coeff",
+          "type": "scalar",
+          "unit": "return_fraction_per_exposure_fraction_squared",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        },
+        {
+          "name": "n",
+          "type": "scalar",
+          "unit": "period_count",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_cost",
+          "type": "scalar",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Same account, instrument, economic rights, common valuation unit and time, mandatory target displacement d over n>=1 executable periods, V_t>=||delta q_t||1, c>=0 and eta>=0. Triangle+Cauchy cost lower bound c||d||1+eta||d||1^2/n. Feasibility requires capacity sum>=||d||1; uniform same-direction equal-rate moves attain bound absent other constraints. No mandatory move => zero feasible lower bound.",
+        "Compare equal full paths or known valid counterfactual; linear and quadratic terms have coefficient unit per exposure and per exposure squared respectively. Do not add this bound to an already charged actual cost."
+      ],
+      "evidence": [
+        "Conditional mathematical proof in original THEORY; scoped artificial cost/netting comparisons confirm different expense and possible trajectory effects."
+      ],
+      "limitations": [
+        "Not a real venue cost estimator, no price improvement/negative cost assumption, unknown capacity and nonlinear rights invalidate simple formula. No claim netting improves total net value if exposure path changes."
+      ],
+      "reason": "Cost unit/account/domain binding and existing economic kernel integration must be verified; standalone formula not yet attached to shared engine."
+    },
+    {
+      "id": "same_rights_netting_and_switching_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/sr04-20261227/THEORY.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "22ddd74eab301400e98674c7850898331dd0d577"
+        },
+        {
+          "path": "research/sr04-20261227/run.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "a3d30e6d11f61dfba6438c287e528ee2856b4489"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Legal same-account and same-instrument rights: net target M*w minus actual holdings and open orders, then compare total economic paths. For fixed M, weight transfer with M*delta w=0 and sum(delta w)=0 need not trade; cross-account isolated collateral or different delivery rights cannot auto-net.",
+        "One-segment conditional advantage A=sum_{j=0}^{H-1} P(L>j|F) E[delta_mu_j|L>j,F]; L is advantage survival not market state duration. If continuation equal and B>0, value g(x)=(A-K)x-B*x^2-FixedFee*1(x>0), choose clip((A-K)/(2B),0,u) only if positive incremental value after fixed fee; otherwise no trade. For actual switching, include holding/exit/replacement/capacity effects in same net ledger and validated causal information."
+      ],
+      "evidence": [
+        "Original artificial netting benefit conditional on same trajectory; in low capacity gross path changes, not pure fee savings. joint vs net average positive while 8/14 scenarios negative; age-based duration harmed relative hysteresis; cannot hard-code adaptive switching."
+      ],
+      "limitations": [
+        "Do not use advantage expiry parameters from artificial world or predate realized cost; no real market or order. Preserve simple static/hold/cash comparators."
+      ]
+    },
+    {
+      "id": "f01_pit_source_bound_target_contract",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F01-spf-expectations/pre-score/study.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "d38531feba542c9d89f3f6ade94ee089d8afd5fc"
+        },
+        {
+          "path": "research/rca-final-20261228/f01-source-bound-worker/pre-score/admit_private.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "8dd4942b5441479b63b0811e992bfbe7effd2f8d"
+        },
+        {
+          "path": "research/rca-final-20261228/f01-source-bound-worker/actual/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "232a8746919923cc4dedd5d35962219259bdcf3d"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "spf_recess2",
+          "type": "series",
+          "unit": "probability_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "publication_dates",
+          "type": "series",
+          "unit": "date",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "market_returns",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "quarterly_weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Calendar_quarter and nested calendar_month, labels not fixed seconds. At quarter q use q-1 survey p (documented percent divided by 100) only if released before q starts; all preceding q-13..q-2 twelve baseline probabilities released before q-1 release. Mean m over twelve, d=-.4*(p-m), stock target .6+d, residual RF 1-stock; if missing/wrong clock d=0 by original policy. Tie/cash/RF semantics must follow fixed source. Split target lock before reading target-period returns. Distinguish publication date from original vintage known_at."
+      ],
+      "evidence": [
+        "Actual fixed historical 112 quarters/336 months source-bound precedent reused original Faber step, one committed Worker task and 10 archived metrics exact; old conclusion NOT_SUPPORTED_SCOPED_DESCRIPTIVE. Existing bounded trusted source admission, not generalized generator."
+      ],
+      "limitations": [
+        "Historical original vintage availability not fully verified, source-specific contract; raw private source not accessible. Avoid arbitrary new task admission or source impersonation. No new economic evidence, deployment or ESA."
+      ],
+      "reason": "New actual source domain requires authorized source-bound capture, point-in-time lawfully observable release/vintage and existing exact Worker contract; do not rerun old fixed profile."
+    }
+  ]
+}

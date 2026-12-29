@@ -1,0 +1,57 @@
+{
+  "denominator": 234,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-X06E-CONDITIONAL-COMBINATION-20261227-1",
+      "components": [
+        "lagged_abs_return20_state",
+        "conditional_combination_risk_and_coverage"
+      ]
+    },
+    {
+      "id": "URA-X06F-BOUNDED-EVENT-MEMORY-20261227-1",
+      "components": [
+        "bounded_event_target_intent"
+      ]
+    },
+    {
+      "id": "URA-EBR05-PERSISTENT-STATE-ROUTING-20261228-1",
+      "components": [
+        "ebr05_scoped_calendar_risk_routing"
+      ]
+    },
+    {
+      "id": "URA-X06-AE01-DORMANCY-FORGETTING-TRANSFER-20261227-1",
+      "components": [
+        "candidate_dormancy_value_and_uncertainty"
+      ]
+    },
+    {
+      "id": "URA-FUSION-F03-EXUS-CONTEXTUAL-TRANSFER-20261228-1",
+      "components": [
+        "context_identity_and_prior_transfer"
+      ]
+    }
+  ],
+  "batch_reviewed": 5,
+  "batch_components": 6,
+  "batch_status": {
+    "hold": 3,
+    "evidence_only": 3,
+    "executable": 0
+  },
+  "cumulative_unique_reviewed_ura": 13,
+  "cumulative_components": 19,
+  "remaining_unreviewed": 221,
+  "partial_not_counted": [
+    {
+      "id": "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1",
+      "reason": "Original raw synthetic source ZIP not available in connected repo; actually read original reports and public independent reviewer code/receipt plus fixed URA asset/evidence. Do not claim original source review complete."
+    },
+    {
+      "id": "URA-X02A-STATE-20261227-1",
+      "reason": "Restricted derived market evidence not required for current technical formalization, stop after manifest-level record, excluded."
+    }
+  ],
+  "scope": "Fixed public code/actual reports and URA asset/evidence; no private market/source or frozen samples accessed. HOLD means common-engine integration/data readiness, not research disproved."
+}

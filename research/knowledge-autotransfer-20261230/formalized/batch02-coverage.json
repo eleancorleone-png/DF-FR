@@ -1,0 +1,42 @@
+{
+  "denominator": 234,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-X06-SR02-TRANSFER-20261227-1",
+      "components": [
+        "knowledge_transfer_decomposition"
+      ]
+    },
+    {
+      "id": "URA-X06-SR03-TRANSFER-20261227-1",
+      "components": [
+        "generator_evaluator_fourcell",
+        "mature_feedback_and_failure_states"
+      ]
+    },
+    {
+      "id": "URA-X06-SR04-TRANSFER-20261227-1",
+      "components": [
+        "forced_target_displacement_cost_floor",
+        "same_rights_netting_and_switching_boundary"
+      ]
+    },
+    {
+      "id": "URA-RCA-F01-SOURCE-BOUND-WORKER-20261228-1",
+      "components": [
+        "f01_pit_source_bound_target_contract"
+      ]
+    }
+  ],
+  "batch_reviewed": 4,
+  "batch_components": 6,
+  "batch_status": {
+    "hold": 3,
+    "evidence_only": 3,
+    "executable": 0
+  },
+  "cumulative_unique_reviewed_ura": 8,
+  "cumulative_components": 13,
+  "remaining_unreviewed": 226,
+  "scope": "Original public repository source + actual reports + fixed URA asset/evidence records, no private data/results read, no new computation or deployment. Formalization only; status labels describe current shared engine integration readiness, not source code scientific validity."
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "lagged_abs_return20_state",
+      "version": 1,
+      "kind": "indicator",
+      "provenance": [
+        {
+          "path": "research/parallel-20261227/x06e-conditional-combination/x06e_driver.py",
+          "ref": "585e0065685f9a7eec30d5416da264c787a3805f",
+          "blob": "811b5d27463b039e165251de7dbfc408459042a7"
+        },
+        {
+          "path": "research/parallel-20261227/x06e-conditional-combination/README.md",
+          "ref": "585e0065685f9a7eec30d5416da264c787a3805f",
+          "blob": "8ca8bac4caa42be11bb7f6c0a87265e1a6d9928a"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "return",
+          "type": "series",
+          "unit": "log_return",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        },
+        {
+          "name": "locked_median",
+          "type": "scalar",
+          "unit": "log_return",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "state_high",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": 86400,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Daily reference log-return calendar. At decision label t use mean(abs(r[t-i])) for i=2..21 inclusive, compare >= fixed prior calibration median (original 343 complete 2017 state values). No t or t-1 return, no post-decision threshold fitting. Reject missing/nonfinite values and preserve warmup UNKNOWN. Distinct data context binds median and source identity."
+      ],
+      "evidence": [
+        "Original x06e_driver.stateval and statecal explicitly omit t/t-1; control mutates both without changing value. Source-specific historical matching comparison yielded negative joint claim; state definition itself not a predictive discovery."
+      ],
+      "limitations": [
+        "Existing 2017 calibration already exposed, old sample not reused for future threshold. Log return is reference-price proxy, not executable trade. New calibration requires approved lawful past-only source/context. Do not call the indicator a general latent-state estimator."
+      ],
+      "reason": "Shared daily causal rolling adapter and explicit calibration availability not yet connected to knowledge engine."
+    },
+    {
+      "id": "conditional_combination_risk_and_coverage",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/parallel-20261227/x06e-conditional-combination/x06e_driver.py",
+          "ref": "585e0065685f9a7eec30d5416da264c787a3805f",
+          "blob": "811b5d27463b039e165251de7dbfc408459042a7"
+        },
+        {
+          "path": "research/parallel-20261227/x06e-conditional-combination/README.md",
+          "ref": "585e0065685f9a7eec30d5416da264c787a3805f",
+          "blob": "8ca8bac4caa42be11bb7f6c0a87265e1a6d9928a"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For binary exposure a_t,b_t and visible high flag s_t, source STATIC target=(a+b)/2, MATCHED=a when high else b, SWAPPED fixed reversal, RANDOM uses fixed external random flag. Evaluate same complete log path against baseline, including entry and final exit L1 fees; state subsets with zero coverage remain null. Separate same-slot count from effective distinct behavior. Development rejection reasons and economically deployed paths are separate from nondeployed reverse diagnostics."
+      ],
+      "evidence": [
+        "Fixed X06e scope: MATCHED vs STATIC positive net point estimate but failed preregistered drawdown increment bound; comparison high-state coverage collapsed. Therefore local state effects and positive average return do not override risk or coverage. Fixed reversed policy was refused and cash retained."
+      ],
+      "limitations": [
+        "Pairs selected independently by arm and exposure paths differ; random blocks matched older rather than current frequency, so no pure routing causal comparison. Same exposed historical BTC/ETH not independent OOS. No new thresholds or hard policies."
+      ]
+    },
+    {
+      "id": "bounded_event_target_intent",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/parallel-20261227/x06f-bounded-event-memory/event_memory.py",
+          "ref": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+          "blob": "ef9bd738fdd6d25295b03ce5084610e5afb7bfc4"
+        },
+        {
+          "path": "research/parallel-20261227/x06f-bounded-event-memory/RESULT.md",
+          "ref": "bfd9d984e22c01d0bc3692dfccfba3fe1bfac8e3",
+          "blob": "67c685f099fb7eb7f2430e213bd1e377bf1d9868"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "entry_gate",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": 60,
+          "available_at": "closed"
+        },
+        {
+          "name": "exit_gate",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": 60,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "target_intent",
+          "type": "bool_series",
+          "unit": "boolean",
+          "timeframe_seconds": 60,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Original artificial-minute source: first 5 bars both gates must be null, output null. MEMORYLESS: intent=entry and not exit. LATCH: first rising entry edge enters, explicit exit has priority; otherwise remains. EXPIRING: same latch but expiry at t-born>=12, does not immediately re-enter on same step, requires new rising edge. State carries previous entry and birth; simultaneous entry/exit exits. Ordered complete bars only. Intent not position or fill."
+      ],
+      "evidence": [
+        "Original wrap() pure bounded state logic; exact native synthetic integer fields; aligned expiring-minus-latch negative with interval crossing zero. Actual-held mismatch and zero fills documented; support for bounded state expression, not economic advantage."
+      ],
+      "limitations": [
+        "12 bars and 5 warmup are original research fixture quantities only. No guarantee exact execution, exit liquidation or risk prevention; residual holdings must remain actual account state. No live timeframe generalization."
+      ],
+      "reason": "Exact existing wrap() adapter not yet registered in common engine; future pure synthetic run should use pinned source, not recreate execution engine."
+    },
+    {
+      "id": "ebr05_scoped_calendar_risk_routing",
+      "version": 1,
+      "kind": "mechanism",
+      "provenance": [
+        {
+          "path": "research/ebr-20261228/ebr05-market-state-routing/ebr05_compute.py",
+          "ref": "e876a64773061024e777ac963b613c2c7fc0f538",
+          "blob": "10509e9e0c99cdd2db5403d5dac62c36f842eb7e"
+        },
+        {
+          "path": "research/ebr-20261228/ebr05-market-state-routing/ebr05_protocol.json",
+          "ref": "e876a64773061024e777ac963b613c2c7fc0f538",
+          "blob": "a7ade4b23deb7b334d95dc05dc6598b89a73763e"
+        },
+        {
+          "path": "research/ebr-20261228/ebr05-market-state-routing/worker-integration/independent-cold-review.json",
+          "ref": "e876a64773061024e777ac963b613c2c7fc0f538",
+          "blob": "5f310d49aa83aeed1dbe7932f7f8f02398dffc1f"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "market_excess",
+          "type": "series",
+          "unit": "percent",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "factor_returns",
+          "type": "vector_series",
+          "unit": "UNKNOWN",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Calendar-month source. Risk at t is sample standard deviation of twelve market excess returns mkt[t-14:t-2] (exclude t-2,t-1,t). Train indices 24..117 inclusive, median; high iff risk>median. Each state requires at least 20 training records in original protocol. Fixed endpoints choose positive highest training mean of three factors with deterministic low-index tie else cash. HARD switches between endpoint targets, SOFT_RANK uses empirical percentile rank with half tie weight, STATIC_MIX uses training high fraction. Hold if endpoints identical or observed evaluation lacks either state. Freeze plan before held-out labels."
+      ],
+      "evidence": [
+        "Existing bounded TaskStore/Worker actual isolated integration. Historical gross hard-minus-static positive modestly, conditional cost25 reverse and CI crosses zero. Unit unknown for FEDS author excess; target L1 includes initial and final implicit cash exposure, not actual fills."
+      ],
+      "limitations": [
+        "Do not reuse old exposed source timing as point-in-time proof. Costs c/100 times target L1 only within source-unit assumption (not confirmed FEDS return fraction). No validated causal matching effect, deployable market target, or actual NAV."
+      ],
+      "reason": "Fixed historical route profile not general market adapter; units and publication maturity unknown."
+    },
+    {
+      "id": "candidate_dormancy_value_and_uncertainty",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/ae01-20261227/extension.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "033cb40807487f5f77249d0f0677dd99f2e37354"
+        },
+        {
+          "path": "research/ae01-20261227/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "42f11cf8893018cea48ded210b4baa4f8c0928f4"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Constant recurrence hazard p, discount gamma, per-period carrying/opportunity cost c and recoverable incremental benefit G over replacement give V=(gamma*p*G-c)/(1-gamma*(1-p)), assuming 0<=gamma<1 and valid hazard, stationary quantities, no competing use or duplicate cost. Retention positive iff gamma*p*G>c. With finite evidence cannot reliably distinguish permanent drift from long dormancy. Preserve identity, old evidence and present suitability separately; fresh evaluation before revival."
+      ],
+      "evidence": [
+        "Actual AE01 synthetic common-feedback/finite budget study: identity retention helped recurrence and expensive recurrence but harmed permanent and weak return; prior carry not consistently additive; adaptive forgetting benefited gradual drift but not universally stable or sudden regimes."
+      ],
+      "limitations": [
+        "All results synthetic, original shadow reward for inactive candidates assumed accessible. Fixed reset threshold not ADWIN, retained-vs-delete cost bundle not pure causal identity effect, no measured resource gain or guaranteed reactivation. Do not hard-code retention/expiry from artificial parameters."
+      ]
+    },
+    {
+      "id": "context_identity_and_prior_transfer",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F03-exus-conditional-transfer/pre-score/study.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "95e2572860d5bab1879149e72d6a335b46489a8c"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F03-exus-conditional-transfer/actual/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "2cb46c4dc5256487e8482e9fae04a3c41491c321"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F03-exus-conditional-transfer/independent/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "10961e44e14bf955c397003b093989fabc4064b3"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Candidate identity binds source revision, investment domain, mechanism/value condition, parameter, weighting, exact time split and publication status, common cash/risk/cost/cadence contract and method identity. Same structural formula in a different market or source version is a distinct economic candidate. Lock source-bound offer and selection before reading evaluation. Count distinct effective offers separately from nominal slots. Compare local versus transferred prior on shared candidate paths and budget; isolate supply, ranking, opportunity separately."
+      ],
+      "evidence": [
+        "Actual F03 fixed same-period ex-US transfer reused original F02 computation; conditional prior had opposite point signs across market/domain, no robust net gain across two domains. Existing context identity and pre-decision selection lock implementation independently reconstructed. Retain source/domain/conditions in knowledge supply; fallback neutral if unknown rather than inverse betting."
+      ],
+      "limitations": [
+        "Exposed later-vintage US/ex-US, different size breakpoints/training and geographical definition, no independent time OOS; historical outcome not causal geography or knowledge source comparison. Expected selector log value not executable NAV. No permanent positive or negative prior."
+      ]
+    }
+  ]
+}

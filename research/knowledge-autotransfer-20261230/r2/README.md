@@ -1,0 +1,17 @@
+# R2 isolated synthetic formal-batch consumption
+
+Exact source/reference pins are declared in pilot.py; use a checkout of fixed DF-FR main 6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2 for the referenced original upstream source files, not an installed old main runtime. Official public source code was retrieved using the authorized GitHub file connector at that fixed ref. No raw/derived restricted market observations or frozen samples read.
+
+Actual environment: isolated cloud Python 3.12.16, managed read-only filesystem. R2 ran via Python -B -c (no source file write): compile the exact pilot.py as a module with __name__='pilot'; b=parse(exact UTF-8 batch-b.json bytes); sources = dict keyed by rsi2, supertrend_tv_10_3, faber_rank_equal, conditional_net_mean containing the exact public source bytes from PINS and EVAL_SOURCE; execute exact controls-body.py in the same namespace. Actual receipt is complete stdout with newline; exit 0. The separately provided CLI file reader is a candidate, not an actual original-machine or persistent Worker run.
+
+To reproduce after archiving, from the selected repository root use:
+```
+python -B path/to/pilot.py --repo-root . --batch path/to/batch-b.json
+```
+The CLI prints only result (without control list). To reproduce controls, load pilot.py as a module (prefer runpy.run_path(...,run_name='pilot')), set b and sources as described above, include copy and json modules, then compile and exec controls-body.py in that namespace. No network operation in the candidate; use existing fixed public checkout. Do not use an unpinned or later runtime file to silently substitute a source.
+
+Caveat: the third output typed SR component calendar_mean is active-gated by design; complete_path_calendar_mean is a separate economic path diagnostic in receipt, not a fourth declared SR output. Gated calendar arithmetic excludes inactive exit costs; complete path includes them. For zero-support the conditional value is null/UNKNOWN; calendar active contribution is numerically zero (serialized as 0.0 in this revision).
+
+Both synthetic fixtures have two real indicator component evaluations and one adapted SR conditional evaluation. Parent signals use known close at j-2; parent DEV interval j=23..41, final payoff at open42; child first reference open44. Mature feedback selects between AND vs OR. Equal nominal and equal unique OBS behavior counts within each fixture, but two of three observed behavior paths differ; duplicate path count not evidence of discovery. Trend child same as control. Choppy adaptive child is cash, random is exposed: this is a synthetic demonstration, not economic improvement or qualification. Faber exact source kernel separately exercised 24 synthetic calendar monthly rows, not Faber asset conversion, no daily time mapping or actual data source. Faber, Chan, Carry preserved HOLD and R2 boundary evidence-only; no hard exclusion.
+
+No model participates in the one invocation; no continuous orchestration, generic typed AST interpreter, durable Worker or actual Stage B data connected in this pilot. R2 primary source binds fixed path/ref/blob, exact raw SHA256 and Git blob digest; secondary known declared evidence path/ref/blob is matched to fixed explicit map, not dynamically downloaded. Unsupported rules or signature mismatches retained HOLD. New adapters require exact reviewed code and contracts, not arbitrary interpretation of natural-language conditions.
