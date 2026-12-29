@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "SCOPED_HISTORICAL_CONDITIONAL_TERM_SPREAD_NOT_SUPPORTED_ACROSS_WINDOWS",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "FKD-TREASURY-TERM-SPREAD",
+  "base_assets": [
+    "URA-X02-US-CMT-CURVE-DESCRIPTION-20261227-1"
+  ],
+  "new_asset_id": "URA-FKD-TREASURY-TERM-SPREAD-20261229-1",
+  "new_source_result_ref": "git:blob:0051dbe284cf09e9f399dc4753f2da904b87e513",
+  "raw_result_sha256": "416b3516e2f4c98b6172c9f0a8148d8f11e6bca9a55e0013a2f2caabd174bae6",
+  "result_commit": "3065c33dca2f68b28c1dbdabe43b340f185a1639",
+  "disposition": "美国财政部原始CC0 1990–2024名义CMT CSV一次官方GET200，555456B；336月7002同日10年/3月配对标签。固定1992–2005与2006–2019历史段各168月/56季，季度起始使用严格q−2月平均利差（倒挂<0，等于0非倒挂），两类防御/周期袖内月度等权再平衡；六固定臂、0/25/50bp毛漂移L1含人工零现金，复用既有Faber float核和独立Decimal解析/核算90,792检查一致，另独立Fraction日历与不变量373检查，无经济路径重跑。25bp主臂相对静态EW6累计净log增量+.0450438102→−.1123474760；倒挂季度2→6、倒挂条件D−C季度毛log均差+.00828781→−.00394033，观察窗主臂DD−56.38%/静态−45.59%。纽约联储期限利差预测衰退不等同条件配置有净优势；本固定策略未获跨期支持、稀有状态统计功效不足，不能据此事后反转或硬排除。市场时点、真实可交易性和正式验证缺失，不是独立OOS。知识用途：市场识别需要独立评估经济决策贡献、状态数量及完整换手路径，期限利差仅作为条件性变量保留，不自动获ESA。",
+  "retained_gaps": [
+    "财政部名义CMT是拟合指示性收益率、非实际成交。来源为原始财政部CC0档案，非FRED；FRED本轮因当前条款的软件/AI研发限制HOLD、无数值GET或使用。首次可得时点/历史修订未证，q−2仅安全历史标签假设。",
+    "Fama–French旧FIZ研究袖的原始来源仅学术汇总，原始私有，不分发；实际持有、成分内部换手、流动性、税费、资金及融资未知，固定费用为代理。",
+    "两段同一事后历史版，不代表独立真实金融，未建立统计显著性；倒挂样本极稀少，不将此限定负面机械推广至其他市场/时期/机制，不改冻结资格标准。",
+    "已验证的研究脚本/复用计算，不是普通R5内原生知识消费、实际策略生成、前瞻执行或正式资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:8bff06c07eefae93d4513d58b61c3f26156bab3c",
+  "new_asset_content_hash": "876f3f28f13d92f1cdba75daae2c4c4ae8b11e5b1d8b8e06d60a915ca77cba18"
+}
