@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "faber_top3_hold5",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ebr-r-20261228/faber-industry10-rotation/hold5/experiment.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "61fd3dba2b9162dcde7fc0b06c9ce08006c96c25"
+        },
+        {
+          "path": "research/ebr-r-20261228/faber-industry10-rotation/hold5/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "9f873ca3f5f5dafc419adf51a398d118f1fce6ce"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "ranks",
+          "type": "vector_series",
+          "unit": "ordinal_rank",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "incumbents",
+          "type": "vector_series",
+          "unit": "asset_identity",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [
+        {
+          "id": "faber_rank_equal",
+          "version": 1
+        }
+      ],
+      "conditions": [
+        "Calendar_month, ten unique ordered US industry identifiers, rank permutation 0..9 by source's fixed combo score and tie ordering. Initial incumbents empty or exactly three. Keep previous incumbents that remain in top five; iterate current rank from best to fill vacancies until three names. Return weight 1/3 on each selected and zero elsewhere; every month rebalance even unchanged member set. Actual holding cost from same shared drift-L1 economic kernel and explicit entry convention."
+      ],
+      "evidence": [
+        "Original pure policy function and six synthetic controls; two exposed full-history windows show 53.5% and 62.4% lower target-drift turnover; cost-dependent point improvement but all eight paired intervals span zero; worse DD. Original author implementation suggestion, not paper Exhibit 4.6."
+      ],
+      "limitations": [
+        "No direct claim of financial superiority, original historical vintage and first availability UNKNOWN. Same three selected sleeves always full risk, no underlying trading, tax or inside-sleeve costs known. Lower turnover alone does not qualify strategy."
+      ],
+      "reason": "Pure source policy available but calendar rank-state adapter not yet registered. Faber market data publication and economic path contract remain held."
+    },
+    {
+      "id": "industry48_long_short_momentum",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/ebr-r-20261228/grobys-kolari-industry48/study.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "14bacee483ace0ba28de2df1e90aa15c48e0c5de"
+        },
+        {
+          "path": "research/ebr-r-20261228/grobys-kolari-industry48/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "f4358035a531a1a7205ebb7c938defe34d6e063b"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "returns",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "long_leg_weights",
+          "type": "vector_series",
+          "unit": "unit_long_notional",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "short_leg_weights",
+          "type": "vector_series",
+          "unit": "unit_short_notional",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Calendar_month 48 unique industry sleeves. At index i, for each eligible asset form compound total-return score product(1+r[j])-1 over j in [i-skip-formation,i-skip). Incomplete formation excludes that sleeve. Rank descending score, tie original column; k=floor(eligible/5), select top k and last k into disjoint equal-weight unit-notional legs. Fixed original rules (1,0),(6,1),(12,1) months formation/skip, one-month holding. Never use target month's outcome in rank. If selected target-period return missing, output missing and no favorable imputation."
+      ],
+      "evidence": [
+        "Original study.py position/legs/turnover calculation, later FIZ full 48-industry plain layer historical approximate replication. Long formation had lower target-L1 and remaining positive unit spread under cost proxy, short horizons lost under high fees, but original worst 12-1-1 month difference approached -63%."
+      ],
+      "limitations": [
+        "Long and short legs each sum to one unit, not funded NAV or a 100% portfolio. Target-leg L1 starts at 2 and adds separate leg changes, not drift or real execution. Borrow, financing, margin, collateral, real short delivery, fees and capacity absent; no executable account or real-order semantics. Original author vintage and group ties uncertain; no OOS."
+      ],
+      "reason": "Existing two-leg calculation is research-only. Precise shorting, financing and funded wealth contracts absent from shared prototype; do not force into long/cash engine."
+    },
+    {
+      "id": "issuance_tail_fixed_sleeve_weights",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/fkd-20261229/net-issuance-tail/r2/ni-adapter.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "1a6e40ced1e8acbfcd34cfa54ab458df06225437"
+        },
+        {
+          "path": "research/fkd-20261229/net-issuance-tail/r2/run-ni.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "018f4e3fd635c8586ac74cd081f154b00e8c9cf9"
+        },
+        {
+          "path": "research/fkd-20261229/net-issuance-tail/RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "c28bd99400a97ae55821d317f5550e1d12c6dc73"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "sleeve_returns",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Calendar_month, exact seven disjoint author NI value-weighted return sleeves NEG,ZERO,P1..P5 plus explicit CASH_ZERO, no overlapping decile columns. NI economic definition year-end year t−2 to t−1 log difference split-adjusted shares, formed annual June; outside policy monthly rebalance. EW7=1/7 all seven risky sleeves, EW6_EX_P5=1/6 first six, P1_4=1/4 indices 2..5, P5_ONLY=100% P5, NEG/ZERO separately and CASH_ONLY=100% artificial zero cash. Exact rational targets, segment resets to explicit cash, original 0/25bp cash-inclusive drift L1; reference market sleeve units inherited only original documented FIZ profile."
+      ],
+      "evidence": [
+        "Original adapter candidates() and two actual existing R5 gen1 runs retained every fixed label. EW6 minus EW7 positive in both exposed 180-month windows; positive before cost, tail mechanism useful as conditional research compare. Neg/zero ordering changes."
+      ],
+      "limitations": [
+        "No universally negative issuance rule, no per-company permanent exclusion, no ranking search, no causality. Author sleeve inside-reconstitution costs, availability, tradability and risk exposures unresolved; first-available date UNKNOWN. Same later historical source not independent future evidence. Do not read prelocked prospective source or repeat historical run."
+      ],
+      "reason": "Existing narrow R5 profile uses package-reviewed manifest; new research source/time contract and shared adapter not yet connected. Keep exact weights as reusable template."
+    },
+    {
+      "id": "total_ex_distribution_decomposition",
+      "version": 1,
+      "kind": "evaluation",
+      "provenance": [
+        {
+          "path": "research/fkd-20261229/dividend-yield-decomposition/paired_reference_r1.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "d70b1a84c3befade5efc187de39e37ce996db643"
+        },
+        {
+          "path": "research/fkd-20261229/dividend-yield-decomposition/RESULT.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "4285ecad4b20a95165f05fcee9ca2a0b3c1cd950"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "total_return_source",
+          "type": "vector_series",
+          "unit": "UNKNOWN",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "ex_distribution_source",
+          "type": "vector_series",
+          "unit": "UNKNOWN",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "distribution_related_residual",
+          "type": "scalar",
+          "unit": "UNKNOWN",
+          "timeframe_seconds": null,
+          "available_at": "matured"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Calendar_month fixed source pair, same vintage, same ordered six positive-dividend size×D/P VW sleeves. In same size bucket and fixed high-low, middle-low or high-middle, compute paired spread T=r_total_hi-r_total_lo and X=r_ex_hi-r_ex_lo; residual T-X. Average over exact matching complete month labels, check mean(T)=mean(X)+mean(T-X). Preserve native source units; no percent conversion absent contract."
+      ],
+      "evidence": [
+        "Original two-source R1 evaluate() and independent integer/Fraction check; twelve fixed spreads all ex-distribution negative and distribution-related residual positive, total spread nine negative/three positive. Thus price and distribution components can offset and only complete return contract addresses value."
+      ],
+      "limitations": [
+        "Residual not exact paid cash dividends, timing or causal distribution contribution; same size not risk/industry/style matching, cash taxes and trading costs absent. Unknown units forbid compounding/NAV or percentage/bp conversion. No fixed selection or qualification."
+      ],
+      "reason": "Source-specific paired same-unit descriptive function only; unknown return units and general evaluator contract not resolved."
+    },
+    {
+      "id": "long_reversal_sleeve_fixed_targets",
+      "version": 1,
+      "kind": "strategy",
+      "provenance": [
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F05-long-term-reversal/pre-score/study.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "a1154b5a71aff2b3b496db05d2cecc20f1b8b12a"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F05-long-term-reversal/actual/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "b2dd68d8c782943f475f8ff4b5e4b0de76272e9f"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F05-long-term-reversal/independent/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "6f51fc03078f051aeffe48601bc9a8ecffbb28f7"
+        }
+      ],
+      "status": "hold",
+      "inputs": [
+        {
+          "name": "sleeve_total_returns",
+          "type": "vector_series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "market_total_return",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        },
+        {
+          "name": "rf_total_return",
+          "type": "series",
+          "unit": "return_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weights",
+          "type": "vector_series",
+          "unit": "exposure_fraction",
+          "timeframe_seconds": null,
+          "available_at": "closed"
+        }
+      ],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "Calendar_month six value-weighted size × 60–13 prior author sleeve order small low/middle/high, big low/middle/high; plus market and RF. LOSER equal 1/2 each small/big low, NEUTRAL equal small/big middle, WINNER equal small/big high, EW6 equal all six, MARKET and RF each full respective sleeve. Fixed monthly weights, no fitting or seasonal selection. Market total return=Mkt-RF+RF; source uses existing drift-L1 fee kernel with RF included. Require documented source units, release availability and distinct sleeves; gross simple spreads separate from log wealth."
+      ],
+      "evidence": [
+        "Original F05 fixed arm implementation used one historical 588-month development and 120-month evaluation with gap. Net log loser-minus-neutral unsupported, fee explained little; unlike original DBT 35-stock full reproduction."
+      ],
+      "limitations": [
+        "A later author sleeve is not underlying executable asset, insider publication/constituent trade costs unknown; no risk-matched causal evidence. Not direct financial recommendation or formal qualification. Cannot infer reversal opposite selection."
+      ],
+      "reason": "Original calendar sleeve source and actual time contract not bound to shared engine; do not replay fixed history."
+    },
+    {
+      "id": "locked_factor_attribution_boundary",
+      "version": 1,
+      "kind": "evidence",
+      "provenance": [
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F05-long-term-reversal/pre-score/study.py",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "a1154b5a71aff2b3b496db05d2cecc20f1b8b12a"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F05-long-term-reversal/actual/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "b2dd68d8c782943f475f8ff4b5e4b0de76272e9f"
+        },
+        {
+          "path": "research/r-ebr-r-fusion-20261228/F05-long-term-reversal/independent/README.md",
+          "ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+          "blob": "6f51fc03078f051aeffe48601bc9a8ecffbb28f7"
+        }
+      ],
+      "status": "evidence_only",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {},
+      "dependencies": [],
+      "conditions": [
+        "For fixed loser-minus-neutral simple spread d_t and realized common factors F_t, estimate alpha and beta using training only, with intercept and validated nonsingular covariance. Lock beta before evaluation. Report realized factor contribution betaᵀF_t and remaining d_t-betaᵀF_t; do not subtract fitted training alpha in this diagnostic. Additive decomposition is algebraic, not forecast or portfolio net log. Season partition only predeclared descriptive; do not trade a retroactively selected month."
+      ],
+      "evidence": [
+        "Original fit() Gaussian elimination and independently exact Fraction 4x4 OLS; all paths and diagnostics matched. Fixed later history negative net log, residual interval crosses zero, January favorable contribution offset by rest. Economic simple spread and geometric/log wealth can disagree."
+      ],
+      "limitations": [
+        "Post-decision realized factors not causal inputs or prospective score. Residual not validated alpha; risk matching, real trading costs and independent horizon absent; no permanent exclusion."
+      ]
+    }
+  ]
+}

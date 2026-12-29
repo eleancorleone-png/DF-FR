@@ -1,0 +1,51 @@
+{
+  "denominator": 234,
+  "batch_reviewed_ura": [
+    {
+      "id": "URA-EBR-R-FABER-INDUSTRY10-HOLD5-20261228-1",
+      "components": [
+        "faber_top3_hold5"
+      ]
+    },
+    {
+      "id": "URA-EBR-R-GROBYS-KOLARI-INDUSTRY48-20261228-1",
+      "components": [
+        "industry48_long_short_momentum"
+      ]
+    },
+    {
+      "id": "URA-FKD-NI-FINANCING-TAIL-HISTORICAL-20261229-1",
+      "components": [
+        "issuance_tail_fixed_sleeve_weights"
+      ]
+    },
+    {
+      "id": "URA-FKD-DIVIDEND-YIELD-DECOMPOSITION-20261229-1",
+      "components": [
+        "total_ex_distribution_decomposition"
+      ]
+    },
+    {
+      "id": "URA-FUSION-F05-LONG-REVERSAL-RISK-20261228-1",
+      "components": [
+        "long_reversal_sleeve_fixed_targets",
+        "locked_factor_attribution_boundary"
+      ]
+    }
+  ],
+  "batch_reviewed": 5,
+  "batch_components": 6,
+  "batch_status": {
+    "hold": 5,
+    "evidence_only": 1,
+    "executable": 0
+  },
+  "cumulative_unique_reviewed_ura": 18,
+  "cumulative_components": 25,
+  "remaining_unreviewed": 216,
+  "partial_not_counted": [
+    "URA-X02A-STATE-20261227-1 restricted source/derived evidence excluded",
+    "URA-INVERSE-R06-R07-STATE-CONDITIONALITY-20261228-1 source ZIP partial, no workaround"
+  ],
+  "scope": "Fixed public code/result and URA asset/evidence individually read; no raw financial source or frozen samples opened. HOLD denotes integration or data/units issue, not failure of underlying economic hypothesis."
+}
