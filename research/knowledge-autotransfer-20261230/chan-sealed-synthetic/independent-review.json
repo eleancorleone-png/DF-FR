@@ -1,0 +1,112 @@
+{
+  "schema": "DF_FR_CHAN_SEALED_SYNTHETIC_INDEPENDENT_COLD",
+  "source_ref": "6f767aece5fe0c38108c7c150bc4ac2c7a86a3f2",
+  "exact_author_reproduced": true,
+  "author_controls": [
+    "original_hold_preserved",
+    "existing_material_ids_exact",
+    "bad_batch_pin",
+    "source_tamper_trial",
+    "source_tamper_daily",
+    "source_tamper_supply",
+    "source_tamper_material",
+    "upstream_tamper_Combiner/KLine_Combiner.py",
+    "upstream_tamper_Common/CEnum.py",
+    "upstream_tamper_Common/cache.py",
+    "upstream_tamper_Common/ChanException.py",
+    "upstream_tamper_LICENSE",
+    "below_warmup",
+    "gap",
+    "wrong_symbol",
+    "wrong_period",
+    "not_closed",
+    "before_close",
+    "bad_ohlc",
+    "missing_price",
+    "later_reference_required",
+    "mutated_intent_reject",
+    "causal_later_closed_reference",
+    "post_warmup_both_sealed_labels",
+    "exact_reference_lag",
+    "terminal_pending_no_imputation",
+    "no_economic_or_fill"
+  ],
+  "author_receipt_sha256": "e848d627be50eab19d2d801800c16ec2f668139cf69778b8660dbd0670ff7edd",
+  "author_receipt_bytes": 51422,
+  "exact_receipt_equal": true,
+  "source_result_sha": {
+    "adapter_sha256": "8e42b8988a9006a49f95288efd572fa85824130d1e5b48295bc548cc697a1077",
+    "b1_sha256": "f64794da553ef46459be1b9c7894dcc79176f42efb1302e7218e244609caaa7c",
+    "intents": 22,
+    "pending": 2,
+    "pilot_sha256": "fcd83456af2c46ae79d4ddfe8f40f6304a6ec52a63f9b12466603d0ef9833f36",
+    "references": 20,
+    "result_sha256": "13949894c3c6797f9a3e3669e7a2c30fe68021781f190c6d9ee9c8e9b09cc272",
+    "seals": 8,
+    "sources": {
+      "daily": {
+        "blob": "dac4fd16c68260d1019d8f65ae73836c9cb70055",
+        "sha256": "17468e5b8d371f33746913eb23f09699027f5f07bf1d98c86ac24b4fee5b2d19"
+      },
+      "material": {
+        "blob": "f384efa01c10729d84cfab540469601856e4491a",
+        "sha256": "2a0699bbf375cf428780a4e7cdf59a895d71d3c3ecded7138c4840313dac066f"
+      },
+      "supply": {
+        "blob": "f4d242692476222219c66cb4764b7c98fca51433",
+        "sha256": "29d52f93480f788835e7c0664f35a694b557b2ba501897bd76673a74160aae92"
+      },
+      "trial": {
+        "blob": "02e21336a877f71ff40df886fafee2bd7b1c5a0f",
+        "sha256": "daf3709b5ce34fe547d2b74a518d803441a11d99cc3a94b089b5644e99783848"
+      }
+    },
+    "upstream": {
+      "Combiner/KLine_Combiner.py": {
+        "blob": "41aee703c1e4c3b69e0555910650d9b9bc090ff0",
+        "sha256": "260b1ca210a81fbd0cf1acd9cbbf3eb14be7972652bbfe0c19a4eda3e0895bbb"
+      },
+      "Common/CEnum.py": {
+        "blob": "98c18418780c4c4803790127ca29b48929b4f53b",
+        "sha256": "f08c6a321c6b52b9156761f7aac59b287f800a5094b32a416f1d50ad419afbab"
+      },
+      "Common/ChanException.py": {
+        "blob": "a4036d0a76c8615e5c920c2cae305699222ca3c8",
+        "sha256": "a135bf74a795ca59f342f5793771dab3abe977c2ada9ef56c0b3c1fa0dad59bd"
+      },
+      "Common/cache.py": {
+        "blob": "f1f0a7b1daa37f7a92a8456aeb7cc5b600c3e0f5",
+        "sha256": "608e151adfebaa5a6c75439be0d0a0f169100c72b7ee4aebfefb2e68666431bf"
+      },
+      "LICENSE": {
+        "blob": "325b9224b5a8b6b91e4f059120d006476c1f834d",
+        "sha256": "ed21bb9ca6585d448f8327c2c2b3b308f7174b2a9c20d316e32a282a22b156d7"
+      }
+    }
+  },
+  "independent_test_py": "\nchecks=0\ndef ck(ok,what='cold'):\n global checks\n assert ok,what\n checks+=1\n# Independent numerical reconstruction of local three-effective-bar inclusion\n# and strict geometrical pivots. Not a new production algorithm or full Chan.\ndef geometry(a,b,c):\n if b['h']>max(a['h'],c['h']) and b['l']>max(a['l'],c['l']):return 'TOP'\n if b['h']<min(a['h'],c['h']) and b['l']<min(a['l'],c['l']):return 'BOTTOM'\n return 'UNKNOWN'\ndef desc(a,b,c):\n return (b['b'],b['e'],geometry(a,b,c))\ndef independent(frames):\n merged=[];confirmed=set();events=[];provisional=None;raw=[];seal=0;rp=0;sealed_seq=[];raw_seq=[]\n for n,fr in enumerate(frames,1):\n  o,h,l,c=fr['ohlc'];raw.append((o,h,l,c));new={'h':h,'l':l,'b':n,'e':n,'d':1}\n  if not merged:merged.append(new)\n  else:\n   prev=merged[-1];contains=(prev['h']>=h and prev['l']<=l) or (prev['h']<=h and prev['l']>=l)\n   if contains:\n    if prev['d']==1:\n     if not(h==l and h==prev['h']):prev['h']=max(prev['h'],h);prev['l']=max(prev['l'],l)\n    else:\n     if not(h==l and l==prev['l']):prev['h']=min(prev['h'],h);prev['l']=min(prev['l'],l)\n    prev['e']=n\n   else:\n    new['d']=1 if h>prev['h'] and l>prev['l'] else -1\n    merged.append(new)\n    if len(merged)>=4:\n     x=desc(*merged[-4:-1])\n     if x[2]!='UNKNOWN':\n      ck(x[:2] not in confirmed)\n      confirmed.add(x[:2]);events.append({'kind':'RIGHT_BAR_SEALED','center':list(x[:2]),'at':n,'type':x[2]})\n      seal=int(x[2]=='BOTTOM')\n  v=desc(*merged[-3:]) if len(merged)>=3 else None\n  if v!=provisional:\n   if provisional is not None and provisional[2]!='UNKNOWN' and provisional[:2] not in confirmed:\n    events.append({'kind':'PROVISIONAL_RETRACT_OR_REPLACE','center':list(provisional[:2]),'at':n,'type':provisional[2]})\n   if v is not None and v[2]!='UNKNOWN':\n    events.append({'kind':'FIRST_VISIBLE_OR_UPDATED','center':list(v[:2]),'at':n,'type':v[2]})\n  provisional=v\n  if n>=3:\n   u,m,d=raw[-3:];top=m[1]>max(u[1],d[1]);bottom=m[2]<min(u[2],d[2])\n   if top!=bottom:rp=int(bottom)\n  raw_seq.append(rp);sealed_seq.append(seal)\n return events,raw_seq,sealed_seq\nframes=result['synthetic_frames'];ev,rseq,sseq=independent(frames)\nck(ev==result['all_final_prefix_events'])\niids=result['conversion']['material_ids'];raw_id,sealed_id=iids\nconv,supply,material,candidates=A.bind(b1,sources,upstream)\nck(candidates[0]['candidate_id']==raw_id and candidates[1]['candidate_id']==sealed_id and candidates[1]['parent_id']==raw_id and raw_id!=sealed_id)\nck(result['conversion']['real_market_conversion']=='HOLD' and result['original_component_still_hold'])\nintents=result['intents'];by={p['intent_sha256']:p for p in intents};references=result['later_reference_materials'];different=0\nfor it in intents:\n n=it['signal_frame'];prefix=frames[:n]\n ck(it['prefix_sha256']==pilot.digest(prefix) and it['closed_frame_sha256']==pilot.digest(prefix[-1]))\n ck(it['intent_sha256']==pilot.digest({k:v for k,v in it.items() if k!='intent_sha256'}))\n ck(it['signal_arrival']==prefix[-1]['available_at'] and datetime.fromisoformat(it['decision_at'])-datetime.fromisoformat(it['signal_arrival'])==timedelta(seconds=1))\n seals=[e for e in ev if e['kind']=='RIGHT_BAR_SEALED' and e['at']<=n]\n new=[e for e in seals if e['at']==n]\n ck(it['last_sealed_event']==(seals[-1] if seals else None))\n ck(it['new_sealed_event']==(new[0] if new else None))\n ck(it['new_event_label']==(new[0]['type'] if new else 'NO_NEW_SEALED_EVENT'))\n ck(F(it['target_fractions'][raw_id])==F(rseq[n-1],4) and F(it['target_fractions'][sealed_id])==F(sseq[n-1],4))\n if rseq[n-1]!=sseq[n-1]:different+=1\n ck(all(x['at']>x['center'][1] for x in seals))\nfor rr in references:\n it=by[rr['intent_sha256']];n=it['signal_frame'];m=n+2\n ck(rr['reference_closed_frame']==m and rr['reference_frame_sha256']==pilot.digest(frames[m-1]))\n ck(rr['reference_observed_at']==frames[m-1]['available_at'] and rr['reference_observed_at']>it['decision_at'])\n ck(rr['target_fractions']==it['target_fractions'] and rr['market_fill'] is False and rr['economic_scoring'] is False)\nck(result['pending_intents']==[q['intent_sha256'] for q in intents if q['signal_frame']+2>len(frames)])\nck([by[x]['signal_frame'] for x in result['pending_intents']]==[43,44])\n# Counterfactual perturbation of all subsequent completed frames cannot change a\n# previous causal prefix's outputs or event seals.\nfor cutoff in (23,27,33,39,43):\n altered=copy.deepcopy(frames)\n for j in range(cutoff,len(altered)):\n  lo=50+j*11;hi=lo+7;altered[j]['ohlc']=[lo+2,hi,lo,lo+5]\n ee,rr,ss=independent(altered)\n ck(rr[:cutoff]==rseq[:cutoff] and ss[:cutoff]==sseq[:cutoff])\n ck([e for e in ee if e['at']<=cutoff]==[e for e in ev if e['at']<=cutoff])\n cs,sig,events=supply.targets(material,A.CONTEXT,[x['ohlc'] for x in altered])\n ck(sig[raw_id][:cutoff]==rseq[:cutoff] and sig[sealed_id][:cutoff]==sseq[:cutoff])\n ck([e for e in events if e['at']<=cutoff]==[e for e in ev if e['at']<=cutoff])\n it0,_,_=A.target_after_arrival(conv,supply,material,frames[:cutoff]);it1,_,_=A.target_after_arrival(conv,supply,material,altered[:cutoff]);ck(it0==it1)\nneg={}\ndef reject(name,fn,why):\n try:fn()\n except A.Hold as e:ck(str(e)==why);neg[name]=str(e)\n else:raise AssertionError('accepted '+name)\nit=intents[0]\nreject('reference_current',lambda:A.reference_after_later_arrival(it,frames[22]),'HOLD_NONCONTIGUOUS_FRAME')\nreject('reference_one_later',lambda:A.reference_after_later_arrival(it,frames[23]),'HOLD_NONCONTIGUOUS_FRAME')\nreject('reference_too_late',lambda:A.reference_after_later_arrival(it,frames[25]),'HOLD_NONCONTIGUOUS_FRAME')\nbad=copy.deepcopy(frames[:23]);bad[-1]['closed']=1\nreject('bool_as_closed_integer',lambda:A.target_after_arrival(conv,supply,material,bad),'HOLD_FRAME_CLOCK')\nbad=copy.deepcopy(frames[:23]);bad[-1]['ohlc'][0]=True\nreject('boolean_price',lambda:A.target_after_arrival(conv,supply,material,bad),'HOLD_FRAME_DOMAIN')\nmut=copy.deepcopy(it);mut['target_fractions'][sealed_id]='7/8';mut['intent_sha256']=pilot.digest({k:v for k,v in mut.items() if k!='intent_sha256'})\ntry:r=A.reference_after_later_arrival(mut,frames[24]);rehash_accepted=True\nexcept A.Hold:rehash_accepted=False\nprint(pilot.canon({'independent_checks':checks,'reference_frames':len(references),'intent_frames':len(intents),'postwarmup_seals':result['post_warmup_sealed_event_count'],'different_raw_sealed_targets':different,'prefix_perturbation_cutoffs':[23,27,33,39,43],'negative_reasons':neg,'rehash_internal_helper_accepts':rehash_accepted,'scope':'SYNTHETIC_REFERENCE_MATERIAL_NO_ECONOMICS'}).decode())\n",
+  "independent_actual": {
+    "different_raw_sealed_targets": 10,
+    "independent_checks": 345,
+    "intent_frames": 22,
+    "negative_reasons": {
+      "bool_as_closed_integer": "HOLD_FRAME_CLOCK",
+      "boolean_price": "HOLD_FRAME_DOMAIN",
+      "reference_current": "HOLD_NONCONTIGUOUS_FRAME",
+      "reference_one_later": "HOLD_NONCONTIGUOUS_FRAME",
+      "reference_too_late": "HOLD_NONCONTIGUOUS_FRAME"
+    },
+    "postwarmup_seals": 8,
+    "prefix_perturbation_cutoffs": [
+      23,
+      27,
+      33,
+      39,
+      43
+    ],
+    "reference_frames": 20,
+    "rehash_internal_helper_accepts": true,
+    "scope": "SYNTHETIC_REFERENCE_MATERIAL_NO_ECONOMICS"
+  },
+  "conclusion": "GO_SCOPED_SYNTHETIC_REFERENCE_MATERIAL_ONLY. 44 constructed complete frames, 22 intents, 8 post-warmup sealed events, 20 future closed frame reference materials, 2 terminal pending; independent reconstruction and counterfactual future suffix perturbation agree. Original HOLD remains. Local MIT inclusion/pivot only, no full Chan, economics, actual market, native worker, or qualification. Intent hash checks internal fixed-run integrity only; a caller able to rehash forged target is not prevented by helper, which is not an external admission interface. Fixed run generates intent internally; future admission must bind to independent durable plan identity."
+}
