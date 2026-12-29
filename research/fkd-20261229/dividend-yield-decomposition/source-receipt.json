@@ -1,0 +1,67 @@
+{
+  "sources": {
+    "T": {
+      "file": "6_Portfolios_ME_DP_2x3_CSV.zip",
+      "sha256": "1dbd8bc8cc4b88f3b29c9693f6c91f27eef597f32664caa807250147d4db04e7",
+      "bytes": 71797,
+      "etag": "\"123cafdc4bcbdb1:0\"",
+      "last_modified": "Thu, 22 May 2025 19:01:02 GMT",
+      "http": 200,
+      "capture_utc": "2026-12-29T07:46:23.909344+00:00"
+    },
+    "X": {
+      "file": "6_Portfolios_ME_DP_2x3_Wout_Div_CSV.zip",
+      "sha256": "5a0e12d4201c0fd771c6cbc3fa769ea559ffcd04fc421aeff329235ea564bc0e",
+      "bytes": 71749,
+      "etag": "\"14c2f6dc4bcbdb1:0\"",
+      "last_modified": "Thu, 22 May 2025 19:01:02 GMT",
+      "http": 200,
+      "capture_utc": "2026-12-29T07:46:25.213786+00:00"
+    }
+  },
+  "metadata": {
+    "T": {
+      "member": "6_Portfolios_ME_DP_2x3.CSV",
+      "columns": [
+        "small lodp",
+        "me1 dp2",
+        "small hidp",
+        "big lodp",
+        "me2 dp2",
+        "big hidp"
+      ],
+      "vintage": "202412",
+      "rows": 1170,
+      "first": 192707,
+      "last": 202412,
+      "window_labels_sha256": "58534f4d752f657d0182c6bea897fc5268ca240b61150cf65623cb87376270d2",
+      "unit_explicit_percent": false
+    },
+    "X": {
+      "member": "6_Portfolios_ME_DP_2x3_Wout_Div.CSV",
+      "columns": [
+        "small lodp",
+        "me1 dp2",
+        "small hidp",
+        "big lodp",
+        "me2 dp2",
+        "big hidp"
+      ],
+      "vintage": "202412",
+      "rows": 1170,
+      "first": 192707,
+      "last": 202412,
+      "window_labels_sha256": "58534f4d752f657d0182c6bea897fc5268ca240b61150cf65623cb87376270d2",
+      "unit_explicit_percent": false
+    }
+  },
+  "original_code": "dd7c3f4a38ad766d4280fe3b145f885eebdb0ab4",
+  "first_metadata_exit": 1,
+  "reason": "VW_SECTION (author title differs; no score)",
+  "r1_code": "587abf9b3e1f3bcb4d8e17c3fbd6fce1675a7d53",
+  "metadata_exit": 0,
+  "scope": "source units only; same 202412 CMPT_ME_BEME_RETS; no percent inference or conversion",
+  "requests": 2,
+  "scored": false,
+  "host_followup": "private source stored and metadata verified; later local transport disconnected before independent receipt readback/score; no repeat GET"
+}
