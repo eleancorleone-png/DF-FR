@@ -1,0 +1,34 @@
+{
+  "source": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/ftp_202412/6_Portfolios_ME_Prior_1_0_CSV.zip",
+    "http": 200,
+    "sha256": "b6dd5cce77ceb4256f57d5b12846d3238595b8391e5605fe60435a8a0821ae89",
+    "bytes": 117230,
+    "etag": "\"32ecf8e34bcbdb1:0\"",
+    "last_modified": "Thu, 22 May 2025 19:01:14 GMT",
+    "capture_utc": "2026-12-29T08:17:52.463181+00:00"
+  },
+  "metadata": {
+    "member": "6_Portfolios_ME_Prior_1_0.CSV",
+    "columns": [
+      "small loprior",
+      "me1 prior2",
+      "small hiprior",
+      "big loprior",
+      "me2 prior2",
+      "big hiprior"
+    ],
+    "first": 192602,
+    "last": 202412,
+    "count": 1187,
+    "vintage": "202412",
+    "producer": "This file was created by CMPT_ME_PRIOR_RETS using the 202412 CRSP database.",
+    "unit_explicit_percent": false,
+    "coverage_sha256": "2061222e578a5e8dfbabd99f3e52a83f317be8707cdcd33b58cdf11336d5008e"
+  },
+  "capture_count": 1,
+  "code_commit": "fddae1409c0bd480503911d8c87a21bda2e4529e",
+  "protocol_commit": "7c2c62904891c260e2267325d0c099cc2d932a9e",
+  "scored": false,
+  "unit_disposition": "source-unit only; no author explicit exact percent encoding; no cost or NAV conversion"
+}
