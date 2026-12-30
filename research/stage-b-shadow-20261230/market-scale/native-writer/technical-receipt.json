@@ -1,0 +1,82 @@
+{
+  "actual_network_requests": 0,
+  "batch_wall_s": 0.6813,
+  "batch_witnesses": 60,
+  "check_ids": [
+    "real flock second process excluded",
+    "independent lane opened while first owned",
+    "sqlite full delete",
+    "first actual commit",
+    "cross connection prior durable witness",
+    "peer actual commit",
+    "same bar replay no new receipt",
+    "unclosed not inserted",
+    "gap new segment",
+    "local hold",
+    "held lane skipped",
+    "peer still progresses",
+    "outer canonical retained",
+    "clean reopen source and witness",
+    "wrong source refused",
+    "before_commit actual process exit",
+    "before_commit SQLite crash recovery",
+    "before_commit generation fence",
+    "before_commit new generation independent commit",
+    "before_commit no state splice",
+    "before_commit final integrity retained tail",
+    "after_commit actual process exit",
+    "after_commit SQLite crash recovery",
+    "after_commit generation fence",
+    "after_commit replay does not invent witness",
+    "after_commit new generation independent commit",
+    "after_commit no state splice",
+    "after_commit final integrity retained tail",
+    "before_witness_commit actual process exit",
+    "before_witness_commit SQLite crash recovery",
+    "before_witness_commit generation fence",
+    "before_witness_commit replay does not invent witness",
+    "before_witness_commit new generation independent commit",
+    "before_witness_commit no state splice",
+    "before_witness_commit final integrity retained tail",
+    "R2 two shard thirty instruments",
+    "batch 60 actual durable committed witness receipts"
+  ],
+  "checks": 37,
+  "crash": [
+    {
+      "abrupt_exit": 77,
+      "mode": "before_commit",
+      "rows": 1,
+      "witnesses": 1
+    },
+    {
+      "abrupt_exit": 77,
+      "mode": "after_commit",
+      "rows": 2,
+      "witnesses": 1
+    },
+    {
+      "abrupt_exit": 77,
+      "mode": "before_witness_commit",
+      "rows": 2,
+      "witnesses": 1
+    }
+  ],
+  "explicit_file_and_directory_fsync_test": true,
+  "kernel_fsync_trace": "NOT_RUN_STRACE_ABSENT",
+  "native_path_kind": "WSL_EXT4",
+  "orders": 0,
+  "pins": {
+    "capture.py": "4bcc7e9380e7a1b3fa449b90a4d2f8d774000da24961c69e3fe678cb2455d0b3",
+    "journal_candidate.py": "7a337880a140beceb53697be572e632d2b259d25d0b903e6f015689665756fc1",
+    "parser.py": "f7b44eea4418b804c6660ae383a049110151671afae66ebcaac6e87a1da69ab6",
+    "scale.py": "0c11a43b8b7ab80118bae052a3b12e3a2425eab88c6e4fb88039eadb4f0dba35",
+    "shared_bridge.py": "e5e6eca28a377fe9e9292ad9902f99c76ad00514edf9295f4c730fabf691cf74"
+  },
+  "power_loss": "NOT_RUN",
+  "raw_market_values": 0,
+  "shards": 2,
+  "source_count": 30,
+  "sqlite_version": "3.45.1",
+  "status": "PASS_NATIVE_SYNTHETIC_DISK_ONLY"
+}

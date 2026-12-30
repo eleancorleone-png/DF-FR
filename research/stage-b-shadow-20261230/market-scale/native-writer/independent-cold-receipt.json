@@ -1,0 +1,13 @@
+{
+  "batch_witnesses": 60,
+  "checks": 828,
+  "crash_receipts": "RETAINED_DB_STATES_COLD_VERIFIED_NOT_RERUN",
+  "files": 35,
+  "independent_flock_refusal": true,
+  "kernel_fsync_trace": "NOT_TESTED",
+  "network_requests": 0,
+  "orders": 0,
+  "power_loss": "NOT_TESTED",
+  "raw_market_values": 0,
+  "status": "PASS_SCOPED_NATIVE_SYNTHETIC_COLD"
+}
