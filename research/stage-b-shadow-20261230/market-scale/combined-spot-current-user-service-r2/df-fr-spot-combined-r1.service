@@ -1,0 +1,18 @@
+[Unit]
+Description=DF-FR private current-user bounded-epoch combined Spot reference
+StartLimitIntervalSec=900
+StartLimitBurst=3
+[Service]
+Type=simple
+WorkingDirectory=/home/northstarlab/df-fr-market-scale-combined-spot-service-r2-20261230-private
+Environment=PYTHONPATH=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/lib/python3.12/site-packages
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/northstarlab/df-fr-wide-shadow-synthetic-20261229-private/readside-r1/venv/bin/python -B /home/northstarlab/df-fr-market-scale-combined-spot-service-r2-20261230-private/persistent.py run
+Restart=no
+RestartForceExitStatus=75
+RestartSec=60s
+RestartPreventExitStatus=78
+RuntimeMaxSec=540s
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=15s
