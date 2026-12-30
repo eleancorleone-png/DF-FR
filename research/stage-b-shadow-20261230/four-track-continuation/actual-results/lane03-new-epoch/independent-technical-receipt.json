@@ -1,0 +1,149 @@
+{
+  "status": "GO_NEW_CURRENT_EPOCH_REFERENCE_ONLY",
+  "receipt_kind": "historical_read_only_independent_observations_before_root_authorization",
+  "source_roles": [
+    {
+      "role": "spot-primary",
+      "state": "active",
+      "observations": 260,
+      "witnesses": 260,
+      "current_active_segment_n": 27
+    },
+    {
+      "role": "spot-lane01",
+      "state": "failed",
+      "exit_status": 78,
+      "permanent_hold": "UNKNOWN_TRANSPORT",
+      "observations": 160,
+      "witnesses": 160
+    },
+    {
+      "role": "spot-lane02",
+      "state": "active",
+      "observations": 170,
+      "witnesses": 170,
+      "current_active_segment_n": 27
+    },
+    {
+      "role": "spot-lane03",
+      "state": "active",
+      "observations": 41,
+      "witnesses": 41,
+      "current_active_segment_n": 27
+    },
+    {
+      "role": "linear-perpetual-primary",
+      "state": "active",
+      "observations": 257,
+      "witnesses": 257,
+      "current_active_segment_n": 26
+    },
+    {
+      "role": "linear-mark-primary",
+      "state": "active",
+      "observations": 5239,
+      "sessions": {
+        "active": 1,
+        "interrupted": 2
+      }
+    },
+    {
+      "role": "inverse-perpetual",
+      "state": "activating-auto-restart",
+      "exit_status": 75,
+      "automatic_restarts_at_check": 15,
+      "observations": 156,
+      "witnesses": 156,
+      "closed_sessions": 16
+    },
+    {
+      "role": "inverse-dated",
+      "state": "failed",
+      "observations": 2,
+      "witnesses": 2,
+      "closed_sessions": 3
+    },
+    {
+      "role": "linear-expansion-002",
+      "state": "failed_prior_hold"
+    },
+    {
+      "role": "linear-expansion-003",
+      "state": "failed_prior_hold"
+    }
+  ],
+  "daily": {
+    "state": "failed",
+    "timer": "elapsed_late",
+    "exit_status": 1,
+    "journal_safe_code": "HOLD_LOCAL_PRECONDITION",
+    "attempt_marker_exists": false,
+    "no_catchup": true
+  },
+  "clock": {
+    "NTPSynchronized": true,
+    "NTP": false,
+    "timesyncd": "inactive",
+    "absolute_market_clock": "HOLD",
+    "cross_boot_custody": "UNKNOWN",
+    "prior_process_not_current": true
+  },
+  "first_check": {
+    "preflight": true,
+    "source_binding": true,
+    "same_current_witness": true,
+    "current_session_starts_after_process": true,
+    "current_active": true,
+    "generation_witnesses_valid": true,
+    "at_least_six_current": true,
+    "current_index_contiguous": true,
+    "historical_holds_absent": true,
+    "epoch_guard_repeat": true,
+    "actual_auth_absent": true,
+    "reservation_absent": true
+  },
+  "second_check": {
+    "expired_deadline_refused": true,
+    "finish_epoch_unchanged": true,
+    "independently_retraced_config_exact": true,
+    "independently_retraced_lock_exact": true,
+    "same_market_role_refused": true,
+    "stale_epoch_refused": true,
+    "wrong_lane_auth_refused": true,
+    "wrong_product_refused": true,
+    "wrong_scope_db_refused": true
+  },
+  "source_code_sha256": {
+    "consumer": "206af70c5016ab714f1dff9d85083be53d68c2f3afe9f051ad023ce41f1f9e8d",
+    "forward": "5b065e39e8bee22b2c88cfa30c51cd418474cd454cd6dec2a3590fcf1d815c71",
+    "lock": "a4aeebd745deff2c78714728840fdd477416c1cc622847fba906030a995eac6f",
+    "controls": "3361124cfce4b44d254467539780c4e32c543d666fbe08ba66c9aed90f9898e0",
+    "protocol": "1471d003b6c1a087492255b16889304d532282c92cba1c12ffeed88edeee5583"
+  },
+  "unchanged_functions": [
+    "active_segment_matches",
+    "alarm",
+    "check_row",
+    "consume",
+    "guard",
+    "need",
+    "persisted",
+    "preflight",
+    "read",
+    "snapshots",
+    "source_unheld",
+    "store",
+    "warm"
+  ],
+  "limitations": {
+    "no_new_network_requests": true,
+    "no_raw_or_economic_output": true,
+    "no_service_mutation": true,
+    "no_candidate_authorization_or_actual_by_review": true,
+    "no_cross_epoch_join": true,
+    "no_retry": true,
+    "formal_qualification": "NOT_EVALUATED",
+    "no_economic_evidence": true,
+    "note": "Counts are technical snapshots from different successive checks, not synchronized; no claim of continuity across downtime or boot. Authoritative actual attempt and outcome separately owned by root."
+  }
+}

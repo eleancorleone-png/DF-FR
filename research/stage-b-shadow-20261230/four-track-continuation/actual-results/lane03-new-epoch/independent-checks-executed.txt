@@ -1,0 +1,46 @@
+# Read-only independent checks previously executed; retained for review only.
+# Do not re-run while a new candidate is in flight. Both scripts print only safe booleans.
+# Script 1
+import sys, pathlib, time, sqlite3, json, hashlib
+p=pathlib.Path.home()/'df-fr-sixteen-forward-lane03-20261230-private'; sys.path.insert(0,str(p)); import forward as F
+out={}
+try:
+ F.preflight();out['preflight']=True
+ F.source_binding();out['source_binding']=True
+ a=F.service_witness(); F.guard(a,time.monotonic_ns()+10**10);out['same_current_witness']=True
+ db=sqlite3.connect((F.LANE/'live.sqlite').as_uri()+'?mode=ro',uri=True)
+ db.execute('BEGIN')
+ g,s,state,n,c=db.execute("SELECT s.generation,s.segment,s.state,s.last_index,t.connected_mono FROM segments s JOIN sessions t ON t.generation=s.generation ORDER BY s.segment DESC LIMIT 1").fetchone()
+ out['current_session_starts_after_process']=a['start_mono_ns']<=c<time.monotonic_ns()
+ out['current_active']=state=='ACTIVE'
+ out['generation_witnesses_valid']=not db.execute('SELECT 1 FROM observations WHERE generation=? AND (witness_mono IS NULL OR witness_mono<=received_mono OR witness_mono>?) LIMIT 1',(g,time.monotonic_ns())).fetchone()
+ out['at_least_six_current']=n>=6
+ out['current_index_contiguous']=db.execute('SELECT count(*),min(record_index),max(record_index) FROM observations WHERE generation=? AND segment=?',(g,s)).fetchone()==(n,1,n)
+ out['historical_holds_absent']=not db.execute("SELECT 1 FROM sessions WHERE state='HOLD' LIMIT 1").fetchone() and not db.execute("SELECT 1 FROM segments WHERE state='HOLD' LIMIT 1").fetchone()
+ db.close()
+ F.guard(a,time.monotonic_ns()+10**10);out['epoch_guard_repeat']=True
+except Exception as e:out['failure']=type(e).__name__;out['safe_code']=str(e) if type(e) is ValueError and str(e).isupper() and '_' in str(e) and len(str(e))<=50 else 'REDACTED'
+out['actual_auth_absent']=not (p/'authorization.json').exists();out['reservation_absent']=not (p/'attempt-reservation.json').exists();print(json.dumps(out,sort_keys=True))
+
+# Script 2 (separately executed)
+import sys,pathlib,copy,importlib.util,time,json
+h=pathlib.Path.home();p=h/'df-fr-sixteen-forward-lane03-20261230-private';sys.path.insert(0,str(p));sys.path.insert(0,str(h/'df-fr-binance-ws-qualification-20261229-private/venv/lib/python3.12/site-packages'));import forward as F
+out={}
+try:
+ b=F.source_binding(); lock=F.read(F.LANE/'prelock.private.json'); a=F.read(F.LANE/'start-authorized.json'); old=F.read(F.BASE/'spot-expansion-r2/lane-02/binding.private.json')['identity']
+ spec=importlib.util.spec_from_file_location('independent_source',F.SOURCE_CODE);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ _,_,traced=m.trace();out['independently_retraced_config_exact']=traced==b;out['independently_retraced_lock_exact']=m.pins(traced)==lock
+ epoch=F.service_witness();d=time.monotonic_ns()+10**10
+ def reject(name,fn,reason):
+  try:fn();out[name]=False
+  except ValueError as e:out[name]=str(e)==reason
+ reject('wrong_lane_auth_refused',lambda:F.validate_source_contract(b,lock,{**a,'lane':'lane-02'},old),'SOURCE_AUTH')
+ reject('same_market_role_refused',lambda:F.validate_source_contract(b,lock,a,b['identity']),'DISTINCT_MARKET_DOMAIN')
+ reject('wrong_scope_db_refused',lambda:F.snapshots(F.LANE/'live.sqlite',{**b,'scope':'SYNTHETIC_WRONG_SCOPE'},epoch),'SOURCE_DB_ID')
+ z=copy.deepcopy(b);z['identity']['product']='UM'
+ reject('wrong_product_refused',lambda:F.validate_source_contract(z,{**lock,'private_config':z},a,old),'SOURCE_DOMAIN')
+ reject('stale_epoch_refused',lambda:F.guard({**epoch,'pid':0},d),'SOURCE_PROCESS_CHANGED')
+ reject('expired_deadline_refused',lambda:F.guard(epoch,0),'EXPIRED')
+ F.guard(epoch,d);out['finish_epoch_unchanged']=True
+except Exception as e:out['failure_class']=type(e).__name__;out['failure_code']=str(e) if type(e) is ValueError and str(e).isupper() and '_' in str(e) and len(str(e))<50 else 'REDACTED'
+print(json.dumps(out,sort_keys=True))
