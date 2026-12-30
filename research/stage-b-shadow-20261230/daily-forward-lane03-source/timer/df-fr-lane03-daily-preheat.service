@@ -1,0 +1,12 @@
+[Unit]
+Description=DF-FR one new lane03 daily history clock and preheat
+[Service]
+Type=oneshot
+WorkingDirectory=/home/northstarlab/df-fr-lane03-daily-source-candidate-20261230-private/timer-candidate-r1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/bin/python -B /home/northstarlab/df-fr-lane03-daily-source-candidate-20261230-private/timer-candidate-r1/supervisor.py history-pair
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=183s
+KillMode=control-group
+Restart=no
