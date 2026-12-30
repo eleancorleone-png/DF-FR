@@ -1,0 +1,5 @@
+SOURCE 38ae779a3a29b7ec488c8c7a0b0fe197bdf2a476d29678f0819c27b60f328431
+INTAKE fe463ff04904434466e4ba83dbe3d1f869945bc81caebb97ad7704355b4c341e
+TESTS 4c88195aa3fa6cffdb9f6db8ee2254054bd341b20503f9b72564ec93c0319ed6
+RECEIPT 8b24813560c0366604c3aae80d1d5bceeec59bffd11196a56ea59de58ff30c02 533
+{"actual_fills":0,"candidate_results":[3,3,3,3,3,3,3,3],"checks":{"all_pending_settled":1,"duplicate_lock_reject":8,"duplicate_settle_reject":6,"failed_extension_preserved":1,"late_lock_commit_reject":1,"later_reference_settled":6,"mature_feedback_budget":8,"no_future_at_decision":8,"prefix_tail_at_decision":8,"tampered_lock_reject":6},"locks":8,"mature_candidates":24,"native_persistence":"HOLD_NO_FILE_FSYNC_OR_WORKER_ON_ORIGINAL","real_orders":0,"scope":"synthetic_irregular_clock_only","settlements":8,"wealth_before_exit":1.0}
