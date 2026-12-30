@@ -1,0 +1,12 @@
+# R2 bounded supervised shared Spot source candidate — 2026-12-30
+The first candidate is preserved. R1 independent review found inadequate prior terminal/journal revalidation, metadata lease chronology/content evidence and transport classification evidence. R2 is a distinct candidate incorporating those corrections.
+
+## Scope and results
+- Same-cohort 30-lane source only. Actual local prepare verified 30 predecessor closed journals and 240 witnesses; no network, no activation, no authorization marker.
+- Actual systemd 255.4 verified unit syntax. Existing predecessor with exact restart mode previously demonstrated 12 manager rotations; R2 itself has not been installed or started.
+- Actual D-backed synthetic controls: 166 checks passed, two real subprocess successful generations (30 lanes each), 120 native witnessed rows, native gap-reset checks, timeout attempts with zero data, process death and no retry, distinct OS flock test, parent evidence readback, wrong-authority rejection, simulated known/unknown established transient, unit shape / drop-in / proxy guards, mocked renewal and altered-catalog fail-closed, and failed metadata no-repeat. All network was mocked/no actual activation or real orders.
+- Per invocation and per lease reservations are exclusive and durable. Verify every previous attempt's exact terminal and result recomputation, generation authorization, actual epoch reservation/terminal, all 30 journal statuses and source fences before any next directory request or connection. Metadata lease chronology, exact schema and lifecycle/precision content are rechecked against fixed baseline.
+- Explicit metadata budget 3 renewals, total 24 attempts, two consecutive transient stop; same boot only; no indefinite or crossboot promise. 10GiB physical D reserve and no destructive prune. Systemd force-restart exit75 only, prevent exit78; no blind retry.
+- Fresh independent generations, no cross-generation duplicate-unique count or strategy state splice; no strategy execution/qualification claims. Source-only, model-free local reference data, no account/credential/real-order interaction. Preserve legal source data on D, do not upload private data or derived values.
+
+Actual activation and live continuity still require the root's separate bounded gate, an independent R2 source review, installed-unit behavior, and actual fresh closed witness recensus. The old handshake root cause remains UNKNOWN; no claim that the recovery solves all transport failure classes.
