@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SCOPED_SYNTHETIC_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "PFR06-EXPOSURE-GROUP-ALLOCATION",
+  "base_assets": [],
+  "new_asset_id": "URA-PFR06-EXPOSURE-GROUP-ALLOCATION-20261231-1",
+  "new_source_result_ref": "git:blob:4648387bf4bc485df39f7655464102edc3fa1cb8",
+  "raw_result_sha256": "196b25a43f0872dfed5446f985afb070edeb7f2153b0e007783c80094622b2e9",
+  "result_commit": "481b7500cfa66ba670eb8d82c7aa4b566a76afcf",
+  "disposition": "继承现有Faber净经济步进、条件选择和多策略归因；同一确切经济腿重复标签去冗余，组合共同风险保守配置、现金/不动、含成本与静态/等权五臂对照。独立4128项核验及三份结果逐字节复现，独立核算1600条臂路径。低成本植入优势时保守分组胜组等权，高成本表现明显落后组等权、映射反转32条均亏。仅限定合成机制及计算能力，真实金融有效性、跨产品净额抵消和正式资格NOT_RUN。",
+  "retained_gaps": [
+    "固定合成机制，不是真实行情、金融有效性或正式策略资格。32条配对路径/格、160个唯一路径种子对、1600条策略臂路径并不独立。",
+    "同一精确经济腿标签去重不等于跨合约或跨产品净额抵消；共享风险压力不证明独立经济贡献。",
+    "高成本下过度保守，映射反转造成亏损；有限零优势世界零交易不代表普遍无虚假发现。",
+    "隔离合成运行，尚未接入实际Worker/Stage B或真实执行。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:65bed6e1883649476d3143dc0098bcc532b0144c",
+  "new_asset_content_hash": "030fb8acc69991f71efb3fd897f8d8b209f68863be71b72d61531ce8ce3a37a1"
+}

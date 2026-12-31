@@ -821,6 +821,13 @@
       "evidence_file": "experiments/fkd-eur-cot-confirm-factor-20261229/evidence-delta.json",
       "evidence_sha256": "2ed986662ee0a15d40bbc2853f0ce2c4161c9f1037ed994d13c6ebbed7690e42",
       "result_commit": "0fb305496bcda4a52d7e24b76dddc7881cd51e78"
+    },
+    {
+      "asset_file": "experiments/pfr06-exposure-group-allocation-20261231/asset-delta.jsonl",
+      "asset_sha256": "28165209c08b05dd9a3c5839945a776ccfbd927139560c31936ec8f1ea3f4ff7",
+      "evidence_file": "experiments/pfr06-exposure-group-allocation-20261231/evidence-delta.json",
+      "evidence_sha256": "0f6c929c6c874f172b66b964600f41998772c2f5d211e3b2dd9ad2ca7f2cfcee",
+      "result_commit": "481b7500cfa66ba670eb8d82c7aa4b566a76afcf"
     }
   ],
   "limits": [
