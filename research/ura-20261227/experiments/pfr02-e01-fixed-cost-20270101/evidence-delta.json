@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SCOPED_ENGINEERING_AND_PRIVATE_RECOVERY_ONLY",
+  "parent_ura_commit": "feaf908297c46388758f1aa00e41715e43ceab3c",
+  "experiment_id": "PFR02-E01-A",
+  "base_assets": [],
+  "new_asset_id": "URA-PFR02-E01-FIXED-COST-SENSITIVITY-20270101-1",
+  "new_source_result_ref": "git:blob:20a04dc70524045d107a54b4dc3ebfb5af26550d",
+  "raw_result_sha256": "d8d5e5be81391aef6ecb9d8aaf134cb8a37c440e9a604a65869629769bf3c45b",
+  "result_commit": "218a3ae77a28cbd445728f590823d607a76221c6",
+  "disposition": "二元风险资产/现金满额切换的L1换手量为2；L1费系数0.0025对应风险资产实际名义金额假设成本50bp/切换。固定决策路径按(1-c*T)*(1+gross)逐期相乘；若累计毛对数增长G>0且切换次数N>0，满额风险资产名义费率的回溯盈亏平衡值为1-exp(-G/N)。R1数值近零符号出现反例，R2保持原A1精确方向并将其他近零重构结果视作数值不确定，经独立157项合成核验。C01本地技术运行通过；第二来源PFR30原适配器持久化后JSON元组/数组回读HOLD保留，独立50项只读恢复验证标准化字节、原A1一致及完整托管链。实际经济结果私有，不作金融结论。",
+  "retained_gaps": [
+    "只适用二元风险/现金满仓切换口径；不可推广至两个可交易资产、部分调仓或其他金融产品。",
+    "回溯固定决策敏感性不重新生成、匹配或优化策略，不是预测及前瞻经济增量。",
+    "A3实际费用、价差、滑点、成交及容量UNKNOWN；公开费率仅为假设，压力费率非实测。",
+    "数值不确定性阈值是浮点护栏，不是金融显著性或正式资格放宽。",
+    "不公开私有经济数值、符号、排名、标的身份或结果散列；正式资格NOT_EVALUATED。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:7033308e7d8ad9b7eba076acd1010ac2b19ba16d",
+  "new_asset_content_hash": "cc3ec5f0ca16a22d8fe0ad2ee7fd747820b6775d949493200370cfb6924cf76d"
+}
