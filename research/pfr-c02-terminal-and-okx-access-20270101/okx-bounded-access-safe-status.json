@@ -1,0 +1,15 @@
+{
+  "schema": "DF_FR_OKX_BOUNDED_TIME_ACCESS_SAFE_STATUS_TRANSCRIPTION_V1",
+  "provenance": "Root confirmed scoped access outcome; technical-only transcription, no actual request artifact, identity, timestamp or body",
+  "gate_author_synthetic_checks": 20,
+  "official_public_time_get_attempts": 1,
+  "http_status": 403,
+  "market_data_requests": 0,
+  "account_requests": 0,
+  "retries": 0,
+  "access_reason": "UNKNOWN",
+  "actual_source": "HOLD",
+  "formal_qualification": "NOT_EVALUATED",
+  "real_orders": 0,
+  "actual_market_stream_connections": 0
+}
