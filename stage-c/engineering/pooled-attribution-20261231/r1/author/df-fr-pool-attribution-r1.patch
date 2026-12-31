@@ -1,0 +1,628 @@
+diff --git a/candidate/build_portable.py b/candidate/build_portable.py
+--- a/candidate/build_portable.py
++++ b/candidate/build_portable.py
+@@ -1,6 +1,7 @@
+ """Build the dependency-free, extract-to-install attribution candidate."""
+ import argparse
+ from pathlib import Path
++import sys
+ from zipfile import ZIP_STORED, ZipFile, ZipInfo
+ 
+ 
+@@ -18,16 +19,25 @@
+     parser.add_argument('archive', type=Path)
+     args = parser.parse_args()
+     source = Path(__file__).resolve().parent
++    # The Windows embeddable interpreter omits the script directory.
++    sys.path.insert(0, str(source))
++    from local_storage import publish_file, staged_file
++
+     # Git may materialize Python source as CRLF on Windows. The upstream
+     # parser pins refer to LF source, as do the distribution hashes.
+     payload = {name: (source / name).read_bytes().replace(b'\r\n', b'\n')
+                for name in MODULES}
+-    with ZipFile(args.archive, 'x', compression=ZIP_STORED) as archive:
+-        for name, data in sorted(payload.items()):
+-            entry = ZipInfo(name)
+-            entry.create_system = 3
+-            entry.external_attr = 0o100644 << 16
+-            archive.writestr(entry, data)
++    with staged_file(args.archive) as pending:
++        with ZipFile(pending, 'w', compression=ZIP_STORED) as archive:
++            for name, data in sorted(payload.items()):
++                entry = ZipInfo(name)
++                entry.create_system = 3
++                entry.external_attr = 0o100644 << 16
++                archive.writestr(entry, data)
++        with ZipFile(pending) as archive:
++            if archive.namelist() != sorted(payload) or archive.testzip() is not None:
++                raise ValueError('Staged APP59 archive failed verification')
++        publish_file(pending, args.archive)
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/candidate/controls.py b/candidate/controls.py
+--- a/candidate/controls.py
++++ b/candidate/controls.py
+@@ -175,7 +175,7 @@
+ assert call(cf,'instrument_preflight',q,code=72,fault='precommit') is None and count(cf)==n and call(cf,'recover')==base
+ assert call(cf,'instrument_preflight',q,code=71,fault='postcommit') is None
+ st=call(cf,'recover');assert st['pending_preflight'] and st['local_preflight_count']==1 and st['reserved_cash']==78 and count(cf)==n+1
+-proof=call(cf,'instrument_preflight',q);assert proof['scope']=='SYNTHETIC_FIXED_SPOT_PREFLIGHT_ONLY' and proof['quote_ticks']==75 and proof['actual_fee_verified'] is False and count(cf)==n+1
++proof=call(cf,'instrument_preflight',q)['preflight_proof'];assert proof['scope']=='SYNTHETIC_FIXED_SPOT_PREFLIGHT_ONLY' and proof['quote_ticks']==75 and proof['actual_fee_verified'] is False and count(cf)==n+1
+ different=changed(lambda r:fil(r,2).update(minNotional='0.50'))
+ call(cf,'instrument_preflight',different,code=2);assert count(cf)==n+1
+ desc=call(cf,'prepare',of);assert proof['descriptor_sha']==sha(desc) and desc['dispatch_allowed'] is False
+diff --git a/candidate/lifecycle.py b/candidate/lifecycle.py
+--- a/candidate/lifecycle.py
++++ b/candidate/lifecycle.py
+@@ -1,15 +1,16 @@
+ """Local synthetic target/receipt adapter; *no matcher*, no external dispatch.
+ Reuses exact integer/Decimal Stage C ledger; synthetic qualification is never ESA.
+ """
+-import argparse, json, os, sys, re
++import argparse, json, os, sys, re, sqlite3
+ import spot_offline as spot
+ import provider_port as provider
+ import instrument_preflight as preflight
+ from pool_attribution import PoolAttribution, owner
+ from pathlib import Path
++from tempfile import TemporaryDirectory
+ from df_fr_c import ledger_mock as L
+-from df_fr_c.mock_contract import POOL_APP as APP,POOL_SCOPE as SCOPE,canonical,sha,need,unit,transaction,risk_decision,coupon_cost,ContractError
+-from local_storage import check_case, lock_writer, sync_directory
++from df_fr_c.mock_contract import POOL_APP as APP,POOL_SCOPE as SCOPE,canonical,sha,need,unit,transaction,risk_decision,coupon_cost,ContractError,check_integrity
++from local_storage import check_case, lock_writer, ordinary_path, publish_file, staged_file
+ Q={'strategy':'SYNTHETIC_TEST_ALPHA','version':1,'account':'SYNTHETIC_ACCOUNT','source':'SYNTHETIC_TEST_SOURCE','scope':'SIMULATED_QUALIFICATION_ONLY','max_target_ticks':6,'real_execution_authorized':False}
+ Q2={**Q,'strategy':'SYNTHETIC_TEST_BETA','version':2,'max_target_ticks':4}
+ AUTH={x['strategy']:x for x in (Q,Q2)}
+@@ -47,13 +48,37 @@
+ START_POST=((('origin','PAPER',-1000),('wallet','PAPER',1000),('origin','COUPON',-20),('storage','COUPON',20)),(('origin','PAPER',-1000),('storage','PAPER',1000)))
+ def fields(o,keys):
+     need(type(o)is dict and set(o)==set(keys.split()),'FIELDS_HOLD')
+-def write(p,o):
+-    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|getattr(os,'O_NOFOLLOW',0),0o600)
+-    with os.fdopen(fd,'w') as f:f.write(canonical(o)+'\n');f.flush();os.fsync(f.fileno())
+-    sync_directory(p.parent)
+-def read(p):
+-    need(p.is_file() and not p.is_symlink(),'SOURCE_HOLD')
+-    return json.loads(p.read_text())
++def receipt_bytes(receipt):
++    return (canonical(receipt) + '\n').encode('utf-8')
++
++def write(p, receipt):
++    with staged_file(p) as pending:
++        pending.write_bytes(receipt_bytes(receipt))
++        publish_file(pending, p)
++
++def require_receipt(path, expected, reason):
++    need(path.is_file() and ordinary_path(path), reason)
++    payload = receipt_bytes(expected)
++    # Earlier Windows builds used text mode and wrote CRLF.
++    with path.open('rb') as handle:
++        actual = handle.read(len(payload) + 2)
++    need(actual in (payload, payload[:-1] + b'\r\n'), reason)
++
++def require_no_command_receipts(root, intent_id):
++    # Call under the same writer lock as send. A receipt without an attempt
++    # would contradict the journal. Preserve it and keep the reservation.
++    for prefix in ('provider-', 'cancel-provider-'):
++        try:
++            (root / (prefix + intent_id + '.json')).lstat()
++        except FileNotFoundError:
++            continue
++        raise ContractError('LOCAL_ABANDON_RECEIPT_CONFLICT_HOLD')
++
++def local_abandonment(intent_id, preparation):
++    if preparation is None:
++        return {'intent_id': intent_id, 'reason': 'NEVER_PREPARED_LOCAL_INTENT_ONLY'}
++    return {'intent_id': intent_id, 'reason': 'PREPARED_NEVER_ATTEMPTED_LOCAL_ONLY',
++            'preparation_sha': sha(preparation)}
+ def same(x,y):return canonical(x)==canonical(y)
+ def target(o,pool=False):
+     fields(o,'scope strategy version account source qualification_sha tick target_ticks')
+@@ -184,7 +209,7 @@
+         need(all(v>=0 for (a,u),v in bal.items() if a!='origin'),'MOCK_SOURCE_BALANCE_HOLD')
+         balances.append({k:v for k,v in bal.items() if v})
+     for ds in postings:add(ds)
+-    intents=[];reports={};orders={};trades=set();conflicts=set();prepared=set();sent={};cancel_sent={};preflights={};paused=False;hold=False;activated=False;revoked=False;revision=0
++    intents=[];reports={};orders={};trades=set();conflicts=set();prepared={};sent={};cancel_sent={};preflights={};paused=False;hold=False;activated=False;revoked=False;revision=0
+     pool = None
+     pool_view = None
+     for seq,row in enumerate(rows,1):
+@@ -238,8 +263,14 @@
+             need(active is not None and iid==active['intent']['intent_id'] and iid in sent and iid not in cancel_sent and activated and not hold and ACTIVATION['cancel_existing_risk_only'] and active['cancel_pending'] and active['uncertain'] and active['order_id'] is not None and active['status'] in ('NEW','PARTIALLY_FILLED'),'CANCEL_SEND_AUTHORITY_HOLD')
+             need(same(data,provider.cancel_attempt(active,revision)),'CANCEL_SEND_BINDING_HOLD');cancel_sent[iid]=data
+         elif kind=='local_abandon':
+-            fields(data,'intent_id reason');iid=data['intent_id']
+-            need(active is not None and active['intent']['intent_id']==iid and iid not in prepared and iid not in sent and active['status']=='UNKNOWN' and active['order_id'] is None and not active['cancel_pending'] and active['cumulative_qty']==0 and data['reason']=='NEVER_PREPARED_LOCAL_INTENT_ONLY','LOCAL_ABANDON_HOLD')
++            iid = data['intent_id']
++            need(active is not None and active['intent']['intent_id']==iid
++                 and iid not in sent and iid not in cancel_sent and active['status']=='UNKNOWN'
++                 and active['order_id'] is None and not active['cancel_pending']
++                 and active['cumulative_qty']==0, 'LOCAL_ABANDON_HOLD')
++            preparation = prepared.get(iid)
++            need(preparation is None or pool is not None, 'LOCAL_ABANDON_SCOPE_HOLD')
++            need(same(data, local_abandonment(iid, preparation)), 'LOCAL_ABANDON_BINDING_HOLD')
+             active.update(status='LOCAL_ABANDONED',uncertain=False)
+         elif kind in ('unknown','cancel_request'):
+             fields(data,'intent_id')
+@@ -268,7 +299,8 @@
+         elif kind=='order_prepare':
+             fields(data,'intent_id descriptor preflight_sha')
+             iid=data['intent_id'];need(active is not None and active['intent']['intent_id']==iid and iid not in prepared and iid not in sent and activated and not revoked and not paused and not hold and active['status']=='UNKNOWN' and active['order_id'] is None and not active['cancel_pending'],'PREPARATION_STATE_HOLD')
+-            need(iid in preflights and data['preflight_sha']==sha(preflights[iid]) and preflights[iid]['control_revision']==revision and same(data['descriptor'],spot.prepare(active)),'PREPARATION_BINDING_HOLD');prepared.add(iid)
++            need(iid in preflights and data['preflight_sha']==sha(preflights[iid]) and preflights[iid]['control_revision']==revision and same(data['descriptor'],spot.prepare(active)),'PREPARATION_BINDING_HOLD')
++            prepared[iid] = data
+         elif kind=='raw_trace':
+             fields(data,'raw normalized')
+             norm=spot.decode_execution(data['raw'],orders,reports)
+@@ -312,28 +344,44 @@
+          'pending':o['intent']['intent_id'] if o else None,'order_status':o['status'] if o else None,'cancel_pending':bool(o and o['cancel_pending']),'uncertain':bool(o and o['uncertain']),'paused':paused,'pending_preflight':bool(o and o['intent']['intent_id'] in preflights),'local_preflight_count':len(preflights),'pending_prepared':bool(o and o['intent']['intent_id'] in prepared),'pending_send_attempted':bool(o and o['intent']['intent_id'] in sent),'local_send_attempt_count':len(sent),'local_cancel_attempt_count':len(cancel_sent),'pending_cancel_attempted':bool(o and o['intent']['intent_id'] in cancel_sent),'local_abandoned_count':sum(x['status']=='LOCAL_ABANDONED' for x in oo.values()),'activated_synthetic_only':activated,'revoked':revoked,'control_revision':revision,'actual_qualification':'NOT_RUN','real_execution_authorized':False,'real_orders':0,'external_dispatches':0}
+     if pool_view is not None:
+         res['pool'] = {**pool_view, 'admission': 'HOLD' if hold or paused or revoked or o or not pool.config else 'CHECK_EACH_SYNTHETIC_INTENT'}
+-    return ss,ii,rr,oo,paused,hold,trades,pool,res
++    return ss,ii,rr,oo,paused,hold,trades,pool,prepared,res
+ def append(db,ss,kind,data,link=None):
+     new=fact(len(ss)+1,kind,data,link);candidate=ss+[new];p,*_=profile(candidate)
+     if link:need(L._apply_in_transaction(db,link,profile=p)=='ARTIFICIAL_LEDGER_APPENDED','LEDGER_APPEND_HOLD')
+     db.execute('INSERT INTO source_facts VALUES(?,?,?,?,?,?)',new)
+     need(db.execute('UPDATE authority_checkpoint SET event_count=?,head=? WHERE id=1 AND event_count=? AND head=?',(len(candidate),chain(candidate),len(ss),chain(ss))).rowcount==1,'AUTHORITY_WRITE_HOLD')
+     return state(db)[-1]
++def init_case(root, dbpath):
++    root.mkdir(mode=0o700, exist_ok=True)
++    # A stale lock file is harmless. Any other existing case content, including
++    # a legacy partial DB or sidecar, requires preservation and manual review.
++    need(all(path.name == 'writer.lock' for path in root.iterdir()), 'INIT_EXISTING_CASE_HOLD')
++    with lock_writer(root / 'writer.lock'):
++        need(all(path.name == 'writer.lock' for path in root.iterdir()), 'INIT_EXISTING_CASE_HOLD')
++        with TemporaryDirectory(prefix='.app59-init-', dir=root.parent) as directory:
++            pending = Path(directory) / dbpath.name
++            L._init_storage(pending, APP)
++            with transaction(pending, APP, 'rw') as db:
++                db.execute('CREATE TABLE authority_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),event_count INTEGER NOT NULL,head TEXT NOT NULL)')
++                db.execute('INSERT INTO authority_checkpoint VALUES(1,0,?)', (EMPTY_HEAD,))
++                profile_, *_ = profile([])
++                for event in profile_.fixed:
++                    L._apply_in_transaction(db, event['id'], profile=profile_)
++            with transaction(pending, APP) as db:
++                check_integrity(db)
++                opening = state(db)[-1]
++            publish_file(pending, dbpath)
++    return opening
++
+ def run(root,action,obj,fault):
+     root = check_case(root)
+     dbpath=root/'mock.sqlite'
+     if action=='init':
+-        root.mkdir(mode=0o700);L._init_storage(dbpath,APP)
+-        with transaction(dbpath,APP,'rw') as db:
+-            db.execute('CREATE TABLE authority_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),event_count INTEGER NOT NULL,head TEXT NOT NULL)')
+-            db.execute('INSERT INTO authority_checkpoint VALUES(1,0,?)',(EMPTY_HEAD,))
+-            p,*_=profile([])
+-            for e in p.fixed:L._apply_in_transaction(db,e['id'],profile=p)
+-            return state(db)[-1]
++        return init_case(root, dbpath)
+     need(dbpath.is_file() and not dbpath.is_symlink(),'DB_SCOPE_HOLD')
+     with lock_writer(root / 'writer.lock'):
+         with transaction(dbpath,APP,'ro' if action in ('inspect','recover') else 'rw') as db:
+-            ss,ii,rr,oo,paused,hold,trades,pool,s=state(db)
++            ss,ii,rr,oo,paused,hold,trades,pool,prepared,s=state(db)
+             if action in ('inspect','recover'):return s
+             sent={v['data']['intent_id']:v['data'] for row in ss if (v:=json.loads(row[2]))['kind']=='send_attempt'}
+             cancel_sent={v['data']['intent_id']:v['data'] for row in ss if (v:=json.loads(row[2]))['kind']=='cancel_attempt'}
+@@ -342,7 +390,8 @@
+                 iid=obj['intent_id'];need(iid in oo and s['pending']==iid and s['activated_synthetic_only'] and not paused and not s['revoked'] and not hold and not s['pending_prepared'] and iid not in sent,'PREFLIGHT_AUTHORITY_HOLD')
+                 proof=preflight.verify(oo[iid],obj,s,s['control_revision'])
+                 if iid in preflights:
+-                    need(same(proof,preflights[iid]),'PREFLIGHT_CONFLICT_HOLD');return proof
++                    need(same(proof,preflights[iid]),'PREFLIGHT_CONFLICT_HOLD')
++                    return {**s,'preflight_proof':preflights[iid]}
+                 result=append(db,ss,'instrument_preflight',{'request':obj,'proof':proof})
+                 result={**result,'preflight_proof':proof}
+                 if fault=='precommit':os._exit(72)
+@@ -351,7 +400,7 @@
+                 o=oo[iid];need(o['status']=='UNKNOWN' and o['order_id'] is None and not o['cancel_pending'] and iid not in sent,'PREPARATION_STATE_HOLD')
+                 descriptor=spot.prepare(o)
+                 need(iid in preflights and preflights[iid]['control_revision']==s['control_revision'],'PREFLIGHT_REQUIRED')
+-                if any((v:=json.loads(row[2]))['kind']=='order_prepare' and v['data']['intent_id']==iid for row in ss):return descriptor
++                if iid in prepared:return descriptor
+                 append(db,ss,'order_prepare',{'intent_id':iid,'descriptor':descriptor,'preflight_sha':sha(preflights[iid])});return descriptor
+             if action=='instrument_preflight':pass
+             elif action=='account_snapshot':
+@@ -381,7 +430,7 @@
+                 if iid in cancel_sent:return {**s,'cancel_provider_status':'HOLD_CANCEL_ATTEMPT_ALREADY_RECORDED_NO_RESEND'}
+                 o=oo[iid];need(s['pending']==iid and iid in sent and s['activated_synthetic_only'] and not hold and ACTIVATION['cancel_existing_risk_only'] and o['cancel_pending'] and o['uncertain'] and o['order_id'] is not None and o['status'] in ('NEW','PARTIALLY_FILLED'),'CANCEL_SEND_AUTHORITY_HOLD')
+                 # Pure local receipt must correspond to the existing provider order.
+-                need(same(read(root/('provider-'+iid+'.json')),provider.receipt(o,sent[iid])),'PROVIDER_RECEIPT_HOLD')
++                require_receipt(root/('provider-'+iid+'.json'),provider.receipt(o,sent[iid]),'PROVIDER_RECEIPT_HOLD')
+                 effect_path=root/('cancel-provider-'+iid+'.json');need(not effect_path.exists() and not effect_path.is_symlink(),'PREEXISTING_CANCEL_PROVIDER_RECEIPT_HOLD')
+                 a=provider.cancel_attempt(o,s['control_revision']);effect_receipt=provider.cancel_receipt(a)
+                 result=append(db,ss,'cancel_attempt',a)
+@@ -389,12 +438,15 @@
+                 fields(obj,'intent_id');iid=obj['intent_id'];need(iid in cancel_sent and iid in oo,'CANCEL_QUERY_ID_HOLD')
+                 path=root/('cancel-provider-'+iid+'.json')
+                 if not path.exists():return {**s,'cancel_provider_status':'HOLD_NO_LOCAL_CANCEL_RECEIPT_NO_RESEND'}
+-                need(same(read(path),provider.cancel_receipt(cancel_sent[iid])),'CANCEL_RECEIPT_HOLD')
++                require_receipt(path,provider.cancel_receipt(cancel_sent[iid]),'CANCEL_RECEIPT_HOLD')
+                 return {**s,'cancel_provider_status':'LOCAL_FAKE_CANCEL_COMMAND_RECEIPT_MATCHED_NO_ORDER_STATUS_CHANGE'}
+             elif action=='abandon_unsent':
+                 fields(obj,'intent_id');iid=obj['intent_id']
+                 if iid in oo and oo[iid]['status']=='LOCAL_ABANDONED':return s
+-                result=append(db,ss,'local_abandon',{'intent_id':iid,'reason':'NEVER_PREPARED_LOCAL_INTENT_ONLY'})
++                need(s['pending']==iid and iid in oo and iid not in sent and iid not in cancel_sent,
++                     'LOCAL_ABANDON_HOLD')
++                require_no_command_receipts(root, iid)
++                result=append(db,ss,'local_abandon',local_abandonment(iid,prepared.get(iid)))
+             elif action=='activate':
+                 need((same(obj,ACTIVATION) or same(obj,POOL_ACTIVATION)) and not paused and not s['revoked'] and not hold,'ACTIVATION_AUTHORITY_HOLD')
+                 if s['activated_synthetic_only']:
+@@ -446,17 +498,16 @@
+                     expect=provider.receipt(oo[iid],sent[iid])
+                     path=root/('provider-'+iid+'.json')
+                     if not path.exists():return {**s,'provider_status':'HOLD_NO_LOCAL_PROVIDER_RECEIPT_NO_RESEND'}
+-                    need(same(read(path),expect),'PROVIDER_RECEIPT_HOLD')
+                     obj=expect['raw']
+                 r=report_fields(spot.decode_execution(obj,oo,rr));iid=r['intent_id'];rid=r['report_id']
+                 need(iid in sent,'OFFLINE_SEND_ATTEMPT_REQUIRED')
+                 expect=provider.receipt(oo[iid],sent[iid])
+-                need(same(read(root/('provider-'+iid+'.json')),expect),'PROVIDER_RECEIPT_HOLD')
++                require_receipt(root/('provider-'+iid+'.json'),expect,'PROVIDER_RECEIPT_HOLD')
+                 need(obj['event']['i']==expect['raw']['event']['i'] and (r['execution']!='ACK' or same(obj,expect['raw'])),'LOCAL_PROVIDER_REPORT_BINDING_HOLD')
+                 if r['execution']=='CANCEL':
+                     need(iid in cancel_sent,'CANCEL_SEND_REQUIRED')
+                     provider.bound_cancel(obj,cancel_sent[iid])
+-                    need(same(read(root/('cancel-provider-'+iid+'.json')),provider.cancel_receipt(cancel_sent[iid])),'CANCEL_RECEIPT_HOLD')
++                    require_receipt(root/('cancel-provider-'+iid+'.json'),provider.cancel_receipt(cancel_sent[iid]),'CANCEL_RECEIPT_HOLD')
+                 classification=duplicate_report(r,rr,oo)
+                 if classification=='REPLAY':return s
+                 if classification in ('TRADE_REPLAY','CANCEL_REPLAY'):
+@@ -478,7 +529,7 @@
+             if fault=='precommit':os._exit(72)
+         if fault=='postcommit':os._exit(71)
+         if action in ('send','cancel_send'):
+-            # Existing exclusive fsynced local receipt helper; not economic ledger or network.
++            # Publish the local receipt only after authority has committed.
+             write(effect_path,effect_receipt)
+             if fault=='post_effect':os._exit(73)
+             if action=='cancel_send':return {**result,'cancel_provider_status':'LOCAL_FAKE_CANCEL_COMMAND_RECEIPT_AVAILABLE_NOT_DEFINITIVE','cancel_descriptor':a['descriptor']}
+@@ -490,7 +541,7 @@
+         need(a.fault=='none' or a.action in ('target','pool_config','portfolio_target','instrument_preflight','ingress','recover_provider','send','cancel_send','abandon_unsent','pause','unknown','cancel_request','order_status','activate','revoke'),'FAULT_SCOPE_HOLD')
+         need(a.fault!='post_effect' or a.action in ('send','cancel_send'),'POST_EFFECT_SCOPE_HOLD')
+         print(canonical(run(a.root,a.action,json.loads(a.json) if a.json else None,a.fault)))
+-    except (ContractError,ValueError,TypeError,OSError,KeyError):print('{"status":"HOLD","real_orders":0}');raise SystemExit(2)
++    except (ContractError,ValueError,TypeError,OSError,KeyError,sqlite3.Error):print('{"status":"HOLD","real_orders":0}');raise SystemExit(2)
+ 
+ if __name__ == '__main__':
+     main()
+diff --git a/candidate/local_storage.py b/candidate/local_storage.py
+--- a/candidate/local_storage.py
++++ b/candidate/local_storage.py
+@@ -3,6 +3,7 @@
+ import stat
+ from contextlib import contextmanager
+ from pathlib import Path
++from tempfile import mkstemp
+ 
+ from df_fr_c.mock_contract import need
+ 
+@@ -30,6 +31,7 @@
+ 
+ @contextmanager
+ def lock_writer(path):
++    need(ordinary_path(path), 'LOCK_SCOPE_HOLD')
+     flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
+     fd = os.open(path, flags, 0o600)
+     try:
+@@ -46,6 +48,26 @@
+         os.close(fd)
+ 
+ 
++@contextmanager
++def staged_file(destination):
++    """Reserve an unpublished file on the destination filesystem."""
++    fd, name = mkstemp(prefix='.app59-', suffix='.tmp', dir=destination.parent)
++    pending = Path(name)
++    try:
++        os.close(fd)
++        yield pending
++    finally:
++        pending.unlink(missing_ok=True)
++
++
++def publish_file(pending, destination):
++    """Publish a complete file without ever replacing an existing name."""
++    with pending.open('r+b') as handle:
++        os.fsync(handle.fileno())
++    os.link(pending, destination)
++    sync_directory(destination.parent)
++
++
+ def sync_directory(directory):
+     if os.name == 'nt':
+         # Windows profile covers process restart. File fsync is retained;
+diff --git a/candidate/recovery_tests.py b/candidate/recovery_tests.py
+new file mode 100644
+--- /dev/null
++++ b/candidate/recovery_tests.py
+@@ -0,0 +1,280 @@
++"""Exercise attribution R1 against the pinned cold fixtures and fault hooks."""
++import argparse
++from contextlib import closing
++from hashlib import sha256
++import json
++import os
++from pathlib import Path
++import runpy
++import shutil
++import sqlite3
++import subprocess
++import sys
++from tempfile import mkdtemp
++from zipfile import ZipFile, is_zipfile
++
++
++COLD_SHA = 'c8441cfd1f425597d22fd48cec0a33b800cf2ff9f82fbad114f6c3009e72e106'
++APP59_SHA = '28b031fea7750b1ca3d01f131abd947917954bbf61cbd17ea517a2872763fe21'
++
++
++def checksum(path):
++    return sha256(path.read_bytes()).hexdigest()
++
++
++def pinned_script(path, expected):
++    assert checksum(path) == expected, path
++    return runpy.run_path(str(path))
++
++
++def facts(rows, kind):
++    return [(json.loads(row[2])['data'], row[-1])
++            for row in rows if json.loads(row[2])['kind'] == kind]
++
++
++def check_abandonment(case, order, before):
++    after = case.read()
++    assert after['facts'][:-1] == before['facts']
++    assert len(after['facts']) == len(before['facts']) + 1
++    assert all(after[key] == before[key] for key in ('events', 'postings', 'balances'))
++    [(preparation, _)] = [pair for pair in facts(before['facts'], 'order_prepare') if
++                          pair[0]['intent_id'] == order['intent_id']]
++    abandoned = facts(after['facts'][-1:], 'local_abandon')
++    expected = dict(order, reason='PREPARED_NEVER_ATTEMPTED_LOCAL_ONLY',
++                    preparation_sha=sha256(json.dumps(
++                        preparation, sort_keys=True, separators=(',', ':')).encode()).hexdigest())
++    assert abandoned == [(expected, None)]
++    return expected
++
++
++def old_pause_and_new_recovery(cold, base, old, new):
++    old_case = cold['Case'](base, old, 'old-pause')
++    previous = cold['unsent_switch'](old_case)
++    assert previous['final']['reserved_cash'] == 52
++    assert previous['final']['pending_prepared'] and previous['final']['local_send_attempt_count'] == 0
++
++    case = cold['Case'](base, new, 'new-pause')
++    case.root.mkdir()
++    old_db = old_case.root / 'mock.sqlite'
++    shutil.copyfile(old_db, case.root / 'mock.sqlite')
++    old_hash = checksum(old_db)
++    state = case.call('recover')
++    assert state == previous['final']
++    order = {'intent_id': state['pending']}
++    case.unchanged('cancel_request', order)
++    case.unchanged('send', order)
++    for prefix in ('provider-', 'cancel-provider-'):
++        path = case.root / (prefix + order['intent_id'] + '.json')
++        payload = b'' if prefix == 'provider-' else b'{}\n'
++        path.write_bytes(payload)
++        case.unchanged('abandon_unsent', order)
++        assert path.read_bytes() == payload
++        path.rename(base / (prefix + 'preserved-test-evidence.json'))
++    before = case.read()
++    case.unchanged('abandon_unsent', order, rc=72, fault='precommit')
++    assert case.call('recover') == state
++    case.call('abandon_unsent', order, rc=71, fault='postcommit')
++    final = case.call('recover')
++    cold['state_is'](final, (1000, 0, 0, 0, 0, 0))
++    assert final['paused'] and final['pool']['admission'] == 'HOLD'
++    assert final['local_abandoned_count'] == 2 and final['local_send_attempt_count'] == 0
++    assert final['local_cancel_attempt_count'] == 0 and final['pending'] is None
++    assert final['control_revision'] == state['control_revision']
++    assert case.unchanged('abandon_unsent', order, rc=0) == final
++    for action in ('prepare', 'send', 'cancel_request', 'cancel_send', 'recover_provider'):
++        case.unchanged(action, order)
++    assert not list(case.root.glob('*provider-*.json'))
++    assert case.unchanged('account_snapshot', cold['account'](1000, 0), rc=0)['snapshot'] == (
++        'MATCHED_SYNTHETIC_ONLY')
++    assert checksum(old_db) == old_hash
++    return previous, dict(**case.verify([], final), abandon_fact=check_abandonment(case, order, before))
++
++
++def sell_release_then_switch(cold, case):
++    a1, _, b2 = cold['OWNERS']
++    case.open(cold['config']())
++    first = case.admit(cold['targets'](1, 1, 1, 1), 2, [(a1, 1), (b2, 1)])
++    case.submit(first, 1000, 0)
++    fill = cold['report'](first, 510, 2, 2, 1, 1510)
++    case.call('ingress', fill)
++    second = case.admit(cold['targets'](2, 1, 0, 0), -2, [(a1, 1), (b2, 1)])
++    order = case.prepare(second, 949, 2)
++    state = case.call('recover')
++    cold['state_is'](state, (949, 2, 1, 2, 0, 2))
++    upgrade = cold['config'](2, 2, (160, 160, 120))
++    case.unchanged('pool_config', upgrade)
++    before = case.read()
++    state = case.call('abandon_unsent', order)
++    cold['state_is'](state, (949, 2, 1, 0, 0, 0))
++    fact = check_abandonment(case, order, before)
++    case.unchanged('send', order)
++    final = case.call('pool_config', upgrade)
++    assert final['pool']['config'] == upgrade and final['local_send_attempt_count'] == 1
++    assert len(final['pool']['fills']) == 1
++    return dict(**case.verify([(510, [(a1, 1, 1), (b2, 1, 0)])], final), abandon_fact=fact)
++
++
++class Faults:
++    def __init__(self, cold, app59, base):
++        self.guard = cold['GUARD'].split("if mode == 'probe-socket':", 1)[0]
++        self.app59 = app59
++        self.base = base
++        self.steps = []
++
++    def call(self, name, root, entry, args, expected, *, hook='ENTRY', link_exit=None):
++        env = {key: os.environ[key] for key in ('SYSTEMROOT', 'WINDIR', 'SYSTEMDRIVE')
++               if key in os.environ}
++        env.update(TEMP=str(self.base), TMP=str(self.base), TMPDIR=str(self.base))
++        if link_exit:
++            env['APP59_LINK_EXIT'] = link_exit
++        script = self.guard + '\nfrom pathlib import Path\nsys.argv = sys.argv[4:]\n' + self.app59[hook]
++        command = [sys.executable, '-I', '-B', '-c', script, str(root), str(self.base),
++                   'fault-test', str(entry), *map(str, args)]
++        result = subprocess.run(command, cwd=self.base, env=env, capture_output=True,
++                                text=True, timeout=20)
++        assert result.returncode == expected, (name, result.returncode, result.stdout, result.stderr)
++        assert 'AUDIT_BLOCKED' not in result.stderr, (name, result.stderr)
++        self.steps.append(dict(test=name, exit=result.returncode, hook=hook))
++        return result
++
++
++def release_checks(cold, faults, old_src, new_src, old, new):
++    old_zip = faults.base / 'old.zip'
++    old_builder, new_builder = (source / 'build_portable.py' for source in (old_src, new_src))
++    faults.call('old ZIP interrupted', old_src, old_builder, [old_zip], 74, hook='ZIP_EXIT')
++    assert old_zip.is_file() and not is_zipfile(old_zip)
++    broken_size = old_zip.stat().st_size
++    assert 'FileExistsError' in faults.call('old ZIP retry', old_src, old_builder, [old_zip], 1).stderr
++
++    new_zip = faults.base / 'new.zip'
++    faults.call('staged ZIP interrupted', new_src, new_builder, [new_zip], 74, hook='ZIP_EXIT')
++    assert not new_zip.exists()
++    faults.call('staged ZIP same-name retry', new_src, new_builder, [new_zip], 0)
++    with ZipFile(new_zip) as archive:
++        assert len(archive.namelist()) == 15 and archive.testzip() is None
++        assert all((new / path).read_bytes() == archive.read(path) for path in archive.namelist())
++    before = checksum(new_zip)
++    faults.call('staged ZIP existing name preserved', new_src, new_builder, [new_zip], 1)
++    assert checksum(new_zip) == before
++    linked_zip = faults.base / 'publish-then-exit.zip'
++    faults.call('staged ZIP post-publication exit', new_src, new_builder, [linked_zip], 74,
++                hook='LINK_EXIT', link_exit='after')
++    assert checksum(linked_zip) == before
++
++    old_case = cold['Case'](faults.base, old, 'old-init')
++    faults.call('old init schema-only exit', old, old, [old_case.root, 'init'], 74, hook='SCHEMA_EXIT')
++    old_db = old_case.root / 'mock.sqlite'
++    with closing(sqlite3.connect(old_db.as_uri() + '?mode=ro', uri=True)) as db:
++        assert db.execute('SELECT COUNT(*) FROM events').fetchone() == (0,)
++        assert not db.execute("SELECT 1 FROM sqlite_schema WHERE name='authority_checkpoint'").fetchone()
++    old_case.call('recover', rc=2)
++    old_case.call('init', rc=2)
++
++    retry_steps = []
++    for hook, label in [('SCHEMA_EXIT', 'schema'), ('LINK_EXIT', 'before-publish')]:
++        case = cold['Case'](faults.base, new, 'init-' + label)
++        faults.call('staged init ' + label, new, new, [case.root, 'init'], 74,
++                    hook=hook, link_exit='before')
++        assert not (case.root / 'mock.sqlite').exists()
++        state = case.call('init')
++        assert state['ledger_events'] == 2 and not case.read()['facts']
++        assert case.call('recover') == state
++        retry_steps.extend(case.calls)
++    case = cold['Case'](faults.base, new, 'init-after-publish')
++    faults.call('staged init after publish', new, new, [case.root, 'init'], 74,
++                hook='LINK_EXIT', link_exit='after')
++    assert case.call('recover')['ledger_events'] == 2
++    case.unchanged('init')
++
++    legacy = cold['Case'](faults.base, new, 'legacy-schema-only')
++    legacy.root.mkdir()
++    archived = legacy.root / 'mock.sqlite'
++    shutil.copyfile(old_db, archived)
++    before_legacy = checksum(archived)
++    legacy.call('init', rc=2)
++    legacy.call('recover', rc=2)
++    assert checksum(archived) == before_legacy
++    return dict(old_partial_zip_bytes=broken_size, built_zip_sha256=before,
++                partial_database_preserved=True, old_initialization=old_case.calls,
++                retried_initialization=retry_steps, published_initialization=case.calls,
++                legacy_initialization=legacy.calls)
++
++
++def unknown_send_and_cancel(cold, faults, new):
++    a1, _, b2 = cold['OWNERS']
++    result = {}
++    for action in ('send', 'cancel_send'):
++        case = cold['Case'](faults.base, new, 'partial-' + action)
++        case.open(cold['config']())
++        intent = case.admit(cold['targets'](1, 1, 1, 1), 2, [(a1, 1), (b2, 1)])
++        request = cold['preflight'](intent, 1000, 0)
++        first = case.call('instrument_preflight', request)
++        assert case.unchanged('instrument_preflight', request, rc=0) == first
++        order = {'intent_id': intent['intent_id']}
++        case.call('prepare', order)
++        if action == 'cancel_send':
++            case.call('send', order)
++            case.call('recover_provider', order)
++            case.call('cancel_request', order)
++        else:
++            case.unchanged('send', order, rc=72, fault='precommit')
++        faults.call('interrupted staged ' + action, new, new,
++                    [case.root, action, '--json', cold['canonical'](order)], 74, hook='R1_RECEIPT_EXIT')
++        prefix = 'cancel-provider-' if action == 'cancel_send' else 'provider-'
++        assert not (case.root / (prefix + order['intent_id'] + '.json')).exists()
++        assert any(path.stat().st_size == 13 for path in case.root.glob('.app59-*.tmp'))
++        pre_pause = case.call('recover')
++        assert pre_pause['reserved_cash'] == 52 and pre_pause['uncertain']
++        case.call('pause')
++        case.unchanged('abandon_unsent', order)
++        state = case.unchanged(action, order, rc=0)
++        status_key = 'cancel_provider_status' if action == 'cancel_send' else 'provider_status'
++        assert 'NO_RESEND' in state[status_key]
++        recover = 'recover_cancel' if action == 'cancel_send' else 'recover_provider'
++        assert 'NO_RESEND' in case.unchanged(recover, order, rc=0)[status_key]
++        final = case.call('recover')
++        cold['state_is'](final, (1000, 0, 0, 2, 52, 0))
++        assert final['local_send_attempt_count'] == 1
++        assert final['local_cancel_attempt_count'] == int(action == 'cancel_send')
++        assert not facts(case.read()['facts'], 'local_abandon')
++        result[action] = case.verify([], final)
++    return result
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    for option in ('old', 'new', 'old-source', 'new-source', 'cold-test', 'app59-test', 'scratch', 'output'):
++        parser.add_argument('--' + option, type=Path, required=True)
++    args = parser.parse_args()
++    assert not sys.flags.optimize
++    cold = pinned_script(args.cold_test, COLD_SHA)
++    app59 = pinned_script(args.app59_test, APP59_SHA)
++    base = Path(mkdtemp(prefix='r1-recovery-', dir=args.scratch.resolve(strict=True)))
++    old, new, old_src, new_src = [path.resolve(strict=True) for path in
++                                 (args.old, args.new, args.old_source, args.new_source)]
++    hooks = Faults(cold, app59, base)
++    prior, fixed_pause = old_pause_and_new_recovery(cold, base, old, new)
++    scenarios = dict(old_pause=prior, fixed_pause=fixed_pause,
++                     sell_release_then_switch=sell_release_then_switch(
++                         cold, cold['Case'](base, new, 'sell-release')),
++                     **unknown_send_and_cancel(cold, hooks, new))
++    for name in ('economics', 'trade_conflict', 'missing_receipt'):
++        scenarios[name] = cold[name](cold['Case'](base, new, name))
++    release = release_checks(cold, hooks, old_src, new_src, old, new)
++    summary = dict(
++        status='PASS_AUTHOR_R1_SYNTHETIC_RELEASE_AND_RECOVERY_PENDING_DOT',
++        python=sys.version.split()[0], sqlite=sqlite3.sqlite_version,
++        scoped_processes=sum(len(c['calls']) for c in scenarios.values()) + len(hooks.steps)
++        + sum(len(v) for k, v in release.items() if k.endswith('_initialization')),
++        actual_qualification='NOT_RUN', real_orders=0, external_dispatches=0,
++    )
++    result = dict(**summary, cold_test_sha256=COLD_SHA, app59_test_sha256=APP59_SHA,
++                  scenarios=scenarios, release=release, injected_and_build_steps=hooks.steps)
++    with args.output.open('x', encoding='utf-8', newline='\n') as stream:
++        json.dump(result, stream, indent=2)
++        stream.write('\n')
++    print(json.dumps(summary))
++
++
++if __name__ == '__main__':
++    main()

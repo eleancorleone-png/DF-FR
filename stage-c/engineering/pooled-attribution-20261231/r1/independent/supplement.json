@@ -1,0 +1,20 @@
+{
+  "old": {
+    "partial_zip": true,
+    "partial_db": true
+  },
+  "new": {
+    "partial_zip": false,
+    "partial_db": false
+  },
+  "linkcutFalse": {
+    "published": false
+  },
+  "linkcutTrue": {
+    "published": true
+  },
+  "orphan": {
+    "denied": 2,
+    "reserved": 52
+  }
+}

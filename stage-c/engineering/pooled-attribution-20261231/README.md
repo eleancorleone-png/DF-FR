@@ -1,0 +1,5 @@
+Stage C pooled attribution R0/R1 engineering archive (2026-12-31)
+
+R0 independent scoped synthetic attribution GO; release and reserved-funds recovery HOLD. R1 fixes explicit local abandonment of a provably never-attempted intent and retains exposure for all uncertain send/cancel attempts; inherits APP59 R1 atomically published initialization/portable build. Independently GO_SCOPED_SYNTHETIC, 163 principal CLI calls plus supplementary process-exit/recovery/orphan receipt tests, four concurrent send/abandon outcomes exactly one authority fact, exact reconstruction and prior multi-version accounting. Actual qualification NOT_RUN; no real exchange, credentials, account, real order/funds or production deployment. R0 evidence unchanged. The two large purely synthetic receipts are losslessly gzip-encoded (verified decompression matches source bytes); original SHA-256 values:
+- r0/independent/df-fr-pool-attribution-cold-receipt.json.gz: a603c35859780027be8b9337b2a6a1ecc1ba220b72c8a5136bfd009f0d2eb839
+- r1/author/df-fr-pool-attribution-r1-receipt.json.gz: 6b5154aeef7c9288f7bec38c745ea93f26030b8ced98703fc2cd6e741d13ddd7

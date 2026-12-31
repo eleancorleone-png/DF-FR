@@ -1,0 +1,1662 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_POOL_ATTRIBUTION",
+  "python": "3.14.11",
+  "sqlite": "3.50.4",
+  "real_orders": 0,
+  "external_dispatches": 0,
+  "actual_qualification": "NOT_RUN",
+  "scenarios": {
+    "switch_and_exit": {
+      "processes": [
+        {
+          "action": "init",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "activate",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "activate",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "pool_config",
+          "fault": "precommit",
+          "exit": 72
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "precommit",
+          "exit": 72
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "instrument_preflight",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "prepare",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "send",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover_provider",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "precommit",
+          "exit": 72
+        },
+        {
+          "action": "ingress",
+          "fault": "postcommit",
+          "exit": 71
+        },
+        {
+          "action": "recover",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "pool_config",
+          "fault": "postcommit",
+          "exit": 71
+        },
+        {
+          "action": "recover",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "cancel_request",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "cancel_send",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover_cancel",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "account_snapshot",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "send",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "instrument_preflight",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "prepare",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "send",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover_provider",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "instrument_preflight",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "prepare",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "send",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover_provider",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "instrument_preflight",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "prepare",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "send",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover_provider",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "account_snapshot",
+          "fault": "none",
+          "exit": 0
+        }
+      ],
+      "checkpoints": {
+        "one_order_reserves_both": {
+          "cash": 1000,
+          "holding": 0,
+          "fees": 0,
+          "reserved_cash": 130,
+          "reserved_units": 0,
+          "exposure": 125,
+          "ledger_events": 2,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 120,
+              "budget_available": 42,
+              "capital_used": 78,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 78,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 0,
+              "budget_available": 0,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 90,
+              "budget_available": 38,
+              "capital_used": 52,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 52,
+              "reserved_units": 0
+            }
+          }
+        },
+        "partial_recovered": {
+          "cash": 949,
+          "holding": 2,
+          "fees": 1,
+          "reserved_cash": 78,
+          "reserved_units": 0,
+          "exposure": 125,
+          "ledger_events": 3,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 120,
+              "budget_available": 43,
+              "capital_used": 77,
+              "cash_change": -51,
+              "fees": 1,
+              "holding": 2,
+              "reserved_cash": 26,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 0,
+              "budget_available": 0,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 90,
+              "budget_available": 38,
+              "capital_used": 52,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 52,
+              "reserved_units": 0
+            }
+          }
+        },
+        "switch_preserves_open_responsibility": {
+          "cash": 949,
+          "holding": 2,
+          "fees": 1,
+          "reserved_cash": 78,
+          "reserved_units": 0,
+          "exposure": 125,
+          "ledger_events": 3,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 0,
+              "capital_used": 77,
+              "cash_change": -51,
+              "fees": 1,
+              "holding": 2,
+              "reserved_cash": 26,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 90,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 28,
+              "capital_used": 52,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 52,
+              "reserved_units": 0
+            }
+          }
+        },
+        "late_fill_belongs_to_original_versions": {
+          "cash": 898,
+          "holding": 4,
+          "fees": 2,
+          "reserved_cash": 26,
+          "reserved_units": 0,
+          "exposure": 125,
+          "ledger_events": 4,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 0,
+              "capital_used": 77,
+              "cash_change": -77,
+              "fees": 2,
+              "holding": 3,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 90,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 29,
+              "capital_used": 51,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 26,
+              "reserved_units": 0
+            }
+          }
+        },
+        "cancel_releases_only_unused_slice": {
+          "cash": 898,
+          "holding": 4,
+          "fees": 2,
+          "reserved_cash": 0,
+          "reserved_units": 0,
+          "exposure": 100,
+          "ledger_events": 4,
+          "admission": "CHECK_EACH_SYNTHETIC_INTENT",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 0,
+              "capital_used": 77,
+              "cash_change": -77,
+              "fees": 2,
+              "holding": 3,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 90,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 55,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        },
+        "offsetting_virtual_targets_make_no_order": {
+          "cash": 898,
+          "holding": 4,
+          "fees": 2,
+          "reserved_cash": 0,
+          "reserved_units": 0,
+          "exposure": 100,
+          "ledger_events": 4,
+          "admission": "CHECK_EACH_SYNTHETIC_INTENT",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 0,
+              "capital_used": 77,
+              "cash_change": -77,
+              "fees": 2,
+              "holding": 3,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 90,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 55,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        },
+        "only_old_units_reserved_for_exit": {
+          "cash": 898,
+          "holding": 4,
+          "fees": 2,
+          "reserved_cash": 0,
+          "reserved_units": 2,
+          "exposure": 100,
+          "ledger_events": 4,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 0,
+              "capital_used": 77,
+              "cash_change": -77,
+              "fees": 2,
+              "holding": 3,
+              "reserved_cash": 0,
+              "reserved_units": 2
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 90,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 55,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        },
+        "old_version_partly_exited": {
+          "cash": 947,
+          "holding": 2,
+          "fees": 3,
+          "reserved_cash": 0,
+          "reserved_units": 0,
+          "exposure": 50,
+          "ledger_events": 5,
+          "admission": "CHECK_EACH_SYNTHETIC_INTENT",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 49,
+              "capital_used": 28,
+              "cash_change": -28,
+              "fees": 3,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 90,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 55,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        },
+        "residual_buy_only_for_new_version": {
+          "cash": 947,
+          "holding": 2,
+          "fees": 3,
+          "reserved_cash": 52,
+          "reserved_units": 0,
+          "exposure": 100,
+          "ledger_events": 5,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 49,
+              "capital_used": 28,
+              "cash_change": -28,
+              "fees": 3,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 38,
+              "capital_used": 52,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 52,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 55,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        },
+        "new_version_fills_without_relabel": {
+          "cash": 895,
+          "holding": 4,
+          "fees": 5,
+          "reserved_cash": 0,
+          "reserved_units": 0,
+          "exposure": 100,
+          "ledger_events": 6,
+          "admission": "CHECK_EACH_SYNTHETIC_INTENT",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 77,
+              "budget_available": 49,
+              "capital_used": 28,
+              "cash_change": -28,
+              "fees": 3,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 90,
+              "budget_available": 38,
+              "capital_used": 52,
+              "cash_change": -52,
+              "fees": 2,
+              "holding": 2,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 80,
+              "budget_available": 55,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        },
+        "old_version_flat_with_fee_history": {
+          "cash": 919,
+          "holding": 3,
+          "fees": 6,
+          "reserved_cash": 0,
+          "reserved_units": 0,
+          "exposure": 75,
+          "ledger_events": 7,
+          "admission": "CHECK_EACH_SYNTHETIC_INTENT",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 4,
+              "budget_available": 0,
+              "capital_used": 4,
+              "cash_change": -4,
+              "fees": 4,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 120,
+              "budget_available": 68,
+              "capital_used": 52,
+              "cash_change": -52,
+              "fees": 2,
+              "holding": 2,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 120,
+              "budget_available": 95,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        }
+      },
+      "independent_readback": {
+        "source_facts": 45,
+        "ledger_events": 7,
+        "posting_count": 31,
+        "account": {
+          "cash": 919,
+          "holding": 3,
+          "fees": 6
+        },
+        "postings": [
+          {
+            "event": "L01",
+            "account": "origin",
+            "unit": "PAPER",
+            "delta": -1000
+          },
+          {
+            "event": "L01",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": 1000
+          },
+          {
+            "event": "L01",
+            "account": "origin",
+            "unit": "COUPON",
+            "delta": -20
+          },
+          {
+            "event": "L01",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": 20
+          },
+          {
+            "event": "L02",
+            "account": "origin",
+            "unit": "PAPER",
+            "delta": -1000
+          },
+          {
+            "event": "L02",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 1000
+          },
+          {
+            "event": "L03",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": -2
+          },
+          {
+            "event": "L03",
+            "account": "wallet",
+            "unit": "COUPON",
+            "delta": 2
+          },
+          {
+            "event": "L03",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": -51
+          },
+          {
+            "event": "L03",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 50
+          },
+          {
+            "event": "L03",
+            "account": "fee-sink",
+            "unit": "PAPER",
+            "delta": 1
+          },
+          {
+            "event": "L04",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": -2
+          },
+          {
+            "event": "L04",
+            "account": "wallet",
+            "unit": "COUPON",
+            "delta": 2
+          },
+          {
+            "event": "L04",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": -51
+          },
+          {
+            "event": "L04",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 50
+          },
+          {
+            "event": "L04",
+            "account": "fee-sink",
+            "unit": "PAPER",
+            "delta": 1
+          },
+          {
+            "event": "L05",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": 2
+          },
+          {
+            "event": "L05",
+            "account": "wallet",
+            "unit": "COUPON",
+            "delta": -2
+          },
+          {
+            "event": "L05",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": 49
+          },
+          {
+            "event": "L05",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": -50
+          },
+          {
+            "event": "L05",
+            "account": "fee-sink",
+            "unit": "PAPER",
+            "delta": 1
+          },
+          {
+            "event": "L06",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": -2
+          },
+          {
+            "event": "L06",
+            "account": "wallet",
+            "unit": "COUPON",
+            "delta": 2
+          },
+          {
+            "event": "L06",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": -52
+          },
+          {
+            "event": "L06",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 50
+          },
+          {
+            "event": "L06",
+            "account": "fee-sink",
+            "unit": "PAPER",
+            "delta": 2
+          },
+          {
+            "event": "L07",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": 1
+          },
+          {
+            "event": "L07",
+            "account": "wallet",
+            "unit": "COUPON",
+            "delta": -1
+          },
+          {
+            "event": "L07",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": 24
+          },
+          {
+            "event": "L07",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": -25
+          },
+          {
+            "event": "L07",
+            "account": "fee-sink",
+            "unit": "PAPER",
+            "delta": 1
+          }
+        ],
+        "trade_attribution": [
+          {
+            "source_id": "S9",
+            "economic_event": "L03",
+            "trade_id": "T41",
+            "report_id": "E41",
+            "order_id": "O101",
+            "side": "BUY",
+            "intent_id": "5411ad76c39700cbed398a888335fd0d91cd6907bdfbee4e96164ef0c8fcecfe",
+            "allocations": [
+              {
+                "owner": "SYNTHETIC_TEST_ALPHA:1",
+                "quantity": 2,
+                "quote": 50,
+                "fee": 1,
+                "cash_change": -51
+              }
+            ]
+          },
+          {
+            "source_id": "S16",
+            "economic_event": "L04",
+            "trade_id": "T43",
+            "report_id": "E43",
+            "order_id": "O101",
+            "side": "BUY",
+            "intent_id": "5411ad76c39700cbed398a888335fd0d91cd6907bdfbee4e96164ef0c8fcecfe",
+            "allocations": [
+              {
+                "owner": "SYNTHETIC_TEST_ALPHA:1",
+                "quantity": 1,
+                "quote": 25,
+                "fee": 1,
+                "cash_change": -26
+              },
+              {
+                "owner": "SYNTHETIC_TEST_BETA:2",
+                "quantity": 1,
+                "quote": 25,
+                "fee": 0,
+                "cash_change": -25
+              }
+            ]
+          },
+          {
+            "source_id": "S27",
+            "economic_event": "L05",
+            "trade_id": "T46",
+            "report_id": "E46",
+            "order_id": "O103",
+            "side": "SELL",
+            "intent_id": "2c847486ebb200c008a2f99fb34311630b9491a0a0d05bd1c355b8a286893167",
+            "allocations": [
+              {
+                "owner": "SYNTHETIC_TEST_ALPHA:1",
+                "quantity": 2,
+                "quote": 50,
+                "fee": 1,
+                "cash_change": 49
+              }
+            ]
+          },
+          {
+            "source_id": "S35",
+            "economic_event": "L06",
+            "trade_id": "T47",
+            "report_id": "E47",
+            "order_id": "O104",
+            "side": "BUY",
+            "intent_id": "26ce82047869feb3c4bacff89ab0d5165354a444bfdca09085f58af9975355ef",
+            "allocations": [
+              {
+                "owner": "SYNTHETIC_TEST_ALPHA:2",
+                "quantity": 2,
+                "quote": 50,
+                "fee": 2,
+                "cash_change": -52
+              }
+            ]
+          },
+          {
+            "source_id": "S43",
+            "economic_event": "L07",
+            "trade_id": "T48",
+            "report_id": "E48",
+            "order_id": "O105",
+            "side": "SELL",
+            "intent_id": "eeb9803f31de3f8bf930344c382fcd7c851c3819377e4a7de54241f712d547f9",
+            "allocations": [
+              {
+                "owner": "SYNTHETIC_TEST_ALPHA:1",
+                "quantity": 1,
+                "quote": 25,
+                "fee": 1,
+                "cash_change": 24
+              }
+            ]
+          }
+        ],
+        "strategy_responsibility": {
+          "SYNTHETIC_TEST_ALPHA:1": {
+            "budget": 4,
+            "budget_available": 0,
+            "capital_used": 4,
+            "cash_change": -4,
+            "fees": 4,
+            "holding": 0,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          },
+          "SYNTHETIC_TEST_ALPHA:2": {
+            "budget": 120,
+            "budget_available": 68,
+            "capital_used": 52,
+            "cash_change": -52,
+            "fees": 2,
+            "holding": 2,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          },
+          "SYNTHETIC_TEST_BETA:2": {
+            "budget": 120,
+            "budget_available": 95,
+            "capital_used": 25,
+            "cash_change": -25,
+            "fees": 0,
+            "holding": 1,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          }
+        }
+      }
+    },
+    "unequal_fee_and_control": {
+      "processes": [
+        {
+          "action": "init",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "activate",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "instrument_preflight",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "prepare",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "send",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover_provider",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "account_snapshot",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pause",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "revoke",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "account_snapshot",
+          "fault": "none",
+          "exit": 0
+        }
+      ],
+      "checkpoints": {
+        "unequal_proportions_get_one_exact_fee_tick": {
+          "cash": 924,
+          "holding": 3,
+          "fees": 1,
+          "reserved_cash": 26,
+          "reserved_units": 0,
+          "exposure": 100,
+          "ledger_events": 3,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 700,
+              "budget_available": 675,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 0,
+              "budget_available": 0,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 300,
+              "budget_available": 223,
+              "capital_used": 77,
+              "cash_change": -51,
+              "fees": 1,
+              "holding": 2,
+              "reserved_cash": 26,
+              "reserved_units": 0
+            }
+          }
+        },
+        "revoked_late_fill_remains_attributable": {
+          "cash": 898,
+          "holding": 4,
+          "fees": 2,
+          "reserved_cash": 0,
+          "reserved_units": 0,
+          "exposure": 100,
+          "ledger_events": 4,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 700,
+              "budget_available": 675,
+              "capital_used": 25,
+              "cash_change": -25,
+              "fees": 0,
+              "holding": 1,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 0,
+              "budget_available": 0,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 300,
+              "budget_available": 223,
+              "capital_used": 77,
+              "cash_change": -77,
+              "fees": 2,
+              "holding": 3,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        }
+      },
+      "independent_readback": {
+        "source_facts": 14,
+        "ledger_events": 4,
+        "posting_count": 16,
+        "account": {
+          "cash": 898,
+          "holding": 4,
+          "fees": 2
+        },
+        "postings": [
+          {
+            "event": "L01",
+            "account": "origin",
+            "unit": "PAPER",
+            "delta": -1000
+          },
+          {
+            "event": "L01",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": 1000
+          },
+          {
+            "event": "L01",
+            "account": "origin",
+            "unit": "COUPON",
+            "delta": -20
+          },
+          {
+            "event": "L01",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": 20
+          },
+          {
+            "event": "L02",
+            "account": "origin",
+            "unit": "PAPER",
+            "delta": -1000
+          },
+          {
+            "event": "L02",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 1000
+          },
+          {
+            "event": "L03",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": -3
+          },
+          {
+            "event": "L03",
+            "account": "wallet",
+            "unit": "COUPON",
+            "delta": 3
+          },
+          {
+            "event": "L03",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": -76
+          },
+          {
+            "event": "L03",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 75
+          },
+          {
+            "event": "L03",
+            "account": "fee-sink",
+            "unit": "PAPER",
+            "delta": 1
+          },
+          {
+            "event": "L04",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": -1
+          },
+          {
+            "event": "L04",
+            "account": "wallet",
+            "unit": "COUPON",
+            "delta": 1
+          },
+          {
+            "event": "L04",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": -26
+          },
+          {
+            "event": "L04",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 25
+          },
+          {
+            "event": "L04",
+            "account": "fee-sink",
+            "unit": "PAPER",
+            "delta": 1
+          }
+        ],
+        "trade_attribution": [
+          {
+            "source_id": "S9",
+            "economic_event": "L03",
+            "trade_id": "T61",
+            "report_id": "E61",
+            "order_id": "O101",
+            "side": "BUY",
+            "intent_id": "75bc929a1c1d79c9f89856aab236d7300ad17bdd34267b9df9a430866d3e65fe",
+            "allocations": [
+              {
+                "owner": "SYNTHETIC_TEST_ALPHA:1",
+                "quantity": 1,
+                "quote": 25,
+                "fee": 0,
+                "cash_change": -25
+              },
+              {
+                "owner": "SYNTHETIC_TEST_BETA:2",
+                "quantity": 2,
+                "quote": 50,
+                "fee": 1,
+                "cash_change": -51
+              }
+            ]
+          },
+          {
+            "source_id": "S13",
+            "economic_event": "L04",
+            "trade_id": "T62",
+            "report_id": "E62",
+            "order_id": "O101",
+            "side": "BUY",
+            "intent_id": "75bc929a1c1d79c9f89856aab236d7300ad17bdd34267b9df9a430866d3e65fe",
+            "allocations": [
+              {
+                "owner": "SYNTHETIC_TEST_BETA:2",
+                "quantity": 1,
+                "quote": 25,
+                "fee": 1,
+                "cash_change": -26
+              }
+            ]
+          }
+        ],
+        "strategy_responsibility": {
+          "SYNTHETIC_TEST_ALPHA:1": {
+            "budget": 700,
+            "budget_available": 675,
+            "capital_used": 25,
+            "cash_change": -25,
+            "fees": 0,
+            "holding": 1,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          },
+          "SYNTHETIC_TEST_ALPHA:2": {
+            "budget": 0,
+            "budget_available": 0,
+            "capital_used": 0,
+            "cash_change": 0,
+            "fees": 0,
+            "holding": 0,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          },
+          "SYNTHETIC_TEST_BETA:2": {
+            "budget": 300,
+            "budget_available": 223,
+            "capital_used": 77,
+            "cash_change": -77,
+            "fees": 2,
+            "holding": 3,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          }
+        }
+      }
+    },
+    "shared_balance_hold": {
+      "processes": [
+        {
+          "action": "init",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "activate",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "pool_config",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "account_snapshot",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "portfolio_target",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "account_snapshot",
+          "fault": "none",
+          "exit": 0
+        }
+      ],
+      "checkpoints": {
+        "account_hold_retains_read_only_diagnostics": {
+          "cash": 1000,
+          "holding": 0,
+          "fees": 0,
+          "reserved_cash": 0,
+          "reserved_units": 0,
+          "exposure": 0,
+          "ledger_events": 2,
+          "admission": "HOLD",
+          "owners": {
+            "SYNTHETIC_TEST_ALPHA:1": {
+              "budget": 100,
+              "budget_available": 100,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_ALPHA:2": {
+              "budget": 0,
+              "budget_available": 0,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            },
+            "SYNTHETIC_TEST_BETA:2": {
+              "budget": 100,
+              "budget_available": 100,
+              "capital_used": 0,
+              "cash_change": 0,
+              "fees": 0,
+              "holding": 0,
+              "reserved_cash": 0,
+              "reserved_units": 0
+            }
+          }
+        }
+      },
+      "independent_readback": {
+        "source_facts": 3,
+        "ledger_events": 2,
+        "posting_count": 6,
+        "account": {
+          "cash": 1000,
+          "holding": 0,
+          "fees": 0
+        },
+        "postings": [
+          {
+            "event": "L01",
+            "account": "origin",
+            "unit": "PAPER",
+            "delta": -1000
+          },
+          {
+            "event": "L01",
+            "account": "wallet",
+            "unit": "PAPER",
+            "delta": 1000
+          },
+          {
+            "event": "L01",
+            "account": "origin",
+            "unit": "COUPON",
+            "delta": -20
+          },
+          {
+            "event": "L01",
+            "account": "storage",
+            "unit": "COUPON",
+            "delta": 20
+          },
+          {
+            "event": "L02",
+            "account": "origin",
+            "unit": "PAPER",
+            "delta": -1000
+          },
+          {
+            "event": "L02",
+            "account": "storage",
+            "unit": "PAPER",
+            "delta": 1000
+          }
+        ],
+        "trade_attribution": [],
+        "strategy_responsibility": {
+          "SYNTHETIC_TEST_ALPHA:1": {
+            "budget": 100,
+            "budget_available": 100,
+            "capital_used": 0,
+            "cash_change": 0,
+            "fees": 0,
+            "holding": 0,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          },
+          "SYNTHETIC_TEST_ALPHA:2": {
+            "budget": 0,
+            "budget_available": 0,
+            "capital_used": 0,
+            "cash_change": 0,
+            "fees": 0,
+            "holding": 0,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          },
+          "SYNTHETIC_TEST_BETA:2": {
+            "budget": 100,
+            "budget_available": 100,
+            "capital_used": 0,
+            "cash_change": 0,
+            "fees": 0,
+            "holding": 0,
+            "reserved_cash": 0,
+            "reserved_units": 0
+          }
+        }
+      }
+    }
+  },
+  "processes": 90
+}

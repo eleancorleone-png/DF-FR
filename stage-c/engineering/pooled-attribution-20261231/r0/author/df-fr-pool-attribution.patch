@@ -1,0 +1,1225 @@
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/__main__.py b/stage-c/engineering/instrument-preflight-20261231/candidate/__main__.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/__main__.py
+@@ -0,0 +1,13 @@
++"""Stage C portable offline attribution entry point."""
++import sys
++
++
++if sys.flags.optimize:
++    raise SystemExit('Run without Python optimization to keep source pin checks active.')
++
++if sys.argv[1:] == ['selfcheck']:
++    from smoke import main
++    main()
++else:
++    from lifecycle import main
++    main()
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/attribution_oracle.py b/stage-c/engineering/instrument-preflight-20261231/candidate/attribution_oracle.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/attribution_oracle.py
+@@ -0,0 +1,117 @@
++"""Read-only exact recomputation for the synthetic cases in attribution_tests.
++
++Uses only the standard library, raw traces, persisted postings and literal
++strategy splits from the experiments. It does not import the implementation.
++"""
++from collections import Counter
++from contextlib import closing
++from decimal import Decimal
++import json
++import sqlite3
++
++
++def ticks(text, scale):
++    exact = Decimal(text) * scale
++    assert exact == exact.to_integral_value(), text
++    return int(exact)
++
++
++def recompute(path, state, expected):
++    uri = path.resolve().as_uri() + '?mode=ro'
++    with closing(sqlite3.connect(uri, uri=True)) as db:
++        assert db.execute('PRAGMA integrity_check').fetchall() == [('ok',)]
++        assert db.execute('PRAGMA foreign_key_check').fetchall() == []
++        stored = db.execute('SELECT source_id,payload,linked_event FROM source_facts ORDER BY seq').fetchall()
++        economic = db.execute('SELECT event_id,payload FROM events ORDER BY seq').fetchall()
++        postings = db.execute('''
++            SELECT p.event_id,p.mock_account,p.unit,p.delta
++            FROM postings p JOIN events e USING(event_id) ORDER BY e.seq,p.ordinal
++        ''').fetchall()
++        balances = {(a, u): v for a, u, v in db.execute('SELECT mock_account,unit,amount FROM balances')}
++        tables = {name for name, in db.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
++        assert tables == {'events', 'postings', 'balances', 'source_facts', 'authority_checkpoint'}
++
++    sources = [(sid, json.loads(payload), link) for sid, payload, link in stored]
++    assert [eid for eid, _ in economic[:2]] == ['L01', 'L02']
++    expected_rows = [
++        ('L01', 'origin', 'PAPER', -1000), ('L01', 'wallet', 'PAPER', 1000),
++        ('L01', 'origin', 'COUPON', -20), ('L01', 'storage', 'COUPON', 20),
++        ('L02', 'origin', 'PAPER', -1000), ('L02', 'storage', 'PAPER', 1000),
++    ]
++    expected_trades = iter(expected)
++    holdings, cash_moves, fees = Counter(), Counter(), Counter()
++    seen_trades = set()
++    trade_rows = []
++    for index, (source_id, body, event_id) in enumerate(sources):
++        if not event_id:
++            continue
++        assert body['kind'] == 'report'
++        report = body['data']
++        trace = sources[index + 1][1]
++        assert trace['kind'] == 'raw_trace' and trace['data']['normalized'] == report
++        raw = trace['data']['raw']['event']
++        assert raw['x'] == 'TRADE' and raw['N'] == 'SYNQUOTE' and raw['t'] not in seen_trades
++        seen_trades.add(raw['t'])
++        quantity, principal, fee = ticks(raw['l'], 1000), ticks(raw['Y'], 100), ticks(raw['n'], 100)
++        price = Decimal(raw['L'])
++        assert (price * Decimal(raw['l']) * 100) == principal
++        side = raw['S']
++        signed = quantity if side == 'BUY' else -quantity
++        movement = -principal if side == 'BUY' else principal
++        expected_rows.extend([
++            (event_id, 'storage', 'COUPON', -signed), (event_id, 'wallet', 'COUPON', signed),
++            (event_id, 'wallet', 'PAPER', movement - fee), (event_id, 'storage', 'PAPER', -movement),
++        ])
++        if fee:
++            expected_rows.append((event_id, 'fee-sink', 'PAPER', fee))
++
++        want_side, want_splits = next(expected_trades)
++        assert side == want_side and sum(q for _, q, _ in want_splits) == quantity
++        assert sum(f for _, _, f in want_splits) == fee
++        allocations = []
++        for key, q, f in want_splits:
++            value = int(price * Decimal(q) / 10)
++            change = (-value if side == 'BUY' else value) - f
++            holdings[key] += q if side == 'BUY' else -q
++            cash_moves[key] += change
++            fees[key] += f
++            allocations.append(dict(owner=key, quantity=q, quote=value, fee=f, cash_change=change))
++        trade_rows.append(dict(
++            source_id=source_id, economic_event=event_id, trade_id=f"T{raw['t']}",
++            report_id=f"E{raw['I']}", order_id=f"O{raw['i']}", side=side,
++            intent_id=report['intent_id'], allocations=allocations,
++        ))
++    assert next(expected_trades, None) is None
++    assert [eid for eid, _ in economic[2:]] == [row['economic_event'] for row in trade_rows]
++    assert postings == expected_rows
++    assert state['pool']['fills'] == trade_rows
++    for eid, payload in economic:
++        posted = []
++        for row in json.loads(payload)['postings']:
++            scale = {'PAPER': 100, 'COUPON': 1000, 'STAMP': 10000}[row['unit']]
++            sign = 1 if row['side'] == 'credit' else -1
++            posted.append((eid, row['account'], row['unit'], sign * ticks(row['amount'], scale)))
++        assert posted == [row for row in postings if row[0] == eid]
++        by_unit = Counter()
++        for _, _, unit, amount in posted:
++            by_unit[unit] += amount
++        assert all(amount == 0 for amount in by_unit.values())
++
++    ledger = Counter()
++    for _, account, unit, amount in expected_rows:
++        ledger[account, unit] += amount
++    assert all(ledger[k] == balances[k] for k in set(ledger) | set(balances))
++    assert 1000 + sum(cash_moves.values()) == state['cash'] == ledger['wallet', 'PAPER']
++    assert sum(holdings.values()) == state['holding'] == ledger['wallet', 'COUPON']
++    assert sum(fees.values()) == state['fees'] == ledger['fee-sink', 'PAPER']
++    for owner, bucket in state['pool']['responsibility'].items():
++        assert (bucket['holding'], bucket['cash_change'], bucket['fees']) == (
++            holdings[owner], cash_moves[owner], fees[owner],
++        )
++
++    return dict(
++        source_facts=len(sources), ledger_events=len(economic), posting_count=len(postings),
++        account=dict(cash=state['cash'], holding=state['holding'], fees=state['fees']),
++        postings=[dict(event=e, account=a, unit=u, delta=d) for e, a, u, d in expected_rows],
++        trade_attribution=trade_rows, strategy_responsibility=state['pool']['responsibility'],
++    )
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/attribution_tests.py b/stage-c/engineering/instrument-preflight-20261231/candidate/attribution_tests.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/attribution_tests.py
+@@ -0,0 +1,280 @@
++"""Run the isolated portfolio cases through the installed or source CLI."""
++import argparse
++from copy import deepcopy
++from hashlib import sha256
++import json
++from pathlib import Path
++import sqlite3
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++
++from attribution_oracle import recompute
++from fixtures import execution_report, preflight_request
++from lifecycle import (
++    ACTIVATION, ALPHA_NEXT, POOL_ACTIVATION, PORTFOLIO_GRANTS, Q, Q2, revoke_payload, sha,
++)
++from pool_attribution import ALPHA_V1 as A1, ALPHA_V2 as A2, BETA_V2 as B2, owner
++
++SOURCE = Path(__file__).resolve().parent
++
++
++def signal(qualification, tick, quantity):
++    key = owner(qualification)
++    return {
++        'schema': 'synthetic-strategy-target-boundary/v1', 'mode': 'OFFLINE_MOCK_ONLY',
++        'activation_sha': sha(POOL_ACTIVATION), 'control_revision': 1,
++        'grant': PORTFOLIO_GRANTS[key],
++        'target': {
++            'scope': 'SYNTHETIC_TARGET_ONLY', 'strategy': qualification['strategy'],
++            'version': qualification['version'], 'account': qualification['account'],
++            'source': qualification['source'], 'qualification_sha': sha(qualification),
++            'tick': tick, 'target_ticks': quantity,
++        },
++    }
++
++
++def target(tick, revision, alpha, beta, *, upgraded=False, retire=None):
++    return dict(tick=tick, config_revision=revision, retiring_targets={} if retire is None else {A1: retire},
++                targets=[signal(ALPHA_NEXT if upgraded else Q, tick, alpha), signal(Q2, tick, beta)])
++
++
++def config(revision, version, a1, a2, b2):
++    return dict(revision=revision, alpha_version=version, budgets={A1: a1, A2: a2, B2: b2},
++                activation_sha=sha(POOL_ACTIVATION), control_revision=1)
++
++
++def snapshot(base, quote, locked_quote='0', locked_base='0'):
++    return {
++        'uid': 777, 'accountType': 'SPOT', 'permissions': ['SPOT'],
++        'canTrade': False, 'canDeposit': False, 'canWithdraw': False, 'updateTime': 105,
++        'balances': [{'asset': 'SYNBASE', 'free': base, 'locked': locked_base},
++                     {'asset': 'SYNQUOTE', 'free': quote, 'locked': locked_quote}],
++    }
++
++
++class Case:
++    def __init__(self, parent, name, entry):
++        self.root = parent / ('case-' + name)
++        self.entry = entry
++        self.steps = []
++        self.checkpoints = {}
++        self.call('init')
++
++    def call(self, action, payload=None, *, code=0, fault='none'):
++        command = [sys.executable, '-B', str(self.entry), str(self.root), action, '--fault', fault]
++        if payload is not None:
++            command.extend(['--json', json.dumps(payload)])
++        run = subprocess.run(command, capture_output=True, text=True, timeout=20)
++        assert run.returncode == code, (self.root.name, action, code, run.returncode, run.stdout, run.stderr)
++        self.steps.append(dict(action=action, fault=fault, exit=run.returncode))
++        return json.loads(run.stdout) if run.stdout else None
++
++    def db_hash(self):
++        return sha256((self.root / 'mock.sqlite').read_bytes()).hexdigest()
++
++    def unchanged(self, action, payload, *, code=2, fault='none'):
++        before = self.db_hash()
++        self.call(action, payload, code=code, fault=fault)
++        assert self.db_hash() == before, ('mutated', action, fault)
++
++    def checkpoint(self, name, state, account, positions, buy_holds=(0, 0, 0), sell_holds=(0, 0, 0)):
++        assert tuple(state[k] for k in ('cash', 'holding', 'fees', 'reserved_cash', 'reserved_units')) == account
++        buckets = state['pool']['responsibility']
++        for key, holding, cash, units in zip((A1, A2, B2), positions, buy_holds, sell_holds):
++            row = buckets[key]
++            assert (row['holding'], row['reserved_cash'], row['reserved_units']) == (holding, cash, units)
++        assert sum(buy_holds) == account[3] and sum(sell_holds) == account[4]
++        pool = state['pool']
++        exposure = (account[1] + (state['remaining'] if account[3] else 0)) * 25
++        assert pool['exposure_including_pending_buys'] == exposure <= 150
++        assert (pool['unallocated_budget'] + sum(b['budget_available'] for b in buckets.values())
++                == pool['nominal_cash_after_reserve'] == account[0] - account[3])
++        assert state['real_orders'] == state['external_dispatches'] == 0
++        assert state['actual_qualification'] == 'NOT_RUN' and state['real_execution_authorized'] is False
++        self.checkpoints[name] = dict(
++            cash=account[0], holding=account[1], fees=account[2], reserved_cash=account[3],
++            reserved_units=account[4], exposure=exposure, ledger_events=state['ledger_events'],
++            admission=pool['admission'], owners=buckets,
++        )
++
++    def submit(self, state):
++        binding = dict(intent_id=state['portfolio_intent']['intent_id'])
++        self.call('instrument_preflight', preflight_request(state, binding))
++        descriptor = self.call('prepare', binding)
++        assert descriptor['dispatch_allowed'] is False
++        self.call('send', binding)
++        self.call('recover_provider', binding)
++        return binding
++
++    def result(self, state, expected):
++        readback = recompute(self.root / 'mock.sqlite', state, expected)
++        return dict(processes=self.steps, checkpoints=self.checkpoints, independent_readback=readback)
++
++
++def switch_and_exit(parent, entry):
++    c = Case(parent, 'switch-and-exit', entry)
++    c.unchanged('pool_config', config(1, 1, 120, 0, 90))
++    c.call('activate', POOL_ACTIVATION)
++    c.unchanged('activate', ACTIVATION)
++    c.unchanged('target', signal(Q, 1, 3))
++    c.unchanged('portfolio_target', target(1, 1, 3, 2))
++    c.unchanged('pool_config', config(1, 1, 911, 0, 90))
++    first = config(1, 1, 120, 0, 90)
++    c.unchanged('pool_config', first, code=72, fault='precommit')
++    c.call('pool_config', first)
++    c.unchanged('pool_config', first, code=0)
++    c.unchanged('pool_config', config(1, 1, 121, 0, 90))
++    c.unchanged('portfolio_target', target(1, 1, 4, 3))  # individually within quota; jointly 175 > 150
++    c.unchanged('portfolio_target', target(1, 1, 5, 0))  # shared risk passes; strategy 130 > 120
++    unbound = target(1, 1, 3, 2)
++    unbound['targets'][0]['target']['version'] = 99
++    c.unchanged('portfolio_target', unbound)
++    fake_grant = target(1, 1, 3, 2)
++    fake_grant['targets'][0]['grant'] = {'status': 'ESA'}
++    c.unchanged('portfolio_target', fake_grant)
++
++    opening = target(1, 1, 3, 2)
++    c.unchanged('portfolio_target', opening, code=72, fault='precommit')
++    s = c.call('portfolio_target', opening)
++    assert s['portfolio_intent']['delta'] == 5
++    assert s['portfolio_intent']['slices'] == [{'owner': A1, 'quantity': 3}, {'owner': B2, 'quantity': 2}]
++    c.checkpoint('one_order_reserves_both', s, (1000, 0, 0, 130, 0), (0, 0, 0), (78, 0, 52))
++    rotate = config(2, 2, 77, 90, 80)
++    c.unchanged('pool_config', config(2, 2, 78, 90, 80))  # original order has not been attempted
++    order = c.submit(s)
++    iid = order['intent_id']
++    first_fill = execution_report(iid, 41, 'BUY', 5, 'TRADE', 'PARTIALLY_FILLED', 2, 2, 1, 41)
++    c.unchanged('ingress', first_fill, code=72, fault='precommit')
++    c.call('ingress', first_fill, code=71, fault='postcommit')
++    s = c.call('recover')
++    c.checkpoint('partial_recovered', s, (949, 2, 1, 78, 0), (2, 0, 0), (26, 0, 52))
++    c.unchanged('ingress', first_fill, code=0)
++    alias = deepcopy(first_fill)
++    alias['event']['I'] = 42
++    assert c.call('ingress', alias) == s
++    c.unchanged('pool_config', config(2, 2, 76, 90, 80))  # old cost and reserve need 77
++    c.call('pool_config', rotate, code=71, fault='postcommit')
++    s = c.call('recover')
++    assert s['pool']['config'] == rotate
++    c.checkpoint('switch_preserves_open_responsibility', s, (949, 2, 1, 78, 0), (2, 0, 0), (26, 0, 52))
++    c.unchanged('pool_config', rotate, code=0)
++    c.unchanged('portfolio_target', target(2, 2, 1, 1, upgraded=True))
++
++    c.call('cancel_request', order)
++    c.call('cancel_send', order)
++    pending = c.call('recover_cancel', order)
++    assert pending['uncertain'] and pending['reserved_cash'] == 78
++    late = execution_report(iid, 43, 'BUY', 5, 'TRADE', 'PARTIALLY_FILLED', 2, 4, 1, 43)
++    s = c.call('ingress', late)
++    assert s['cancel_pending'] and s['uncertain']
++    c.checkpoint('late_fill_belongs_to_original_versions', s, (898, 4, 2, 26, 0), (3, 0, 1), (0, 0, 26))
++    final_cancel = execution_report(iid, 44, 'BUY', 5, 'CANCELED', 'CANCELED', cum=4)
++    s = c.call('ingress', final_cancel)
++    c.checkpoint('cancel_releases_only_unused_slice', s, (898, 4, 2, 0, 0), (3, 0, 1))
++    c.unchanged('portfolio_target', target(2, 1, 1, 1, upgraded=True, retire=2))
++    c.unchanged('portfolio_target', target(2, 2, 1, 1, retire=2))
++    c.unchanged('portfolio_target', target(2, 2, 1, 1, upgraded=True, retire=4))
++    c.unchanged('ingress', execution_report('f' * 64, 45, 'BUY', 5, 'TRADE', 'FILLED', 5, 5, 1, 45))
++    assert c.call('account_snapshot', snapshot('0.004', '8.98'))['snapshot'] == 'MATCHED_SYNTHETIC_ONLY'
++
++    zero = target(2, 2, 1, 1, upgraded=True, retire=2)
++    s = c.call('portfolio_target', zero)
++    assert s['portfolio_intent']['delta'] == 0 and s['portfolio_intent']['slices'] == []
++    assert s['ledger_events'] == 4 and s['local_send_attempt_count'] == 1
++    c.checkpoint('offsetting_virtual_targets_make_no_order', s, (898, 4, 2, 0, 0), (3, 0, 1))
++    c.unchanged('portfolio_target', zero, code=0)
++    c.unchanged('portfolio_target', target(2, 2, 2, 1, upgraded=True, retire=1))
++    c.unchanged('send', dict(intent_id=s['portfolio_intent']['intent_id']))
++    s = c.call('portfolio_target', target(3, 2, 1, 1, upgraded=True, retire=0))
++    assert s['portfolio_intent']['delta'] == -2
++    c.checkpoint('only_old_units_reserved_for_exit', s, (898, 4, 2, 0, 2), (3, 0, 1), sell_holds=(2, 0, 0))
++    o = c.submit(s)
++    s = c.call('ingress', execution_report(o['intent_id'], 46, 'SELL', 2, 'TRADE', 'FILLED', 2, 2, 1, 46, 103))
++    c.checkpoint('old_version_partly_exited', s, (947, 2, 3, 0, 0), (1, 0, 1))
++
++    s = c.call('portfolio_target', target(4, 2, 3, 1, upgraded=True, retire=0))
++    assert s['portfolio_intent']['delta'] == 2
++    c.checkpoint('residual_buy_only_for_new_version', s, (947, 2, 3, 52, 0), (1, 0, 1), (0, 52, 0))
++    o = c.submit(s)
++    s = c.call('ingress', execution_report(o['intent_id'], 47, 'BUY', 2, 'TRADE', 'FILLED', 2, 2, 2, 47, 104))
++    c.checkpoint('new_version_fills_without_relabel', s, (895, 4, 5, 0, 0), (1, 2, 1))
++    s = c.call('portfolio_target', target(5, 2, 2, 1, upgraded=True, retire=0))
++    o = c.submit(s)
++    s = c.call('ingress', execution_report(o['intent_id'], 48, 'SELL', 1, 'TRADE', 'FILLED', 1, 1, 1, 48, 105))
++    c.unchanged('pool_config', config(3, 2, 3, 120, 120))  # old fees still consume four ticks
++    s = c.call('pool_config', config(3, 2, 4, 120, 120))
++    c.checkpoint('old_version_flat_with_fee_history', s, (919, 3, 6, 0, 0), (0, 2, 1))
++    assert s['ledger_events'] == 7 and s['local_send_attempt_count'] == 4
++    assert c.call('account_snapshot', snapshot('0.003', '9.19'))['snapshot'] == 'MATCHED_SYNTHETIC_ONLY'
++    return c.result(s, [
++        ('BUY', [(A1, 2, 1)]), ('BUY', [(A1, 1, 1), (B2, 1, 0)]),
++        ('SELL', [(A1, 2, 1)]), ('BUY', [(A2, 2, 2)]), ('SELL', [(A1, 1, 1)]),
++    ])
++
++
++def unequal_fee_and_control(parent, entry):
++    c = Case(parent, 'unequal-fee-and-control', entry)
++    c.call('activate', POOL_ACTIVATION)
++    c.call('pool_config', config(1, 1, 700, 0, 300))
++    s = c.call('portfolio_target', target(1, 1, 1, 3))
++    o = c.submit(s)
++    iid = o['intent_id']
++    fill = execution_report(iid, 61, 'BUY', 4, 'TRADE', 'PARTIALLY_FILLED', 3, 3, 1, 61)
++    s = c.call('ingress', fill)
++    c.checkpoint('unequal_proportions_get_one_exact_fee_tick', s, (924, 3, 1, 26, 0), (1, 0, 2), (0, 0, 26))
++    assert c.call('account_snapshot', snapshot('0.003', '8.98', '0.26'))['snapshot'] == 'MATCHED_SYNTHETIC_ONLY'
++    c.call('pause')
++    c.call('revoke', revoke_payload(2, pool=True))
++    c.unchanged('pool_config', config(2, 2, 700, 50, 250))
++    c.unchanged('portfolio_target', target(2, 1, 2, 4))
++    c.unchanged('ingress', execution_report(iid, 62, 'BUY', 4, 'TRADE', 'FILLED', 1, 4, 1, 62, 999))
++    s = c.call('ingress', execution_report(iid, 62, 'BUY', 4, 'TRADE', 'FILLED', 1, 4, 1, 62))
++    assert s['revoked'] and s['paused'] and s['pool']['admission'] == 'HOLD'
++    c.checkpoint('revoked_late_fill_remains_attributable', s, (898, 4, 2, 0, 0), (1, 0, 3))
++    assert c.call('account_snapshot', snapshot('0.004', '8.98'))['snapshot'] == 'MATCHED_SYNTHETIC_ONLY'
++    assert s['ledger_events'] == 4 and s['local_send_attempt_count'] == 1
++    return c.result(s, [('BUY', [(A1, 1, 0), (B2, 2, 1)]), ('BUY', [(B2, 1, 1)])])
++
++
++def shared_balance_hold(parent, entry):
++    c = Case(parent, 'shared-balance-hold', entry)
++    c.call('activate', POOL_ACTIVATION)
++    c.call('pool_config', config(1, 1, 100, 0, 100))
++    s = c.call('account_snapshot', snapshot('0', '9.99'))
++    assert s['snapshot'] == 'MISMATCH_HOLD_NO_POSTING' and s['pool']['admission'] == 'HOLD'
++    c.unchanged('portfolio_target', target(1, 1, 1, 1))
++    s = c.call('account_snapshot', snapshot('0', '10.00'))
++    assert s['snapshot'] == 'MATCHED_SYNTHETIC_ONLY' and s['status'] == 'HOLD_CONTRADICTORY_SOURCE'
++    c.checkpoint('account_hold_retains_read_only_diagnostics', s, (1000, 0, 0, 0, 0), (0, 0, 0))
++    assert s['ledger_events'] == 2 and s['local_send_attempt_count'] == 0
++    return c.result(s, [])
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--entry', type=Path, default=SOURCE)
++    parser.add_argument('--output', type=Path)
++    args = parser.parse_args()
++    assert not sys.flags.optimize, 'Run without Python optimization'
++    with TemporaryDirectory(prefix='df-fr-attribution-', dir=Path.cwd()) as directory:
++        parent = Path(directory)
++        entry = args.entry.resolve()
++        results = dict(
++            switch_and_exit=switch_and_exit(parent, entry),
++            unequal_fee_and_control=unequal_fee_and_control(parent, entry),
++            shared_balance_hold=shared_balance_hold(parent, entry),
++        )
++    receipt = dict(status='PASS_SCOPED_SYNTHETIC_POOL_ATTRIBUTION', python=sys.version.split()[0],
++                   sqlite=sqlite3.sqlite_version, real_orders=0, external_dispatches=0,
++                   actual_qualification='NOT_RUN', scenarios=results,
++                   processes=sum(len(case['processes']) for case in results.values()))
++    if args.output:
++        with args.output.open('x', encoding='utf-8', newline='\n') as handle:
++            json.dump(receipt, handle, indent=2)
++            handle.write('\n')
++    print(json.dumps({k: v for k, v in receipt.items() if k != 'scenarios'}))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/build_portable.py b/stage-c/engineering/instrument-preflight-20261231/candidate/build_portable.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/build_portable.py
+@@ -0,0 +1,34 @@
++"""Build the dependency-free, extract-to-install attribution candidate."""
++import argparse
++from pathlib import Path
++from zipfile import ZIP_STORED, ZipFile, ZipInfo
++
++
++MODULES = (
++    '__main__.py', 'smoke.py', 'fixtures.py', 'local_storage.py',
++    'lifecycle.py', 'catalog_source.py', 'instrument_preflight.py',
++    'provider_port.py', 'spot_offline.py', 'receipts.py', 'pool_attribution.py',
++    'df_fr_c/__init__.py', 'df_fr_c/mock_contract.py',
++    'df_fr_c/ledger_mock.py', 'df_fr_c/ledger_oracle.py',
++)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('archive', type=Path)
++    args = parser.parse_args()
++    source = Path(__file__).resolve().parent
++    # Git may materialize Python source as CRLF on Windows. The upstream
++    # parser pins refer to LF source, as do the distribution hashes.
++    payload = {name: (source / name).read_bytes().replace(b'\r\n', b'\n')
++               for name in MODULES}
++    with ZipFile(args.archive, 'x', compression=ZIP_STORED) as archive:
++        for name, data in sorted(payload.items()):
++            entry = ZipInfo(name)
++            entry.create_system = 3
++            entry.external_attr = 0o100644 << 16
++            archive.writestr(entry, data)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py b/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py
+--- a/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py
+@@ -4,29 +4,21 @@
+ import spot_offline as S
+ import instrument_preflight as PF
+ import copy
++from fixtures import target_request, execution_report, preflight_request
+ R=Path(__file__).resolve().parent
+ def call(c,a,o=None,code=0,fault='none'):
+-    cmd=[sys.executable,'-B',str(R/'lifecycle.py'),str(c),a,'--fault',fault]
++    cmd=[sys.executable,'-B',str(R),str(c),a,'--fault',fault]
+     if o is not None:cmd+=['--json',json.dumps(o)]
+     p=subprocess.run(cmd,capture_output=True,text=True,cwd=R);assert p.returncode==code,(p.returncode,p.stdout,p.stderr)
+     return json.loads(p.stdout) if p.stdout else None
+-def t(n,q,v):
+-    target={'scope':'SYNTHETIC_TARGET_ONLY','strategy':q['strategy'],'version':q['version'],'account':q['account'],'source':q['source'],'qualification_sha':sha(q),'tick':n,'target_ticks':v}
+-    return {'schema':'synthetic-strategy-target-boundary/v1','mode':'OFFLINE_MOCK_ONLY','target':target,'grant':GRANTS[q['strategy']],'control_revision':1,'activation_sha':sha(ACTIVATION)}
+-def raw(i,n,side,qty,execution,status,last=0,cum=0,fee=0,trade=-1,order=101):
+-    c='SYN'+i[:32];cx=execution=='CANCELED';dec=S.decimal
+-    return {'subscriptionId':S.SUB,'event':{'e':'executionReport','E':102,'s':S.SYMBOL,'c':'CXL'+i[:32] if cx else c,'S':side,'o':'LIMIT','f':'GTC','q':dec(qty,3),'p':'250.00','P':'0','F':'0','g':-1,'C':c if cx else '', 'x':execution,'X':status,'r':'NONE','i':order,'l':dec(last,3),'z':dec(cum,3),'L':'250.00' if last else '0','n':dec(fee,2),'N':S.QUOTE if execution=='TRADE' else None,'T':101,'t':trade,'I':n,'w':False,'m':False,'M':False,'O':100,'Z':dec(cum*25,2),'Y':dec(last*25,2),'Q':'0','V':'NONE'}}
++t = target_request
++raw = execution_report
+ def count(c):
+     with sqlite3.connect((c/'mock.sqlite').as_uri()+'?mode=ro',uri=True) as db:return db.execute('SELECT COUNT(*) FROM source_facts').fetchone()[0]
+ def start(name,v=3):
+     c=R/('case-'+name);call(c,'init');call(c,'activate',ACTIVATION);i=call(c,'target',t(1,Q,v))['intent_id'];return c,i,{'intent_id':i}
+ def request(c,o):
+-    s=call(c,'inspect');tick=s['decisions']
+-    row={'symbol':S.SYMBOL,'status':'TRADING','baseAsset':S.BASE,'quoteAsset':S.QUOTE,'baseAssetPrecision':3,'quoteAssetPrecision':2,'baseCommissionPrecision':3,'quoteCommissionPrecision':2,'orderTypes':['LIMIT'],'isSpotTradingAllowed':True,'isMarginTradingAllowed':False,'permissions':['SPOT'],'defaultSelfTradePreventionMode':'NONE','allowedSelfTradePreventionModes':['NONE'],'filters':[{'filterType':'PRICE_FILTER','minPrice':'0.01','maxPrice':'1000.00','tickSize':'0.01'},{'filterType':'LOT_SIZE','minQty':'0.001','maxQty':'1.000','stepSize':'0.001'},{'filterType':'MIN_NOTIONAL','minNotional':'0.25','applyToMarket':True,'avgPriceMins':0}]}
+-    e={'timezone':'UTC','serverTime':100+tick,'rateLimits':[],'exchangeFilters':[],'symbols':[row]}
+-    a={'uid':S.UID,'accountType':'SPOT','permissions':['SPOT'],'canTrade':True,'canDeposit':False,'canWithdraw':False,'updateTime':100+tick,'balances':[{'asset':S.BASE,'free':S.decimal(s['holding'],3),'locked':'0'},{'asset':S.QUOTE,'free':S.decimal(s['cash'],2),'locked':'0'}]}
+-    f=copy.deepcopy(PF.FEE)
+-    return {'intent_id':o['intent_id'],'window':{'scope':'SYNTHETIC_PREFLIGHT_LOGICAL_ONLY','source':'SYNTHETIC_TEST_SOURCE','known_tick':tick,'valid_until_tick':9},'exchange_info':e,'account':a,'fee_policy':f,'source_hashes':{'exchange_info':sha(e),'account':sha(a),'fee_policy':sha(f)}}
++    return preflight_request(call(c,'inspect'),o)
+ def rehash(r):
+     r['source_hashes']={k:sha(r[k]) for k in ('exchange_info','account','fee_policy')}
+     return r
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/ledger_mock.py b/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/ledger_mock.py
+--- a/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/ledger_mock.py
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/ledger_mock.py
+@@ -8,7 +8,7 @@
+ import os
+ import re
+ import sqlite3
+-from .mock_contract import (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP,LEDGER_SCOPE,VERSION,MAX_INT,ContractError,need,unit,
++from .mock_contract import (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP,POOL_APP,LEDGER_SCOPE,VERSION,MAX_INT,ContractError,need,unit,
+                            event_row,event_disposition,audit_prefix,transaction,check_integrity)
+ from .ledger_oracle import POSTINGS,BALANCES,REVERSE_LINKS
+ 
+@@ -111,7 +111,7 @@
+ def init(path):return _init_storage(path,LEDGER_APP)
+ 
+ def _init_storage(path,app):
+-    need(app in (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP),'FIXED_LEDGER_IDENTITY_REQUIRED')
++    need(app in (LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP,POOL_APP),'FIXED_LEDGER_IDENTITY_REQUIRED')
+     fd=os.open(Path(path),os.O_CREAT|os.O_EXCL|os.O_RDWR,0o600);os.close(fd)
+     db=sqlite3.connect(path,isolation_level=None)
+     try:
+@@ -126,7 +126,7 @@
+              PRIMARY KEY(event_id,ordinal));
+            CREATE TABLE balances(mock_account TEXT,unit TEXT,amount INTEGER NOT NULL CHECK(typeof(amount)='integer'),
+              PRIMARY KEY(mock_account,unit));""")
+-        if app in (BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP):
++        if app in (BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP,POOL_APP):
+             db.execute('''CREATE TABLE source_facts(seq INTEGER PRIMARY KEY,source_id TEXT UNIQUE NOT NULL,
+              payload TEXT NOT NULL,payload_sha256 TEXT NOT NULL,receipt TEXT NOT NULL,
+              linked_event TEXT UNIQUE REFERENCES events(event_id))''')
+@@ -139,7 +139,7 @@
+ def _audit(db,profile=DEFAULT_PROFILE):
+     app=db.execute("PRAGMA application_id").fetchone()[0]
+     need((profile is DEFAULT_PROFILE and app in (LEDGER_APP,BOUND_LEDGER_APP)) or
+-         (profile.app==app and app in (EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP)),'FIXED_LEDGER_PROFILE_IDENTITY_REQUIRED')
++         (profile.app==app and app in (EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP,POOL_APP)),'FIXED_LEDGER_PROFILE_IDENTITY_REQUIRED')
+     rows=db.execute('SELECT seq,event_id,payload,payload_sha256,receipt FROM events ORDER BY seq').fetchall()
+     n=audit_prefix(rows,profile.expected())
+     need(db.execute('SELECT reverse_of FROM events ORDER BY seq').fetchall()==[(v,) for v in profile.reverse_links[:n]],
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/mock_contract.py b/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/mock_contract.py
+--- a/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/mock_contract.py
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/df_fr_c/mock_contract.py
+@@ -22,6 +22,8 @@
+ UNKNOWN_EFFECT_APP=0x44464355
+ DYNAMIC_APP=0x44464359
+ DYNAMIC_SCOPE="STAGE_C_ARTIFICIAL_INSTRUMENT_PREFLIGHT_ONLY"
++POOL_APP=0x4446435A
++POOL_SCOPE="STAGE_C_ARTIFICIAL_POOL_ATTRIBUTION_ONLY"
+ VERSION=1
+ NORMAL_SCOPE="STAGE_C_ISOLATED_FIXED_MOCK_NO_FUNDS"
+ UNKNOWN_SCOPE="STAGE_C_FIXED_UNKNOWN_MOCK_NOT_EXTERNAL_EXECUTION"
+@@ -30,7 +32,7 @@
+ BOUND_LEDGER_SCOPE="STAGE_C_FIXED_ARTIFICIAL_LEDGER_SOURCE_BINDING"
+ EFFECT_LEDGER_SCOPE="STAGE_C_FIXED_ARTIFICIAL_EXECUTION_EFFECT_PROFILE_ONLY"
+ UNKNOWN_EFFECT_SCOPE="STAGE_C_FIXED_ARTIFICIAL_UNKNOWN_EXACT_EFFECT_ONLY"
+-SCOPES={NORMAL_APP:NORMAL_SCOPE,UNKNOWN_APP:UNKNOWN_SCOPE,MARKER_APP:MARKER_SCOPE,LEDGER_APP:LEDGER_SCOPE,BOUND_LEDGER_APP:BOUND_LEDGER_SCOPE,EFFECT_LEDGER_APP:EFFECT_LEDGER_SCOPE,UNKNOWN_EFFECT_APP:UNKNOWN_EFFECT_SCOPE,DYNAMIC_APP:DYNAMIC_SCOPE}
++SCOPES={NORMAL_APP:NORMAL_SCOPE,UNKNOWN_APP:UNKNOWN_SCOPE,MARKER_APP:MARKER_SCOPE,LEDGER_APP:LEDGER_SCOPE,BOUND_LEDGER_APP:BOUND_LEDGER_SCOPE,EFFECT_LEDGER_APP:EFFECT_LEDGER_SCOPE,UNKNOWN_EFFECT_APP:UNKNOWN_EFFECT_SCOPE,DYNAMIC_APP:DYNAMIC_SCOPE,POOL_APP:POOL_SCOPE}
+ # All existing numbers are artificial bookkeeping coupon values, not market rules.
+ INITIAL=1000
+ FIXED_PRICE=25
+@@ -101,7 +103,7 @@
+     """Common local transaction/reconcile boundary; archived identities never writable."""
+     need(type(app) is int and app in SCOPES,"MOCK_SCOPE_NOT_SUPPORTED")
+     need(mode in ("ro","rw"),"MOCK_MODE_NOT_SUPPORTED")
+-    need(mode=="ro" or app in (MARKER_APP,LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP),"ARCHIVED_MOCK_WRITE_REFUSED")
++    need(mode=="ro" or app in (MARKER_APP,LEDGER_APP,BOUND_LEDGER_APP,EFFECT_LEDGER_APP,UNKNOWN_EFFECT_APP,DYNAMIC_APP,POOL_APP),"ARCHIVED_MOCK_WRITE_REFUSED")
+     try:
+         db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode="+mode,uri=True,isolation_level=None,timeout=5)
+     except sqlite3.Error:
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/fixtures.py b/stage-c/engineering/instrument-preflight-20261231/candidate/fixtures.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/fixtures.py
+@@ -0,0 +1,21 @@
++"""Existing APP59 synthetic inputs shared by controls and the installed smoke test."""
++import copy
++
++from lifecycle import ACTIVATION, GRANTS, sha
++import instrument_preflight as PF
++import spot_offline as S
++
++def target_request(n,q,v):
++    target={'scope':'SYNTHETIC_TARGET_ONLY','strategy':q['strategy'],'version':q['version'],'account':q['account'],'source':q['source'],'qualification_sha':sha(q),'tick':n,'target_ticks':v}
++    return {'schema':'synthetic-strategy-target-boundary/v1','mode':'OFFLINE_MOCK_ONLY','target':target,'grant':GRANTS[q['strategy']],'control_revision':1,'activation_sha':sha(ACTIVATION)}
++def execution_report(i,n,side,qty,execution,status,last=0,cum=0,fee=0,trade=-1,order=101):
++    c='SYN'+i[:32];cx=execution=='CANCELED';dec=S.decimal
++    return {'subscriptionId':S.SUB,'event':{'e':'executionReport','E':102,'s':S.SYMBOL,'c':'CXL'+i[:32] if cx else c,'S':side,'o':'LIMIT','f':'GTC','q':dec(qty,3),'p':'250.00','P':'0','F':'0','g':-1,'C':c if cx else '', 'x':execution,'X':status,'r':'NONE','i':order,'l':dec(last,3),'z':dec(cum,3),'L':'250.00' if last else '0','n':dec(fee,2),'N':S.QUOTE if execution=='TRADE' else None,'T':101,'t':trade,'I':n,'w':False,'m':False,'M':False,'O':100,'Z':dec(cum*25,2),'Y':dec(last*25,2),'Q':'0','V':'NONE'}}
++
++def preflight_request(s, o):
++    tick = s['decisions']
++    row={'symbol':S.SYMBOL,'status':'TRADING','baseAsset':S.BASE,'quoteAsset':S.QUOTE,'baseAssetPrecision':3,'quoteAssetPrecision':2,'baseCommissionPrecision':3,'quoteCommissionPrecision':2,'orderTypes':['LIMIT'],'isSpotTradingAllowed':True,'isMarginTradingAllowed':False,'permissions':['SPOT'],'defaultSelfTradePreventionMode':'NONE','allowedSelfTradePreventionModes':['NONE'],'filters':[{'filterType':'PRICE_FILTER','minPrice':'0.01','maxPrice':'1000.00','tickSize':'0.01'},{'filterType':'LOT_SIZE','minQty':'0.001','maxQty':'1.000','stepSize':'0.001'},{'filterType':'MIN_NOTIONAL','minNotional':'0.25','applyToMarket':True,'avgPriceMins':0}]}
++    e={'timezone':'UTC','serverTime':100+tick,'rateLimits':[],'exchangeFilters':[],'symbols':[row]}
++    a={'uid':S.UID,'accountType':'SPOT','permissions':['SPOT'],'canTrade':True,'canDeposit':False,'canWithdraw':False,'updateTime':100+tick,'balances':[{'asset':S.BASE,'free':S.decimal(s['holding'],3),'locked':'0'},{'asset':S.QUOTE,'free':S.decimal(s['cash'],2),'locked':'0'}]}
++    f=copy.deepcopy(PF.FEE)
++    return {'intent_id':o['intent_id'],'window':{'scope':'SYNTHETIC_PREFLIGHT_LOGICAL_ONLY','source':'SYNTHETIC_TEST_SOURCE','known_tick':tick,'valid_until_tick':9},'exchange_info':e,'account':a,'fee_policy':f,'source_hashes':{'exchange_info':sha(e),'account':sha(a),'fee_policy':sha(f)}}
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py b/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py
+--- a/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py
+@@ -1,34 +1,44 @@
+ """Local synthetic target/receipt adapter; *no matcher*, no external dispatch.
+ Reuses exact integer/Decimal Stage C ledger; synthetic qualification is never ESA.
+ """
+-import argparse, fcntl, json, os, sys, re
++import argparse, json, os, sys, re
+ import spot_offline as spot
+ import provider_port as provider
+ import instrument_preflight as preflight
++from pool_attribution import PoolAttribution, owner
+ from pathlib import Path
+ from df_fr_c import ledger_mock as L
+-from df_fr_c.mock_contract import DYNAMIC_APP as APP,DYNAMIC_SCOPE as SCOPE,canonical,sha,need,unit,transaction,risk_decision,coupon_cost,ContractError
+-ROOT=Path(__file__).resolve().parent
++from df_fr_c.mock_contract import POOL_APP as APP,POOL_SCOPE as SCOPE,canonical,sha,need,unit,transaction,risk_decision,coupon_cost,ContractError
++from local_storage import check_case, lock_writer, sync_directory
+ Q={'strategy':'SYNTHETIC_TEST_ALPHA','version':1,'account':'SYNTHETIC_ACCOUNT','source':'SYNTHETIC_TEST_SOURCE','scope':'SIMULATED_QUALIFICATION_ONLY','max_target_ticks':6,'real_execution_authorized':False}
+ Q2={**Q,'strategy':'SYNTHETIC_TEST_BETA','version':2,'max_target_ticks':4}
+ AUTH={x['strategy']:x for x in (Q,Q2)}
++ALPHA_NEXT = {**Q, 'version': 2}
++PORTFOLIO_AUTH = {owner(q): q for q in (Q, ALPHA_NEXT, Q2)}
+ # Fixed *simulated* independently reviewed test contract. Not actual ESA or Owner identity authentication.
+-GRANTS={k:{'schema':'synthetic-esa-test-grant/v1','qualification_sha':sha(v),
+-           'status':'SIMULATED_QUALIFICATION_ONLY','strategy':k,'version':v['version'],
++def grants(qualifications):
++    return {k:{'schema':'synthetic-esa-test-grant/v1','qualification_sha':sha(v),
++           'status':'SIMULATED_QUALIFICATION_ONLY','strategy':v['strategy'],'version':v['version'],
+            'account':v['account'],'source':v['source'],'max_target_ticks':v['max_target_ticks'],
+            'first_tick':1,'valid_until_tick':9,'actual_qualification':'NOT_RUN','real_execution_authorized':False}
+-        for k,v in AUTH.items()}
++        for k,v in qualifications.items()}
++GRANTS=grants(AUTH)
++PORTFOLIO_GRANTS=grants(PORTFOLIO_AUTH)
+ ACTIVATION={'schema':'synthetic-owner-control/v1','mode':'OFFLINE_MOCK_ONLY','controller':'SIMULATED_OWNER_FIXTURE',
+             'account':'SYNTHETIC_ACCOUNT','revision':1,'grant_hashes':sorted(sha(g) for g in GRANTS.values()),
+             'real_execution_authorized':False,'credential_access':False,'external_dispatch_allowed':False,'cancel_existing_risk_only':True}
+-def revoke_payload(revision):
++POOL_ACTIVATION = {**ACTIVATION, 'schema': 'synthetic-owner-pool-control/v1',
++                   'grant_hashes': sorted(sha(g) for g in PORTFOLIO_GRANTS.values())}
++def revoke_payload(revision, pool=False):
+     return {'schema':'synthetic-owner-control-revoke/v1','mode':'OFFLINE_MOCK_ONLY',
+             'controller':'SIMULATED_OWNER_FIXTURE','account':'SYNTHETIC_ACCOUNT',
+-            'activation_sha':sha(ACTIVATION),'expected_revision':revision,'real_execution_authorized':False}
+-def admit_envelope(obj,active,paused,revoked,revision):
++            'activation_sha':sha(POOL_ACTIVATION if pool else ACTIVATION),'expected_revision':revision,'real_execution_authorized':False}
++def admit_envelope(obj,active,paused,revoked,revision,pool=False):
+     fields(obj,'schema mode target grant control_revision activation_sha')
+-    need(active and not paused and not revoked and obj['schema']=='synthetic-strategy-target-boundary/v1' and obj['mode']=='OFFLINE_MOCK_ONLY' and type(obj['control_revision'])is int and obj['control_revision']==revision and obj['activation_sha']==sha(ACTIVATION),'ACTIVATION_AUTHORITY_HOLD')
+-    t=target(obj['target']);g=GRANTS[t['strategy']]
++    activation = POOL_ACTIVATION if pool else ACTIVATION
++    need(active and not paused and not revoked and obj['schema']=='synthetic-strategy-target-boundary/v1' and obj['mode']=='OFFLINE_MOCK_ONLY' and type(obj['control_revision'])is int and obj['control_revision']==revision and obj['activation_sha']==sha(activation),'ACTIVATION_AUTHORITY_HOLD')
++    t=target(obj['target'],pool)
++    g=PORTFOLIO_GRANTS[owner(t)] if pool else GRANTS[t['strategy']]
+     need(same(obj['grant'],g) and g['first_tick']<=t['tick']<g['valid_until_tick'] and t['target_ticks']<=g['max_target_ticks'],'GRANT_SCOPE_STALE_OR_RESEARCH_ONLY')
+     return t
+ OPEN=L.entry('L01','opening',[L.line('origin','PAPER','debit','10.00'),L.line('wallet','PAPER','credit','10.00'),L.line('origin','COUPON','debit','0.020'),L.line('storage','COUPON','credit','0.020')])
+@@ -38,27 +48,39 @@
+ def fields(o,keys):
+     need(type(o)is dict and set(o)==set(keys.split()),'FIELDS_HOLD')
+ def write(p,o):
+-    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
++    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|getattr(os,'O_NOFOLLOW',0),0o600)
+     with os.fdopen(fd,'w') as f:f.write(canonical(o)+'\n');f.flush();os.fsync(f.fileno())
+-    fd=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY)
+-    try:os.fsync(fd)
+-    finally:os.close(fd)
++    sync_directory(p.parent)
+ def read(p):
+     need(p.is_file() and not p.is_symlink(),'SOURCE_HOLD')
+     return json.loads(p.read_text())
+ def same(x,y):return canonical(x)==canonical(y)
+-def target(o):
++def target(o,pool=False):
+     fields(o,'scope strategy version account source qualification_sha tick target_ticks')
+-    need(o['scope']=='SYNTHETIC_TARGET_ONLY' and type(o['strategy'])is str and o['strategy'] in AUTH,'QUALIFICATION_HOLD')
+-    q=AUTH[o['strategy']]
++    need(o['scope']=='SYNTHETIC_TARGET_ONLY' and type(o['strategy'])is str and type(o['version']) is int,'QUALIFICATION_HOLD')
++    q=PORTFOLIO_AUTH.get(owner(o)) if pool else AUTH.get(o['strategy'])
++    need(q is not None,'QUALIFICATION_HOLD')
+     need(type(o['version'])is int and o['version']==q['version'] and o['account']==q['account'] and o['source']==q['source'] and o['qualification_sha']==sha(q),'QUALIFICATION_HOLD')
+     need(type(o['tick'])is int and 1<=o['tick']<=40 and type(o['target_ticks'])is int and 0<=o['target_ticks']<=q['max_target_ticks'],'TARGET_HOLD')
+     return o
+ def intent(t,holding,cash):
+     t=target(t);delta=t['target_ticks']-holding
++    check_account_risk(delta,holding,cash)
++    return {'target':t,'intent_id':sha(t),'delta':delta,'mode':'SYNTHETIC','control':'UNPAUSED_AT_ADMISSION','real_orders':0}
++
++def check_account_risk(delta,holding,cash):
+     if delta>0:need(risk_decision(cash,holding,False,0,delta)=='ACCEPTED_MOCK','RISK_HOLD')
+     if delta<0:need(-delta<=holding and cash>=0,'RISK_HOLD')
+-    return {'target':t,'intent_id':sha(t),'delta':delta,'mode':'SYNTHETIC','control':'UNPAUSED_AT_ADMISSION','real_orders':0}
++
++def portfolio_intent(request,pool,sequence,revision,holding,cash):
++    fields(request,'tick config_revision targets retiring_targets')
++    need(unit(request['tick'],1)==sequence,'INTENT_SEQUENCE_HOLD')
++    need(type(request['targets']) is list and len(request['targets'])==2,'POOL_TARGET_COUNT_HOLD')
++    targets = [admit_envelope(item,True,False,False,revision,pool=True) for item in request['targets']]
++    need(all(t['tick']==sequence for t in targets),'POOL_TARGET_TICK_HOLD')
++    decision = pool.intent(request,targets,holding)
++    check_account_risk(decision['delta'],holding,cash)
++    return decision
+ 
+ from df_fr_c.mock_contract import event_row,coupon_reserve
+ EMPTY_HEAD=sha({'scope':SCOPE,'journal':'EMPTY'})
+@@ -163,16 +185,38 @@
+         balances.append({k:v for k,v in bal.items() if v})
+     for ds in postings:add(ds)
+     intents=[];reports={};orders={};trades=set();conflicts=set();prepared=set();sent={};cancel_sent={};preflights={};paused=False;hold=False;activated=False;revoked=False;revision=0
++    pool = None
++    pool_view = None
+     for seq,row in enumerate(rows,1):
+         body=json.loads(row[2]);fields(body,'id kind data');kind=body['kind'];data=body['data'];link=None
+         active=open_order(orders)
+         if kind=='activate':
+-            need(not activated and not paused and not revoked and not hold and active is None and not intents and same(data,ACTIVATION),'ACTIVATION_SOURCE_HOLD')
++            pooled = same(data,POOL_ACTIVATION)
++            need(not activated and not paused and not revoked and not hold and active is None and not intents and (pooled or same(data,ACTIVATION)),'ACTIVATION_SOURCE_HOLD')
+             activated=True;revision=1
++            if pooled:
++                pool = PoolAttribution()
+         elif kind=='revoke':
+-            need(activated and not revoked and same(data,revoke_payload(revision)),'REVOCATION_SOURCE_HOLD')
++            need(activated and not revoked and same(data,revoke_payload(revision,pool is not None)),'REVOCATION_SOURCE_HOLD')
+             revoked=True;revision+=1
++        elif kind=='pool_config':
++            fields(data,'revision alpha_version budgets control_revision activation_sha')
++            need(pool is not None and not paused and not revoked and not hold and
++                 unit(data['control_revision'],1)==revision and data['activation_sha']==sha(POOL_ACTIVATION),
++                 'POOL_CONFIG_AUTHORITY_HOLD')
++            pool.configure(data,active,active is not None and active['intent']['intent_id'] in sent)
++        elif kind=='portfolio_intent':
++            fields(data,'request intent')
++            need(pool is not None and not paused and not revoked and not hold and active is None,
++                 'ADMISSION_HOLD')
++            i = portfolio_intent(data['request'],pool,len(intents)+1,revision,
++                                 bal.get(('wallet','COUPON'),0),bal['wallet','PAPER'])
++            need(same(i,data['intent']),'POOL_INTENT_RECONCILE_HOLD')
++            intents.append(i)
++            if i['delta']:
++                orders[i['intent_id']] = mkorder(i)
+         elif kind=='intent':
++            need(pool is None,'POOLED_TARGET_REQUIRED')
+             fields(data,'envelope intent')
+             t=admit_envelope(data['envelope'],activated,paused,revoked,revision);n=len(intents)+1
+             need(not hold and active is None and t['tick']==n,'INTENT_SEQUENCE_HOLD')
+@@ -209,6 +253,8 @@
+             need(all(k==iid or v['order_id']!=r['order_id'] for k,v in orders.items()),'ORDER_ID_REUSE_HOLD')
+             if r['execution']=='TRADE':
+                 entry,ds=posting(o,r,f'L{len(entries)+1:02}');entries.append(entry);postings.append(ds);add(ds);link=entry['id'];trades.add(r['trade_id'])
++                if pool is not None:
++                    pool.fill(o,r,body['id'],link)
+             orders[iid]=new;reports[rid]=r
+         elif kind=='pause':
+             need(not paused and same(data,{'mode':'SYNTHETIC','paused':True}),'CONTROL_HOLD');paused=True;revision+=1
+@@ -250,19 +296,23 @@
+             need(rem>0,'RESERVE_STATE_HOLD')
+             if d>0:need(coupon_reserve(rem)<=bal.get(('wallet','PAPER'),0) and (bal.get(('wallet','COUPON'),0)+rem)*25<=150,'BUY_RESERVE_HOLD')
+             else:need(rem<=bal.get(('wallet','COUPON'),0),'SELL_RESERVE_HOLD')
++        if pool is not None:
++            pool_view = pool.reconcile(snapshot_expected(bal,o),bal.get(('fee-sink','PAPER'),0),o)
+     p=L.FixedProfile(APP,SCOPE,tuple(entries),{e['id']:(k,e) for k,e in enumerate(entries,1)},tuple(postings),tuple(balances),tuple(None for _ in entries))
+-    return p,intents,reports,orders,paused,hold,trades,activated,revoked,revision,prepared,sent,cancel_sent,preflights
++    return p,intents,reports,orders,paused,hold,trades,activated,revoked,revision,prepared,sent,cancel_sent,preflights,pool,pool_view
+ def rows(db):return db.execute('SELECT seq,source_id,payload,payload_sha256,receipt,linked_event FROM source_facts ORDER BY seq').fetchall()
+ def state(db):
+     ss=rows(db)
+     need(db.execute('SELECT id,event_count,head FROM authority_checkpoint').fetchall()==[(1,len(ss),chain(ss))],'AUTHORITY_CHECKPOINT_HOLD')
+-    p,ii,rr,oo,paused,hold,trades,activated,revoked,revision,prepared,sent,cancel_sent,preflights=profile(ss)
++    p,ii,rr,oo,paused,hold,trades,activated,revoked,revision,prepared,sent,cancel_sent,preflights,pool,pool_view=profile(ss)
+     er,b=L._audit(db,p);need(len(er)==len(p.fixed),'ECONOMIC_SOURCE_PREFIX_HOLD')
+     o=open_order(oo);rem=o['qty']-o['cumulative_qty'] if o else 0
+     res={'status':'HOLD_CONTRADICTORY_SOURCE' if hold else 'HOLD_OUTSTANDING_ORDER' if o else 'RECONCILED_SYNTHETIC_ONLY','decisions':len(ii),'ledger_events':len(er),'cash':b['wallet','PAPER'],'holding':b['wallet','COUPON'],'fees':b['fee-sink','PAPER'],'remaining':rem,
+          'reserved_cash':coupon_reserve(rem) if o and o['intent']['delta']>0 else 0,'reserved_units':rem if o and o['intent']['delta']<0 else 0,
+          'pending':o['intent']['intent_id'] if o else None,'order_status':o['status'] if o else None,'cancel_pending':bool(o and o['cancel_pending']),'uncertain':bool(o and o['uncertain']),'paused':paused,'pending_preflight':bool(o and o['intent']['intent_id'] in preflights),'local_preflight_count':len(preflights),'pending_prepared':bool(o and o['intent']['intent_id'] in prepared),'pending_send_attempted':bool(o and o['intent']['intent_id'] in sent),'local_send_attempt_count':len(sent),'local_cancel_attempt_count':len(cancel_sent),'pending_cancel_attempted':bool(o and o['intent']['intent_id'] in cancel_sent),'local_abandoned_count':sum(x['status']=='LOCAL_ABANDONED' for x in oo.values()),'activated_synthetic_only':activated,'revoked':revoked,'control_revision':revision,'actual_qualification':'NOT_RUN','real_execution_authorized':False,'real_orders':0,'external_dispatches':0}
+-    return ss,ii,rr,oo,paused,hold,trades,res
++    if pool_view is not None:
++        res['pool'] = {**pool_view, 'admission': 'HOLD' if hold or paused or revoked or o or not pool.config else 'CHECK_EACH_SYNTHETIC_INTENT'}
++    return ss,ii,rr,oo,paused,hold,trades,pool,res
+ def append(db,ss,kind,data,link=None):
+     new=fact(len(ss)+1,kind,data,link);candidate=ss+[new];p,*_=profile(candidate)
+     if link:need(L._apply_in_transaction(db,link,profile=p)=='ARTIFICIAL_LEDGER_APPENDED','LEDGER_APPEND_HOLD')
+@@ -270,7 +320,7 @@
+     need(db.execute('UPDATE authority_checkpoint SET event_count=?,head=? WHERE id=1 AND event_count=? AND head=?',(len(candidate),chain(candidate),len(ss),chain(ss))).rowcount==1,'AUTHORITY_WRITE_HOLD')
+     return state(db)[-1]
+ def run(root,action,obj,fault):
+-    need(root.parent.resolve()==ROOT and root.name.startswith('case-') and not root.is_symlink(),'ROOT_HOLD')
++    root = check_case(root)
+     dbpath=root/'mock.sqlite'
+     if action=='init':
+         root.mkdir(mode=0o700);L._init_storage(dbpath,APP)
+@@ -281,11 +331,9 @@
+             for e in p.fixed:L._apply_in_transaction(db,e['id'],profile=p)
+             return state(db)[-1]
+     need(dbpath.is_file() and not dbpath.is_symlink(),'DB_SCOPE_HOLD')
+-    fd=os.open(root/'writer.lock',os.O_CREAT|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+-    try:
+-        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    with lock_writer(root / 'writer.lock'):
+         with transaction(dbpath,APP,'ro' if action in ('inspect','recover') else 'rw') as db:
+-            ss,ii,rr,oo,paused,hold,trades,s=state(db)
++            ss,ii,rr,oo,paused,hold,trades,pool,s=state(db)
+             if action in ('inspect','recover'):return s
+             sent={v['data']['intent_id']:v['data'] for row in ss if (v:=json.loads(row[2]))['kind']=='send_attempt'}
+             cancel_sent={v['data']['intent_id']:v['data'] for row in ss if (v:=json.loads(row[2]))['kind']=='cancel_attempt'}
+@@ -348,18 +396,40 @@
+                 if iid in oo and oo[iid]['status']=='LOCAL_ABANDONED':return s
+                 result=append(db,ss,'local_abandon',{'intent_id':iid,'reason':'NEVER_PREPARED_LOCAL_INTENT_ONLY'})
+             elif action=='activate':
+-                need(same(obj,ACTIVATION) and not paused and not s['revoked'] and not hold,'ACTIVATION_AUTHORITY_HOLD')
+-                if s['activated_synthetic_only']:return s
++                need((same(obj,ACTIVATION) or same(obj,POOL_ACTIVATION)) and not paused and not s['revoked'] and not hold,'ACTIVATION_AUTHORITY_HOLD')
++                if s['activated_synthetic_only']:
++                    need(same(obj,POOL_ACTIVATION if pool is not None else ACTIVATION),'ACTIVATION_AUTHORITY_HOLD')
++                    return s
+                 result=append(db,ss,'activate',obj)
+             elif action=='revoke':
+                 if s['revoked']:
+                     need(any((v:=json.loads(row[2]))['kind']=='revoke' and same(v['data'],obj) for row in ss),'REVOCATION_AUTHORITY_HOLD')
+                     return s
+-                need(s['activated_synthetic_only'] and same(obj,revoke_payload(s['control_revision'])),'REVOCATION_AUTHORITY_HOLD')
++                need(s['activated_synthetic_only'] and same(obj,revoke_payload(s['control_revision'],pool is not None)),'REVOCATION_AUTHORITY_HOLD')
+                 result=append(db,ss,'revoke',obj)
+             elif action=='pause':
+                 result=s if paused else append(db,ss,'pause',{'mode':'SYNTHETIC','paused':True})
++            elif action=='pool_config':
++                need(pool is not None,'POOL_ACTIVATION_REQUIRED')
++                fields(obj,'revision alpha_version budgets control_revision activation_sha')
++                n=unit(obj['revision'],1)
++                if pool.config is not None and n<=pool.config['revision']:
++                    configs=[body['data'] for row in ss if (body:=json.loads(row[2]))['kind']=='pool_config']
++                    need(same(obj,configs[n-1]),'POOL_CONFIG_CONFLICT')
++                    return s
++                result=append(db,ss,'pool_config',obj)
++            elif action=='portfolio_target':
++                need(pool is not None,'POOL_ACTIVATION_REQUIRED')
++                fields(obj,'tick config_revision targets retiring_targets')
++                n=unit(obj['tick'],1)
++                if n<=len(ii):
++                    need(sha(obj)==ii[n-1]['intent_id'],'DECISION_CONFLICT')
++                    return {'status':'REPLAY_IDENTICAL_NO_NEW_EFFECT','intent_id':ii[n-1]['intent_id'],'real_orders':0}
++                need(not paused and not hold and not s['revoked'] and open_order(oo) is None,'ADMISSION_HOLD')
++                i=portfolio_intent(obj,pool,len(ii)+1,s['control_revision'],s['holding'],s['cash'])
++                result={**append(db,ss,'portfolio_intent',{'request':obj,'intent':i}), 'portfolio_intent':i}
+             elif action=='target':
++                need(pool is None,'POOLED_TARGET_REQUIRED')
+                 t=admit_envelope(obj,s['activated_synthetic_only'],paused,s['revoked'],s['control_revision']);n=t['tick']
+                 if n<=len(ii):need(same(t,ii[n-1]['target']),'DECISION_CONFLICT');return {'status':'REPLAY_IDENTICAL_NO_NEW_EFFECT','intent_id':ii[n-1]['intent_id'],'real_orders':0}
+                 need(not paused and not hold and open_order(oo) is None and n==len(ii)+1,'ADMISSION_HOLD')
+@@ -414,12 +484,13 @@
+             if action=='cancel_send':return {**result,'cancel_provider_status':'LOCAL_FAKE_CANCEL_COMMAND_RECEIPT_AVAILABLE_NOT_DEFINITIVE','cancel_descriptor':a['descriptor']}
+             return {**result,'provider_status':'LOCAL_FAKE_ACK_AVAILABLE_RECOVER_BY_ID_NO_RESEND'}
+         return result
+-    finally:os.close(fd)
+-if __name__=='__main__':
+-    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('action',choices=('init','inspect','recover','activate','revoke','target','instrument_preflight','ingress','recover_provider','send','cancel_send','recover_cancel','abandon_unsent','prepare','pause','unknown','cancel_request','order_status','account_snapshot'));p.add_argument('--json');p.add_argument('--fault',choices=('none','precommit','postcommit','post_effect'),default='none');a=p.parse_args()
++def main():
++    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('action',choices=('init','inspect','recover','activate','revoke','target','pool_config','portfolio_target','instrument_preflight','ingress','recover_provider','send','cancel_send','recover_cancel','abandon_unsent','prepare','pause','unknown','cancel_request','order_status','account_snapshot'));p.add_argument('--json');p.add_argument('--fault',choices=('none','precommit','postcommit','post_effect'),default='none');a=p.parse_args()
+     try:
+-        need(a.fault=='none' or a.action in ('target','instrument_preflight','ingress','recover_provider','send','cancel_send','abandon_unsent','pause','unknown','cancel_request','order_status','activate','revoke'),'FAULT_SCOPE_HOLD')
++        need(a.fault=='none' or a.action in ('target','pool_config','portfolio_target','instrument_preflight','ingress','recover_provider','send','cancel_send','abandon_unsent','pause','unknown','cancel_request','order_status','activate','revoke'),'FAULT_SCOPE_HOLD')
+         need(a.fault!='post_effect' or a.action in ('send','cancel_send'),'POST_EFFECT_SCOPE_HOLD')
+         print(canonical(run(a.root,a.action,json.loads(a.json) if a.json else None,a.fault)))
+     except (ContractError,ValueError,TypeError,OSError,KeyError):print('{"status":"HOLD","real_orders":0}');raise SystemExit(2)
+ 
++if __name__ == '__main__':
++    main()
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/local_storage.py b/stage-c/engineering/instrument-preflight-20261231/candidate/local_storage.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/local_storage.py
+@@ -0,0 +1,58 @@
++"""Local APP59 case storage. The parent must be a trusted local directory."""
++import os
++import stat
++from contextlib import contextmanager
++from pathlib import Path
++
++from df_fr_c.mock_contract import need
++
++
++def ordinary_path(path):
++    try:
++        info = path.lstat()
++    except FileNotFoundError:
++        return True
++    return not (
++        stat.S_ISLNK(info.st_mode)
++        or getattr(info, 'st_file_attributes', 0) & 0x400  # Windows reparse point
++    )
++
++
++def check_case(root):
++    root = Path(os.path.abspath(root))
++    parent = root.parent
++    need(root.name.startswith('case-') and parent.is_dir()
++         and parent.resolve() == parent and ordinary_path(root), 'ROOT_HOLD')
++    if root.is_dir():
++        need(all(ordinary_path(child) for child in root.iterdir()), 'CASE_LINK_HOLD')
++    return root
++
++
++@contextmanager
++def lock_writer(path):
++    flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
++    fd = os.open(path, flags, 0o600)
++    try:
++        need(stat.S_ISREG(os.fstat(fd).st_mode), 'LOCK_SCOPE_HOLD')
++        if os.name == 'nt':
++            import msvcrt
++            # Lock byte zero, including when the lock file is empty.
++            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
++        else:
++            import fcntl
++            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        yield
++    finally:
++        os.close(fd)
++
++
++def sync_directory(directory):
++    if os.name == 'nt':
++        # Windows profile covers process restart. File fsync is retained;
++        # directory-entry persistence after power loss has no claim here.
++        return
++    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        os.fsync(fd)
++    finally:
++        os.close(fd)
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/pool_attribution.py b/stage-c/engineering/instrument-preflight-20261231/candidate/pool_attribution.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/pool_attribution.py
+@@ -0,0 +1,185 @@
++"""Rebuild synthetic strategy responsibility from the existing source journal.
++
++The venue order owns the economic effect. This projection has no storage or
++posting API. Targets and quotas are recorded intentions, not venue balances.
++"""
++from dataclasses import dataclass
++
++from df_fr_c.mock_contract import (
++    FIXED_PRICE, INITIAL, MAX_EXPOSURE, coupon_reserve, need, sha, unit,
++)
++
++ALPHA_V1 = 'SYNTHETIC_TEST_ALPHA:1'
++ALPHA_V2 = 'SYNTHETIC_TEST_ALPHA:2'
++BETA_V2 = 'SYNTHETIC_TEST_BETA:2'
++OWNERS = (ALPHA_V1, ALPHA_V2, BETA_V2)
++
++
++def owner(target):
++    return f"{target['strategy']}:{target['version']}"
++
++
++def slice_range(slices, start, stop):
++    """Intersect a cumulative venue quantity interval with the bound slices."""
++    offset = 0
++    result = []
++    for item in slices:
++        end = offset + item['quantity']
++        quantity = min(stop, end) - max(start, offset)
++        if quantity > 0:
++            result.append((item['owner'], quantity))
++        offset = end
++    return result
++
++
++def split_fee(fee, quantity, slices):
++    """Apportion integer quote ticks by quantity, breaking ties in slice order."""
++    shares = [divmod(fee * count, quantity) for _, count in slices]
++    result = [whole for whole, _ in shares]
++    residual = fee - sum(result)
++    for index in sorted(range(len(shares)), key=lambda i: -shares[i][1])[:residual]:
++        result[index] += 1
++    return result
++
++
++@dataclass
++class Responsibility:
++    holding: int = 0
++    cash_change: int = 0
++    fees: int = 0
++
++
++class PoolAttribution:
++    def __init__(self):
++        self.config = None
++        self.buckets = {key: Responsibility() for key in OWNERS}
++        self.fills = []
++
++    @property
++    def current_alpha(self):
++        return ALPHA_V1 if self.config['alpha_version'] == 1 else ALPHA_V2
++
++    def configure(self, config, order, attempted):
++        need(type(config['alpha_version']) is int and config['alpha_version'] in (1, 2),
++             'POOL_VERSION_HOLD')
++        revision = self.config['revision'] if self.config else 0
++        need(unit(config['revision'], 1) == revision + 1, 'POOL_CONFIG_SEQUENCE_HOLD')
++        previous_version = self.config['alpha_version'] if self.config else 1
++        need(previous_version <= config['alpha_version'] <= previous_version + bool(self.config),
++             'POOL_VERSION_TRANSITION_HOLD')
++        if previous_version != config['alpha_version'] and order:
++            # A previously admitted but unsent order cannot cross the switch.
++            need(attempted, 'POOL_UNSENT_ORDER_AT_SWITCH_HOLD')
++        budgets = config['budgets']
++        need(type(budgets) is dict and set(budgets) == set(OWNERS), 'POOL_BUDGET_OWNERS_HOLD')
++        need(sum(unit(value) for value in budgets.values()) <= INITIAL, 'POOL_BUDGET_TOTAL_HOLD')
++        need(config['alpha_version'] == 2 or budgets[ALPHA_V2] == 0, 'POOL_INACTIVE_BUDGET_HOLD')
++        self.config = config
++        self.responsibilities(order)
++
++    def intent(self, request, targets, holding):
++        need(self.config is not None, 'POOL_CONFIG_REQUIRED')
++        need(unit(request['config_revision'], 1) == self.config['revision'],
++             'POOL_CONFIG_STALE_HOLD')
++        desired = {owner(target): target['target_ticks'] for target in targets}
++        need(len(targets) == 2 and set(desired) == {self.current_alpha, BETA_V2},
++             'POOL_ACTIVE_OWNERS_HOLD')
++        exits = request['retiring_targets']
++        need(type(exits) is dict and set(exits) <= ({ALPHA_V1} if self.current_alpha == ALPHA_V2 else set()),
++             'POOL_RETIRING_OWNER_HOLD')
++        for key in OWNERS:
++            if key not in desired:
++                position = self.buckets[key].holding
++                desired[key] = unit(exits.get(key, position))
++                need(desired[key] <= position, 'POOL_RETIRING_BUY_HOLD')
++
++        # Carry the research target-sum invariant into exact COUPON ticks.
++        # Opposing claims cancel at the venue boundary without transferring lots.
++        net_target = sum(desired.values())
++        delta = net_target - holding
++        changes = {key: desired[key] - self.buckets[key].holding for key in OWNERS}
++        need(sum(changes.values()) == delta, 'POOL_POSITION_SUM_HOLD')
++        remaining = abs(delta)
++        slices = []
++        for key, change in changes.items():
++            if remaining and change * delta > 0:
++                quantity = min(remaining, abs(change))
++                slices.append({'owner': key, 'quantity': quantity})
++                remaining -= quantity
++        need(remaining == 0, 'POOL_UNBOUND_INTENT_HOLD')
++        target = {'tick': request['tick'], 'net_units': net_target, 'virtual_units': desired}
++        return {
++            'target': target, 'intent_id': sha(request), 'delta': delta,
++            'mode': 'SYNTHETIC', 'control': 'UNPAUSED_AT_ADMISSION', 'real_orders': 0,
++            'config_revision': self.config['revision'], 'slices': slices,
++        }
++
++    def fill(self, order, report, source_id, event_id):
++        quantity = report['last_qty']
++        start = order['cumulative_qty']
++        slices = slice_range(order['intent']['slices'], start, start + quantity)
++        need(sum(count for _, count in slices) == quantity, 'POOL_UNKNOWN_FILL_OWNER_HOLD')
++        direction = 1 if report['side'] == 'BUY' else -1
++        allocations = []
++        for (key, count), fee in zip(slices, split_fee(report['last_fee'], quantity, slices)):
++            quote = count * report['last_price']
++            cash_change = -direction * quote - fee
++            bucket = self.buckets[key]
++            bucket.holding += direction * count
++            bucket.cash_change += cash_change
++            bucket.fees += fee
++            allocations.append({'owner': key, 'quantity': count, 'quote': quote,
++                                'fee': fee, 'cash_change': cash_change})
++        need(sum(a['quote'] for a in allocations) == report['last_quote'] and
++             sum(a['fee'] for a in allocations) == report['last_fee'], 'POOL_FILL_SUM_HOLD')
++        self.fills.append({
++            'source_id': source_id, 'economic_event': event_id, 'intent_id': report['intent_id'],
++            'order_id': report['order_id'], 'trade_id': report['trade_id'],
++            'report_id': report['report_id'], 'side': report['side'], 'allocations': allocations,
++        })
++
++    def responsibilities(self, order):
++        budgets = self.config['budgets'] if self.config else dict.fromkeys(OWNERS, 0)
++        quantities = {}
++        buying = False
++        if order:
++            buying = order['intent']['delta'] > 0
++            quantities = dict(slice_range(order['intent']['slices'], order['cumulative_qty'], order['qty']))
++        result = {}
++        for key, bucket in self.buckets.items():
++            remaining = quantities.get(key, 0)
++            reserved_cash = coupon_reserve(remaining) if buying else 0
++            reserved_units = 0 if buying else remaining
++            capital_used = reserved_cash - bucket.cash_change
++            need(bucket.holding >= reserved_units, 'POOL_SELL_OWNERSHIP_HOLD')
++            need(0 <= capital_used <= budgets[key], 'POOL_STRATEGY_CAPITAL_HOLD')
++            result[key] = {
++                'holding': bucket.holding, 'cash_change': bucket.cash_change, 'fees': bucket.fees,
++                'reserved_cash': reserved_cash, 'reserved_units': reserved_units, 'budget': budgets[key],
++                'capital_used': capital_used, 'budget_available': budgets[key] - capital_used,
++            }
++        return result
++
++    def reconcile(self, snapshot, fees, order):
++        buckets = self.responsibilities(order)
++        totals = {field: sum(b[field] for b in buckets.values()) for field in (
++            'holding', 'cash_change', 'fees', 'reserved_cash', 'reserved_units', 'budget', 'budget_available',
++        )}
++        unallocated = INITIAL - totals['budget']
++        available = snapshot['cash'] - snapshot['reserved_cash']
++        risk = FIXED_PRICE * (snapshot['holding'] + (
++            snapshot['remaining'] if order and order['intent']['delta'] > 0 else 0
++        ))
++        # C5-R1's pool conservation extends to signed SELL cash and both reserve units.
++        need(
++            all(totals[k] == snapshot[k] for k in ('holding', 'reserved_cash', 'reserved_units'))
++            and totals['fees'] == fees and INITIAL + totals['cash_change'] == snapshot['cash']
++            and unallocated + totals['budget_available'] == available
++            and available >= 0 and risk <= MAX_EXPOSURE,
++            'POOL_ACCOUNT_CONSERVATION_HOLD',
++        )
++        return {
++            'config': self.config, 'responsibility': buckets, 'fills': self.fills,
++            'unallocated_budget': unallocated, 'nominal_cash_after_reserve': available,
++            'exposure_including_pending_buys': risk,
++        }
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/smoke.py b/stage-c/engineering/instrument-preflight-20261231/candidate/smoke.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/smoke.py
+@@ -0,0 +1,101 @@
++"""Exercise the installed entry point from fresh processes and an empty case."""
++import json
++import os
++from pathlib import Path
++import sqlite3
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++
++from fixtures import execution_report, preflight_request, target_request
++from lifecycle import ACTIVATION, Q, sha
++from local_storage import lock_writer
++
++
++def require(condition, label):
++    if not condition:
++        raise RuntimeError(label)
++
++
++def main():
++    installed = Path(__file__).resolve().parent
++    with TemporaryDirectory(prefix='df-fr-app59-', dir=Path.cwd()) as directory:
++        case = Path(directory) / 'case-smoke'
++        steps = []
++
++        def call(action, payload=None, *, fault='none', code=0):
++            cmd = [sys.executable, '-E', '-B', str(installed), str(case), action,
++                   '--fault', fault]
++            if payload is not None:
++                cmd.extend(('--json', json.dumps(payload)))
++            result = subprocess.run(cmd, cwd=directory, capture_output=True,
++                                    text=True, timeout=30)
++            require(result.returncode == code and not result.stderr,
++                    f'{action}: expected status {code}, got {result.returncode}: {result.stderr}')
++            steps.append({'action': action, 'fault': fault, 'exit': result.returncode})
++            return json.loads(result.stdout) if result.stdout else None
++
++        call('init')
++        with lock_writer(case / 'writer.lock'):
++            require(call('inspect', code=2)['status'] == 'HOLD', 'second writer refused')
++        call('activate', ACTIVATION)
++        intent_id = call('target', target_request(1, Q, 4))['intent_id']
++        order = {'intent_id': intent_id}
++        require(call('prepare', order, code=2)['status'] == 'HOLD', 'preflight required')
++        observed = call('inspect')
++        proof = call('instrument_preflight', preflight_request(observed, order))['preflight_proof']
++        descriptor = call('prepare', order)
++        require(proof['descriptor_sha'] == sha(descriptor)
++                and descriptor['dispatch_allowed'] is False, 'inert descriptor binding')
++        call('send', order, fault='post_effect', code=73)
++        recovered = call('recover')
++        require(recovered['pending_send_attempted'] and recovered['reserved_cash'] == 104,
++                'durable pending send and reserve')
++        require(call('send', order)['provider_status'] ==
++                'HOLD_ATTEMPT_ALREADY_RECORDED_NO_RESEND', 'no resend after restart')
++        call('recover_provider', order)
++        fill = execution_report(intent_id, 2, 'BUY', 4, 'TRADE', 'PARTIALLY_FILLED',
++                                last=1, cum=1, fee=1, trade=11)
++        call('ingress', fill)
++        final = call('recover')
++        require(call('ingress', fill) == final, 'report replay must preserve state')
++        fields = ('cash', 'holding', 'fees', 'remaining', 'reserved_cash',
++                  'ledger_events', 'local_send_attempt_count')
++        exact = {key: final[key] for key in fields}
++        require(tuple(exact.values()) == (974, 1, 1, 3, 78, 3, 1),
++                'exact partial-fill balances, reserve and one attempt')
++        snapshot = {
++            'uid': 777, 'accountType': 'SPOT', 'permissions': ['SPOT'],
++            'canTrade': False, 'canDeposit': False, 'canWithdraw': False,
++            'updateTime': 102,
++            'balances': [
++                {'asset': 'SYNBASE', 'free': '0.001', 'locked': '0'},
++                {'asset': 'SYNQUOTE', 'free': '8.96', 'locked': '0.78'},
++            ],
++        }
++        require(call('account_snapshot', snapshot)['snapshot'] == 'MATCHED_SYNTHETIC_ONLY',
++                'independent literal account fixture reconciles')
++        require(final['actual_qualification'] == 'NOT_RUN'
++                and final['real_execution_authorized'] is False
++                and final['external_dispatches'] == final['real_orders'] == 0,
++                'offline scope')
++        db = sqlite3.connect((case / 'mock.sqlite').as_uri() + '?mode=ro', uri=True)
++        try:
++            require(db.execute('PRAGMA application_id').fetchone() == (0x4446435A,),
++                    'attribution candidate identity')
++            require(db.execute('PRAGMA integrity_check').fetchall() == [('ok',)],
++                    'SQLite integrity')
++        finally:
++            db.close()
++        print(json.dumps({
++            'status': 'PASS_INHERITED_OFFLINE_LIFECYCLE',
++            'python': sys.version.split()[0],
++            'sqlite': sqlite3.sqlite_version,
++            'platform': os.name,
++            'directory_entry_power_loss_tested': False,
++            'process_steps': steps,
++            'synthetic_tick_state': exact,
++            'actual_qualification': final['actual_qualification'],
++            'external_dispatches': final['external_dispatches'],
++            'real_orders': final['real_orders'],
++        }, indent=2))

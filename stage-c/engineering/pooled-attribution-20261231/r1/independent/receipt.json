@@ -1,0 +1,73 @@
+{
+  "status": "GO_SCOPED_SYNTHETIC",
+  "checks": {
+    "old_pause_release": {
+      "old": 52,
+      "new": 0,
+      "calls": 23
+    },
+    "send": {
+      "reserved": 52,
+      "calls": 12
+    },
+    "cancel_send": {
+      "reserved": 52,
+      "calls": 15
+    },
+    "economics": {
+      "calls": 48,
+      "final": {
+        "cash": 945,
+        "holding": 2,
+        "fees": 5,
+        "reserved_cash": 0
+      }
+    },
+    "trade_conflict": {
+      "calls": 16,
+      "final": {
+        "cash": 924,
+        "holding": 3,
+        "fees": 1,
+        "reserved_cash": 0
+      }
+    },
+    "missing_receipt": {
+      "calls": 13,
+      "final": {
+        "cash": 1000,
+        "holding": 0,
+        "fees": 0,
+        "reserved_cash": 52
+      }
+    },
+    "race0": {
+      "sent": true,
+      "calls": 9
+    },
+    "race1": {
+      "sent": true,
+      "calls": 9
+    },
+    "race2": {
+      "sent": true,
+      "calls": 9
+    },
+    "race3": {
+      "sent": false,
+      "calls": 9
+    },
+    "build": {
+      "sha256": "56ef567f1f261ac7eaf0b7d457cb65ec64b47c7fb797bdc6840b09fa28a3baf8"
+    }
+  },
+  "pins": {
+    "/mnt/d/Backup/Documents/ChatGPT/DF-FR-NodeProbe/2026-12-31/df-fr-stage-c-attribution/outputs/df-fr-pool-attribution-source.zip": "51d3ae0e231bf5b374b044326477d97e9002d8c877a9497115e9d44aae136b17",
+    "/mnt/d/Backup/Documents/ChatGPT/DF-FR-NodeProbe/2026-12-31/df-fr-stage-c-attribution/outputs/r1/df-fr-pool-attribution-r1-source.zip": "c8c6ea48e7b477531ce935ffe3c72c6b0fc2478651de26d155f9bdb92a2bfb4c",
+    "/mnt/d/Backup/Documents/ChatGPT/DF-FR-NodeProbe/2026-12-31/df-fr-stage-c-attribution/outputs/r1/df-fr-pool-attribution-r1-offline.zip": "56ef567f1f261ac7eaf0b7d457cb65ec64b47c7fb797bdc6840b09fa28a3baf8",
+    "/mnt/d/Backup/Documents/ChatGPT/DF-FR-NodeProbe/2026-12-31/df-fr-stage-c-attribution-cold/outputs/df-fr-pool-attribution-cold-test.py": "c8441cfd1f425597d22fd48cec0a33b800cf2ff9f82fbad114f6c3009e72e106",
+    "/mnt/d/Backup/Documents/ChatGPT/DF-FR-NodeProbe/2026-12-31/df-fr-stage-c-attribution-cold/outputs/df-fr-pool-attribution-cold-receipt.json": "a603c35859780027be8b9337b2a6a1ecc1ba220b72c8a5136bfd009f0d2eb839"
+  },
+  "actual_qualification": "NOT_RUN",
+  "real_orders": 0
+}
