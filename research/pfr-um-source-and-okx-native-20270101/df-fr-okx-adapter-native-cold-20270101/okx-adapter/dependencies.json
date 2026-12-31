@@ -1,0 +1,51 @@
+{
+  "df_fr_commit": "9efaab01830c2242e56cbcd609d7fe4c80020418",
+  "df_fr_repository": "eleancorleone-png/DF-FR",
+  "package_sha256": {
+    "README.md": "af78933a254373aeed3e10906c354f3a8b40731174defbf2155d09d905dc9316",
+    "fixtures.json": "c69f973546dd0a2a2537176ae3cbd5fa43803eaf64b8b1144bc860fd6c6b0f3c",
+    "journal_candidate.py": "34484599e5428276d64c835239b115a7d56143d580ae8c424e36378705a8573e",
+    "journal_platform.py": "111e6a7b8d3f63b9f625a944a76ad532e016077181e5beb7b5ae45b6184071ba",
+    "okx_source.py": "5937268eb23ee26f1e2ede0bdd8851e4640be4e465fb15f52caabe4a1d7ba2ba",
+    "pfr-journal-port.patch": "02c4bdcbab962f31958250c0a02091fc0d4d65b772013a6bd7f26c5704fe19ca",
+    "scale.py": "0c11a43b8b7ab80118bae052a3b12e3a2425eab88c6e4fb88039eadb4f0dba35",
+    "shared_bridge.py": "e5e6eca28a377fe9e9292ad9902f99c76ad00514edf9295f4c730fabf691cf74",
+    "verify.py": "5d203675e5d02ce273d55d04b714e0471f881ac04f8f9fa4756974cd852d45e8"
+  },
+  "runtime": {
+    "architecture": "AMD64",
+    "embedded_runtime_sha256": {
+      "_sqlite3.pyd": "4d2afe883ed1903443dcf84d2284c101ab43d11f66ffb834e06450035a0585ad",
+      "python.exe": "fc50e7da042c5afdf66de615ddeb8aeea12bbfe098edd81b82340dbd9d8d0da6",
+      "python314.dll": "b197419fe856549a3615d2040de386aca089b8c4a76905079dd2fed2bad528b4",
+      "python314.zip": "d0290f279047beb72b5fa10df41d20c7ea375bf0028bdd19454def713f9a2fd9",
+      "sqlite3.dll": "c39b0d6e555064a36fe84a1584c770fd06aca67b754bf37747a20b2df26f602e"
+    },
+    "implementation": "CPython",
+    "platform": "win32",
+    "sqlite": "3.50.4",
+    "third_party_python_dependencies": [],
+    "version": "3.14.11"
+  },
+  "scope": "SYNTHETIC_FIXTURE_ONLY",
+  "upstream": {
+    "journal_candidate.py": {
+      "byte_identical_in_package": false,
+      "git_blob_sha": "541fa888f942caedb26f404c72eae63a5e6a8753",
+      "path": "research/stage-b-shadow-20261230/market-scale/shared-writer-binding/r1/journal.candidate.py",
+      "sha256": "7a337880a140beceb53697be572e632d2b259d25d0b903e6f015689665756fc1"
+    },
+    "scale.py": {
+      "byte_identical_in_package": true,
+      "git_blob_sha": "f02cece7da5a1feed15eecc91734a7875da6ae7d",
+      "path": "research/stage-b-shadow-20261230/market-scale/r2/scale.py",
+      "sha256": "0c11a43b8b7ab80118bae052a3b12e3a2425eab88c6e4fb88039eadb4f0dba35"
+    },
+    "shared_bridge.py": {
+      "byte_identical_in_package": true,
+      "git_blob_sha": "9fe2f31d8a61c755fed5fd463dfd650b062c3839",
+      "path": "research/stage-b-shadow-20261230/market-scale/shared-writer-binding/r1/shared_bridge.py",
+      "sha256": "e5e6eca28a377fe9e9292ad9902f99c76ad00514edf9295f4c730fabf691cf74"
+    }
+  }
+}

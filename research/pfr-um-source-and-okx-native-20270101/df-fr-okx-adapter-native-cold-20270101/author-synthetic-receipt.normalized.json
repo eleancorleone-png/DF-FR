@@ -1,0 +1,33 @@
+{
+  "schema": "DF_FR_OKX_NATIVE_SYNTHETIC_PUBLIC_RECEIPT_V1",
+  "provenance": "Normalized original author receipt; selected safe technical fields and test names only. Not exact original bytes.",
+  "classification": "SYNTHETIC_FIXTURE",
+  "exchange_requests": 0,
+  "real_orders": 0,
+  "python": "3.14.11",
+  "sqlite": "3.50.4",
+  "platform": "win32",
+  "tests_run": 16,
+  "tests_failed": 0,
+  "tests_errored": 0,
+  "tests": [
+    "test_batch_catalog_identity_and_one_shared_subscription",
+    "test_clock_drift_and_rtt",
+    "test_commit_without_witness_never_returns_usable_receipt",
+    "test_confirmed_future_row_fences_only_its_lane",
+    "test_conflicting_final_row_fences_lane",
+    "test_cross_process_writer_exclusivity_and_db_identity",
+    "test_expiry_and_scheduled_changes_bound_plan",
+    "test_fixture_text_heartbeat_and_pong_timeout",
+    "test_gap_reconnect_no_splice_and_two_attempt_bound",
+    "test_history_sorts_closed_rows_without_inventing_exact_availability",
+    "test_invalid_batch_and_decimal_shapes",
+    "test_lifecycle_fences_one_tool_without_readmission",
+    "test_pre_ack_push_stops_epoch",
+    "test_rate_limit_is_terminal_without_retry",
+    "test_scheduled_fence_is_persisted_without_a_market_frame",
+    "test_shared_all_products_and_exact_timestamp_witness"
+  ],
+  "private_fixture_root_omitted": true,
+  "detailed_machine_clock_and_fixture_observations_omitted": true
+}

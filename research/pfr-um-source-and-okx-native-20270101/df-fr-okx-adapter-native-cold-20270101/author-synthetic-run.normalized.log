@@ -1,0 +1,22 @@
+# Normalized author log: final machine-specific fixture-root JSON omitted. Not byte-identical to original.
+test_batch_catalog_identity_and_one_shared_subscription (__main__.Verify.test_batch_catalog_identity_and_one_shared_subscription) ... ok
+test_clock_drift_and_rtt (__main__.Verify.test_clock_drift_and_rtt) ... ok
+test_commit_without_witness_never_returns_usable_receipt (__main__.Verify.test_commit_without_witness_never_returns_usable_receipt) ... ok
+test_confirmed_future_row_fences_only_its_lane (__main__.Verify.test_confirmed_future_row_fences_only_its_lane) ... ok
+test_conflicting_final_row_fences_lane (__main__.Verify.test_conflicting_final_row_fences_lane) ... ok
+test_cross_process_writer_exclusivity_and_db_identity (__main__.Verify.test_cross_process_writer_exclusivity_and_db_identity) ... ok
+test_expiry_and_scheduled_changes_bound_plan (__main__.Verify.test_expiry_and_scheduled_changes_bound_plan) ... ok
+test_fixture_text_heartbeat_and_pong_timeout (__main__.Verify.test_fixture_text_heartbeat_and_pong_timeout) ... ok
+test_gap_reconnect_no_splice_and_two_attempt_bound (__main__.Verify.test_gap_reconnect_no_splice_and_two_attempt_bound) ... ok
+test_history_sorts_closed_rows_without_inventing_exact_availability (__main__.Verify.test_history_sorts_closed_rows_without_inventing_exact_availability) ... ok
+test_invalid_batch_and_decimal_shapes (__main__.Verify.test_invalid_batch_and_decimal_shapes) ... ok
+test_lifecycle_fences_one_tool_without_readmission (__main__.Verify.test_lifecycle_fences_one_tool_without_readmission) ... ok
+test_pre_ack_push_stops_epoch (__main__.Verify.test_pre_ack_push_stops_epoch) ... ok
+test_rate_limit_is_terminal_without_retry (__main__.Verify.test_rate_limit_is_terminal_without_retry) ... ok
+test_scheduled_fence_is_persisted_without_a_market_frame (__main__.Verify.test_scheduled_fence_is_persisted_without_a_market_frame) ... ok
+test_shared_all_products_and_exact_timestamp_witness (__main__.Verify.test_shared_all_products_and_exact_timestamp_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.161s
+
+OK

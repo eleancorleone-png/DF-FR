@@ -1,0 +1,98 @@
+--- a/journal_candidate.py
++++ b/journal_candidate.py
+@@ -1,33 +1,29 @@
+ """Local single-host shared observation + consumer commit journal.
+ No network connector, external effect, formal runtime family, or real execution.
+ """
+-import os,sys,json,stat,sqlite3,hashlib,fcntl,importlib.util,time
++import os,json,sqlite3,time
+ from pathlib import Path
+ from contextlib import contextmanager
+-R=Path('/home/northstarlab/df-fr-shared-arrival-journal-20261229-private')
+-OLD=Path('/home/northstarlab/df-fr-binance-arrival-reference-20261229-private/capture.py')
+-OLD_SHA='4bcc7e9380e7a1b3fa449b90a4d2f8d774000da24961c69e3fe678cb2455d0b3'
++from journal_platform import (
++    check_root, check_file, open_exclusive, open_writer_lock,
++    acquire_writer_lock, release_writer_lock,
++)
++R=None  # Required isolated synthetic root, supplied by the fixture entry point.
+ APP_ID=0x4446524a;VERSION=1
+-SOURCE='wss://data-stream.binance.vision:443/ws/solusdt@kline_1m'
+-SCOPES=('SYNTHETIC_CONTROL','ARRIVAL_REFERENCE_LOCAL_SOURCE_ONLY')
++SCOPES=('SYNTHETIC_CONTROL',)
+ MAX_STATE=512*1024;MAX_RECEIPT=256*1024
+ QUALITY=('received','unclosed','raw_cross_clock_fail','duplicate','conflict','gap','capacity','out_of_order','invalid','witness_missing','consumer_hold')
+ class JournalError(ValueError):pass
+ def need(ok,msg):
+  if not ok:raise JournalError(msg)
+-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def enc(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+ def dec(x):return json.loads(x)
+ def check_path(path,exists=True):
+  p=Path(path)
+- need(p.is_absolute() and p.parent.is_dir() and not p.parent.is_symlink() and stat.S_IMODE(p.parent.stat().st_mode)==0o700,'PRIVATE_ROOT')
+- need(p.parent.resolve().is_relative_to(R.resolve()),'WORKSPACE_BOUNDARY')
+- if exists:need(p.is_file() and not p.is_symlink() and stat.S_IMODE(p.stat().st_mode)==0o600,'PRIVATE_DB')
++ check_root(p,need)
++ need(isinstance(R,Path) and p.parent.resolve().is_relative_to(R.resolve()),'WORKSPACE_BOUNDARY')
++ if exists:check_file(p,need)
+  return p
+-def validator():
+- need(sha(OLD)==OLD_SHA,'PARSER_PIN')
+- s=importlib.util.spec_from_file_location('pinned_arrival_source',OLD);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+- need(m.URL==SOURCE,'SOURCE_IDENTITY');return m.validate
+ def raw_connect(path,mode):
+  p=check_path(path)
+  db=sqlite3.connect(p.resolve().as_uri()+'?mode='+mode,uri=True,isolation_level=None,timeout=5)
+@@ -44,15 +40,13 @@
+   yield db
+  finally:db.close()
+ def bound_source(source=None):
+- # None resolves the legacy module setting at call time, not definition time.
+- s=SOURCE if source is None else source
+- need(type(s) is str and 0<len(s)<=1024,'SOURCE_BINDING')
+- return s
++ need(type(source) is str and source.startswith('fixture:okx:business:') and len(source)<=1024,'SOURCE_BINDING')
++ return source
+ def init(path,scope,capacity,*,source=None):
+  os.umask(0o077);p=check_path(path,False)
+  need(scope in SCOPES and type(capacity) is int and 1<=capacity<=100000,'INIT_SCOPE_OR_CAPACITY')
+  source=bound_source(source)
+- fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_RDWR|os.O_NOFOLLOW,0o600);os.close(fd)
++ fd=open_exclusive(p);os.close(fd)
+  db=raw_connect(p,'rw')
+  try:
+   db.execute('PRAGMA journal_mode=DELETE');db.execute('BEGIN IMMEDIATE')
+@@ -76,18 +70,16 @@
+ class Writer:
+  def __init__(self,path,connected_mono,connected_wall,lock_wall,*,source=None,validator_fn=None):
+   os.umask(0o077);self.path=check_path(path);self.fd=None;self.generation=None
+-  need((source is None)==(validator_fn is None),'SOURCE_VALIDATOR_PAIR')
+   self.source=bound_source(source)
+-  self.valid=validator() if validator_fn is None else validator_fn
++  self.valid=validator_fn
+   need(callable(self.valid),'SOURCE_VALIDATOR')
+   need(all(type(x) is int for x in (connected_mono,connected_wall,lock_wall)),'SESSION_CLOCK')
+   self.cn=connected_mono;self.cw=connected_wall;self.lw=lock_wall
+  def __enter__(self):
+   p=self.path.with_suffix(self.path.suffix+'.writerlock')
+   try:
+-   self.fd=os.open(p,os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+-   need(stat.S_IMODE(os.fstat(self.fd).st_mode)==0o600 and stat.S_ISREG(os.fstat(self.fd).st_mode),'WRITER_LOCK_FILE')
+-   try:fcntl.flock(self.fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++   self.fd=open_writer_lock(p,need)
++   try:acquire_writer_lock(self.fd)
+    except BlockingIOError:raise JournalError('WRITER_BUSY') from None
+    with opened(self.path,source=self.source) as db:
+     db.execute('BEGIN IMMEDIATE')
+@@ -113,7 +105,9 @@
+      db.execute("UPDATE segments SET state=? WHERE generation=? AND state='ACTIVE'",(status,self.generation))
+      db.commit()
+   finally:
+-   if self.fd is not None:fcntl.flock(self.fd,fcntl.LOCK_UN);os.close(self.fd);self.fd=None
++   if self.fd is not None:
++    try:release_writer_lock(self.fd)
++    finally:os.close(self.fd);self.fd=None
+  def _active(self,db):
+   need(self.fd is not None and self.generation is not None,'WRITER_NOT_OWNED')
+   r=db.execute('SELECT state,last_received_mono FROM sessions WHERE generation=?',(self.generation,)).fetchone()

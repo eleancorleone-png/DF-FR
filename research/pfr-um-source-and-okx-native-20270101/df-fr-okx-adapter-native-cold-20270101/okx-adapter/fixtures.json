@@ -1,0 +1,57 @@
+{
+  "classification": "SYNTHETIC_FIXTURE",
+  "option_families": ["SYNA-USD"],
+  "catalog": [
+    {
+      "instType": "SPOT", "instFamily": "",
+      "response": {"code": "0", "msg": "", "data": [
+        {"instType": "SPOT", "instId": "SYNA-QX", "baseCcy": "SYNA", "quoteCcy": "QX",
+         "listTime": "1799999880000", "contTdSwTime": "1799999940000", "expTime": "",
+         "state": "live", "ruleType": "normal", "tickSz": "0.01", "lotSz": "0.001", "minSz": "0.01"},
+        {"instType": "SPOT", "instId": "SYNB-QX", "baseCcy": "SYNB", "quoteCcy": "QX",
+         "listTime": "1799999880000", "contTdSwTime": "", "expTime": "",
+         "state": "post_only", "ruleType": "normal", "tickSz": "0.01", "lotSz": "0.001", "minSz": "0.01"}
+      ]}
+    },
+    {
+      "instType": "SWAP", "instFamily": "",
+      "response": {"code": "0", "msg": "", "data": [
+        {"instType": "SWAP", "instId": "SYNA-QX-SWAP", "instFamily": "SYNA-QX", "uly": "SYNA-QX",
+         "settleCcy": "QX", "ctType": "linear", "ctVal": "0.1", "ctValCcy": "SYNA", "ctMult": "1",
+         "listTime": "1799999880000", "expTime": "", "state": "live", "ruleType": "normal",
+         "tickSz": "0.1", "lotSz": "1", "minSz": "1"},
+        {"instType": "SWAP", "instId": "SYNA-USD-SWAP", "instFamily": "SYNA-USD", "uly": "SYNA-USD",
+         "settleCcy": "SYNA", "ctType": "inverse", "ctVal": "100", "ctValCcy": "USD", "ctMult": "1",
+         "listTime": "1799999880000", "expTime": "", "state": "live", "ruleType": "normal",
+         "tickSz": "0.1", "lotSz": "1", "minSz": "1"}
+      ]}
+    },
+    {
+      "instType": "FUTURES", "instFamily": "",
+      "response": {"code": "0", "msg": "", "data": [
+        {"instType": "FUTURES", "instId": "SYNA-QX-270326", "instFamily": "SYNA-QX", "uly": "SYNA-QX",
+         "settleCcy": "QX", "ctType": "linear", "ctVal": "0.1", "ctValCcy": "SYNA", "ctMult": "1",
+         "listTime": "1799999880000", "expTime": "1806048000000", "state": "live", "ruleType": "normal",
+         "tickSz": "0.1", "lotSz": "1", "minSz": "1"},
+        {"instType": "FUTURES", "instId": "SYNA-USD-270326", "instFamily": "SYNA-USD", "uly": "SYNA-USD",
+         "settleCcy": "SYNA", "ctType": "inverse", "ctVal": "100", "ctValCcy": "USD", "ctMult": "1",
+         "listTime": "1799999880000", "expTime": "1806048000000", "state": "live", "ruleType": "normal",
+         "tickSz": "0.1", "lotSz": "1", "minSz": "1"}
+      ]}
+    },
+    {
+      "instType": "OPTION", "instFamily": "SYNA-USD",
+      "response": {"code": "0", "msg": "", "data": [
+        {"instType": "OPTION", "instId": "SYNA-USD-270326-120-C", "instFamily": "SYNA-USD", "uly": "SYNA-USD",
+         "settleCcy": "SYNA", "ctType": "", "ctVal": "0.01", "ctValCcy": "SYNA", "ctMult": "1",
+         "stk": "120", "optType": "C", "listTime": "1799999880000", "expTime": "1806048000000",
+         "state": "live", "ruleType": "normal", "tickSz": "0.0001", "lotSz": "1", "minSz": "1"}
+      ]}
+    }
+  ],
+  "time_response": {"code": "0", "msg": "", "data": [{"ts": "1800000360150"}]},
+  "candle_push": {
+    "arg": {"channel": "candle1m", "instId": "SYNA-QX"},
+    "data": [["1800000000000", "3.00", "4.30", "2.90", "4.00", "7", "8.22", "9.22", "1"]]
+  }
+}
