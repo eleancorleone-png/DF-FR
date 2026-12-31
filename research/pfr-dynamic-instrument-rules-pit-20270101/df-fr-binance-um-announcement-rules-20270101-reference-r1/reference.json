@@ -1,0 +1,303 @@
+{
+  "schema": "OFFICIAL_DISCLOSED_RULE_FACTS_V1",
+  "source_url": "https://www.binance.com/en/support/announcement/detail/5fcd43a991f3444ab7ba748f3f315f6c",
+  "published_display": "2026-12-29 06:00",
+  "publication_timezone": "NOT_EXPLICIT_IN_DISPLAY",
+  "scheduled_start_utc": "2026-12-31T06:30:00Z",
+  "completion": "APPROX_ONE_HOUR_NOT_WITNESSED",
+  "product": "USD_M_PERPETUAL_USDT",
+  "coverage": "NAMED_AFFECTED_SYMBOLS_ONLY_PARTIAL_VENUE",
+  "currentness": "UNKNOWN_NO_FRESH_APPLICABLE_RULE_SNAPSHOT",
+  "groups": [
+    {
+      "symbols": [
+        "MANTRAUSDT",
+        "FOGOUSDT",
+        "RVNUSDT",
+        "SKLUSDT",
+        "HYPERUSDT",
+        "KNCUSDT",
+        "MANTAUSDT",
+        "PROMUSDT"
+      ],
+      "previous": [
+        {
+          "notional_floor_usdt_exclusive": 0,
+          "notional_cap_usdt_inclusive": 5000,
+          "disclosed_leverage_label": "21-50",
+          "maintenance_margin_rate_pct": "1.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 5000,
+          "notional_cap_usdt_inclusive": 10000,
+          "disclosed_leverage_label": "11-20",
+          "maintenance_margin_rate_pct": "2.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 10000,
+          "notional_cap_usdt_inclusive": 20000,
+          "disclosed_leverage_label": "6-10",
+          "maintenance_margin_rate_pct": "5.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 20000,
+          "notional_cap_usdt_inclusive": 50000,
+          "disclosed_leverage_label": "5",
+          "maintenance_margin_rate_pct": "10.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 50000,
+          "notional_cap_usdt_inclusive": 250000,
+          "disclosed_leverage_label": "4",
+          "maintenance_margin_rate_pct": "12.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 250000,
+          "notional_cap_usdt_inclusive": 500000,
+          "disclosed_leverage_label": "3",
+          "maintenance_margin_rate_pct": "16.67"
+        },
+        {
+          "notional_floor_usdt_exclusive": 500000,
+          "notional_cap_usdt_inclusive": 7500000,
+          "disclosed_leverage_label": "2",
+          "maintenance_margin_rate_pct": "25.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 7500000,
+          "notional_cap_usdt_inclusive": 12500000,
+          "disclosed_leverage_label": "1",
+          "maintenance_margin_rate_pct": "50.00"
+        }
+      ],
+      "scheduled_new": [
+        {
+          "notional_floor_usdt_exclusive": 0,
+          "notional_cap_usdt_inclusive": 5000,
+          "disclosed_leverage_label": "21-25",
+          "maintenance_margin_rate_pct": "2.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 5000,
+          "notional_cap_usdt_inclusive": 10000,
+          "disclosed_leverage_label": "11-20",
+          "maintenance_margin_rate_pct": "2.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 10000,
+          "notional_cap_usdt_inclusive": 20000,
+          "disclosed_leverage_label": "6-10",
+          "maintenance_margin_rate_pct": "5.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 20000,
+          "notional_cap_usdt_inclusive": 50000,
+          "disclosed_leverage_label": "5",
+          "maintenance_margin_rate_pct": "10.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 50000,
+          "notional_cap_usdt_inclusive": 100000,
+          "disclosed_leverage_label": "4",
+          "maintenance_margin_rate_pct": "12.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 100000,
+          "notional_cap_usdt_inclusive": 250000,
+          "disclosed_leverage_label": "3",
+          "maintenance_margin_rate_pct": "16.67"
+        },
+        {
+          "notional_floor_usdt_exclusive": 250000,
+          "notional_cap_usdt_inclusive": 2500000,
+          "disclosed_leverage_label": "2",
+          "maintenance_margin_rate_pct": "25.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 2500000,
+          "notional_cap_usdt_inclusive": 5000000,
+          "disclosed_leverage_label": "1",
+          "maintenance_margin_rate_pct": "50.00"
+        }
+      ]
+    },
+    {
+      "symbols": [
+        "RECALLUSDT",
+        "JELLYJELLYUSDT",
+        "OPNUSDT",
+        "INUSDT",
+        "INXUSDT",
+        "TNSRUSDT",
+        "JOEUSDT",
+        "WAXPUSDT",
+        "BANKUSDT"
+      ],
+      "previous": [
+        {
+          "notional_floor_usdt_exclusive": 0,
+          "notional_cap_usdt_inclusive": 5000,
+          "disclosed_leverage_label": "11-20",
+          "maintenance_margin_rate_pct": "2.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 5000,
+          "notional_cap_usdt_inclusive": 10000,
+          "disclosed_leverage_label": "6-10",
+          "maintenance_margin_rate_pct": "5.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 10000,
+          "notional_cap_usdt_inclusive": 60000,
+          "disclosed_leverage_label": "5",
+          "maintenance_margin_rate_pct": "10.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 60000,
+          "notional_cap_usdt_inclusive": 70000,
+          "disclosed_leverage_label": "4",
+          "maintenance_margin_rate_pct": "12.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 70000,
+          "notional_cap_usdt_inclusive": 250000,
+          "disclosed_leverage_label": "3",
+          "maintenance_margin_rate_pct": "16.67"
+        },
+        {
+          "notional_floor_usdt_exclusive": 250000,
+          "notional_cap_usdt_inclusive": 2500000,
+          "disclosed_leverage_label": "2",
+          "maintenance_margin_rate_pct": "25.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 2500000,
+          "notional_cap_usdt_inclusive": 5000000,
+          "disclosed_leverage_label": "1",
+          "maintenance_margin_rate_pct": "50.00"
+        }
+      ],
+      "scheduled_new": [
+        {
+          "notional_floor_usdt_exclusive": 0,
+          "notional_cap_usdt_inclusive": 10000,
+          "disclosed_leverage_label": "6-10",
+          "maintenance_margin_rate_pct": "5.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 10000,
+          "notional_cap_usdt_inclusive": 60000,
+          "disclosed_leverage_label": "5",
+          "maintenance_margin_rate_pct": "10.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 60000,
+          "notional_cap_usdt_inclusive": 70000,
+          "disclosed_leverage_label": "4",
+          "maintenance_margin_rate_pct": "12.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 70000,
+          "notional_cap_usdt_inclusive": 250000,
+          "disclosed_leverage_label": "3",
+          "maintenance_margin_rate_pct": "16.67"
+        },
+        {
+          "notional_floor_usdt_exclusive": 250000,
+          "notional_cap_usdt_inclusive": 2500000,
+          "disclosed_leverage_label": "2",
+          "maintenance_margin_rate_pct": "25.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 2500000,
+          "notional_cap_usdt_inclusive": 5000000,
+          "disclosed_leverage_label": "1",
+          "maintenance_margin_rate_pct": "50.00"
+        }
+      ]
+    },
+    {
+      "symbols": [
+        "BULLAUSDT"
+      ],
+      "previous": [
+        {
+          "notional_floor_usdt_exclusive": 0,
+          "notional_cap_usdt_inclusive": 50000,
+          "disclosed_leverage_label": "5",
+          "maintenance_margin_rate_pct": "10.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 50000,
+          "notional_cap_usdt_inclusive": 70000,
+          "disclosed_leverage_label": "4",
+          "maintenance_margin_rate_pct": "12.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 70000,
+          "notional_cap_usdt_inclusive": 150000,
+          "disclosed_leverage_label": "3",
+          "maintenance_margin_rate_pct": "16.67"
+        },
+        {
+          "notional_floor_usdt_exclusive": 150000,
+          "notional_cap_usdt_inclusive": 2500000,
+          "disclosed_leverage_label": "2",
+          "maintenance_margin_rate_pct": "25.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 2500000,
+          "notional_cap_usdt_inclusive": 5000000,
+          "disclosed_leverage_label": "1",
+          "maintenance_margin_rate_pct": "50.00"
+        }
+      ],
+      "scheduled_new": [
+        {
+          "notional_floor_usdt_exclusive": 0,
+          "notional_cap_usdt_inclusive": 50000,
+          "disclosed_leverage_label": "4",
+          "maintenance_margin_rate_pct": "12.50"
+        },
+        {
+          "notional_floor_usdt_exclusive": 50000,
+          "notional_cap_usdt_inclusive": 100000,
+          "disclosed_leverage_label": "3",
+          "maintenance_margin_rate_pct": "16.67"
+        },
+        {
+          "notional_floor_usdt_exclusive": 100000,
+          "notional_cap_usdt_inclusive": 2500000,
+          "disclosed_leverage_label": "2",
+          "maintenance_margin_rate_pct": "25.00"
+        },
+        {
+          "notional_floor_usdt_exclusive": 2500000,
+          "notional_cap_usdt_inclusive": 5000000,
+          "disclosed_leverage_label": "1",
+          "maintenance_margin_rate_pct": "50.00"
+        }
+      ]
+    }
+  ],
+  "not_disclosed": [
+    "maintenance_amount_or_cum",
+    "unrounded_rate",
+    "account_notional_coefficient",
+    "account_fee",
+    "account_mode_or_max_exposure",
+    "complete_exchange_schedule",
+    "actual_update_completion_time",
+    "later_change_history",
+    "actual_effective_symbol_snapshot",
+    "liquidation_execution_and_mark_custody"
+  ],
+  "notices": [
+    "existing_positions_affected",
+    "collateral_ratio_impacts_unified_maintenance_margin",
+    "regional_availability_not_guaranteed",
+    "announcement_can_change_or_be_cancelled_without_notice"
+  ],
+  "economic_admission": "HOLD_CURRENTNESS_ACCOUNT_RULES_COST_FUNDING_AND_EXECUTION",
+  "data_class": "PUBLIC_OFFICIAL_RULE_FACTS_NOT_MARKET_OBSERVATIONS"
+}
