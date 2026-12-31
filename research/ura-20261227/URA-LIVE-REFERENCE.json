@@ -856,6 +856,13 @@
       "evidence_file": "experiments/pfr02-e01-fixed-cost-20270101/evidence-delta.json",
       "evidence_sha256": "409b88c8dbe25aa6596dd11cc3cf84d08909b3383d399869fef2d06762877829",
       "result_commit": "218a3ae77a28cbd445728f590823d607a76221c6"
+    },
+    {
+      "asset_file": "experiments/pfr02-e01-c-native-lock-attribution-20270101/asset-delta.jsonl",
+      "asset_sha256": "229921d211fcc8bd4c54b5b251083a4adcd56e60fdff5a9a001d535aff1bc4e5",
+      "evidence_file": "experiments/pfr02-e01-c-native-lock-attribution-20270101/evidence-delta.json",
+      "evidence_sha256": "ef8103588a1e34d8d70ef683075b7db285c9128faa8211c094eb1f9d2da44a77",
+      "result_commit": "f97c3db576d22b091aec67cb8fdbd3137a3667df"
     }
   ],
   "limits": [

@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SCOPED_NATIVE_LOCK_ATTRIBUTION_ENGINEERING_ONLY",
+  "parent_ura_commit": "3a5b439a16c0785d340ade8df67bc5ba7d583f1c",
+  "experiment_id": "PFR02-E01-C",
+  "base_assets": [
+    "URA-PFR02-E01-FIXED-COST-SENSITIVITY-20270101-1"
+  ],
+  "new_asset_id": "URA-PFR02-E01-C-NATIVE-LOCK-ATTRIBUTION-20270101-1",
+  "new_source_result_ref": "git:blob:88f3281f37ade1c1eb7e0ef92c08e818ee140bd6",
+  "raw_result_sha256": "67f57786a697c1c43c256c125761b05fe78df2a74a444c3ed04edf941a864642",
+  "result_commit": "f97c3db576d22b091aec67cb8fdbd3137a3667df",
+  "disposition": "实际原生锁决策的事前归因须只使用前一持久提交的成熟反馈（origin≤i−3）、当时状态表达、已结算仓位及完整历史，重建特征与候选信号，精确复核适用性、排名和选择。将信号供给、可用风险计划、足够匹配样本分开；未知状态不冒充金融失败。原生评分为(1+fee)*(1+mean−SE)−1，严格正值且按既有规则排序，区分非正均值、SE调整、成本否决及浮点边界；该评分非置信区间。逐锁独占选因、交叠标记和计划评价次数分别统计，后两者不可视为独立样本。独立20项合成冷核通过，C01及PFR30实际本地技术运行PASS仅证明归因可执行，不披露或解释经济输出。",
+  "retained_gaps": [
+    "描述性重建只核查当时锁定决策，不证明策略或评价器具备可预测净经济优势。",
+    "当前i−2尚未结算的结果不可用于锁定；不允许事后候选生成和政策重选。",
+    "成本否决仅为固定历史下的单锁算术描述，不是改变费率后的策略路径或因果效应。",
+    "最小匹配样本数3和原评分均为现有实现参数，不新增正式资格规则；计划评价次数相关，最后两个未结算锁无经济结果。",
+    "实际经济值、实际分类分布、排名、身份和私有结果散列不公开。正式资格NOT_EVALUATED。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:88f3281f37ade1c1eb7e0ef92c08e818ee140bd6",
+  "new_asset_content_hash": "700c77ef4883b89a32d0f474ae6029b4e486bbb3979750eca44e2da3e240a922"
+}
