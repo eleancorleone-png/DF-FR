@@ -1,0 +1,41 @@
+from planner import *
+checks=0
+def ok(x):
+    global checks
+    assert x
+    checks+=1
+def rejected(reason, f):
+    try: f()
+    except ValueError as e: ok(str(e)==reason)
+    else: raise AssertionError(reason)
+base=tuple(f"T{i:03}USDT" for i in range(100))
+args=dict(prior_closed=True, available_bytes=75*1024**3, projected_bytes=1*1024**3)
+x=make_plan(base,frozenset({"T000","T031"}),**args)
+ok(len(x)==2 and all(len(y.lane_ids)==30 for y in x))
+ok(not set(x[0].lane_ids)&set(x[1].lane_ids))
+ok(all(q[:-4] not in {"T000","T031"} for y in x for q in y.lane_ids))
+ok(x==make_plan(tuple(reversed(base)),frozenset({"T000","T031"}),**args))
+ok(all(len(y.url+"#lane="+q)<=1024 for y in x for q in y.lane_ids))
+rejected("PREDECESSOR_INDEPENDENT_CLOSURE",lambda:make_plan(base,frozenset(),**dict(args,prior_closed=False)))
+rejected("PREDECESSOR_INDEPENDENT_CLOSURE",lambda:make_plan(base,frozenset(),**dict(args,prior_closed=1)))
+rejected("D_PHYSICAL_CAPACITY",lambda:make_plan(base,frozenset(),**dict(args,available_bytes=10*1024**3)))
+rejected("DUPLICATE_IDENTITY",lambda:make_plan(base+(base[0],),frozenset(),**args))
+rejected("IDENTITY",lambda:make_plan(base+("X@KLINEUSDT",),frozenset(),**args))
+rejected("NOT_TWO_FULL_SHARDS",lambda:make_plan(base[:59],frozenset(),**args))
+rejected("SOURCE_BINDING_LENGTH",lambda:make_plan(tuple("A"*25+str(i).zfill(3)+"USDT" for i in range(60)),frozenset(),**args))
+ok(lease_seconds("a","a",1,2,1,2)==7200)
+ok(lease_seconds("a","a",1,2,1+10**9,2+2*10**9)==7198)
+rejected("CLOCK_DOMAIN",lambda:lease_seconds("a","b",1,2,1,2))
+rejected("CLOCK_BACKWARDS",lambda:lease_seconds("a","a",2,2,1,2))
+ok(can_start(5420) and not can_start(5419))
+ok(not can_observe(7200,5400))
+ok(not can_observe(7200,14480))
+ok(can_observe(14480,14480))
+row=dict(status="PASS_PFR_FRESH_BOUNDED_SPOT_SOURCE_ONLY",attempts=1,handshake_101=1,selected=30,actual_lane_receipt_count=30,closed_unique=2700,durable_witnesses=2700,local_held_lanes=0,real_orders=0,economic_values_output=0,raw_market_values_output=0,data_hashes_output=0)
+ok(outcome(30,(row,row))==("PASS_SOURCE_ONLY","PASS_SOURCE_ONLY"))
+ok(outcome(30,(row,None))==("PASS_SOURCE_ONLY","UNKNOWN"))
+ok(outcome(30,(row,dict(row,closed_unique=2699)))==("PASS_SOURCE_ONLY","HOLD"))
+ok(outcome(30,(dict(row,local_held_lanes=1),row))==("HOLD","PASS_SOURCE_ONLY"))
+ok(outcome(30,(dict(row,attempts=True),row))==("UNKNOWN","PASS_SOURCE_ONLY"))
+ok(outcome(30,(dict(row,real_orders=1),row))==("HOLD","PASS_SOURCE_ONLY"))
+print({"status":"PASS_SYNTHETIC_PLAN_ONLY","checks":checks,"network_requests":0,"real_orders":0})
