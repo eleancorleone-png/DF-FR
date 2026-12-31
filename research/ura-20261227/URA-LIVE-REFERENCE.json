@@ -870,6 +870,13 @@
       "evidence_file": "experiments/pfr02-e01-c-support-ablation-20270101/evidence-delta.json",
       "evidence_sha256": "f6052449386a9e1f2f68ae5dcaa0367801af7a190f2f9dc397907f4433fa2dbf",
       "result_commit": "8c00db2cbcf21ecd05f19d5f8e729ec13600ec56"
+    },
+    {
+      "asset_file": "experiments/pfr-signed-nominal-exposure-20270101/asset-delta.jsonl",
+      "asset_sha256": "84affe3bce9dc1f801cb75e0505a7c795a0a7696a1c321a317672623ebfd9de1",
+      "evidence_file": "experiments/pfr-signed-nominal-exposure-20270101/evidence-delta.json",
+      "evidence_sha256": "245269ed1690c64736f39aa7d4ab436a522b5ba0048e795713440f80df29fb26",
+      "result_commit": "21fcaa229ec6749d7b52e6b5584bb16147f79981"
     }
   ],
   "limits": [

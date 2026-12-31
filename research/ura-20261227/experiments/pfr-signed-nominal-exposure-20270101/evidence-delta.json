@@ -1,0 +1,27 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SCOPED_SYNTHETIC_ARITHMETIC_ONLY",
+  "parent_ura_commit": "87dc93c09cd8d028e5327a4bf015bf32ba41f56b",
+  "experiment_id": "PFR-SIGNED-LINEAR-R2",
+  "base_assets": [],
+  "new_asset_id": "URA-PFR-SIGNED-NOMINAL-EXPOSURE-20270101-1",
+  "new_source_result_ref": "git:blob:039f40c3627732529a72152e7d1e56af58661068",
+  "raw_result_sha256": "1c5c25c8ac14f70b90a1fed0aa441b692fb54686bc717935e82ef3b8bba2702c",
+  "result_commit": "21fcaa229ec6749d7b52e6b5584bb16147f79981",
+  "disposition": "有符号目标名义敞口比例r与杠杆设置、实际标记名义/E、保证金占用分别建模。线性独立人工账户用已知前一标记价P及净资产E在决策锁前计算q=sign(r)·floor((abs(r)·E/P)/step)·step，后续参考成交价不能改变锁定数量。实际人工数量变化的费用为abs(q_new−q_old)·P_ref·fee；同向增加使用数量加权入场价，减少与反向结算已实现PnL并重新核对入场名义保证金，保证金是留存资产而非费用。资金费、标记PnL及费用分别计算，观察到风险不满足即HOLD，不伪造清算。R1四方向对照后R2人工十臂含九个方向/规模交叉的自适应策略与现金，固定规模不等于固定策略。R2 28081项独立人工算术核验；生产接入及实际金融效果HOLD。",
+  "retained_gaps": [
+    "仅人工单标的逐仓线性合约，假设杠杆、名义敞口上限、精度、保证金、维护比例与费用不代表真实产品规则或账户资格。",
+    "没有真实数据、成交、资金费、真实杠杆设置、保证金阶梯、清算成交、自主策略金融有效性证据；实际成本与风险边界待验证。",
+    "原有长/现金Faber不可用于负权重；实际适用需独立的时间有效产品、风险与费用合同及真实影子因果持久接入。",
+    "跨账户共享保证金、多标的、逆向合约、期权均不支持；不得用线性公式或多次复制权益冒充。",
+    "固定规模非固定策略基线，等候选尝试预算不等于现金臂活跃搜索预算，无独立金融效益或资格结论。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:0ba0638ecc3608c9f7dd7b820fd8dc8d13eec6f8",
+  "new_asset_content_hash": "5079a5964dd96976e7d62695fc2799cb1a12d97a3e5ca39b450ca63fddf5bfa3"
+}
