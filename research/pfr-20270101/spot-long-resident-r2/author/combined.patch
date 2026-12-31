@@ -1,0 +1,138 @@
+--- /home/northstarlab/df-fr-pfr-fresh-spot-staging-20261231-private-r3/combined.py	2026-12-31 23:52:49.901278557 +0800
++++ combined.py	2027-01-01 00:23:46.864225866 +0800
+@@ -12,13 +12,21 @@
+ PIN={P:'08dcd21e525eb9ab24d0913147261f89ce70d592c2a91d8199c7c2aa34a0d98d',T:'d345c7dab19f90685f274426e3f5be8264357b13c8cfd4e375854c43c2daedc3',SN:'a937f46298e5f1fb2c6c2630ee8c223e08bd7d9bcf1dd83aa50bb6bc76142051',N/'journal_candidate.py':'7a337880a140beceb53697be572e632d2b259d25d0b903e6f015689665756fc1',N/'shared_bridge.py':'e5e6eca28a377fe9e9292ad9902f99c76ad00514edf9295f4c730fabf691cf74',N/'scale.py':'0c11a43b8b7ab80118bae052a3b12e3a2425eab88c6e4fb88039eadb4f0dba35'}
+ META='https://data-api.binance.vision/api/v3/exchangeInfo?showPermissionSets=false&symbolStatus=TRADING'
+ WS='wss://data-stream.binance.vision:443/stream?streams='
+-CAP=30;DURATION=480;AGE=7200*10**9;SCOPE='ARRIVAL_REFERENCE_LOCAL_SOURCE_ONLY'
++CAP=30;DURATION=1800;AGE=7200*10**9;SCOPE='ARRIVAL_REFERENCE_LOCAL_SOURCE_ONLY'
+ OLD=H/'df-fr-market-scale-combined-spot-r1-20261230-private'
+ OLD_PIN='8d365ed7f594aedce0636c8245f58c71ac141286918dfb9365bd3ce84aa02f89'
+ OLD_TERMINAL=H/'df-fr-resident-spot-r3r1-reboot-actual-cold-20261231/actual-cold-technical.json'
+ OLD_TERMINAL_PIN='f2b46f0f2fead7970cd37d39cd476994b06b09e561525eaa7188c3e2df262ea8'
+-MIN_D_FREE=10*1024**3;EPOCH_MARGIN=20
+-DIRECTORY_SCOPE='PFR_ONE_FRESH_SPOT_DIRECTORY_GET_ONLY';RUN_SCOPE='PFR_ONE_FRESH_SPOT_SOURCE_ONLY_BOUNDED'
++PRIOR_PASS=H/'df-fr-pfr-fresh-spot-staging-20261231-private-r3'
++PRIOR_PASS_PIN='5b90d206795a062d95fe2ba9831bbbe20bae55808814c16150b20724b3b0f9bb'
++PRIOR_CODE_PIN='089e82b4fb6e4b40e7066ea259ecdea82713acd88b11c467c6a393ba07f3adcd'
++MIN_D_FREE=10*1024**3;EPOCH_MARGIN=20;STOP=False
++class NominalDeadline(ValueError):pass
++class StopRequested(ValueError):pass
++def request_stop(*_):
++ global STOP
++ STOP=True
++DIRECTORY_SCOPE='PFR_LONG_RESIDENT_SPOT_DIRECTORY_GET_ONLY';RUN_SCOPE='PFR_LONG_RESIDENT_SPOT_SOURCE_ONLY_1800'
+ VALID=re.compile(r'[A-Z0-9]{1,30}USDT\Z');FROZEN={'BTC','ETH','SOL'}
+ def need(x,c='LOCAL_PREPARATION'):
+  if not x:raise ValueError(c)
+@@ -46,7 +54,7 @@
+  finally:
+   d=os.open(p.parent,os.O_DIRECTORY);os.fsync(d);os.close(d)
+ def boot():return Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+-def source_pins():return {**{str(p):h for p,h in PIN.items()},str(OLD/'combined.py'):OLD_PIN,str(OLD_TERMINAL):OLD_TERMINAL_PIN}
++def source_pins():return {**{str(p):h for p,h in PIN.items()},str(OLD/'combined.py'):OLD_PIN,str(OLD_TERMINAL):OLD_TERMINAL_PIN,str(PRIOR_PASS/'combined.py'):PRIOR_CODE_PIN,str(PRIOR_PASS/'run-technical.json'):PRIOR_PASS_PIN}
+ def auth(k):return {'scope':k,'code_sha256':sha(Path(__file__)),'source_code_pins':source_pins()}
+ def modules():
+  sys.path.insert(0,str(SN.parent));m=load('batch_snapshot_original',SN);sys.path.pop(0)
+@@ -58,14 +66,22 @@
+  need(OLD_TERMINAL.is_file() and not OLD_TERMINAL.is_symlink() and sha(OLD_TERMINAL)==OLD_TERMINAL_PIN,'OLD_TERMINAL_PIN')
+  z=json.loads(OLD_TERMINAL.read_bytes())
+  need(z.get('restart')=='NOT_ALLOWED' and z.get('last_hold',{}).get('transport_category')=='UNKNOWN_TRANSPORT' and z.get('outcomes',{}).get('HOLD')==1,'OLD_HOLD_RETAINED')
+- need(shutil.disk_usage('/mnt/d').free>=MIN_D_FREE,'D_PHYSICAL_CAPACITY')
++ need(sha(PRIOR_PASS/'combined.py')==PRIOR_CODE_PIN and sha(PRIOR_PASS/'run-technical.json')==PRIOR_PASS_PIN,'PRIOR_SUCCESS_PIN')
++ z=private(PRIOR_PASS/'run-technical.json')
++ need(z.get('status')=='PASS_PFR_FRESH_BOUNDED_SPOT_SOURCE_ONLY' and z['selected']==z['actual_lane_receipt_count']==30 and z['closed_unique']==z['durable_witnesses']==240 and z['local_held_lanes']==0,'PRIOR_SUCCESS_NOT_OLD_HOLD')
++ a=private(PRIOR_PASS/'run-authorized.json');prior=private(PRIOR_PASS/'batch-prelock.private.json')
++ need(a=={'scope':'PFR_ONE_FRESH_SPOT_SOURCE_ONLY_BOUNDED','code_sha256':PRIOR_CODE_PIN,'source_code_pins':prior['source_code_pins'],'selected_count':30,'prelock_private_sha':hashlib.sha256(private_bytes(PRIOR_PASS/'batch-prelock.private.json')).hexdigest()},'PRIOR_PASS_PRELOCK_BINDING')
++ disk_guard()
++def disk_guard():need(shutil.disk_usage('/mnt/d').free>=MIN_D_FREE,'D_PHYSICAL_CAPACITY')
+ def lease_remaining(cfg,now_boot,now_mono,now_wall):
+  m,w=cfg.get('received_mono'),cfg.get('received_wall')
+  need(cfg.get('boot')==now_boot and all(type(x) is int for x in (m,w,now_mono,now_wall)) and 0<=m<=now_mono and 0<=w<=now_wall,'METADATA_CLOCK_OR_BOOT')
+  return min(AGE-(now_mono-m),AGE-(now_wall-w))
+ def remaining(cfg):return lease_remaining(cfg,boot(),time.monotonic_ns(),time.time_ns())
+ def receive_cutoff(remaining_ns,now,deadline):
+- need(remaining_ns>0 and type(now)is int and now<deadline,'SOURCE_CUTOFF')
++ need(remaining_ns>0 and type(now)is int,'SOURCE_LEASE_OR_CLOCK')
++ if STOP:raise StopRequested('STOP_REQUESTED')
++ if now>=deadline:raise NominalDeadline('NOMINAL_EPOCH_END')
+  return min(10,remaining_ns/1e9,(deadline-now)/1e9)
+ def bounded_receive(feed,deadline,cfg):
+  budget=receive_cutoff(remaining(cfg),time.monotonic_ns(),deadline)
+@@ -94,6 +110,9 @@
+  old=private(OLD/'batch-prelock.private.json');syms=old.get('symbols')
+  need(type(syms)is list and len(syms)==30 and len(set(syms))==30 and all(type(x)is str and VALID.fullmatch(x) for x in syms),'OLD_COHORT')
+  out.update(x[:-4] for x in syms)
++ prior=private(PRIOR_PASS/'batch-prelock.private.json');syms=prior.get('symbols')
++ need(type(syms)is list and len(syms)==30 and len(set(syms))==30 and all(type(x)is str and VALID.fullmatch(x) for x in syms),'PREVIOUS_PASS_COHORT')
++ out.update(x[:-4] for x in syms)
+  return out
+ def choose(info,S,P,excluded):
+  need(type(info)is dict and type(info.get('symbols'))is list,'METADATA_SCHEMA')
+@@ -168,6 +187,7 @@
+  return (p,t,s,j,b,m),cfg
+ def run():
+  safe_dir(R);host_guard();mods,cfg=config();p,t,s,j,b,m=mods
++ signal.signal(signal.SIGTERM,request_stop);signal.signal(signal.SIGINT,request_stop)
+  need(private(R/'run-authorized.json')=={**auth(RUN_SCOPE),'selected_count':len(cfg['symbols']),'prelock_private_sha':sha(R/'batch-prelock.private.json')},'AUTH')
+  need(p.websocket.__version__=='1.9.2' and not urllib.request.getproxies(),'NETWORK_ENV')
+  # No economics or candidate generator: new source-only technical consumer.
+@@ -183,6 +203,7 @@
+  # Preserve exact transport adapter; one class selection before connection.
+  t.ObservedWebSocket=LimitedSocket
+  directory_proof(cfg) # exact proof recheck before reservation
++ need(not STOP,'STOP_BEFORE_RESERVATION')
+  save(R/'run-attempt.json',{'connections_reserved':1,'retries':0,'scope':RUN_SCOPE})
+  ws=None;lanes=[]
+  try:
+@@ -196,24 +217,31 @@
+     route=b.BoundRoute('SPOT_COMBINED_BOUNDED',('SPOT',q),source,q,q.lower()+'@kline_1m',p.validate,p.P.safe_json,lambda raw,q=q:raw.get('s')==q)
+     db=path/'live.sqlite';j.init(db,SCOPE,512,source=source);lanes.append((route,db))
+    host_guard();directory_proof(cfg) # recheck same bytes and lease under fresh lane fences
++   if STOP:raise StopRequested('STOP_PRECONNECT')
+    # lock witness before 101 receipt, all lane clocks identical.
+    lw=time.time_ns();out['attempts']=1;p.websocket.enableTrace(False)
+    ws=t.connect(url,timeout=10,redirect_limit=0,sslopt={'cert_reqs':ssl.CERT_REQUIRED,'check_hostname':True})
+    need(ws.connected and ws.getstatus()==101,'CONNECT');out['handshake_101']=1
+    cn,cw=time.monotonic_ns(),time.time_ns();writers=[b.Lane(r,stack.enter_context(r.writer(j,db,cn,cw,lw)),technical_consumer) for r,db in lanes]
+    bridge=b.SharedReceiveBridge(writers,p.P.safe_json);feed=t.Feed(ws,R/'transport-failures-technical.jsonl');deadline=cn+DURATION*10**9
+-   while time.monotonic_ns()<deadline:
++   next_disk_check=cn+60*10**9
++   while time.monotonic_ns()<deadline and not STOP:
++    if time.monotonic_ns()>=next_disk_check:
++     disk_guard();next_disk_check=time.monotonic_ns()+60*10**9
+     remaining_seconds=(deadline-time.monotonic_ns())/1e9
+     if remaining_seconds<=0:break
+     try:
+      v=bridge.receive_once(lambda:bounded_receive(feed,deadline,cfg))
++    except (NominalDeadline,StopRequested):break
+     except t.ReceiveOutcome as e:
+-     if e.category=='TRANSPORT_TIMEOUT' and remaining_seconds<=10 and time.monotonic_ns()>=deadline:break
++     if e.category=='TRANSPORT_TIMEOUT' and (STOP or (remaining_seconds<=10 and time.monotonic_ns()>=deadline)):break
+      raise
+     out['received_frames']+=1
+     if bridge.stopped:raise ValueError('SHARD_HOLD')
+    out['local_held_lanes']=len(bridge.blocked)
+-   out['status']='CLOSED_BOUNDED_SESSION'
++   out['status']='STOPPED_REQUESTED' if STOP else 'CLOSED_BOUNDED_SESSION'
++ except StopRequested:
++  out['status']='STOPPED_REQUESTED'
+  except Exception:
+   out['status']='HOLD_BOUNDED_SOURCE_OR_DURABILITY'
+  finally:
+@@ -227,6 +255,7 @@
+     out['durable_witnesses']+=q['persisted_commit_witnesses'];out['closed_unique']+=q['closed_unique_records'];out['actual_lane_receipt_count']+=int(q['persisted_commit_witnesses']>0)
+    if out['status']=='CLOSED_BOUNDED_SESSION' and out['closed_unique']==out['durable_witnesses'] and out['actual_lane_receipt_count']==len(symbols) and out['local_held_lanes']==0:out['status']='PASS_PFR_FRESH_BOUNDED_SPOT_SOURCE_ONLY'
+    elif out['status']=='CLOSED_BOUNDED_SESSION':out['status']='HOLD_INCOMPLETE_BATCH_OR_LOCAL_LANES'
++   elif out['status']=='STOPPED_REQUESTED' and out['closed_unique']!=out['durable_witnesses']:out['status']='HOLD_STOP_DURABILITY_UNKNOWN'
+   except Exception:out['status']='HOLD_JOURNAL_READBACK'
+   save(R/'run-technical.json',out)
+  return out
+@@ -236,6 +265,6 @@
+   if sys.argv[1:]==['directory']:out=directory()
+   elif sys.argv[1:]==['run']:out=run()
+   else:raise ValueError('MODE')
+-  print(json.dumps(out,sort_keys=True));sys.exit(0 if out['status'].startswith('PASS_') else 78)
++  print(json.dumps(out,sort_keys=True));sys.exit(0 if out['status'].startswith('PASS_') or out['status']=='STOPPED_REQUESTED' else 78)
+  except Exception:
+   print('HOLD_LOCAL_PREPARATION_OR_AUTH');sys.exit(78)

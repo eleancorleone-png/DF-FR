@@ -1,0 +1,49 @@
+{
+  "actual_authorizations": 0,
+  "actual_deployment": false,
+  "actual_market_requests": 0,
+  "actual_socket_connections": 0,
+  "cases": {
+    "late": {
+      "actual_market_requests": 0,
+      "actual_socket_connections": 0,
+      "seconds": 1.026,
+      "status": "PASS_PFR_FRESH_BOUNDED_SPOT_SOURCE_ONLY",
+      "width": 2,
+      "witnesses": 2
+    },
+    "load": {
+      "actual_market_requests": 0,
+      "actual_socket_connections": 0,
+      "seconds": 12.221,
+      "status": "PASS_PFR_FRESH_BOUNDED_SPOT_SOURCE_ONLY",
+      "width": 30,
+      "witnesses": 900
+    },
+    "stop": {
+      "actual_market_requests": 0,
+      "actual_socket_connections": 0,
+      "seconds": 0.037,
+      "status": "STOPPED_REQUESTED",
+      "width": 2,
+      "witnesses": 2
+    },
+    "stop_timeout": {
+      "actual_market_requests": 0,
+      "actual_socket_connections": 0,
+      "seconds": 0.036,
+      "status": "STOPPED_REQUESTED",
+      "width": 2,
+      "witnesses": 2
+    },
+    "tls": {
+      "actual_market_requests": 0,
+      "actual_socket_connections": 0,
+      "seconds": 0.039,
+      "status": "HOLD_BOUNDED_SOURCE_OR_DURABILITY",
+      "width": 2,
+      "witnesses": 2
+    }
+  },
+  "status": "PASS_LONG_RESIDENT_DIRECTED_SYNTHETIC_ONLY"
+}
