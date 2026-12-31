@@ -1,0 +1,113 @@
+"""Exact bounded closed-cohort adapter; public code and SYNTHETIC author test only.
+Economic outputs are private, not financial qualification, never stdout.
+"""
+from pathlib import Path
+import os,sys,stat,json,sqlite3,hashlib,re,importlib.util,contextlib
+HERE=Path(__file__).resolve().parent
+OBS_SHA='515787b03b31d7ce3186843e9f9fadacb21ad28f7050d8d4966488771ca7e1e5'
+WRAP_SHA='c97087a4bab038c91534cf7330030ede9abb73d16bd33ecd202e334cb4e54a7a'
+PINS={'__init__.py':'4f178b8f3a45c78c93f23c29b2d50ed06087de23ec5cd8f500e1805188eac41a','_faber.py':'77a0ca5cb7907df779dc5b89fef6d849c7af969ddb0171d44a89da98b8cf72f6','_native_fixture.py':'79632dd77025c6f22d653523a5e008c126432e2eed8597fe31b134c306e42d77','_paired.py':'cd58b205b39c3901196ece2a2bbd51b3df68c2ad50258fef5eeea535243b4438','analysis.py':'eb8df33c69d5f31c62f348006113d5ec9df76fe20003eea27349d28e7061d882','test_analysis.py':'30892ee1ff7cff8304cf3e8a0f49d005dc697e5bb46f1a78c42e53739426b628'}
+def need(x):
+ if not x:raise ValueError("HOLD")
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def reg(p):
+ s=p.lstat();need(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and not p.is_symlink())
+def pins():
+ for n,h in PINS.items():
+  p=HERE/'df_fr_shadow_evidence'/n;reg(p);need(sha(p)==h)
+def private_bytes(p):
+ fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ try:
+  s=os.fstat(fd);need(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==0o600 and s.st_size<=16*1024*1024)
+  with os.fdopen(os.dup(fd),'rb') as f:return f.read(16*1024*1024+1)
+ finally:os.close(fd)
+def unique(pairs):
+ out={}
+ for k,v in pairs:need(k not in out);out[k]=v
+ return out
+def read(p):return json.loads(private_bytes(p),object_pairs_hook=unique)
+def terminal_gate(terminal,tech,tech2,final,hold):
+ need(not hold and tech==tech2 and final=={'status':'FINAL_GUARDED_REFERENCE_PILOT'})
+ need(terminal['status']=='SYSTEMD_STOP_POST_RECEIPT' and terminal['started'] is True and terminal['service_result']=='success' and terminal['exit_code_kind']=='exited' and terminal['exit_status']=='0')
+ need(terminal['child_final_present'] is True and terminal['child_technical_present'] is True and terminal['child_hold_present'] is False)
+ need(tech['status']=='PASS_BASE_SPOT_LONG_AUTONOMOUS_REFERENCE_PILOT')
+ for k,n in {'decision_locks':191,'settled_reference_intervals':189,'paired_all_arm_prefix':189,'pending_unscored_decisions':2,'paired_arm_count':5,'new_ws':0,'new_get':0,'real_orders':0,'actual_fills':0,'economic_values_output':0,'raw_market_values_output':0}.items():
+  need(type(tech[k])is int and tech[k]==n)
+ need(tech['formal_qualification']=='NOT_EVALUATED' and tech['absolute_clock']=='HOLD')
+def report_gate(r,scope):
+ need(r['status']=='DESCRIPTIVE_COMMON_PREFIX' and r['evidence']==scope['evidence'] and r['terminal']=='UNKNOWN')
+ for k,n in {'witnessed_decisions':191,'mature_intervals':189,'paired_intervals':189,'pending_unscored':2,'unwitnessed_tail':0,'unpaired_mature_tail':0}.items():need(type(r[k])is int and r[k]==n)
+ need(r['uncertainty']['status']=='UNKNOWN' and r['uncertainty']['prospective_replication']=='UNKNOWN')
+ need(r['diagnosis']['identifiable_root_cause']=='UNKNOWN' and r['diagnosis']['matching']['market_context_causal_effect']=='UNKNOWN')
+def evaluate(q,rows,scope,epoch,marker_bytes,arm_bytes,fee,step):
+ from df_fr_shadow_evidence import analyze_window
+ need(len(rows)==240)
+ need(q.execute('PRAGMA integrity_check').fetchall()==[('ok',)] and not q.execute('PRAGMA foreign_key_check').fetchall())
+ r=analyze_window(q,rows,scope=scope,epoch=epoch,marker_bytes=marker_bytes,arm_bytes=arm_bytes,expected_fee=fee,step=step,terminal='NORMAL_VERIFIED',plan=None)
+ report_gate(r,scope);return r
+def save_private(folder,r):
+ need(folder.is_dir() and not folder.is_symlink() and folder.stat().st_uid==os.getuid() and stat.S_IMODE(folder.stat().st_mode)==0o700)
+ p=folder/'actual-economic.private.json'
+ data=json.dumps({'scope':'DESCRIPTIVE_REFERENCE_ONLY_NO_FINANCIAL_QUALIFICATION','terminal_local_check':'NORMAL_SERVICE_AND_CHILD','prospective_inference':'UNKNOWN','report':r},sort_keys=True,allow_nan=False).encode()+b'\n'
+ fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+ with os.fdopen(fd,'wb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+ dfd=os.open(folder,os.O_DIRECTORY|os.O_RDONLY|os.O_NOFOLLOW)
+ try:os.fsync(dfd)
+ finally:os.close(dfd)
+def actual():
+ need(os.getuid()==1000 and HERE==Path.home()/'df-fr-closed-window-econ-adapter-20270101')
+ pins()
+ R=Path.home()/'df-fr-base-spot-observer-long-r1r2-20261231-private';D=R/'native-run-private'
+ W=Path.home()/'df-fr-resident-observer-base-spot-r1r2-20261231-private'
+ for folder in (R,D,W):need(folder.is_dir() and not folder.is_symlink() and folder.stat().st_uid==os.getuid())
+ code=R/'observer.py';reg(code);need(sha(code)==OBS_SHA)
+ sys.path.insert(0,str(R));spec=importlib.util.spec_from_file_location('observer',code);O=importlib.util.module_from_spec(spec);spec.loader.exec_module(O)
+ a=O.auth();O.verify_root(D);src=O.source_module();m=O.build_consumer(True);b=src.source_binding()
+ terminal=read(W/'terminal.json');tech=read(D/'technical.json')
+ terminal_gate(terminal,tech,read(D/'technical-candidate.json'),read(D/'final-witness.json'),os.path.lexists(D/'terminal-hold.json'))
+ man=read(W/'manifest.json');submitted=read(W/'submitted.json');started=read(W/'started.json');returned=read(W/'submission-return.json')
+ need(man['candidate']==str(code) and man['fixture_mode'] is None and man['unit']=='df-fr-resident-observer-base-spot-r1r2-20261231' and man['runtime_s']==12090)
+ need(man['wrapper_sha256']==WRAP_SHA and sha(Path.home()/'df-fr-resident-observer-wrapper-20261230-synthetic/wrapper.py')==WRAP_SHA)
+ need(man['pins'].get(str(code))==OBS_SHA and all(Path(k).is_file() and not Path(k).is_symlink() and sha(Path(k))==v for k,v in man['pins'].items()))
+ need(returned['returncode']==0 and submitted['mono_ns']<=started['mono_ns'])
+ marker_bytes=private_bytes(D/'preheat-marker.private.json');arm_bytes=private_bytes(D/'preheat-armed.private.json')
+ marker=json.loads(marker_bytes,object_pairs_hook=unique);arm=json.loads(arm_bytes,object_pairs_hook=unique)
+ need(marker['scope']=='EXPOSED_PREHEAT_ONLY_NO_DECISIONS' and len(marker['rows'])==49 and marker['source']==b['source'])
+ match=re.fullmatch(r'GEN-(\d+)-SEG-(\d+)',marker['session']);need(match is not None);g,sg=map(int,match.groups())
+ O.validate_authorization(a,marker['epoch'],b,g,sg,OBS_SHA,{str(k):v for k,v in O.PINS.items()})
+ reg(D/'native.sqlite');reg(src.LANE/'live.sqlite')
+ with contextlib.closing(O.connect(D/'native.sqlite','ro')) as q:
+  need(q.execute('PRAGMA query_only').fetchone()==(1,));q.execute('BEGIN')
+  rows=q.execute('SELECT i,source_index,source_receive,source_witness,source_seq,state,receipt,witness,witness_done FROM commits ORDER BY i LIMIT 192').fetchall()
+  need(len(rows)==191 and [x[0] for x in rows]==list(range(50,241)) and all(x[2]<x[3]<x[7]<x[8] for x in rows))
+  need(all(x[1]+1==z[1] and x[4]<z[4] and x[8]<z[2] for x,z in zip(rows,rows[1:])))
+  st0=json.loads(rows[0][5]);pa=st0['preheat_authority']
+  need(started['mono_ns']<pa['startup_cut']<pa['armed_mono_ns']<pa['durable_arm_completion_mono_ns']<rows[0][2])
+  seqs=marker['rows']+[dict(index=x[1],seq=x[4],received=x[2],witness=x[3]) for x in rows]
+  with contextlib.closing(sqlite3.connect((src.LANE/'live.sqlite').resolve().as_uri()+'?mode=ro',uri=True,timeout=3)) as db:
+   db.execute('PRAGMA query_only=ON');db.execute('BEGIN')
+   need(db.execute('SELECT scope,source FROM meta WHERE singleton=1').fetchone()==(b['scope'],b['source']))
+   connected=db.execute('SELECT connected_mono FROM sessions WHERE generation=?',(g,)).fetchone()
+   need(connected is not None and marker['epoch']['start_mono_ns']<=connected[0]<marker['startup_cut'])
+   rr=db.execute('SELECT seq,open_ms,event_ms,generation,segment,record_index,received_mono,bar,envelope,receipt,witness_mono FROM observations WHERE generation=? AND segment=? AND record_index BETWEEN ? AND ? ORDER BY record_index LIMIT 241',(g,sg,seqs[0]['index'],seqs[-1]['index'])).fetchall()
+   need(len(rr)==240);ev=[src.check_row(x,b,g,sg,i) for i,x in enumerate(rr,1)]
+   db.rollback()
+  for i,(x,z) in enumerate(zip(ev,seqs),1):need(dict(index=x['source_index'],seq=x['seq'],received=x['event']['received_mono_ns'],witness=x['witness'])==z and x['event']['record_index']==i)
+  scope=st0['paired']['scope'];need(scope['evidence']=='REFERENCE_ONLY' and scope['source']==b['source'] and scope['session']==marker['session'] and scope['cadence_seconds']==60)
+  r=evaluate(q,ev,scope,marker['epoch'],marker_bytes,arm_bytes,m.COST,m.env['economic']['step'])
+  q.rollback()
+ save_private(HERE,r)
+def main():
+ # Suppress dependency and exception output even if an inner function writes to fd 1/2.
+ # Restore ONLY a fixed technical receipt, never exception detail or report.
+ fd=os.dup(1);null=os.open(os.devnull,os.O_WRONLY);os.dup2(null,1);os.dup2(null,2);os.close(null)
+ result={'status':'HOLD_CLOSED_WINDOW_ADAPTER','economic_values_output':0,'raw_values_output':0,'private_hashes_output':0,'new_requests':0,'real_orders':0,'qualification':'NOT_EVALUATED'}
+ rc=1
+ try:
+  need(sys.argv[1:]==['--actual'])
+  actual();result.update(status='PASS_LOCAL_DESCRIPTIVE_PRIVATE_ONLY',decision_records=191,paired_intervals=189,pending_unscored=2,prospective_inference='UNKNOWN');rc=0
+ except BaseException:pass
+ # use original duplicated fd, do not restore logs or exception details.
+ with os.fdopen(fd,'w') as out:out.write(json.dumps(result,sort_keys=True)+'\n')
+ return rc
+if __name__=='__main__':sys.exit(main())

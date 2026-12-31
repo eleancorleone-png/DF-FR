@@ -1,0 +1,24 @@
+--- transport_r2.py
++++ transport_future.py
+@@ -51,9 +51,10 @@
+  try:os.fsync(fd)
+  finally:os.close(fd)
+ class Feed:
+- def __init__(self,ws,log=None):
++ def __init__(self,ws,log=None,*,intentional_stop_type=None):
+   if not isinstance(ws,ObservedWebSocket):raise ValueError('OBSERVED_SOCKET_REQUIRED')
+-  self.ws=ws;self.log=log
++  if intentional_stop_type is not None and (type(intentional_stop_type) is not type or not issubclass(intentional_stop_type,Exception) or intentional_stop_type is Exception):raise ValueError('INTENTIONAL_STOP_TYPE')
++  self.ws=ws;self.log=log;self.intentional_stop_type=intentional_stop_type
+  def fail(self,c,e=None,k='NONE'):
+   ex=cls(e)
+   if self.log is not None:
+@@ -69,6 +70,8 @@
+    w.settimeout(remaining)
+    with w.readlock:opcode,frame=w.recv_data_frame(control_frame=False)
+   except Exception as e:
++   # Internal control flow requested by the resident signal handler is not a transport event.
++   if type(e) is self.intentional_stop_type:raise
+    c=m.classify_receive(w,exc=e,established=bool(established))
+    self.fail(c,e,'ACK_FAILED_STATUS_UNKNOWN' if w.close_frame_observed else 'NONE')
+   if opcode==ABNF.OPCODE_CLOSE:self.fail('EXPLICIT_CLOSE_HOLD',k=close_kind(frame.data))

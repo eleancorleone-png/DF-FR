@@ -1,0 +1,11 @@
+--- persistent.py
++++ persistent_future.py
+@@ -167,7 +167,7 @@
+    writers=[b.Lane(r,stack.enter_context(r.writer(j,db,cn,cw,lw)),p.C.advance) for r,db in lanes]
+    need(all(l.writer.generation==ep for l in writers),'NEW_EPOCH_GENERATION')
+    bridge=b.SharedReceiveBridge(writers,p.P.safe_json);bridge.blocked={writers[i].route.stream for i in blocked}
+-   feed=t.Feed(ws,e/'transport-failures-technical.jsonl');deadline=cn+min(LIMIT*10**9,remaining(c,cfg))
++   feed=t.Feed(ws,e/'transport-failures-technical.jsonl',intentional_stop_type=Termination);deadline=cn+min(LIMIT*10**9,remaining(c,cfg))
+    need(deadline>cn,'HOLD_METADATA_EXPIRY')
+    while time.monotonic_ns()<deadline:
+     remain=(deadline-time.monotonic_ns())/1e9
