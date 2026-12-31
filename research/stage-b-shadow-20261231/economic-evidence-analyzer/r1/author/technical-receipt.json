@@ -1,0 +1,41 @@
+{
+  "schema": "DF_FR_SHADOW_ECONOMIC_EVIDENCE_R1_TECHNICAL",
+  "execution_scope": "SYNTHETIC_ONLY",
+  "review_status": "AUTHOR_REGRESSION_READY_FOR_DOT_INDEPENDENT_COLD_REVIEW",
+  "public_main_commit": "eb20e1768d4fc89057ac4e92e3a01450a0e0833b",
+  "original_cold_verdict": "PRESERVED_AT_SOURCE",
+  "verification": {
+    "original_preserved_cold_suite_passed": 15,
+    "r1_author_suite_passed": 15,
+    "r1_preserved_fixture_regression_passed": 13,
+    "r1_preserved_fixture_regression_reused_tests": 11,
+    "r1_old_new_counterexample_comparisons": 2,
+    "pinned_paired_faber_native_extracts_byte_equal": true,
+    "five_arm_arithmetic_checked_against": "PRESERVED_COLD_FRACTION_LEDGER",
+    "economics_equal_on_both_counterexamples": true
+  },
+  "counterexamples": {
+    "context_conflict": {
+      "original": "MATCHING_COUNT_INCREMENTED",
+      "r1": "UNKNOWN_CONTEXT_STATUS_SNAPSHOT_MISMATCH",
+      "r1_matching_counts": "NULL",
+      "source_time": "VERIFIED_EXACT_JOIN",
+      "economics": "UNCHANGED"
+    },
+    "reused_backdated_plan": {
+      "original": "BANDS_IN_BOTH_WINDOWS_AND_LOCAL_POSITIVE_LABEL_IN_ONE",
+      "r1": "UNKNOWN_PROSPECTIVE_PLAN_AND_TERMINAL_NOT_BOUND_IN_BOTH",
+      "r1_normal_terminal_from_caller_string": "UNKNOWN",
+      "economics": "UNCHANGED"
+    }
+  },
+  "remaining": {
+    "prospective_replication": "UNKNOWN",
+    "real_economic_effect": "NOT_ESTABLISHED",
+    "root_cause": "UNKNOWN",
+    "read_only_open": "CALLER_ESTABLISHES_MODE_RO"
+  },
+  "restricted_data_access_count": 0,
+  "real_economic_values_in_outputs": 0,
+  "remote_or_service_writes": 0
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "DF_FR_SHADOW_ECONOMIC_COLD_REVIEW_V1",
+  "execution_scope": "SYNTHETIC_ONLY",
+  "verdict": {
+    "synthetic_descriptive_pairing_and_economics": "GO",
+    "context_diagnostic_integrity": "HOLD",
+    "standalone_prospective_inference": "HOLD",
+    "real_economic_effect": "NOT_ESTABLISHED_HOLD",
+    "identifiable_root_cause": "UNKNOWN"
+  },
+  "inputs": {
+    "repository": "eleancorleone-png/DF-FR",
+    "public_main_commit": "eb20e1768d4fc89057ac4e92e3a01450a0e0833b",
+    "public_technical_receipt_commit": "9a9424b44f0a6df24c30371a5980b2e0aed5babb",
+    "reviewed_source_archive_sha256": "c2b6242e22c78eee91f62da5b99930d24602b98ce3a54af9c895b889476cee78",
+    "author_output_access": "READ_ONLY"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "writer": "PUBLIC_PREHEAT_CONSUMER_ADVANCE_PERSIST_AND_READBACK_EXTRACTS",
+    "source_features_rank_and_clock": "SYNTHETIC_SUBSTITUTES",
+    "reader": "SQLITE_MODE_RO_QUERY_ONLY_BEGIN",
+    "paired_code_byte_equal": true,
+    "faber_function_ast_matches": 2,
+    "native_function_ast_matches": 8
+  },
+  "verification": {
+    "independent_test_file": "synthetic_checks.py",
+    "independent_tests_passed": 15,
+    "author_tests_passed_separately": 16,
+    "economic_oracle": "INDEPENDENT_FRACTION_LEDGER",
+    "uncertainty_oracle": "DIRECT_CIRCULAR_INDEX_RESAMPLING",
+    "unit": "ONE_PAIRED_NET_LOG_DELTA_PER_MATURE_INTERVAL_PER_CONTRAST",
+    "candidate_feedback_used_as_independent_samples": false,
+    "synthetic_read_snapshot_bytes_unchanged": true,
+    "synthetic_witnessed_decisions": 47,
+    "synthetic_common_mature_prefix": 45,
+    "synthetic_pending_unscored": 2
+  },
+  "counterexamples": [
+    {
+      "test": "test_11_counterexample_context_receipt_conflicts_with_snapshot",
+      "result": "ACCEPTED_CONTEXT_CONFLICT_CHANGED_MATCHING_COUNT_ONLY",
+      "context_not_valid_delta": 1,
+      "root_cause": "UNKNOWN"
+    },
+    {
+      "test": "test_12_counterexample_plan_reuse_and_terminal_are_external_attestations",
+      "result": "REUSED_BACKDATED_PLAN_AND_CALLER_NORMAL_LABEL_GENERATED_TWO_BANDS",
+      "one_window_status": "LOCAL_POSITIVE_VS_ALL_CONTROLS_UNDER_BLOCK_ASSUMPTIONS",
+      "prospective_replication": "UNKNOWN"
+    },
+    {
+      "test": "test_14_query_only_is_not_a_proof_of_read_only_open",
+      "result": "CALLER_MUST_ENFORCE_ACTUAL_READ_ONLY_OPEN"
+    }
+  ],
+  "public_technical_receipt_allowlist": {
+    "lanes": ["lane02", "lane03"],
+    "warmup_rows_each": 49,
+    "source_rows_matched_each": 96,
+    "witnessed_decisions_each": 47,
+    "paired_arms_each": 5,
+    "common_mature_prefix_each": 45,
+    "pending_unscored_each": 2,
+    "terminal": "INTERRUPTED_TERM_NO_CHILD_TERMINAL",
+    "exact_term_sender": "UNKNOWN"
+  },
+  "restricted_data_access_count": 0,
+  "real_economic_values_in_review_outputs": 0,
+  "remote_or_service_writes": 0
+}
