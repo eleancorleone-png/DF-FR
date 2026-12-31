@@ -1,0 +1,11 @@
+# PFR02 E01 A — cost sensitivity, fixed decision paths
+
+This is an engineering and methodology archive. It contains exact reviewed source, synthetic tests and technical receipts only. No market data, derived economic measurements, sign/rank outcomes, private result identifiers or private output digests are published.
+
+The binary risk/cash L1 fraction changes by two per full switch: the inherited coefficient .0025 corresponds to 50bp per executed risky notional switch. The retrospective fixed-path diagnostic preserves decisions and the original ledger; it applies the predeclared gross/fee-only/stress scenarios and an analytical break-even equation. Actual commission, spread, slippage, fills and executable capacity remain unknown (A3). The 10bp public fee-only reference is not an actual account fee and 25/100bp are hypothetical stresses.
+
+R1 independent numerical review HOLD is preserved. R2 corrects strict signs near machine roundoff, preserves native A1 parity, and independently passes scoped synthetic controls. C01 actual local fixed-decision calculation passed as a technical run; its economic result remains private and is not interpreted here. The short PFR30 adapter was independently reviewed and widened the exact same pure calculation to a second bounded source. Its R2 actual run saved a durable private result but returned HOLD on JSON tuple/list readback; this original terminal HOLD is preserved. Independent recovery subsequently verified canonical byte equality, terminal custody and native A1 parity (50 checks), with no adapter rerun, new market request, overwrite or new private output. The R3 synthetic readback correction is retained as a separate future code candidate, not claimed executed or independently authorized.
+
+The recovery receipt is a post-run transcription of the actual safe tool result; the verifier is the executed stdin source retained after completion. Source-code hashes in the attached reviews identify code only, not restricted result or raw-data hashes.
+
+These runs provide no published financial conclusion, no new independent forward evidence, no formal qualification, no account-specific execution cost evidence, no real orders. Counterfactual repricing does not recreate a reoptimized policy, nor imply prospective profitability. All existing frozen and historical evidence remains unchanged.
