@@ -1,0 +1,53 @@
+import ast,hashlib,types,tempfile,re,json
+from pathlib import Path
+base=Path('/home/northstarlab/df-fr-pfr-single-multilane-20270101-future-r2')
+PINS={'source/combined.py':'<REDACTED_ORIGINAL_PIN_R2_SOURCE_COMBINED_PY>','source/readiness.py':'e7b7bf84cd65ac36471546634fbd414dd0df6cecf1f3cd9cf720c34ea1b62c96','observer-000/observer.py':'<REDACTED_ORIGINAL_PIN_R2_OBSERVER_000_OBSERVER_PY>','observer-000/source_adapter.py':'<REDACTED_ORIGINAL_PIN_R2_OBSERVER_000_SOURCE_ADAPTER_PY>','observer-001/observer.py':'<REDACTED_ORIGINAL_PIN_R2_OBSERVER_001_OBSERVER_PY>','observer-001/source_adapter.py':'<REDACTED_ORIGINAL_PIN_R2_OBSERVER_001_SOURCE_ADAPTER_PY>','observer-002/observer.py':'<REDACTED_ORIGINAL_PIN_R2_OBSERVER_002_OBSERVER_PY>','observer-002/source_adapter.py':'<REDACTED_ORIGINAL_PIN_R2_OBSERVER_002_SOURCE_ADAPTER_PY>','controls.py':'8a1d94fff28e40d102b0bb712a1747ba532584378c16507d6b055e1bc7feb795'}
+n=0
+def ck(b):
+ global n
+ assert b;n+=1
+for f,h in PINS.items():ck(hashlib.sha256((base/f).read_bytes()).hexdigest()==h)
+tree=ast.parse((base/'source/combined.py').read_text())
+def fn(name):return next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name==name)
+def need(v,m):
+ if not v:raise ValueError(m)
+def load(name,ctx):
+ exec(compile(ast.Module(body=[fn(name)],type_ignores=[]),'synthetic-source-code-only','exec'),ctx);return ctx[name]
+def reject(f):
+ try:f()
+ except (ValueError,KeyError,TypeError):ck(True)
+ else:raise AssertionError('expected reject')
+with tempfile.TemporaryDirectory() as d:
+ root=Path(d);safe=root/'safe';safe.write_text('synthetic technical receipt')
+ dr=root/'dual';dp=root/'dualproof';fm=root/'manifest';old=root/'old';prev=root/'prev'
+ def enc(x):return json.dumps(x,sort_keys=True).encode()
+ def digest(x):return hashlib.sha256(enc(x)).hexdigest()
+ prior={'schema':'PFR_DUAL30_SHARED_PRELOCK_V1','boot':'fixture','shards':[{'shard':i,'symbols':[f'DUAL{i}{j:02d}USDT' for j in range(30)]} for i in range(2)]}
+ pair={'schema':'PFR_DUAL30_PAIR_ATTEMPT_V2','boot':'fixture','shared_prelock_sha':digest(prior),'started_mono_ns':100}
+ terminal={'status':'PAIR_CHILDREN_TERMINAL_SEE_INDEPENDENT_SHARD_RECEIPTS','exit_codes':[0,0],'stop_requested':False,'real_orders':0,'raw_market_values_output':0,'economic_values_output':0}
+ proof={'schema':'PFR_DUAL60_INDEPENDENT_TERMINAL_WITNESS_V1','boot':'fixture','terminal_witness_mono_ns':200,'observed_after_mono_ns':300,'service':'df-fr-pfr-spot-dual30-r2-20270101.service','invocation_verified':True,'cold_sha':'PIN','prelock_sha':digest(prior),'pair_terminal_sha':digest(terminal),'pair_attempt_sha':digest(pair)}
+ manifest={'scope':'TEST','boot':'fixture','cut_mono_ns':400,'selected_lanes':[0,1,2],'prior_dual_terminal_independent':'PIN','prior_terminal_proof_sha':digest(proof),'source_root':str(root)}
+ data={dp:proof,fm:manifest,dr/'shared-prelock.private.json':prior,dr/'pair-attempt.json':pair,dr/'pair-terminal.safe.json':terminal,old/'batch-prelock.private.json':{'symbols':[f'OLD{i:02d}USDT' for i in range(30)]},prev/'batch-prelock.private.json':{'symbols':[f'PREV{i:02d}USDT' for i in range(30)]}}
+ def private(p):return data.get(p,{'identity':{'base_asset':'OLDER'},'base_asset':'OLDER'})
+ ctx={'private':private,'private_bytes':lambda p:enc(data[p]),'FRESH_MANIFEST':fm,'NEW_SCOPE':'TEST','R':root,'boot':lambda:'fixture','time':types.SimpleNamespace(monotonic_ns=lambda:1000),'need':need,'DUAL_COLD_PIN':'PIN','DUAL_COLD':safe,'DUAL_ROOT':dr,'DUAL_PROOF':dp,'sha':lambda p:'PIN' if p==safe else digest(data[p]),'hashlib':hashlib,'VALID':re.compile('[A-Z0-9]{1,30}USDT'),'FROZEN':{'BTC','ETH','SOL'},'P':root/'P'/'file','H':root,'OLD':old,'PRIOR_PASS':prev,'safe_dir':lambda _:None,'long_predecessor':lambda:([f'LONG{i:02d}USDT' for i in range(30)],{})}
+ dp_fn=load('dual_prior',ctx);fm_fn=load('fresh_manifest',ctx);ex=load('prior_exclusion',ctx)
+ ck(fm_fn()==manifest)
+ for cut in (100,200,299,300,1000):
+  manifest['cut_mono_ns']=cut;reject(fm_fn)
+ manifest['cut_mono_ns']=301;ck(fm_fn()==manifest)
+ for field in ('prelock_sha','pair_attempt_sha','pair_terminal_sha'):
+  saved=proof[field];proof[field]='bad';manifest['prior_terminal_proof_sha']=digest(proof);reject(fm_fn);proof[field]=saved
+ manifest['prior_terminal_proof_sha']=digest(proof)
+ proof['boot']='wrong';manifest['prior_terminal_proof_sha']=digest(proof);reject(fm_fn);proof['boot']='fixture';manifest['prior_terminal_proof_sha']=digest(proof)
+ # Explicit predecessor symbols survive absent fence directory entries.
+ fs=root/'fenceparent'/'source-fences';fs.mkdir(parents=True)
+ x=ex(types.SimpleNamespace(ROOT=fs.parent))
+ ck({s[:-4] for z in prior['shards'] for s in z['symbols']}<=x and not list(fs.iterdir()))
+ for i in range(3):
+  oldsrc=base.parent/'df-fr-pfr-single-multilane-20270101-future-r1'/f'observer-{i:03d}'/'source_adapter.py'
+  new=base/f'observer-{i:03d}'/'source_adapter.py'
+  def nde(p,name):
+   t=ast.parse(p.read_text());cl=next(z for z in t.body if isinstance(z,ast.ClassDef) and z.name=='SourceAuthority');return next(z for z in cl.body if isinstance(z,ast.FunctionDef) and z.name==name)
+  for name in ('admit','guard','recheck_full_window'):ck(ast.dump(nde(oldsrc,name))==ast.dump(nde(new,name)))
+report={'status':'GO_SOURCE_ONLY_FRESH_PREDECESSOR_BINDING','author_static_checks':62,'independent_checks':n,'actual_source_reads':0,'new_requests':0,'real_orders':0,'actual_authorization_generated':False}
+print(json.dumps(report,sort_keys=True));(Path(__file__).parent/'cold-technical.json').write_text(json.dumps(report,sort_keys=True)+'\n')

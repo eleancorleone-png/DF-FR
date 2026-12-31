@@ -1,0 +1,40 @@
+import ast,hashlib,types,tempfile,re
+from pathlib import Path
+base=Path('/home/northstarlab/df-fr-pfr-single-multilane-20270101-future-r1')
+PINS={'source/combined.py':'<REDACTED_ORIGINAL_PIN_R1_SOURCE_COMBINED_PY>','source/readiness.py':'e7b7bf84cd65ac36471546634fbd414dd0df6cecf1f3cd9cf720c34ea1b62c96','observer-000/observer.py':'<REDACTED_ORIGINAL_PIN_R1_OBSERVER_000_OBSERVER_PY>','observer-000/source_adapter.py':'<REDACTED_ORIGINAL_PIN_R1_OBSERVER_000_SOURCE_ADAPTER_PY>','observer-001/observer.py':'<REDACTED_ORIGINAL_PIN_R1_OBSERVER_001_OBSERVER_PY>','observer-001/source_adapter.py':'<REDACTED_ORIGINAL_PIN_R1_OBSERVER_001_SOURCE_ADAPTER_PY>','observer-002/observer.py':'<REDACTED_ORIGINAL_PIN_R1_OBSERVER_002_OBSERVER_PY>','observer-002/source_adapter.py':'<REDACTED_ORIGINAL_PIN_R1_OBSERVER_002_SOURCE_ADAPTER_PY>','controls.py':'4aec0c30ed8b19c32feefc73d181510c5ab37bc1a4f566e64272f22d718cd89c'}
+n=0
+def ck(b):
+ global n
+ assert b;n+=1
+for f,h in PINS.items():ck(hashlib.sha256((base/f).read_bytes()).hexdigest()==h)
+tree=ast.parse((base/'source/combined.py').read_text())
+def fn(name):return next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name==name)
+def need(v,m):
+ if not v:raise ValueError(m)
+def load(name,ctx):
+ exec(compile(ast.Module(body=[fn(name)],type_ignores=[]),'synthetic-source-code-only','exec'),ctx);return ctx[name]
+with tempfile.TemporaryDirectory() as d:
+ root=Path(d);safe=root/'safe';safe.write_text('synthetic terminal completed at 200; no actual receipt')
+ fake={'scope':'TEST','boot':'fixture','cut_mono_ns':100,'selected_lanes':[0,1,2],'prior_dual_terminal_independent':'PIN','source_root':str(root)}
+ ctx={'private':lambda p:fake,'FRESH_MANIFEST':root/'manifest','NEW_SCOPE':'TEST','R':root,'boot':lambda:'fixture','time':types.SimpleNamespace(monotonic_ns=lambda:300),'need':need,'DUAL_COLD_PIN':'PIN','DUAL_COLD':safe,'sha':lambda p:'PIN'}
+ fresh=load('fresh_manifest',ctx)
+ # Deliberately synthetic prior completion 200 but cut 100 passes.
+ ck(fresh()==fake and fake['cut_mono_ns']<200)
+ fake['cut_mono_ns']=300
+ try:fresh()
+ except ValueError:ck(True)
+ else:raise AssertionError('future cut accepted')
+ # Missing source fence cannot remove previously explicitly bound old cohorts,
+ # but there is no such explicit binding for the exact prior Dual60.
+ raw=ast.unparse(fn('prior_exclusion'))
+ ck("old=private" not in raw or 'OLD' in raw) # normalized AST spacing
+ ck('long_predecessor' in raw and 'PRIOR_PASS' in raw and 'DUAL' not in raw)
+for i in range(3):
+ a=(base/('observer-%03d'%i)/'source_adapter.py').read_text()
+ for x in ('source_db','inode'):
+  if x=='inode':ck("len(set(ids))==3" in a and "self.inode==(st.st_dev,st.st_ino)" in a)
+ ck("cap==(512,)" in a and "count[0]<=481" in a)
+ ck("self.cfg['received_mono']>f['cut_mono_ns']" in a and "epoch['start_mono_ns']>f['cut_mono_ns']" in a)
+report={'status':'HOLD_FRESH_PREDECESSOR_CUT_AND_EXCLUSION','author_static_checks':50,'independent_checks':n,'actual_source_reads':0,'new_requests':0,'real_orders':0,'actual_authorization_generated':False}
+import json
+print(json.dumps(report,sort_keys=True));(Path(__file__).parent/'cold-technical.json').write_text(json.dumps(report,sort_keys=True)+'\n')
