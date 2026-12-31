@@ -828,6 +828,27 @@
       "evidence_file": "experiments/pfr06-exposure-group-allocation-20261231/evidence-delta.json",
       "evidence_sha256": "0f6c929c6c874f172b66b964600f41998772c2f5d211e3b2dd9ad2ca7f2cfcee",
       "result_commit": "481b7500cfa66ba670eb8d82c7aa4b566a76afcf"
+    },
+    {
+      "asset_file": "experiments/pfr01-distribution-policy-20261231/asset-delta.jsonl",
+      "asset_sha256": "ac4680a05d986f6cd81d67b229e413beaeb9ad05091e03a304bf172d608ddf17",
+      "evidence_file": "experiments/pfr01-distribution-policy-20261231/evidence-delta.json",
+      "evidence_sha256": "0021a38a0bae7b91b57817e93f8862ba221d8b3cb380c373fca31e85e63088dd",
+      "result_commit": "64305ff9323b4c8282140c091153102f4d6a8f99"
+    },
+    {
+      "asset_file": "experiments/pfr23-cross-flow-20261231/asset-delta.jsonl",
+      "asset_sha256": "a189ca42ebd1498b0d3b1ecdfedceb78afa71f1e5ee7282084b969462cd32e20",
+      "evidence_file": "experiments/pfr23-cross-flow-20261231/evidence-delta.json",
+      "evidence_sha256": "4cee7bf93c1274820528e9ef1326c26c3637df444266fd53fa0c8e9a5ad80ce1",
+      "result_commit": "116d704963bdfb510b0c45d30d34473005916db0"
+    },
+    {
+      "asset_file": "experiments/pfr45-factor-behavior-20261231/asset-delta.jsonl",
+      "asset_sha256": "c257211a58b0550e7b1c4af4d51eb26f0446c58060d4c4196c46aab2aa4552b9",
+      "evidence_file": "experiments/pfr45-factor-behavior-20261231/evidence-delta.json",
+      "evidence_sha256": "2f1c1f24b08d2b42a71d81a27a20fb3524cdedc801124dd68b3bef307bc9f824",
+      "result_commit": "64305ff9323b4c8282140c091153102f4d6a8f99"
     }
   ],
   "limits": [

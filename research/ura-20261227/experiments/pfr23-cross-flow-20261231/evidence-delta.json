@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SCOPED_SYNTHETIC_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "PFR23-CROSS-FLOW",
+  "base_assets": [],
+  "new_asset_id": "URA-PFR23-CROSS-FLOW-20261231-1",
+  "new_source_result_ref": "git:blob:2be83613b8485665da1a3539882f7bbc7cd8debc",
+  "raw_result_sha256": "5487adb6616c219474e572b461b997dd5a4128d2b0aca984048f424b9d62e38e",
+  "result_commit": "116d704963bdfb510b0c45d30d34473005916db0",
+  "disposition": "复用原生Kline解析器，合成同分钟现货/UM taker quote-flow差异与单市场及现金对照，3600条固定合成经济记录。构造优势世界净值优于单市场；零优势及高摩擦均不如现金，正毛carry可被摩擦吞噬。R1独立22852项正常复算但人工同钟序与负费护栏HOLD，R2独立7228项修复均过，原经济值不变。",
+  "retained_gaps": [
+    "合成报价流代理不代表实测订单簿失衡或金融因果。",
+    "人工映射钟顺序修复不是实际交易所/本地时钟同步；源资格和真实可成交性未证。",
+    "carry结算标记价不冒充成交，合成成本非真实执行。",
+    "真实市场数据接入、前瞻净增量及资格NOT_RUN。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:69ca95a1fe79e9420cd366b1566f1364931cf8b8",
+  "new_asset_content_hash": "ae1c052e5f5fb857230bb3b64ad89a31185ee4f783a6a528455c3a50cf37b295"
+}

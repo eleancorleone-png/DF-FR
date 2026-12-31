@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SCOPED_SYNTHETIC_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "PFR01-DISTRIBUTION-POLICY",
+  "base_assets": [],
+  "new_asset_id": "URA-PFR01-DISTRIBUTION-POLICY-20261231-1",
+  "new_source_result_ref": "git:blob:a67735c2fa418f9276652952095dad3ffa5c8dd8",
+  "raw_result_sha256": "43fa3f8b0c987b42d75d1127385dc18a4778d6a1fa5f5db3f8c81ec390a879be",
+  "result_commit": "64305ff9323b4c8282140c091153102f4d6a8f99",
+  "disposition": "12条独立种子路径/场景，固定合成收益幅度不对称与相同方向概率，完整分布策略在植入机制中净均值+1.2792bp，对照−1.5154bp；零优势−0.1190bp、高成本空仓。R1冷复算268242项且正常结果正确，发现计划外相干种子漏洞；R2唯一预定路径及独立锁摘要绑定修正，268271项独立核验和六产物字节复现，原净结果完全相等。",
+  "retained_gaps": [
+    "合成植入机制，非真实可预测性或金融有效性；12条种子路径才是独立单位。",
+    "概率评分优势不是净经济优势，费用或机制失效可消灭优势。",
+    "调用方锁摘要不证明真实预注册或物理时钟，真实前瞻推断UNKNOWN。",
+    "没有真实数据接线或ESA资格。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:b4409480539d6c4c58edc4794a56629051c6c20f",
+  "new_asset_content_hash": "181adc5b9f2d027b45b35faa2cb959c66b57c61fe883500a1c26d0b91ec9ad13"
+}

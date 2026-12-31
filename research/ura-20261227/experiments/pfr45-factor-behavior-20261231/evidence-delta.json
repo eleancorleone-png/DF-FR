@@ -1,0 +1,26 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SCOPED_SYNTHETIC_ONLY",
+  "parent_ura_commit": "e9d8e498b9ec8b475939133625c984c5f768c303",
+  "experiment_id": "PFR45-FACTOR-BEHAVIOR",
+  "base_assets": [],
+  "new_asset_id": "URA-PFR45-FACTOR-BEHAVIOR-20261231-1",
+  "new_source_result_ref": "git:blob:5cab117c268d43e5a4eee4ccc0b249a379f26972",
+  "raw_result_sha256": "102ce2be5a8d5531b903d372a2d2bab5cd693c9aa5b3d0478d487a85cf2ebd14",
+  "result_commit": "64305ff9323b4c8282140c091153102f4d6a8f99",
+  "disposition": "复用既有AST/强类型验证器/Faber经济核，32/32等预算知识引导和随机候选，12开发与64配对检验路径/场景，24 Holm对照。高成交量下跌且低价差植入机制时引导策略+2.549%，高成本−4.138%、无优势−2.130%、机制反转−1.972%。R1独立3874项复现但选择锁接受非赢家；R2重建完整DEV和规范选择，7种独立篡改均在接触检验之前拒绝，原1792臂路径及经济统计字节一致。",
+  "retained_gaps": [
+    "价差/成交量只是有意植入的可观测代理，非真实参与者动机或因果证据。",
+    "64组配对世界非四场景256独立，24 Holm仅限定比较。",
+    "固定确定性合成及可信本地代码目录防护，不是外部可信时间锚或宿主篡改防护。",
+    "无真实市场、经济优势、正式资格或实际策略消费证明。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:1bb11639f2a0e5f7f4c7edbb496dc930b61472ec",
+  "new_asset_content_hash": "2ec341b9b3be3dacb12b6d99f21a30d0ffbfbb4f7f0f432acc758509fdcde6af"
+}
