@@ -1,0 +1,27 @@
+{
+  "scope": "ACTUAL_BOUNDED_REFERENCE_ONLY",
+  "observed_decision_records": 191,
+  "witness_done": 191,
+  "wrapper_terminal": {
+    "service_result": "success",
+    "exit_code_kind": "exited",
+    "exit_status": "0",
+    "started": true,
+    "child_final_present": true,
+    "child_hold_present": false,
+    "child_technical_present": true
+  },
+  "actual_source_restart": 0,
+  "raw_values_output": 0,
+  "economic_values_output": 0,
+  "private_hashes_output": 0,
+  "real_orders": 0,
+  "qualification": "NOT_EVALUATED",
+  "independent_checks": 12624,
+  "fully_paired_intervals": 189,
+  "paired_arms": 5,
+  "pending_unscored": 2,
+  "candidate_count": 16,
+  "descendants": 14,
+  "feedback": 2684
+}
