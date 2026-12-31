@@ -1,0 +1,667 @@
+{
+  "schema": "df-fr-app59-independent-review/v1",
+  "decision": "HOLD",
+  "decision_scope": "offline_release_acceptance",
+  "verified_synthetic_lifecycle": "GO",
+  "actual_qualification": "NOT_RUN",
+  "real_execution_authorized": false,
+  "author_artifacts_sha256_before_and_after": {
+    "app59-integration-source.zip": "b41a88e9c4b917e451ffe75da02031a868fcc942dc1e44a02378799cb6ee4a85",
+    "app59-integration.patch": "15586bb5c4841c0855b2928274ddabc3b1fc0375708cd19c671cb40928b0284e",
+    "app59-review.md": "86ff023fbc12ec4f2ba488f14257a885c2e8a1e9f804dabeb76ef02114f14150",
+    "app59-test-receipt.json": "60bce2f3bd2b19385d276352d6ed51627c35449b060e77963b032155b9f149ac",
+    "df-fr-app59-offline.zip": "733f5d1667cdef3b35638d9bd72b07c6e6177aab0ab499f3822b5a499bbc32e2"
+  },
+  "baseline": {
+    "repository": "eleancorleone-png/DF-FR",
+    "commit": "c6d8b7a8b9f9f08479ebf30f170d9be864eaab54",
+    "url": "https://github.com/eleancorleone-png/DF-FR/commit/c6d8b7a8b9f9f08479ebf30f170d9be864eaab54",
+    "candidate": "stage-c/engineering/instrument-preflight-20261231/candidate",
+    "reference": "GitHub connector, exact ref, base64 bytes checked against Git blob IDs",
+    "patch_apply_check": true,
+    "patch_applied": true,
+    "verified_github_blobs": {
+      "catalog_source.py": "f02cece7da5a1feed15eecc91734a7875da6ae7d",
+      "controls.py": "c9b2b7c662a0f8a4651811938ce3849dbf5dbe6b",
+      "df_fr_c/__init__.py": "b704ef70bcaa478bcdc9e429f582450635c398b0",
+      "df_fr_c/ledger_mock.py": "83cb50efd8f65141777189a325ee2f2fb1ccdc90",
+      "df_fr_c/ledger_oracle.py": "efc901426df7e1770f515d16b6c3c650836ffff6",
+      "df_fr_c/mock_contract.py": "2f4d9fb63c924785f381e22e8afa9b89f7f12d4c",
+      "instrument_preflight.py": "3d9db32412bf343f479ade6a0d67433eef7a2a80",
+      "lifecycle.py": "760f38ae391fc202015da742768a2b37957f140d",
+      "provider_port.py": "a95b9bc9c94e68e8856ffda53c3c8b2146f58be9",
+      "receipts.py": "ce41e29f05017c59c52ecdc18398e48016a292b1",
+      "spot_offline.py": "1e18dc222e4c33d0060d8673ad02e8b28d431e9e",
+      "README.md": "9bac46c7fda689d8f62bb9664e7f53f50d5b1597"
+    },
+    "patched_python_files": [
+      "__main__.py",
+      "build_portable.py",
+      "catalog_source.py",
+      "controls.py",
+      "df_fr_c/__init__.py",
+      "df_fr_c/ledger_mock.py",
+      "df_fr_c/ledger_oracle.py",
+      "df_fr_c/mock_contract.py",
+      "fixtures.py",
+      "instrument_preflight.py",
+      "lifecycle.py",
+      "local_storage.py",
+      "provider_port.py",
+      "receipts.py",
+      "smoke.py",
+      "spot_offline.py"
+    ],
+    "patch_rebuild_sha256": "733f5d1667cdef3b35638d9bd72b07c6e6177aab0ab499f3822b5a499bbc32e2"
+  },
+  "test_source": {
+    "filename": "app59-independent-test.py",
+    "sha256": "2d3d46c7caf6683d52738b7fc9cb9610cdc83c2e9d184e512918a87f83424fb6"
+  },
+  "runtime_boundaries": {
+    "observed": [
+      "Windows AMD64",
+      "existing portable CPython 3.14.11",
+      "SQLite 3.50.4"
+    ],
+    "unverified": [
+      "other Python runtimes",
+      "POSIX",
+      "whole-machine power loss",
+      "storage or Windows directory-entry power-loss durability",
+      "network filesystems",
+      "untrusted or concurrently modified paths",
+      "database upgrades or legacy runtime interoperability",
+      "live venue, real account credentials or strategy qualification"
+    ],
+    "independent_cli_guard": "sanitized environment, socket and subprocess audit blocks, local SQLite path checks",
+    "network_scope": "GitHub reference reads only; no network used by synthetic APP59 workflows"
+  },
+  "independent_cli_steps_count": 69,
+  "independent_cli_exit_counts": {
+    "0": 32,
+    "2": 29,
+    "72": 2,
+    "73": 2,
+    "71": 2,
+    "74": 2
+  },
+  "observations": {
+    "status": "HOLD_PUBLICATION_AND_INIT",
+    "python": "3.14.11",
+    "sqlite": "3.50.4",
+    "os": "nt",
+    "archive_sha256": "733f5d1667cdef3b35638d9bd72b07c6e6177aab0ab499f3822b5a499bbc32e2",
+    "source_sha256": "b41a88e9c4b917e451ffe75da02031a868fcc942dc1e44a02378799cb6ee4a85",
+    "repeat_build_sha256": [
+      "733f5d1667cdef3b35638d9bd72b07c6e6177aab0ab499f3822b5a499bbc32e2",
+      "733f5d1667cdef3b35638d9bd72b07c6e6177aab0ab499f3822b5a499bbc32e2"
+    ],
+    "source_install_equal_files": 14,
+    "syntax_parse_python_3_8": true,
+    "bundled_selfcheck": {
+      "status": "PASS_INSTALLED_APP59_OFFLINE_ONLY",
+      "python": "3.14.11",
+      "sqlite": "3.50.4",
+      "platform": "nt",
+      "directory_entry_power_loss_tested": false,
+      "process_steps": [
+        {
+          "action": "init",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "inspect",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "activate",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "target",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "prepare",
+          "fault": "none",
+          "exit": 2
+        },
+        {
+          "action": "inspect",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "instrument_preflight",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "prepare",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "send",
+          "fault": "post_effect",
+          "exit": 73
+        },
+        {
+          "action": "recover",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "send",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover_provider",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "recover",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "ingress",
+          "fault": "none",
+          "exit": 0
+        },
+        {
+          "action": "account_snapshot",
+          "fault": "none",
+          "exit": 0
+        }
+      ],
+      "synthetic_tick_state": {
+        "cash": 974,
+        "holding": 1,
+        "fees": 1,
+        "remaining": 3,
+        "reserved_cash": 78,
+        "ledger_events": 3,
+        "local_send_attempt_count": 1
+      },
+      "actual_qualification": "NOT_RUN",
+      "external_dispatches": 0,
+      "real_orders": 0
+    },
+    "independent_process_steps": [
+      {
+        "case": "case-economic",
+        "action": "init",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "activate",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "activate",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "target",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "prepare",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "send",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "prepare",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "send",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "send",
+        "fault": "precommit",
+        "exit": 72
+      },
+      {
+        "case": "case-economic",
+        "action": "send",
+        "fault": "post_effect",
+        "exit": 73
+      },
+      {
+        "case": "case-economic",
+        "action": "recover",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "send",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "recover_provider",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "ingress",
+        "fault": "precommit",
+        "exit": 72
+      },
+      {
+        "case": "case-economic",
+        "action": "ingress",
+        "fault": "postcommit",
+        "exit": 71
+      },
+      {
+        "case": "case-economic",
+        "action": "recover",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "ingress",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "account_snapshot",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "revoke",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-economic",
+        "action": "cancel_request",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "cancel_send",
+        "fault": "post_effect",
+        "exit": 73
+      },
+      {
+        "case": "case-economic",
+        "action": "recover_cancel",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-economic",
+        "action": "ingress",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "init",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "activate",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "activate",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "prepare",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "send",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "prepare",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "send",
+        "fault": "postcommit",
+        "exit": 71
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "recover_provider",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-missing-receipt",
+        "action": "send",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-init",
+        "action": "init",
+        "fault": "none",
+        "exit": 74
+      },
+      {
+        "case": "case-interrupted-init",
+        "action": "recover",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-init",
+        "action": "init",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "init",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "activate",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "activate",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "target",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "prepare",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "send",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "prepare",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "send",
+        "fault": "none",
+        "exit": 74
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "recover_provider",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "recover",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "case": "case-interrupted-receipt",
+        "action": "send",
+        "fault": "none",
+        "exit": 0
+      }
+    ],
+    "partial_fill_ticks": {
+      "cash": 949,
+      "holding": 2,
+      "fees": 1,
+      "remaining": 3,
+      "reserved_cash": 78,
+      "ledger_events": 3
+    },
+    "after_cancel_ticks": {
+      "cash": 949,
+      "holding": 2,
+      "fees": 1,
+      "remaining": 0,
+      "reserved_cash": 0,
+      "ledger_events": 3
+    },
+    "missing_receipt": {
+      "status": "HOLD_NO_LOCAL_PROVIDER_RECEIPT_NO_RESEND",
+      "reserve": 52,
+      "attempts": 1
+    },
+    "counterexamples": {
+      "interrupted_init": {
+        "opening_events": 0,
+        "recover_exit": 2,
+        "retry_init_exit": 2
+      },
+      "interrupted_receipt": {
+        "published_bytes": 0,
+        "recover_provider_exit": 2,
+        "preserved_reserve": 52,
+        "attempts": 1
+      },
+      "interrupted_build": {
+        "final_name_exists": true,
+        "valid_zip": false,
+        "retry_build_exit": 1
+      },
+      "preflight_replay": {
+        "initial_proof_wrapped": true,
+        "replay_proof_wrapped": false,
+        "facts_unchanged_on_replay": true
+      }
+    },
+    "real_orders": 0,
+    "external_dispatches": 0,
+    "actual_qualification": "NOT_RUN"
+  }
+}

@@ -1,0 +1,359 @@
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/__main__.py b/stage-c/engineering/instrument-preflight-20261231/candidate/__main__.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/__main__.py
+@@ -0,0 +1,13 @@
++"""Stage C portable APP59 offline entry point."""
++import sys
++
++
++if sys.flags.optimize:
++    raise SystemExit('Run without Python optimization to keep APP59 source pin checks active.')
++
++if sys.argv[1:] == ['selfcheck']:
++    from smoke import main
++    main()
++else:
++    from lifecycle import main
++    main()
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/build_portable.py b/stage-c/engineering/instrument-preflight-20261231/candidate/build_portable.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/build_portable.py
+@@ -0,0 +1,34 @@
++"""Build the dependency-free, extract-to-install APP59 distribution."""
++import argparse
++from pathlib import Path
++from zipfile import ZIP_STORED, ZipFile, ZipInfo
++
++
++MODULES = (
++    '__main__.py', 'smoke.py', 'fixtures.py', 'local_storage.py',
++    'lifecycle.py', 'catalog_source.py', 'instrument_preflight.py',
++    'provider_port.py', 'spot_offline.py', 'receipts.py',
++    'df_fr_c/__init__.py', 'df_fr_c/mock_contract.py',
++    'df_fr_c/ledger_mock.py', 'df_fr_c/ledger_oracle.py',
++)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('archive', type=Path)
++    args = parser.parse_args()
++    source = Path(__file__).resolve().parent
++    # Git may materialize Python source as CRLF on Windows. The upstream
++    # parser pins refer to LF source, as do the distribution hashes.
++    payload = {name: (source / name).read_bytes().replace(b'\r\n', b'\n')
++               for name in MODULES}
++    with ZipFile(args.archive, 'x', compression=ZIP_STORED) as archive:
++        for name, data in sorted(payload.items()):
++            entry = ZipInfo(name)
++            entry.create_system = 3
++            entry.external_attr = 0o100644 << 16
++            archive.writestr(entry, data)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py b/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py
+--- a/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/controls.py
+@@ -4,29 +4,21 @@
+ import spot_offline as S
+ import instrument_preflight as PF
+ import copy
++from fixtures import target_request, execution_report, preflight_request
+ R=Path(__file__).resolve().parent
+ def call(c,a,o=None,code=0,fault='none'):
+     cmd=[sys.executable,'-B',str(R/'lifecycle.py'),str(c),a,'--fault',fault]
+     if o is not None:cmd+=['--json',json.dumps(o)]
+     p=subprocess.run(cmd,capture_output=True,text=True,cwd=R);assert p.returncode==code,(p.returncode,p.stdout,p.stderr)
+     return json.loads(p.stdout) if p.stdout else None
+-def t(n,q,v):
+-    target={'scope':'SYNTHETIC_TARGET_ONLY','strategy':q['strategy'],'version':q['version'],'account':q['account'],'source':q['source'],'qualification_sha':sha(q),'tick':n,'target_ticks':v}
+-    return {'schema':'synthetic-strategy-target-boundary/v1','mode':'OFFLINE_MOCK_ONLY','target':target,'grant':GRANTS[q['strategy']],'control_revision':1,'activation_sha':sha(ACTIVATION)}
+-def raw(i,n,side,qty,execution,status,last=0,cum=0,fee=0,trade=-1,order=101):
+-    c='SYN'+i[:32];cx=execution=='CANCELED';dec=S.decimal
+-    return {'subscriptionId':S.SUB,'event':{'e':'executionReport','E':102,'s':S.SYMBOL,'c':'CXL'+i[:32] if cx else c,'S':side,'o':'LIMIT','f':'GTC','q':dec(qty,3),'p':'250.00','P':'0','F':'0','g':-1,'C':c if cx else '', 'x':execution,'X':status,'r':'NONE','i':order,'l':dec(last,3),'z':dec(cum,3),'L':'250.00' if last else '0','n':dec(fee,2),'N':S.QUOTE if execution=='TRADE' else None,'T':101,'t':trade,'I':n,'w':False,'m':False,'M':False,'O':100,'Z':dec(cum*25,2),'Y':dec(last*25,2),'Q':'0','V':'NONE'}}
++t = target_request
++raw = execution_report
+ def count(c):
+     with sqlite3.connect((c/'mock.sqlite').as_uri()+'?mode=ro',uri=True) as db:return db.execute('SELECT COUNT(*) FROM source_facts').fetchone()[0]
+ def start(name,v=3):
+     c=R/('case-'+name);call(c,'init');call(c,'activate',ACTIVATION);i=call(c,'target',t(1,Q,v))['intent_id'];return c,i,{'intent_id':i}
+ def request(c,o):
+-    s=call(c,'inspect');tick=s['decisions']
+-    row={'symbol':S.SYMBOL,'status':'TRADING','baseAsset':S.BASE,'quoteAsset':S.QUOTE,'baseAssetPrecision':3,'quoteAssetPrecision':2,'baseCommissionPrecision':3,'quoteCommissionPrecision':2,'orderTypes':['LIMIT'],'isSpotTradingAllowed':True,'isMarginTradingAllowed':False,'permissions':['SPOT'],'defaultSelfTradePreventionMode':'NONE','allowedSelfTradePreventionModes':['NONE'],'filters':[{'filterType':'PRICE_FILTER','minPrice':'0.01','maxPrice':'1000.00','tickSize':'0.01'},{'filterType':'LOT_SIZE','minQty':'0.001','maxQty':'1.000','stepSize':'0.001'},{'filterType':'MIN_NOTIONAL','minNotional':'0.25','applyToMarket':True,'avgPriceMins':0}]}
+-    e={'timezone':'UTC','serverTime':100+tick,'rateLimits':[],'exchangeFilters':[],'symbols':[row]}
+-    a={'uid':S.UID,'accountType':'SPOT','permissions':['SPOT'],'canTrade':True,'canDeposit':False,'canWithdraw':False,'updateTime':100+tick,'balances':[{'asset':S.BASE,'free':S.decimal(s['holding'],3),'locked':'0'},{'asset':S.QUOTE,'free':S.decimal(s['cash'],2),'locked':'0'}]}
+-    f=copy.deepcopy(PF.FEE)
+-    return {'intent_id':o['intent_id'],'window':{'scope':'SYNTHETIC_PREFLIGHT_LOGICAL_ONLY','source':'SYNTHETIC_TEST_SOURCE','known_tick':tick,'valid_until_tick':9},'exchange_info':e,'account':a,'fee_policy':f,'source_hashes':{'exchange_info':sha(e),'account':sha(a),'fee_policy':sha(f)}}
++    return preflight_request(call(c,'inspect'),o)
+ def rehash(r):
+     r['source_hashes']={k:sha(r[k]) for k in ('exchange_info','account','fee_policy')}
+     return r
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/fixtures.py b/stage-c/engineering/instrument-preflight-20261231/candidate/fixtures.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/fixtures.py
+@@ -0,0 +1,21 @@
++"""Existing APP59 synthetic inputs shared by controls and the installed smoke test."""
++import copy
++
++from lifecycle import ACTIVATION, GRANTS, sha
++import instrument_preflight as PF
++import spot_offline as S
++
++def target_request(n,q,v):
++    target={'scope':'SYNTHETIC_TARGET_ONLY','strategy':q['strategy'],'version':q['version'],'account':q['account'],'source':q['source'],'qualification_sha':sha(q),'tick':n,'target_ticks':v}
++    return {'schema':'synthetic-strategy-target-boundary/v1','mode':'OFFLINE_MOCK_ONLY','target':target,'grant':GRANTS[q['strategy']],'control_revision':1,'activation_sha':sha(ACTIVATION)}
++def execution_report(i,n,side,qty,execution,status,last=0,cum=0,fee=0,trade=-1,order=101):
++    c='SYN'+i[:32];cx=execution=='CANCELED';dec=S.decimal
++    return {'subscriptionId':S.SUB,'event':{'e':'executionReport','E':102,'s':S.SYMBOL,'c':'CXL'+i[:32] if cx else c,'S':side,'o':'LIMIT','f':'GTC','q':dec(qty,3),'p':'250.00','P':'0','F':'0','g':-1,'C':c if cx else '', 'x':execution,'X':status,'r':'NONE','i':order,'l':dec(last,3),'z':dec(cum,3),'L':'250.00' if last else '0','n':dec(fee,2),'N':S.QUOTE if execution=='TRADE' else None,'T':101,'t':trade,'I':n,'w':False,'m':False,'M':False,'O':100,'Z':dec(cum*25,2),'Y':dec(last*25,2),'Q':'0','V':'NONE'}}
++
++def preflight_request(s, o):
++    tick = s['decisions']
++    row={'symbol':S.SYMBOL,'status':'TRADING','baseAsset':S.BASE,'quoteAsset':S.QUOTE,'baseAssetPrecision':3,'quoteAssetPrecision':2,'baseCommissionPrecision':3,'quoteCommissionPrecision':2,'orderTypes':['LIMIT'],'isSpotTradingAllowed':True,'isMarginTradingAllowed':False,'permissions':['SPOT'],'defaultSelfTradePreventionMode':'NONE','allowedSelfTradePreventionModes':['NONE'],'filters':[{'filterType':'PRICE_FILTER','minPrice':'0.01','maxPrice':'1000.00','tickSize':'0.01'},{'filterType':'LOT_SIZE','minQty':'0.001','maxQty':'1.000','stepSize':'0.001'},{'filterType':'MIN_NOTIONAL','minNotional':'0.25','applyToMarket':True,'avgPriceMins':0}]}
++    e={'timezone':'UTC','serverTime':100+tick,'rateLimits':[],'exchangeFilters':[],'symbols':[row]}
++    a={'uid':S.UID,'accountType':'SPOT','permissions':['SPOT'],'canTrade':True,'canDeposit':False,'canWithdraw':False,'updateTime':100+tick,'balances':[{'asset':S.BASE,'free':S.decimal(s['holding'],3),'locked':'0'},{'asset':S.QUOTE,'free':S.decimal(s['cash'],2),'locked':'0'}]}
++    f=copy.deepcopy(PF.FEE)
++    return {'intent_id':o['intent_id'],'window':{'scope':'SYNTHETIC_PREFLIGHT_LOGICAL_ONLY','source':'SYNTHETIC_TEST_SOURCE','known_tick':tick,'valid_until_tick':9},'exchange_info':e,'account':a,'fee_policy':f,'source_hashes':{'exchange_info':sha(e),'account':sha(a),'fee_policy':sha(f)}}
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py b/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py
+--- a/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/lifecycle.py
+@@ -1,14 +1,14 @@
+ """Local synthetic target/receipt adapter; *no matcher*, no external dispatch.
+ Reuses exact integer/Decimal Stage C ledger; synthetic qualification is never ESA.
+ """
+-import argparse, fcntl, json, os, sys, re
++import argparse, json, os, sys, re
+ import spot_offline as spot
+ import provider_port as provider
+ import instrument_preflight as preflight
+ from pathlib import Path
+ from df_fr_c import ledger_mock as L
+ from df_fr_c.mock_contract import DYNAMIC_APP as APP,DYNAMIC_SCOPE as SCOPE,canonical,sha,need,unit,transaction,risk_decision,coupon_cost,ContractError
+-ROOT=Path(__file__).resolve().parent
++from local_storage import check_case, lock_writer, sync_directory
+ Q={'strategy':'SYNTHETIC_TEST_ALPHA','version':1,'account':'SYNTHETIC_ACCOUNT','source':'SYNTHETIC_TEST_SOURCE','scope':'SIMULATED_QUALIFICATION_ONLY','max_target_ticks':6,'real_execution_authorized':False}
+ Q2={**Q,'strategy':'SYNTHETIC_TEST_BETA','version':2,'max_target_ticks':4}
+ AUTH={x['strategy']:x for x in (Q,Q2)}
+@@ -38,11 +38,9 @@
+ def fields(o,keys):
+     need(type(o)is dict and set(o)==set(keys.split()),'FIELDS_HOLD')
+ def write(p,o):
+-    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
++    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|getattr(os,'O_NOFOLLOW',0),0o600)
+     with os.fdopen(fd,'w') as f:f.write(canonical(o)+'\n');f.flush();os.fsync(f.fileno())
+-    fd=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY)
+-    try:os.fsync(fd)
+-    finally:os.close(fd)
++    sync_directory(p.parent)
+ def read(p):
+     need(p.is_file() and not p.is_symlink(),'SOURCE_HOLD')
+     return json.loads(p.read_text())
+@@ -270,7 +268,7 @@
+     need(db.execute('UPDATE authority_checkpoint SET event_count=?,head=? WHERE id=1 AND event_count=? AND head=?',(len(candidate),chain(candidate),len(ss),chain(ss))).rowcount==1,'AUTHORITY_WRITE_HOLD')
+     return state(db)[-1]
+ def run(root,action,obj,fault):
+-    need(root.parent.resolve()==ROOT and root.name.startswith('case-') and not root.is_symlink(),'ROOT_HOLD')
++    root = check_case(root)
+     dbpath=root/'mock.sqlite'
+     if action=='init':
+         root.mkdir(mode=0o700);L._init_storage(dbpath,APP)
+@@ -281,9 +279,7 @@
+             for e in p.fixed:L._apply_in_transaction(db,e['id'],profile=p)
+             return state(db)[-1]
+     need(dbpath.is_file() and not dbpath.is_symlink(),'DB_SCOPE_HOLD')
+-    fd=os.open(root/'writer.lock',os.O_CREAT|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+-    try:
+-        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    with lock_writer(root / 'writer.lock'):
+         with transaction(dbpath,APP,'ro' if action in ('inspect','recover') else 'rw') as db:
+             ss,ii,rr,oo,paused,hold,trades,s=state(db)
+             if action in ('inspect','recover'):return s
+@@ -414,8 +410,7 @@
+             if action=='cancel_send':return {**result,'cancel_provider_status':'LOCAL_FAKE_CANCEL_COMMAND_RECEIPT_AVAILABLE_NOT_DEFINITIVE','cancel_descriptor':a['descriptor']}
+             return {**result,'provider_status':'LOCAL_FAKE_ACK_AVAILABLE_RECOVER_BY_ID_NO_RESEND'}
+         return result
+-    finally:os.close(fd)
+-if __name__=='__main__':
++def main():
+     p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('action',choices=('init','inspect','recover','activate','revoke','target','instrument_preflight','ingress','recover_provider','send','cancel_send','recover_cancel','abandon_unsent','prepare','pause','unknown','cancel_request','order_status','account_snapshot'));p.add_argument('--json');p.add_argument('--fault',choices=('none','precommit','postcommit','post_effect'),default='none');a=p.parse_args()
+     try:
+         need(a.fault=='none' or a.action in ('target','instrument_preflight','ingress','recover_provider','send','cancel_send','abandon_unsent','pause','unknown','cancel_request','order_status','activate','revoke'),'FAULT_SCOPE_HOLD')
+@@ -423,3 +418,5 @@
+         print(canonical(run(a.root,a.action,json.loads(a.json) if a.json else None,a.fault)))
+     except (ContractError,ValueError,TypeError,OSError,KeyError):print('{"status":"HOLD","real_orders":0}');raise SystemExit(2)
+ 
++if __name__ == '__main__':
++    main()
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/local_storage.py b/stage-c/engineering/instrument-preflight-20261231/candidate/local_storage.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/local_storage.py
+@@ -0,0 +1,58 @@
++"""Local APP59 case storage. The parent must be a trusted local directory."""
++import os
++import stat
++from contextlib import contextmanager
++from pathlib import Path
++
++from df_fr_c.mock_contract import need
++
++
++def ordinary_path(path):
++    try:
++        info = path.lstat()
++    except FileNotFoundError:
++        return True
++    return not (
++        stat.S_ISLNK(info.st_mode)
++        or getattr(info, 'st_file_attributes', 0) & 0x400  # Windows reparse point
++    )
++
++
++def check_case(root):
++    root = Path(os.path.abspath(root))
++    parent = root.parent
++    need(root.name.startswith('case-') and parent.is_dir()
++         and parent.resolve() == parent and ordinary_path(root), 'ROOT_HOLD')
++    if root.is_dir():
++        need(all(ordinary_path(child) for child in root.iterdir()), 'CASE_LINK_HOLD')
++    return root
++
++
++@contextmanager
++def lock_writer(path):
++    flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
++    fd = os.open(path, flags, 0o600)
++    try:
++        need(stat.S_ISREG(os.fstat(fd).st_mode), 'LOCK_SCOPE_HOLD')
++        if os.name == 'nt':
++            import msvcrt
++            # Lock byte zero, including when the lock file is empty.
++            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
++        else:
++            import fcntl
++            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        yield
++    finally:
++        os.close(fd)
++
++
++def sync_directory(directory):
++    if os.name == 'nt':
++        # Windows profile covers process restart. File fsync is retained;
++        # directory-entry persistence after power loss has no claim here.
++        return
++    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        os.fsync(fd)
++    finally:
++        os.close(fd)
+diff --git a/stage-c/engineering/instrument-preflight-20261231/candidate/smoke.py b/stage-c/engineering/instrument-preflight-20261231/candidate/smoke.py
+new file mode 100644
+--- /dev/null
++++ b/stage-c/engineering/instrument-preflight-20261231/candidate/smoke.py
+@@ -0,0 +1,101 @@
++"""Exercise the installed entry point from fresh processes and an empty case."""
++import json
++import os
++from pathlib import Path
++import sqlite3
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++
++from fixtures import execution_report, preflight_request, target_request
++from lifecycle import ACTIVATION, Q, sha
++from local_storage import lock_writer
++
++
++def require(condition, label):
++    if not condition:
++        raise RuntimeError(label)
++
++
++def main():
++    installed = Path(__file__).resolve().parent
++    with TemporaryDirectory(prefix='df-fr-app59-', dir=Path.cwd()) as directory:
++        case = Path(directory) / 'case-smoke'
++        steps = []
++
++        def call(action, payload=None, *, fault='none', code=0):
++            cmd = [sys.executable, '-E', '-B', str(installed), str(case), action,
++                   '--fault', fault]
++            if payload is not None:
++                cmd.extend(('--json', json.dumps(payload)))
++            result = subprocess.run(cmd, cwd=directory, capture_output=True,
++                                    text=True, timeout=30)
++            require(result.returncode == code and not result.stderr,
++                    f'{action}: expected status {code}, got {result.returncode}: {result.stderr}')
++            steps.append({'action': action, 'fault': fault, 'exit': result.returncode})
++            return json.loads(result.stdout) if result.stdout else None
++
++        call('init')
++        with lock_writer(case / 'writer.lock'):
++            require(call('inspect', code=2)['status'] == 'HOLD', 'second writer refused')
++        call('activate', ACTIVATION)
++        intent_id = call('target', target_request(1, Q, 4))['intent_id']
++        order = {'intent_id': intent_id}
++        require(call('prepare', order, code=2)['status'] == 'HOLD', 'preflight required')
++        observed = call('inspect')
++        proof = call('instrument_preflight', preflight_request(observed, order))['preflight_proof']
++        descriptor = call('prepare', order)
++        require(proof['descriptor_sha'] == sha(descriptor)
++                and descriptor['dispatch_allowed'] is False, 'inert descriptor binding')
++        call('send', order, fault='post_effect', code=73)
++        recovered = call('recover')
++        require(recovered['pending_send_attempted'] and recovered['reserved_cash'] == 104,
++                'durable pending send and reserve')
++        require(call('send', order)['provider_status'] ==
++                'HOLD_ATTEMPT_ALREADY_RECORDED_NO_RESEND', 'no resend after restart')
++        call('recover_provider', order)
++        fill = execution_report(intent_id, 2, 'BUY', 4, 'TRADE', 'PARTIALLY_FILLED',
++                                last=1, cum=1, fee=1, trade=11)
++        call('ingress', fill)
++        final = call('recover')
++        require(call('ingress', fill) == final, 'report replay must preserve state')
++        fields = ('cash', 'holding', 'fees', 'remaining', 'reserved_cash',
++                  'ledger_events', 'local_send_attempt_count')
++        exact = {key: final[key] for key in fields}
++        require(tuple(exact.values()) == (974, 1, 1, 3, 78, 3, 1),
++                'exact partial-fill balances, reserve and one attempt')
++        snapshot = {
++            'uid': 777, 'accountType': 'SPOT', 'permissions': ['SPOT'],
++            'canTrade': False, 'canDeposit': False, 'canWithdraw': False,
++            'updateTime': 102,
++            'balances': [
++                {'asset': 'SYNBASE', 'free': '0.001', 'locked': '0'},
++                {'asset': 'SYNQUOTE', 'free': '8.96', 'locked': '0.78'},
++            ],
++        }
++        require(call('account_snapshot', snapshot)['snapshot'] == 'MATCHED_SYNTHETIC_ONLY',
++                'independent literal account fixture reconciles')
++        require(final['actual_qualification'] == 'NOT_RUN'
++                and final['real_execution_authorized'] is False
++                and final['external_dispatches'] == final['real_orders'] == 0,
++                'offline scope')
++        db = sqlite3.connect((case / 'mock.sqlite').as_uri() + '?mode=ro', uri=True)
++        try:
++            require(db.execute('PRAGMA application_id').fetchone() == (0x44464359,),
++                    'APP59 identity')
++            require(db.execute('PRAGMA integrity_check').fetchall() == [('ok',)],
++                    'SQLite integrity')
++        finally:
++            db.close()
++        print(json.dumps({
++            'status': 'PASS_INSTALLED_APP59_OFFLINE_ONLY',
++            'python': sys.version.split()[0],
++            'sqlite': sqlite3.sqlite_version,
++            'platform': os.name,
++            'directory_entry_power_loss_tested': False,
++            'process_steps': steps,
++            'synthetic_tick_state': exact,
++            'actual_qualification': final['actual_qualification'],
++            'external_dispatches': final['external_dispatches'],
++            'real_orders': final['real_orders'],
++        }, indent=2))

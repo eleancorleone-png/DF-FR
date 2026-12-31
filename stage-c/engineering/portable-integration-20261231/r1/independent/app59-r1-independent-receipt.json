@@ -1,0 +1,844 @@
+{
+  "schema": "df-fr-app59-r1-independent-review/v1",
+  "decision": "GO_WINDOWS_SYNTHETIC_OFFLINE_ONLY",
+  "historical_r0_decision": "HOLD_PRESERVED",
+  "run_directory": "app59-r1-cold-0tqput8g",
+  "runtime": {
+    "python": "3.14.11",
+    "sqlite": "3.50.4",
+    "os": "nt"
+  },
+  "independent_test_sha256": "28b031fea7750b1ca3d01f131abd947917954bbf61cbd17ea517a2872763fe21",
+  "input_sha256": {
+    "df-fr-app59-offline-r1.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf",
+    "app59-r1-source.zip": "fe1c7c06cc2223ef39867770b23eeb08485383cee2c357713c23e61df452f615",
+    "app59-r1-integration.patch": "23dd39a24b85d32e48623fe7c41f4d182cca2df86ef0bcef1276abe1d491986a",
+    "app59-r1-fault-test.py": "54376b5ce0cf1fcdcae256a40ab52efe7142ec3c43520d689dae635ac02bafbb",
+    "app59-r1-review.md": "be76bedb580f590eb01c5d65abea62a1da48145d9a5dff7d54e66c5b0ffc8383",
+    "app59-r1-technical.json": "d24a4f961d416f9d1943949185f110d6647d6a6e97d47c7e24fea467264ff64a"
+  },
+  "historical_r0_zip_sha256": "733f5d1667cdef3b35638d9bd72b07c6e6177aab0ab499f3822b5a499bbc32e2",
+  "baseline": {
+    "repository": "eleancorleone-png/DF-FR",
+    "commit": "c6d8b7a8b9f9f08479ebf30f170d9be864eaab54",
+    "verified_cached_blob_ids": {
+      "catalog_source.py": "f02cece7da5a1feed15eecc91734a7875da6ae7d",
+      "controls.py": "c9b2b7c662a0f8a4651811938ce3849dbf5dbe6b",
+      "df_fr_c/__init__.py": "b704ef70bcaa478bcdc9e429f582450635c398b0",
+      "df_fr_c/ledger_mock.py": "83cb50efd8f65141777189a325ee2f2fb1ccdc90",
+      "df_fr_c/ledger_oracle.py": "efc901426df7e1770f515d16b6c3c650836ffff6",
+      "df_fr_c/mock_contract.py": "2f4d9fb63c924785f381e22e8afa9b89f7f12d4c",
+      "instrument_preflight.py": "3d9db32412bf343f479ade6a0d67433eef7a2a80",
+      "lifecycle.py": "760f38ae391fc202015da742768a2b37957f140d",
+      "provider_port.py": "a95b9bc9c94e68e8856ffda53c3c8b2146f58be9",
+      "receipts.py": "ce41e29f05017c59c52ecdc18398e48016a292b1",
+      "spot_offline.py": "1e18dc222e4c33d0060d8673ad02e8b28d431e9e",
+      "README.md": "9bac46c7fda689d8f62bb9664e7f53f50d5b1597"
+    },
+    "cumulative_patch_check_and_apply": true,
+    "matching_source_files": 16
+  },
+  "build_sha256": {
+    "r1-rebuilt-a.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf",
+    "r1-rebuilt-b.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf",
+    "r1-patched.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf",
+    "r1-interrupted.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf",
+    "r1-after-link.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf",
+    "r1-build-race.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf"
+  },
+  "build_concurrent_exits": [
+    0,
+    1
+  ],
+  "init_concurrent_exits": [
+    0,
+    2
+  ],
+  "r0_counterexamples_reproduced": [
+    "zip",
+    "opening_database",
+    "empty_receipt",
+    "preflight_shape"
+  ],
+  "r1_preflight_rollback_commit_and_replay": true,
+  "r1_preflight_conflict_and_after_prepare_refused": true,
+  "r1_existing_provider_receipt_preserved": true,
+  "r1_published_send_recovery_and_definitive_cancel": true,
+  "r1_missing_empty_truncated_send_and_cancel_preserved": true,
+  "r0_r1_compatible_case_and_legacy_crlf_receipts": true,
+  "legacy_partial_fill": {
+    "cash": 974,
+    "holding": 1,
+    "fees": 1,
+    "reserved_cash": 52
+  },
+  "legacy_after_cancel": {
+    "cash": 974,
+    "holding": 1,
+    "fees": 1,
+    "reserved_cash": 0,
+    "ledger_events": 3
+  },
+  "bundled_selfcheck": {
+    "status": "PASS_INSTALLED_APP59_OFFLINE_ONLY",
+    "python": "3.14.11",
+    "sqlite": "3.50.4",
+    "platform": "nt",
+    "directory_entry_power_loss_tested": false,
+    "process_steps": [
+      {
+        "action": "init",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "inspect",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "action": "activate",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "target",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "prepare",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "action": "inspect",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "prepare",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "send",
+        "fault": "post_effect",
+        "exit": 73
+      },
+      {
+        "action": "recover",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "send",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "recover_provider",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "ingress",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "recover",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "ingress",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "account_snapshot",
+        "fault": "none",
+        "exit": 0
+      }
+    ],
+    "synthetic_tick_state": {
+      "cash": 974,
+      "holding": 1,
+      "fees": 1,
+      "remaining": 3,
+      "reserved_cash": 78,
+      "ledger_events": 3,
+      "local_send_attempt_count": 1
+    },
+    "actual_qualification": "NOT_RUN",
+    "external_dispatches": 0,
+    "real_orders": 0
+  },
+  "independent_cli_steps": [
+    {
+      "version": "r0",
+      "case": "case-r0-schema",
+      "action": "init",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-schema",
+      "action": "recover",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-schema",
+      "action": "init",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r0-schema",
+      "action": "init",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r0-schema",
+      "action": "recover",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-empty-receipt",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-empty-receipt",
+      "action": "activate",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-empty-receipt",
+      "action": "target",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-empty-receipt",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-empty-receipt",
+      "action": "prepare",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-empty-receipt",
+      "action": "send",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-empty-receipt",
+      "action": "recover_provider",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-preflight",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-preflight",
+      "action": "activate",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-preflight",
+      "action": "target",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-preflight",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-r0-preflight",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-schema",
+      "action": "init",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-schema",
+      "action": "recover",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-schema",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-schema",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-before-link",
+      "action": "init",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-before-link",
+      "action": "recover",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-before-link",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-before-link",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-after-link",
+      "action": "init",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-after-link",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-after-link",
+      "action": "init",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-journal-evidence",
+      "action": "init",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-race",
+      "action": "init",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-init-race",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "activate",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "target",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "instrument_preflight",
+      "fault": "precommit",
+      "exit": 72
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "instrument_preflight",
+      "fault": "postcommit",
+      "exit": 71
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "activate",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "target",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "prepare",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-evidence",
+      "action": "send",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "send",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "recover_provider",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "cancel_request",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "cancel_send",
+      "fault": "post_effect",
+      "exit": 73
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "recover_cancel",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-preflight-normal",
+      "action": "ingress",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-receipt-crash",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-receipt-crash",
+      "action": "activate",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-receipt-crash",
+      "action": "target",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-receipt-crash",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-receipt-crash",
+      "action": "prepare",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-receipt-crash",
+      "action": "send",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-missing",
+      "action": "recover_provider",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-missing",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-missing",
+      "action": "send",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-empty",
+      "action": "recover_provider",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-empty",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-empty",
+      "action": "send",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-truncated",
+      "action": "recover_provider",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-truncated",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-provider-truncated",
+      "action": "send",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "activate",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "target",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "prepare",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "send",
+      "fault": "post_effect",
+      "exit": 73
+    },
+    {
+      "version": "r1",
+      "case": "case-legacy-complete",
+      "action": "recover_provider",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-legacy-complete",
+      "action": "ingress",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-legacy-complete",
+      "action": "cancel_request",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-crash",
+      "action": "cancel_send",
+      "fault": "none",
+      "exit": 74
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-missing",
+      "action": "recover_cancel",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-missing",
+      "action": "ingress",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-missing",
+      "action": "cancel_send",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-empty",
+      "action": "recover_cancel",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-empty",
+      "action": "ingress",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-empty",
+      "action": "cancel_send",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-truncated",
+      "action": "recover_cancel",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-truncated",
+      "action": "ingress",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "version": "r1",
+      "case": "case-r1-cancel-truncated",
+      "action": "cancel_send",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "cancel_send",
+      "fault": "post_effect",
+      "exit": 73
+    },
+    {
+      "version": "r1",
+      "case": "case-legacy-complete",
+      "action": "recover_cancel",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r1",
+      "case": "case-legacy-complete",
+      "action": "ingress",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "version": "r0",
+      "case": "case-legacy-complete",
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    }
+  ],
+  "process_faults_tested": true,
+  "power_loss_tested": false,
+  "posix_runtime_tested": false,
+  "trusted_hardlink_capable_local_filesystem_required": true,
+  "real_execution_authorized": false,
+  "actual_qualification": "NOT_RUN",
+  "real_orders": 0,
+  "external_dispatches": 0
+}

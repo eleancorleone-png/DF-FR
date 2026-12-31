@@ -1,0 +1,108 @@
+{
+  "status": "PASS_INSTALLED_APP59_OFFLINE_ONLY",
+  "python": "3.14.11",
+  "sqlite": "3.50.4",
+  "platform": "nt",
+  "directory_entry_power_loss_tested": false,
+  "process_steps": [
+    {
+      "action": "init",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "inspect",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "action": "activate",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "target",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "prepare",
+      "fault": "none",
+      "exit": 2
+    },
+    {
+      "action": "inspect",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "instrument_preflight",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "prepare",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "send",
+      "fault": "post_effect",
+      "exit": 73
+    },
+    {
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "send",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "recover_provider",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "ingress",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "recover",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "ingress",
+      "fault": "none",
+      "exit": 0
+    },
+    {
+      "action": "account_snapshot",
+      "fault": "none",
+      "exit": 0
+    }
+  ],
+  "synthetic_tick_state": {
+    "cash": 974,
+    "holding": 1,
+    "fees": 1,
+    "remaining": 3,
+    "reserved_cash": 78,
+    "ledger_events": 3,
+    "local_send_attempt_count": 1
+  },
+  "actual_qualification": "NOT_RUN",
+  "external_dispatches": 0,
+  "real_orders": 0,
+  "build": {
+    "baseline": "c6d8b7a8b9f9f08479ebf30f170d9be864eaab54",
+    "sha256": "733f5d1667cdef3b35638d9bd72b07c6e6177aab0ab499f3822b5a499bbc32e2",
+    "matching_builds": 3,
+    "patch_apply_check": true,
+    "extracted_install": true
+  }
+}

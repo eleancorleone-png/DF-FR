@@ -1,0 +1,3 @@
+APP59 portable offline integration evidence (2026-12-31)
+
+Fixed base: c6d8b7a8b9f9f08479ebf30f170d9be864eaab54. R0 independent review: HOLD for release; retained unchanged. R1: independently GO_WINDOWS_SYNTHETIC_OFFLINE_ONLY, 93 independent CLI calls; four R0 counterexamples repaired, exact rebuild and existing-evidence preservation under tested process interruption. Not power-loss, POSIX, actual venue, credential, account, execution, financial efficacy, ESA, real-fund or formal qualification acceptance. No production deployment. Bundled ZIPs contain Python source; the authorized isolated engineering evidence is archived here, not a formal package release. The original R0 proof and R1 author/cold evidence are preserved separately.

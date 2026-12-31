@@ -1,0 +1,144 @@
+{
+  "schema": "df-fr-app59-r1-author/v1",
+  "fixed_base": "c6d8b7a8b9f9f08479ebf30f170d9be864eaab54",
+  "author_original_artifacts_match_independent_receipt": true,
+  "patch_apply_checked": true,
+  "byte_identical_distribution_builds": 4,
+  "artifact_sha256": {
+    "app59-r1-fault-test.py": "54376b5ce0cf1fcdcae256a40ab52efe7142ec3c43520d689dae635ac02bafbb",
+    "app59-r1-integration.patch": "23dd39a24b85d32e48623fe7c41f4d182cca2df86ef0bcef1276abe1d491986a",
+    "app59-r1-source.zip": "fe1c7c06cc2223ef39867770b23eeb08485383cee2c357713c23e61df452f615",
+    "df-fr-app59-offline-r1.zip": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf"
+  },
+  "fault_test": {
+    "status": "PASS_AUTHOR_R1_OFFLINE_FAULTS_PENDING_INDEPENDENT_REVIEW",
+    "python": "3.14.11",
+    "sqlite": "3.50.4",
+    "platform": "nt",
+    "r1_archive_sha256": "0ae46b4deb949dfad7ce9a89e0951a2d9c6e7ff021dc1caf323e4a7e104a24bf",
+    "original_finding_processes": 14,
+    "r1_verification_processes": 81,
+    "original_findings_reproduced": [
+      "invalid final ZIP",
+      "schema-only final database",
+      "empty final receipt",
+      "preflight replay response drift"
+    ],
+    "r1_checks": [
+      "build interruption and same-name retry",
+      "concurrent no-clobber build",
+      "schema and pre-publication initialization interruption",
+      "post-publication init response loss",
+      "legacy and damaged cases preserved",
+      "same preflight response and no journal mutation after loss or retry",
+      "partial provider/cancel temporary writes and no resend",
+      "invalid legacy receipts preserve reserve",
+      "legacy CRLF receipt accepted",
+      "complete cancel receipt releases reserve only after definitive report"
+    ],
+    "actual_qualification": "NOT_RUN",
+    "external_dispatches": 0,
+    "real_orders": 0
+  },
+  "installed_selfcheck": {
+    "status": "PASS_INSTALLED_APP59_OFFLINE_ONLY",
+    "python": "3.14.11",
+    "sqlite": "3.50.4",
+    "platform": "nt",
+    "directory_entry_power_loss_tested": false,
+    "process_steps": [
+      {
+        "action": "init",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "inspect",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "action": "activate",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "target",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "prepare",
+        "fault": "none",
+        "exit": 2
+      },
+      {
+        "action": "inspect",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "instrument_preflight",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "prepare",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "send",
+        "fault": "post_effect",
+        "exit": 73
+      },
+      {
+        "action": "recover",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "send",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "recover_provider",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "ingress",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "recover",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "ingress",
+        "fault": "none",
+        "exit": 0
+      },
+      {
+        "action": "account_snapshot",
+        "fault": "none",
+        "exit": 0
+      }
+    ],
+    "synthetic_tick_state": {
+      "cash": 974,
+      "holding": 1,
+      "fees": 1,
+      "remaining": 3,
+      "reserved_cash": 78,
+      "ledger_events": 3,
+      "local_send_attempt_count": 1
+    },
+    "actual_qualification": "NOT_RUN",
+    "external_dispatches": 0,
+    "real_orders": 0
+  }
+}
