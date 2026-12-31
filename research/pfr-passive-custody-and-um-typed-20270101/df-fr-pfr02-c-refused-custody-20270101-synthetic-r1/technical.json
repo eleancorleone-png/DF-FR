@@ -1,0 +1,18 @@
+{
+  "actual_custody": "PENDING_INDEPENDENT_ACTUAL_SOURCE_PROOF",
+  "actual_launch": false,
+  "actual_reads": 0,
+  "actual_requests": 0,
+  "checks": 125,
+  "economic_values_output": 0,
+  "forged_context_and_rehashed_plan_db_copy": "INDEPENDENT_COLD_REJECTED",
+  "formal_qualification": "NOT_EVALUATED",
+  "historical_context": "READ_EXACT_COMMITTED_ROW_AND_PREDECESSOR_NO_CALLER_PARAMETER",
+  "locks": 30,
+  "mature": 28,
+  "missing_witness_db_copy": "REJECTED",
+  "native_postcommit_witness": true,
+  "native_same_row_atomic_commit": true,
+  "pending": 2,
+  "status": "PASS_SYNTHETIC_NATIVE_SAME_ROW_CUSTODY_ONLY"
+}

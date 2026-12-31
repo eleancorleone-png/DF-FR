@@ -1,0 +1,9 @@
+# UM typed causal reference admission R1 independent cold
+
+HOLD_R1_TYPED_EVENT_LABEL_COVERAGE_CORRECTION_REQUIRED. Exact R1 admission, controls, existing directory/scale/readside/field-binding/cross-reference code pins checked. Author 49 synthetic controls replayed, 26 additional checks including sign/base denomination and exact tick/regular+market-lot metadata, actual fee/bracket UNKNOWN, future malformed mark ignored before witness, strict source role/invocation, final history distinct from indicative rate, ±15s boundary ambiguity, actual account payment UNKNOWN. Existing position signed quantity is only a synthetic position reference, not order admissibility or proof of current lot/min-notional permission.
+
+Two directed counterexamples from original synthetic fixture:
+1. mark event label 30000 before product listing label 60000 accepted by prior_mark (fresh monotonic arrival). Kline rejects prelisting but mark/history lack equivalent listing check. Use same venue event-label domain, no cross-clock assumption.
+2. end Kline event label 240100 with last witnessed unchanged-schedule mark event label 180000 (60100ms gap), local monotonic mark age within 15s, initial next-boundary label 300000 and supplied coverage only through mark180000. settle_no_boundary accepts NO_BOUNDARY_IN_WITNESSED_SYNTHETIC_WINDOW despite missing mark continuity through final end label. Local arrival age cannot prove same-venue event-label schedule coverage. Require bounded same-stream label coverage through end, not infer unchanged schedule in unobserved interval.
+
+Author notified to correct in separate R2. No actual source, API/account request, raw data, real order or deployment; actual admission already HOLD remains. No actual venue product, fee, funding eligibility, liquidation or order admissibility inferred from artificial descriptors.
