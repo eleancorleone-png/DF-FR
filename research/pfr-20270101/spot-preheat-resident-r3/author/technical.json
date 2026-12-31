@@ -1,0 +1,44 @@
+{
+  "actual_deployment": false,
+  "actual_economic_evaluations": 0,
+  "actual_market_requests": 0,
+  "actual_socket_connections": 0,
+  "cases": {
+    "crash": {
+      "durable_attempt": true,
+      "hard_exit": 77,
+      "terminal_absent": true,
+      "unwitnessed_committed": 1
+    },
+    "fault": {
+      "assertions": 5,
+      "local_holds": 1,
+      "mocked_connections": 1,
+      "mocked_directory_calls": 1,
+      "status": "HOLD_INCOMPLETE_BATCH_OR_LOCAL_LANES",
+      "witnessed": 3
+    },
+    "normal": {
+      "assertions": 5,
+      "local_holds": 0,
+      "mocked_connections": 1,
+      "mocked_directory_calls": 1,
+      "status": "PASS_PFR_FRESH_BOUNDED_SPOT_SOURCE_ONLY",
+      "witnessed": 2
+    }
+  },
+  "checks": 36,
+  "code_sha256": "14f733f33f3ea3ad72ed3a31833bcc6388a351e7a6fa854a1b3332f712d84ed8",
+  "real_orders": 0,
+  "stage": {
+    "actual_prior_excluded_count": 141,
+    "directory_attempt_absent": true,
+    "metadata_fresh": false,
+    "old_cohort_count": 30,
+    "read_only_stage": "HOLD_FRESH_DIRECTORY_AUTH_AND_COLD_REVIEW",
+    "run_attempt_absent": true,
+    "source_only": true,
+    "source_pin_count": 14
+  },
+  "status": "PASS_PFR_FRESH_SPOT_STAGING_SYNTHETIC_ONLY"
+}

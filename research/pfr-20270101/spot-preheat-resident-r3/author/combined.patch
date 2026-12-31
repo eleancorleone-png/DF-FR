@@ -1,0 +1,75 @@
+--- /home/northstarlab/df-fr-pfr-spot-preheat-resident-20270101-private-r2/combined.py	2027-01-01 00:53:36.773453863 +0800
++++ combined.py	2027-01-01 00:58:20.047210628 +0800
+@@ -22,6 +22,8 @@
+ PRIOR_CODE_PIN='089e82b4fb6e4b40e7066ea259ecdea82713acd88b11c467c6a393ba07f3adcd'
+ LONG_CODE=H/'df-fr-pfr-spot-long-resident-20270101-private-r2/combined.py'
+ LONG_PRIOR=LONG_CODE.parent
++PREVIOUS_APPROVAL=R/'previous-cold-approved.private.json'
++PREVIOUS_COLD=R/'previous-cold-readback.safe.json'
+ LONG_CODE_PIN='9fad6f73a7ab0a56f3ff11a4e8668594a45fe4a1acd4344ac3ba1df3c310b919'
+ MIN_D_FREE=10*1024**3;EPOCH_MARGIN=20;STOP=False
+ class NominalDeadline(ValueError):pass
+@@ -57,7 +59,9 @@
+  finally:
+   d=os.open(p.parent,os.O_DIRECTORY);os.fsync(d);os.close(d)
+ def boot():return Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+-def source_pins():return {**{str(p):h for p,h in PIN.items()},str(OLD/'combined.py'):OLD_PIN,str(OLD_TERMINAL):OLD_TERMINAL_PIN,str(PRIOR_PASS/'combined.py'):PRIOR_CODE_PIN,str(PRIOR_PASS/'run-technical.json'):PRIOR_PASS_PIN,str(LONG_CODE):LONG_CODE_PIN,str(LONG_PRIOR/'run-technical.json'):long_predecessor()[1]}
++def source_pins():return {**{str(p):h for p,h in PIN.items()},str(OLD/'combined.py'):OLD_PIN,str(OLD_TERMINAL):OLD_TERMINAL_PIN,str(PRIOR_PASS/'combined.py'):PRIOR_CODE_PIN,str(PRIOR_PASS/'run-technical.json'):PRIOR_PASS_PIN,str(LONG_CODE):LONG_CODE_PIN,**predecessor_pins()}
++def predecessor_pins():
++ _,pins=long_predecessor();return pins
+ def auth(k):return {'scope':k,'code_sha256':sha(Path(__file__)),'source_code_pins':source_pins()}
+ def modules():
+  sys.path.insert(0,str(SN.parent));m=load('batch_snapshot_original',SN);sys.path.pop(0)
+@@ -79,13 +83,23 @@
+ def long_predecessor():
+  # Prior source success, not automatic re-run: exact one reserved attempt and pinned private identity.
+  safe_dir(LONG_PRIOR);need(sha(LONG_CODE)==LONG_CODE_PIN,'LONG_PRIOR_CODE')
+- raw=private_bytes(LONG_PRIOR/'run-technical.json');z=json.loads(raw);prior=private(LONG_PRIOR/'batch-prelock.private.json')
++ approval_raw=private_bytes(PREVIOUS_APPROVAL);approval=json.loads(approval_raw)
++ cold_raw=private_bytes(PREVIOUS_COLD);cold=json.loads(cold_raw)
++ raw=private_bytes(LONG_PRIOR/'run-technical.json');z=json.loads(raw)
++ prior_raw=private_bytes(LONG_PRIOR/'batch-prelock.private.json');prior=json.loads(prior_raw)
++ auth_raw=private_bytes(LONG_PRIOR/'run-authorized.json');a=json.loads(auth_raw)
+  nums=('selected','actual_lane_receipt_count','closed_unique','durable_witnesses','attempts','handshake_101','local_held_lanes','real_orders','raw_market_values_output','economic_values_output','data_hashes_output')
+  need(type(z)is dict and all(type(z.get(k))is int for k in nums) and z['status']=='PASS_PFR_FRESH_BOUNDED_SPOT_SOURCE_ONLY' and z['selected']==z['actual_lane_receipt_count']==30 and z['closed_unique']==z['durable_witnesses'] and z['closed_unique']>=30 and z['attempts']==z['handshake_101']==1 and all(z[k]==0 for k in nums[6:]),'LONG_PRIOR_NOT_COMPLETE')
+  syms=prior.get('symbols');need(type(syms)is list and len(syms)==30 and len(set(syms))==30 and all(type(x)is str and VALID.fullmatch(x) for x in syms),'LONG_PRIOR_COHORT')
+- a=private(LONG_PRIOR/'run-authorized.json');need(a=={'scope':'PFR_LONG_RESIDENT_SPOT_SOURCE_ONLY_1800','code_sha256':LONG_CODE_PIN,'source_code_pins':prior['source_code_pins'],'selected_count':30,'prelock_private_sha':hashlib.sha256(private_bytes(LONG_PRIOR/'batch-prelock.private.json')).hexdigest()},'LONG_PRIOR_AUTH')
++ need(a=={'scope':'PFR_LONG_RESIDENT_SPOT_SOURCE_ONLY_1800','code_sha256':LONG_CODE_PIN,'source_code_pins':prior['source_code_pins'],'selected_count':30,'prelock_private_sha':hashlib.sha256(private_bytes(LONG_PRIOR/'batch-prelock.private.json')).hexdigest()},'LONG_PRIOR_AUTH')
+  v=private(LONG_PRIOR/'run-attempt.json');need(type(v.get('connections_reserved'))is int and type(v.get('retries'))is int and v=={'connections_reserved':1,'retries':0,'scope':'PFR_LONG_RESIDENT_SPOT_SOURCE_ONLY_1800'},'LONG_PRIOR_RESERVATION')
+- return syms,hashlib.sha256(raw).hexdigest()
++ h=lambda data:hashlib.sha256(data).hexdigest()
++ expected_cold={'schema':'PFR_PREDECESSOR_COLD_READBACK_V1','status':'PASS_INDEPENDENT_PREDECESSOR_READBACK','predecessor_code_sha256':LONG_CODE_PIN,'terminal_sha256':h(raw),'selected':30,'actual_lanes':30,'closed_unique':z['closed_unique'],'durable_witnesses':z['durable_witnesses'],'active_sessions':0,'released_writer_locks':30,'released_source_fences':30,'independent_checks':cold.get('independent_checks'),'real_orders':0,'economic_values_output':0}
++ integers=('selected','actual_lanes','closed_unique','durable_witnesses','active_sessions','released_writer_locks','released_source_fences','independent_checks','real_orders','economic_values_output')
++ need(type(cold)is dict and all(type(cold.get(k))is int for k in integers) and cold['independent_checks']>0 and cold==expected_cold,'PREVIOUS_COLD_READBACK')
++ expected_approval={'schema':'PFR_PREDECESSOR_ROOT_APPROVAL_V1','scope':RUN_SCOPE,'predecessor_code_sha256':LONG_CODE_PIN,'predecessor_terminal_sha256':h(raw),'predecessor_prelock_private_sha256':h(prior_raw),'predecessor_auth_private_sha256':h(auth_raw),'independent_receipt_path':str(PREVIOUS_COLD),'independent_receipt_sha256':h(cold_raw),'selected':30,'durable_witnesses':z['durable_witnesses'],'independent_status':'PASS_INDEPENDENT_PREDECESSOR_READBACK'}
++ need(type(approval)is dict and type(approval.get('selected'))is int and type(approval.get('durable_witnesses'))is int and approval==expected_approval,'PREVIOUS_ROOT_APPROVAL')
++ return syms,{str(LONG_PRIOR/'run-technical.json'):approval['predecessor_terminal_sha256'],str(PREVIOUS_COLD):approval['independent_receipt_sha256'],str(PREVIOUS_APPROVAL):h(approval_raw)}
+ def disk_guard():need(shutil.disk_usage('/mnt/d').free>=MIN_D_FREE,'D_PHYSICAL_CAPACITY')
+ def lease_remaining(cfg,now_boot,now_mono,now_wall):
+  m,w=cfg.get('received_mono'),cfg.get('received_wall')
+@@ -141,14 +155,14 @@
+   try:need(P.decval(price['tickSize'])>0 and P.decval(lot['stepSize'])>0 and P.decval(lot['maxQty'])>=P.decval(lot['minQty']) and P.decval(n['minNotional'])>=0)
+   except Exception:continue
+   cands.append(i)
+- plans,defer=S.plan(cands,CAP,CAP);need(len(plans)==1 and 1<len(plans[0][1])<=CAP,'NOT_BATCH_ELIGIBLE')
++ plans,defer=S.plan(cands,CAP,CAP);need(len(plans)==1 and len(plans[0][1])==CAP,'NOT_BATCH_ELIGIBLE')
+  selected=[]
+  for i in plans[0][1]:
+   tentative=selected+[i.symbol]
+   url=WS+'/'.join(q.lower()+'@kline_1m' for q in tentative)
+   if any(len(url+'#lane='+q)>1024 for q in tentative):break
+   selected=tentative
+- need(len(selected)>1,'SOURCE_BINDING_LENGTH')
++ need(len(selected)==CAP,'SOURCE_BINDING_WIDTH_OR_LENGTH')
+  return selected,len(cands)
+ def fetch_once(m):
+  # Reuses pinned transport policy; single distinct compact query, no retry.
+@@ -185,7 +199,7 @@
+  need(cfg.get('schema')=='LOCAL_BATCH_PRELOCK_V1' and remaining(cfg)>=((DURATION+EPOCH_MARGIN)*10**9 if min_lease is None else min_lease),'METADATA_STALE_OR_LEASE')
+  need(cfg.get('source_code_pins')==source_pins() and cfg.get('author_code_sha256')==sha(Path(__file__)),'PRELOCK_PIN')
+  syms=cfg.get('symbols');eligible=cfg.get('eligible_metadata')
+- need(type(syms)is list and 1<len(syms)<=CAP and all(type(x)is str and VALID.fullmatch(x) for x in syms) and len(set(syms))==len(syms) and type(eligible)is int and eligible>=len(syms),'DIRECTORY_SELECTION')
++ need(type(syms)is list and len(syms)==CAP and all(type(x)is str and VALID.fullmatch(x) for x in syms) and len(set(syms))==len(syms) and type(eligible)is int and eligible>=len(syms),'DIRECTORY_SELECTION')
+  need(private(R/'directory-authorized.json')==auth(DIRECTORY_SCOPE),'DIRECTORY_AUTH')
+  a=private(R/'directory-attempt.json')
+  need(type(a)is dict and type(a.get('requests_reserved'))is int and a=={'requests_reserved':1,'scope':DIRECTORY_SCOPE},'DIRECTORY_RESERVATION')

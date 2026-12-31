@@ -1,0 +1,13 @@
+[Unit]
+Description=DF-FR PFR fresh 90-minute Spot source candidate
+[Service]
+Type=simple
+WorkingDirectory=/home/northstarlab/df-fr-pfr-spot-preheat-resident-20270101-private-r3
+Environment=PYTHONPATH=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/lib/python3.12/site-packages
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/northstarlab/df-fr-wide-shadow-synthetic-20261229-private/readside-r1/venv/bin/python -B /home/northstarlab/df-fr-pfr-spot-preheat-resident-20270101-private-r3/combined.py run
+Restart=no
+RuntimeMaxSec=5460s
+TimeoutStopSec=30s
+UMask=0077
+NoNewPrivileges=true
