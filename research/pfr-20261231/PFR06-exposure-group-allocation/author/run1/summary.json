@@ -1,0 +1,932 @@
+[
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.08912142709541879,
+        "fees_initial_capital_fraction": 0.0011001323345378208,
+        "gross_path_counterfactual_no_fee": 0.21120619125407294,
+        "l1_turnover": 4.983944312939353,
+        "net": 0.20999881822671013,
+        "net_median": 0.2053538639332635,
+        "net_positive_paths": 28,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.11040865660795851
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.09583763241887817,
+        "fees_initial_capital_fraction": 0.0010798579931315898,
+        "gross_path_counterfactual_no_fee": 0.22012418383683782,
+        "l1_turnover": 4.874364205055976,
+        "net": 0.21893461178995724,
+        "net_median": 0.2212822713567203,
+        "net_positive_paths": 28,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.16522715440774483
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.041899109222460665,
+        "fees_initial_capital_fraction": 0.014921369701887555,
+        "gross_path_counterfactual_no_fee": 1.0703055147911562,
+        "l1_turnover": 51.24373283957306,
+        "net": 1.0492677634934637,
+        "net_median": 1.0319662055879109,
+        "net_positive_paths": 32,
+        "noncash_decisions": 64,
+        "worst_path_net": 0.6424008618999641
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.10099344385611941,
+        "fees_initial_capital_fraction": 0.0007599066837768866,
+        "gross_path_counterfactual_no_fee": 0.18481031721685004,
+        "l1_turnover": 3.479991729654748,
+        "net": 0.1839857355972541,
+        "net_median": 0.15364979979667048,
+        "net_positive_paths": 28,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.20770862517685906
+      }
+    },
+    "fee_bp_l1": 2,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 1.0492677634934637,
+        "median": 1.0319662055879109,
+        "negative_paths": 0,
+        "positive_paths": 32
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": 0.8392689452667536,
+        "median": 0.8268353583624117,
+        "negative_paths": 0,
+        "positive_paths": 32
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": 0.8303331517035065,
+        "median": 0.8143072019851384,
+        "negative_paths": 0,
+        "positive_paths": 32
+      },
+      "SINGLE_DEV": {
+        "mean": 0.8652820278962096,
+        "median": 0.8744703142019508,
+        "negative_paths": 0,
+        "positive_paths": 32
+      }
+    },
+    "scenario": "stable"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.09125432741810595,
+        "fees_initial_capital_fraction": 0.019137884565383567,
+        "gross_path_counterfactual_no_fee": 0.21120619125407294,
+        "l1_turnover": 4.983944312939353,
+        "net": 0.19019465456588888,
+        "net_median": 0.18539946938105278,
+        "net_positive_paths": 27,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.12513283241830297
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.09758210316241939,
+        "fees_initial_capital_fraction": 0.018789568909382524,
+        "gross_path_counterfactual_no_fee": 0.22012418383683782,
+        "l1_turnover": 4.874364205055976,
+        "net": 0.19941749263359496,
+        "net_median": 0.20183217944506704,
+        "net_positive_paths": 28,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.1787357669875449
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 1,
+        "block_close_max_dd": 0.0014985328153861374,
+        "fees_initial_capital_fraction": 0.0032034334698749735,
+        "gross_path_counterfactual_no_fee": 0.00623062343706942,
+        "l1_turnover": 0.8805362560221909,
+        "net": 0.002704788702337778,
+        "net_median": 0.0,
+        "net_positive_paths": 1,
+        "noncash_decisions": 1,
+        "worst_path_net": 0.0
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.10229487476669627,
+        "fees_initial_capital_fraction": 0.013247271588936712,
+        "gross_path_counterfactual_no_fee": 0.18481031721685004,
+        "l1_turnover": 3.479991729654748,
+        "net": 0.17043211372247172,
+        "net_median": 0.14056592053990613,
+        "net_positive_paths": 28,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.2169057517778754
+      }
+    },
+    "fee_bp_l1": 35,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 0.002704788702337778,
+        "median": 0.0,
+        "negative_paths": 0,
+        "positive_paths": 1
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": -0.1874898658635511,
+        "median": -0.18539946938105278,
+        "negative_paths": 26,
+        "positive_paths": 6
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": -0.19671270393125717,
+        "median": -0.20183217944506704,
+        "negative_paths": 27,
+        "positive_paths": 5
+      },
+      "SINGLE_DEV": {
+        "mean": -0.16772732502013393,
+        "median": -0.14056592053990613,
+        "negative_paths": 28,
+        "positive_paths": 4
+      }
+    },
+    "scenario": "stable"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.14943619426441176,
+        "fees_initial_capital_fraction": 0.0010250135525152004,
+        "gross_path_counterfactual_no_fee": 0.15950665574980502,
+        "l1_turnover": 4.748703654765065,
+        "net": 0.15840586613638014,
+        "net_median": 0.17313666007936868,
+        "net_positive_paths": 25,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.32924547395616666
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.150845852752029,
+        "fees_initial_capital_fraction": 0.001007318964783596,
+        "gross_path_counterfactual_no_fee": 0.15897434280287498,
+        "l1_turnover": 4.665536184699759,
+        "net": 0.15789326393703307,
+        "net_median": 0.17924328110664334,
+        "net_positive_paths": 25,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.33247254703888396
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.04650249094820891,
+        "fees_initial_capital_fraction": 0.014229255485366389,
+        "gross_path_counterfactual_no_fee": 0.9576349636880861,
+        "l1_turnover": 49.86905760174651,
+        "net": 0.938170701900437,
+        "net_median": 0.9468100112368468,
+        "net_positive_paths": 32,
+        "noncash_decisions": 64,
+        "worst_path_net": 0.31413875250134815
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1335441191957864,
+        "fees_initial_capital_fraction": 0.000734990643821065,
+        "gross_path_counterfactual_no_fee": 0.10954852110292934,
+        "l1_turnover": 3.482092511319284,
+        "net": 0.10877587169960692,
+        "net_median": 0.1257146408685912,
+        "net_positive_paths": 25,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.2661179144245279
+      }
+    },
+    "fee_bp_l1": 2,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 0.938170701900437,
+        "median": 0.9468100112368468,
+        "negative_paths": 0,
+        "positive_paths": 32
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": 0.7797648357640569,
+        "median": 0.7783841438442578,
+        "negative_paths": 0,
+        "positive_paths": 32
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": 0.780277437963404,
+        "median": 0.7793533171752731,
+        "negative_paths": 0,
+        "positive_paths": 32
+      },
+      "SINGLE_DEV": {
+        "mean": 0.82939483020083,
+        "median": 0.8301779923384843,
+        "negative_paths": 0,
+        "positive_paths": 32
+      }
+    },
+    "scenario": "correlation_shift"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1506178152935474,
+        "fees_initial_capital_fraction": 0.017842157878963344,
+        "gross_path_counterfactual_no_fee": 0.15950665574980502,
+        "l1_turnover": 4.748703654765065,
+        "net": 0.14033997045235197,
+        "net_median": 0.1547651408412919,
+        "net_positive_paths": 24,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.339733535759997
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1520173753596258,
+        "fees_initial_capital_fraction": 0.017537478728216958,
+        "gross_path_counterfactual_no_fee": 0.15897434280287498,
+        "l1_turnover": 4.665536184699759,
+        "net": 0.14014736757713428,
+        "net_median": 0.16112075660116365,
+        "net_positive_paths": 24,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.3427268129804161
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 1,
+        "block_close_max_dd": 0.0016704611787308789,
+        "fees_initial_capital_fraction": 0.005632653104337311,
+        "gross_path_counterfactual_no_fee": 0.0168669405149513,
+        "l1_turnover": 1.368555389857067,
+        "net": 0.010012472131562887,
+        "net_median": 0.0,
+        "net_positive_paths": 1,
+        "noncash_decisions": 1.96875,
+        "worst_path_net": 0.0
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.13506801312985672,
+        "fees_initial_capital_fraction": 0.012814012938454815,
+        "gross_path_counterfactual_no_fee": 0.10954852110292934,
+        "l1_turnover": 3.482092511319284,
+        "net": 0.0960759397539214,
+        "net_median": 0.11283723126239731,
+        "net_positive_paths": 23,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.27453750028085633
+      }
+    },
+    "fee_bp_l1": 35,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 0.010012472131562887,
+        "median": 0.0,
+        "negative_paths": 0,
+        "positive_paths": 1
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": -0.13032749832078908,
+        "median": -0.1547651408412919,
+        "negative_paths": 24,
+        "positive_paths": 8
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": -0.13013489544557139,
+        "median": -0.16112075660116365,
+        "negative_paths": 24,
+        "positive_paths": 8
+      },
+      "SINGLE_DEV": {
+        "mean": -0.0860634676223585,
+        "median": -0.11283723126239731,
+        "negative_paths": 23,
+        "positive_paths": 9
+      }
+    },
+    "scenario": "correlation_shift"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.09611749989899171,
+        "fees_initial_capital_fraction": 0.0010942062272615838,
+        "gross_path_counterfactual_no_fee": 0.18818456673940392,
+        "l1_turnover": 4.997143792149174,
+        "net": 0.1869966639276634,
+        "net_median": 0.2056134435015684,
+        "net_positive_paths": 29,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.221909225164598
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.10639948532512886,
+        "fees_initial_capital_fraction": 0.001069299620183064,
+        "gross_path_counterfactual_no_fee": 0.18699484937703242,
+        "l1_turnover": 4.886553811398636,
+        "net": 0.18583443636082606,
+        "net_median": 0.18113040880119047,
+        "net_positive_paths": 28,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.2286277410438734
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.40501866927303887,
+        "fees_initial_capital_fraction": 0.00815054746002762,
+        "gross_path_counterfactual_no_fee": -0.3838970954797082,
+        "l1_turnover": 51.329578207589435,
+        "net": -0.390195449799654,
+        "net_median": -0.3751402872258194,
+        "net_positive_paths": 0,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.6053150926187602
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.12423835466673579,
+        "fees_initial_capital_fraction": 0.0007447960743535832,
+        "gross_path_counterfactual_no_fee": 0.12897964032937387,
+        "l1_turnover": 3.492522337702096,
+        "net": 0.12819090340082695,
+        "net_median": 0.12370849214630064,
+        "net_positive_paths": 26,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.22826625500286657
+      }
+    },
+    "fee_bp_l1": 2,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": -0.390195449799654,
+        "median": -0.3751402872258194,
+        "negative_paths": 32,
+        "positive_paths": 0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": -0.5771921137273174,
+        "median": -0.5589062784522794,
+        "negative_paths": 32,
+        "positive_paths": 0
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": -0.57602988616048,
+        "median": -0.5342075431679263,
+        "negative_paths": 32,
+        "positive_paths": 0
+      },
+      "SINGLE_DEV": {
+        "mean": -0.5183863532004809,
+        "median": -0.515894527887958,
+        "negative_paths": 32,
+        "positive_paths": 0
+      }
+    },
+    "scenario": "semantic_reversal"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.0970937905366556,
+        "fees_initial_capital_fraction": 0.01903483737573187,
+        "gross_path_counterfactual_no_fee": 0.18818456673940392,
+        "l1_turnover": 4.997143792149174,
+        "net": 0.16751253342197003,
+        "net_median": 0.18574298672268164,
+        "net_positive_paths": 29,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.23484691685137504
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.10757390065166487,
+        "fees_initial_capital_fraction": 0.01860621662912952,
+        "gross_path_counterfactual_no_fee": 0.18699484937703242,
+        "l1_turnover": 4.886553811398636,
+        "net": 0.1667963210049792,
+        "net_median": 0.162584741242763,
+        "net_positive_paths": 28,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.24115912883486268
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 2,
+        "block_close_max_dd": 0.025314102992346182,
+        "fees_initial_capital_fraction": 0.006676415759835361,
+        "gross_path_counterfactual_no_fee": -0.019555613279811528,
+        "l1_turnover": 2.6174865227182322,
+        "net": -0.025004309130277385,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 4,
+        "worst_path_net": -0.5405033261242199
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.12509769998605794,
+        "fees_initial_capital_fraction": 0.012984269787929166,
+        "gross_path_counterfactual_no_fee": 0.12897964032937387,
+        "l1_turnover": 3.492522337702096,
+        "net": 0.11522690761447302,
+        "net_median": 0.11073649166875188,
+        "net_positive_paths": 26,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.2370606110858311
+      }
+    },
+    "fee_bp_l1": 35,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": -0.025004309130277385,
+        "median": 0.0,
+        "negative_paths": 2,
+        "positive_paths": 0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": -0.1925168425522474,
+        "median": -0.20047033960891247,
+        "negative_paths": 29,
+        "positive_paths": 3
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": -0.19180063013525658,
+        "median": -0.17442698719031413,
+        "negative_paths": 28,
+        "positive_paths": 4
+      },
+      "SINGLE_DEV": {
+        "mean": -0.1402312167447504,
+        "median": -0.12313822105393468,
+        "negative_paths": 26,
+        "positive_paths": 6
+      }
+    },
+    "scenario": "semantic_reversal"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.13687378635577166,
+        "fees_initial_capital_fraction": 0.0009555861091047773,
+        "gross_path_counterfactual_no_fee": 0.011472133911691221,
+        "l1_turnover": 4.746406167531208,
+        "net": 0.010511797562136473,
+        "net_median": 0.03960083195467534,
+        "net_positive_paths": 18,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.34974215793975405
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1399266577096957,
+        "fees_initial_capital_fraction": 0.00094348942556204,
+        "gross_path_counterfactual_no_fee": 0.02172164593248321,
+        "l1_turnover": 4.663349378774009,
+        "net": 0.020768678942189978,
+        "net_median": 0.031138231686255735,
+        "net_positive_paths": 18,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.3391339496365612
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1414905261082048,
+        "fees_initial_capital_fraction": 0.0006858095822663173,
+        "gross_path_counterfactual_no_fee": -0.0006974772776662287,
+        "l1_turnover": 3.4252956888866657,
+        "net": -0.0013819727836130065,
+        "net_median": 0.01103996614616376,
+        "net_positive_paths": 18,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.3048235217906118
+      }
+    },
+    "fee_bp_l1": 2,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 0.0,
+        "median": 0.0,
+        "negative_paths": 0,
+        "positive_paths": 0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": -0.010511797562136473,
+        "median": -0.03960083195467534,
+        "negative_paths": 18,
+        "positive_paths": 14
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": -0.020768678942189978,
+        "median": -0.031138231686255735,
+        "negative_paths": 18,
+        "positive_paths": 14
+      },
+      "SINGLE_DEV": {
+        "mean": 0.0013819727836130065,
+        "median": -0.01103996614616376,
+        "negative_paths": 18,
+        "positive_paths": 14
+      }
+    },
+    "scenario": "null"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.14011280122393327,
+        "fees_initial_capital_fraction": 0.01663801623220413,
+        "gross_path_counterfactual_no_fee": 0.011472133911691221,
+        "l1_turnover": 4.746406167531208,
+        "net": -0.0052490040532416175,
+        "net_median": 0.023332041552995286,
+        "net_positive_paths": 18,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.3598651278634698
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.14285787034223535,
+        "fees_initial_capital_fraction": 0.016430161800515205,
+        "gross_path_counterfactual_no_fee": 0.02172164593248321,
+        "l1_turnover": 4.663349378774009,
+        "net": 0.005125716891690547,
+        "net_median": 0.015441092396279221,
+        "net_positive_paths": 18,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.3492446202634609
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.14344881028222817,
+        "fees_initial_capital_fraction": 0.011959831330719695,
+        "gross_path_counterfactual_no_fee": -0.0006974772776662287,
+        "l1_turnover": 3.4252956888866657,
+        "net": -0.01263442629648123,
+        "net_median": -0.0004064396465155995,
+        "net_positive_paths": 16,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.3126207857044283
+      }
+    },
+    "fee_bp_l1": 35,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 0.0,
+        "median": 0.0,
+        "negative_paths": 0,
+        "positive_paths": 0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": 0.0052490040532416175,
+        "median": -0.023332041552995286,
+        "negative_paths": 18,
+        "positive_paths": 14
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": -0.005125716891690547,
+        "median": -0.015441092396279221,
+        "negative_paths": 18,
+        "positive_paths": 14
+      },
+      "SINGLE_DEV": {
+        "mean": 0.01263442629648123,
+        "median": 0.0004064396465155995,
+        "negative_paths": 16,
+        "positive_paths": 16
+      }
+    },
+    "scenario": "null"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.14363173518107164,
+        "fees_initial_capital_fraction": 0.0009455798457145816,
+        "gross_path_counterfactual_no_fee": -0.005058278635809349,
+        "l1_turnover": 4.7388036216820995,
+        "net": -0.00600138796484934,
+        "net_median": -0.022505132082545787,
+        "net_positive_paths": 14,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.2256956520966329
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.15556990176467891,
+        "fees_initial_capital_fraction": 0.0009275860638091095,
+        "gross_path_counterfactual_no_fee": -0.008890650833204849,
+        "l1_turnover": 4.656836415578795,
+        "net": -0.009813885097210723,
+        "net_median": -0.013437493859112526,
+        "net_positive_paths": 15,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.24410901284378206
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1535173829634148,
+        "fees_initial_capital_fraction": 0.000681874218127923,
+        "gross_path_counterfactual_no_fee": -0.012905183054648953,
+        "l1_turnover": 3.4313833997606173,
+        "net": -0.013582413193900217,
+        "net_median": -0.0015264229042417643,
+        "net_positive_paths": 16,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.23465152864272465
+      }
+    },
+    "fee_bp_l1": 2,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 0.0,
+        "median": 0.0,
+        "negative_paths": 0,
+        "positive_paths": 0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": 0.00600138796484934,
+        "median": 0.022505132082545787,
+        "negative_paths": 14,
+        "positive_paths": 18
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": 0.009813885097210723,
+        "median": 0.013437493859112526,
+        "negative_paths": 15,
+        "positive_paths": 17
+      },
+      "SINGLE_DEV": {
+        "mean": 0.013582413193900217,
+        "median": 0.0015264229042417643,
+        "negative_paths": 16,
+        "positive_paths": 16
+      }
+    },
+    "scenario": "null_exact"
+  },
+  {
+    "arms": {
+      "CASH": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1458857980842597,
+        "fees_initial_capital_fraction": 0.016464639639394603,
+        "gross_path_counterfactual_no_fee": -0.005058278635809349,
+        "l1_turnover": 4.7388036216820995,
+        "net": -0.021479732488090663,
+        "net_median": -0.03771126670612607,
+        "net_positive_paths": 12,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.2376866132778429
+      },
+      "EQUAL_LABEL_STATIC": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.1574199428208118,
+        "fees_initial_capital_fraction": 0.016154400094959845,
+        "gross_path_counterfactual_no_fee": -0.008890650833204849,
+        "l1_turnover": 4.656836415578795,
+        "net": -0.02496898936945919,
+        "net_median": -0.028535304874852896,
+        "net_positive_paths": 15,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.255620803327799
+      },
+      "ROBUST_GROUP": {
+        "any_noncash_paths": 0,
+        "block_close_max_dd": 0.0,
+        "fees_initial_capital_fraction": 0.0,
+        "gross_path_counterfactual_no_fee": 0.0,
+        "l1_turnover": 0.0,
+        "net": 0.0,
+        "net_median": 0.0,
+        "net_positive_paths": 0,
+        "noncash_decisions": 0,
+        "worst_path_net": 0.0
+      },
+      "SINGLE_DEV": {
+        "any_noncash_paths": 32,
+        "block_close_max_dd": 0.15509659845881563,
+        "fees_initial_capital_fraction": 0.011891367104505522,
+        "gross_path_counterfactual_no_fee": -0.012905183054648953,
+        "l1_turnover": 3.4313833997606173,
+        "net": -0.024715349340303828,
+        "net_median": -0.012637679343780628,
+        "net_positive_paths": 15,
+        "noncash_decisions": 64,
+        "worst_path_net": -0.24315266521143686
+      }
+    },
+    "fee_bp_l1": 35,
+    "n_paired_paths": 32,
+    "robust_group_minus": {
+      "CASH": {
+        "mean": 0.0,
+        "median": 0.0,
+        "negative_paths": 0,
+        "positive_paths": 0
+      },
+      "EQUAL_GROUP_STATIC": {
+        "mean": 0.021479732488090663,
+        "median": 0.03771126670612607,
+        "negative_paths": 12,
+        "positive_paths": 20
+      },
+      "EQUAL_LABEL_STATIC": {
+        "mean": 0.02496898936945919,
+        "median": 0.028535304874852896,
+        "negative_paths": 15,
+        "positive_paths": 17
+      },
+      "SINGLE_DEV": {
+        "mean": 0.024715349340303828,
+        "median": 0.012637679343780628,
+        "negative_paths": 15,
+        "positive_paths": 17
+      }
+    },
+    "scenario": "null_exact"
+  }
+]

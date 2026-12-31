@@ -1,0 +1,48 @@
+{
+  "schema": "DF_FR_PFR06_SYNTHETIC_GROUP_ROBUST_ALLOC_V1",
+  "classification": "EXPLORATORY_SYNTHETIC_REFERENCE_ONLY_NO_FORMAL_QUALIFICATION",
+  "parent_main": "c50a310ecc408c2e7ea37ccfca695a47e8c9960e",
+  "ura": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+  "parent_stage_c": "3380a1490caf9ff5a86942108b88ed2551cd5613",
+  "data": "synthetic nonoverlapping 8-period compounded block returns; visible state at block open; independent RNG paths by train/test; no actual source or user financial information",
+  "replicates": 32,
+  "dev_blocks": 192,
+  "test_blocks": 64,
+  "block_periods": 8,
+  "arms": [
+    "ROBUST_GROUP",
+    "EQUAL_GROUP_STATIC",
+    "EQUAL_LABEL_STATIC",
+    "SINGLE_DEV",
+    "CASH"
+  ],
+  "costs_bp_l1_includes_cash": [
+    2,
+    35
+  ],
+  "scenarios": [
+    "stable",
+    "correlation_shift",
+    "semantic_reversal",
+    "null",
+    "null_exact"
+  ],
+  "grid_denominator": 8,
+  "cap_per_group": 0.75,
+  "lower_mean_z": 2.58,
+  "shrinkage": 0.5,
+  "variance_aversion": 4,
+  "train_seed_base": 2026123101,
+  "test_seed_base": 2027010101,
+  "seed_stride": 100003,
+  "correlation_dev": 0.15,
+  "correlation_shift": 0.85,
+  "innovation_sigma": 0.008,
+  "edge_per_period": 0.0019,
+  "other_per_period": -0.0011,
+  "economic_contract": "Faber step long/cash, cost proportional to L1 incl cash, all arms same start cash, block rebalance, all liquidate at end, no actual quote, fees or fill; drawdown measured block ends",
+  "primary": "Per scenario&cost paired terminal net excess ROBUST_GROUP against each four locked controls; show all means/median/positive fraction, worst mean drawdown and final cost, no cross-scenario pooling or inferential CI; report null noncash rate and positive terminal frequency, not zero-proof",
+  "assertions": "Prefix causality, no oracle, exact known duplicate invariance, mismatched economic identity rejected, group cap at decision, Faber parities with independent fractional or arithmetic oracle incl liquidation, no-charge cash, null_exact cash, all arms same exposure cap.",
+  "source_pins": "_faber.py from earlier R1 synthetic analyzer, SHA256 77a0ca5cb7907df779dc5b89fef6d849c7af969ddb0171d44a89da98b8cf72f6",
+  "restrictions": "no real data reads, market requests, execution, formal strategy authorization, credentials, account, deployment or change to existing Stage A/B/C; archive by parent after independent review"
+}
