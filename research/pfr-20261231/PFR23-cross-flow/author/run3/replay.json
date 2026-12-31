@@ -1,0 +1,22 @@
+{
+  "counterexamples": {
+    "study_r1": {
+      "fee_component": "-200009999/100000000",
+      "future_source_events": "ACCEPTED",
+      "negative_fee": "ACCEPTED"
+    },
+    "study_r2": {
+      "fee_component": null,
+      "future_source_events": "SYNTHETIC_CLOCK_ORDER",
+      "negative_fee": "HOLD_FEE_BPS"
+    }
+  },
+  "decision_hash_recomputed_both_versions": 7200,
+  "economic_aggregate_identical": true,
+  "market_requests": 0,
+  "matched_rows_ignoring_plan_and_decision_hashes": 3600,
+  "production_deployment": false,
+  "real_data_reads": 0,
+  "real_orders": 0,
+  "status": "AUTHOR_SYNTHETIC_REPLAY"
+}

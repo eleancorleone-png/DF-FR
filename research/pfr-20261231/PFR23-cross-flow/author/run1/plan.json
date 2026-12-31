@@ -1,0 +1,45 @@
+{
+  "comparators": [
+    "cash",
+    "spot_flow",
+    "um_flow",
+    "cross_flow"
+  ],
+  "conservative_decision_cutoff_after_boundary_ms": 1000,
+  "decision_cadence_minutes": 3,
+  "fee_bps": {
+    "null": 1,
+    "predictive": 1,
+    "wide_cost": 20
+  },
+  "fixed_one_parameter_each": {
+    "cross_flow": "um_flow - spot_flow > 1/2",
+    "spot_flow": "2*spot_taker_quote/spot_total_quote-1 > 1/2",
+    "um_flow": "2*um_taker_quote/um_total_quote-1 > 1/2"
+  },
+  "halfspread_bps": {
+    "null": 1,
+    "predictive": 1,
+    "wide_cost": 10
+  },
+  "id": "PFR23_R0_PREDECLARED_SYNTHETIC",
+  "local_witness_pair_skew_ns": 2000000000,
+  "max_age_from_witness_to_decision_ns": 2000000000,
+  "minimum_reference_hold_minutes": 1,
+  "minute_ms": 60000,
+  "no_fit_no_search": true,
+  "one_unit": true,
+  "scope": "SYNTHETIC_ONLY",
+  "seeds": [
+    2026123101,
+    2026123102,
+    2026123103
+  ],
+  "source_event_skew_ms": 2000,
+  "windows_per_world": 400,
+  "worlds": {
+    "null": "future noise only",
+    "predictive": "future 8*own_flow + 24*(um_flow-own_flow) + noise bps",
+    "wide_cost": "same predictive DGP, wider synthetic quote/fee cost"
+  }
+}

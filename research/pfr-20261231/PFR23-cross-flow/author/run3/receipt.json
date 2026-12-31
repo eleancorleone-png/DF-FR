@@ -1,0 +1,103 @@
+{
+  "controls": 32,
+  "financial_efficacy": "NOT_RUN",
+  "market_requests": 0,
+  "native_parser_source_git_blob": "5086b49c0b57a11dff3c2c711b5b12252d92ba9c",
+  "plan_sha256": "6ce7f399d95f8cff87280145b0485f65b684bb4ae70b0f88ebd539052f0d3872",
+  "real_data_reads": 0,
+  "real_orders": 0,
+  "rows": 3600,
+  "status": "SYNTHETIC_ONLY",
+  "worlds": {
+    "null": {
+      "cash": {
+        "mean_fee_bp_per_window": 0.0,
+        "mean_gross_bp_per_window": 0.0,
+        "mean_net_bp_per_window": 0.0,
+        "mean_spread_bp_per_window": 0.0,
+        "trades": 0
+      },
+      "cross_flow": {
+        "mean_fee_bp_per_window": 0.6616616671666666,
+        "mean_gross_bp_per_window": -0.05,
+        "mean_net_bp_per_window": -1.3733233338333333,
+        "mean_spread_bp_per_window": 0.6616616666666667,
+        "trades": 397
+      },
+      "spot_flow": {
+        "mean_fee_bp_per_window": 0.6816436689666666,
+        "mean_gross_bp_per_window": -0.23,
+        "mean_net_bp_per_window": -1.5932873356333332,
+        "mean_spread_bp_per_window": 0.6816436666666666,
+        "trades": 409
+      },
+      "um_flow": {
+        "mean_fee_bp_per_window": 0.6466566676666666,
+        "mean_gross_bp_per_window": -0.1,
+        "mean_net_bp_per_window": -1.3933133343333333,
+        "mean_spread_bp_per_window": 0.6466566666666667,
+        "trades": 388
+      }
+    },
+    "predictive": {
+      "cash": {
+        "mean_fee_bp_per_window": 0.0,
+        "mean_gross_bp_per_window": 0.0,
+        "mean_net_bp_per_window": 0.0,
+        "mean_spread_bp_per_window": 0.0,
+        "trades": 0
+      },
+      "cross_flow": {
+        "mean_fee_bp_per_window": 0.6625449121666667,
+        "mean_gross_bp_per_window": 8.783333333333333,
+        "mean_net_bp_per_window": 7.458243421166666,
+        "mean_spread_bp_per_window": 0.662545,
+        "trades": 397
+      },
+      "spot_flow": {
+        "mean_fee_bp_per_window": 0.6810863913666667,
+        "mean_gross_bp_per_window": -5.803333333333334,
+        "mean_net_bp_per_window": -7.165506058033333,
+        "mean_spread_bp_per_window": 0.6810863333333333,
+        "trades": 409
+      },
+      "um_flow": {
+        "mean_fee_bp_per_window": 0.6474405892666667,
+        "mean_gross_bp_per_window": 7.74,
+        "mean_net_bp_per_window": 6.445118744066667,
+        "mean_spread_bp_per_window": 0.6474406666666667,
+        "trades": 388
+      }
+    },
+    "wide_cost": {
+      "cash": {
+        "mean_fee_bp_per_window": 0.0,
+        "mean_gross_bp_per_window": 0.0,
+        "mean_net_bp_per_window": 0.0,
+        "mean_spread_bp_per_window": 0.0,
+        "trades": 0
+      },
+      "cross_flow": {
+        "mean_fee_bp_per_window": 13.250882433333333,
+        "mean_gross_bp_per_window": 8.783333333333333,
+        "mean_net_bp_per_window": -11.0929991,
+        "mean_spread_bp_per_window": 6.62545,
+        "trades": 397
+      },
+      "spot_flow": {
+        "mean_fee_bp_per_window": 13.621738273333333,
+        "mean_gross_bp_per_window": -5.803333333333334,
+        "mean_net_bp_per_window": -26.23593494,
+        "mean_spread_bp_per_window": 6.810863333333334,
+        "trades": 409
+      },
+      "um_flow": {
+        "mean_fee_bp_per_window": 12.948797853333334,
+        "mean_gross_bp_per_window": 7.74,
+        "mean_net_bp_per_window": -11.68320452,
+        "mean_spread_bp_per_window": 6.474406666666667,
+        "trades": 388
+      }
+    }
+  }
+}
