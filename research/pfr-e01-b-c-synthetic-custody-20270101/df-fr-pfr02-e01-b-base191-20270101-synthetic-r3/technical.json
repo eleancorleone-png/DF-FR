@@ -1,0 +1,30 @@
+{
+  "a4_25bp_synthetic_controls": 4984,
+  "a4_25bp_synthetic_full_191": {
+    "attempts_per_cost": 78,
+    "common_mature": 189,
+    "distinct_feedback_histories": 3,
+    "locks": 191,
+    "pending": 2
+  },
+  "actual_authorization": false,
+  "actual_gate_hold": "A4_ARBITRARY_EVIDENCE_BINDING_AND_DB_CAPACITY_PROOF_GAP_INDEPENDENT_REVIEW",
+  "actual_launch": false,
+  "actual_reads": 0,
+  "actual_requests": 0,
+  "admission_controls": 20,
+  "economic_values_output": 0,
+  "formal_qualification": "NOT_EVALUATED",
+  "full_191": {
+    "attempts_per_cost": 78,
+    "common_mature": 189,
+    "distinct_feedback_histories": 3,
+    "locks": 191,
+    "pending": 2
+  },
+  "future_mock_controls": 9,
+  "native_controls": 6004,
+  "static_anchors": 13,
+  "static_preflight_pins": 17,
+  "status": "PASS_R3_SYNTHETIC_ONLY_ACTUAL_GATE_HOLD"
+}

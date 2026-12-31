@@ -1,0 +1,18 @@
+# E01 B/C synthetic engineering and support diagnosis — bounded archive
+
+All included experimental data and actual-admission counterexamples are artificial. No actual source data, private economic output, private identity, authorization, private hash or market-derived economic result is archived.
+
+## E01-B R3 / R4
+R3 synthetic computation passed the full 191-lock fixture with 189 mature intervals and two pending, equal proposal-attempt budgets, plus the A4 25bp synthetic variant. The independent R3 cold review passed 97 directed checks on synthetic metrics but discovered two actual admission proof counterexamples: arbitrary unrelated A4 evidence bytes could satisfy syntactic hash/commit checks, and a full source DB with incorrect metadata capacity could be admitted. Its actual gate HOLD is retained.
+
+R4 changes only the future admission proof and mock controls, pinning the exact previously published A4 README and scenario semantics (50 model, 10 nominal fee-only, 25 hypothetical not measured; A3 unknown), exact source capacity and stable file identity. R3 unchanged computation and synthetic evidence is reused, not presented as additional reruns. R4 author mock and static checks plus 34 independent directed checks passed engineering-only. This is not an actual launch/authorization. Actual independent C02 closure, a wholly new preheat and all original fresh custody, resource, timing, scope and independent authority gates remain mandatory. No actual source reads or deployment.
+
+## E01-C support scarcity (synthetic R2)
+R1 completed computation but failed to serialize numpy.int64, leaving a zero-byte result; source, protocol and empty file preserved. R2 corrected serialization and introduced pre-output isolation cases. The author replayed 157 directed checks; independent reviewer reconstructed 48 seed/world/horizon cases and the full 16-cell, 48-seed aggregate, 14,632 checks. This is an independent reconstruction of an artificial DGP, not independent financial observations. Recipe equivalence is constructed by design, not established for actual native calibration. Matching, lifespan, time horizon, dependence, transfer and drift are separately diagnosable; naive peer pooling can introduce negative transfer and guarded pooling did not establish economic benefit. Raw min-support and formal qualification unchanged.
+
+Counters have distinct denominators: support-offer counts include final pending locks, whereas arm forecast/coverage outcomes exclude the last two; the two horizon prefixes overlap, and late birth is horizon-relative. Latent-truth false-positive classification is not a cost-adjusted realized false-positive measure. Weighted block-effective support and one-SE scores are heuristic dependence/uncertainty summaries rather than calibrated confidence intervals. Do not treat increased coverage or these artificial economic results as actual strategy efficacy.
+
+## E01-C prospective refused-plan passive logger R1: HOLD
+Pure synthetic passive sidecar R1 and directed independent counterexample retained. The original synthetic author checks do not clear the independent HOLD: rehashed duplicate candidate detail could inflate counts, or nonexistent candidate/refusal details could alter the passive override while original and cash parity remained intact. This is a synthetic proof of a defect, not actual misclassification. R1 has no actual reader/admission or atomic production integration; do not deploy it. A separate immutable R2 correction is underway and excluded pending review. Signed-position candidate work is separately pending review.
+
+No real orders, no new fees, no frozen sample access, and no financial qualification.
