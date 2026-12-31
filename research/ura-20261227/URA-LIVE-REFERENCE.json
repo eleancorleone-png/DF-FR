@@ -863,6 +863,13 @@
       "evidence_file": "experiments/pfr02-e01-c-native-lock-attribution-20270101/evidence-delta.json",
       "evidence_sha256": "ef8103588a1e34d8d70ef683075b7db285c9128faa8211c094eb1f9d2da44a77",
       "result_commit": "f97c3db576d22b091aec67cb8fdbd3137a3667df"
+    },
+    {
+      "asset_file": "experiments/pfr02-e01-c-support-ablation-20270101/asset-delta.jsonl",
+      "asset_sha256": "6699b5b1f224cf842a48afe85b755ea5cda79ec6afa1f2380666e6ab2d8659ec",
+      "evidence_file": "experiments/pfr02-e01-c-support-ablation-20270101/evidence-delta.json",
+      "evidence_sha256": "f6052449386a9e1f2f68ae5dcaa0367801af7a190f2f9dc397907f4433fa2dbf",
+      "result_commit": "8c00db2cbcf21ecd05f19d5f8e729ec13600ec56"
     }
   ],
   "limits": [

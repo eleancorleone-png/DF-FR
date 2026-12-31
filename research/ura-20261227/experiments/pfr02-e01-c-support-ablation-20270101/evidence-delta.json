@@ -1,0 +1,29 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_SYNTHETIC_SUPPORT_DIAGNOSTIC_ONLY",
+  "parent_ura_commit": "e025f783ba8c98e696a1f13d696ac545df161e3d",
+  "experiment_id": "E01-C-SUPPORT-R2",
+  "base_assets": [
+    "URA-PFR02-E01-C-NATIVE-LOCK-ATTRIBUTION-20270101-1"
+  ],
+  "new_asset_id": "URA-PFR02-E01-C-SUPPORT-ABLATION-20270101-1",
+  "new_source_result_ref": "git:blob:54a72900cf3ab4a2dc3dabe301ba2745f89483ec",
+  "raw_result_sha256": "be4b1857619133d99d60ecc73d0800e6cfe3dddb967ddb7a905265d823973a01",
+  "result_commit": "8c00db2cbcf21ecd05f19d5f8e729ec13600ec56",
+  "disposition": "匹配样本稀缺须拆分时间成熟、候选出生、状态分区、相关反馈与知识迁移，不等于经济失败。合成消融以仅事前成熟origin≤t−3、同一生成种子与固定情景比较原始硬匹配、预先已知等价语义归并、时间块加权局部模型、天真同伴池及受限收缩；加权时间块有效支持=(Σw)^2/Σ_block(Σw_block)^2，避免同块重复反馈伪造样本。受限迁移要求本域与异域各≥3有效块、前出生异域与本域不重合、样本均值同号、权重≤25%，不给予精度提升且加入分歧惩罚，否则回退。人工等价分区可提高覆盖，但天真迁移存在反例、受限迁移未证明经济增量。独立14632项合成复核，原正式阈值不变。",
+  "retained_gaps": [
+    "合成等价状态语义是DGP事前构造，不证明实际native recipe可归并；synthetic原生评分为数学类比而不是原生成器重放。",
+    "块有效支持与一SE评分均为启发式，不是统计置信区间或真实独立样本数；增加覆盖不证明金融有效。",
+    "支持offer包含最后两个待成熟锁，预测覆盖与经济评价排除该两锁；两时间前缀重叠，晚出生时点按horizon，不能当作独立样本或纯干预。",
+    "false_positive为合成人工潜在真值非正，不是扣成本后的实际经济误判。未做多重检验或显著性结论。",
+    "负迁移及guarded模型的经济结果限于人工场景，未部署或降低正式资格；真实数据及独立经济效益UNKNOWN。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:d13f24614f2f5b370f5776dd86ba2b00d64ae9c1",
+  "new_asset_content_hash": "908c53b56f81aea0b455947f4b67c2c0500c8cd4a608516dcb42608b6fe52f4c"
+}
