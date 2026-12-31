@@ -1,0 +1,125 @@
+{
+  "schema": "PFR01_SYNTHETIC_PRELOCK_V1",
+  "scope": "RESEARCH_ONLY_SYNTHETIC_NO_ESA",
+  "fixture": "synthetic independently drawn non-overlap episodes with known data generator, no venue/fills",
+  "support_bp": [
+    -30,
+    -5,
+    5,
+    30
+  ],
+  "contexts": [
+    "A",
+    "B",
+    "C"
+  ],
+  "scenes": [
+    {
+      "id": "asymmetric_signal",
+      "fee_per_l1_bp": 0.75,
+      "distribution": [
+        [
+          0.18,
+          0.04,
+          0.77,
+          0.01
+        ],
+        [
+          0.01,
+          0.64,
+          0.02,
+          0.33
+        ],
+        [
+          0.1,
+          0.4,
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "null",
+      "fee_per_l1_bp": 0.75,
+      "distribution": [
+        [
+          0.1,
+          0.4,
+          0.4,
+          0.1
+        ],
+        [
+          0.1,
+          0.4,
+          0.4,
+          0.1
+        ],
+        [
+          0.1,
+          0.4,
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "adverse_cost",
+      "fee_per_l1_bp": 3,
+      "distribution": [
+        [
+          0.18,
+          0.04,
+          0.77,
+          0.01
+        ],
+        [
+          0.01,
+          0.64,
+          0.02,
+          0.33
+        ],
+        [
+          0.1,
+          0.4,
+          0.4,
+          0.1
+        ]
+      ]
+    }
+  ],
+  "paths": 12,
+  "dev_n": 360,
+  "validation_n": 420,
+  "dev_seed_base": 31010000,
+  "validation_seed_base": 31020000,
+  "arms": [
+    "conditional_distribution",
+    "conditional_sign_global_severity",
+    "unconditional",
+    "fixed_long",
+    "cash"
+  ],
+  "dirichlet_alpha": 1,
+  "search_fits": {
+    "conditional_distribution": 1,
+    "conditional_sign_global_severity": 1,
+    "unconditional": 1
+  },
+  "risk_action": "one isolated reference round-trip 0 or 1 unit exposure; cash terminal; no leverage; no actual fills",
+  "clock": "integer logical event clock; feature availability 4j, decision 4j+1, settlement label 4j+2, next episode 4j+4. Development labels end before validation lock, no holdout feedback.",
+  "labels": "categorical four-point payoff support, explicit in synthetic DGP and plan; real bins require prespecified support/tail handling",
+  "scoring": "negative categorical log loss and multiclass Brier (sum), binary positive sign logloss and Brier, five-bin fixed calibration, calendar net bp, compound terminal reference wealth, activity, max drawdown; pairing per independent path, mean and Monte Carlo SE; no claimed market inference",
+  "cost": "Pinned _faber.step(w,prev,ret,c,first=False), cash→long L1=2, long→cash L1=2, net (1-2c)^2*(1+r)-1; abstain cash both legs. Per-leg c is per L1 unit not exchange fee.",
+  "predeclared_hypotheses": [
+    "Asymmetric signal: full distribution net > same-sign global severity and cash, despite identical sign probabilities.",
+    "Null: no asserted economic edge; any positive path is finite-sample noise; report all.",
+    "Adverse cost: true distribution's max expected long net <=0, hence abstain ideal; fitted false activation/no economic gain preserved."
+  ],
+  "provenance": {
+    "main": "c50a310ecc408c2e7ea37ccfca695a47e8c9960e",
+    "ura": "fd7e70730d37ddb41ebd95e0824cc70584d4daad",
+    "ura_blob": "fc0575ccba4d8e4a0d0f7d676130f59c9ce20de8",
+    "economic_zip_blob": "fa2f0ade4dceee169147f4bf3096b9e0aceb8381",
+    "faber_sha256": "77a0ca5cb7907df779dc5b89fef6d849c7af969ddb0171d44a89da98b8cf72f6"
+  }
+}

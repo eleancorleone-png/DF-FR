@@ -1,0 +1,26 @@
+{
+  "status": "GO_REPRODUCED_SYNTHETIC_HOLD_TAMPER_RESISTANT_SELECTION",
+  "checks": 3874,
+  "byte_replay": 6,
+  "held_paths_per_scenario": 64,
+  "total_arm_packets": 215040,
+  "holm_comparisons": 24,
+  "tampered_nonwinner_accepted": true,
+  "source_pins": {
+    "bounded_ast.py": "2332e393dced8df2590ffc925d4eda48d2a453729524505bb063c99cacfb0857",
+    "faber_kernel.py": "8a08aee2f557e99db9123348bc79145bcfab5c2c6002e38c5757c64ebdab1697",
+    "r3_adapter_source.py": "7062a4309f7d3982e1879659e08fc2bf684a579d5b312af1bf65b55727571e76",
+    "experiment.py": "cc8445d6cc31775e95ca98986e2581fff077f0615b451a1814cdec1347f03066",
+    "plan.lock.json": "d512eb510d7b6db7c5f339f4c949f9c0c65d062c7fac023ab740e1f329cc683b",
+    "controls.json": "1fc8901444ab53de8e3599bca53e6f87999110f1280266b692505876d72145a9",
+    "development.json": "97664b343ad313be53184bc44d2a232fbff6b51be5b115189f5d3bb2b89cb1d7",
+    "selection.lock.json": "b375e77609a89ed35864e1b956305cbdafbf8773f1a0afc84c4d2617202356ed",
+    "results.json": "ab307e5c70352b12236d8abce9ee1a9501f5bc35d268a7b30d36f64be63a411c",
+    "test-paths.csv": "20f4187625cd428f8b3125a045997cd170eff56be5b0608ebc1f0f2bfa0647d4",
+    "REPORT.md": "4dd3951c7f35c0eb170b92d471d4b38ade2697d27c70f5127adbd7c235da4b1a"
+  },
+  "real_data_reads": 0,
+  "market_requests": 0,
+  "real_orders": 0,
+  "formal_qualification": "NOT_RUN"
+}
