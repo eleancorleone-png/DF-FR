@@ -1,0 +1,70 @@
+{
+  "actual_market_data_reads": 0,
+  "actual_network_requests": 0,
+  "checks": 1496,
+  "deployment": false,
+  "elapsed_s": 7.231154,
+  "fixture_burst_guard_s": 6.0,
+  "hard_fixture_total_lane_limit": 120,
+  "live_capacity": "UNKNOWN",
+  "measurements": [
+    {
+      "closed_frames_witnessed": 92,
+      "final_file_bytes": 1359872,
+      "initial_file_bytes": 1228800,
+      "known_local_holds": 2,
+      "max_round_s": 0.140305,
+      "max_shard_lanes": 15,
+      "open_frames": 90,
+      "peak_rss_kib": 23580,
+      "peers_after_hold": 2,
+      "shards": 2,
+      "sum_round_s": 0.766733,
+      "wall_s": 1.057982,
+      "width_total_synthetic": 30
+    },
+    {
+      "closed_frames_witnessed": 182,
+      "final_file_bytes": 2711552,
+      "initial_file_bytes": 2457600,
+      "known_local_holds": 2,
+      "max_round_s": 0.264509,
+      "max_shard_lanes": 30,
+      "open_frames": 180,
+      "peak_rss_kib": 23580,
+      "peers_after_hold": 2,
+      "shards": 2,
+      "sum_round_s": 1.492525,
+      "wall_s": 2.040304,
+      "width_total_synthetic": 60
+    },
+    {
+      "closed_frames_witnessed": 362,
+      "final_file_bytes": 5414912,
+      "initial_file_bytes": 4915200,
+      "known_local_holds": 2,
+      "max_round_s": 0.53863,
+      "max_shard_lanes": 60,
+      "open_frames": 360,
+      "peak_rss_kib": 23580,
+      "peers_after_hold": 2,
+      "shards": 2,
+      "sum_round_s": 3.035759,
+      "wall_s": 4.130229,
+      "width_total_synthetic": 120
+    }
+  ],
+  "physical_D_free_after_bytes": 81510359040,
+  "physical_D_free_before_bytes": 81543913472,
+  "pins": {
+    "capture.py": "4bcc7e9380e7a1b3fa449b90a4d2f8d774000da24961c69e3fe678cb2455d0b3",
+    "journal_candidate.py": "7a337880a140beceb53697be572e632d2b259d25d0b903e6f015689665756fc1",
+    "parser.py": "f7b44eea4418b804c6660ae383a049110151671afae66ebcaac6e87a1da69ab6",
+    "scale.py": "0c11a43b8b7ab80118bae052a3b12e3a2425eab88c6e4fb88039eadb4f0dba35",
+    "shared_bridge.py": "e5e6eca28a377fe9e9292ad9902f99c76ad00514edf9295f4c730fabf691cf74"
+  },
+  "real_orders": 0,
+  "safe_expansion_requires": "fresh retained source plan + persistent lane isolation + actual bounded network/receive/time/durability/physical-disk run; no autoactivation",
+  "sqlite": "3.45.1",
+  "status": "PASS_SCOPED_SYNTHETIC_NATIVE_PROFILE_ONLY"
+}

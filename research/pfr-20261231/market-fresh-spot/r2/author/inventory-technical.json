@@ -1,0 +1,117 @@
+{
+  "actual_requests": 0,
+  "actual_socket_connections": 0,
+  "captured_utc": "2026-12-31T15:47:50Z",
+  "currently_online_fresh_source_lane_count": 2,
+  "economic_values_output": 0,
+  "historical_30_lane_terminal": {
+    "attempts": 23,
+    "hold_category": "UNKNOWN_TRANSPORT",
+    "lane_databases_not_unique_instruments": 690,
+    "restart": "NOT_ALLOWED",
+    "status": "PASS_INDEPENDENT_COLD_PARTIAL_TERMINAL_ONLY"
+  },
+  "historical_catalog": {
+    "CM_catalog": 30,
+    "CM_pilot_eligible": "UNKNOWN",
+    "UM_catalog": 983,
+    "UM_pilot_eligible": 481,
+    "UM_pilot_selected": 10,
+    "catalog_not_current": true,
+    "spot_TRADING_filtered_rows": 1389,
+    "spot_allowed_rows": 1389,
+    "spot_distinct_rows": 1389,
+    "spot_pilot_eligible_after_exclusions": 529,
+    "spot_pilot_selected": 30
+  },
+  "observer": {
+    "commits": 166,
+    "financial_qualification": "NOT_EVALUATED",
+    "source_lane_count": 1,
+    "systemd": {
+      "ActiveState": "active",
+      "CPUUsageNSec": "144982294000",
+      "ExecMainStatus": "0",
+      "MemoryCurrent": "166445056",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running"
+    },
+    "witness_done": 166
+  },
+  "private_identity_or_hash_output": 0,
+  "raw_values_output": 0,
+  "real_orders": 0,
+  "resources": {
+    "MemAvailable_bytes": 15854772224,
+    "MemTotal_bytes": 16680599552,
+    "physical_D_free_bytes": 81476804608,
+    "physical_D_total_bytes": 392623452160,
+    "virtual_ext4_capacity_not_a_physical_limit": true,
+    "wsl_cpus": 16
+  },
+  "secondary_UM_technical_failure": {
+    "hold_status": "PERMANENT_HOLD_NO_AUTOMATIC_START",
+    "reason": "TLS_OR_PROTOCOL",
+    "recorded_types": [
+      {
+        "category": "TLS_OR_PROTOCOL",
+        "exception_class": "SSLEOFError"
+      }
+    ],
+    "underlying_cause": "UNKNOWN"
+  },
+  "source_lanes": [
+    {
+      "active_generation_rows": 217,
+      "active_generation_witnesses": 217,
+      "active_sessions": 1,
+      "historical_rows_not_markets": 886,
+      "online_fresh_witnessed": true,
+      "source_lane_class": "SPOT_base",
+      "systemd": {
+        "ActiveState": "active",
+        "CPUUsageNSec": "7110945000",
+        "ExecMainStatus": "0",
+        "MemoryCurrent": "30236672",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "running"
+      }
+    },
+    {
+      "active_generation_rows": 216,
+      "active_generation_witnesses": 216,
+      "active_sessions": 1,
+      "historical_rows_not_markets": 877,
+      "online_fresh_witnessed": true,
+      "source_lane_class": "UM_primary",
+      "systemd": {
+        "ActiveState": "active",
+        "CPUUsageNSec": "27057821000",
+        "ExecMainStatus": "0",
+        "MemoryCurrent": "17162240",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "running"
+      }
+    },
+    {
+      "active_generation_rows": 0,
+      "active_generation_witnesses": 0,
+      "active_sessions": 0,
+      "historical_rows_not_markets": 0,
+      "online_fresh_witnessed": false,
+      "source_lane_class": "UM_secondary",
+      "systemd": {
+        "ActiveState": "failed",
+        "CPUUsageNSec": "124023000",
+        "ExecMainStatus": "78",
+        "MemoryCurrent": "[not set]",
+        "NRestarts": "0",
+        "Result": "exit-code",
+        "SubState": "failed"
+      }
+    }
+  ]
+}
