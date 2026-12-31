@@ -1,0 +1,35 @@
+{
+  "actual_launch": false,
+  "actual_reads": 0,
+  "actual_requests": 0,
+  "adapter_sha256": "37aae620f4dfb0e81f6ab582a0793f4cbd17b0375aa752511186e5378794ede1",
+  "alternate_identity_71": {
+    "distinct_origins": 7,
+    "forecast_instances": 34,
+    "locks": 71,
+    "mature": 69,
+    "pending": 2
+  },
+  "author_replay_checks": 1006,
+  "callback_replay_checks": 12,
+  "complete_30": {
+    "forecast_instances": 0,
+    "locks": 30,
+    "mature": 28,
+    "pending": 2
+  },
+  "complete_71": {
+    "distinct_origins": 7,
+    "forecast_instances": 28,
+    "locks": 71,
+    "mature": 69,
+    "pending": 2
+  },
+  "economic_values_output": 0,
+  "formal_qualification": "NOT_EVALUATED",
+  "independent_alternate_identity_checks": 1014,
+  "independent_exact_identity_checks": 936,
+  "inference": "UNKNOWN",
+  "sidecar_sha256": "7ff969cb8232f57644b92c2c7c3d26c4df6e081a73fc2a11123f0ade9bbe63a1",
+  "status": "GO_SYNTHETIC_ONLY"
+}
