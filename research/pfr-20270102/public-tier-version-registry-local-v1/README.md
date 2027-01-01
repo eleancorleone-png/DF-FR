@@ -1,0 +1,7 @@
+# Actual local immutable generic rule version registry V1
+
+Independent PASS_EXPIRED_HOLD_COLD. The initial real local registry used the previously acquired immutable BAPI generic snapshot and fixed public Freqtrade historical cache, without additional network or account requests. Existing snapshot evidence was unchanged. One immutable descriptor and one authoritative native SQLite row with complete witness were independently verified. The exact original observation boot and monotonic receipt time were retained.
+
+Of 1,121 generic records, 529 cross-check exactly, 16 differ and are held, and 576 are unclassified/held in this scoped reference. The new registry has a separately declared conservative 600-second local-use budget from the original observation; this is neither the earlier host's 1,800-second reference budget nor exchange-effective expiry. Registration occurred after that budget elapsed, hence HOLD_EXPIRED_AT_INGEST and the bound lookup independently refuses stale use. No old-rule fallback, no refresh by relabeling time, no account currentness, no actual strategy consumption or economic qualification. Raw rules and private evidence remain local.
+
+Source guard independent evidence: b13d11c72fbec596a94d9ccb21c287c2c48d5293. Future registry versions require real new observation, independently verified typed source/directory and explicit local-use policy; no account permissions or actual trading are added.
