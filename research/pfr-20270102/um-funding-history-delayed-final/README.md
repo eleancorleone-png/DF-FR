@@ -1,0 +1,7 @@
+# Delayed public USD-M funding history — final bounded outcome
+
+Independent verdict PASS_EMPTY_TERMINAL_COLD. Original natural source coverage remains independently valid. The consumed original one-shot history request returned a complete HTTP 200 empty list. After official documentation review (inclusive exact start/end, no documented publication SLA), a new independent local preregistration allowed at most two separate delayed public observations, second only after first exact valid empty and sufficient separation. The same prelocked boundary/limit2 was retained.
+
+Both delayed slots were independently verified complete HTTP 200 empty responses. Exact authority, one-attempt reservations, preserved prior proof, time bounds, first-valid-empty dependency, source/receipt, no-result state and terminal validated. On the scheduled slot2 check the local timer was still early; no request was made until its actual local due guard passed. Then only one final read. Total: original 1 + delayed slot1 1 + delayed slot2 1 = 3 public history GETs, no record, no retry beyond plan. No account request, order or rate output.
+
+No final historical rate or funding payment established; reason for repeat empty remains UNKNOWN. No backfill, guessed zero funding or assumption of publication delay. Distinguish natural Mark boundary coverage, final public rate, and actual assessment of a particular position. Future economic reference can preserve missing component rather than compute unsupported net returns.
