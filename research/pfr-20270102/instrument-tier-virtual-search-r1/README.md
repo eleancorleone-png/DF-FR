@@ -1,0 +1,9 @@
+# Instrument-tier constrained virtual exposure search — R1
+
+Independent verdict GO_SYNTHETIC_FLAT_POSITION_COMPONENT_SEARCH_ONLY: 70 authored and 170 independently targeted synthetic checks. No actual market or account tier admission.
+
+No universal market maximum or default venue leverage cap. Explicit hypothetical instrument profile declares notional tier floor/cap, maximum initial leverage, initial margin floor, maintenance margin rate and cumulative adjustment, as-of validity, one-way isolated mode, optional separately identified virtual risk envelope and candidate fractions. Compute per-tier/equity/fee affordability and distinguish chosen model initial leverage from signed notional/equity ratio. Model can explore above previous 3x/4x constraints where specified hypothetical tier allows. No real product permission inferred.
+
+Independent checks across four equities/both directions: exact fee/IM/MM/cum, strict maintenance and fee affordability, tier edges, stale/not-yet-known rules, cross/hedge/reversal/tier/rule mutation HOLD. PUBLIC_GENERIC or AUTHENTICATED self-labeled inputs reject. Actual execution HOLD, maximum actual leverage UNKNOWN. Model uses lower-inclusive/upper-exclusive (final inclusive) interval convention; dated official venue examples use different lower/upper endpoint semantics. Native admission must bind venue-specific convention, not assume the model's endpoint rules. No actual accepted leverage increments, re-margining, fills, liquidation, funding or portfolio qualification inferred.
+
+Fixed contract a84392e9250bd101681831c6be8452a272465c2f4cbe0513c9f0074a2d67a188; controls b7d3c2bcb6eaf51bd09116807bc0090a3e789fb9d4b908d1b4ab8812f472c64c. Existing source/old experiments untouched; no actual access, requests, account/credentials/orders or deployment.
