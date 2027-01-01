@@ -1,0 +1,29 @@
+# Native read-only transport: engineering readiness and remaining access conditions
+
+## Evidence lineage
+
+This add-only technical summary follows the [Demo/OKX recovery review](https://github.com/eleancorleone-png/DF-FR/blob/dfb5b5a7ba9f4b1ef0e13514085cbb1415c54ac7/research/exchange-access-recovery-20270101/demo-okx/README.md) and the [Mainnet R2 synthetic account-rule projection](https://github.com/eleancorleone-png/DF-FR/blob/a2c8710691aae55bf4352a359ff71fbcef586ea7/research/exchange-access-recovery-20270101/mainnet-readonly-r2/README.md). The original [Demo actual negative preflight](https://github.com/eleancorleone-png/DF-FR/blob/c70287e674534627666a3394aae338dd1f1b21c2/research/stage-b-shadow-20261229/binance-demo-native-read-attempt/README.md) remains immutable: it stopped before any credential access or exchange request.
+
+## Demo native transport correction
+
+A local configuration-only observation found NO_PROXY-only metadata with no selected effective proxy for the inspected official destination. Such a nonempty mapping is not itself an active proxy; treating it as a selected proxy could trigger a false-positive local blocker. This observation does not retrospectively establish the complete network state at the original failed preflight, prove an unobstructed physical route, or establish service eligibility. No configuration value is published; no route change, account access or exchange request was made.
+
+R3 used the ordinary configured routing and retained a fixed read-only destination and strict transport constraints. Its negative test exposed an additional false-positive type assumption: the Requests merged proxy mapping can be an OrderedDict, not only a plain dict. This source and negative evidence remain preserved.
+
+Additive R3r1 corrected the mapping-type predicate and credential-attempt accounting, separated the unarmed receipt names, and added an unconditional eligibility HOLD ahead of module loading, route activation, reservation, requests and vault access. Its limited author mock run completed 155 checks. Independent cold verification completed 32 assertions: the old and negative source versions were preserved; ordinary synthetic NO_PROXY-only dict and OrderedDict mappings were accepted; actual selected proxies, malformed or unknown mappings and unsupported scopes were rejected; the unarmed entry returned its eligibility HOLD before any mocked external effect. The audit guard prevented real sockets, process effects and writes; one optional dependency socket-construction attempt during import was denied, with no socket or request established. No authorization, reservation or technical run marker was created. No real network call, credential read, signature or account operation occurred.
+
+Status: GO_ENGINEERING_ONLY; actual Demo access remains HOLD_DEMO_ELIGIBILITY_UNRESOLVED. The scoped mock test does not establish actual Windows route trust, service acceptance, account permissions, a valid credential, or real market/economic behavior.
+
+## Mainnet native read-only transport
+
+The separate native engineering candidate builds on the prior R2 synthetic projection and read-only permission boundary. It keeps Mainnet and Demo as distinct environments. Its unarmed synthetic validation completed 860 author assertions and 135 independent assertions. The reviewed path is scope-first: no economic-parameter read is accepted on a failed or unknown permission attestation, no write authority is implied, and authorization is not broadened on error. These are synthetic control-flow and transport-contract results, not authenticated account responses. No real account, key, balance, rule value, order, network request, or actual authorization effect was exercised.
+
+Status: limited engineering validation only. Real venue/service eligibility, native actual authority, account-specific read permission, and the required causal data/economic rules are not proven. Account existence, key creation, and an apparently reachable interface are not equivalent to lawful permission for a given use or product. Keep the real credential and any account-specific values outside chat, publicly shared artifacts and logs. Actual rule ingestion and formal financial qualification remain separate.
+
+## Official legal and product boundaries
+
+- [Binance Demo Trading Terms of Use](https://www.binance.com/en/about-legal/terms-demo-trading) and [official Demo FAQ](https://www.binance.com/en/support/faq/detail/9be58f73e5e14338809e3b705b9687dd) identify a separate simulated environment whose availability depends on eligibility and whose virtual results do not establish live returns. The general legal conditions and applicable service entity must also be considered.
+- [Joint Chinese regulator notice, 6 February 2026, 银发〔2026〕42号](https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml) describes and prohibits specified virtual-currency business activities, including unlawful provision of related services from overseas to domestic subjects. It is a material eligibility consideration, not a blanket legal opinion that every isolated synthetic study or unauthenticated public-data observation is identical to a prohibited transaction.
+- Eligibility, product and data-use conditions must be independently established before any actual access. Do not infer permission from connectivity, switch route or jurisdiction to evade a restriction, or weaken an actual permission gate. No new account access, real funds, simulated/live orders, trading qualification or private data publication is authorized by the engineering receipt.
+
+Only safe technical findings are retained here; no private source paths, network values, credential aliases, private digests, actual account/market data or user identity/location are archived. The original research and prior negative observations remain intact.
