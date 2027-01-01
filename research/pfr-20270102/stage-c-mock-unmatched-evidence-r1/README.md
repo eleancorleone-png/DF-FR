@@ -1,0 +1,7 @@
+# Stage C mock — unmatched provider evidence cannot disappear into dispatch permission
+
+Scoped offline synthetic engineering GO. Reuses existing serialized execution authority, source facts, virtual reservation and ledger. Prior mock code had a reproduced invariant failure: a known prepared local intent temporarily refused an unmatched provider artifact, but after the synthetic artifact disappeared, a subsequent fake dispatch could proceed because no durable contradiction was recorded. No actual venue/provider was involved in the reproduction.
+
+R1 makes the first detected unmatched provider or cancel artifact for a known pending intent a durable contradictory source fact. Subsequent missing file does not restore send or abandon authority; existing reservation and ledger are preserved. No reading provider artifact contents, no new mock dispatch/attempt, no real request. Legitimately matched local fake receipt remains correct, and prior post-abandon behavior is kept.
+
+Independent review reproduced all 25 author controls and two directed edge regressions: a dangling unmatched provider artifact and a directory at the artifact location trigger the same durable HOLD, without content reads or dispatch; later removal does not erase the conflict. This covers ordinary local serialized mock logic, not arbitrary concurrent external mutation. Actual exchange/credentials/real trade integration remains OFF; no formal strategy or economic claim.
