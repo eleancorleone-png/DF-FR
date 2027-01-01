@@ -1,0 +1,9 @@
+# Independent fixed BAPI / Freqtrade tier cross-check
+
+Independent actual verdict PASS_FIXED_PUBLIC_GENERIC_HISTORICAL_CROSSCHECK_ONLY. Freqtrade official repository fixed snapshot commit 32ac553c5f2453844b4ff9c08e553f758ecb44a0 (updated 2026-12-31) fetched once by ordinary public GitHub HTTPS and Git blob verified locally. URL: https://github.com/freqtrade/freqtrade/blob/32ac553c5f2453844b4ff9c08e553f758ecb44a0/freqtrade/exchange/binance_leverage_tiers.json . GPL repository data not redistributed; raw capture retained D-backed private environment. No exchange request for this comparison.
+
+Exact historical directory eligible UM instrument identities (base/quote/settlement/product) joined to observed public BAPI table and fixed Freqtrade snapshot independently: 545/545 matched, 529 exactly identical all common five numeric fields and ordered geometry, 16 differ. All 16 differing BAPI update labels later than cache publication; all 529 exact BAPI labels not later. Supports cache timing correlation, not proof of causal effective date or actual current rules.
+
+BAPI tiers 4,489, Freqtrade 4,497; 4,448 aligned identical nominal intervals, 4,379 all common fields equal, 69 differ; 41/49 unaligned. Within aligned interval maximum leverage and maintenance margin rate each equal 4,439; cumulative adjustment equal 4,388. Decimal rational continuity and wrapper consistency independently checked. No raw identities, tier values or market data disclosed.
+
+BAPI undocumented boundary/minimum leverage/notionalLimit semantics and actual account eligibility remain separately unknown; Freqtrade uses its own reference boundary convention. Neither snapshot alone establishes actual current account or execution-grade leverage authority. Use public generic reference data with version/observed source and fresh independent instrument identity, later changes checked rather than silently overwritten.
