@@ -1,0 +1,9 @@
+# Independent cold review summary
+
+- General phase R2 exact source pins verified, local trusted socketpair TLS handshake and HTTP response-phase controls independently rerun, including genuine non-strict timeout and untrusted certificate hard holds. No external request or actual service activation.
+- Successor R4 targeted native synthetic 25-witness sealed predicate, read-only existing fence chronology and inode custody, duplicate/replacement refusal, separate namespace and source-only launch rejection passed. The independent current cooperative-source census then verified old 25/25 closure and same-route custody under the original remaining lease. The previously active distinct Mark-only source was not modified.
+- The old fence has no historically persisted inode record; no adversarial custody claim is made. Current observed inode/stat, original source claim and O_EXCL creation chronology plus current exclusive lock support scoped operational custody. Any unknown mismatch remains HOLD.
+- Source code hashes (SHA-256): admission.py fdd71ec03abb1fcff88c6f3b9b8ee62bc271767890df89bada7c7e08278f327f; resident.py e7f0fbf1f6424795799c9de0b87d7121103ebfbc57159c35a0e665f0698d0623; shared_um.py a4c428e24489a50d213b4323509555e0a1f01593f534b87b98d586e761c92acb; stage_driver.py 3e3eb4e313ff6db002745b45d926dfe2c21147e87641a55874d83aa36bd2644c; successor_controls.py 4bb673bcb1641fc8e932956352c6936dd4da3e2e71b432107dd6c522f97fa7c7; unit.service.candidate 8a22f6734998804be57beb9d506e710bd38ed7372ab6347ca5933f22b09e37fe; census.py 113f563790695ee3bec57b1c803e5c968bfcf461698c51fad6313f22b638828e.
+- General-phase resident.py 9b4d3f3f6218161c4a12e98f18789c3f042602ea9b466ac345e4a7c8c07bbc71; tls_http_controls.py 2b8d63ac0b79064a7181b0d4ee4e2f04dbc69638af750e1b910434c4e5f0aec3.
+
+Scoped engineering GO only. Financial qualification: NOT EVALUATED.
