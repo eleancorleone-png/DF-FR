@@ -1,0 +1,5 @@
+# Shared UM funding boundary watcher R2
+
+Source-only delta. Prior R1 actual watcher persisted a boundary lock then stopped at HOLD_BOUNDARY_WATCH_NO_RETRY; no history plan, request receipt or final-rate reference. Exact underlying cause is unresolved. Independently identified a concurrency race: a legitimate new witness committed after the observation cutoff could be incorrectly selected as latest. R2 limits all boundary snapshot rows to witnesses no later than the cutoff, keeps the existing strict freshness/generation/segment/coverage conditions, emits only finite diagnostic causes, and rejects an earlier or equal previously locked funding boundary. No raw data, rates, financial results, account access or real requests are included. Existing full fixture and targeted race/diagnostic/distinct-boundary controls passed; independent scoped source-only review passed.
+
+No live launch or retry is implied by this archive. A distinct future same-scope boundary, valid unchanged sources and leases and separate exact admission are required. No cross-gap economics, no catch-up, no assumed zero funding, no actual payment/qualification.
