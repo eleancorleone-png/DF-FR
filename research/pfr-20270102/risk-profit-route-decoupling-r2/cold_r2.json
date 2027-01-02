@@ -1,0 +1,24 @@
+{
+  "status": "PASS_R2_SOURCE_ONLY_ROUTE_SCOPE",
+  "checks": 1373,
+  "fixture_modes": 3,
+  "locks_per_mode": 30,
+  "mature_per_mode": 28,
+  "pending_per_mode": 2,
+  "reference": "R2 pinned source ae6f34055505ed101b6663c70a3684d61c634291a099584eca774de843ea195a",
+  "negative_cases": [
+    "altered pending target digest",
+    "no support",
+    "cash no positive modeled incremental",
+    "unknown/truncated target",
+    "future feedback",
+    "entry vs held-route cost"
+  ],
+  "limits": [
+    "Spot model fee-only",
+    "fixed native candidate supply",
+    "D fixed cap-family mature policy feedback",
+    "no actual network/fills/qualification"
+  ],
+  "reviewer_sha256": "82dcd5f3e7131a862210dce33beb5ee18076fbeff5b3ffb7ec01c02e4ffa7b8a"
+}
