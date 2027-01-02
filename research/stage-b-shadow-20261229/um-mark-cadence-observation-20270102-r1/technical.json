@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE_METADATA_OBSERVATION",
+  "target_pairs": 120,
+  "observed_pairs": 120,
+  "le3s": 116,
+  "gt3_lt6s": 4,
+  "ge6_le9s": 0,
+  "gt9s": 0,
+  "event_order": true,
+  "local_sequence_contiguous": true,
+  "receive_witness_order": true,
+  "schedule_constant_future_only": true,
+  "same_active_segment": true,
+  "raw_output": 0,
+  "requests": 0
+}
