@@ -1,0 +1,7 @@
+# Typed Market Quantity Reference R1
+
+SOURCE_ONLY_DELTA_SYNTHETIC: author 19 targeted controls and independent 22 targeted checks passed. The original paired future real-source observation remains preserved: the same 39 nonzero model intentions reached HOLD_SIZE_CAP in the max-only reference arm because the earlier kernel used a fixed synthetic 1000-unit cap. This is an engineering obstruction, not a trading venue or profitability result.
+
+The isolated reference variant consumes immutable fresh same-product typed directory metadata, derives its finite modeled aggregate quantity bound from fixed virtual capital and a tier/risk envelope divided by positive PRICE_FILTER minPrice, applies MARKET_LOT_SIZE step/min/max to modeled order delta (not aggregate venue position), and checks minimum notional at prelock and later reference. No-op has no modeled order delta; no invented reduce-only exception. Independent tests include a synthetic 50,000-unit admissible quantity, an aggregate position larger than a single-order max, reversal and close, exact boundary and invalid increment, positive-price domain and missing/zero filter rejection. Existing 1x modeling, risk and fee references preserved.
+
+No actual network or market-data request, service activation, real order, new live trial, account permission, actual execution, net-return or financial qualification claim. Atomic/pipeline/reviewer repinning for a distinct prospective window remains a separate review requirement. The previous actual result is not rerun or overwritten.
