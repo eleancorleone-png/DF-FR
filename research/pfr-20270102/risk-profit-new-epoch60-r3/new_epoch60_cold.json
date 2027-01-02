@@ -1,0 +1,13 @@
+{
+  "status": "PASS_NEW_EPOCH60_R3_SOURCE_ONLY",
+  "checks": 156,
+  "host_sha256": "23f174d1c6876cde8c7f0444a7c640152405e601cd237d86bbc47ee4b91ebd3a",
+  "synthetic_locks": 60,
+  "mature": 58,
+  "pending_unscored": 2,
+  "shared_proposals": 24,
+  "shared_policy_settlements": 290,
+  "actual_run": "NOT_EXECUTED",
+  "source_limits": "Spot reference only, distinct new epoch, old economics not inherited",
+  "reviewer_sha256": "751f34d504b786fd22bd0bee3e1527888e64113c422a905683fd396dc1893bff"
+}
