@@ -1,0 +1,15 @@
+{
+  "actual_orders": 0,
+  "actual_requests": 0,
+  "durable_intent_locks": 5,
+  "formal_qualification": "NOT_EVALUATED",
+  "funding_status": "UNKNOWN_NOT_ZERO",
+  "independently_witnessed_locks": 5,
+  "locally_replayed_byte_exact": 5,
+  "max_abs_target_ratio_le_one": true,
+  "net_evaluations": 0,
+  "private_values_exported": 0,
+  "scope": "ACTUAL_FORWARD_A_INTENT_ONLY_TECHNICAL_PROOF",
+  "source_metadata_bound": 5,
+  "status": "PASS_A_ACTUAL_COLD_INTENT_ONLY"
+}
