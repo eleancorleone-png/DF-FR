@@ -1,0 +1,26 @@
+{
+  "actual_one_x_feasibility_proven": false,
+  "consumer_new_requests": 0,
+  "durable_consumer_locks": 5,
+  "full_byte_exact_replay_proven": false,
+  "funding_status": "UNKNOWN_NOT_ZERO",
+  "independent_source_causal_witnesses": 5,
+  "independent_status": "NO_FEASIBLE_RULE_LOCKS_NO_ECONOMIC_COMPONENTS",
+  "local_replays_equal_except_transient_reference_binding_digest": 5,
+  "net_evaluations": 0,
+  "nonzero_gross_component_observed": false,
+  "nonzero_reference_quantity_observed": false,
+  "nonzero_target_intent_observed": true,
+  "partial_component_rows": 0,
+  "positive_modeled_fee_component_observed": false,
+  "private_values_exported": 0,
+  "qualification": "NOT_EVALUATED",
+  "real_orders": 0,
+  "refusal_categories": {
+    "HOLD_REPORTED_MIN_OPEN_VIRTUAL_REFERENCE": 59
+  },
+  "scope": "ACTUAL_FORWARD_A_GROSS_MODELED_FEE_REFERENCE_TECHNICAL_ONLY",
+  "terminal_status": "PASS_A_GROSS_MODELED_FEE_REFERENCE_ONLY",
+  "virtual_rule_locks": 0,
+  "virtual_rule_refusals": 59
+}
