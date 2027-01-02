@@ -1,0 +1,56 @@
+{
+  "scope": "SAFE_TECHNICAL_AND_SOURCE_ONLY_NO_LIVE",
+  "status": "HOLD_SPOT_R4",
+  "attempts": [
+    {
+      "attempt": 1,
+      "verified_101": true,
+      "connection_calls": 1,
+      "category": "TRANSPORT_TIMEOUT",
+      "stage": "ESTABLISHED_RECEIVE",
+      "detail": "HEARTBEAT_STALE",
+      "exception_class": "WebSocketTimeoutException",
+      "durable_contiguous_progress": 44
+    },
+    {
+      "attempt": 2,
+      "verified_101": true,
+      "connection_calls": 1,
+      "category": "TRANSPORT_TIMEOUT",
+      "stage": "ESTABLISHED_RECEIVE",
+      "detail": "HEARTBEAT_STALE",
+      "exception_class": "WebSocketTimeoutException",
+      "durable_contiguous_progress": 45
+    },
+    {
+      "attempt": 3,
+      "verified_101": true,
+      "connection_calls": 1,
+      "category": "ESTABLISHED_EOF_NO_CLOSE_FRAME",
+      "stage": "ESTABLISHED_RECEIVE",
+      "exception_class": "WebSocketConnectionClosedException",
+      "durable_contiguous_progress": 2
+    },
+    {
+      "attempt": 4,
+      "verified_101": false,
+      "connection_calls": 1,
+      "category": "TLS_OR_PROTOCOL",
+      "stage": "CONNECT_TLS_OR_PROTOCOL",
+      "exception_class": "SSLEOFError",
+      "durable_contiguous_progress": 0
+    }
+  ],
+  "resident_terminal": "PERMANENT_OR_UNKNOWN_HOLD",
+  "durable_witnesses": 91,
+  "actual_attempt4_fine_phase": "UNKNOWN",
+  "future_diagnostic": {
+    "scope": "GO_SOURCE_ONLY_DIAGNOSTIC",
+    "author_local_controls": 7,
+    "independent_local_controls": 6,
+    "classification_permanent": true,
+    "external_requests": 0,
+    "stage_driver_sha256": "7d254f2031b128a1d109d8e920a5de8de7c3689b9a6fad1b773a6bb148f02029",
+    "controls_sha256": "1e1c0767f24283ad08caad8414acd57c3a8c348aa37f4a2ab7d92f1c6dd3d1de"
+  }
+}
