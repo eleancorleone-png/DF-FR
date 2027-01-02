@@ -1,0 +1,9 @@
+# Same-rule, same-tier virtual signed reversal R1 — source-only independent review
+
+SOURCE_ONLY_DELTA_SYNTHETIC pass: author 20 targeted controls reproduced; independent focused controls passed. This isolated source candidate addresses the actual seven-reference carry observation where three carried-path rows were missing a completed component and explicitly held by the existing transition reconciliation gate. Earlier observations and their held paths are retained, not replayed or reclassified.
+
+The rule delta removes only the blanket opposite-sign restriction for unchanged rule identity and unchanged tier. Cross-tier or changed rule identities still HOLD; existing C5 maintenance parity and actual model wallet/reserve/risk checks remain. The typed MARKET order delta, quantity grid and minimum notional checks operate on the full signed change at prelock and later reference. Existing signed rebalance closes the old quantity, realizes the corresponding modeled gain/loss, accounts for full-change fee, and establishes new reserve only when the copied virtual wallet/risk model supports it. Independent controls included both reversal directions, opposite price movements, full delta fee and gross conservation, cross-tier and rule mismatch, insufficient wallet capacity, no-op, and unchanged versus mutated book.
+
+Separate retained-book diagnostic calculates a frozen nonzero virtual book's exact price attribution only for a contiguous witnessed reference pair and unchanged book. It leaves fee, funding, net, actual fill and actual risk UNKNOWN/None and does not mark the held book flat or economically settled. It cannot stitch gaps or stand in for actual execution, liquidation or full net performance.
+
+No actual data or network request, no production activation, no actual trading/qualification/profit claims. Future prospective reference requires independent integration and fresh actual admission. Existing B-line funding work is unchanged.
