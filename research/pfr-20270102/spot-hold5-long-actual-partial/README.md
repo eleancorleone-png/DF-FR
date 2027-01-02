@@ -1,0 +1,11 @@
+# Hold-5 longer actual observation — natural source interruption, independent partial review
+
+The separately admitted 191-lock comparison started under a single healthy source authority and immutable prior cutoff. At the natural interruption, the observed source returned an established-connection EOF without a close frame (verified WebSocket 101, one connection attempt, service exit 75). A second existing source also exited/recovered nearby; neither coincidence nor the endpoint category establishes a deeper network cause.
+
+- The observation terminal was exit 1, WAIT_FRESH, HOLD_HOLD5_LONG_NO_RETRY. No restart, final or full technical success receipt.
+- Independent PASS_HOLD5_LONG_PARTIAL_COLD_ONLY: all 60 pinned files, 128 bounded source metadata rows (50 preheat including the dropped row plus 78 decisions), all 78 durable commits and canonical persisted state/receipt replays byte-exact. 76 common mature paired intervals, two pending unscored, 32 matched proposal attempts per arm; 16 accepted and 16 refused per arm. First-lock parity and every intra-five held target/route/candidate map confirmed.
+- The exact old source authority ended and no later old-authority observations existed after the last durably committed decision. The resident Spot source automatically restarted after about 60 seconds, retained its original boot, closed the old segment and established a distinct generation/segment. Source SQLite integrity passed; ten newly witnessed observations at the independent check, two missing minute bars between segments. No old pending decision was assigned a later new-segment price or return.
+- The incomplete prior evidence and exposure cutoff are retained locally and cannot authorize an old same-healthy-source continuation. The 191-lock trial is not completed and will not be retried or spliced. A future distinct source-epoch research cohort requires its own lawful fresh source, prelock and independent authority.
+- No new market requests by the observer, no account calls or real orders, no partial economic inference or financial qualification. Raw source data, sensitive identifiers and derived private receipts remain local.
+
+Engineering evidence: natural disconnect handling and source recovery worked; separate persistent research continuation across source epochs remains a distinct problem, not proof of a viable strategy. 
