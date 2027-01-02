@@ -1,0 +1,39 @@
+{
+  "status": "PASS_R2_SOURCE_ONLY_FIXED_ALLOCATED_ENVELOPE_NOT_EQUAL_USED_EVAL",
+  "checks": 1734,
+  "pinned_consumer": "326d4a5c07bf4c34d1efdcbcc4ac63c64544809ee8ab3482361513ee9112a783",
+  "synthetic_tapes": 2,
+  "locks_each": 40,
+  "mature_each": 38,
+  "pending_each": 2,
+  "attempts_each": 16,
+  "reserved_candidate_origin_slots_each": 640,
+  "candidate_decision_evaluation_counts": [
+    [
+      340,
+      265,
+      345,
+      270
+    ],
+    [
+      360,
+      260,
+      360,
+      275
+    ]
+  ],
+  "arm_order": [
+    "A_broad",
+    "B_light",
+    "C_original_continuous",
+    "D_adaptive_cap"
+  ],
+  "reviewer_sha256": "fbde4ffbcb6382d80b12d099435cd2954f2659a537c3efdca0f05585e1d7867c",
+  "limits": [
+    "not equal used eval, downstream treatment-mediated resource usage",
+    "Spot synthetic fee-only",
+    "D fixed mature cap formula",
+    "C exact nominal continuous projection not Boolean"
+  ],
+  "actual_run": "NOT_EXECUTED"
+}
