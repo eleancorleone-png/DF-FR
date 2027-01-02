@@ -877,6 +877,13 @@
       "evidence_file": "experiments/pfr-signed-nominal-exposure-20270101/evidence-delta.json",
       "evidence_sha256": "245269ed1690c64736f39aa7d4ab436a522b5ba0048e795713440f80df29fb26",
       "result_commit": "21fcaa229ec6749d7b52e6b5584bb16147f79981"
+    },
+    {
+      "asset_file": "experiments/pfr-public-tier-version-authority-20270102/asset-delta.jsonl",
+      "asset_sha256": "26a518ecf1df2b8bd4ff5f558cc6084a7b9d77ca11a202734a157d7365428033",
+      "evidence_file": "experiments/pfr-public-tier-version-authority-20270102/evidence-delta.json",
+      "evidence_sha256": "6b56a28d3a93d8f701c978b6af130bfb19ac6c7cca4794d55f6d99fc42448fef",
+      "result_commit": "edaf9a26594e10a19d331cb38f2e5ed8a51139dd"
     }
   ],
   "limits": [
