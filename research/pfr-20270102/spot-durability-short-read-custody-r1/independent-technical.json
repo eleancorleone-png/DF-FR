@@ -1,0 +1,23 @@
+{
+  "actual_market_reads": 0,
+  "actual_service_changes": 0,
+  "altered_receipt_detected": true,
+  "checks": 13,
+  "cold_sha256": "8cfaf6941e117b27ea70ae23a7e56e0f219a164951a26281e7b099c64d1969f6",
+  "controls_sha256": "844b98a0d91ce4667d0a8a6394fccbed6e708dcd7c41d7c17d13d4e30f39d120",
+  "exclusive_busy_refused": true,
+  "fixture_rows": 110,
+  "immutable_snapshot_append_preserved": true,
+  "limits": [
+    "cooperative SQL execution budget not hard OS I/O guarantee",
+    "count helper requires downstream exact geometry and re-read",
+    "actual underlying original exception unknown"
+  ],
+  "new_requests": 0,
+  "replay_delay_s": 6,
+  "snapshot_sha256": "fe218c81fcdb98c34e05fb28b7e516c0070ff99c2643a14b3b07322fd78dbdbb",
+  "source_only": true,
+  "status": "PASS_INDEPENDENT_SOURCE_ONLY_SHORT_READ_SNAPSHOT",
+  "writer_latency_s": 0.0027,
+  "writer_mode": "DELETE_FULL_timeout5"
+}
