@@ -1,0 +1,28 @@
+{
+  "schema": "DF_FR_URA_EVIDENCE_DELTA_V1",
+  "status": "GO_ACTUAL_LOCAL_ADMISSION_ONLY_ECONOMICS_HOLD",
+  "parent_ura_commit": "a1a6bacd6f4c3454a754869f271f0bda7bd43b77",
+  "experiment_id": "PFR-UM-PUBLIC-TIER-REGISTRY-V3",
+  "base_assets": [
+    "URA-PFR-SIGNED-NOMINAL-EXPOSURE-20270101-1"
+  ],
+  "new_asset_id": "URA-PFR-PUBLIC-TIER-VERSION-AUTHORITY-20270102-1",
+  "new_source_result_ref": "git:blob:b91f228970d6ca6153de8b62975a15efcddea690",
+  "raw_result_sha256": "ddadc8b620c4706b18a415a35fcb010033fb5a5ffb8f7140c3cbe9688c04ef21",
+  "result_commit": "edaf9a26594e10a19d331cb38f2e5ed8a51139dd",
+  "disposition": "将公开通用风险档位规则与独立新鲜标的目录、固定历史对照分离，按原始观察boot/单调时钟和局部使用lease建立不可变版本；仅最新版本可查询。SQLite FULL权威高水位绑定序号、身份、状态及逐记录见证，缺尾或失效时不得回退旧版本。发现描述符删除导致旧版本复活后修复，并独立验证普通丢失/部分提交/错误快照/恢复。确定性本地准入检查前驱版本、时效、锁内并发、父子lease嵌套与预锁证明，一次保留不可重用；缺失资格不伪造经济参数。初始实际版本过期拒绝，V3实际本地准入通过并生成限定虚拟主机授权，尚无合格实时输入和经济计算。本资产为因果数据/规则权威工程知识，不是盈利或账户权限证据。",
+  "retained_gaps": [
+    "仅公共通用风险规则参考，不等同交易所账户级适用规则、实际生效时刻、实际保证金、手续费、真实强平或交易权限；局部使用有效期为研究策略，不是交易所期限。",
+    "历史缓存字段差异或未分类、缺少新鲜独立目录证明、任何失效/不完整/权威丢失均应HOLD；不得回退旧版本、重置原观察时间或推断全市场统一杠杆值。",
+    "R1r4针对普通单存储丢失/中断/不一致，不能证明跨全部权威存储协同回滚抗性。",
+    "V3本地准入真实通过但新观察连接无闭合且见证完整的输入，故没有候选意图、经济计算或金融有效性证据；传输超时保留HOLD不重试。"
+  ],
+  "prior_assets_preserved": true,
+  "prior_experiment_pool_preserved": true,
+  "real_execution_authorized": false,
+  "esa_granted": false,
+  "no_OOS_read": true,
+  "no_new_fees": true,
+  "review": "git:blob:290adb4784703cbe152084c79f1e9f2ef9ac591d",
+  "new_asset_content_hash": "57dd03c2f6193b15fd866e6725eb9ad50fc01a3143e4666db7cf39272e13e98d"
+}
