@@ -1,0 +1,9 @@
+[Unit]
+Description=DF-FR resident Spot recovery candidate
+[Service]
+Type=simple
+Environment=PYTHONPATH=/home/northstarlab/df-fr-binance-ws-qualification-20261229-private/venv/lib/python3.12/site-packages
+ExecStart=/home/northstarlab/df-fr-wide-shadow-synthetic-20261229-private/readside-r1/venv/bin/python -B /home/northstarlab/df-fr-spot-transport-resident-20270102-future-private-r3/admission.py
+Restart=no
+RuntimeMaxSec=86520
+UMask=0077
