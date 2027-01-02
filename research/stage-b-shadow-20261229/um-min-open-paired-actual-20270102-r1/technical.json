@@ -1,0 +1,40 @@
+{
+  "actual_executable_leverage": "UNKNOWN",
+  "actual_native_min_open_meaning": "UNKNOWN",
+  "consumer_new_requests": 0,
+  "durable_consumer_locks": 5,
+  "funding": "UNKNOWN_NOT_ZERO",
+  "identical_intent_pairs": 5,
+  "independent_status": "PASS_PAIRED_MIN_OPEN_LOCAL_COLD",
+  "local_replays_equal_except_transient_binding_digest": 5,
+  "max_only_only": 0,
+  "max_only_sensitivity": {
+    "nonzero_gross_component": false,
+    "nonzero_quantity": false,
+    "partial_component_rows": 40,
+    "positive_modeled_fee": false,
+    "refusal_categories": {
+      "HOLD_SIZE_CAP": 39
+    },
+    "virtual_rule_locks": 56
+  },
+  "net_evaluations": 0,
+  "private_values_exported": 0,
+  "real_orders": 0,
+  "reported_min": {
+    "nonzero_gross_component": false,
+    "nonzero_quantity": false,
+    "partial_component_rows": 40,
+    "positive_modeled_fee": false,
+    "refusal_categories": {
+      "HOLD_REPORTED_MIN_OPEN_VIRTUAL_REFERENCE": 39
+    },
+    "virtual_rule_locks": 56
+  },
+  "reported_min_only": 0,
+  "same_nonzero_refused_intents": 39,
+  "scope": "ACTUAL_PAIRED_MIN_OPEN_TECHNICAL_ONLY",
+  "source_witnesses": 5,
+  "strict_full_byte_exact": 0,
+  "terminal_status": "PASS_A_MIN_OPEN_PAIRED_REFERENCE_ONLY"
+}
